@@ -1,0 +1,212 @@
+{
+  "aime-2003i-q1": {
+    "summary": "Let $k,n$ be positive integers such that $((3!)!)!/3!=k\\,n!$, with $n$ chosen as large as possible. Determine $k+n$.",
+    "summaryZh": "设正整数 $k,n$ 满足 $((3!)!)!/3!=k\\,n!$，并要求 $n$ 尽可能大。求 $k+n$。",
+    "answer": "839",
+    "answerZh": "839",
+    "methods": [{
+      "title": "Extract the largest factorial divisor",
+      "titleZh": "提取最大的阶乘因子",
+      "topics": [{"en":"Factorials","zh":"阶乘"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": ["Since $3!=6$ and $6!=720$, the numerator is $(6!)!=720!$.", "Therefore $720!/3!=720!/6=120\\cdot719!$.", "This exhibits $n=719$ and $k=120$. We cannot use $n=720$, because that would require $k=1/6$, not a positive integer.", "Thus the maximal $n$ is $719$, and $k+n=120+719=839$."],
+      "stepsZh": ["因为 $3!=6$ 且 $6!=720$，分子为 $(6!)!=720!$。", "所以 $720!/3!=720!/6=120\\cdot719!$。", "这给出 $n=719$、$k=120$。若取 $n=720$，则必须有 $k=1/6$，不是正整数。", "故最大的 $n$ 为 $719$，答案为 $120+719=839$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/1"
+  },
+  "aime-2003i-q2": {
+    "summary": "Draw concentric circles of radii $1,2,\\ldots,100$. Color the disk of radius $1$ red, then color successive annuli alternately green and red. If the green area divided by the area of the radius-$100$ disk is the reduced fraction $m/n$, find $m+n$.",
+    "summaryZh": "作半径为 $1,2,\\ldots,100$ 的同心圆。半径 $1$ 的圆盘涂红色，此后相邻圆之间的圆环依次交替涂绿、红两色。若绿色总面积与半径 $100$ 圆盘面积之比为最简分数 $m/n$，求 $m+n$。",
+    "answer": "301",
+    "answerZh": "301",
+    "methods": [{
+      "title": "Pair consecutive radii",
+      "titleZh": "配对相邻半径",
+      "topics": [{"en":"Areas of annuli","zh":"圆环面积"},{"en":"Arithmetic series","zh":"等差数列"}],
+      "steps": ["The green annuli are those from radius $2j-1$ to $2j$, for $j=1,\\ldots,50$.", "Their total area is $\\pi\\sum_{j=1}^{50}((2j)^2-(2j-1)^2)=\\pi\\sum_{j=1}^{50}(4j-1)$.", "The sum is $4(50\\cdot51/2)-50=5050$, so the green area is $5050\\pi$.", "Dividing by $10000\\pi$ gives $101/200$. Hence $m+n=301$."],
+      "stepsZh": ["绿色圆环对应从半径 $2j-1$ 到 $2j$ 的区域，其中 $j=1,\\ldots,50$。", "绿色总面积为 $\\pi\\sum_{j=1}^{50}((2j)^2-(2j-1)^2)=\\pi\\sum_{j=1}^{50}(4j-1)$。", "该和为 $4(50\\cdot51/2)-50=5050$，故绿色面积为 $5050\\pi$。", "除以总面积 $10000\\pi$ 得 $101/200$，所以 $m+n=301$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/2"
+  },
+  "aime-2003i-q3": {
+    "summary": "For every two-element subset of $S=\\{8,5,1,13,34,3,21,2\\}$, record the larger element. Find the sum of all recorded values.",
+    "summaryZh": "对集合 $S=\\{8,5,1,13,34,3,21,2\\}$ 的每个二元子集，记录其中较大的元素。求所有记录值之和。",
+    "answer": "484",
+    "answerZh": "484",
+    "methods": [{
+      "title": "Count how often each element is the maximum",
+      "titleZh": "统计每个元素作为较大值的次数",
+      "topics": [{"en":"Double counting","zh":"重复计数"},{"en":"Ordered data","zh":"有序数据"}],
+      "steps": ["Sort the set as $1,2,3,5,8,13,21,34$.", "The element in position $j+1$ is the larger member when paired with any of the $j$ smaller elements, so it contributes $j$ times.", "The required sum is $0(1)+1(2)+2(3)+3(5)+4(8)+5(13)+6(21)+7(34)$.", "This equals $484$."],
+      "stepsZh": ["先排序为 $1,2,3,5,8,13,21,34$。", "第 $j+1$ 个元素可与前面的任意 $j$ 个较小元素配对，并在这些数对中成为较大值，因此贡献 $j$ 次。", "所求和为 $0(1)+1(2)+2(3)+3(5)+4(8)+5(13)+6(21)+7(34)$。", "计算得 $484$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/3"
+  },
+  "aime-2003i-q4": {
+    "summary": "An angle $x$ satisfies $\\log_{10}(\\sin x)+\\log_{10}(\\cos x)=-1$ and $\\log_{10}(\\sin x+\\cos x)=\\tfrac12(\\log_{10}n-1)$. Determine the positive integer $n$.",
+    "summaryZh": "角 $x$ 满足 $\\log_{10}(\\sin x)+\\log_{10}(\\cos x)=-1$，且 $\\log_{10}(\\sin x+\\cos x)=\\tfrac12(\\log_{10}n-1)$。求正整数 $n$。",
+    "answer": "012",
+    "answerZh": "012",
+    "methods": [{
+      "title": "Square the trigonometric sum",
+      "titleZh": "计算三角函数和的平方",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Trigonometric identities","zh":"三角恒等式"}],
+      "steps": ["The first equation gives $\\sin x\\cos x=10^{-1}=1/10$.", "Hence $(\\sin x+\\cos x)^2=1+2\\sin x\\cos x=6/5$.", "Doubling the second equation gives $\\log_{10}(\\sin x+\\cos x)^2=\\log_{10}n-1=\\log_{10}(n/10)$.", "Therefore $n/10=6/5$, so $n=12$, recorded as $012$."],
+      "stepsZh": ["第一式给出 $\\sin x\\cos x=10^{-1}=1/10$。", "因此 $(\\sin x+\\cos x)^2=1+2\\sin x\\cos x=6/5$。", "把第二式乘以 $2$，得到 $\\log_{10}(\\sin x+\\cos x)^2=\\log_{10}n-1=\\log_{10}(n/10)$。", "故 $n/10=6/5$，即 $n=12$，记为 $012$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/4"
+  },
+  "aime-2003i-q5": {
+    "summary": "Take a $3\\times4\\times5$ rectangular box and all points whose distance from the box is at most $1$. Its volume is $(m+n\\pi)/p$, where $m,n,p$ are positive integers and $\\gcd(n,p)=1$. Find $m+n+p$.",
+    "summaryZh": "给定一个 $3\\times4\\times5$ 长方体，考虑长方体内部以及到该长方体距离不超过 $1$ 的所有点。其总体积写成 $(m+n\\pi)/p$，其中 $m,n,p$ 为正整数且 $\\gcd(n,p)=1$。求 $m+n+p$。",
+    "answer": "505",
+    "answerZh": "505",
+    "methods": [{
+      "title": "Decompose the rounded outer layer",
+      "titleZh": "分解外部圆角层",
+      "topics": [{"en":"Volume","zh":"体积"},{"en":"Minkowski expansion","zh":"平行体展开"}],
+      "steps": ["The original box has volume $3\\cdot4\\cdot5=60$.", "The six face slabs contribute $2(3\\cdot4+3\\cdot5+4\\cdot5)=94$.", "The twelve rounded edge pieces combine into cylinders with total volume $\\pi(3+4+5)=12\\pi$; the eight rounded corners combine into one unit sphere of volume $4\\pi/3$.", "Thus the volume is $60+94+12\\pi+4\\pi/3=(462+40\\pi)/3$. Hence $m+n+p=462+40+3=505$."],
+      "stepsZh": ["原长方体体积为 $3\\cdot4\\cdot5=60$。", "六个面的外扩棱柱总体积为 $2(3\\cdot4+3\\cdot5+4\\cdot5)=94$。", "十二条棱处的四分之一圆柱合并后体积为 $\\pi(3+4+5)=12\\pi$；八个顶点处的八分之一球合并成一个单位球，体积为 $4\\pi/3$。", "总体积为 $60+94+12\\pi+4\\pi/3=(462+40\\pi)/3$，所以答案为 $462+40+3=505$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/5"
+  },
+  "aime-2003i-q6": {
+    "summary": "Form every triangle whose three vertices are chosen from the eight vertices of a unit cube, and add all their areas. The result is $m+\\sqrt n+\\sqrt p$ for integers $m,n,p$. Find $m+n+p$.",
+    "summaryZh": "从单位立方体的八个顶点中任取三个组成三角形，并把所有这些三角形的面积相加。若总和为 $m+\\sqrt n+\\sqrt p$，其中 $m,n,p$ 为整数，求 $m+n+p$。",
+    "answer": "348",
+    "answerZh": "348",
+    "methods": [{
+      "title": "Classify triangles by their side types",
+      "titleZh": "按边的类型分类",
+      "topics": [{"en":"Cube geometry","zh":"立方体几何"},{"en":"Combinatorial classification","zh":"组合分类"}],
+      "steps": ["There are $\\binom83=56$ vertex triangles. Their sides can only have lengths $1,\\sqrt2,\\sqrt3$.", "There are $24$ face right triangles with area $1/2$: each of the six faces contains four.", "There are $8$ equilateral triangles made from three face diagonals, each of area $\\sqrt3/2$.", "The remaining $24$ triangles have side lengths $1,\\sqrt2,\\sqrt3$ and area $\\sqrt2/2$.", "The total is $24/2+8\\sqrt3/2+24\\sqrt2/2=12+\\sqrt{48}+\\sqrt{288}$. Thus $m+n+p=12+48+288=348$."],
+      "stepsZh": ["共有 $\\binom83=56$ 个顶点三角形，其边长只能是 $1,\\sqrt2,\\sqrt3$。", "每个正方形面内有四个面积为 $1/2$ 的直角三角形，共 $6\\cdot4=24$ 个。", "由三条面对角线组成的正三角形有 $8$ 个，每个面积为 $\\sqrt3/2$。", "剩余 $24$ 个三角形的边长为 $1,\\sqrt2,\\sqrt3$，面积为 $\\sqrt2/2$。", "总面积为 $24/2+8\\sqrt3/2+24\\sqrt2/2=12+\\sqrt{48}+\\sqrt{288}$，故答案为 $12+48+288=348$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/6"
+  },
+  "aime-2003i-q7": {
+    "summary": "Points $A,B,C$ are collinear in that order with $AB=9$ and $BC=21$. Point $D$ is off line $AC$, $AD=CD$, and both $AD$ and $BD$ are integers. Add the perimeters of all possible triangles $ACD$.",
+    "summaryZh": "点 $A,B,C$ 依次共线，且 $AB=9$、$BC=21$。点 $D$ 不在直线 $AC$ 上，满足 $AD=CD$，并且 $AD,BD$ 都是整数。求所有可能三角形 $ACD$ 的周长之和。",
+    "answer": "380",
+    "answerZh": "380",
+    "methods": [{
+      "title": "Convert the geometry to a difference of squares",
+      "titleZh": "把几何条件化为平方差",
+      "topics": [{"en":"Pythagorean theorem","zh":"勾股定理"},{"en":"Factor pairs","zh":"因数配对"}],
+      "steps": ["Let $E$ be the foot from $D$ to $AC$. Since $AD=CD$ and $AC=30$, $E$ is the midpoint of $AC$. Thus $AE=CE=15$ and $BE=6$.", "Put $AD=CD=a$ and $BD=b$. The two right triangles give $a^2-DE^2=15^2$ and $b^2-DE^2=6^2$, so $(a-b)(a+b)=189$.", "The positive factor pairs $(a+b,a-b)$ are $(189,1),(63,3),(27,7),(21,9)$, giving $(a,b)=(95,94),(33,30),(17,10),(15,6)$.", "The last case has $DE=0$ and places $D$ on $AC$, so reject it. The remaining perimeters $2a+30$ are $220,96,64$.", "Their sum is $220+96+64=380$."],
+      "stepsZh": ["设 $E$ 为 $D$ 到 $AC$ 的垂足。因为 $AD=CD$ 且 $AC=30$，所以 $E$ 是 $AC$ 中点，故 $AE=CE=15$、$BE=6$。", "令 $AD=CD=a$、$BD=b$。两个直角三角形给出 $a^2-DE^2=15^2$、$b^2-DE^2=6^2$，所以 $(a-b)(a+b)=189$。", "正因数配对 $(a+b,a-b)$ 为 $(189,1),(63,3),(27,7),(21,9)$，对应 $(a,b)=(95,94),(33,30),(17,10),(15,6)$。", "最后一组使 $DE=0$，即 $D$ 落在 $AC$ 上，应舍去。其余周长 $2a+30$ 分别为 $220,96,64$。", "总和为 $220+96+64=380$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/7"
+  },
+  "aime-2003i-q8": {
+    "summary": "Four positive integers increase strictly. The first three form an arithmetic progression, the last three form a geometric progression, and the fourth exceeds the first by $30$. Find the sum of the four integers.",
+    "summaryZh": "四个正整数严格递增。前三项成等差数列，后三项成等比数列，且第四项比第一项大 $30$。求四项之和。",
+    "answer": "129",
+    "answerZh": "129",
+    "methods": [{
+      "title": "Parameterize the arithmetic progression",
+      "titleZh": "参数化等差数列",
+      "topics": [{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Geometric progressions","zh":"等比数列"},{"en":"Diophantine equations","zh":"丢番图方程"}],
+      "steps": ["Write the first three terms as $a,a+d,a+2d$, where $a,d$ are positive integers. The geometric condition makes the fourth term $(a+2d)^2/(a+d)$.", "Since the fourth term is $a+30$, $(a+30)(a+d)=(a+2d)^2$, which simplifies to $3a(10-d)=2d(2d-15)$.", "Positivity forces $8\\le d<10$, so $d=8$ or $9$.", "For $d=8$ the equation gives $a=8/3$, impossible; for $d=9$ it gives $a=18$.", "The sequence is $18,27,36,48$, whose sum is $129$."],
+      "stepsZh": ["把前三项写成 $a,a+d,a+2d$，其中 $a,d$ 为正整数。由后三项成等比数列，第四项为 $(a+2d)^2/(a+d)$。", "第四项又等于 $a+30$，所以 $(a+30)(a+d)=(a+2d)^2$，化简得 $3a(10-d)=2d(2d-15)$。", "由正性可知 $8\\le d<10$，故 $d=8$ 或 $9$。", "$d=8$ 时 $a=8/3$，不合要求；$d=9$ 时 $a=18$。", "数列为 $18,27,36,48$，总和为 $129$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/8"
+  },
+  "aime-2003i-q9": {
+    "summary": "Call a four-digit integer balanced when the sum of its thousands and hundreds digits equals the sum of its tens and units digits. Count all balanced integers from $1000$ through $9999$.",
+    "summaryZh": "若一个四位整数的千位与百位数字之和等于十位与个位数字之和，则称其为平衡数。求 $1000$ 到 $9999$ 之间平衡数的个数。",
+    "answer": "615",
+    "answerZh": "615",
+    "methods": [{
+      "title": "Count digit pairs by their sum",
+      "titleZh": "按数码和统计数对",
+      "topics": [{"en":"Digit counting","zh":"数码计数"},{"en":"Convolution","zh":"卷积计数"}],
+      "steps": ["For a sum $s$, let $L_s$ count ordered left digit pairs with the first digit nonzero, and let $R_s$ count arbitrary ordered right digit pairs.", "For $1\\le s\\le9$, $L_s=s$ and $R_s=s+1$. For $10\\le s\\le18$, both counts equal $19-s$.", "Thus the number of balanced integers is $\\sum_{s=1}^9s(s+1)+\\sum_{s=10}^{18}(19-s)^2$.", "Reindexing the second sum gives $2\\sum_{s=1}^9s^2+\\sum_{s=1}^9s=2(285)+45=615$."],
+      "stepsZh": ["对数码和 $s$，记 $L_s$ 为千位非零的左侧有序数码对数，$R_s$ 为任意右侧有序数码对数。", "当 $1\\le s\\le9$ 时，$L_s=s$、$R_s=s+1$；当 $10\\le s\\le18$ 时，两者都等于 $19-s$。", "因此平衡数个数为 $\\sum_{s=1}^9s(s+1)+\\sum_{s=10}^{18}(19-s)^2$。", "把第二个和换元，得到 $2\\sum_{s=1}^9s^2+\\sum_{s=1}^9s=2(285)+45=615$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/9"
+  },
+  "aime-2003i-q10": {
+    "summary": "Triangle $ABC$ is isosceles with $AC=BC$ and vertex angle $\\angle ACB=106^\\circ$. An interior point $M$ satisfies $\\angle MAC=7^\\circ$ and $\\angle MCA=23^\\circ$. Determine $\\angle CMB$ in degrees.",
+    "summaryZh": "等腰三角形 $ABC$ 满足 $AC=BC$，顶角 $\\angle ACB=106^\\circ$。内部点 $M$ 满足 $\\angle MAC=7^\\circ$、$\\angle MCA=23^\\circ$。求 $\\angle CMB$ 的度数。",
+    "answer": "083",
+    "answerZh": "083",
+    "methods": [{
+      "title": "Use the sine and cosine laws",
+      "titleZh": "使用正弦定理与余弦定理",
+      "topics": [{"en":"Law of sines","zh":"正弦定理"},{"en":"Law of cosines","zh":"余弦定理"},{"en":"Isosceles triangles","zh":"等腰三角形"}],
+      "steps": ["Scale so that $AC=BC=1$. In triangle $AMC$, the third angle is $150^\\circ$.", "The sine law gives $CM/\\sin7^\\circ=AC/\\sin150^\\circ$, so $CM=2\\sin7^\\circ$.", "At $C$, $\\angle MCB=106^\\circ-23^\\circ=83^\\circ$. The cosine law in triangle $BMC$ yields $MB^2=1+4\\sin^27^\\circ-4\\sin7^\\circ\\cos83^\\circ$.", "Since $\\cos83^\\circ=\\sin7^\\circ$, this reduces to $MB^2=1$, so $MB=BC$.", "Hence triangle $BMC$ is isosceles, and $\\angle CMB=\\angle MCB=83^\\circ$. The answer is $083$."],
+      "stepsZh": ["不妨缩放使 $AC=BC=1$。在三角形 $AMC$ 中，第三个角为 $150^\\circ$。", "由正弦定理，$CM/\\sin7^\\circ=AC/\\sin150^\\circ$，故 $CM=2\\sin7^\\circ$。", "在点 $C$，$\\angle MCB=106^\\circ-23^\\circ=83^\\circ$。对三角形 $BMC$ 用余弦定理，得 $MB^2=1+4\\sin^27^\\circ-4\\sin7^\\circ\\cos83^\\circ$。", "因为 $\\cos83^\\circ=\\sin7^\\circ$，上式化为 $MB^2=1$，所以 $MB=BC$。", "故三角形 $BMC$ 为等腰三角形，$\\angle CMB=\\angle MCB=83^\\circ$，答案记为 $083$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/10"
+  },
+  "aime-2003i-q11": {
+    "summary": "Choose $x$ uniformly from $0^\\circ<x<90^\\circ$. Let $p$ be the probability that $\\sin^2x$, $\\cos^2x$, and $\\sin x\\cos x$ cannot be side lengths of a triangle. Write $p=d/n$, where $d$ is the degree measure of $\\arctan m$, $m,n$ are positive integers, and $m+n<1000$. Find $m+n$.",
+    "summaryZh": "从 $0^\\circ<x<90^\\circ$ 中均匀选取角 $x$。设 $\\sin^2x$、$\\cos^2x$、$\\sin x\\cos x$ 不能作为三角形三边的概率为 $p$。把 $p$ 写成 $d/n$，其中 $d$ 是 $\\arctan m$ 的度数，$m,n$ 为正整数且 $m+n<1000$。求 $m+n$。",
+    "answer": "092",
+    "answerZh": "092",
+    "methods": [{
+      "title": "Reduce the triangle inequality to a tangent bound",
+      "titleZh": "把三角不等式化为正切范围",
+      "topics": [{"en":"Geometric probability","zh":"几何概率"},{"en":"Triangle inequality","zh":"三角不等式"},{"en":"Trigonometric identities","zh":"三角恒等式"}],
+      "steps": ["The expressions are unchanged as a set when $x$ is replaced by $90^\\circ-x$, so analyze $0^\\circ<x\\le45^\\circ$ and use symmetry.", "On this interval, $\\cos^2x$ is largest. A triangle fails exactly when $\\cos^2x\\ge\\sin^2x+\\sin x\\cos x$.", "This is $\\cos2x\\ge\\tfrac12\\sin2x$, equivalently $\\tan2x\\le2$. Hence failure on the half-interval occurs for $0<x\\le\\tfrac12\\arctan2$.", "The total bad length is twice this, so $p=(\\arctan2)^\\circ/90^\\circ$.", "Thus $m=2$, $n=90$, and $m+n=92$, recorded as $092$."],
+      "stepsZh": ["把 $x$ 换成 $90^\\circ-x$ 时三个数构成的集合不变，所以只需研究 $0^\\circ<x\\le45^\\circ$，再利用对称性。", "在该区间内 $\\cos^2x$ 最大。不能构成三角形当且仅当 $\\cos^2x\\ge\\sin^2x+\\sin x\\cos x$。", "这等价于 $\\cos2x\\ge\\tfrac12\\sin2x$，即 $\\tan2x\\le2$。所以半区间内失败范围为 $0<x\\le\\tfrac12\\arctan2$。", "两侧对称，故总概率为 $p=(\\arctan2)^\\circ/90^\\circ$。", "因此 $m=2$、$n=90$，答案为 $092$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/11"
+  },
+  "aime-2003i-q12": {
+    "summary": "Convex quadrilateral $ABCD$ has $\\angle A=\\angle C$, $AB=CD=180$, $AD\\ne BC$, and perimeter $640$. Find $\\lfloor1000\\cos A\\rfloor$.",
+    "summaryZh": "凸四边形 $ABCD$ 满足 $\\angle A=\\angle C$、$AB=CD=180$、$AD\\ne BC$，且周长为 $640$。求 $\\lfloor1000\\cos A\\rfloor$。",
+    "answer": "777",
+    "answerZh": "777",
+    "methods": [{
+      "title": "Compare two cosine-law expressions for the diagonal",
+      "titleZh": "比较对角线的两个余弦定理表达式",
+      "topics": [{"en":"Law of cosines","zh":"余弦定理"},{"en":"Quadrilaterals","zh":"四边形"}],
+      "steps": ["Set $AD=x$, $BC=y$, and $\\angle A=\\angle C=\\alpha$. The perimeter condition gives $x+y=640-360=280$.", "Apply the cosine law to diagonal $BD$ in triangles $ABD$ and $CBD$.", "This gives $x^2+180^2-360x\\cos\\alpha=y^2+180^2-360y\\cos\\alpha$.", "Because $x\\ne y$, divide by $x-y$ to obtain $x+y=360\\cos\\alpha$. Thus $\\cos A=280/360=7/9$.", "Therefore $\\lfloor1000\\cos A\\rfloor=\\lfloor7000/9\\rfloor=777$."],
+      "stepsZh": ["令 $AD=x$、$BC=y$、$\\angle A=\\angle C=\\alpha$。由周长条件，$x+y=640-360=280$。", "分别在三角形 $ABD$ 与 $CBD$ 中对对角线 $BD$ 使用余弦定理。", "得到 $x^2+180^2-360x\\cos\\alpha=y^2+180^2-360y\\cos\\alpha$。", "由于 $x\\ne y$，除以 $x-y$ 可得 $x+y=360\\cos\\alpha$，所以 $\\cos A=280/360=7/9$。", "因此 $\\lfloor1000\\cos A\\rfloor=\\lfloor7000/9\\rfloor=777$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/12"
+  },
+  "aime-2003i-q13": {
+    "summary": "Let $N$ count the positive integers at most $2003$ whose ordinary base-$2$ representation contains more $1$ digits than $0$ digits. Find $N\\bmod1000$.",
+    "summaryZh": "设 $N$ 为不超过 $2003$ 的正整数中，标准二进制表示里数字 $1$ 的个数多于数字 $0$ 个数的整数数量。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "155",
+    "answerZh": "155",
+    "methods": [{
+      "title": "Count the right half of Pascal's triangle",
+      "titleZh": "统计帕斯卡三角形右半部分",
+      "topics": [{"en":"Binary representation","zh":"二进制表示"},{"en":"Binomial coefficients","zh":"二项式系数"},{"en":"Symmetry","zh":"对称性"}],
+      "steps": ["First count qualifying integers from $1$ to $2^{11}-1=2047$. For a binary string of length $d+1$, the leading digit is fixed as $1$, and choosing the remaining ones gives a row of Pascal's triangle.", "Across lengths $1$ through $11$, the total number of strings is $2047$. By symmetry, the count with more ones than zeros is half the total plus half the tie count.", "Ties occur only for even lengths, and their total is $\\binom00+\\binom21+\\binom42+\\binom63+\\binom84+\\binom{10}5=351$.", "Hence the count up to $2047$ is $(2047+351)/2=1199$.", "The $44$ integers from $2004$ to $2047$ all qualify: they are at least $1984=(11111000000)_2$, so each has at least six ones among eleven digits. Therefore $N=1199-44=1155$, and the required remainder is $155$."],
+      "stepsZh": ["先统计 $1$ 到 $2^{11}-1=2047$。长度为 $d+1$ 的二进制串首位固定为 $1$，其余各位中选择 $1$ 的方式对应帕斯卡三角形的一行。", "长度从 $1$ 到 $11$ 的字符串总数为 $2047$。由对称性，$1$ 多于 $0$ 的数量等于总数的一半再加上平局数量的一半。", "只有偶数长度可能平局，平局总数为 $\\binom00+\\binom21+\\binom42+\\binom63+\\binom84+\\binom{10}5=351$。", "故不超过 $2047$ 的合格数有 $(2047+351)/2=1199$ 个。", "$2004$ 到 $2047$ 的 $44$ 个数全部合格：它们大于 $1984=(11111000000)_2$，在十一位中至少有六个 $1$。因此 $N=1199-44=1155$，余数为 $155$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/13"
+  },
+  "aime-2003i-q14": {
+    "summary": "Among reduced fractions $m/n$ with $0<m<n$, find the smallest denominator $n$ for which the decimal expansion contains the consecutive digits $251$ somewhere after the decimal point.",
+    "summaryZh": "在所有满足 $0<m<n$ 且 $m/n$ 为最简分数的情形中，求最小的分母 $n$，使其十进制展开在小数点后某处连续出现数字串 $251$。",
+    "answer": "127",
+    "answerZh": "127",
+    "methods": [{
+      "title": "Move the target block to the decimal front",
+      "titleZh": "把目标数字串移到小数开头",
+      "topics": [{"en":"Decimal expansions","zh":"十进制展开"},{"en":"Diophantine inequalities","zh":"丢番图不等式"}],
+      "steps": ["If $251$ first appears after $k$ earlier digits, the fractional part of $10^k m/n$ begins with $251$ and has reduced denominator at most $n$. Thus the minimum denominator can be sought among fractions in $[251/1000,252/1000)$.", "Write such a fraction as $a/n$. The condition is $251n\\le1000a<252n$.", "If $n<127$, then $a<32$. For $1\\le a\\le31$, the largest possible integer $n$ satisfying the left inequality is $n=4a-1$.", "But $1000a<252(4a-1)$ is equivalent to $a>31.5$, impossible for $a\\le31$. Hence $n\\ge127$.", "For $a=32$, $n=127$ works because $251\\cdot127\\le32000<252\\cdot127$, and $\\gcd(32,127)=1$. Therefore the minimum denominator is $127$."],
+      "stepsZh": ["若数字串 $251$ 前还有 $k$ 位小数，则取 $10^km/n$ 的小数部分，可得到一个以 $251$ 开头且约分后分母不超过 $n$ 的分数。因此最小分母必可在区间 $[251/1000,252/1000)$ 中寻找。", "把这样的分数写成 $a/n$，条件为 $251n\\le1000a<252n$。", "若 $n<127$，则 $a<32$。对 $1\\le a\\le31$，满足左侧不等式的最大可能整数分母是 $n=4a-1$。", "但右侧不等式 $1000a<252(4a-1)$ 等价于 $a>31.5$，与 $a\\le31$ 矛盾。因此 $n\\ge127$。", "取 $a=32$、$n=127$ 时，$251\\cdot127\\le32000<252\\cdot127$，且 $\\gcd(32,127)=1$，所以最小分母为 $127$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/14"
+  },
+  "aime-2003i-q15": {
+    "summary": "In triangle $ABC$, $AB=360$, $BC=507$, and $CA=780$. Let $M$ be the midpoint of $CA$. The internal angle bisector from $B$ meets $CA$ at $D$. Through $D$, draw the line perpendicular to $BD$; it meets $BC$ at $F$ and $BM$ at $E$. If $DE:EF=m:n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在三角形 $ABC$ 中，$AB=360$、$BC=507$、$CA=780$。点 $M$ 为 $CA$ 中点，点 $D\\in CA$ 且 $BD$ 为 $\\angle ABC$ 的内角平分线。过 $D$ 作 $BD$ 的垂线，分别交 $BC$ 于 $F$、交 $BM$ 于 $E$。若最简比 $DE:EF=m:n$，求 $m+n$。",
+    "answer": "289",
+    "answerZh": "289",
+    "methods": [{
+      "title": "Transfer the ratio to a parallel line",
+      "titleZh": "把线段比转移到平行线上",
+      "topics": [{"en":"Angle bisectors","zh":"角平分线"},{"en":"Parallel lines","zh":"平行线"},{"en":"Similarity","zh":"相似三角形"}],
+      "steps": ["Write $AB=c=360$ and $BC=a=507$. Through $A$ draw a line parallel to $DF$; let it meet $BD,BM,BC$ at $D',E',F'$ respectively. Parallel projection gives $DE/EF=D'E'/E'F'=r$.", "Because $AD'\\parallel DF$ and $DF\\perp BD$, $BD'$ is an altitude of triangle $ABF'$. It is also the angle bisector at $B$, so the triangle is isosceles: $BF'=BA=c$ and $AD'=D'F'$.", "Along line $AF'$, $AE'=AD'+D'E'$ and $E'F'=D'F'-D'E'$. Since $AD'=D'F'$, $AE'/E'F'=1+2r$.", "Extend $BM$ through midpoint $M$ to $N$ with $BM=MN$. Then $ABCN$ is a parallelogram, so $AN=BC=a$ and $AN\\parallel BF'$.", "Triangles $AE'N$ and $F'E'B$ are similar, giving $AE'/E'F'=AN/F'B=a/c=507/360$.", "Thus $1+2r=507/360$, so $r=(507-360)/720=49/240$. Therefore $m+n=49+240=289$."],
+      "stepsZh": ["记 $AB=c=360$、$BC=a=507$。过 $A$ 作 $DF$ 的平行线，依次交 $BD,BM,BC$ 于 $D',E',F'$。由平行投影，$DE/EF=D'E'/E'F'=r$。", "因为 $AD'\\parallel DF$ 且 $DF\\perp BD$，所以 $BD'$ 是三角形 $ABF'$ 的高；它又是点 $B$ 的角平分线，故该三角形为等腰三角形，$BF'=BA=c$ 且 $AD'=D'F'$。", "在直线 $AF'$ 上，$AE'=AD'+D'E'$、$E'F'=D'F'-D'E'$。利用 $AD'=D'F'$，得到 $AE'/E'F'=1+2r$。", "把 $BM$ 过中点 $M$ 延长到 $N$，使 $BM=MN$。则四边形 $ABCN$ 为平行四边形，所以 $AN=BC=a$ 且 $AN\\parallel BF'$。", "三角形 $AE'N$ 与 $F'E'B$ 相似，故 $AE'/E'F'=AN/F'B=a/c=507/360$。", "于是 $1+2r=507/360$，从而 $r=(507-360)/720=49/240$。因此 $m+n=49+240=289$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003I/problem/15"
+  }
+}
