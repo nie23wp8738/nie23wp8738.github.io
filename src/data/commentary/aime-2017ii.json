@@ -1,0 +1,395 @@
+{
+  "aime-2017ii-q1": {
+    "summary": "Find the number of subsets of $\\{1,2,3,4,5,6,7,8\\}$ that are subsets of neither $\\{1,2,3,4,5\\}$ nor $\\{4,5,6,7,8\\}$.",
+    "summaryZh": "求集合 $\\{1,2,3,4,5,6,7,8\\}$ 的子集中，既不是 $\\{1,2,3,4,5\\}$ 的子集、也不是 $\\{4,5,6,7,8\\}$ 的子集的个数。",
+    "answer": "196",
+    "answerZh": "196",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/1",
+    "methods": [{
+      "title": "Complementary counting with inclusion-exclusion",
+      "titleZh": "利用容斥原理作补集计数",
+      "topics": [{"en": "Inclusion-exclusion", "zh": "容斥原理"}, {"en": "Subsets", "zh": "子集计数"}],
+      "steps": [
+        "There are $2^8=256$ subsets in total.",
+        "The two forbidden families contain $2^5$ subsets each. Their intersection consists of the subsets of $\\{4,5\\}$, so it has $2^2$ members.",
+        "Thus the number in at least one forbidden family is $2^5+2^5-2^2=60$.",
+        "The required count is $256-60=196$."
+      ],
+      "stepsZh": [
+        "总子集数为 $2^8=256$。",
+        "两个禁止集合各有 $2^5$ 个子集；两类的交集恰为 $\\{4,5\\}$ 的子集，共 $2^2$ 个。",
+        "由容斥原理，至少属于一个禁止集合的子集数为 $2^5+2^5-2^2=60$。",
+        "因此所求为 $256-60=196$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q2": {
+    "summary": "Teams $T_1,T_2,T_3,T_4$ play a knockout tournament: the semifinals are $T_1$ versus $T_4$ and $T_2$ versus $T_3$, followed by a final. When $T_i$ plays $T_j$, $T_i$ wins with probability $i/(i+j)$, independently of all other matches. If the probability that $T_4$ is champion is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "球队 $T_1,T_2,T_3,T_4$ 进行淘汰赛：半决赛为 $T_1$ 对 $T_4$、$T_2$ 对 $T_3$，胜者再进行决赛。$T_i$ 对 $T_j$ 时，$T_i$ 以概率 $i/(i+j)$ 获胜，各场比赛相互独立。若 $T_4$ 夺冠的概率为最简分数 $p/q$，求 $p+q$。",
+    "answer": "781",
+    "answerZh": "781",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/2",
+    "methods": [{
+      "title": "Condition on the other semifinal",
+      "titleZh": "按另一场半决赛的胜者分类",
+      "topics": [{"en": "Conditional probability", "zh": "条件概率"}, {"en": "Independent events", "zh": "独立事件"}],
+      "steps": [
+        "$T_4$ first defeats $T_1$ with probability $4/5$.",
+        "The other finalist is $T_2$ with probability $2/5$ and $T_3$ with probability $3/5$. Against them, $T_4$ wins with probabilities $4/6$ and $4/7$, respectively.",
+        "Hence $P(T_4\\text{ wins})=\\frac45(\\frac25\\cdot\\frac46+\\frac35\\cdot\\frac47)=\\frac{256}{525}$.",
+        "The fraction is reduced, so $p+q=256+525=781$."
+      ],
+      "stepsZh": [
+        "$T_4$ 先以概率 $4/5$ 战胜 $T_1$。",
+        "另一场半决赛中，$T_2,T_3$ 晋级的概率分别为 $2/5,3/5$；$T_4$ 在决赛中战胜二者的概率分别为 $4/6,4/7$。",
+        "所以 $P(T_4\\text{ 夺冠})=\\frac45(\\frac25\\cdot\\frac46+\\frac35\\cdot\\frac47)=\\frac{256}{525}$。",
+        "该分数已经最简，因此 $p+q=256+525=781$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q3": {
+    "summary": "Triangle $ABC$ has vertices $A(0,0)$, $B(12,0)$, and $C(8,10)$. A point is chosen uniformly from its interior. If the probability that it is closer to $B$ than to either $A$ or $C$ is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "三角形 $ABC$ 的顶点为 $A(0,0),B(12,0),C(8,10)$。在三角形内部均匀随机选一点。若该点到 $B$ 的距离同时小于到 $A,C$ 的距离的概率为最简分数 $p/q$，求 $p+q$。",
+    "answer": "409",
+    "answerZh": "409",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/3",
+    "methods": [{
+      "title": "Cut out the Voronoi region of $B$",
+      "titleZh": "求顶点 $B$ 的 Voronoi 区域",
+      "topics": [{"en": "Geometric probability", "zh": "几何概率"}, {"en": "Perpendicular bisectors", "zh": "垂直平分线"}],
+      "steps": [
+        "Points closer to $B$ than to $A$ lie to the right of the perpendicular bisector $x=6$ of $AB$.",
+        "The perpendicular bisector of $BC$ passes through $(10,5)$ and has slope $2/5$, so its equation is $y=2x/5+1$. Points closer to $B$ lie below it.",
+        "The favorable quadrilateral has vertices $(6,0),(12,0),(10,5),(6,17/5)$. Its area is $\\frac12(6)(5)+\\frac12(4)(17/5)=109/5$.",
+        "Since $[ABC]=\\frac12(12)(10)=60$, the probability is $109/300$, and $p+q=409$."
+      ],
+      "stepsZh": [
+        "到 $B$ 比到 $A$ 更近的点位于 $AB$ 的垂直平分线 $x=6$ 的右侧。",
+        "$BC$ 的垂直平分线过 $(10,5)$，斜率为 $2/5$，方程为 $y=2x/5+1$；到 $B$ 更近的点位于其下方。",
+        "有利区域四边形的顶点为 $(6,0),(12,0),(10,5),(6,17/5)$，面积为 $\\frac12(6)(5)+\\frac12(4)(17/5)=109/5$。",
+        "而 $[ABC]=\\frac12(12)(10)=60$，故概率为 $109/300$，从而 $p+q=409$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q4": {
+    "summary": "Find the number of positive integers at most $2017$ whose base-three representation contains no digit $0$.",
+    "summaryZh": "求不超过 $2017$ 且三进制表示中不含数字 $0$ 的正整数个数。",
+    "answer": "222",
+    "answerZh": "222",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/4",
+    "methods": [{
+      "title": "Count admissible ternary digit strings",
+      "titleZh": "计数符合条件的三进制数字串",
+      "topics": [{"en": "Number bases", "zh": "进位制"}, {"en": "Digit counting", "zh": "数字计数"}],
+      "steps": [
+        "A valid ternary numeral uses only digits $1$ and $2$. For lengths $1$ through $6$, all such numerals are below $2017$, contributing $2+4+8+16+32+64=126$.",
+        "Now $2017=2202201_3$. A valid seven-digit numeral is at most this bound precisely when its first two digits are $11$, $12$, or $21$.",
+        "Each allowed prefix leaves five free digits, giving $3\\cdot2^5=96$ seven-digit numerals.",
+        "The total is $126+96=222$."
+      ],
+      "stepsZh": [
+        "符合条件的三进制数只能使用数字 $1,2$。位数为 $1$ 至 $6$ 时全部小于 $2017$，共有 $2+4+8+16+32+64=126$ 个。",
+        "注意 $2017=2202201_3$。七位合法数字串不超过该上界，当且仅当前两位为 $11,12$ 或 $21$。",
+        "每个允许的前缀之后还有五位可自由取 $1,2$，故有 $3\\cdot2^5=96$ 个七位数。",
+        "总数为 $126+96=222$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q5": {
+    "summary": "A set contains four numbers. Its six pairwise sums of distinct elements, in some order, are $189,320,287,234,x,y$. Find the greatest possible value of $x+y$.",
+    "summaryZh": "一个集合含四个数。任取两个不同元素得到的六个两两和（顺序未知）为 $189,320,287,234,x,y$。求 $x+y$ 的最大可能值。",
+    "answer": "791",
+    "answerZh": "791",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/5",
+    "methods": [{
+      "title": "Pair complementary pairwise sums",
+      "titleZh": "将互补的两两和配对",
+      "topics": [{"en": "Pairwise sums", "zh": "两两和"}, {"en": "Optimization", "zh": "最值"}],
+      "steps": [
+        "For four numbers $a,b,c,d$, the six pairwise sums can be paired as $(a+b,c+d)$, $(a+c,b+d)$, and $(a+d,b+c)$; every pair has the same total $s=a+b+c+d$.",
+        "The four known values cannot be paired entirely among themselves with equal pair sums. Therefore $x$ and $y$ belong to different pairs, while two known values form the third pair.",
+        "Because the sum of all six pairwise sums is $3s$, $x+y=3s-(189+320+287+234)=3s-1030$.",
+        "Maximize $s$ by pairing the two largest known values: $s=320+287=607$. Then $x+y=3(607)-1030=791$. This is attainable, for example by the set $\\{68,121,166,252\\}$."
+      ],
+      "stepsZh": [
+        "对四个数 $a,b,c,d$，六个两两和可配成 $(a+b,c+d),(a+c,b+d),(a+d,b+c)$，每一对之和都等于 $s=a+b+c+d$。",
+        "四个已知数不能彼此完全配成三组等和对，因此 $x,y$ 分属不同配对，另有两个已知数互相配对。",
+        "六个两两和的总和为 $3s$，故 $x+y=3s-(189+320+287+234)=3s-1030$。",
+        "要使其最大，应取两个最大已知数配对，即 $s=320+287=607$。于是 $x+y=3(607)-1030=791$。集合 $\\{68,121,166,252\\}$ 可实现该值。"
+      ]
+    }]
+  },
+  "aime-2017ii-q6": {
+    "summary": "Find the sum of all positive integers $n$ for which $\\sqrt{n^2+85n+2017}$ is an integer.",
+    "summaryZh": "求所有使 $\\sqrt{n^2+85n+2017}$ 为整数的正整数 $n$ 之和。",
+    "answer": "195",
+    "answerZh": "195",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/6",
+    "methods": [
+      {
+        "title": "Trap the square between nearby squares",
+        "titleZh": "用相邻平方数夹逼",
+        "topics": [{"en": "Perfect squares", "zh": "完全平方数"}, {"en": "Inequalities", "zh": "不等式"}],
+        "steps": [
+          "For $n>0$, $(n+42)^2<n^2+85n+2017<(n+45)^2$.",
+          "Thus an integral square root must be either $n+43$ or $n+44$.",
+          "Solving $n^2+85n+2017=(n+43)^2$ gives $n=168$; solving the equation with $(n+44)^2$ gives $n=27$.",
+          "Both values check, so their sum is $168+27=195$."
+        ],
+        "stepsZh": [
+          "对 $n>0$，有 $(n+42)^2<n^2+85n+2017<(n+45)^2$。",
+          "因此若平方根为整数，它只能等于 $n+43$ 或 $n+44$。",
+          "解 $n^2+85n+2017=(n+43)^2$ 得 $n=168$；令其等于 $(n+44)^2$ 得 $n=27$。",
+          "两值代入均成立，所以所求和为 $168+27=195$。"
+        ]
+      },
+      {
+        "title": "Factor a difference of squares",
+        "titleZh": "平方差分解",
+        "topics": [{"en": "Diophantine equations", "zh": "丢番图方程"}, {"en": "Factorization", "zh": "因式分解"}],
+        "steps": [
+          "Write $n^2+85n+2017=m^2$ and complete the square after multiplying by $4$: $4m^2=(2n+85)^2+843$.",
+          "Hence $(2m-2n-85)(2m+2n+85)=843=3\\cdot281$.",
+          "The positive factor pairs $(1,843)$ and $(3,281)$ yield $n=168$ and $n=27$, respectively.",
+          "Therefore the required sum is $195$."
+        ],
+        "stepsZh": [
+          "设 $n^2+85n+2017=m^2$，乘以 $4$ 并配方得 $4m^2=(2n+85)^2+843$。",
+          "于是 $(2m-2n-85)(2m+2n+85)=843=3\\cdot281$。",
+          "两个正因数对 $(1,843),(3,281)$ 分别给出 $n=168,27$。",
+          "故所求和为 $195$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017ii-q7": {
+    "summary": "Find the number of integers $k$ in $[-500,500]$ for which $\\log(kx)=2\\log(x+2)$ has exactly one real solution $x$.",
+    "summaryZh": "求区间 $[-500,500]$ 内使方程 $\\log(kx)=2\\log(x+2)$ 恰有一个实数解 $x$ 的整数 $k$ 的个数。",
+    "answer": "501",
+    "answerZh": "501",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/7",
+    "methods": [{
+      "title": "Respect the logarithm domain and analyze the quadratic",
+      "titleZh": "结合对数定义域分析二次方程",
+      "topics": [{"en": "Logarithms", "zh": "对数"}, {"en": "Quadratic equations", "zh": "二次方程"}],
+      "steps": [
+        "The domain requires $kx>0$ and $x>-2$. On this domain the equation is equivalent to $kx=(x+2)^2$, or $x^2+(4-k)x+4=0$.",
+        "If $k<0$, then $-2<x<0$. On this interval $kx$ decreases continuously from $-2k$ to $0$, while $(x+2)^2$ increases from $0$ to $4$, so there is exactly one intersection. All $500$ negative integers work.",
+        "If $k>0$, then $x>0$. The discriminant is $k(k-8)$. Values $0<k<8$ give no real roots, $k>8$ gives two positive roots, and $k=8$ gives the single double root $x=2$. The value $k=0$ is invalid.",
+        "Thus $500+1=501$ integers work."
+      ],
+      "stepsZh": [
+        "定义域要求 $kx>0$ 且 $x>-2$。在此定义域内，原方程等价于 $kx=(x+2)^2$，即 $x^2+(4-k)x+4=0$。",
+        "若 $k<0$，则 $-2<x<0$。在该区间上 $kx$ 从 $-2k$ 连续递减到 $0$，而 $(x+2)^2$ 从 $0$ 递增到 $4$，故恰有一个交点。全部 $500$ 个负整数均成立。",
+        "若 $k>0$，则 $x>0$。判别式为 $k(k-8)$：$0<k<8$ 无实根，$k>8$ 有两个正根，只有 $k=8$ 给出二重根 $x=2$。$k=0$ 时对数无定义。",
+        "因此共有 $500+1=501$ 个整数 $k$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q8": {
+    "summary": "Find the number of positive integers $n<2017$ for which $1+n+\\frac{n^2}{2!}+\\frac{n^3}{3!}+\\frac{n^4}{4!}+\\frac{n^5}{5!}+\\frac{n^6}{6!}$ is an integer.",
+    "summaryZh": "求满足 $n<2017$ 且 $1+n+\\frac{n^2}{2!}+\\frac{n^3}{3!}+\\frac{n^4}{4!}+\\frac{n^5}{5!}+\\frac{n^6}{6!}$ 为整数的正整数 $n$ 的个数。",
+    "answer": "134",
+    "answerZh": "134",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/8",
+    "methods": [{
+      "title": "Clear the factorial denominators",
+      "titleZh": "消去阶乘分母并研究整除性",
+      "topics": [{"en": "Divisibility", "zh": "整除性"}, {"en": "Modular arithmetic", "zh": "模运算"}],
+      "steps": [
+        "The expression is integral exactly when $M=360n^2+120n^3+30n^4+6n^5+n^6$ is divisible by $720$.",
+        "Reducing this condition modulo $6$ first forces $6\\mid n$. Write $n=6k$.",
+        "After substitution, all factors required for divisibility by $720=2^4\\cdot3^2\\cdot5$ are automatic except the factor $5$; it requires $5\\mid k^5(k+1)$. Hence $k\\equiv0$ or $4\\pmod5$.",
+        "Therefore $n$ has the form $30m$ or $30m-6$. For each form $1\\le m\\le67$, and all values are below $2017$, giving $67+67=134$."
+      ],
+      "stepsZh": [
+        "原式为整数，当且仅当 $M=360n^2+120n^3+30n^4+6n^5+n^6$ 能被 $720$ 整除。",
+        "先模 $6$ 考察可知必须有 $6\\mid n$，令 $n=6k$。",
+        "代入后，$720=2^4\\cdot3^2\\cdot5$ 中除因子 $5$ 外的整除条件自动满足；因子 $5$ 要求 $5\\mid k^5(k+1)$，即 $k\\equiv0$ 或 $4\\pmod5$。",
+        "所以 $n$ 形如 $30m$ 或 $30m-6$。两种形式均有 $1\\le m\\le67$，共 $67+67=134$ 个。"
+      ]
+    }]
+  },
+  "aime-2017ii-q9": {
+    "summary": "A deck has one card for each of the $7\\times7$ number-color pairs: numbers $1$ through $7$ and seven colors. Sharon chooses eight cards uniformly at random. Given that all seven colors and all seven numbers occur, the probability that she can discard one card and still retain every color and every number is $p/q$ in lowest terms. Find $p+q$.",
+    "summaryZh": "一副牌含 $49$ 张，每张牌由数字 $1$ 至 $7$ 之一和七种颜色之一标记，且每个“数字—颜色”组合恰出现一次。Sharon 随机选取八张牌。已知所选牌包含全部七种颜色和全部七个数字；若她能弃掉一张后仍保留全部颜色与数字的条件概率为最简分数 $p/q$，求 $p+q$。",
+    "answer": "013",
+    "answerZh": "013",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/9",
+    "methods": [{
+      "title": "Count the two possible incidence patterns",
+      "titleZh": "计数两种可能的关联结构",
+      "topics": [{"en": "Conditional probability", "zh": "条件概率"}, {"en": "Bipartite matchings", "zh": "二分匹配"}],
+      "steps": [
+        "With eight cards covering seven numbers and seven colors, exactly one number and one color are repeated. A card can be discarded exactly when the card at their intersection is selected.",
+        "For discardable selections, first choose a perfect matching between all numbers and colors in $7!$ ways, then choose the extra card in $42$ ways: $7!\\cdot42$.",
+        "For nondiscardable selections, choose the repeated number and its two colors in $7\\binom72$ ways; choose the repeated color from the remaining five and its two numbers in $5\\binom62$ ways; match the remaining four numbers and colors in $4!$ ways. This gives $7\\binom72\\cdot5\\binom62\\cdot4!$.",
+        "Thus the conditional probability is $\\frac{7!\\cdot42}{7!\\cdot42+7\\binom72\\cdot5\\binom62\\cdot4!}=\\frac49$. Hence $p+q=13$, recorded as $013$."
+      ],
+      "stepsZh": [
+        "八张牌覆盖七个数字和七种颜色，因此恰有一个数字重复、一个颜色重复。能弃牌当且仅当这两个重复标记交叉处的那张牌被选中。",
+        "对可弃牌情形，先在七个数字与七种颜色间选一个完美匹配，共 $7!$ 种，再从匹配外选一张额外牌，共 $42$ 种，得到 $7!\\cdot42$。",
+        "对不可弃牌情形，选重复数字及其两种颜色有 $7\\binom72$ 种；从剩余五种颜色中选重复颜色并选其两个数字有 $5\\binom62$ 种；其余四个数字与颜色再作匹配有 $4!$ 种。因此共有 $7\\binom72\\cdot5\\binom62\\cdot4!$ 种。",
+        "条件概率为 $\\frac{7!\\cdot42}{7!\\cdot42+7\\binom72\\cdot5\\binom62\\cdot4!}=\\frac49$，故 $p+q=13$，按 AIME 三位格式记为 $013$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q10": {
+    "summary": "Rectangle $ABCD$ has $AB=84$ and $AD=42$. Let $M$ be the midpoint of $AD$, let $N$ be the trisection point of $AB$ nearer $A$, and let $O=CM\\cap DN$. A point $P$ on the boundary of quadrilateral $BCON$ is chosen so that $BP$ bisects its area. Find $[CDP]$.",
+    "summaryZh": "矩形 $ABCD$ 满足 $AB=84,AD=42$。$M$ 为 $AD$ 的中点，$N$ 为 $AB$ 上靠近 $A$ 的三等分点，$O=CM\\cap DN$。在四边形 $BCON$ 的边界上取点 $P$，使线段 $BP$ 平分该四边形的面积。求三角形 $CDP$ 的面积。",
+    "answer": "546",
+    "answerZh": "546",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/10",
+    "methods": [{
+      "title": "Coordinate geometry and area",
+      "titleZh": "坐标几何与面积",
+      "topics": [{"en": "Coordinate geometry", "zh": "坐标几何"}, {"en": "Shoelace formula", "zh": "鞋带公式"}],
+      "steps": [
+        "Set $A=(0,0)$, $B=(84,0)$, $C=(84,42)$, $D=(0,42)$, $M=(0,21)$, and $N=(28,0)$.",
+        "The lines $CM$ and $DN$ are $y=x/4+21$ and $y=-3x/2+42$, so $O=(12,24)$.",
+        "The shoelace formula gives $[BCON]=2184$, so each half has area $1092$. Since $[BCO]=1512>1092$, point $P$ lies on $CO$.",
+        "Using base $BC=42$, the condition $[BCP]=1092$ puts $P$ at horizontal distance $52$ from $BC$, hence $x_P=32$. The line $CO$ then gives $P=(32,29)$.",
+        "Triangle $CDP$ has base $CD=84$ and height $42-29=13$, so $[CDP]=\\frac12(84)(13)=546$."
+      ],
+      "stepsZh": [
+        "建立坐标：$A=(0,0),B=(84,0),C=(84,42),D=(0,42),M=(0,21),N=(28,0)$。",
+        "直线 $CM,DN$ 的方程分别为 $y=x/4+21$ 与 $y=-3x/2+42$，故 $O=(12,24)$。",
+        "由鞋带公式得 $[BCON]=2184$，每一半面积为 $1092$。由于 $[BCO]=1512>1092$，点 $P$ 位于 $CO$ 上。",
+        "以 $BC=42$ 为底，由 $[BCP]=1092$ 得 $P$ 到直线 $BC$ 的水平距离为 $52$，所以 $x_P=32$；代入直线 $CO$ 得 $P=(32,29)$。",
+        "三角形 $CDP$ 的底为 $84$，高为 $42-29=13$，故面积为 $\\frac12(84)(13)=546$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q11": {
+    "summary": "Five towns are joined by exactly one road between every pair. In how many ways can all ten roads be made one-way so that every town is reachable from every other town by a directed route?",
+    "summaryZh": "五个城镇中每一对城镇之间恰有一条道路。把全部十条道路改成单行道，要求任意城镇都能沿有向路线到达任意另一城镇，问共有多少种定向方式。",
+    "answer": "544",
+    "answerZh": "544",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/11",
+    "methods": [{
+      "title": "Exclude sources and sinks",
+      "titleZh": "排除纯源点与纯汇点",
+      "topics": [{"en": "Tournament graphs", "zh": "竞赛图"}, {"en": "Inclusion-exclusion", "zh": "容斥原理"}],
+      "steps": [
+        "A tournament on five vertices is strongly connected exactly when no vertex has all four edges directed outward or all four directed inward. For this order, if every vertex has an in-edge and an out-edge but $B$ were unreachable from $A$, the reachable and co-reachable sets would force a two-vertex closed set, whose sole internal edge would have to point both ways, a contradiction.",
+        "There are $2^{10}=1024$ orientations in all.",
+        "Choose an all-outward vertex and orient the six remaining edges freely: $5\\cdot2^6=320$. The all-inward count is also $320$.",
+        "Orientations with both types were counted twice: choose the source and sink in $5\\cdot4$ ways and orient the three edges among the remaining towns, giving $5\\cdot4\\cdot2^3=160$.",
+        "Therefore the valid count is $1024-(320+320-160)=544$."
+      ],
+      "stepsZh": [
+        "五个顶点的竞赛图强连通，当且仅当不存在四条边全向外或全向内的顶点。若每个点均有入边和出边而仍不能从 $A$ 到 $B$，则可达集与反向可达集会迫使出现一个仅含两点的封闭集合，其唯一内部边必须同时指向两边，矛盾。",
+        "十条边共有 $2^{10}=1024$ 种定向。",
+        "指定一个全出顶点并任意定向其余六条边，有 $5\\cdot2^6=320$ 种；全入顶点同样有 $320$ 种。",
+        "同时含全出与全入顶点的情形被重复计数：依次选择二者有 $5\\cdot4$ 种，其余三点间的三条边任意定向，得到 $5\\cdot4\\cdot2^3=160$ 种。",
+        "故有效定向数为 $1024-(320+320-160)=544$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q12": {
+    "summary": "Circle $C_0$ has radius $1$ and $A_0$ lies on it. For $n\\ge1$, circle $C_n$ has radius $r^n$ and is internally tangent to $C_{n-1}$ at $A_{n-1}$; on $C_n$, the point $A_n$ is obtained by moving $90^\\circ$ counterclockwise from the radius direction to $A_{n-1}$. The nested circles have a unique common interior point $B$. When $r=11/60$, the distance from the center of $C_0$ to $B$ is $m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "圆 $C_0$ 半径为 $1$，点 $A_0$ 在其上。对 $n\\ge1$，圆 $C_n$ 的半径为 $r^n$，并在 $A_{n-1}$ 处与 $C_{n-1}$ 内切；在 $C_n$ 上，从指向 $A_{n-1}$ 的半径方向逆时针转 $90^\\circ$ 得到点 $A_n$。这些嵌套圆有唯一公共内点 $B$。当 $r=11/60$ 时，$C_0$ 圆心到 $B$ 的距离为最简分数 $m/n$，求 $m+n$。",
+    "answer": "110",
+    "answerZh": "110",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/12",
+    "methods": [{
+      "title": "Sum the center displacements in the complex plane",
+      "titleZh": "在复平面上求圆心位移的几何级数",
+      "topics": [{"en": "Complex numbers", "zh": "复数"}, {"en": "Geometric series", "zh": "几何级数"}],
+      "steps": [
+        "Place the center of $C_0$ at $0$ in the complex plane and set $A_0=1$. Let $O_n$ be the center of $C_n$.",
+        "The construction gives $A_n=O_n+r^ni^n$ and $O_{n+1}=A_n-r^{n+1}i^n$. Therefore $O_{n+1}-O_n=(1-r)(ir)^n$.",
+        "The radii tend to zero, so the common point is the limit of the centers: $B=(1-r)\\sum_{n=0}^{\\infty}(ir)^n=(1-r)/(1-ir)$.",
+        "Its distance from the origin is $(1-r)/\\sqrt{1+r^2}$. For $r=11/60$, this is $\\frac{49/60}{61/60}=49/61$.",
+        "Thus $m+n=49+61=110$."
+      ],
+      "stepsZh": [
+        "在复平面中令 $C_0$ 圆心为 $0$，取 $A_0=1$，并记 $C_n$ 的圆心为 $O_n$。",
+        "由构造有 $A_n=O_n+r^ni^n$，且 $O_{n+1}=A_n-r^{n+1}i^n$，因此 $O_{n+1}-O_n=(1-r)(ir)^n$。",
+        "圆半径趋于零，公共点就是圆心序列的极限：$B=(1-r)\\sum_{n=0}^{\\infty}(ir)^n=(1-r)/(1-ir)$。",
+        "它到原点的距离为 $(1-r)/\\sqrt{1+r^2}$。代入 $r=11/60$ 得 $\\frac{49/60}{61/60}=49/61$。",
+        "所以 $m+n=49+61=110$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q13": {
+    "summary": "For $n\\ge3$, let $f(n)$ be the number of three-element subsets of the vertices of a regular $n$-gon that form an isosceles triangle, including equilateral triangles. Find the sum of all $n$ for which $f(n+1)=f(n)+78$.",
+    "summaryZh": "对每个 $n\\ge3$，令 $f(n)$ 为正 $n$ 边形顶点的三元子集中能够组成等腰三角形（包括等边三角形）的个数。求所有满足 $f(n+1)=f(n)+78$ 的 $n$ 之和。",
+    "answer": "245",
+    "answerZh": "245",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/13",
+    "methods": [{
+      "title": "Count by the apex and split modulo six",
+      "titleZh": "按顶角顶点计数并模六分类",
+      "topics": [{"en": "Regular polygons", "zh": "正多边形"}, {"en": "Casework modulo 6", "zh": "模六分类"}],
+      "steps": [
+        "For each chosen apex, symmetry about the radius through it gives $\\lfloor(n-1)/2\\rfloor$ pairs of base vertices.",
+        "This counts every non-equilateral isosceles triangle once and every equilateral triangle three times. Hence $f(n)=n\\lfloor(n-1)/2\\rfloor$, with an additional subtraction of $2n/3$ when $3\\mid n$.",
+        "Writing $n=6k+j$, the difference $f(n+1)-f(n)$ for $j=0,1,2,3,4,5$ is respectively $13k,3k,5k+1,7k+3,9k+6,-(k+2)$.",
+        "Equating these to $78$ gives $(j,k,n)=(0,6,36),(1,26,157),(4,8,52)$; the other cases have no integral solution.",
+        "Thus the required sum is $36+157+52=245$."
+      ],
+      "stepsZh": [
+        "固定等腰三角形的顶角顶点，关于穿过该点的半径作对称，可得到 $\\lfloor(n-1)/2\\rfloor$ 对底边顶点。",
+        "非等边的等腰三角形恰计一次，而等边三角形会计三次。因此 $f(n)=n\\lfloor(n-1)/2\\rfloor$；当 $3\\mid n$ 时还需减去 $2n/3$。",
+        "写成 $n=6k+j$，当 $j=0,1,2,3,4,5$ 时，$f(n+1)-f(n)$ 依次为 $13k,3k,5k+1,7k+3,9k+6,-(k+2)$。",
+        "令其等于 $78$，得到 $(j,k,n)=(0,6,36),(1,26,157),(4,8,52)$；其余三类无整数解。",
+        "故所求和为 $36+157+52=245$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q14": {
+    "summary": "The $10\\times10\\times10$ lattice consists of all points $(i,j,k)$ with integers $1\\le i,j,k\\le10$. Find the number of distinct lines containing exactly eight of these lattice points.",
+    "summaryZh": "$10\\times10\\times10$ 点阵由所有满足 $1\\le i,j,k\\le10$ 的整数坐标点 $(i,j,k)$ 构成。求恰好经过其中八个点的不同直线条数。",
+    "answer": "168",
+    "answerZh": "168",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/14",
+    "methods": [{
+      "title": "Classify primitive direction vectors",
+      "titleZh": "按本原方向向量分类",
+      "topics": [{"en": "Lattice geometry", "zh": "格点几何"}, {"en": "Three-dimensional counting", "zh": "三维计数"}],
+      "steps": [
+        "For a primitive direction vector, any nonzero component of absolute value at least $2$ allows at most five lattice points, so every component is $0$ or $\\pm1$. Axis-parallel lines contain ten points and do not qualify.",
+        "If exactly one component is zero, the line lies in one of $3\\cdot10=30$ face-parallel $10\\times10$ lattice planes. Each plane has four slope-$\\pm1$ diagonals displaced by two units that contain exactly eight points, contributing $30\\cdot4=120$ lines.",
+        "If no component is zero, there are four space-diagonal directions $(1,\\pm1,\\pm1)$ up to sign. For direction $(1,1,1)$, normalize a starting triple $(d,e,f)$ so its minimum is $1$. Exactly eight points means its maximum is $3$.",
+        "Triples in $\\{1,2,3\\}^3$ using both $1$ and $3$ number $27-8-8+1=12$. Thus the space-diagonal case contributes $4\\cdot12=48$.",
+        "The total is $120+48=168$."
+      ],
+      "stepsZh": [
+        "取直线的本原方向向量。若某个非零分量绝对值至少为 $2$，则直线上至多有五个点，所以各分量只能为 $0$ 或 $\\pm1$。平行坐标轴的直线含十个点，不合要求。",
+        "若恰有一个分量为零，直线位于 $3\\cdot10=30$ 个平行于立方体面的 $10\\times10$ 点阵平面之一。每个平面有四条偏离主对角线两单位的斜率 $\\pm1$ 直线恰含八点，共 $30\\cdot4=120$ 条。",
+        "若无零分量，忽略整体反向后有四种空间对角方向 $(1,\\pm1,\\pm1)$。对方向 $(1,1,1)$，把起点三元组 $(d,e,f)$ 规范为最小值 $1$；恰含八点等价于最大值为 $3$。",
+        "$\\{1,2,3\\}^3$ 中同时出现 $1,3$ 的三元组有 $27-8-8+1=12$ 个，故空间对角情形有 $4\\cdot12=48$ 条。",
+        "总数为 $120+48=168$。"
+      ]
+    }]
+  },
+  "aime-2017ii-q15": {
+    "summary": "Tetrahedron $ABCD$ has opposite edges $AD=BC=28$, $AC=BD=44$, and $AB=CD=52$. For any point $X$ in space, define $f(X)=AX+BX+CX+DX$. If the minimum of $f$ is $m\\sqrt n$, where $n$ is squarefree, find $m+n$.",
+    "summaryZh": "四面体 $ABCD$ 的三对对边满足 $AD=BC=28$、$AC=BD=44$、$AB=CD=52$。对空间中任意点 $X$，定义 $f(X)=AX+BX+CX+DX$。若 $f$ 的最小值为 $m\\sqrt n$，其中 $n$ 无平方因子，求 $m+n$。",
+    "answer": "682",
+    "answerZh": "682",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017II/problem/15",
+    "methods": [{
+      "title": "Use the half-turn symmetry and unfold",
+      "titleZh": "利用半周旋转对称与展开",
+      "topics": [{"en": "Three-dimensional symmetry", "zh": "三维对称"}, {"en": "Triangle inequality", "zh": "三角不等式"}, {"en": "Median formula", "zh": "中线公式"}],
+      "steps": [
+        "Let $M,N$ be the midpoints of $AB,CD$. Congruence of the appropriate faces shows that line $MN$ is the common perpendicular-bisector axis of both opposite edges; a half-turn about it swaps $A$ with $B$ and $C$ with $D$.",
+        "For any $X$, let $X'$ be its half-turn image and let $Q$ be the midpoint of $XX'$ on $MN$. Then $BX=AX'$ and $CX=DX'$, so $f(X)=(AX+AX')+(DX+DX')\\ge2AQ+2DQ=f(Q)$. It suffices to minimize on $MN$.",
+        "Rotate $D$ about $MN$ into the plane containing $A$ and $MN$, on the opposite side of the axis, obtaining $D'$. For $Q\\in MN$, $AQ+DQ=AQ+D'Q\\ge AD'$, with equality when $Q$ lies on $AD'$.",
+        "The median formula in triangle $ADB$ gives $4MD^2=2(28^2)+2(44^2)-52^2$, so $MD^2=684$. Since $ND=26$, $MN^2=684-26^2=8$.",
+        "Now $AM=ND'=26$ and both are perpendicular to $MN$, so $AD'^2=(26+26)^2+8=2712=4\\cdot678$. Therefore $\\min f=2AD'=4\\sqrt{678}$.",
+        "Because $678=2\\cdot3\\cdot113$ is squarefree, $m+n=4+678=682$."
+      ],
+      "stepsZh": [
+        "令 $M,N$ 分别为 $AB,CD$ 的中点。由相应侧面三角形全等可知，直线 $MN$ 同时是两条对边的公共垂直平分轴；绕该轴旋转 $180^\\circ$ 会交换 $A,B$ 以及 $C,D$。",
+        "对任意 $X$，设 $X'$ 为其半周旋转像，$Q$ 为 $XX'$ 的中点，则 $Q\\in MN$，且 $BX=AX',CX=DX'$。因此 $f(X)=(AX+AX')+(DX+DX')\\ge2AQ+2DQ=f(Q)$，只需在 $MN$ 上求最小值。",
+        "把 $D$ 绕 $MN$ 旋入包含 $A$ 与 $MN$ 的平面，并置于轴的另一侧，得到 $D'$。对 $Q\\in MN$，有 $AQ+DQ=AQ+D'Q\\ge AD'$，当 $Q$ 位于 $AD'$ 上时取等号。",
+        "在三角形 $ADB$ 中用中线公式：$4MD^2=2(28^2)+2(44^2)-52^2$，故 $MD^2=684$。又 $ND=26$，所以 $MN^2=684-26^2=8$。",
+        "由于 $AM=ND'=26$ 且二者均垂直于 $MN$，故 $AD'^2=(26+26)^2+8=2712=4\\cdot678$，从而 $\\min f=2AD'=4\\sqrt{678}$。",
+        "$678=2\\cdot3\\cdot113$ 无平方因子，所以 $m+n=4+678=682$。"
+      ]
+    }]
+  }
+}
