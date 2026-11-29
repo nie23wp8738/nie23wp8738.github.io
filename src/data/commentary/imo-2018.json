@@ -1,0 +1,192 @@
+{
+  "imo-2018-q1": {
+    "summary": "Let $\\Gamma$ be the circumcircle of an acute triangle $ABC$. Points $D\\in AB$ and $E\\in AC$ satisfy $AD=AE$. The perpendicular bisectors of $BD$ and $CE$ meet the minor arcs $AB$ and $AC$ of $\\Gamma$ at $F$ and $G$, respectively. Prove that $DE$ and $FG$ are parallel (or coincide).",
+    "summaryZh": "设 $\\Gamma$ 为锐角三角形 $ABC$ 的外接圆。点 $D\\in AB$、$E\\in AC$ 满足 $AD=AE$。线段 $BD$、$CE$ 的垂直平分线分别交 $\\Gamma$ 的劣弧 $AB$、$AC$ 于 $F$、$G$。证明直线 $DE$ 与 $FG$ 平行（或重合）。",
+    "answer": "$DE\\parallel FG$ (with coincidence allowed).",
+    "answerZh": "$DE\\parallel FG$（允许两直线重合）。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2018/2018_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Coordinates along the angle bisector",
+        "titleZh": "沿角平分线建立坐标系",
+        "topics": [
+          { "en": "Coordinate geometry", "zh": "解析几何" },
+          { "en": "Perpendicular bisectors", "zh": "垂直平分线" },
+          { "en": "Circle chords and arcs", "zh": "圆的弦与弧" }
+        ],
+        "steps": [
+          "Let $O$ and $R$ be the circumcentre and circumradius, put $t=AD=AE$, and set $\\theta=\\tfrac12\\angle BAC$. Choose the $x$-axis through $O$ parallel to the internal angle bisector at $A$. Unit vectors along $AB$ and $AC$ may then be written as $$u=(\\cos\\theta,\\sin\\theta),\\qquad v=(\\cos\\theta,-\\sin\\theta).$$",
+          "Because $D=A+tu$ and $E=A+tv$, $$D-E=t(u-v)=(0,2t\\sin\\theta).$$ Thus $DE$ is vertical. It remains to prove that $F$ and $G$ have the same $x$-coordinate.",
+          "Let $M$ be the midpoint of $AB$ and $P$ the midpoint of $BD$. Since $OM\\perp AB$, $M\\cdot u=0$, while $P=M+\\tfrac t2u$. The perpendicular bisector of $BD$ passes through $P$ perpendicular to $u$, so every point on it, in particular $F$, satisfies $$F\\cdot u=P\\cdot u=\\frac t2.$$ Similarly, $$G\\cdot v=\\frac t2.$$",
+          "Take outward unit normals $$n=(-\\sin\\theta,\\cos\\theta),\\qquad m=(-\\sin\\theta,-\\cos\\theta)$$ to $AB$ and $AC$. Since the triangle is acute, $O$ is inside it; the specified minor arcs lie on the sides of the chords opposite $O$. Hence the required intersections have positive normal components. With $|F|=|G|=R$, this selects $$F=\\frac t2u+hn,\\qquad G=\\frac t2v+hm,\\qquad h=\\sqrt{R^2-\\frac{t^2}{4}}.$$",
+          "Expanding gives $$F=\\left(\\frac t2\\cos\\theta-h\\sin\\theta,\\frac t2\\sin\\theta+h\\cos\\theta\\right),$$ $$G=\\left(\\frac t2\\cos\\theta-h\\sin\\theta,-\\frac t2\\sin\\theta-h\\cos\\theta\\right).$$ Their $x$-coordinates are equal, so $FG$ is vertical as well. Therefore $FG\\parallel DE$; the same calculation includes the coincident limiting case."
+        ],
+        "stepsZh": [
+          "设外心、外接圆半径分别为 $O,R$，并记 $t=AD=AE$、$\\theta=\\tfrac12\\angle BAC$。以 $O$ 为原点，并令 $x$ 轴平行于 $A$ 点内角平分线。沿 $AB,AC$ 的单位向量可写为 $$u=(\\cos\\theta,\\sin\\theta),\\qquad v=(\\cos\\theta,-\\sin\\theta)$$。",
+          "由 $D=A+tu$、$E=A+tv$，有 $$D-E=t(u-v)=(0,2t\\sin\\theta)$$，所以 $DE$ 是竖直直线。只需证明 $F,G$ 的横坐标相同。",
+          "设 $M$ 为 $AB$ 中点，$P$ 为 $BD$ 中点。因为 $OM\\perp AB$，所以 $M\\cdot u=0$；又有 $P=M+\\tfrac t2u$。$BD$ 的垂直平分线过 $P$ 且垂直于 $u$，故其上的点 $F$ 满足 $$F\\cdot u=P\\cdot u=\\frac t2$$。同理，$$G\\cdot v=\\frac t2$$。",
+          "取 $AB,AC$ 的外向单位法向量 $$n=(-\\sin\\theta,\\cos\\theta),\\qquad m=(-\\sin\\theta,-\\cos\\theta)$$。锐角条件保证 $O$ 在三角形内部，而指定的劣弧位于相应弦关于 $O$ 的另一侧，因此所选交点的法向分量为正。结合 $|F|=|G|=R$，得到 $$F=\\frac t2u+hn,\\qquad G=\\frac t2v+hm,\\qquad h=\\sqrt{R^2-\\frac{t^2}{4}}$$。",
+          "展开可得 $$F=\\left(\\frac t2\\cos\\theta-h\\sin\\theta,\\frac t2\\sin\\theta+h\\cos\\theta\\right),$$ $$G=\\left(\\frac t2\\cos\\theta-h\\sin\\theta,-\\frac t2\\sin\\theta-h\\cos\\theta\\right)$$。两点横坐标相同，故 $FG$ 也竖直，从而 $FG\\parallel DE$；极限情形同样包含在该计算中。"
+        ]
+      }
+    ]
+  },
+  "imo-2018-q2": {
+    "summary": "Determine all integers $n\\ge3$ for which there are real numbers $a_1,\\ldots,a_n$, with indices read modulo $n$, satisfying $$a_i a_{i+1}+1=a_{i+2}\\qquad(i=1,\\ldots,n).$$",
+    "summaryZh": "求所有整数 $n\\ge3$，使得存在实数 $a_1,\\ldots,a_n$（下标按模 $n$ 理解），满足 $$a_i a_{i+1}+1=a_{i+2}\\qquad(i=1,\\ldots,n)$$。",
+    "answer": "Exactly the positive multiples of $3$ with $n\\ge3$.",
+    "answerZh": "恰为所有不小于 $3$ 的正整数倍 $n=3k$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2018/2018_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Cyclic sum forces period three",
+        "titleZh": "循环求和迫使三周期",
+        "topics": [
+          { "en": "Recurrence relations", "zh": "递推关系" },
+          { "en": "Cyclic sums", "zh": "循环和" },
+          { "en": "Equality in sums of squares", "zh": "平方和取等" }
+        ],
+        "steps": [
+          "Using the recurrence twice, compute the same product in two ways: $$a_i a_{i+1}a_{i+2}=(a_{i+2}-1)a_{i+2}=a_{i+2}^2-a_{i+2},$$ while $$a_i a_{i+1}a_{i+2}=a_i(a_{i+3}-1)=a_i a_{i+3}-a_i.$$",
+          "Equating these expressions and summing over all cyclic indices cancels the linear terms and gives $$\\sum_i a_i^2=\\sum_i a_i a_{i+3}.$$ Consequently, $$\\sum_i(a_i-a_{i+3})^2=2\\sum_i a_i^2-2\\sum_i a_i a_{i+3}=0.$$",
+          "Every summand is nonnegative, so $a_i=a_{i+3}$ for every $i$. If $3\\nmid n$, then stepping by $3$ visits every residue class modulo $n$, forcing all $a_i$ to equal one real number $x$. The recurrence would then give $x^2+1=x$, which has no real root. Hence $3\\mid n$.",
+          "Conversely, when $3\\mid n$, repeat the block $(-1,-1,2)$. Its successive checks are $(-1)(-1)+1=2$, $(-1)(2)+1=-1$, and $2(-1)+1=-1$. Thus the recurrence closes cyclically, proving that every multiple of $3$ works."
+        ],
+        "stepsZh": [
+          "把同一个乘积用递推式写成两种形式：$$a_i a_{i+1}a_{i+2}=(a_{i+2}-1)a_{i+2}=a_{i+2}^2-a_{i+2},$$ 同时 $$a_i a_{i+1}a_{i+2}=a_i(a_{i+3}-1)=a_i a_{i+3}-a_i$$。",
+          "令两式相等并对全部循环下标求和，线性项相消，得到 $$\\sum_i a_i^2=\\sum_i a_i a_{i+3}$$。因此 $$\\sum_i(a_i-a_{i+3})^2=2\\sum_i a_i^2-2\\sum_i a_i a_{i+3}=0$$。",
+          "每个平方项都非负，所以对所有 $i$ 都有 $a_i=a_{i+3}$。若 $3\\nmid n$，则不断把下标加 $3$ 会遍历模 $n$ 的所有剩余类，故所有 $a_i$ 都等于某个实数 $x$。递推式变成 $x^2+1=x$，但该方程没有实根。因此必须有 $3\\mid n$。",
+          "反之，若 $3\\mid n$，循环重复三元组 $(-1,-1,2)$。依次有 $(-1)(-1)+1=2$、$(-1)(2)+1=-1$、$2(-1)+1=-1$，所以递推式在循环意义下成立。故所有 $3$ 的正整数倍都可行。"
+        ]
+      }
+    ]
+  },
+  "imo-2018-q3": {
+    "summary": "In an anti-Pascal triangle, every entry outside the bottom row is the absolute difference of the two entries immediately below it. The four-row example is $$\\begin{array}{ccccccc}&&&4&&&\\\\&&2&&6&&\\\\&5&&7&&1&\\\\8&&3&&10&&9\\end{array}$$ and uses each integer from $1$ to $10$. Decide whether an anti-Pascal triangle with $2018$ rows can use every integer from $1$ to $1+2+\\cdots+2018$ exactly once.",
+    "summaryZh": "反帕斯卡三角形中，除最底行外，每个数都等于它正下方两个数之差的绝对值。四行示例如下：$$\\begin{array}{ccccccc}&&&4&&&\\\\&&2&&6&&\\\\&5&&7&&1&\\\\8&&3&&10&&9\\end{array}$$ 它恰好使用 $1$ 至 $10$。问：是否存在一个 $2018$ 行的反帕斯卡三角形，恰好使用 $1$ 至 $1+2+\\cdots+2018$ 的每个整数一次？",
+    "answer": "No, such a triangle does not exist.",
+    "answerZh": "不存在这样的三角形。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2018/2018_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Descending sum paths and a large disjoint subtriangle",
+        "titleZh": "下降求和路径与不相交大子三角形",
+        "topics": [
+          { "en": "Extremal combinatorics", "zh": "极值组合" },
+          { "en": "Triangular arrays", "zh": "三角数阵" },
+          { "en": "Lower bounds", "zh": "下界估计" }
+        ],
+        "steps": [
+          "Assume more generally that such a triangle $T$ has $n$ rows and contains $1,2,\\ldots,N$, where $N=n(n+1)/2$. Start at the top entry $a_1$. Of the two entries below it, call the smaller additional entry $a_2$ and the larger one $b_2=a_1+a_2$. Continue downward from $b_2$: at each stage call the other child $a_k$ and the larger child $b_k=b_{k-1}+a_k$. At the bottom, $$b_n=a_1+a_2+\\cdots+a_n.$$",
+          "The $a_1,\\ldots,a_n$ are distinct positive entries of $T$. Hence their sum is at least $1+2+\\cdots+n=N$. But $b_n$ is itself an entry of $T$, so $b_n\\le N$. Equality must hold throughout: $b_n=N$ and $\\{a_1,\\ldots,a_n\\}=\\{1,2,\\ldots,n\\}$.",
+          "The descending path separates two equilateral subtriangles whose bottom rows lie to the left and right of its final adjacent pair. Their side lengths total at least $n-2$, so one of them, call it $T'$, has side length $$\\ell\\ge\\left\\lceil\\frac{n-2}{2}\\right\\rceil.$$ The $n$ entries $a_k$ lie on or immediately beside the original path and therefore outside $T'$.",
+          "Apply the same descending construction inside $T'$. It produces distinct entries $a'_1,\\ldots,a'_\\ell$ and a final entry $b'_\\ell=a'_1+\\cdots+a'_\\ell$. Since every number $1,\\ldots,n$ already occurs among the $a_k$ outside $T'$, all the $a'_j$ exceed $n$. Thus $$b'_\\ell\\ge(n+1)+(n+2)+\\cdots+(n+\\ell)=\\frac{\\ell(2n+\\ell+1)}2.$$",
+          "For $n=2018$, $\\ell\\ge1008$, so $$b'_\\ell\\ge\\frac{1008(4036+1008+1)}2=2{,}542{,}680.$$ Yet the largest allowed entry is $$N=\\frac{2018\\cdot2019}{2}=2{,}037{,}171,$$ a contradiction. Hence the requested $2018$-row triangle cannot exist."
+        ],
+        "stepsZh": [
+          "更一般地，假设这样的三角形 $T$ 有 $n$ 行，并包含 $1,2,\\ldots,N$，其中 $N=n(n+1)/2$。从顶端数 $a_1$ 出发。它下方两数中，把作为差值增量的较小者记为 $a_2$，较大者记为 $b_2=a_1+a_2$。此后沿较大者向下：在第 $k$ 步把另一个子节点记为 $a_k$，较大子节点记为 $b_k=b_{k-1}+a_k$。到最底行时，$$b_n=a_1+a_2+\\cdots+a_n$$。",
+          "$a_1,\\ldots,a_n$ 是 $T$ 中互不相同的正整数，因此它们的和至少为 $1+2+\\cdots+n=N$。另一方面，$b_n$ 本身也是 $T$ 的一个数，所以 $b_n\\le N$。故所有不等式都取等：$b_n=N$，且 $\\{a_1,\\ldots,a_n\\}=\\{1,2,\\ldots,n\\}$。",
+          "这条下降路径的末端相邻点左右形成两个等边子三角形；它们的边长之和至少为 $n-2$，故其中至少一个（记为 $T'$）的边长满足 $$\\ell\\ge\\left\\lceil\\frac{n-2}{2}\\right\\rceil$$。上述 $n$ 个数 $a_k$ 位于原路径上或紧邻原路径，因而均在 $T'$ 外。",
+          "在 $T'$ 内重复同样的下降构造，可得到互不相同的 $a'_1,\\ldots,a'_\\ell$ 以及末端数 $b'_\\ell=a'_1+\\cdots+a'_\\ell$。由于 $1,\\ldots,n$ 已全部作为 $a_k$ 出现在 $T'$ 外，所以每个 $a'_j$ 都大于 $n$。因此 $$b'_\\ell\\ge(n+1)+(n+2)+\\cdots+(n+\\ell)=\\frac{\\ell(2n+\\ell+1)}2$$。",
+          "当 $n=2018$ 时，$\\ell\\ge1008$，于是 $$b'_\\ell\\ge\\frac{1008(4036+1008+1)}2=2{,}542{,}680$$。但允许的最大数仅为 $$N=\\frac{2018\\cdot2019}{2}=2{,}037{,}171$$，矛盾。因此所求 $2018$ 行三角形不存在。"
+        ]
+      }
+    ]
+  },
+  "imo-2018-q4": {
+    "summary": "The sites are the $400$ lattice points $(x,y)$ with $1\\le x,y\\le20$. Amy and Ben alternately occupy empty sites, Amy first. Amy's red stones must never contain a pair at distance $\\sqrt5$; Ben's blue stones have no distance restriction. Play ends when a player cannot move. Find the greatest $K$ such that Amy can guarantee placing at least $K$ red stones.",
+    "summaryZh": "位置是满足 $1\\le x,y\\le20$ 的 $400$ 个格点 $(x,y)$。甲、乙轮流占据空位置，甲先手；甲放置的任意两枚红石之间距离不得为 $\\sqrt5$，乙的蓝石没有距离限制。当有人无法行动时游戏结束。求甲无论面对何种策略都能保证放置的红石数最大下界 $K$。",
+    "answer": "$K=100$.",
+    "answerZh": "$K=100$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2018/2018_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Checkerboard lower bound and knight-cycle pairing",
+        "titleZh": "棋盘染色下界与马步四环配对",
+        "topics": [
+          { "en": "Strategy stealing", "zh": "策略保证" },
+          { "en": "Graph colouring", "zh": "图染色" },
+          { "en": "Pairing strategy", "zh": "配对策略" }
+        ],
+        "steps": [
+          "A distance of $\\sqrt5$ corresponds to a chess-knight displacement $(\\pm1,\\pm2)$ or $(\\pm2,\\pm1)$, which changes the parity of $x+y$. Colour the board as a checkerboard. No two sites of the same colour are at the forbidden distance.",
+          "Amy fixes one colour class, containing $200$ sites, and always plays at an unoccupied site of that colour. Before her $100$th move, at most $99$ red and $99$ blue stones have been placed, so not all $200$ chosen sites can be occupied. Hence she can guarantee at least $100$ red stones.",
+          "For the matching upper bound, split the $20\\times20$ board into twenty-five disjoint $4\\times4$ blocks. In each block label the sites by $$\\begin{array}{cccc}1&2&3&4\\\\3&4&1&2\\\\2&1&4&3\\\\4&3&2&1\\end{array}.$$ For each label, its four sites form a cycle whose consecutive edges are knight moves, hence have length $\\sqrt5$.",
+          "Ben treats each such four-cycle independently. When Amy first plays in a cycle, Ben occupies the opposite vertex of that cycle. This vertex is free because Ben never enters a cycle before Amy does. The two remaining vertices are each a knight move from Amy's red stone, so Amy can never use them. Thus Amy places at most one red stone in each cycle.",
+          "Every $4\\times4$ block contains four cycles, and there are $25$ blocks, giving $25\\cdot4=100$ cycles. Ben can therefore hold Amy to at most $100$ stones. Together with Amy's lower-bound strategy, this proves $K=100$."
+        ],
+        "stepsZh": [
+          "距离 $\\sqrt5$ 恰好对应国际象棋中的马步位移 $(\\pm1,\\pm2)$ 或 $(\\pm2,\\pm1)$，它会改变 $x+y$ 的奇偶性。把棋盘黑白染色，则同色两点之间绝不会相距 $\\sqrt5$。",
+          "甲固定一个含 $200$ 个位置的颜色类，并始终在其中尚未占据的位置落子。在甲第 $100$ 次行动之前，至多已有 $99$ 枚红石和 $99$ 枚蓝石，所以这 $200$ 个位置不可能全部被占。故甲能保证至少放置 $100$ 枚红石。",
+          "为给出上界，把 $20\\times20$ 棋盘分成二十五个互不相交的 $4\\times4$ 方块。在每块中按下表标号：$$\\begin{array}{cccc}1&2&3&4\\\\3&4&1&2\\\\2&1&4&3\\\\4&3&2&1\\end{array}$$。每个标号的四个位置组成一个四环，相邻位置之间都是马步，距离均为 $\\sqrt5$。",
+          "乙对每个四环独立使用配对策略：当甲首次在某个四环落子时，乙立即占据该点的对顶点。因为在甲进入这个四环之前乙不会使用它，所以对顶点必为空；剩余两点都与甲的红石相距 $\\sqrt5$，以后甲均不能使用。因此每个四环中甲至多放一枚红石。",
+          "每个 $4\\times4$ 方块含四个四环，共有 $25$ 个方块，所以四环总数为 $25\\cdot4=100$。乙可把甲限制在至多 $100$ 枚；结合甲的下界策略，得到 $K=100$。"
+        ]
+      }
+    ]
+  },
+  "imo-2018-q5": {
+    "summary": "Let $a_1,a_2,\\ldots$ be positive integers. Suppose there is an integer $N>1$ such that for every $n\\ge N$, $$\\frac{a_1}{a_2}+\\frac{a_2}{a_3}+\\cdots+\\frac{a_{n-1}}{a_n}+\\frac{a_n}{a_1}$$ is an integer. Prove that the sequence is eventually constant.",
+    "summaryZh": "设 $a_1,a_2,\\ldots$ 为正整数序列。若存在整数 $N>1$，使对每个 $n\\ge N$，$$\\frac{a_1}{a_2}+\\frac{a_2}{a_3}+\\cdots+\\frac{a_{n-1}}{a_n}+\\frac{a_n}{a_1}$$ 都是整数，证明该序列最终为常数序列。",
+    "answer": "There is an $M$ such that $a_m=a_{m+1}$ for every $m\\ge M$.",
+    "answerZh": "存在 $M$，使所有 $m\\ge M$ 都满足 $a_m=a_{m+1}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2018/2018_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Monotone numerators and denominators",
+        "titleZh": "既约分数的分子分母单调下降",
+        "topics": [
+          { "en": "Divisibility", "zh": "整除性" },
+          { "en": "Reduced fractions", "zh": "既约分数" },
+          { "en": "Descent", "zh": "下降法" }
+        ],
+        "steps": [
+          "Denote the given integer by $S_n$. For $n\\ge N$, the difference of two consecutive sums is the integer $$k_n=S_{n+1}-S_n=\\frac{a_n}{a_{n+1}}+\\frac{a_{n+1}}{a_1}-\\frac{a_n}{a_1}.$$",
+          "Write each ratio in lowest terms: $$\\frac{a_n}{a_1}=\\frac{p_n}{q_n},\\qquad p_n,q_n\\in\\mathbb Z_{>0},\\qquad\\gcd(p_n,q_n)=1.$$ Then $a_n/a_{n+1}=p_nq_{n+1}/(q_np_{n+1})$. Substitution into the formula for $k_n$ and multiplication by $q_np_{n+1}q_{n+1}$ give $$p_nq_{n+1}^2+q_np_{n+1}^2=(p_n+k_nq_n)p_{n+1}q_{n+1}.\\tag{1}$$",
+          "Reduce (1) modulo $p_{n+1}$. It yields $p_{n+1}\\mid p_nq_{n+1}^2$; since $\\gcd(p_{n+1},q_{n+1})=1$, $$p_{n+1}\\mid p_n.$$ Reducing modulo $q_{n+1}$ similarly gives $$q_{n+1}\\mid q_n.$$",
+          "Thus $(p_n)$ and $(q_n)$ are nonincreasing sequences of positive integers from index $N$ onward. Each can decrease only finitely many times, so for some $M$ both are constant for every index at least $M$.",
+          "For $m\\ge M$, $$a_m=a_1\\frac{p_m}{q_m}=a_1\\frac{p_{m+1}}{q_{m+1}}=a_{m+1}.$$ Therefore $(a_n)$ is eventually constant, as required."
+        ],
+        "stepsZh": [
+          "把题设中的整数记为 $S_n$。对 $n\\ge N$，相邻两项之差仍为整数：$$k_n=S_{n+1}-S_n=\\frac{a_n}{a_{n+1}}+\\frac{a_{n+1}}{a_1}-\\frac{a_n}{a_1}$$。",
+          "把每个比值约成最简分数：$$\\frac{a_n}{a_1}=\\frac{p_n}{q_n},\\qquad p_n,q_n\\in\\mathbb Z_{>0},\\qquad\\gcd(p_n,q_n)=1$$。于是 $a_n/a_{n+1}=p_nq_{n+1}/(q_np_{n+1})$。代入 $k_n$ 并乘以 $q_np_{n+1}q_{n+1}$，得到 $$p_nq_{n+1}^2+q_np_{n+1}^2=(p_n+k_nq_n)p_{n+1}q_{n+1}.\\tag{1}$$",
+          "把式 (1) 对 $p_{n+1}$ 取模，得到 $p_{n+1}\\mid p_nq_{n+1}^2$。由于 $\\gcd(p_{n+1},q_{n+1})=1$，故 $$p_{n+1}\\mid p_n$$。同理，对 $q_{n+1}$ 取模得到 $$q_{n+1}\\mid q_n$$。",
+          "因此从下标 $N$ 开始，$(p_n)$ 与 $(q_n)$ 都是单调不增的正整数数列。它们各自只能下降有限次，所以存在 $M$，使二者在所有不小于 $M$ 的下标处都保持不变。",
+          "于是对每个 $m\\ge M$，$$a_m=a_1\\frac{p_m}{q_m}=a_1\\frac{p_{m+1}}{q_{m+1}}=a_{m+1}$$。所以 $(a_n)$ 最终为常数序列。"
+        ]
+      }
+    ]
+  },
+  "imo-2018-q6": {
+    "summary": "A convex quadrilateral $ABCD$ satisfies $AB\\cdot CD=BC\\cdot DA$. An interior point $X$ satisfies $$\\angle XAB=\\angle XCD,\\qquad \\angle XBC=\\angle XDA.$$ Prove that $$\\angle BXA+\\angle DXC=180^\\circ.$$",
+    "summaryZh": "凸四边形 $ABCD$ 满足 $AB\\cdot CD=BC\\cdot DA$。内部点 $X$ 满足 $$\\angle XAB=\\angle XCD,\\qquad \\angle XBC=\\angle XDA$$。证明 $$\\angle BXA+\\angle DXC=180^\\circ$$。",
+    "answer": "$\\angle BXA+\\angle DXC=180^\\circ$.",
+    "answerZh": "$\\angle BXA+\\angle DXC=180^\\circ$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2018/2018_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Sine-law reduction to a positive factor",
+        "titleZh": "正弦定理化为正因子",
+        "topics": [
+          { "en": "Sine rule", "zh": "正弦定理" },
+          { "en": "Trigonometric identities", "zh": "三角恒等式" },
+          { "en": "Angle sums", "zh": "角度和" }
+        ],
+        "steps": [
+          "Measure angles in radians and set $$\\alpha=\\angle XAB=\\angle XCD,\\quad \\beta=\\angle XBC=\\angle XDA,$$ $$u=\\angle AXB,\\quad v=\\angle BXC,\\quad w=\\angle CXD,\\quad z=\\angle DXA.$$ Since $X$ is inside the convex quadrilateral, $u,v,w,z\\in(0,\\pi)$ and $u+v+w+z=2\\pi$.",
+          "Put $$s=\\frac{u+w}{2},\\qquad P=\\sin u\\sin w,\\qquad Q=\\sin v\\sin z.$$ The four triangle angle sums imply $\\alpha+u<\\pi$, $\\alpha+w<\\pi$, $\\beta+v<\\pi$, and $\\beta+z<\\pi$. Hence $$0<\\alpha+s<\\pi,\\qquad 0<s-\\beta<\\pi.\\tag{1}$$ In particular, all sine factors used below have controlled positive signs.",
+          "Apply the sine rule in triangles $XAB,XBC,XCD,XDA$. Writing each side once using the two adjacent radii gives $$AB\\cdot CD=\\frac{XA\\cdot XC\\,P}{\\sin(\\alpha+u)\\sin(\\alpha+w)}=\\frac{XB\\cdot XD\\,P}{\\sin^2\\alpha},$$ $$BC\\cdot DA=\\frac{XA\\cdot XC\\,Q}{\\sin^2\\beta}=\\frac{XB\\cdot XD\\,Q}{\\sin(\\beta+v)\\sin(\\beta+z)}.$$ The given side-product equality therefore yields $$P\\sin^2\\beta=Q\\sin(\\alpha+u)\\sin(\\alpha+w),$$ $$Q\\sin^2\\alpha=P\\sin(\\beta+v)\\sin(\\beta+z).\\tag{2}$$",
+          "Use $$\\sin(t+x)\\sin(t+y)=\\sin x\\sin y+\\sin t\\sin(t+x+y),$$ together with $u+w=2s$ and $v+z=2\\pi-2s$, to rewrite (2). Eliminating the common term $PQ$ gives $$P\\sin\\beta[\\sin\\beta+\\sin(\\beta-2s)]=Q\\sin\\alpha[\\sin\\alpha+\\sin(\\alpha+2s)].$$",
+          "Sum-to-product identities reduce this equality to $$2\\cos s\\left(P\\sin\\beta\\sin(s-\\beta)+Q\\sin\\alpha\\sin(s+\\alpha)\\right)=0.$$ By (1), $P,Q>0$, and $0<\\alpha,\\beta<\\pi$, the expression in parentheses is strictly positive. Thus $\\cos s=0$. Since $0<s<\\pi$, $s=\\pi/2$, and hence $$\\angle BXA+\\angle DXC=u+w=2s=\\pi=180^\\circ.$$"
+        ],
+        "stepsZh": [
+          "用弧度制并记 $$\\alpha=\\angle XAB=\\angle XCD,\\quad \\beta=\\angle XBC=\\angle XDA,$$ $$u=\\angle AXB,\\quad v=\\angle BXC,\\quad w=\\angle CXD,\\quad z=\\angle DXA$$。因为 $X$ 位于凸四边形内部，所以 $u,v,w,z\\in(0,\\pi)$，且 $u+v+w+z=2\\pi$。",
+          "令 $$s=\\frac{u+w}{2},\\qquad P=\\sin u\\sin w,\\qquad Q=\\sin v\\sin z$$。四个三角形的内角和给出 $\\alpha+u<\\pi$、$\\alpha+w<\\pi$、$\\beta+v<\\pi$、$\\beta+z<\\pi$，从而 $$0<\\alpha+s<\\pi,\\qquad 0<s-\\beta<\\pi.\\tag{1}$$ 因此后续出现的关键正弦因子符号均可确定。",
+          "分别在三角形 $XAB,XBC,XCD,XDA$ 中使用正弦定理，并用相邻的两条从 $X$ 出发的线段表示各边，可得 $$AB\\cdot CD=\\frac{XA\\cdot XC\\,P}{\\sin(\\alpha+u)\\sin(\\alpha+w)}=\\frac{XB\\cdot XD\\,P}{\\sin^2\\alpha},$$ $$BC\\cdot DA=\\frac{XA\\cdot XC\\,Q}{\\sin^2\\beta}=\\frac{XB\\cdot XD\\,Q}{\\sin(\\beta+v)\\sin(\\beta+z)}$$。由边长乘积相等，得到 $$P\\sin^2\\beta=Q\\sin(\\alpha+u)\\sin(\\alpha+w),$$ $$Q\\sin^2\\alpha=P\\sin(\\beta+v)\\sin(\\beta+z).\\tag{2}$$",
+          "使用恒等式 $$\\sin(t+x)\\sin(t+y)=\\sin x\\sin y+\\sin t\\sin(t+x+y),$$ 再结合 $u+w=2s$、$v+z=2\\pi-2s$ 改写式 (2)。消去公共项 $PQ$ 后得到 $$P\\sin\\beta[\\sin\\beta+\\sin(\\beta-2s)]=Q\\sin\\alpha[\\sin\\alpha+\\sin(\\alpha+2s)]$$。",
+          "再由和差化积公式，化为 $$2\\cos s\\left(P\\sin\\beta\\sin(s-\\beta)+Q\\sin\\alpha\\sin(s+\\alpha)\\right)=0$$。由式 (1)、$P,Q>0$ 以及 $0<\\alpha,\\beta<\\pi$，括号内严格为正，所以 $\\cos s=0$。又 $0<s<\\pi$，故 $s=\\pi/2$，最终 $$\\angle BXA+\\angle DXC=u+w=2s=\\pi=180^\\circ$$。"
+        ]
+      }
+    ]
+  }
+}
