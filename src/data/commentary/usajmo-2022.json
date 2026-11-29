@@ -1,0 +1,209 @@
+{
+  "usajmo-2022-q1": {
+    "summary": "Determine all positive integers $m$ for which there exists a nonconstant infinite sequence in $\\mathbb Z/m\\mathbb Z$ that is simultaneously an arithmetic progression and a geometric progression.",
+    "summaryZh": "求所有正整数 $m$，使得 $\\mathbb Z/m\\mathbb Z$ 中存在一个非常值无穷数列，它既是等差数列又是等比数列。",
+    "answer": "Exactly the positive integers $m$ that are not squarefree; equivalently, those divisible by $p^2$ for some prime $p$.",
+    "answerZh": "恰为所有非无平方因子数 $m$；等价地，存在素数 $p$ 使 $p^2\\mid m$。",
+    "methods": [
+      {
+        "title": "Nilpotent common differences",
+        "titleZh": "利用平方为零的公差",
+        "topics": [
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Squarefree integers", "zh": "无平方因子整数"},
+          {"en": "Binomial theorem", "zh": "二项式定理"}
+        ],
+        "steps": [
+          "Suppose a sequence is arithmetic with common difference $d$. Any three consecutive terms may be written as $s-d,s,s+d$. If the same sequence is geometric, then the middle term squared equals the product of its neighbours, so $$s^2\\equiv(s-d)(s+d)=s^2-d^2\\pmod m.$$ Hence $d^2\\equiv0\\pmod m$.",
+          "If $m$ is squarefree, every prime divisor of $m$ divides $d^2$ and therefore divides $d$. Their product $m$ divides $d$, so the arithmetic progression is constant in $\\mathbb Z/m\\mathbb Z$. Thus squarefree $m$ cannot work.",
+          "Conversely, suppose $p^2\\mid m$ for a prime $p$, and put $d=m/p$. Then $d\\not\\equiv0\\pmod m$, while $d^2$ is divisible by $m$. Define $$x_n=1+nd\\pmod m\\qquad(n=0,1,2,\\ldots).$$ This is a nonconstant arithmetic progression with common difference $d$.",
+          "Because $d^2\\equiv0\\pmod m$, the binomial theorem gives $$(1+d)^n\\equiv1+nd\\pmod m.$$ Therefore $x_n=(1+d)^n$ is also a geometric progression, with first term $1$ and ratio $1+d$. This proves the characterization."
+        ],
+        "stepsZh": [
+          "设该数列为公差为 $d$ 的等差数列。任取连续三项，可写成 $s-d,s,s+d$。若它同时为等比数列，则中项平方等于相邻两项之积，所以 $$s^2\\equiv(s-d)(s+d)=s^2-d^2\\pmod m.$$ 因而 $d^2\\equiv0\\pmod m$。",
+          "若 $m$ 无平方因子，则 $m$ 的每个素因子由整除 $d^2$ 可知也整除 $d$。这些互异素因子的乘积 $m$ 整除 $d$，故该等差数列在 $\\mathbb Z/m\\mathbb Z$ 中为常值数列。因此无平方因子的 $m$ 不满足要求。",
+          "反之，若某个素数 $p$ 满足 $p^2\\mid m$，令 $d=m/p$。则 $d\\not\\equiv0\\pmod m$，但 $m\\mid d^2$。定义 $$x_n=1+nd\\pmod m\\qquad(n=0,1,2,\\ldots).$$ 它是公差为 $d$ 的非常值等差数列。",
+          "由于 $d^2\\equiv0\\pmod m$，二项式定理给出 $$(1+d)^n\\equiv1+nd\\pmod m.$$ 因此 $x_n=(1+d)^n$ 又是首项为 $1$、公比为 $1+d$ 的等比数列，结论得证。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2022-notes.pdf"
+  },
+  "usajmo-2022-q2": {
+    "summary": "Let $a,b$ be positive integers. Every cell of an $(a+b+1)\\times(a+b+1)$ grid is amber or bronze. There are at least $a^2+ab-b$ amber cells and at least $b^2+ab-a$ bronze cells. Prove that one can choose $a$ amber cells and $b$ bronze cells with no two chosen cells in the same row or column.",
+    "summaryZh": "设 $a,b$ 为正整数。一个 $(a+b+1)\\times(a+b+1)$ 方格的每个格子被染成琥珀色或青铜色，其中至少有 $a^2+ab-b$ 个琥珀色格子，至少有 $b^2+ab-a$ 个青铜色格子。证明：可以选出 $a$ 个琥珀色格子和 $b$ 个青铜色格子，使任意两个被选格子不在同一行或同一列。",
+    "answer": "Such a selection always exists.",
+    "answerZh": "题述选择总能完成。",
+    "methods": [
+      {
+        "title": "Random transversals and a discrete intermediate value argument",
+        "titleZh": "随机横截集与离散介值论证",
+        "topics": [
+          {"en": "Probabilistic method", "zh": "概率方法"},
+          {"en": "Permutation transversals", "zh": "排列横截集"},
+          {"en": "Discrete intermediate value principle", "zh": "离散介值原理"}
+        ],
+        "steps": [
+          "Write $N=a+b+1$. A transversal is a set of $N$ cells containing exactly one cell from each row and each column; equivalently, it is the graph of a permutation of the columns. Choose a transversal uniformly at random. Every cell is selected with probability $1/N$.",
+          "The expected number of amber cells is at least $$\\frac{a^2+ab-b}{N}=a-1+\\frac1N>a-1.$$ Since the count is integral, some transversal $T_A$ contains at least $a$ amber cells. By the same calculation with the bronze cells, some transversal $T_B$ contains at least $b$ bronze cells, hence at most $N-b=a+1$ amber cells.",
+          "Any permutation can be changed into any other by transpositions. On transversals, a transposition replaces two selected cells by the opposite two corners of their row-column rectangle. Thus consecutive transversals in such a path differ in two cells, so their numbers of amber cells differ by at most $2$.",
+          "Move from $T_A$ to $T_B$. If $T_A$ already has $a$ or $a+1$ amber cells, stop. Otherwise, consider the first transversal on the path having at most $a+1$ amber cells. The preceding count was at least $a+2$, and a step changes the count by at most $2$; therefore the new count is either $a$ or $a+1$.",
+          "If the count is $a$, the transversal contains $b+1$ bronze cells, so discard one bronze cell. If the count is $a+1$, it contains $b$ bronze cells, so discard one amber cell. In either case the remaining $a+b$ cells have the required colors and still occupy distinct rows and columns."
+        ],
+        "stepsZh": [
+          "记 $N=a+b+1$。所谓横截集，是从每一行、每一列各取一个格子所得的 $N$ 个格子；等价地，它对应一个列排列。均匀随机选取一个横截集，则每个格子被选中的概率都是 $1/N$。",
+          "其中琥珀色格子的期望数至少为 $$\\frac{a^2+ab-b}{N}=a-1+\\frac1N>a-1.$$ 计数为整数，所以存在横截集 $T_A$，其中至少有 $a$ 个琥珀色格子。同理，存在横截集 $T_B$，其中至少有 $b$ 个青铜色格子，因而其中至多有 $N-b=a+1$ 个琥珀色格子。",
+          "任意排列都可以通过若干次对换变成另一排列。在横截集上，一次对换就是把两个已选格子换成由它们所在两行两列确定的矩形的另外两个角。因此路径上相邻两个横截集只改变两个格子，琥珀色格子数的变化绝对值至多为 $2$。",
+          "沿这样的路径从 $T_A$ 走向 $T_B$。若 $T_A$ 已含 $a$ 或 $a+1$ 个琥珀色格子，则直接停止；否则考察路径上第一个琥珀色格子数不超过 $a+1$ 的横截集。前一步的计数至少为 $a+2$，而一步最多改变 $2$，所以新计数必为 $a$ 或 $a+1$。",
+          "若计数为 $a$，则该横截集含 $b+1$ 个青铜色格子，删去其中一个；若计数为 $a+1$，则它恰含 $b$ 个青铜色格子，删去一个琥珀色格子。两种情况下，剩余的 $a+b$ 个格子均具有所需颜色，并且仍然不同行、不同列。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2022-notes.pdf"
+  },
+  "usajmo-2022-q3": {
+    "summary": "Let $b,w\\ge2$ and $n=b+w$. Use $2b$ black and $2w$ white unit rods as the sides of a regular $2n$-gon, with every pair of parallel sides having the same color. Translate the black rods to form a convex $2b$-gon $B$ and the white rods to form a convex $2w$-gon $W$. Prove that $[B]-[W]$ depends only on $b,w$, not on the color arrangement around the regular polygon.",
+    "summaryZh": "设 $b,w\\ge2$ 且 $n=b+w$。用 $2b$ 根黑色单位杆和 $2w$ 根白色单位杆拼成一个正 $2n$ 边形，并要求每对平行边颜色相同。分别平移黑杆与白杆，使它们组成凸 $2b$ 边形 $B$ 和凸 $2w$ 边形 $W$。证明面积差 $[B]-[W]$ 只取决于 $b,w$，与原正多边形边的颜色排列无关。",
+    "answer": "The area difference is invariant under every permitted rearrangement, and hence depends only on $b$ and $w$.",
+    "answerZh": "面积差在所有允许的重新排列下保持不变，因此只取决于 $b,w$。",
+    "methods": [
+      {
+        "title": "Adjacent swaps and wedge-product area changes",
+        "titleZh": "相邻换色与楔积面积变化",
+        "topics": [
+          {"en": "Vector area", "zh": "向量面积"},
+          {"en": "Local-swap invariants", "zh": "局部交换不变量"},
+          {"en": "Thales' theorem", "zh": "泰勒斯定理"}
+        ],
+        "steps": [
+          "Choose the $n$ side vectors occurring along one semicircle of the regular $2n$-gon; the other $n$ vectors are their negatives. A coloring is therefore a binary word with $b$ black and $w$ white directions. Any two such words are connected by swaps of adjacent unlike colors, so it is enough to prove invariance under one adjacent swap (together with the parallel opposite sides).",
+          "Let the adjacent unit vectors be $\\mathbf u$ (black) and $\\mathbf v$ (white). Let $\\mathbf x$ be the sum of the remaining black vectors from the endpoint of $\\mathbf u+\\mathbf v$ to the antipodal endpoint, and define $\\mathbf y$ similarly for the remaining white vectors. Translating rods does not change their directions, and the change of polygonal area is the area of the inserted or removed parallelogram.",
+          "Using the planar wedge product, the contribution to $[B]-[W]$ before the swap is $\\mathbf u\\wedge\\mathbf x-\\mathbf v\\wedge\\mathbf y$; after the swap it is $\\mathbf v\\wedge\\mathbf x-\\mathbf u\\wedge\\mathbf y$. Equality is equivalent to $$(\\mathbf u-\\mathbf v)\\wedge(\\mathbf x+\\mathbf y)=0.$$",
+          "Because $|\\mathbf u|=|\\mathbf v|=1$, we have $(\\mathbf u-\\mathbf v)\\perp(\\mathbf u+\\mathbf v)$. Also $\\mathbf u+\\mathbf v$ is a chord from one endpoint $A$ of a diameter to a point $P$ on the circumcircle, while $\\mathbf x+\\mathbf y$ is the chord from $P$ to the opposite endpoint $A'$. By Thales' theorem these two chords are perpendicular. Hence $\\mathbf u-\\mathbf v$ and $\\mathbf x+\\mathbf y$ are parallel, proving the required wedge product is zero.",
+          "Thus an adjacent black-white swap leaves $[B]-[W]$ unchanged. Repeating adjacent swaps transforms any permitted arrangement into any fixed canonical arrangement with the same $b,w$. Therefore the area difference depends only on $b$ and $w$."
+        ],
+        "stepsZh": [
+          "取正 $2n$ 边形同一半圆上的 $n$ 个边向量，另一半的 $n$ 个向量正好是它们的相反向量。于是一次染色可视为含 $b$ 个黑色方向和 $w$ 个白色方向的二进制序列。任意两个这样的序列都可通过相邻异色项的交换互相转化，所以只需证明一次相邻换色（连同其平行对边）不改变面积差。",
+          "设相邻的两个单位向量分别为黑色 $\\mathbf u$ 和白色 $\\mathbf v$。从 $\\mathbf u+\\mathbf v$ 的终点到直径对端，把其余黑色边向量之和记为 $\\mathbf x$，其余白色边向量之和记为 $\\mathbf y$。平移杆不会改变方向，而多边形面积的变化就是增减的平行四边形的有向面积。",
+          "用平面楔积表示有向面积。交换前与这两根杆有关的 $[B]-[W]$ 部分为 $\\mathbf u\\wedge\\mathbf x-\\mathbf v\\wedge\\mathbf y$，交换后为 $\\mathbf v\\wedge\\mathbf x-\\mathbf u\\wedge\\mathbf y$。两者相等当且仅当 $$(\\mathbf u-\\mathbf v)\\wedge(\\mathbf x+\\mathbf y)=0.$$",
+          "因为 $|\\mathbf u|=|\\mathbf v|=1$，所以 $(\\mathbf u-\\mathbf v)\\perp(\\mathbf u+\\mathbf v)$。另一方面，$\\mathbf u+\\mathbf v$ 是从直径端点 $A$ 到圆上点 $P$ 的弦，而 $\\mathbf x+\\mathbf y$ 是从 $P$ 到对径点 $A'$ 的弦。由泰勒斯定理，这两条弦互相垂直。因此 $\\mathbf u-\\mathbf v$ 与 $\\mathbf x+\\mathbf y$ 平行，所需楔积为零。",
+          "所以一次相邻黑白交换不改变 $[B]-[W]$。不断作相邻交换，可以把任意允许的排列变为只由 $b,w$ 确定的固定标准排列，故面积差只取决于 $b,w$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2022-notes.pdf"
+  },
+  "usajmo-2022-q4": {
+    "summary": "Let $ABCD$ be a rhombus. A point $K$ lies inside it and a point $L$ lies outside it, with $$KA=KB=LC=LD.$$ Prove that there are points $X$ on line $AC$ and $Y$ on line $BD$ such that $KXLY$ is a rhombus.",
+    "summaryZh": "设 $ABCD$ 为菱形，点 $K$ 在其内部，点 $L$ 在其外部，并且 $$KA=KB=LC=LD.$$ 证明：直线 $AC$、$BD$ 上分别存在点 $X,Y$，使 $KXLY$ 也是菱形。",
+    "answer": "Take $X$ and $Y$ as the intersections of the perpendicular bisector of $KL$ with $AC$ and $BD$, respectively.",
+    "answerZh": "分别取 $KL$ 的垂直平分线与 $AC$、$BD$ 的交点为 $X,Y$ 即可。",
+    "methods": [
+      {
+        "title": "Coordinates and perpendicular bisecting diagonals",
+        "titleZh": "坐标法与互相垂直平分的对角线",
+        "topics": [
+          {"en": "Coordinate geometry", "zh": "解析几何"},
+          {"en": "Perpendicular bisectors", "zh": "垂直平分线"},
+          {"en": "Rhombus criterion", "zh": "菱形判定"}
+        ],
+        "steps": [
+          "Put the centre of $ABCD$ at the origin and write $$A=(r,0),\\quad B=(0,s),\\quad C=(-r,0),\\quad D=(0,-s),$$ where $r,s>0$. Let $K=(u,v)$. The equality $KA=KB$ becomes $$2(sv-ru)=s^2-r^2.\\tag{1}$$",
+          "The two intersections of the circles centred at $C,D$ with radius $KA$ are the central image $-K$ and the point $K+D-A=(u-r,v-s)$. The first lies inside the rhombus because $K$ does, so the given outside point must be $$L=(u-r,v-s).$$ In particular, $KL$ is parallel to $AD$ and $BC$.",
+          "Let $M$ be the midpoint of $KL$. The perpendicular bisector $\\ell$ of $KL$ has direction vector $(s,-r)$ and equation $$P=M+t(s,-r).$$ Let $X=\\ell\\cap AC$ and $Y=\\ell\\cap BD$. Substituting $y=0$ and $x=0$, then using (1), gives $$X=(2u-r,0),\\qquad Y=\\left(0,\\frac{r(2u-r)}s\\right).$$",
+          "The midpoint of $XY$ is $$\\left(u-\\frac r2,\\frac{r(u-r/2)}s\\right).$$ Equation (1) rearranges to $v-s/2=r(u-r/2)/s$, so this point is exactly $$M=\\left(u-\\frac r2,v-\\frac s2\\right).$$ Thus $M$ is the midpoint of both $KL$ and $XY$.",
+          "Consequently the diagonals $KL$ and $XY$ of quadrilateral $KXLY$ bisect each other, so it is a parallelogram. They are perpendicular by the definition of $\\ell$; a parallelogram with perpendicular diagonals is a rhombus. Since $X\\in AC$ and $Y\\in BD$, the construction satisfies every requirement."
+        ],
+        "stepsZh": [
+          "把菱形 $ABCD$ 的中心置于原点，并设 $$A=(r,0),\\quad B=(0,s),\\quad C=(-r,0),\\quad D=(0,-s),$$ 其中 $r,s>0$。令 $K=(u,v)$。条件 $KA=KB$ 化为 $$2(sv-ru)=s^2-r^2.\\tag{1}$$",
+          "以 $C,D$ 为圆心、$KA$ 为半径的两圆有两个交点：一个是 $K$ 关于原点的中心对称点 $-K$，另一个是 $K+D-A=(u-r,v-s)$。因为 $K$ 在菱形内部，所以 $-K$ 也在内部；题设的外部点只能是 $$L=(u-r,v-s).$$ 特别地，$KL$ 平行于 $AD$ 和 $BC$。",
+          "设 $M$ 为 $KL$ 的中点。$KL$ 的垂直平分线 $\\ell$ 的方向向量为 $(s,-r)$，可写成 $$P=M+t(s,-r).$$ 令 $X=\\ell\\cap AC$、$Y=\\ell\\cap BD$。分别代入 $y=0$ 和 $x=0$，并使用 (1)，得到 $$X=(2u-r,0),\\qquad Y=\\left(0,\\frac{r(2u-r)}s\\right).$$",
+          "$XY$ 的中点为 $$\\left(u-\\frac r2,\\frac{r(u-r/2)}s\\right).$$ 由 (1) 可改写得 $v-s/2=r(u-r/2)/s$，所以上述点恰为 $$M=\\left(u-\\frac r2,v-\\frac s2\\right).$$ 因此 $M$ 同时是 $KL$ 与 $XY$ 的中点。",
+          "于是四边形 $KXLY$ 的两条对角线 $KL,XY$ 互相平分，故它是平行四边形；又由 $\\ell$ 的定义，两条对角线互相垂直。对角线垂直的平行四边形是菱形。并且 $X\\in AC$、$Y\\in BD$，所以全部要求均得到满足。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2022-notes.pdf"
+  },
+  "usajmo-2022-q5": {
+    "summary": "Find all ordered pairs of primes $(p,q)$ for which both $p-q$ and $pq-q$ are perfect squares.",
+    "summaryZh": "求所有素数有序对 $(p,q)$，使 $p-q$ 与 $pq-q$ 都是完全平方数。",
+    "answer": "The only pair is $(p,q)=(3,2)$.",
+    "answerZh": "唯一的有序对是 $(p,q)=(3,2)$。",
+    "methods": [
+      {
+        "title": "Factor a difference of squares",
+        "titleZh": "分解平方差",
+        "topics": [
+          {"en": "Prime divisibility", "zh": "素数整除性"},
+          {"en": "Difference of squares", "zh": "平方差"},
+          {"en": "Parity", "zh": "奇偶性"}
+        ],
+        "steps": [
+          "Write $$a^2=p-q,\\qquad b^2=q(p-1).$$ If $p=q$, then $p(p-1)$ would be a square; its coprime factors $p,p-1$ would both be squares, impossible for a prime $p$. Hence $p>q$, so $0<a<b<p$.",
+          "Subtracting the equations gives $$(b-a)(b+a)=p(q-1).$$ Since $0<b-a<p$, the prime $p$ cannot divide $b-a$ and therefore divides $b+a$. But $0<b+a<2p$, so $$b+a=p,\\qquad b-a=q-1.$$",
+          "The two numbers $b+a$ and $b-a$ have the same parity. Thus $p$ and $q-1$ have the same parity. If $q$ were odd, then $p$ would be even, forcing $p=2<q$, a contradiction. Hence $q=2$.",
+          "Now $b-a=1$ and $b+a=p$, so $b=a+1$ and $p=2a+1$. The first original equation also gives $p=a^2+2$. Therefore $$a^2+2=2a+1\\quad\\Longrightarrow\\quad(a-1)^2=0.$$ Hence $a=1$ and $p=3$. Direct substitution confirms $(3,2)$ works."
+        ],
+        "stepsZh": [
+          "设 $$a^2=p-q,\\qquad b^2=q(p-1).$$ 若 $p=q$，则 $p(p-1)$ 为完全平方数；但互素的 $p,p-1$ 必须各自为完全平方数，这对素数 $p$ 不可能。因此 $p>q$，从而 $0<a<b<p$。",
+          "两式相减得到 $$(b-a)(b+a)=p(q-1).$$ 因为 $0<b-a<p$，素数 $p$ 不整除 $b-a$，所以 $p\\mid b+a$。又 $0<b+a<2p$，故 $$b+a=p,\\qquad b-a=q-1.$$",
+          "$b+a$ 与 $b-a$ 奇偶性相同，所以 $p$ 与 $q-1$ 奇偶性相同。若 $q$ 为奇数，则 $p$ 为偶数，只能有 $p=2<q$，矛盾。因此 $q=2$。",
+          "此时 $b-a=1$、$b+a=p$，故 $b=a+1$ 且 $p=2a+1$。第一条原方程又给出 $p=a^2+2$。于是 $$a^2+2=2a+1\\quad\\Longrightarrow\\quad(a-1)^2=0.$$ 所以 $a=1,p=3$。直接代入可验证 $(3,2)$ 确实成立。"
+        ]
+      },
+      {
+        "title": "Extract the square factor from $q(p-1)$",
+        "titleZh": "从 $q(p-1)$ 中提取平方因子",
+        "topics": [
+          {"en": "Prime valuations", "zh": "素因子指数"},
+          {"en": "Coprime divisors", "zh": "互素因子"},
+          {"en": "Quadratic congruences", "zh": "二次同余"}
+        ],
+        "steps": [
+          "Again $p>q$. Since $q(p-1)$ is a square and $q$ is prime, the exponent of $q$ must be even. Hence $q\\mid p-1$, and $(p-1)/q=t^2$ for a positive integer $t$.",
+          "Since $p-q$ is also a square, so is $$s^2:=(p-q)t^2=(p-q)\\frac{p-1}{q}.$$ Rearranging yields $$q=\\frac{p(p-1)}{s^2+p-1},$$ so $D=s^2+p-1$ divides $p(p-1)$. Also $0<s<p$.",
+          "If $p\\nmid D$, then $\\gcd(D,p)=1$ and $D\\mid p-1$, impossible because $D=p-1+s^2>p-1$. Thus $p\\mid D$, which gives $s^2\\equiv1\\pmod p$. With $0<s<p$, this forces $s=1$ or $s=p-1$.",
+          "If $s=p-1$, the displayed formula gives $q=1$, impossible. If $s=1$, it gives $q=p-1$. Since both $p$ and $q$ are prime, the even prime $q=p-1$ must be $2$, so $(p,q)=(3,2)$."
+        ],
+        "stepsZh": [
+          "仍有 $p>q$。由于 $q(p-1)$ 是完全平方数且 $q$ 为素数，$q$ 的素因子指数必须为偶数。因此 $q\\mid p-1$，并且存在正整数 $t$ 使 $(p-1)/q=t^2$。",
+          "又因 $p-q$ 为完全平方数，下面的数也是完全平方数：$$s^2:=(p-q)t^2=(p-q)\\frac{p-1}{q}.$$ 整理得 $$q=\\frac{p(p-1)}{s^2+p-1},$$ 所以 $D=s^2+p-1$ 整除 $p(p-1)$。同时 $0<s<p$。",
+          "若 $p\\nmid D$，则 $\\gcd(D,p)=1$，因而 $D\\mid p-1$；但 $D=p-1+s^2>p-1$，矛盾。因此 $p\\mid D$，从而 $s^2\\equiv1\\pmod p$。结合 $0<s<p$，只能有 $s=1$ 或 $s=p-1$。",
+          "若 $s=p-1$，代入上式得到 $q=1$，不可能；若 $s=1$，则 $q=p-1$。因为 $p,q$ 均为素数，偶素数 $q=p-1$ 只能是 $2$，故 $(p,q)=(3,2)$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2022-notes.pdf"
+  },
+  "usajmo-2022-q6": {
+    "summary": "Let $a_0,b_0,c_0$ be complex numbers and define, for $n\\ge0$, $$a_{n+1}=a_n^2+2b_nc_n,\\quad b_{n+1}=b_n^2+2c_na_n,\\quad c_{n+1}=c_n^2+2a_nb_n.$$ Suppose $\\max\\{|a_n|,|b_n|,|c_n|\\}\\le2022$ for every $n$. Prove that $$|a_0|^2+|b_0|^2+|c_0|^2\\le1.$$",
+    "summaryZh": "设 $a_0,b_0,c_0$ 为复数，并对 $n\\ge0$ 定义 $$a_{n+1}=a_n^2+2b_nc_n,\\quad b_{n+1}=b_n^2+2c_na_n,\\quad c_{n+1}=c_n^2+2a_nb_n.$$ 若对所有 $n$ 都有 $\\max\\{|a_n|,|b_n|,|c_n|\\}\\le2022$，证明 $$|a_0|^2+|b_0|^2+|c_0|^2\\le1.$$",
+    "answer": "$|a_0|^2+|b_0|^2+|c_0|^2\\le1$.",
+    "answerZh": "$|a_0|^2+|b_0|^2+|c_0|^2\\le1$。",
+    "methods": [
+      {
+        "title": "A norm-growth identity",
+        "titleZh": "范数增长恒等式",
+        "topics": [
+          {"en": "Complex numbers", "zh": "复数"},
+          {"en": "Quadratic recurrences", "zh": "二次递推"},
+          {"en": "Double-exponential growth", "zh": "双指数增长"}
+        ],
+        "steps": [
+          "Set $$S_n=|a_n|^2+|b_n|^2+|c_n|^2.$$ Expanding the three recurrences and collecting cyclic terms gives the identity $$S_{n+1}-S_n^2=2\\left|a_n\\overline{b_n}+b_n\\overline{c_n}+c_n\\overline{a_n}\\right|^2.\\tag{1}$$",
+          "For completeness, the terms in $S_{n+1}$ beyond $S_n^2$ are twice the cyclic sum of $$\\overline{a_n}^{\\,2}b_nc_n+a_n^2\\overline{b_n}\\,\\overline{c_n}+|b_n|^2|c_n|^2.$$ Multiplying $a_n\\overline{b_n}+b_n\\overline{c_n}+c_n\\overline{a_n}$ by its conjugate produces exactly this cyclic sum, which verifies (1).",
+          "The right-hand side of (1) is nonnegative, hence $$S_{n+1}\\ge S_n^2.$$ Iterating yields $$S_n\\ge S_0^{\\,2^n}$$ for every $n\\ge0$.",
+          "The hypothesis gives $S_n\\le3\\cdot2022^2$ for every $n$. If $S_0>1$, then $S_0^{2^n}\\to\\infty$, contradicting this uniform bound. Therefore $S_0\\le1$, which is exactly the desired inequality."
+        ],
+        "stepsZh": [
+          "令 $$S_n=|a_n|^2+|b_n|^2+|c_n|^2.$$ 展开三个递推式并整理循环项，可得恒等式 $$S_{n+1}-S_n^2=2\\left|a_n\\overline{b_n}+b_n\\overline{c_n}+c_n\\overline{a_n}\\right|^2.\\tag{1}$$",
+          "为核对该恒等式，$S_{n+1}$ 中超出 $S_n^2$ 的部分等于下式循环和的两倍：$$\\overline{a_n}^{\\,2}b_nc_n+a_n^2\\overline{b_n}\\,\\overline{c_n}+|b_n|^2|c_n|^2.$$ 把 $a_n\\overline{b_n}+b_n\\overline{c_n}+c_n\\overline{a_n}$ 与其共轭相乘，恰好得到同一个循环和，因此 (1) 成立。",
+          "(1) 的右端非负，所以 $$S_{n+1}\\ge S_n^2.$$ 反复使用该不等式得到 $$S_n\\ge S_0^{\\,2^n}$$，对所有 $n\\ge0$ 成立。",
+          "题设又给出对所有 $n$ 都有 $S_n\\le3\\cdot2022^2$。若 $S_0>1$，则 $S_0^{2^n}\\to\\infty$，与这一统一上界矛盾。因此 $S_0\\le1$，即得到所需结论。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2022-notes.pdf"
+  }
+}
