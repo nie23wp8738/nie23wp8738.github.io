@@ -1,0 +1,219 @@
+{
+  "usamo-2017-q1": {
+    "summary": "Prove that infinitely many coprime pairs of integers $a,b>1$ satisfy $a+b\\mid a^b+b^a$.",
+    "summaryZh": "证明存在无穷多对互素整数 $a,b>1$，使得 $a+b\\mid a^b+b^a$。",
+    "answer": "Such pairs exist infinitely often; for every integer $n\\ge2$, $(a,b)=(2n-1,2n+1)$ works.",
+    "answerZh": "这样的数对有无穷多组；对每个整数 $n\\ge2$，$(a,b)=(2n-1,2n+1)$ 都符合要求。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2017-notes.pdf",
+    "methods": [
+      {
+        "title": "A consecutive-odd construction",
+        "titleZh": "相邻奇数构造",
+        "topics": [
+          { "en": "Modular arithmetic", "zh": "模运算" },
+          { "en": "Constructive proof", "zh": "构造性证明" },
+          { "en": "Coprimality", "zh": "互素性" }
+        ],
+        "steps": [
+          "For each integer $n\\ge2$, set $a=2n-1$ and $b=2n+1$. Then $a,b>1$ and $\\gcd(a,b)=\\gcd(2n-1,2)=1$.",
+          "Their sum is $a+b=4n$. Modulo $4n$ we have $a\\equiv-b$, and both exponents $a,b$ are odd. Hence $a^b+b^a\\equiv-b^b+b^a=b^a(1-b^{b-a})$.",
+          "Now $b-a=2$ and $b^2=(2n+1)^2=4n(n+1)+1\\equiv1\\pmod{4n}$. Therefore $b^{b-a}=b^2\\equiv1\\pmod{4n}$, so $a^b+b^a\\equiv0\\pmod{4n}$.",
+          "Thus $a+b=4n$ divides $a^b+b^a$. Different values of $n$ give different coprime pairs, proving that infinitely many pairs exist."
+        ],
+        "stepsZh": [
+          "对任意整数 $n\\ge2$，令 $a=2n-1$、$b=2n+1$。显然 $a,b>1$，并且 $\\gcd(a,b)=\\gcd(2n-1,2)=1$。",
+          "有 $a+b=4n$。模 $4n$ 时 $a\\equiv-b$，且指数 $a,b$ 都是奇数，所以 $a^b+b^a\\equiv-b^b+b^a=b^a(1-b^{b-a})$。",
+          "又因为 $b-a=2$，且 $b^2=(2n+1)^2=4n(n+1)+1\\equiv1\\pmod{4n}$，故 $b^{b-a}=b^2\\equiv1\\pmod{4n}$，从而 $a^b+b^a\\equiv0\\pmod{4n}$。",
+          "因此 $a+b=4n$ 整除 $a^b+b^a$。不同的 $n$ 给出不同的互素数对，故这样的数对有无穷多组。"
+        ]
+      }
+    ]
+  },
+  "usamo-2017-q2": {
+    "summary": "A multiset $M=\\{m_1,\\ldots,m_n\\}$ of positive integers is permuted as $w=(w_1,\\ldots,w_n)$. For an integer sequence $A=(a_1,\\ldots,a_n)$, call $i<j$ an $A$-inversion when exactly one of $a_i\\ge w_i>w_j$, $w_j>a_i\\ge w_i$, or $w_i>w_j>a_i$ holds. Prove that, for every $k$, the number of permutations with exactly $k$ $A$-inversions is independent of $A$ (and hence is the same for any two sequences $A,B$).",
+    "summaryZh": "给定正整数多重集 $M=\\{m_1,\\ldots,m_n\\}$，其一个排列记为 $w=(w_1,\\ldots,w_n)$。对整数序列 $A=(a_1,\\ldots,a_n)$，若 $i<j$ 且满足 $a_i\\ge w_i>w_j$、$w_j>a_i\\ge w_i$、$w_i>w_j>a_i$ 三种情形之一，则称 $(i,j)$ 为一个 $A$-逆序。证明：对每个 $k$，恰有 $k$ 个 $A$-逆序的排列数与 $A$ 无关，因而任意两个序列 $A,B$ 得到的计数相同。",
+    "answer": "The complete inversion generating polynomial is independent of $A$; therefore every coefficient, including that of $q^k$, is the same for $A$ and $B$.",
+    "answerZh": "全部逆序数的生成多项式与 $A$ 无关，因此每个系数（特别是 $q^k$ 的系数）对 $A,B$ 都相同。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2017-notes.pdf",
+    "methods": [
+      {
+        "title": "$q$-generating function and a telescoping recurrence",
+        "titleZh": "$q$-生成函数与望远镜递推",
+        "topics": [
+          { "en": "Generating functions", "zh": "生成函数" },
+          { "en": "Permutations of multisets", "zh": "多重集排列" },
+          { "en": "Induction", "zh": "归纳法" }
+        ],
+        "steps": [
+          "Write the distinct values of $M$ as $\\theta_1<\\cdots<\\theta_r$, with multiplicities $e_1,\\ldots,e_r$ and $e_1+\\cdots+e_r=n$. Let $G_A(e_1,\\ldots,e_r)=\\sum_w q^{I_A(w)}$, where permutations are counted with multiplicity and $I_A(w)$ is the number of $A$-inversions.",
+          "We prove by induction on $n$ that $G_A$ is independent of $A$. The assertion is immediate for $n=1$. For the first entry, choose $s$ so that $\\theta_s\\le a_1<\\theta_{s+1}$, allowing $s=0$ or $s=r$.",
+          "If $w_1=\\theta_i$ with $i\\le s$, the pairs involving position $1$ contribute $E_i^-+E_s^+$ inversions, where $E_i^-=e_1+\\cdots+e_{i-1}$ and $E_s^+=e_{s+1}+\\cdots+e_r$. If $i>s$, they contribute $e_{s+1}+\\cdots+e_{i-1}$. Removing the first entry leaves the same problem on $n-1$ positions, so the induction hypothesis gives the recurrence obtained by summing $e_iG_A(e_1,\\ldots,e_i-1,\\ldots,e_r)$ times these powers of $q$.",
+          "To identify the recurrence, let $[t]_q=1+q+\\cdots+q^{t-1}$ and $t!_q=\\prod_{j=1}^t[j]_q$. The ordinary inversion polynomial for this multiset, when equal copies are still treated as distinguishable, is $F(e_1,\\ldots,e_r)=n!_q\\prod_{i=1}^r e_i!/e_i!_q$. Consequently $e_iF(\\ldots,e_i-1,\\ldots)/F(e_1,\\ldots,e_r)=[e_i]_q/[n]_q=(1-q^{e_i})/(1-q^n)$.",
+          "After division by $F$, the desired recurrence reduces to $1-q^n=q^{E_s^+}\\sum_{i=1}^s q^{E_i^-}(1-q^{e_i})+\\sum_{i=s+1}^r q^{e_{s+1}+\\cdots+e_{i-1}}(1-q^{e_i})$. The first sum telescopes to $q^{E_s^+}-q^n$, and the second to $1-q^{E_s^+}$, so the identity holds.",
+          "Thus $G_A=F$ for every integer sequence $A$. Its coefficient of $q^k$ counts permutations with exactly $k$ $A$-inversions, so this coefficient is identical for $A$ and $B$, as required."
+        ],
+        "stepsZh": [
+          "把 $M$ 中不同的数写成 $\\theta_1<\\cdots<\\theta_r$，其重数分别为 $e_1,\\ldots,e_r$，且 $e_1+\\cdots+e_r=n$。定义 $G_A(e_1,\\ldots,e_r)=\\sum_w q^{I_A(w)}$，其中排列按带标号的重复元素计数，$I_A(w)$ 为 $A$-逆序数。",
+          "对 $n$ 归纳证明 $G_A$ 与 $A$ 无关。$n=1$ 显然成立。对首项，取 $s$ 使 $\\theta_s\\le a_1<\\theta_{s+1}$，允许 $s=0$ 或 $s=r$。",
+          "若 $w_1=\\theta_i$ 且 $i\\le s$，所有涉及位置 $1$ 的逆序数为 $E_i^-+E_s^+$，其中 $E_i^-=e_1+\\cdots+e_{i-1}$、$E_s^+=e_{s+1}+\\cdots+e_r$；若 $i>s$，该数为 $e_{s+1}+\\cdots+e_{i-1}$。删去首项后得到 $n-1$ 个位置上的同类问题，由归纳假设可把各情形写成 $e_iG_A(e_1,\\ldots,e_i-1,\\ldots,e_r)$ 乘相应的 $q$ 次幂。",
+          "令 $[t]_q=1+q+\\cdots+q^{t-1}$、$t!_q=\\prod_{j=1}^t[j]_q$。把相同元素暂时视为可区分时，该多重集的普通逆序生成多项式为 $F(e_1,\\ldots,e_r)=n!_q\\prod_{i=1}^r e_i!/e_i!_q$。因此 $e_iF(\\ldots,e_i-1,\\ldots)/F(e_1,\\ldots,e_r)=[e_i]_q/[n]_q=(1-q^{e_i})/(1-q^n)$。",
+          "把递推式除以 $F$ 后，只需验证 $1-q^n=q^{E_s^+}\\sum_{i=1}^s q^{E_i^-}(1-q^{e_i})+\\sum_{i=s+1}^r q^{e_{s+1}+\\cdots+e_{i-1}}(1-q^{e_i})$。第一项望远镜相消为 $q^{E_s^+}-q^n$，第二项相消为 $1-q^{E_s^+}$，两者之和正是 $1-q^n$。",
+          "故对任意整数序列 $A$ 都有 $G_A=F$。$q^k$ 的系数就是恰有 $k$ 个 $A$-逆序的排列数，所以该系数对 $A,B$ 相同。"
+        ]
+      }
+    ]
+  },
+  "usamo-2017-q3": {
+    "summary": "Let $ABC$ be a scalene triangle with circumcircle $\\Omega$ and incenter $I$. Ray $AI$ meets $BC$ at $D$ and $\\Omega$ again at $M$. The circle with diameter $DM$ meets $\\Omega$ again at $K$; set $S=MK\\cap BC$ and let $N$ be the midpoint of $IS$. If the circumcircles of $KID$ and $MAN$ meet at $L_1,L_2$, prove that the midpoint of at least one of $IL_1,IL_2$ lies on $\\Omega$.",
+    "summaryZh": "设不等边三角形 $ABC$ 的外接圆为 $\\Omega$、内心为 $I$。射线 $AI$ 交 $BC$ 于 $D$，再交 $\\Omega$ 于 $M$；以 $DM$ 为直径的圆再交 $\\Omega$ 于 $K$。令 $S=MK\\cap BC$，$N$ 为 $IS$ 的中点。若三角形 $KID$ 与 $MAN$ 的外接圆相交于 $L_1,L_2$，证明线段 $IL_1,IL_2$ 中至少有一条的中点位于 $\\Omega$ 上。",
+    "answer": "One common point $L$ of the two circles has midpoint $T$ on $\\Omega$.",
+    "answerZh": "两圆的一个公共点 $L$ 满足 $IL$ 的中点 $T$ 位于 $\\Omega$ 上。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2017-notes.pdf",
+    "methods": [
+      {
+        "title": "Orthocenter, nine-point circle, and power of a point",
+        "titleZh": "垂心、九点圆与点幂",
+        "topics": [
+          { "en": "Excentral geometry", "zh": "旁心几何" },
+          { "en": "Nine-point circle", "zh": "九点圆" },
+          { "en": "Power of a point", "zh": "点幂" }
+        ],
+        "steps": [
+          "Let $X$ be the point of $\\Omega$ antipodal to $M$, and let $I_A$ be the $A$-excenter. Since $M$ is the midpoint of arc $BC$, $MX\\perp BC$. A directed-angle chase using $D\\in BC$, $A,I,D,M$ collinear, $K\\in\\Omega$, and $\\angle DKM=90^\\circ$ shows that $D,K,X$ are collinear and that $A,X,S$ are collinear. Consequently $DS\\perp MX$, $MS\\perp DX$, and $XS\\perp DM$; hence $S$ is the orthocenter of triangle $DMX$.",
+          "The standard incenter-excenter circle has center $M$ and passes through $I,B,C,I_A$. Let $E$ be the foot from $I$ to $XI_A$. Comparing powers to $\\Omega$ and to the circles with diameters $IX$ and $II_A$ shows that their radical center is $S$ and that $S,I,E$ are collinear. Therefore $I$ is the orthocenter of triangle $XSI_A$.",
+          "Let $L$ be the foot from $X$ to $SI_A$. Since $I$ is the orthocenter, $L$ is one foot of the orthic triangle of $XSI_A$. The midpoint $N$ of $IS$, the midpoint $M$ of $XI_A$, and the altitude feet $A,L$ all lie on the nine-point circle of triangle $XSI_A$. Hence $M,A,N,L$ are concyclic.",
+          "Let $W$ be the midpoint of $BC$. Successive power identities give $XD\\cdot XK=XW\\cdot XM=XA\\cdot XS=XI\\cdot XL$. The first equality uses the two secants through $X$ of the circle with diameter $DM$, the middle equality uses $W$ and $A$ as the corresponding altitude-foot data, and the last uses the right triangles determined by the orthocenter. Hence $K,D,I,L$ are concyclic. Therefore $L$ is one of the two points $L_1,L_2$.",
+          "Let $T$ be the midpoint of $IL$. Because $M$ is the midpoint of $XI_A$, the midpoint theorem in triangle $XII_A$ gives $TM\\parallel LI_A$. But $XL\\perp LI_A$, so $XT\\perp TM$, i.e. $\\angle XTM=90^\\circ$. Since $XM$ is a diameter of $\\Omega$, this implies $T\\in\\Omega$. Thus the midpoint of $IL$ lies on $\\Omega$, proving the required alternative."
+        ],
+        "stepsZh": [
+          "设 $X$ 为 $M$ 在 $\\Omega$ 上的对径点，$I_A$ 为 $A$ 旁心。由于 $M$ 是弧 $BC$ 的中点，$MX\\perp BC$。结合 $D\\in BC$、$A,I,D,M$ 共线、$K\\in\\Omega$ 以及 $\\angle DKM=90^\\circ$ 作有向角追踪，可得 $D,K,X$ 共线且 $A,X,S$ 共线。因此 $DS\\perp MX$、$MS\\perp DX$、$XS\\perp DM$，故 $S$ 是三角形 $DMX$ 的垂心。",
+          "内心—旁心的标准圆以 $M$ 为圆心，并经过 $I,B,C,I_A$。设 $E$ 为 $I$ 到 $XI_A$ 的垂足。比较点 $S$ 对 $\\Omega$、以 $IX$ 为直径的圆以及以 $II_A$ 为直径的圆的幂，可知 $S$ 是三圆的根心，且 $S,I,E$ 共线。因此 $I$ 是三角形 $XSI_A$ 的垂心。",
+          "设 $L$ 为 $X$ 到 $SI_A$ 的垂足。由于 $I$ 是垂心，$L$ 是三角形 $XSI_A$ 的一个高足；$N$ 是 $IS$ 的中点，$M$ 是 $XI_A$ 的中点，而 $A,L$ 是相应高足，所以 $M,A,N,L$ 同在三角形 $XSI_A$ 的九点圆上。",
+          "设 $W$ 为 $BC$ 的中点。由相关圆的两条割线及垂心构型可得连续点幂等式 $XD\\cdot XK=XW\\cdot XM=XA\\cdot XS=XI\\cdot XL$。因此 $K,D,I,L$ 共圆，故 $L$ 正是题目所述两个交点 $L_1,L_2$ 中的一个。",
+          "令 $T$ 为 $IL$ 的中点。因为 $M$ 是 $XI_A$ 的中点，在三角形 $XII_A$ 中由中位线定理有 $TM\\parallel LI_A$。又 $XL\\perp LI_A$，所以 $XT\\perp TM$，即 $\\angle XTM=90^\\circ$。由于 $XM$ 是 $\\Omega$ 的直径，得到 $T\\in\\Omega$。因此 $IL$ 的中点位于 $\\Omega$ 上，结论成立。"
+        ]
+      }
+    ]
+  },
+  "usamo-2017-q4": {
+    "summary": "There are $n$ red and $n$ blue distinct points on the unit circle, none equal to $P=(1,0)$. Order the red points as $R_1,\\ldots,R_n$; successively pair each $R_i$ with the first still-unpaired blue point met counterclockwise from it, calling that point $B_i$. Prove that the number of arcs $R_i\\to B_i$ containing $P$ is independent of the chosen red ordering.",
+    "summaryZh": "单位圆上有 $n$ 个红点与 $n$ 个蓝点，彼此不同且都不是 $P=(1,0)$。任取红点次序 $R_1,\\ldots,R_n$；依次把 $R_i$ 与从它出发逆时针遇到的第一个尚未配对的蓝点配成一对，记该蓝点为 $B_i$。证明：包含 $P$ 的弧 $R_i\\to B_i$ 的数量与红点次序无关。",
+    "answer": "The number is invariant; in fact it equals the maximum of a red-blue running-balance walk based at $(1,0)$.",
+    "answerZh": "该数量为不变量；事实上它等于从 $(1,0)$ 出发记录红蓝差所得游走的最大值。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2017-notes.pdf",
+    "methods": [
+      {
+        "title": "Adjacent swaps preserve arc coverage",
+        "titleZh": "相邻交换保持弧覆盖数",
+        "topics": [
+          { "en": "Invariants", "zh": "不变量" },
+          { "en": "Adjacent transpositions", "zh": "相邻换位" },
+          { "en": "Circular order", "zh": "圆周次序" }
+        ],
+        "steps": [
+          "It is enough to compare two red orderings that differ by swapping consecutive entries $R_i,R_{i+1}$, because every permutation is a product of adjacent transpositions.",
+          "Delete all red-blue pairs chosen before step $i$. In the remaining circular order, only the two red points $R_i,R_{i+1}$ and the two blue points selected at these two steps can affect the comparison.",
+          "There are exactly three possibilities: the counterclockwise arc from $R_i$ to $R_{i+1}$ contains zero, one, or two of these selected blue points. Directly following the greedy rule in each case shows that, after swapping the red points, the two new arcs cover exactly the same subset of the circle with the same multiplicities as the two old arcs.",
+          "Therefore every fixed point of the circle, particularly $P=(1,0)$, is covered the same total number of times by these two arcs before and after the swap. All other arcs are unchanged.",
+          "Adjacent swaps connect any two red orderings, so the number of selected arcs containing $P$ is independent of the original ordering."
+        ],
+        "stepsZh": [
+          "只需比较仅交换相邻两项 $R_i,R_{i+1}$ 的两个红点次序，因为任意排列都可分解为相邻换位。",
+          "删去第 $i$ 步以前已经选出的所有红蓝点对。在剩余圆周次序中，只有两个红点 $R_i,R_{i+1}$ 与这两步选中的两个蓝点会影响比较。",
+          "从 $R_i$ 到 $R_{i+1}$ 的逆时针弧中，这两个蓝点的个数只有 $0,1,2$ 三种可能。逐一按贪心配对规则检查可见：交换红点次序后，两条新弧与原来的两条弧覆盖完全相同的圆周部分，而且覆盖重数也相同。",
+          "因此圆周上的任意固定点，特别是 $P=(1,0)$，在交换前后被这两条弧覆盖的总次数不变；其余弧完全没有改变。",
+          "由于相邻交换可以把任意红点次序变成另一任意次序，所以包含 $P$ 的弧数与最初次序无关。"
+        ]
+      },
+      {
+        "title": "A running-balance invariant",
+        "titleZh": "红蓝差游走不变量",
+        "topics": [
+          { "en": "Invariant", "zh": "不变量" },
+          { "en": "Induction", "zh": "归纳法" },
+          { "en": "Lattice walk", "zh": "格路游走" }
+        ],
+        "steps": [
+          "Starting at $P$ and moving counterclockwise, keep a counter $h$: begin at $0$, add $1$ at every blue point, and subtract $1$ at every red point. Let $H$ be the maximum value attained. This depends only on the colored circular configuration.",
+          "We prove by induction on $n$ that the number of chosen arcs containing $P$ equals $H$. Pair $R_1$ with $B_1$ and remove both points. By definition, the open arc $R_1\\to B_1$ contains no blue point.",
+          "If this arc avoids $P$, removing its endpoints does not alter the maximum of the walk: every maximum occurs immediately after a blue point, and the removed red-blue excursion is confined away from the cut at $P$.",
+          "If the arc contains $P$, there are no blue points from $R_1$ through $P$ to $B_1$. Removing the endpoints lowers the maximum by exactly $1$, while it also removes exactly one arc counted by the problem.",
+          "The induction hypothesis applies to the remaining configuration. Hence the counted number is always $H$, an explicit quantity independent of the red ordering."
+        ],
+        "stepsZh": [
+          "从 $P$ 出发逆时针绕圆，设置计数器 $h$：初值为 $0$，每经过一个蓝点加 $1$，每经过一个红点减 $1$。设全过程的最大值为 $H$；它只由圆周上的染色次序决定。",
+          "对 $n$ 归纳证明包含 $P$ 的所选弧数恰为 $H$。先把 $R_1$ 与 $B_1$ 配对并删去二点。由 $B_1$ 的定义，开弧 $R_1\\to B_1$ 内没有蓝点。",
+          "若该弧不含 $P$，删去两个端点不会改变游走最大值：最大值总在经过某个蓝点后取得，而被删去的红—蓝段完全位于切点 $P$ 的同一侧。",
+          "若该弧含 $P$，从 $R_1$ 经 $P$ 到 $B_1$ 之间没有蓝点。删去两端点会使最大值恰好减少 $1$，同时题目所计弧数也恰好减少 $1$。",
+          "对剩余构型应用归纳假设，得到所计弧数恒等于 $H$。这给出了与红点次序无关的显式不变量。"
+        ]
+      }
+    ]
+  },
+  "usamo-2017-q5": {
+    "summary": "Determine all $c>0$ for which the lattice $\\mathbb Z^2$ can be labeled by positive integers using only finitely many labels, while any two points carrying label $i$ are at Euclidean distance at least $c^i$.",
+    "summaryZh": "求所有 $c>0$，使得可以用有限种正整数标号给平面格点 $\\mathbb Z^2$ 染色，并且任意两个标号同为 $i$ 的格点间欧氏距离至少为 $c^i$。",
+    "answer": "Exactly $0<c<\\sqrt2$.",
+    "answerZh": "恰为 $0<c<\\sqrt2$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2017-notes.pdf",
+    "methods": [
+      {
+        "title": "Dyadic construction and square obstruction",
+        "titleZh": "二进构造与方格阻碍",
+        "topics": [
+          { "en": "Lattice coloring", "zh": "格点染色" },
+          { "en": "Recursive construction", "zh": "递归构造" },
+          { "en": "Geometric pigeonhole principle", "zh": "几何抽屉原理" }
+        ],
+        "steps": [
+          "First let $c<\\sqrt2$. Checkerboard-color $\\mathbb Z^2$ and give label $1$ to one parity class. The unlabelled class is a rotated copy of $\\mathbb Z^2$ scaled by $\\sqrt2$. Repeat inside it: at stage $i$, label one parity class by $i$, leaving a copy scaled by $(\\sqrt2)^i$.",
+          "Choose $N$ so large that $c^N<(\\sqrt2)^{N-1}$. Stop after stage $N-1$ and label every remaining point by $N$. Points with label $i<N$ are separated by at least $(\\sqrt2)^i>c^i$, while the remaining label-$N$ points are separated by $(\\sqrt2)^{N-1}>c^N$. Thus finitely many labels suffice.",
+          "For the converse it is enough to exclude $c=\\sqrt2$, because increasing $c$ only strengthens every distance requirement. We use the lemma: among four points in the interior of a unit square, two are at distance less than $1$. Indeed, from the center two of the four rays subtend an angle at most $90^\\circ$, and the cosine rule gives distance less than $1$.",
+          "Inductively, every square block of side $2^n$ contains a label greater than $2n$. The case $n=1$ follows from the lemma. Suppose a side-$2^n$ block used only labels at most $2n$. At most three occurrences of label $2n$ can lie in the rescaled unit block, so one side-$2^{n-1}$ quadrant contains none. By induction that quadrant contains a point labeled $2n-1$.",
+          "A side-$2^{n-1}$ block placed immediately across that point cannot contain another $2n-1$, because its diameter in the relevant scaled metric is below $(\\sqrt2)^{2n-1}$. It must therefore contain a $2n$, necessarily in the opposite quadrant. According to their vertical order, place a third side-$2^{n-1}$ block between the two marked points, sharing a horizontal or vertical boundary with the first. Its geometry keeps it within forbidden distance of both marked points, so it contains neither $2n-1$ nor $2n$, contradicting the induction hypothesis.",
+          "If only labels $1,\\ldots,M$ occurred, choose $n$ with $2n\\ge M$ and take a side-$2^n$ lattice block. The claim forces a label greater than $2n\\ge M$, a contradiction. Hence $c=\\sqrt2$ and all larger $c$ are impossible, completing the classification."
+        ],
+        "stepsZh": [
+          "先设 $c<\\sqrt2$。把 $\\mathbb Z^2$ 作棋盘染色，将一个奇偶类标为 $1$；未标号的格点构成旋转后放大 $\\sqrt2$ 倍的 $\\mathbb Z^2$。在其中重复此过程：第 $i$ 步给一个奇偶类标号 $i$，留下一个总放大倍数为 $(\\sqrt2)^i$ 的格点副本。",
+          "取充分大的 $N$ 使 $c^N<(\\sqrt2)^{N-1}$。完成第 $N-1$ 步后，把所有剩余点标为 $N$。对 $i<N$，标号为 $i$ 的点之间距离至少为 $(\\sqrt2)^i>c^i$；剩余的标号 $N$ 点之间距离为 $(\\sqrt2)^{N-1}>c^N$。因此只用有限个标号即可完成构造。",
+          "反向只需排除 $c=\\sqrt2$，因为更大的 $c$ 只会使距离条件更强。先用引理：单位正方形内部任取四点，其中两点距离小于 $1$。证明是从正方形中心向四点作射线，至少两条夹角不超过 $90^\\circ$，再由余弦定理得到两点距离小于 $1$。",
+          "归纳证明：任意边长为 $2^n$ 的方形格点块中都出现大于 $2n$ 的标号。$n=1$ 由引理成立。若某个边长 $2^n$ 的块只用不超过 $2n$ 的标号，则其中标号 $2n$ 的点至多有三个，所以四个边长 $2^{n-1}$ 的象限中至少一个没有标号 $2n$；由归纳假设，该象限内必有标号 $2n-1$ 的点。",
+          "在该点另一侧紧邻放置一个边长 $2^{n-1}$ 的方块。距离限制使其中不能再出现 $2n-1$，故归纳假设迫使其中出现一个 $2n$，且它只能位于对面象限。根据这两点的上下次序，在二者之间放置第三个边长 $2^{n-1}$ 的方块；该方块内各点分别处在这两个标记点的禁距范围中，所以既不能含 $2n-1$ 也不能含 $2n$，与归纳假设矛盾。",
+          "若全平面只出现标号 $1,\\ldots,M$，取 $n$ 使 $2n\\ge M$，再取一个边长 $2^n$ 的格点块。上述结论迫使其中出现大于 $2n\\ge M$ 的标号，矛盾。因此 $c=\\sqrt2$ 以及更大的 $c$ 都不可能，最终答案为 $0<c<\\sqrt2$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2017-q6": {
+    "summary": "For nonnegative reals $a,b,c,d$ with $a+b+c+d=4$, find the minimum of $\\frac{a}{b^3+4}+\\frac{b}{c^3+4}+\\frac{c}{d^3+4}+\\frac{d}{a^3+4}$.",
+    "summaryZh": "设非负实数 $a,b,c,d$ 满足 $a+b+c+d=4$，求 $\\frac{a}{b^3+4}+\\frac{b}{c^3+4}+\\frac{c}{d^3+4}+\\frac{d}{a^3+4}$ 的最小值。",
+    "answer": "$\\frac23$, attained at $(2,2,0,0)$ and its cyclic rotations.",
+    "answerZh": "$\\frac23$，在 $(2,2,0,0)$ 及其循环轮换处取得。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2017-notes.pdf",
+    "methods": [
+      {
+        "title": "A sharp tangent-line bound",
+        "titleZh": "锐利的切线型下界",
+        "topics": [
+          { "en": "Inequalities", "zh": "不等式" },
+          { "en": "Tangent-line method", "zh": "切线法" },
+          { "en": "Equality cases", "zh": "等号条件" }
+        ],
+        "steps": [
+          "For every $x\\ge0$, $\\frac1{x^3+4}\\ge\\frac14-\\frac{x}{12}$. After multiplying by $12(x^3+4)>0$, this is equivalent to $12-(3-x)(x^3+4)=x(x+1)(x-2)^2\\ge0$.",
+          "Apply this bound cyclically to the four denominators: $\\sum_{cyc}\\frac{a}{b^3+4}\\ge\\sum_{cyc}a(\\frac14-\\frac b{12})=\\frac{a+b+c+d}{4}-\\frac{ab+bc+cd+da}{12}$.",
+          "The mixed sum factors as $ab+bc+cd+da=(a+c)(b+d)$. Since $(a+c)+(b+d)=4$, AM-GM gives $(a+c)(b+d)\\le4$.",
+          "Therefore the original expression is at least $1-4/12=2/3$.",
+          "At $(a,b,c,d)=(2,2,0,0)$ the expression is $2/(2^3+4)+2/(0^3+4)=1/6+1/2=2/3$. Cyclic rotations give the same value, so the lower bound is attainable and is the minimum."
+        ],
+        "stepsZh": [
+          "对任意 $x\\ge0$，有 $\\frac1{x^3+4}\\ge\\frac14-\\frac{x}{12}$。两边乘以正数 $12(x^3+4)$ 后，该不等式等价于 $12-(3-x)(x^3+4)=x(x+1)(x-2)^2\\ge0$。",
+          "对四个分母循环应用此估计：$\\sum_{cyc}\\frac{a}{b^3+4}\\ge\\sum_{cyc}a(\\frac14-\\frac b{12})=\\frac{a+b+c+d}{4}-\\frac{ab+bc+cd+da}{12}$。",
+          "交叉项可分解为 $ab+bc+cd+da=(a+c)(b+d)$。因为 $(a+c)+(b+d)=4$，由均值不等式得 $(a+c)(b+d)\\le4$。",
+          "所以原式不小于 $1-4/12=2/3$。",
+          "取 $(a,b,c,d)=(2,2,0,0)$ 时，原式等于 $2/(2^3+4)+2/(0^3+4)=1/6+1/2=2/3$；其循环轮换也相同。因此下界能够取得，最小值为 $2/3$。"
+        ]
+      }
+    ]
+  }
+}
