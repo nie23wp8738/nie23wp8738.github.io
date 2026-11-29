@@ -1,0 +1,232 @@
+{
+  "imo-1981-q1": {
+    "summary": "A point $P$ lies strictly inside triangle $ABC$. Let $D,E,F$ be the perpendicular projections of $P$ onto the lines $BC,CA,AB$, respectively. Determine every position of $P$ that minimizes $$\\frac{BC}{PD}+\\frac{CA}{PE}+\\frac{AB}{PF}.$$",
+    "summaryZh": "点 $P$ 严格位于三角形 $ABC$ 内部，$D,E,F$ 分别为 $P$ 到直线 $BC,CA,AB$ 的垂足。求使 $$\\frac{BC}{PD}+\\frac{CA}{PE}+\\frac{AB}{PF}$$ 取得最小值的所有点 $P$。",
+    "answer": "The unique minimizing point is the incenter of $ABC$. If $\\Delta=[ABC]$ and $a=BC,b=CA,c=AB$, the minimum equals $(a+b+c)^2/(2\\Delta)$.",
+    "answerZh": "唯一的最小点是三角形 $ABC$ 的内心。若 $\\Delta=[ABC]$ 且 $a=BC,b=CA,c=AB$，则最小值为 $(a+b+c)^2/(2\\Delta)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1981/1981_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Use the area identity and Cauchy--Schwarz",
+        "titleZh": "利用面积恒等式与柯西不等式",
+        "topics": [
+          {"en": "Cauchy--Schwarz inequality", "zh": "柯西—施瓦茨不等式"},
+          {"en": "Triangle area", "zh": "三角形面积"},
+          {"en": "Incenter characterization", "zh": "内心刻画"}
+        ],
+        "steps": [
+          "Write $a=BC,b=CA,c=AB$ and $x=PD,y=PE,z=PF$. The three smaller triangles with vertex $P$ partition $ABC$, so $$ax+by+cz=2\\Delta,$$ where $\\Delta=[ABC]$.",
+          "Cauchy--Schwarz gives $$\\left(\\frac ax+\\frac by+\\frac cz\\right)(ax+by+cz)\\ge(a+b+c)^2.$$ Hence $$\\frac ax+\\frac by+\\frac cz\\ge\\frac{(a+b+c)^2}{2\\Delta}.$$",
+          "Equality holds exactly when $x=y=z$. The incenter has equal positive distances from all three side lines, so it attains the bound.",
+          "Conversely, an interior point equidistant from $AB$ and $AC$ lies on the internal bisector of angle $A$; applying the same fact at another vertex identifies the point uniquely as the incenter."
+        ],
+        "stepsZh": [
+          "记 $a=BC,b=CA,c=AB$ 以及 $x=PD,y=PE,z=PF$。以 $P$ 为公共顶点的三个小三角形恰好分割 $ABC$，因此 $$ax+by+cz=2\\Delta,$$ 其中 $\\Delta=[ABC]$。",
+          "由柯西—施瓦茨不等式，$$\\left(\\frac ax+\\frac by+\\frac cz\\right)(ax+by+cz)\\ge(a+b+c)^2.$$ 因而 $$\\frac ax+\\frac by+\\frac cz\\ge\\frac{(a+b+c)^2}{2\\Delta}$$。",
+          "等号成立当且仅当 $x=y=z$。内心到三条边所在直线的距离相等且为正，所以它能达到该下界。",
+          "反过来，三角形内部到 $AB,AC$ 等距的点位于角 $A$ 的内角平分线上；再对另一顶点应用同一结论，该点只能是内心。因此最小点唯一。"
+        ]
+      },
+      {
+        "title": "Minimize a strictly convex function",
+        "titleZh": "用严格凸函数求最小值",
+        "topics": [
+          {"en": "Convex optimization", "zh": "凸优化"},
+          {"en": "Lagrange multipliers", "zh": "拉格朗日乘子"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "For an interior point, the positive distances $x,y,z$ satisfy the linear constraint $ax+by+cz=2\\Delta$. Consider $$\\Phi(x,y,z)=\\frac ax+\\frac by+\\frac cz$$ on this positive constraint set.",
+          "At an interior stationary point, the Lagrange equations are $$-\\frac a{x^2}+\\lambda a=0,\\quad-\\frac b{y^2}+\\lambda b=0,\\quad-\\frac c{z^2}+\\lambda c=0.$$ Since $a,b,c>0$, they imply $x=y=z$.",
+          "Each function $u\\mapsto 1/u$ is strictly convex on $u>0$, and $\\Phi$ tends to infinity when any of $x,y,z$ approaches zero. Thus this stationary point is the unique global minimizer of the relaxed distance problem.",
+          "The equal-distance triple is realized by the incenter, and the area constraint gives $x=y=z=2\\Delta/(a+b+c)$. Substitution yields the stated minimum."
+        ],
+        "stepsZh": [
+          "对三角形内部点，三个正距离 $x,y,z$ 满足线性约束 $ax+by+cz=2\\Delta$。在该正数约束集上考虑 $$\\Phi(x,y,z)=\\frac ax+\\frac by+\\frac cz$$。",
+          "内部驻点的拉格朗日方程为 $$-\\frac a{x^2}+\\lambda a=0,\\quad-\\frac b{y^2}+\\lambda b=0,\\quad-\\frac c{z^2}+\\lambda c=0.$$ 由于 $a,b,c>0$，立即得到 $x=y=z$。",
+          "函数 $u\\mapsto1/u$ 在 $u>0$ 上严格凸，并且当任一距离趋近于零时 $\\Phi$ 趋于无穷。因此该驻点是放宽后的距离优化问题的唯一全局最小点。",
+          "等距离三元组由内心实现；面积约束给出 $x=y=z=2\\Delta/(a+b+c)$。代入即可得到所述最小值。"
+        ]
+      }
+    ]
+  },
+  "imo-1981-q2": {
+    "summary": "Among all $r$-element subsets of $\\{1,2,\\ldots,n\\}$, let $F(n,r)$ be the arithmetic mean of their least elements, where $1\\le r\\le n$. Prove that $$F(n,r)=\\frac{n+1}{r+1}.$$",
+    "summaryZh": "在集合 $\\{1,2,\\ldots,n\\}$ 的全部 $r$ 元子集中，令 $F(n,r)$ 表示各子集最小元素的算术平均值，其中 $1\\le r\\le n$。证明 $$F(n,r)=\\frac{n+1}{r+1}$$。",
+    "answer": "$\\displaystyle F(n,r)=\\frac{n+1}{r+1}$.",
+    "answerZh": "$\\displaystyle F(n,r)=\\frac{n+1}{r+1}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1981/1981_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Construct a bijection with larger subsets",
+        "titleZh": "与更大子集建立双射",
+        "topics": [
+          {"en": "Bijections", "zh": "双射"},
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"}
+        ],
+        "steps": [
+          "For an $r$-element subset $S\\subseteq\\{1,\\ldots,n\\}$, write $m(S)=\\min S$. Count pairs $(S,t)$ with $0\\le t<m(S)$. A fixed $S$ contributes exactly $m(S)$ pairs, so the total is $\\sum_Sm(S)$.",
+          "Map $(S,t)$ to $S\\cup\\{t\\}$. This is an $(r+1)$-element subset of $\\{0,1,\\ldots,n\\}$, and $t$ is its least element.",
+          "The map is bijective: from any $(r+1)$-element subset $T$ of $\\{0,\\ldots,n\\}$, recover $t=\\min T$ and $S=T\\setminus\\{t\\}$. Therefore $$\\sum_Sm(S)=\\binom{n+1}{r+1}.$$",
+          "There are $\\binom nr$ choices of $S$. Dividing the last identity by this number gives $$F(n,r)=\\frac{\\binom{n+1}{r+1}}{\\binom nr}=\\frac{n+1}{r+1}.$$"
+        ],
+        "stepsZh": [
+          "对每个 $r$ 元子集 $S\\subseteq\\{1,\\ldots,n\\}$，记 $m(S)=\\min S$。计数满足 $0\\le t<m(S)$ 的数对 $(S,t)$。固定 $S$ 时恰有 $m(S)$ 个 $t$，故总数为 $\\sum_Sm(S)$。",
+          "把 $(S,t)$ 映到 $S\\cup\\{t\\}$。所得集合是 $\\{0,1,\\ldots,n\\}$ 的一个 $(r+1)$ 元子集，并且 $t$ 是其中最小元素。",
+          "该映射是双射：给定 $\\{0,\\ldots,n\\}$ 的任意 $(r+1)$ 元子集 $T$，取 $t=\\min T$、$S=T\\setminus\\{t\\}$ 即得到唯一原像。因此 $$\\sum_Sm(S)=\\binom{n+1}{r+1}$$。",
+          "共有 $\\binom nr$ 个集合 $S$。将上式除以该数，得到 $$F(n,r)=\\frac{\\binom{n+1}{r+1}}{\\binom nr}=\\frac{n+1}{r+1}$$。"
+        ]
+      },
+      {
+        "title": "Sum the tail probabilities of the minimum",
+        "titleZh": "累加最小值的尾概率",
+        "topics": [
+          {"en": "Tail-sum formula", "zh": "尾和公式"},
+          {"en": "Hockey-stick identity", "zh": "曲棍球杆恒等式"},
+          {"en": "Discrete probability", "zh": "离散概率"}
+        ],
+        "steps": [
+          "Choose an $r$-element subset uniformly and let $M$ be its minimum. For any positive integer-valued variable, $M=\\sum_{k\\ge1}\\mathbf1_{\\{M\\ge k\\}}$, so $$\\mathbb E[M]=\\sum_{k=1}^{n-r+1}\\Pr(M\\ge k).$$",
+          "The event $M\\ge k$ means that all $r$ elements are chosen from $\\{k,k+1,\\ldots,n\\}$. Hence $$\\Pr(M\\ge k)=\\frac{\\binom{n-k+1}{r}}{\\binom nr}.$$",
+          "Using the hockey-stick identity, $$\\sum_{k=1}^{n-r+1}\\binom{n-k+1}{r}=\\sum_{j=r}^{n}\\binom jr=\\binom{n+1}{r+1}.$$",
+          "Thus $F(n,r)=\\mathbb E[M]=\\binom{n+1}{r+1}/\\binom nr=(n+1)/(r+1)$."
+        ],
+        "stepsZh": [
+          "等概率选取一个 $r$ 元子集，并令 $M$ 为其最小元素。对正整数值随机变量，有 $M=\\sum_{k\\ge1}\\mathbf1_{\\{M\\ge k\\}}$，所以 $$\\mathbb E[M]=\\sum_{k=1}^{n-r+1}\\Pr(M\\ge k)$$。",
+          "事件 $M\\ge k$ 表示全部 $r$ 个元素都从 $\\{k,k+1,\\ldots,n\\}$ 中选出。因此 $$\\Pr(M\\ge k)=\\frac{\\binom{n-k+1}{r}}{\\binom nr}$$。",
+          "利用曲棍球杆恒等式，$$\\sum_{k=1}^{n-r+1}\\binom{n-k+1}{r}=\\sum_{j=r}^{n}\\binom jr=\\binom{n+1}{r+1}$$。",
+          "于是 $F(n,r)=\\mathbb E[M]=\\binom{n+1}{r+1}/\\binom nr=(n+1)/(r+1)$。"
+        ]
+      }
+    ]
+  },
+  "imo-1981-q3": {
+    "summary": "Positive integers $m,n\\le1981$ satisfy $$(n^2-mn-m^2)^2=1.$$ Determine the largest possible value of $m^3+n^3$.",
+    "summaryZh": "正整数 $m,n\\le1981$ 满足 $$(n^2-mn-m^2)^2=1.$$ 求 $m^3+n^3$ 的最大可能值。",
+    "answer": "$5\\,034\\,507\\,976$, attained uniquely at $(m,n)=(987,1597)$.",
+    "answerZh": "$5\\,034\\,507\\,976$，且仅在 $(m,n)=(987,1597)$ 时取得。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1981/1981_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Descend to consecutive Fibonacci numbers",
+        "titleZh": "递降到相邻斐波那契数",
+        "topics": [
+          {"en": "Infinite descent", "zh": "无限递降"},
+          {"en": "Fibonacci numbers", "zh": "斐波那契数"},
+          {"en": "Diophantine equations", "zh": "丢番图方程"}
+        ],
+        "steps": [
+          "Put $Q(m,n)=n^2-mn-m^2$. The condition is $Q(m,n)=\\pm1$. If $n\\le m$, then $Q(m,n)=n(n-m)-m^2\\le-m^2$, so the only possibility is $(m,n)=(1,1)$.",
+          "For every other solution $n>m$. The positive pair $(n-m,m)$ is again a solution because $$Q(n-m,m)=-Q(m,n),$$ and its coordinate sum is $n<m+n$.",
+          "Repeated descent must reach $(1,1)$. Reversing the step sends $(a,b)$ to $(b,a+b)$ and again changes the sign of $Q$. Consequently all positive solutions are exactly $$(m,n)=(F_k,F_{k+1}),$$ where $F_1=F_2=1$ and $F_{k+2}=F_{k+1}+F_k$.",
+          "Near the upper limit the sequence is $$610,987,1597,2584.$$ Hence the last admissible pair is $(987,1597)$; the next pair already exceeds $1981$.",
+          "Both coordinates, and therefore $m^3+n^3$, increase along these pairs. Thus the maximum is $$987^3+1597^3=961\\,504\\,803+4\\,073\\,003\\,173=5\\,034\\,507\\,976.$$"
+        ],
+        "stepsZh": [
+          "令 $Q(m,n)=n^2-mn-m^2$，则条件等价于 $Q(m,n)=\\pm1$。若 $n\\le m$，则 $Q(m,n)=n(n-m)-m^2\\le-m^2$，所以只能有 $(m,n)=(1,1)$。",
+          "对其余解均有 $n>m$。正整数对 $(n-m,m)$ 仍是解，因为 $$Q(n-m,m)=-Q(m,n),$$ 且其坐标和为 $n<m+n$。",
+          "反复递降必到达 $(1,1)$。逆变换把 $(a,b)$ 送到 $(b,a+b)$，并同样改变 $Q$ 的符号。因此全部正整数解恰为 $$(m,n)=(F_k,F_{k+1}),$$ 其中 $F_1=F_2=1$ 且 $F_{k+2}=F_{k+1}+F_k$。",
+          "靠近上界的斐波那契数为 $$610,987,1597,2584.$$ 所以最后一组允许的数对是 $(987,1597)$；下一组已经超过 $1981$。",
+          "沿这些数对两个坐标都不减，故 $m^3+n^3$ 递增。最大值为 $$987^3+1597^3=961\\,504\\,803+4\\,073\\,003\\,173=5\\,034\\,507\\,976$$。"
+        ]
+      }
+    ]
+  },
+  "imo-1981-q4": {
+    "summary": "For $n>2$, consider a block of $n$ consecutive positive integers. Its largest member is required to divide the least common multiple of the other $n-1$ members. (a) Determine all $n$ for which at least one such block exists. (b) Determine all $n$ for which exactly one such block exists.",
+    "summaryZh": "设 $n>2$，考虑由 $n$ 个连续正整数组成的区间，要求其中最大数整除其余 $n-1$ 个数的最小公倍数。(a) 求至少存在一个这种区间的全部 $n$；(b) 求恰好存在一个这种区间的全部 $n$。",
+    "answer": "(a) Every $n\\ge4$. (b) Only $n=4$; the unique block is $\\{3,4,5,6\\}$.",
+    "answerZh": "(a) 所有 $n\\ge4$；(b) 仅有 $n=4$，唯一的区间为 $\\{3,4,5,6\\}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1981/1981_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Characterize the largest member by a fixed least common multiple",
+        "titleZh": "用固定最小公倍数刻画最大数",
+        "topics": [
+          {"en": "Least common multiples", "zh": "最小公倍数"},
+          {"en": "Prime powers", "zh": "素数幂"},
+          {"en": "Divisor counting", "zh": "约数计数"}
+        ],
+        "steps": [
+          "Write the block as $\\{M-n+1,\\ldots,M\\}$ with $M\\ge n$, and set $L=\\operatorname{lcm}(1,2,\\ldots,n-1)$. We show that the block works exactly when $M\\mid L$.",
+          "Suppose $M$ divides $\\operatorname{lcm}(M-n+1,\\ldots,M-1)$. If $p^e$ is the full power of a prime $p$ occurring in $M$, then $p^e$ divides some $M-j$ with $1\\le j\\le n-1$. Since it also divides $M$, it divides $j$, and hence $p^e\\mid L$. Doing this for every prime factor proves $M\\mid L$.",
+          "Conversely, if $M\\mid L$, every full prime power $p^e\\mid M$ is at most $n-1$. The number $M-p^e$ is one of the preceding $n-1$ integers and is divisible by $p^e$. Thus their least common multiple contains every prime power needed to be divisible by $M$.",
+          "Therefore valid blocks correspond exactly to divisors $M\\mid L$ with $M\\ge n$. For $n=3$, $L=2$ gives none. For $n=4$, $L=6$ has just one divisor at least $4$, namely $M=6$, yielding $\\{3,4,5,6\\}$.",
+          "Let $n\\ge5$. Because $n-1$ and $n-2$ are coprime, $d=(n-1)(n-2)$ divides $L$. The number $d$ is even, so $d$ and $d/2$ are distinct divisors of $L$; moreover $$\\frac d2-n=\\frac{n(n-5)+2}{2}>0.$$ Hence at least two valid blocks exist for every $n\\ge5$. The two requested answers follow."
+        ],
+        "stepsZh": [
+          "把区间写成 $\\{M-n+1,\\ldots,M\\}$，其中 $M\\ge n$，并令 $L=\\operatorname{lcm}(1,2,\\ldots,n-1)$。先证明该区间满足要求当且仅当 $M\\mid L$。",
+          "设 $M$ 整除 $\\operatorname{lcm}(M-n+1,\\ldots,M-1)$。若 $p^e$ 是 $M$ 中出现的某个素数 $p$ 的完整幂次，则 $p^e$ 必整除某个 $M-j$，其中 $1\\le j\\le n-1$。它也整除 $M$，所以 $p^e\\mid j$，从而 $p^e\\mid L$。对每个素因子重复此论证，即得 $M\\mid L$。",
+          "反过来，若 $M\\mid L$，则 $M$ 中每个完整素数幂 $p^e$ 都不超过 $n-1$。数 $M-p^e$ 位于前面的 $n-1$ 个整数中，且能被 $p^e$ 整除。因此这些整数的最小公倍数含有使其被 $M$ 整除所需的全部素数幂。",
+          "故有效区间与满足 $M\\mid L$ 且 $M\\ge n$ 的约数 $M$ 一一对应。$n=3$ 时 $L=2$，没有这样的约数；$n=4$ 时 $L=6$，不小于 $4$ 的约数只有 $M=6$，对应唯一区间 $\\{3,4,5,6\\}$。",
+          "设 $n\\ge5$。由于 $n-1$ 与 $n-2$ 互素，$d=(n-1)(n-2)$ 整除 $L$。$d$ 为偶数，所以 $d$ 与 $d/2$ 是 $L$ 的两个不同约数；并且 $$\\frac d2-n=\\frac{n(n-5)+2}{2}>0.$$ 因此每个 $n\\ge5$ 至少产生两个有效区间，两个小问的结论随即得到。"
+        ]
+      }
+    ]
+  },
+  "imo-1981-q5": {
+    "summary": "Three distinct congruent circles lie inside triangle $ABC$, share a point $O$, and each is tangent to two sides of the triangle. Prove that $O$, the incenter, and the circumcenter of $ABC$ are collinear.",
+    "summaryZh": "三个不同的全等圆位于三角形 $ABC$ 内部，有公共点 $O$，且每个圆都与三角形的两条边相切。证明 $O$、三角形的内心与外心共线。",
+    "answer": "If $I,K$ are the incenter and circumcenter, $r$ is the inradius, and $\\rho$ is the common circle radius, then $$\\overrightarrow{IO}=\\left(1-\\frac\\rho r\\right)\\overrightarrow{IK}.$$",
+    "answerZh": "若 $I,K$ 分别为内心与外心，$r$ 为内切圆半径，$\\rho$ 为三个圆的公共半径，则 $$\\overrightarrow{IO}=\\left(1-\\frac\\rho r\\right)\\overrightarrow{IK}$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1981/1981_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Apply a homothety centered at the incenter",
+        "titleZh": "使用以内心为中心的位似",
+        "topics": [
+          {"en": "Homothety", "zh": "位似"},
+          {"en": "Angle bisectors", "zh": "角平分线"},
+          {"en": "Circumcenters", "zh": "外心"}
+        ],
+        "steps": [
+          "Let $I$ and $K$ be the incenter and circumcenter, and let the inradius and the common circle radius be $r$ and $\\rho$. Equal-radius circles tangent to the same two sides from inside the corresponding angle would coincide. Hence the three distinct circles are associated with the three different vertices; denote their centers by $X_A,X_B,X_C$.",
+          "Both $X_A$ and $I$ lie on the internal bisector of angle $A$. Comparing their perpendicular distances to a side gives $$\\overrightarrow{AX_A}=\\frac\\rho r\\overrightarrow{AI}.$$ Therefore, with $t=\\rho/r$, $$\\overrightarrow{IX_A}=(1-t)\\overrightarrow{IA}.$$ The analogous identities hold at $B$ and $C$.",
+          "Thus the homothety centered at $I$ with ratio $1-t$ maps triangle $ABC$ to triangle $X_AX_BX_C$. The ratio is nonzero, since $t=1$ would put all three centers at $I$ and make the circles identical.",
+          "Under this homothety, the circumcenter $K$ maps to a point $K'$ satisfying $$\\overrightarrow{IK'}=(1-t)\\overrightarrow{IK}.$$ Because homotheties scale all distances equally, $K'$ is the circumcenter of triangle $X_AX_BX_C$.",
+          "The common point $O$ lies on all three congruent circles, so $$OX_A=OX_B=OX_C=\\rho.$$ Hence $O$ is also the circumcenter of the nondegenerate triangle of centers. By uniqueness, $O=K'$, giving the displayed vector identity and the required collinearity."
+        ],
+        "stepsZh": [
+          "设 $I,K$ 为内心和外心，内切圆半径与三个小圆的公共半径分别为 $r,\\rho$。在同一个内角中，与同一对边相切且半径相等的内置圆必重合。因此三个不同的圆分别对应三个顶点，记其圆心为 $X_A,X_B,X_C$。",
+          "$X_A$ 与 $I$ 都位于角 $A$ 的内角平分线上。比较它们到一条边的垂直距离，得到 $$\\overrightarrow{AX_A}=\\frac\\rho r\\overrightarrow{AI}.$$ 令 $t=\\rho/r$，则 $$\\overrightarrow{IX_A}=(1-t)\\overrightarrow{IA}$$；在 $B,C$ 处也有同样的关系。",
+          "所以以 $I$ 为中心、比为 $1-t$ 的位似把三角形 $ABC$ 映到三角形 $X_AX_BX_C$。该比不为零；否则 $t=1$，三个圆心都等于 $I$，三个圆便会重合。",
+          "外心 $K$ 在此位似下映到点 $K'$，并满足 $$\\overrightarrow{IK'}=(1-t)\\overrightarrow{IK}.$$ 位似等比例缩放全部距离，因此 $K'$ 是三角形 $X_AX_BX_C$ 的外心。",
+          "公共点 $O$ 位于三个全等圆上，故 $$OX_A=OX_B=OX_C=\\rho.$$ 因而 $O$ 也是这个非退化圆心三角形的外心。由外心唯一性，$O=K'$，从而得到所示向量恒等式与三点共线结论。"
+        ]
+      }
+    ]
+  },
+  "imo-1981-q6": {
+    "summary": "A function on pairs of nonnegative integers satisfies $$f(0,y)=y+1,$$ $$f(x+1,0)=f(x,1),$$ and $$f(x+1,y+1)=f\\bigl(x,f(x+1,y)\\bigr).$$ Determine $f(4,1981)$.",
+    "summaryZh": "定义在非负整数对上的函数满足 $$f(0,y)=y+1,$$ $$f(x+1,0)=f(x,1),$$ 以及 $$f(x+1,y+1)=f\\bigl(x,f(x+1,y)\\bigr).$$ 求 $f(4,1981)$。",
+    "answer": "Define $T_0=1$ and $T_{k+1}=2^{T_k}$. Then $$f(4,1981)=T_{1984}-3,$$ a power tower of $1984$ twos minus $3$.",
+    "answerZh": "定义 $T_0=1$ 且 $T_{k+1}=2^{T_k}$，则 $$f(4,1981)=T_{1984}-3,$$ 即高度为 $1984$ 的全 $2$ 幂塔再减 $3$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1981/1981_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Build the hierarchy one row at a time",
+        "titleZh": "逐层求出函数递推",
+        "topics": [
+          {"en": "Nested recurrences", "zh": "嵌套递推"},
+          {"en": "Induction", "zh": "数学归纳法"},
+          {"en": "Power towers", "zh": "幂塔"}
+        ],
+        "steps": [
+          "For $x=1$, the initial condition is $f(1,0)=f(0,1)=2$, while $$f(1,y+1)=f(0,f(1,y))=f(1,y)+1.$$ Thus $$f(1,y)=y+2.$$",
+          "Next, $f(2,0)=f(1,1)=3$ and $$f(2,y+1)=f(1,f(2,y))=f(2,y)+2,$$ so $$f(2,y)=2y+3.$$",
+          "For the third row, $f(3,0)=f(2,1)=5$ and $$f(3,y+1)=2f(3,y)+3.$$ Hence $f(3,y+1)+3=2(f(3,y)+3)$, giving $$f(3,y)=2^{y+3}-3.$$",
+          "Now $f(4,0)=f(3,1)=13$. Put $g_y=f(4,y)+3$. The recurrence becomes $$g_0=16,\\qquad g_{y+1}=2^{g_y}.$$",
+          "Define $T_0=1$ and $T_{k+1}=2^{T_k}$. Since $T_3=16$, induction gives $g_y=T_{y+3}$. Taking $y=1981$ yields $$f(4,1981)=T_{1984}-3.$$"
+        ],
+        "stepsZh": [
+          "当 $x=1$ 时，初值为 $f(1,0)=f(0,1)=2$，且 $$f(1,y+1)=f(0,f(1,y))=f(1,y)+1.$$ 因此 $$f(1,y)=y+2$$。",
+          "随后 $f(2,0)=f(1,1)=3$，并且 $$f(2,y+1)=f(1,f(2,y))=f(2,y)+2,$$ 故 $$f(2,y)=2y+3$$。",
+          "第三层有 $f(3,0)=f(2,1)=5$ 以及 $$f(3,y+1)=2f(3,y)+3.$$ 所以 $f(3,y+1)+3=2(f(3,y)+3)$，从而 $$f(3,y)=2^{y+3}-3$$。",
+          "再由 $f(4,0)=f(3,1)=13$。令 $g_y=f(4,y)+3$，递推化为 $$g_0=16,\\qquad g_{y+1}=2^{g_y}$$。",
+          "定义 $T_0=1$、$T_{k+1}=2^{T_k}$。由于 $T_3=16$，归纳得到 $g_y=T_{y+3}$。取 $y=1981$，即有 $$f(4,1981)=T_{1984}-3$$。"
+        ]
+      }
+    ]
+  }
+}
