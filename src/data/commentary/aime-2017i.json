@@ -1,0 +1,392 @@
+{
+  "aime-2017i-q1": {
+    "summary": "On the boundary of triangle $ABC$, mark its three vertices, three additional points on $AB$, four additional points on $BC$, and five additional points on $CA$. Among these $15$ points, how many triples form a triangle of positive area?",
+    "summaryZh": "在三角形 $ABC$ 的边界上标出三个顶点，并在 $AB,BC,CA$ 上分别另取 $3,4,5$ 个点。问从这 $15$ 个点中选取三个点，能够组成正面积三角形的选法数。",
+    "answer": "390",
+    "answerZh": "390",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/1",
+    "methods": [
+      {
+        "title": "Subtract the collinear triples",
+        "titleZh": "从全部三元组中减去共线情形",
+        "topics": [{"en": "Combinations", "zh": "组合数"}, {"en": "Complementary counting", "zh": "补集计数"}],
+        "steps": [
+          "There are $\\binom{15}{3}=455$ unordered triples of marked points.",
+          "A triple has zero area exactly when all three points lie on one side. Including endpoints, the sides contain $5$, $6$, and $7$ marked points.",
+          "No three vertices are counted on two different sides, so the number of degenerate triples is $\\binom53+\\binom63+\\binom73=10+20+35=65$.",
+          "Hence the required number is $455-65=390$."
+        ],
+        "stepsZh": [
+          "从 $15$ 个点中任取三个共有 $\\binom{15}{3}=455$ 种。",
+          "三点组成的三角形面积为零，当且仅当三点位于同一条边上。计入端点后三条边分别含 $5,6,7$ 个标记点。",
+          "来自不同边的退化三元组不会重复，因此共线三元组数为 $\\binom53+\\binom63+\\binom73=10+20+35=65$。",
+          "所求为 $455-65=390$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q2": {
+    "summary": "The integers $702,787,855$ leave the same positive remainder $r$ modulo a positive integer $m$. The integers $412,722,815$ leave the same positive remainder $s$ modulo a positive integer $n$, where $s\\ne r$. Find $m+n+r+s$.",
+    "summaryZh": "整数 $702,787,855$ 除以正整数 $m$ 时余数均为正整数 $r$；整数 $412,722,815$ 除以正整数 $n$ 时余数均为正整数 $s$，且 $s\\ne r$。求 $m+n+r+s$。",
+    "answer": "062",
+    "answerZh": "062",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/2",
+    "methods": [
+      {
+        "title": "Use gcds of pairwise differences",
+        "titleZh": "利用差的最大公因数",
+        "topics": [{"en": "Greatest common divisor", "zh": "最大公因数"}, {"en": "Modular arithmetic", "zh": "模运算"}],
+        "steps": [
+          "Equal remainders modulo $m$ imply $m\\mid(787-702)=85$ and $m\\mid(855-787)=68$. Thus $m$ divides $\\gcd(85,68)=17$.",
+          "Because the remainder is positive and less than $m$, $m>1$; hence $m=17$ and $r=702\\bmod17=5$.",
+          "Similarly, $n$ divides both $722-412=310$ and $815-722=93$, so $n=\\gcd(310,93)=31$ and $s=412\\bmod31=9$.",
+          "The condition $s\\ne r$ holds, and $m+n+r+s=17+31+5+9=62$."
+        ],
+        "stepsZh": [
+          "同余数说明 $m\\mid(787-702)=85$ 且 $m\\mid(855-787)=68$，故 $m$ 整除 $\\gcd(85,68)=17$。",
+          "余数为正且小于除数，所以 $m>1$；于是 $m=17$，并有 $r=702\\bmod17=5$。",
+          "同理，$n$ 同时整除 $722-412=310$ 与 $815-722=93$，所以 $n=\\gcd(310,93)=31$，$s=412\\bmod31=9$。",
+          "确有 $s\\ne r$，因此 $m+n+r+s=17+31+5+9=62$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q3": {
+    "summary": "For each positive integer $n$, let $d_n$ be the units digit of the triangular number $1+2+\\cdots+n$. Find $\\sum_{n=1}^{2017}d_n$ modulo $1000$.",
+    "summaryZh": "对每个正整数 $n$，令 $d_n$ 为三角数 $1+2+\\cdots+n$ 的个位数字。求 $\\sum_{n=1}^{2017}d_n$ 除以 $1000$ 的余数。",
+    "answer": "069",
+    "answerZh": "069",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/3",
+    "methods": [
+      {
+        "title": "Exploit the period modulo 10",
+        "titleZh": "利用模十周期",
+        "topics": [{"en": "Triangular numbers", "zh": "三角数"}, {"en": "Periodicity", "zh": "周期性"}],
+        "steps": [
+          "Let $T_n=n(n+1)/2$. Then $T_{n+20}-T_n=20n+210$, a multiple of $10$, so $d_{n+20}=d_n$.",
+          "One period is $(1,3,6,0,5,1,8,6,5,5,6,8,1,5,0,6,3,1,0,0)$, whose sum is $70$.",
+          "Since $2017=100\\cdot20+17$, the total is $100\\cdot70$ plus the first $17$ entries. Those entries sum to $70-(1+0+0)=69$.",
+          "Thus the full sum is $7069$, whose remainder modulo $1000$ is $069$."
+        ],
+        "stepsZh": [
+          "记 $T_n=n(n+1)/2$。由于 $T_{n+20}-T_n=20n+210$ 是 $10$ 的倍数，故 $d_{n+20}=d_n$。",
+          "一个周期为 $(1,3,6,0,5,1,8,6,5,5,6,8,1,5,0,6,3,1,0,0)$，其和为 $70$。",
+          "因为 $2017=100\\cdot20+17$，总和等于 $100\\cdot70$ 加上周期前 $17$ 项。前 $17$ 项之和为 $70-(1+0+0)=69$。",
+          "故总和为 $7069$，模 $1000$ 的余数为 $069$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q4": {
+    "summary": "A triangular pyramid has a base with side lengths $20,20,24$, and each of its three lateral edges has length $25$. If its volume is $m\\sqrt n$, where $n$ is squarefree, find $m+n$.",
+    "summaryZh": "一个三棱锥的底面三边长为 $20,20,24$，三条侧棱均长 $25$。若体积为 $m\\sqrt n$，其中 $n$ 无平方因子，求 $m+n$。",
+    "answer": "803",
+    "answerZh": "803",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/4",
+    "methods": [
+      {
+        "title": "Find the base circumradius and pyramid height",
+        "titleZh": "由底面外接圆半径求棱锥高",
+        "topics": [{"en": "Circumradius", "zh": "外接圆半径"}, {"en": "Pyramid volume", "zh": "棱锥体积"}],
+        "steps": [
+          "The altitude of the isosceles base to its side of length $24$ is $\\sqrt{20^2-12^2}=16$, so the base area is $K=\\frac12\\cdot24\\cdot16=192$.",
+          "Because the apex is equidistant from the three base vertices, its perpendicular projection is the base circumcenter. The circumradius is $R=\\frac{20\\cdot20\\cdot24}{4K}=\\frac{25}{2}$.",
+          "If $h$ is the pyramid height, then $h^2+R^2=25^2$, giving $h=\\frac{25\\sqrt3}{2}$.",
+          "The volume is $\\frac13Kh=\\frac13\\cdot192\\cdot\\frac{25\\sqrt3}{2}=800\\sqrt3$, so $m+n=803$."
+        ],
+        "stepsZh": [
+          "底面等腰三角形对长为 $24$ 的边作高，得高 $\\sqrt{20^2-12^2}=16$，故底面积 $K=\\frac12\\cdot24\\cdot16=192$。",
+          "顶点到底面三个顶点等距，因此其垂足是底面外心。底面外接圆半径为 $R=\\frac{20\\cdot20\\cdot24}{4K}=\\frac{25}{2}$。",
+          "设棱锥高为 $h$，则 $h^2+R^2=25^2$，从而 $h=\\frac{25\\sqrt3}{2}$。",
+          "体积为 $\\frac13Kh=\\frac13\\cdot192\\cdot\\frac{25\\sqrt3}{2}=800\\sqrt3$，故 $m+n=803$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q5": {
+    "summary": "The same positive rational number is written as $ab.cd_8$ in base eight and as $bb.ba_{12}$ in base twelve, where all displayed digits are nonzero. Find the ordinary base-ten three-digit number $abc$.",
+    "summaryZh": "同一个正有理数在八进制中写成 $ab.cd_8$，在十二进制中写成 $bb.ba_{12}$，且所出现的各位数字均非零。求由数字 $a,b,c$ 组成的十进制三位数 $abc$。",
+    "answer": "321",
+    "answerZh": "321",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/5",
+    "methods": [
+      {
+        "title": "Match integer and fractional parts",
+        "titleZh": "分别比较整数部分与小数部分",
+        "topics": [{"en": "Number bases", "zh": "进位制"}, {"en": "Place value", "zh": "数位值"}],
+        "steps": [
+          "Equality of the integer parts gives $8a+b=12b+b$, hence $2a=3b$. Since $a,b$ are nonzero base-eight digits, $(a,b)$ is either $(3,2)$ or $(6,4)$.",
+          "Equality of the fractional parts gives $\\frac c8+\\frac d{64}=\\frac b{12}+\\frac a{144}$.",
+          "For $(a,b)=(6,4)$ this forces $8c+d=24$, impossible with $1\\le c,d\\le7$. For $(a,b)=(3,2)$ it gives $8c+d=12$.",
+          "Thus $c=1,d=4$, and indeed $32.14_8=22.23_{12}$. Therefore $abc=321$."
+        ],
+        "stepsZh": [
+          "比较整数部分：$8a+b=12b+b$，所以 $2a=3b$。由于 $a,b$ 是非零八进制数字，只可能有 $(a,b)=(3,2)$ 或 $(6,4)$。",
+          "比较小数部分得到 $\\frac c8+\\frac d{64}=\\frac b{12}+\\frac a{144}$。",
+          "当 $(a,b)=(6,4)$ 时需有 $8c+d=24$，这与 $1\\le c,d\\le7$ 矛盾；当 $(a,b)=(3,2)$ 时得到 $8c+d=12$。",
+          "故 $c=1,d=4$，并且确有 $32.14_8=22.23_{12}$。所以 $abc=321$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q6": {
+    "summary": "An isosceles triangle is inscribed in a circle, and each of its two equal angles measures $x$ degrees. Two points are chosen independently and uniformly on the circle, forming a chord. If the probability that the chord intersects the triangle is $14/25$, find the difference between the largest and smallest possible $x$.",
+    "summaryZh": "一个等腰三角形内接于圆，两底角均为 $x$ 度。在圆周上独立均匀随机选取两点并连接成弦。若该弦与三角形相交的概率为 $14/25$，求 $x$ 的最大可能值与最小可能值之差。",
+    "answer": "048",
+    "answerZh": "048",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/6",
+    "methods": [
+      {
+        "title": "Count chords whose endpoints lie in one arc",
+        "titleZh": "按弦的两端是否落在同一段弧计数",
+        "topics": [{"en": "Geometric probability", "zh": "几何概率"}, {"en": "Inscribed angles", "zh": "圆周角"}],
+        "steps": [
+          "The three vertices divide the circle into arcs of $2x,2x,$ and $360-4x$ degrees.",
+          "The chord misses the triangle exactly when both endpoints lie in the same one of these arcs. Hence the miss probability is $2(2x/360)^2+((360-4x)/360)^2=11/25$.",
+          "With $y=x/180$, this becomes $2y^2+(1-2y)^2=11/25$, or $75y^2-50y+7=0$.",
+          "The roots are $y=1/5$ and $7/15$, giving $x=36$ and $84$. Their difference is $48$."
+        ],
+        "stepsZh": [
+          "三个顶点把圆周分成度数为 $2x,2x,360-4x$ 的三段弧。",
+          "弦不与三角形相交，当且仅当两个端点落在同一段弧内。因此不相交概率为 $2(2x/360)^2+((360-4x)/360)^2=11/25$。",
+          "令 $y=x/180$，得到 $2y^2+(1-2y)^2=11/25$，即 $75y^2-50y+7=0$。",
+          "两根为 $y=1/5,7/15$，对应 $x=36,84$，差为 $48$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q7": {
+    "summary": "For nonnegative integers $a,b$ with $a+b\\le6$, define $T(a,b)=\\binom6a\\binom6b\\binom6{a+b}$. Let $S$ be the sum of all such $T(a,b)$. Find $S$ modulo $1000$.",
+    "summaryZh": "对满足 $a,b\\ge0$ 且 $a+b\\le6$ 的整数，定义 $T(a,b)=\\binom6a\\binom6b\\binom6{a+b}$。令 $S$ 为所有这些 $T(a,b)$ 的和，求 $S$ 除以 $1000$ 的余数。",
+    "answer": "564",
+    "answerZh": "564",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/7",
+    "methods": [
+      {
+        "title": "Double-count six-element subsets",
+        "titleZh": "对六元子集进行双重计数",
+        "topics": [{"en": "Double counting", "zh": "双重计数"}, {"en": "Vandermonde identity", "zh": "范德蒙恒等式"}],
+        "steps": [
+          "Use $\\binom6{a+b}=\\binom6{6-a-b}$ and set $c=6-a-b$. Then $S=\\sum_{a+b+c=6}\\binom6a\\binom6b\\binom6c$.",
+          "Take three disjoint sets of six elements. For fixed $(a,b,c)$, the product counts selections of $a,b,c$ elements from the three sets.",
+          "Summing over $a+b+c=6$ counts every six-element subset of their $18$-element union exactly once. Thus $S=\\binom{18}{6}=18564$.",
+          "Therefore $S\\equiv564\\pmod{1000}$."
+        ],
+        "stepsZh": [
+          "利用 $\\binom6{a+b}=\\binom6{6-a-b}$，令 $c=6-a-b$，则 $S=\\sum_{a+b+c=6}\\binom6a\\binom6b\\binom6c$。",
+          "取三个互不相交的六元集合。固定 $(a,b,c)$ 时，该乘积表示分别从三个集合中选取 $a,b,c$ 个元素的方法数。",
+          "对 $a+b+c=6$ 求和，恰好把这 $18$ 个元素的每个六元子集计数一次。因此 $S=\\binom{18}{6}=18564$。",
+          "故 $S\\equiv564\\pmod{1000}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q8": {
+    "summary": "Choose $a,b$ independently and uniformly from $(0,75)$. Points $O,P$ satisfy $OP=200$. On one side of $OP$, construct right triangles $OQP$ and $ORP$ with right angles at $Q,R$ and with $\\angle POQ=a^\\circ$, $\\angle POR=b^\\circ$. If $\\Pr(QR\\le100)=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "从区间 $(0,75)$ 中独立均匀选取 $a,b$。平面上 $OP=200$；在直线 $OP$ 同侧构造直角三角形 $OQP,ORP$，直角分别在 $Q,R$，并满足 $\\angle POQ=a^\\circ$、$\\angle POR=b^\\circ$。若 $\\Pr(QR\\le100)=m/n$ 且分数最简，求 $m+n$。",
+    "answer": "041",
+    "answerZh": "041",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/8",
+    "methods": [
+      {
+        "title": "Convert the chord condition into a region in the $ab$-plane",
+        "titleZh": "把弦长条件转化为 $ab$ 平面中的区域",
+        "topics": [{"en": "Thales' theorem", "zh": "泰勒斯定理"}, {"en": "Geometric probability", "zh": "几何概率"}],
+        "steps": [
+          "The right angles place $Q$ and $R$ on the circle with diameter $OP$, whose radius is $100$.",
+          "On this circle, $\\angle QOR=|a-b|$, so $QR=200\\sin|a-b|$. Since $|a-b|<75^\\circ$, the condition $QR\\le100$ is equivalent to $|a-b|\\le30$.",
+          "All pairs $(a,b)$ fill a $75\\times75$ square. The excluded region $|a-b|>30$ consists of two right isosceles triangles, each with leg $45$.",
+          "Thus the probability is $1-45^2/75^2=16/25$, and $m+n=41$."
+        ],
+        "stepsZh": [
+          "$Q,R$ 处的直角说明两点都在以 $OP$ 为直径的圆上，该圆半径为 $100$。",
+          "在此圆中，$\\angle QOR=|a-b|$，所以 $QR=200\\sin|a-b|$。由于 $|a-b|<75^\\circ$，条件 $QR\\le100$ 等价于 $|a-b|\\le30$。",
+          "所有 $(a,b)$ 对应一个 $75\\times75$ 正方形。排除区域 $|a-b|>30$ 是两个直角等腰三角形，每个直角边长 $45$。",
+          "故概率为 $1-45^2/75^2=16/25$，从而 $m+n=41$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q9": {
+    "summary": "Let $a_{10}=10$ and, for every integer $n>10$, let $a_n=100a_{n-1}+n$. Find the least $n>10$ for which $99$ divides $a_n$.",
+    "summaryZh": "设 $a_{10}=10$，并对每个整数 $n>10$ 定义 $a_n=100a_{n-1}+n$。求使 $99\\mid a_n$ 的最小整数 $n>10$。",
+    "answer": "045",
+    "answerZh": "045",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/9",
+    "methods": [
+      {
+        "title": "Reduce the recurrence modulo $99$",
+        "titleZh": "在模 $99$ 下化简递推式",
+        "topics": [{"en": "Modular arithmetic", "zh": "模运算"}, {"en": "Chinese Remainder Theorem", "zh": "中国剩余定理"}],
+        "steps": [
+          "Since $100\\equiv1\\pmod{99}$, iteration gives $a_n\\equiv10+11+\\cdots+n=\\frac{(n+10)(n-9)}2\\pmod{99}$.",
+          "The factors $n+10$ and $n-9$ differ by $19$, so they cannot both be divisible by $3$. Thus all of the factor $9$ must divide one factor, while $11$ divides the other, unless one factor is divisible by $99$.",
+          "The four cases first occur at $n=108$ for $99\\mid n-9$, $n=89$ for $99\\mid n+10$, $n=53$ for $9\\mid n+10$ and $11\\mid n-9$, and $n=45$ for $11\\mid n+10$ and $9\\mid n-9$.",
+          "The least is $45$; indeed $(55\\cdot36)/2=990$ is divisible by $99$."
+        ],
+        "stepsZh": [
+          "因为 $100\\equiv1\\pmod{99}$，迭代递推式得 $a_n\\equiv10+11+\\cdots+n=\\frac{(n+10)(n-9)}2\\pmod{99}$。",
+          "两因子 $n+10$ 与 $n-9$ 相差 $19$，不可能同时被 $3$ 整除。因此因子 $9$ 必须完整地整除其中一个，而 $11$ 整除另一个；或者某一个因子直接被 $99$ 整除。",
+          "四种情形首次出现的 $n$ 分别为：$108,89,53,45$。它们依次对应 $99\\mid n-9$、$99\\mid n+10$、$9\\mid n+10,11\\mid n-9$、$11\\mid n+10,9\\mid n-9$。",
+          "最小值为 $45$；此时 $(55\\cdot36)/2=990$，确为 $99$ 的倍数。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q10": {
+    "summary": "Let $z_1=18+83i$, $z_2=18+39i$, and $z_3=78+99i$. Among complex numbers $z$ for which $\\frac{z_3-z_1}{z_2-z_1}\\frac{z-z_2}{z-z_3}$ is real, choose the unique one with greatest imaginary part. Find its real part.",
+    "summaryZh": "设 $z_1=18+83i$、$z_2=18+39i$、$z_3=78+99i$。在所有使 $\\frac{z_3-z_1}{z_2-z_1}\\frac{z-z_2}{z-z_3}$ 为实数的复数 $z$ 中，取虚部最大的唯一一个，求其实部。",
+    "answer": "056",
+    "answerZh": "056",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/10",
+    "methods": [
+      {
+        "title": "Interpret the real cross-ratio as concyclicity",
+        "titleZh": "把交比为实数解释为四点共圆",
+        "topics": [{"en": "Complex numbers", "zh": "复数"}, {"en": "Concyclic points", "zh": "四点共圆"}],
+        "steps": [
+          "The argument of $(z_3-z_1)/(z_2-z_1)$ is the directed angle from $z_1z_2$ to $z_1z_3$, while the second quotient gives the directed angle from $zz_3$ to $zz_2$.",
+          "Their product is real exactly when these angles agree modulo $180^\\circ$. By the converse of the inscribed-angle theorem, $z_1,z_2,z_3,z$ are concyclic.",
+          "The segment joining $(18,39)$ and $(18,83)$ has perpendicular bisector $y=61$. The segment joining $(18,39)$ and $(78,99)$ has midpoint $(48,69)$ and slope $1$, so its perpendicular bisector is $y-69=-(x-48)$.",
+          "Their intersection is $(56,61)$, the circle's center. The point of greatest imaginary part lies directly above the center, so its real part is $56$."
+        ],
+        "stepsZh": [
+          "商 $(z_3-z_1)/(z_2-z_1)$ 的辐角表示从 $z_1z_2$ 到 $z_1z_3$ 的有向角，第二个商则表示从 $zz_3$ 到 $zz_2$ 的有向角。",
+          "乘积为实数恰好意味着这两个角模 $180^\\circ$ 相等。由圆周角定理的逆定理，$z_1,z_2,z_3,z$ 四点共圆。",
+          "连接 $(18,39)$ 与 $(18,83)$ 的线段中垂线为 $y=61$。连接 $(18,39)$ 与 $(78,99)$ 的线段中点为 $(48,69)$、斜率为 $1$，故中垂线为 $y-69=-(x-48)$。",
+          "两中垂线交于 $(56,61)$，即圆心。圆上虚部最大的点位于圆心正上方，所以其实部为 $56$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q11": {
+    "summary": "Arrange the numbers $1,2,\\ldots,9$ in a $3\\times3$ array. Take the median in each row, then take the median $m$ of those three row medians. If $Q$ arrangements have $m=5$, find $Q$ modulo $1000$.",
+    "summaryZh": "把数字 $1,2,\\ldots,9$ 排入一个 $3\\times3$ 方阵。先求每行三个数的中位数，再求这三个行中位数的中位数 $m$。若共有 $Q$ 种排列使 $m=5$，求 $Q$ 除以 $1000$ 的余数。",
+    "answer": "360",
+    "answerZh": "360",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/11",
+    "methods": [
+      {
+        "title": "Count low-high letter patterns first",
+        "titleZh": "先对高低类别排列计数",
+        "topics": [{"en": "Casework", "zh": "分类讨论"}, {"en": "Permutations", "zh": "排列"}],
+        "steps": [
+          "Call $1,2,3,4$ entries L and $6,7,8,9$ entries G. For $m=5$, the row containing $5$ must have pattern L5G in some order.",
+          "The remaining two rows must have medians on opposite sides of $5$. Their types are either LLL and GGG, or LLG and LGG.",
+          "Assign the three row types to the rows in $3!$ ways and order L5G in $3!$ ways. The first case contributes $6\\cdot6$, while the second contributes $6\\cdot6\\cdot3\\cdot3$. Thus there are $360$ letter patterns.",
+          "Fill the four L positions in $4!$ ways and the four G positions in $4!$ ways. Hence $Q=360(4!)^2=207360$, so the required remainder is $360$."
+        ],
+        "stepsZh": [
+          "把 $1,2,3,4$ 记作 L，把 $6,7,8,9$ 记作 G。若 $m=5$，含有 $5$ 的一行必须按某种次序呈 L5G 型。",
+          "另外两行的中位数必须分别小于和大于 $5$，所以它们的类型只能是 LLL 与 GGG，或 LLG 与 LGG。",
+          "三种行类型可按 $3!$ 种方式分配到三行，L5G 行内部有 $3!$ 种排列。第一类贡献 $6\\cdot6$，第二类贡献 $6\\cdot6\\cdot3\\cdot3$，共 $360$ 种字母型。",
+          "四个 L 位置可用小于 $5$ 的四个数按 $4!$ 种方式填入，G 位置同理。因此 $Q=360(4!)^2=207360$，所求余数为 $360$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q12": {
+    "summary": "A set $S$ is product-free if no $a,b,c\\in S$ (not necessarily distinct) satisfy $ab=c$. How many product-free subsets does $\\{1,2,\\ldots,10\\}$ have?",
+    "summaryZh": "若集合 $S$ 中不存在不必互异的 $a,b,c$ 使 $ab=c$，则称 $S$ 为无乘积集合。求 $\\{1,2,\\ldots,10\\}$ 的无乘积子集个数。",
+    "answer": "252",
+    "answerZh": "252",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/12",
+    "methods": [
+      {
+        "title": "Classify by the least element",
+        "titleZh": "按最小元素分类",
+        "topics": [{"en": "Subsets", "zh": "子集"}, {"en": "Casework", "zh": "分类讨论"}],
+        "steps": [
+          "No product-free set contains $1$, because $1\\cdot1=1$. If the least element is at least $4$ (including the empty set), every subset of $\\{4,\\ldots,10\\}$ works, giving $2^7=128$.",
+          "If the least element is $2$, then $4$ is forbidden; $7,8$ are unrestricted. In $\\{3,6,9\\}$ the allowed choices are $\\varnothing,\\{3\\},\\{6\\},\\{9\\},\\{6,9\\}$, and in $\\{5,10\\}$ there are three allowed choices. This gives $2^2\\cdot5\\cdot3=60$.",
+          "If the least element is $3$, then $9$ is forbidden, while any subset of $\\{4,5,6,7,8,10\\}$ may be included. This gives $2^6=64$.",
+          "The total is $128+60+64=252$."
+        ],
+        "stepsZh": [
+          "无乘积集合不能含 $1$，因为 $1\\cdot1=1$。若最小元素至少为 $4$（把空集也计入此类），则 $\\{4,\\ldots,10\\}$ 的任意子集都符合要求，共 $2^7=128$ 个。",
+          "若最小元素为 $2$，则不能含 $4$，而 $7,8$ 可任意选择。在 $\\{3,6,9\\}$ 中允许的选择为 $\\varnothing,\\{3\\},\\{6\\},\\{9\\},\\{6,9\\}$；在 $\\{5,10\\}$ 中有三种允许选择。因此共有 $2^2\\cdot5\\cdot3=60$ 个。",
+          "若最小元素为 $3$，则不能含 $9$，而 $\\{4,5,6,7,8,10\\}$ 的任意子集均可加入，共 $2^6=64$ 个。",
+          "总数为 $128+60+64=252$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q13": {
+    "summary": "For each integer $m\\ge2$, let $Q(m)$ be the least positive integer such that every $n\\ge Q(m)$ admits a perfect cube $k^3$ with $n<k^3\\le mn$. Find $\\sum_{m=2}^{2017}Q(m)$ modulo $1000$.",
+    "summaryZh": "对每个整数 $m\\ge2$，令 $Q(m)$ 为满足下述性质的最小正整数：每当 $n\\ge Q(m)$ 时，总存在完全立方数 $k^3$ 使 $n<k^3\\le mn$。求 $\\sum_{m=2}^{2017}Q(m)$ 除以 $1000$ 的余数。",
+    "answer": "059",
+    "answerZh": "059",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/13",
+    "methods": [
+      {
+        "title": "Control the gaps between consecutive cubes",
+        "titleZh": "控制相邻完全立方数之间的空档",
+        "topics": [{"en": "Perfect powers", "zh": "完全幂"}, {"en": "Bounding", "zh": "估计与界"}],
+        "steps": [
+          "If $k^3\\le n<(k+1)^3$, the next cube lies in $(n,mn]$ whenever $(k+1)^3\\le mk^3$, or $(1+1/k)^3\\le m$.",
+          "For $m\\ge8$ this holds for every $k\\ge1$, so $Q(m)=1$. For $4\\le m\\le7$, $n=1$ fails, but $8\\le4n$ covers $2\\le n\\le7$ and $(1+1/k)^3<4$ for $k\\ge2$; hence $Q(m)=2$.",
+          "For $m=3$, $n=8$ fails but every $n\\ge9$ works, so $Q(3)=9$. For $m=2$, $n=31$ fails but every $n\\ge32$ works, so $Q(2)=32$.",
+          "Therefore the sum is $32+9+4\\cdot2+2010\\cdot1=2059$, whose required remainder is $059$."
+        ],
+        "stepsZh": [
+          "若 $k^3\\le n<(k+1)^3$，只要 $(k+1)^3\\le mk^3$，即 $(1+1/k)^3\\le m$，下一个立方数就落在 $(n,mn]$ 中。",
+          "当 $m\\ge8$ 时该不等式对所有 $k\\ge1$ 成立，所以 $Q(m)=1$。当 $4\\le m\\le7$ 时，$n=1$ 不成立；但 $8\\le4n$ 覆盖 $2\\le n\\le7$，且 $k\\ge2$ 时 $(1+1/k)^3<4$，故 $Q(m)=2$。",
+          "当 $m=3$ 时，$n=8$ 不成立而所有 $n\\ge9$ 均成立，所以 $Q(3)=9$。当 $m=2$ 时，$n=31$ 不成立而所有 $n\\ge32$ 均成立，所以 $Q(2)=32$。",
+          "因此总和为 $32+9+4\\cdot2+2010\\cdot1=2059$，所求余数为 $059$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q14": {
+    "summary": "Let $a>1$ and $x>1$ satisfy $\\log_a\\!\\left(\\log_a(\\log_a2)+\\log_a24-128\\right)=128$ and $\\log_a(\\log_a x)=256$. Find $x$ modulo $1000$.",
+    "summaryZh": "设 $a>1,x>1$，且满足 $\\log_a\\!\\left(\\log_a(\\log_a2)+\\log_a24-128\\right)=128$ 与 $\\log_a(\\log_a x)=256$。求 $x$ 除以 $1000$ 的余数。",
+    "answer": "896",
+    "answerZh": "896",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/14",
+    "methods": [
+      {
+        "title": "Solve for the base, then use modular exponentiation",
+        "titleZh": "先确定对数底，再作模幂运算",
+        "topics": [{"en": "Logarithms", "zh": "对数"}, {"en": "Chinese Remainder Theorem", "zh": "中国剩余定理"}],
+        "steps": [
+          "Exponentiating the first equation twice yields $24\\log_a2=a^{128}\\,a^{a^{128}}$, equivalently $2^{24}=a^{a^{128}a^{a^{128}}}$.",
+          "Let $t=a^{a^{128}}$. Then $t^t=(2^3)^{2^3}$; since $t^t$ is strictly increasing for $t>1$, $t=8$. Writing $a=2^c$ gives $c2^{128c}=3$, whose positive solution is $c=3/64$.",
+          "The second equation gives $x=a^{a^{256}}$. Now $a^{256}=2^{12}=4096$, so $x=(2^{3/64})^{4096}=2^{192}$.",
+          "We have $x\\equiv0\\pmod8$. Also $2^{192}\\equiv2^{-8}\\equiv21\\pmod{125}$. The simultaneous congruences give $x\\equiv896\\pmod{1000}$."
+        ],
+        "stepsZh": [
+          "对第一个等式连续取指数，得到 $24\\log_a2=a^{128}\\,a^{a^{128}}$，等价于 $2^{24}=a^{a^{128}a^{a^{128}}}$。",
+          "令 $t=a^{a^{128}}$，则 $t^t=(2^3)^{2^3}$。因 $t>1$ 时 $t^t$ 严格递增，故 $t=8$。写成 $a=2^c$，得到 $c2^{128c}=3$，其正解为 $c=3/64$。",
+          "第二个等式给出 $x=a^{a^{256}}$。又 $a^{256}=2^{12}=4096$，所以 $x=(2^{3/64})^{4096}=2^{192}$。",
+          "显然 $x\\equiv0\\pmod8$；又 $2^{192}\\equiv2^{-8}\\equiv21\\pmod{125}$。联立同余式得到 $x\\equiv896\\pmod{1000}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2017i-q15": {
+    "summary": "A right triangle has legs $5$ and $2\\sqrt3$ and hypotenuse $\\sqrt{37}$. Among equilateral triangles having one vertex on each side of this right triangle, the least possible area is $m\\sqrt p/n$, where $\\gcd(m,n)=1$ and $p$ is squarefree. Find $m+n+p$.",
+    "summaryZh": "一个直角三角形的两条直角边长为 $5$ 与 $2\\sqrt3$，斜边长为 $\\sqrt{37}$。在每个顶点分别位于该直角三角形三条边上的所有等边三角形中，最小面积为 $m\\sqrt p/n$，其中 $\\gcd(m,n)=1$ 且 $p$ 无平方因子。求 $m+n+p$。",
+    "answer": "145",
+    "answerZh": "145",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2017I/problem/15",
+    "methods": [
+      {
+        "title": "Parameterize the side between the two legs",
+        "titleZh": "参数化连接两条直角边的等边三角形边",
+        "topics": [{"en": "Coordinate geometry", "zh": "解析几何"}, {"en": "Trigonometric optimization", "zh": "三角函数最优化"}],
+        "steps": [
+          "Place the right triangle at $(0,0),(5,0),(0,2\\sqrt3)$. Its hypotenuse is $2\\sqrt3x+5y=10\\sqrt3$.",
+          "Let the equilateral triangle have side length $s$, with the two vertices on the legs at $(s\\cos\\theta,0)$ and $(0,s\\sin\\theta)$. The inward third vertex is $\\frac s2(\\cos\\theta+\\sqrt3\\sin\\theta,\\sin\\theta+\\sqrt3\\cos\\theta)$.",
+          "Putting this vertex on the hypotenuse gives $s=\\frac{20\\sqrt3}{7\\sqrt3\\cos\\theta+11\\sin\\theta}$. By Cauchy-Schwarz, the denominator is at most $\\sqrt{(7\\sqrt3)^2+11^2}=2\\sqrt{67}$, and equality is geometrically admissible.",
+          "Thus $s^2=300/67$ at the minimum. The area is $\\frac{\\sqrt3}{4}s^2=\\frac{75\\sqrt3}{67}$, so $m+n+p=75+67+3=145$."
+        ],
+        "stepsZh": [
+          "把直角三角形三个顶点置于 $(0,0),(5,0),(0,2\\sqrt3)$，则斜边方程为 $2\\sqrt3x+5y=10\\sqrt3$。",
+          "设等边三角形边长为 $s$，位于两条直角边上的两个顶点为 $(s\\cos\\theta,0)$ 与 $(0,s\\sin\\theta)$。朝三角形内部的第三个顶点为 $\\frac s2(\\cos\\theta+\\sqrt3\\sin\\theta,\\sin\\theta+\\sqrt3\\cos\\theta)$。",
+          "令第三个顶点落在斜边上，得到 $s=\\frac{20\\sqrt3}{7\\sqrt3\\cos\\theta+11\\sin\\theta}$。由柯西不等式，分母至多为 $\\sqrt{(7\\sqrt3)^2+11^2}=2\\sqrt{67}$，且取等位置确实落在三边内部。",
+          "故最小时 $s^2=300/67$，面积为 $\\frac{\\sqrt3}{4}s^2=\\frac{75\\sqrt3}{67}$，所以 $m+n+p=75+67+3=145$。"
+        ]
+      }
+    ]
+  }
+}
