@@ -1,4 +1,33 @@
 {
+  "step-2016-p1-q1": {
+    "summary": "For $n=1,2,3,4$, define $p_n(x)=(x+1)^{2n}-(2n+1)x(x^2+x+1)^{n-1}$ and $q_n(x)=(x^{2n+1}+1)/(x+1)$ for $x\\ne-1$. Verify $p_n\\equiv q_n$ for $n=1,2,3$ but not $n=4$. Then use these identities to factor $(300^3+1)/301$ and $(7^{49}+1)/(7^7+1)$ into two non-trivial factors.",
+    "summaryZh": "对 $n=1,2,3,4$，定义 $p_n(x)=(x+1)^{2n}-(2n+1)x(x^2+x+1)^{n-1}$，并在 $x\\ne-1$ 时定义 $q_n(x)=(x^{2n+1}+1)/(x+1)$。验证 $n=1,2,3$ 时 $p_n\\equiv q_n$，而 $n=4$ 时不成立；再利用这些恒等式把 $(300^3+1)/301$ 与 $(7^{49}+1)/(7^7+1)$ 分解成两个非平凡因子。",
+    "answer": "$p_n=q_n=x^{2n}-x^{2n-1}+\\cdots-x+1$ for $n=1,2,3$, while $p_4(1)=13\\ne1=q_4(1)$. The first number is $271\\cdot331$. The second is $[(7^7+1)^3-7^4(7^{14}+7^7+1)][(7^7+1)^3+7^4(7^{14}+7^7+1)]$.",
+    "answerZh": "$n=1,2,3$ 时 $p_n=q_n=x^{2n}-x^{2n-1}+\\cdots-x+1$；但 $p_4(1)=13\\ne1=q_4(1)$。第一数分解为 $271\\cdot331$；第二数分解为 $[(7^7+1)^3-7^4(7^{14}+7^7+1)][(7^7+1)^3+7^4(7^{14}+7^7+1)]$。",
+    "methods": [
+      {
+        "title": "Alternating quotient and difference of two squares",
+        "titleZh": "交错商式与平方差",
+        "topics": [
+          {"en": "Polynomial identities", "zh": "多项式恒等式"},
+          {"en": "Difference of two squares", "zh": "平方差分解"}
+        ],
+        "steps": [
+          "Because $2n+1$ is odd, $q_n(x)=\\sum_{k=0}^{2n}(-x)^k=x^{2n}-x^{2n-1}+\\cdots-x+1$. Direct expansion gives $p_1=q_1$, $p_2=q_2$ and $p_3=q_3$.",
+          "A single value disproves the fourth identity: $p_4(1)=2^8-9\\cdot3^3=13$, whereas $q_4(1)=(1^9+1)/2=1$.",
+          "For $(300^3+1)/301$, use $n=1,x=300$. Since $3x=30^2$, $p_1(300)=301^2-30^2=(301-30)(301+30)=271\\cdot331$.",
+          "For $(7^{49}+1)/(7^7+1)$, use $n=3,x=7^7$. Since $7x=7^8=(7^4)^2$, $p_3(x)=(x+1)^6-[7^4(x^2+x+1)]^2$. Applying the square-difference formula gives the two displayed factors; the minus factor is positive and greater than $1$, so both factors are non-trivial."
+        ],
+        "stepsZh": [
+          "由于 $2n+1$ 为奇数，$q_n(x)=\\sum_{k=0}^{2n}(-x)^k=x^{2n}-x^{2n-1}+\\cdots-x+1$。直接展开可得 $p_1=q_1$、$p_2=q_2$、$p_3=q_3$。",
+          "检验一个点即可否定第四个恒等式：$p_4(1)=2^8-9\\cdot3^3=13$，而 $q_4(1)=(1^9+1)/2=1$。",
+          "对 $(300^3+1)/301$，取 $n=1,x=300$。因 $3x=30^2$，故 $p_1(300)=301^2-30^2=(301-30)(301+30)=271\\cdot331$。",
+          "对 $(7^{49}+1)/(7^7+1)$，取 $n=3,x=7^7$。因 $7x=7^8=(7^4)^2$，有 $p_3(x)=(x+1)^6-[7^4(x^2+x+1)]^2$。用平方差公式即得所列两因子；负号因子仍大于 $1$，故两因子均非平凡。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=1"
+  },
   "step-2016-p1-q2": {
     "summary": "Let $S=\\sqrt{1+x^2}$ and $L=\\ln(x+S)$. For arbitrary real $a,b,c,d,e$, differentiate $(ax^2+bx+c)L+(dx+e)S$ and collect terms. Use the result to obtain antiderivatives of $L$, $S$ and $xL$.",
     "summaryZh": "记 $S=\\sqrt{1+x^2}$、$L=\\ln(x+S)$。设 $a,b,c,d,e$ 为任意实常数，求 $(ax^2+bx+c)L+(dx+e)S$ 的导数并合并同类项。进一步求 $L$、$S$、$xL$ 的原函数。",
@@ -66,5 +95,247 @@
       }
     ],
     "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=2"
+  },
+  "step-2016-p1-q4": {
+    "summary": "Differentiate $z/\\sqrt{1+z^2}$. The signed curvature of $y=f(x)$ is $\\kappa=f''(x)/(1+(f'(x))^2)^{3/2}$. Determine every graph whose signed curvature is a fixed non-zero constant, and interpret $\\kappa$ geometrically.",
+    "summaryZh": "求 $z/\\sqrt{1+z^2}$ 的导数。曲线 $y=f(x)$ 的有向曲率定义为 $\\kappa=f''(x)/(1+(f'(x))^2)^{3/2}$。求有向曲率为非零常数的全部函数图像，并说明 $\\kappa$ 的几何意义。",
+    "answer": "$d[z/\\sqrt{1+z^2}]/dz=(1+z^2)^{-3/2}$. For constants $a,b$, all solutions are $y=b-\\kappa^{-1}\\sqrt{1-\\kappa^2(x-a)^2}$ on $|x-a|<1/|\\kappa|$. They are open semicircular arcs of radius $1/|\\kappa|$; the sign gives the direction of bending.",
+    "answerZh": "$d[z/\\sqrt{1+z^2}]/dz=(1+z^2)^{-3/2}$。对任意常数 $a,b$，全部解为 $y=b-\\kappa^{-1}\\sqrt{1-\\kappa^2(x-a)^2}$，其中 $|x-a|<1/|\\kappa|$。它们是半径 $1/|\\kappa|$ 的开半圆弧，符号表示弯曲方向。",
+    "methods": [{
+      "title": "Recognise an exact derivative",
+      "titleZh": "识别恰当导数并两次积分",
+      "topics": [{"en":"Curvature","zh":"曲率"},{"en":"Differential equations","zh":"微分方程"}],
+      "steps": [
+        "The product rule gives $d[z(1+z^2)^{-1/2}]/dz=(1+z^2)^{-3/2}$.",
+        "Put $p=f'(x)$. By the chain rule, $d[p/\\sqrt{1+p^2}]/dx=\\kappa$. Hence $p/\\sqrt{1+p^2}=\\kappa(x-a)$ for some constant $a$.",
+        "The unsquared equation fixes the sign, so $p=\\kappa(x-a)/\\sqrt{1-\\kappa^2(x-a)^2}$ and necessarily $|x-a|<1/|\\kappa|$.",
+        "Integrating once more gives $y=b-\\kappa^{-1}\\sqrt{1-\\kappa^2(x-a)^2}$. Squaring yields $(x-a)^2+(y-b)^2=1/\\kappa^2$. Thus $|\\kappa|$ is reciprocal radius; positive curvature gives the lower, concave-up semicircle and negative curvature the upper one."
+      ],
+      "stepsZh": [
+        "由乘积法则，$d[z(1+z^2)^{-1/2}]/dz=(1+z^2)^{-3/2}$。",
+        "令 $p=f'(x)$。链式法则给出 $d[p/\\sqrt{1+p^2}]/dx=\\kappa$，故对某常数 $a$，有 $p/\\sqrt{1+p^2}=\\kappa(x-a)$。",
+        "未平方的等式决定符号，因此 $p=\\kappa(x-a)/\\sqrt{1-\\kappa^2(x-a)^2}$，并且必须有 $|x-a|<1/|\\kappa|$。",
+        "再次积分得 $y=b-\\kappa^{-1}\\sqrt{1-\\kappa^2(x-a)^2}$。平方后为 $(x-a)^2+(y-b)^2=1/\\kappa^2$，所以 $|\\kappa|$ 是半径的倒数；正曲率对应下半圆且向上凹，负曲率对应上半圆。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=2"
+  },
+  "step-2016-p1-q5": {
+    "summary": "Three mutually touching circles of radii $a,b,c$ lie above one common tangent, with the circle of radius $b$ between the other two. Prove $1/\\sqrt b=1/\\sqrt a+1/\\sqrt c$ and deduce $2(a^{-2}+b^{-2}+c^{-2})=(a^{-1}+b^{-1}+c^{-1})^2$. Conversely, prove the first relation from the second when $0<b<c<a$.",
+    "summaryZh": "三个半径分别为 $a,b,c$ 的圆两两外切，并位于同一条公切线之上，半径为 $b$ 的圆在另外两圆之间。证明 $1/\\sqrt b=1/\\sqrt a+1/\\sqrt c$，进而推出 $2(a^{-2}+b^{-2}+c^{-2})=(a^{-1}+b^{-1}+c^{-1})^2$；反之，在 $0<b<c<a$ 时由后式推出前式。",
+    "answer": "Both implications hold. After setting $x=a^{-1/2},y=b^{-1/2},z=c^{-1/2}$, the geometric relation is $y=x+z$, while the quartic relation factors as $(x-y-z)(x-y+z)(x+y-z)(x+y+z)=0$; the ordering forces $x-y+z=0$.",
+    "answerZh": "两个方向均成立。令 $x=a^{-1/2},y=b^{-1/2},z=c^{-1/2}$，几何关系化为 $y=x+z$；四次关系分解为 $(x-y-z)(x-y+z)(x+y-z)(x+y+z)=0$，给定次序迫使 $x-y+z=0$。",
+    "methods": [{
+      "title": "Tangent-point distances and Heron-type factorisation",
+      "titleZh": "切点距离与 Heron 型分解",
+      "topics": [{"en":"Touching circles","zh":"相切圆"},{"en":"Quartic factorisation","zh":"四次式分解"}],
+      "steps": [
+        "For two externally tangent circles of radii $r,s$ above the same line, the centres have vertical separation $|r-s|$ and distance $r+s$. Pythagoras gives horizontal tangent-point distance $2\\sqrt{rs}$.",
+        "If the three contact points are $P,Q,R$ in that order, then $PQ+QR=PR$ gives $\\sqrt{ab}+\\sqrt{bc}=\\sqrt{ac}$. Division by $\\sqrt{abc}$ yields $1/\\sqrt b=1/\\sqrt a+1/\\sqrt c$.",
+        "Set $x=a^{-1/2},y=b^{-1/2},z=c^{-1/2}$. The second relation is equivalent to $F=x^4+y^4+z^4-2x^2y^2-2y^2z^2-2z^2x^2=0$, and $F=(x-y-z)(x-y+z)(x+y-z)(x+y+z)$.",
+        "The first relation makes the factor $x-y+z$ zero, proving the forward implication. Conversely $b<c<a$ gives $y>z>x>0$; the other three factors are respectively negative, positive and positive, so only $x-y+z=0$ can vanish."
+      ],
+      "stepsZh": [
+        "两个半径为 $r,s$ 且在同一直线上方外切的圆，其圆心纵向距离为 $|r-s|$、圆心距为 $r+s$。勾股定理给出两切点的水平距离为 $2\\sqrt{rs}$。",
+        "若三个切点依次为 $P,Q,R$，则 $PQ+QR=PR$ 给出 $\\sqrt{ab}+\\sqrt{bc}=\\sqrt{ac}$。除以 $\\sqrt{abc}$ 即得 $1/\\sqrt b=1/\\sqrt a+1/\\sqrt c$。",
+        "令 $x=a^{-1/2},y=b^{-1/2},z=c^{-1/2}$。第二个关系等价于 $F=x^4+y^4+z^4-2x^2y^2-2y^2z^2-2z^2x^2=0$，且 $F=(x-y-z)(x-y+z)(x+y-z)(x+y+z)$。",
+        "前式使因子 $x-y+z$ 为零，从而推出后式。反过来，$b<c<a$ 给出 $y>z>x>0$；另外三个因子分别严格为负、正、正，因此只能有 $x-y+z=0$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=3"
+  },
+  "step-2016-p1-q6": {
+    "summary": "In quadrilateral $OABC$, $OA\\parallel CB$. A point $X$ lies strictly between $O$ and $A$. With position vectors $a,b,c,x$, write $c=ka+b$ and $x=ma$ and state the ranges. Define $D=OB\\cap AC$, $Y=XD\\cap BC$, $Z=OY\\cap AB$, and $T=DZ\\cap OA$. Find $z$ and prove $OT\\cdot OA=OX\\cdot TA$ and $1/OT=1/OX+1/OA$.",
+    "summaryZh": "四边形 $OABC$ 满足 $OA\\parallel CB$，点 $X$ 严格位于 $O,A$ 之间。以 $O$ 为原点，位置向量记为 $a,b,c,x$，写出 $c=ka+b$ 与 $x=ma$ 并说明参数范围。定义 $D=OB\\cap AC$、$Y=XD\\cap BC$、$Z=OY\\cap AB$、$T=DZ\\cap OA$。求 $z$，并证明 $OT\\cdot OA=OX\\cdot TA$ 及 $1/OT=1/OX+1/OA$。",
+    "answer": "$k<0$, $0<m<1$, $d=b/(1-k)$, $y=b+mka$, $z=(b+mka)/(mk+1)$, and $t=ma/(1+m)$. Hence $OT=m\\,OA/(1+m)$, which gives both required metric identities.",
+    "answerZh": "$k<0$、$0<m<1$，且 $d=b/(1-k)$、$y=b+mka$、$z=(b+mka)/(mk+1)$、$t=ma/(1+m)$。因此 $OT=m\\,OA/(1+m)$，两条长度关系随即成立。",
+    "methods": [{
+      "title": "Intersect lines in the basis $a,b$",
+      "titleZh": "在基底 $a,b$ 中联立各直线",
+      "topics": [{"en":"Vector line intersections","zh":"向量直线交点"},{"en":"Affine geometry","zh":"仿射几何"}],
+      "steps": [
+        "Since $BC$ is parallel and oppositely directed to $OA$, $c-b=ka$ with $k<0$. Since $X$ is internal to $OA$, $x=ma$ with $0<m<1$. The non-parallel vectors $a,b$ allow coefficient comparison.",
+        "Writing $D$ both on $OB$ and on $AC$ gives $d=b/(1-k)$. Intersecting $XD$ with $BC$ then gives $y=b+mka$.",
+        "A point on $OY$ is $\\rho(b+mka)$ and a point on $AB$ is $(1-\\sigma)a+\\sigma b$. Thus $\\rho=\\sigma$ and $\\rho mk=1-\\sigma$, so $z=(b+mka)/(mk+1)$ whenever the stated intersection exists.",
+        "Set a point of $DZ$ equal to a scalar multiple of $a$. Vanishing of its $b$-coefficient gives $t=ma/(1+m)$. If $A=|a|$, then $OT=mA/(1+m)$, $TA=A/(1+m)$ and $OX=mA$. Therefore $OT\\,OA=OX\\,TA$ and $1/OT=(1+m)/(mA)=1/OX+1/OA$."
+      ],
+      "stepsZh": [
+        "因 $BC$ 与 $OA$ 平行且方向相反，$c-b=ka$，其中 $k<0$。又因 $X$ 是线段 $OA$ 的内点，$x=ma$，其中 $0<m<1$。向量 $a,b$ 不平行，所以可比较其系数。",
+        "把 $D$ 同时写成 $OB$ 与 $AC$ 上的点，可得 $d=b/(1-k)$。再联立 $XD$ 与 $BC$，得到 $y=b+mka$。",
+        "$OY$ 上的点可写为 $\\rho(b+mka)$，$AB$ 上的点可写为 $(1-\\sigma)a+\\sigma b$。于是 $\\rho=\\sigma$ 且 $\\rho mk=1-\\sigma$，故在题设交点存在时，$z=(b+mka)/(mk+1)$。",
+        "把 $DZ$ 上的点与 $a$ 的标量倍数相等，令其 $b$ 系数为零，得 $t=ma/(1+m)$。设 $A=|a|$，则 $OT=mA/(1+m)$、$TA=A/(1+m)$、$OX=mA$，从而得到两条所求关系。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=4"
+  },
+  "step-2016-p1-q7": {
+    "summary": "Let $S$ be the positive integers congruent to $1$ modulo $4$ and $T$ those congruent to $3$ modulo $4$. Describe their union and intersection; study closure under multiplication; prove a composite member of $T$ has a prime factor in $T$; and analyse factorisation into $S$-primes and $T$-primes as defined in the question.",
+    "summaryZh": "设 $S$ 为模 $4$ 余 $1$ 的正整数集合，$T$ 为模 $4$ 余 $3$ 的正整数集合。描述二者的并与交，判断乘法封闭性，证明 $T$ 中的合数至少有一个素因子属于 $T$，并按题目定义研究 $S$-素数与 $T$-素数的分解。",
+    "answer": "$S\\cup T$ is the odd positive integers and $S\\cap T=\\varnothing$. Products satisfy $SS\\subset S$, $TT\\subset S$, $ST\\subset T$. Every $T$-number is a $T$-prime or a product of an odd number of $T$-primes. Non-unique $S$-factorisation occurs at $441=9\\cdot49=21\\cdot21$.",
+    "answerZh": "$S\\cup T$ 是全体正奇数，$S\\cap T=\\varnothing$；乘积满足 $SS\\subset S$、$TT\\subset S$、$ST\\subset T$。每个 $T$ 中元素要么是 $T$-素数，要么是奇数个 $T$-素数的乘积。$441=9\\cdot49=21\\cdot21$ 给出 $S$ 中的非唯一分解。",
+    "methods": [{
+      "title": "Track the parity of factors congruent to $-1$",
+      "titleZh": "追踪模 $4$ 为 $-1$ 的因子个数奇偶性",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Non-unique factorisation","zh":"非唯一分解"}],
+      "steps": [
+        "Every positive odd integer is congruent to $1$ or $3$ modulo $4$, and the classes are disjoint. Thus the union is all positive odds and the intersection is empty.",
+        "Modulo $4$, members of $S$ are $1$ and members of $T$ are $-1$. Hence $1\\cdot1=1$, $(-1)^2=1$, and $1\\cdot(-1)=-1$, proving the three product rules.",
+        "If a composite $n\\in T$ had every prime factor in $S$, repeated closure of $S$ would give $n\\in S$, a contradiction. Thus at least one prime factor lies in $T$.",
+        "Strong induction decomposes every non-$T$-prime member of $T$ into smaller $T$-numbers and ultimately into $T$-primes. A product of $r$ such factors is $(-1)^r$ modulo $4$, so $r$ must be odd.",
+        "$9,21,49$ are each $S$-prime because their proper non-unit factors are congruent to $3$ modulo $4$. Therefore $441=9\\cdot49=21^2$ is the required pair of distinct $S$-prime factorizations."
+      ],
+      "stepsZh": [
+        "每个正奇数模 $4$ 只能余 $1$ 或 $3$，且两类互不相交，所以并集为全体正奇数，交集为空。",
+        "模 $4$ 意义下，$S$ 中元素为 $1$，$T$ 中元素为 $-1$。因此 $1\\cdot1=1$、$(-1)^2=1$、$1\\cdot(-1)=-1$，得到三条乘积规则。",
+        "若合数 $n\\in T$ 的全部素因子都在 $S$ 中，利用 $S$ 的乘法封闭性将推出 $n\\in S$，矛盾。因此至少有一个素因子属于 $T$。",
+        "用强归纳把每个非 $T$-素的 $T$ 中元素分解为更小的 $T$ 中元素，最终得到 $T$-素分解。若共有 $r$ 个因子，则乘积模 $4$ 为 $(-1)^r$，故 $r$ 必为奇数。",
+        "$9,21,49$ 的所有非平凡真因子都模 $4$ 余 $3$，所以它们都是 $S$-素数。于是 $441=9\\cdot49=21^2$ 给出两种不同的 $S$-素分解。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=4"
+  },
+  "step-2016-p1-q8": {
+    "summary": "For a sequence $(u_n)$ with generating function $f(x)=\\sum_{n\\ge0}u_nx^n$, use the binomial series to find generating functions for $u_n=n$, $n(n+1)/2$, and $n^2$. Then derive generating functions for $u_n=ku_{n-1}$ with $u_0=a$, and for $u_n=u_{n-1}+u_{n-2}$ with $u_0=0,u_1=1$.",
+    "summaryZh": "序列 $(u_n)$ 的生成函数为 $f(x)=\\sum_{n\\ge0}u_nx^n$。用二项级数求 $u_n=n$、$n(n+1)/2$ 与 $n^2$ 的生成函数；再分别求递推 $u_n=ku_{n-1},u_0=a$ 以及 $u_n=u_{n-1}+u_{n-2},u_0=0,u_1=1$ 的生成函数。",
+    "answer": "$\\sum nx^n=x/(1-x)^2$, $\\sum n(n+1)x^n/2=x/(1-x)^3$, $\\sum n^2x^n=x(1+x)/(1-x)^3$; the geometric recurrence has $f(x)=a/(1-kx)$, and the Fibonacci recurrence has $f(x)=x/(1-x-x^2)$.",
+    "answerZh": "$\\sum nx^n=x/(1-x)^2$，$\\sum n(n+1)x^n/2=x/(1-x)^3$，$\\sum n^2x^n=x(1+x)/(1-x)^3$；等比递推的生成函数为 $a/(1-kx)$，Fibonacci 递推的生成函数为 $x/(1-x-x^2)$。",
+    "methods": [{
+      "title": "Translate coefficient operations into function algebra",
+      "titleZh": "把系数运算转化为函数代数",
+      "topics": [{"en":"Generating functions","zh":"生成函数"},{"en":"Linear recurrences","zh":"线性递推"}],
+      "steps": [
+        "The binomial expansions $(1-x)^{-2}=\\sum_{n\\ge0}(n+1)x^n$ and $(1-x)^{-3}=\\sum_{n\\ge0}(n+1)(n+2)x^n/2$ give the first two generating functions after multiplication by $x$ and re-indexing.",
+        "Since $n^2=2[n(n+1)/2]-n$, linearity gives $2x/(1-x)^3-x/(1-x)^2=x(1+x)/(1-x)^3$.",
+        "For $u_n=ku_{n-1}$, sum $u_nx^n=ku_{n-1}x^n$ for $n\\ge1$. Then $f-a=kxf$, hence $f=a/(1-kx)$.",
+        "For the Fibonacci recurrence, sum from $n=2$: $f-x=xf+x^2f$. Therefore $f=x/(1-x-x^2)$. Subtracting the initial terms is essential because the recurrence starts only at $n=2$."
+      ],
+      "stepsZh": [
+        "二项展开 $(1-x)^{-2}=\\sum_{n\\ge0}(n+1)x^n$ 与 $(1-x)^{-3}=\\sum_{n\\ge0}(n+1)(n+2)x^n/2$，乘以 $x$ 并换指标后得到前两个生成函数。",
+        "因 $n^2=2[n(n+1)/2]-n$，利用线性性可得 $2x/(1-x)^3-x/(1-x)^2=x(1+x)/(1-x)^3$。",
+        "对 $u_n=ku_{n-1}$，从 $n\\ge1$ 对 $u_nx^n=ku_{n-1}x^n$ 求和，得 $f-a=kxf$，所以 $f=a/(1-kx)$。",
+        "对 Fibonacci 递推，从 $n=2$ 求和得 $f-x=xf+x^2f$，故 $f=x/(1-x-x^2)$。递推从 $n=2$ 才成立，因此必须正确扣除初始项。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=5"
+  },
+  "step-2016-p1-q9": {
+    "summary": "A uniform rod $AB$ of length $2a$ rests between a vertical wall at $A$ and a horizontal rail a distance $d$ from the wall. The rod makes angle $\\theta$ with the vertical; the friction coefficients at wall and rail are $\\mu$ and $\\lambda$. In limiting equilibrium at both contacts, derive the equation for $\\theta$ when $a\\sin\\theta<d$, and the corresponding reversed-slip equation when the centre lies beyond the rail.",
+    "summaryZh": "长为 $2a$ 的均匀杆 $AB$ 在竖直墙面与距墙水平距离为 $d$ 的水平细轨之间平衡，$A$ 与墙接触，杆与竖直方向夹角为 $\\theta$。墙面和细轨处摩擦系数分别为 $\\mu,\\lambda$。两接触点均处于极限平衡时，推导 $a\\sin\\theta<d$ 的方程，并给出重心越过细轨、滑动趋势反向时的相应方程。",
+    "answer": "For downward impending slip, $d\\csc^2\\theta=a[(\\lambda+\\mu)\\cos\\theta+(1-\\lambda\\mu)\\sin\\theta]$. When the overhang makes the impending motion reverse, $d\\csc^2\\theta=a[(1-\\lambda\\mu)\\sin\\theta-(\\lambda+\\mu)\\cos\\theta]$.",
+    "answerZh": "即将向下滑动时，$d\\csc^2\\theta=a[(\\lambda+\\mu)\\cos\\theta+(1-\\lambda\\mu)\\sin\\theta]$。若悬出部分使滑动趋势反向，则 $d\\csc^2\\theta=a[(1-\\lambda\\mu)\\sin\\theta-(\\lambda+\\mu)\\cos\\theta]$。",
+    "methods": [{
+      "title": "Take moments first, then choose friction directions",
+      "titleZh": "先取矩，再判断摩擦方向",
+      "topics": [{"en":"Limiting friction","zh":"极限摩擦"},{"en":"Rigid-body equilibrium","zh":"刚体平衡"}],
+      "steps": [
+        "Let the rod have weight $W$ and meet the rail at $P$. Since $AP=d/\\sin\\theta$, moments about $A$ give $N(d/\\sin\\theta)=Wa\\sin\\theta$, so $N=Wa\\sin^2\\theta/d$.",
+        "For $a\\sin\\theta<d$, the centre of mass is between $A$ and $P$ and the rod tends to slip down the wall. Wall friction $\\mu R$ acts upward and rail friction $\\lambda N$ acts up the rod. Horizontal balance gives $R=N(\\cos\\theta-\\lambda\\sin\\theta)$.",
+        "Vertical balance is $W=\\mu R+N\\sin\\theta+\\lambda N\\cos\\theta=N[(\\lambda+\\mu)\\cos\\theta+(1-\\lambda\\mu)\\sin\\theta]$. Substitute $N$ and divide by $W\\sin^2\\theta$ to obtain the first equation.",
+        "If $a\\sin\\theta>d$ and the overhang reverses the impending motion, both friction forces reverse. Equivalently replace $\\lambda,\\mu$ by $-\\lambda,-\\mu$ in the resolved equations; this gives the second equation. If the rod still tends downward, the first equation remains the applicable limiting case."
+      ],
+      "stepsZh": [
+        "设杆重为 $W$，与细轨接触于 $P$。因为 $AP=d/\\sin\\theta$，对 $A$ 点取矩得 $N(d/\\sin\\theta)=Wa\\sin\\theta$，故 $N=Wa\\sin^2\\theta/d$。",
+        "当 $a\\sin\\theta<d$ 时，重心位于 $A,P$ 之间，杆有沿墙向下滑动的趋势。墙面摩擦 $\\mu R$ 向上，细轨摩擦 $\\lambda N$ 沿杆向上。水平平衡给出 $R=N(\\cos\\theta-\\lambda\\sin\\theta)$。",
+        "竖直平衡为 $W=\\mu R+N\\sin\\theta+\\lambda N\\cos\\theta=N[(\\lambda+\\mu)\\cos\\theta+(1-\\lambda\\mu)\\sin\\theta]$。代入 $N$ 并除以 $W\\sin^2\\theta$ 即得第一式。",
+        "若 $a\\sin\\theta>d$ 且悬出部分使运动趋势反向，则两处摩擦力都反向。等价地在平衡式中把 $\\lambda,\\mu$ 替换为 $-\\lambda,-\\mu$，得到第二式；若运动趋势仍向下，则仍使用第一式。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=6"
+  },
+  "step-2016-p1-q10": {
+    "summary": "Four collinear particles $A,B,C,D$ of masses $\\lambda m,m,m,m$ are initially equally spaced and at rest. $A$ and $D$ are projected towards the middle with speed $u$. All collisions have restitution coefficient $e$, and in the later $B$-$C$ collision, $B$ is brought to rest. Prove $e=(\\lambda-1)/(3\\lambda+1)<1/3$. If afterwards $C$ and $D$ approach with equal speeds, find $\\lambda$ and $e$.",
+    "summaryZh": "四个共线等距粒子 $A,B,C,D$ 的质量依次为 $\\lambda m,m,m,m$，初始静止；$A,D$ 同时以速度 $u$ 向中间运动。所有碰撞的恢复系数均为 $e$，随后 $B,C$ 碰撞后 $B$ 静止。证明 $e=(\\lambda-1)/(3\\lambda+1)<1/3$；若此后 $C,D$ 以相同速率相向运动，求 $\\lambda,e$。",
+    "answer": "$e=(\\lambda-1)/(3\\lambda+1)<1/3$. The additional equal-speed condition gives $\\lambda=2+\\sqrt5$ and $e=\\sqrt5-2$.",
+    "answerZh": "$e=(\\lambda-1)/(3\\lambda+1)<1/3$；附加等速条件给出 $\\lambda=2+\\sqrt5$、$e=\\sqrt5-2$。",
+    "methods": [{
+      "title": "Apply momentum and restitution to each collision",
+      "titleZh": "逐次使用动量守恒与恢复定律",
+      "topics": [{"en":"Direct collisions","zh":"正碰"},{"en":"Coefficient of restitution","zh":"恢复系数"}],
+      "steps": [
+        "Take the direction $A$ to $D$ as positive. After $A$ hits $B$, momentum and restitution give $v_B=\\lambda(1+e)u/(\\lambda+1)$. After $D$ hits $C$, $v_C=-(1+e)u/2$ and $v_D=-(1-e)u/2$.",
+        "In the $B$-$C$ collision, let the final velocity of $C$ be $w$ while $B$ stops. Momentum gives $w=v_B+v_C$ and restitution gives $w=e(v_B-v_C)$. Hence $(1-e)v_B=-(1+e)v_C$.",
+        "Substitution yields $2\\lambda(1-e)=(1+e)(\\lambda+1)$, so $e=(\\lambda-1)/(3\\lambda+1)$. Moreover $1/3-e=4/[3(3\\lambda+1)]>0$.",
+        "Now $C$ moves right with $w=(1+e)(\\lambda-1)u/[2(\\lambda+1)]$, while $D$ moves left at speed $(1-e)u/2$. Equating speeds and substituting the expression for $e$ gives $\\lambda^2-4\\lambda-1=0$. Since $\\lambda>1$, $\\lambda=2+\\sqrt5$, and then $e=\\sqrt5-2$."
+      ],
+      "stepsZh": [
+        "取 $A$ 指向 $D$ 为正方向。$A$ 与 $B$ 碰撞后，动量守恒和恢复定律给出 $v_B=\\lambda(1+e)u/(\\lambda+1)$。$D$ 与 $C$ 碰撞后，$v_C=-(1+e)u/2$、$v_D=-(1-e)u/2$。",
+        "在 $B,C$ 碰撞中，设碰后 $C$ 速度为 $w$，而 $B$ 静止。动量守恒给出 $w=v_B+v_C$，恢复定律给出 $w=e(v_B-v_C)$，故 $(1-e)v_B=-(1+e)v_C$。",
+        "代入即得 $2\\lambda(1-e)=(1+e)(\\lambda+1)$，所以 $e=(\\lambda-1)/(3\\lambda+1)$；并且 $1/3-e=4/[3(3\\lambda+1)]>0$。",
+        "此后 $C$ 向右速度为 $w=(1+e)(\\lambda-1)u/[2(\\lambda+1)]$，$D$ 向左速率为 $(1-e)u/2$。令二者相等并代入 $e$，得 $\\lambda^2-4\\lambda-1=0$。由 $\\lambda>1$，取 $\\lambda=2+\\sqrt5$，继而 $e=\\sqrt5-2$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=6"
+  },
+  "step-2016-p1-q11": {
+    "summary": "A projectile is fired from the top $O$ of a tower of height $h$ with fixed speed $u$ at angle $\\alpha$ above the horizontal. If it lands a horizontal distance $x$ from the tower, prove $gx^2/u^2=h(1+\\cos2\\alpha)+x\\sin2\\alpha$. Maximise $x$, find the corresponding $\\cos2\\alpha$, and determine the greatest straight-line distance from $O$ to the landing point.",
+    "summaryZh": "从高为 $h$ 的塔顶 $O$ 以固定初速度 $u$、仰角 $\\alpha$ 发射一枚抛射体。若落地点距塔基的水平距离为 $x$，证明 $gx^2/u^2=h(1+\\cos2\\alpha)+x\\sin2\\alpha$。求 $x$ 最大时的条件与相应的 $\\cos2\\alpha$，并求 $O$ 到落地点的最大直线距离。",
+    "answer": "At maximum range, $x=h\\tan2\\alpha$ and $\\cos2\\alpha=gh/(u^2+gh)$. The greatest distance from $O$ to the landing point is $u^2/g+h$.",
+    "answerZh": "最大射程处 $x=h\\tan2\\alpha$，且 $\\cos2\\alpha=gh/(u^2+gh)$。塔顶 $O$ 到落地点的最大距离为 $u^2/g+h$。",
+    "methods": [{
+      "title": "Eliminate time and differentiate implicitly",
+      "titleZh": "消去时间并隐式求导",
+      "topics": [{"en":"Projectile motion","zh":"抛体运动"},{"en":"Implicit optimisation","zh":"隐式最优化"}],
+      "steps": [
+        "With the tower base as origin, $X=ut\\cos\\alpha$ and $Y=h+ut\\sin\\alpha-gt^2/2$. At landing, $t=x/(u\\cos\\alpha)$ and $Y=0$. Multiplying by $2\\cos^2\\alpha$ gives the stated double-angle equation.",
+        "Treat $x$ as a function of $\\alpha$ and differentiate the equation. At an interior maximum $dx/d\\alpha=0$, leaving $x\\cos2\\alpha=h\\sin2\\alpha$, hence $x=h\\tan2\\alpha$.",
+        "Substitute this into the landing equation. With $c=\\cos2\\alpha$, simplify and cancel the non-zero factor $1+c$ to obtain $gh(1-c)=u^2c$, so $c=gh/(u^2+gh)$.",
+        "The straight-line distance is $d=\\sqrt{x^2+h^2}$. It is maximised with $x$, and at the optimum $d=h\\sec2\\alpha=h(u^2+gh)/(gh)=u^2/g+h$."
+      ],
+      "stepsZh": [
+        "以塔基为原点，$X=ut\\cos\\alpha$、$Y=h+ut\\sin\\alpha-gt^2/2$。落地时 $t=x/(u\\cos\\alpha)$ 且 $Y=0$。乘以 $2\\cos^2\\alpha$ 即得题设倍角方程。",
+        "把 $x$ 视为 $\\alpha$ 的函数，对该方程求导。在内部最大点 $dx/d\\alpha=0$，剩下 $x\\cos2\\alpha=h\\sin2\\alpha$，故 $x=h\\tan2\\alpha$。",
+        "代回落地方程，令 $c=\\cos2\\alpha$，化简并约去非零因子 $1+c$，得到 $gh(1-c)=u^2c$，所以 $c=gh/(u^2+gh)$。",
+        "直线距离 $d=\\sqrt{x^2+h^2}$ 与 $x$ 同时达到最大。最优点有 $d=h\\sec2\\alpha=h(u^2+gh)/(gh)=u^2/g+h$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=7"
+  },
+  "step-2016-p1-q12": {
+    "summary": "Alice tosses a fair coin twice and Bob three times, then Alice three times and Bob four times. In each case find the probability that Bob obtains more heads. More generally, if equal $n$-toss games have tie probability $p_1$ and Bob-win probability $p_2$, express the probability when Bob receives one extra toss and deduce the general result.",
+    "summaryZh": "Alice 掷公平硬币两次、Bob 掷三次；随后 Alice 掷三次、Bob 掷四次。分别求 Bob 正面数更多的概率。一般地，若双方各掷 $n$ 次时平局概率为 $p_1$、Bob 获胜概率为 $p_2$，表示 Bob 多掷一次时的获胜概率，并推出一般结论。",
+    "answer": "Both numerical probabilities are $1/2$. In general the required probability is $p_2+p_1/2=1/2$, because symmetry in the equal-toss game gives $2p_2+p_1=1$.",
+    "answerZh": "两个具体概率都为 $1/2$。一般情形的概率为 $p_2+p_1/2=1/2$，因为等次数游戏的对称性给出 $2p_2+p_1=1$。",
+    "methods": [{
+      "title": "Condition on Alice, then use one-extra-toss symmetry",
+      "titleZh": "先条件计数，再利用多一次投掷的对称性",
+      "topics": [{"en":"Binomial distribution","zh":"二项分布"},{"en":"Symmetry and conditioning","zh":"对称性与条件概率"}],
+      "steps": [
+        "For two versus three tosses, condition on Alice's $0,1,2$ heads. Bob's corresponding upper-tail probabilities are $7/8,1/2,1/8$, so $(1/4)(7/8)+(1/2)(1/2)+(1/4)(1/8)=1/2$.",
+        "For three versus four tosses, Alice's probabilities are $(1,3,3,1)/8$ and Bob's relevant upper tails are $(15,11,5,1)/16$. Their weighted sum is $(15+33+15+1)/128=1/2$.",
+        "In the equal $n$-toss game, symmetry makes the Alice-win and Bob-win probabilities both $p_2$. Hence $2p_2+p_1=1$.",
+        "Separate Bob's extra toss. If he was already ahead after $n$ tosses he wins; if tied he wins exactly when the extra toss is a head; if behind he cannot overtake in one toss. Thus the probability is $p_2+p_1/2=(2p_2+p_1)/2=1/2$ for every $n$."
+      ],
+      "stepsZh": [
+        "在两次对三次的情形，按 Alice 得 $0,1,2$ 个正面分类。Bob 对应的上尾概率为 $7/8,1/2,1/8$，所以总概率为 $(1/4)(7/8)+(1/2)(1/2)+(1/4)(1/8)=1/2$。",
+        "在三次对四次的情形，Alice 的概率为 $(1,3,3,1)/8$，Bob 对应的上尾概率为 $(15,11,5,1)/16$。加权和为 $(15+33+15+1)/128=1/2$。",
+        "双方各掷 $n$ 次时，由对称性，Alice 获胜和 Bob 获胜的概率都为 $p_2$，故 $2p_2+p_1=1$。",
+        "把 Bob 的额外一次单独考虑：前 $n$ 次已领先则必胜；平局时额外一次为正面才胜；落后时一次无法反超。因此概率为 $p_2+p_1/2=(2p_2+p_1)/2=1/2$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=8"
+  },
+  "step-2016-p1-q13": {
+    "summary": "$n$ e-mails are sent simultaneously. Their independent arrival times have density $\\lambda e^{-\\lambda t}$ for $t\\ge0$. Derive the density and mean of the first arrival. Then find the survival function, density and mean of the second arrival.",
+    "summaryZh": "同时发送 $n$ 封电子邮件，其到达时间相互独立，密度为 $\\lambda e^{-\\lambda t}$（$t\\ge0$）。求第一封到达时间的密度与期望；再求第二封到达时间的生存函数、密度和期望。",
+    "answer": "The first arrival has density $n\\lambda e^{-n\\lambda t}$ and mean $1/(n\\lambda)$. For the second arrival, $P(S>t)=ne^{-(n-1)\\lambda t}-(n-1)e^{-n\\lambda t}$, $g(t)=n(n-1)\\lambda[e^{-(n-1)\\lambda t}-e^{-n\\lambda t}]$, and $E(S)=\\lambda^{-1}[(n-1)^{-1}+n^{-1}]$.",
+    "answerZh": "第一封到达时间的密度为 $n\\lambda e^{-n\\lambda t}$，期望为 $1/(n\\lambda)$。第二封到达时间满足 $P(S>t)=ne^{-(n-1)\\lambda t}-(n-1)e^{-n\\lambda t}$，密度为 $g(t)=n(n-1)\\lambda[e^{-(n-1)\\lambda t}-e^{-n\\lambda t}]$，期望为 $\\lambda^{-1}[(n-1)^{-1}+n^{-1}]$。",
+    "methods": [{
+      "title": "Count arrivals through survival probabilities",
+      "titleZh": "用生存概率计数到达事件",
+      "topics": [{"en":"Exponential distribution","zh":"指数分布"},{"en":"Order statistics","zh":"次序统计量"}],
+      "steps": [
+        "For one e-mail, $P(X_i>t)=e^{-\\lambda t}$. The first arrival $T$ exceeds $t$ exactly when all $n$ times exceed $t$, so $P(T>t)=e^{-n\\lambda t}$. Differentiation gives $f_T(t)=n\\lambda e^{-n\\lambda t}$ and $E(T)=1/(n\\lambda)$.",
+        "The second arrival $S$ exceeds $t$ exactly when zero or one e-mail has arrived. Independence gives $P(S>t)=e^{-n\\lambda t}+n(1-e^{-\\lambda t})e^{-(n-1)\\lambda t}$.",
+        "Simplifying yields $P(S>t)=ne^{-(n-1)\\lambda t}-(n-1)e^{-n\\lambda t}$. Negating its derivative gives $g(t)=n(n-1)\\lambda[e^{-(n-1)\\lambda t}-e^{-n\\lambda t}]$.",
+        "Write $g$ as $n$ times an exponential density of rate $(n-1)\\lambda$ minus $(n-1)$ times one of rate $n\\lambda$. Their first moments give $E(S)=n/[(n-1)\\lambda]-(n-1)/(n\\lambda)=\\lambda^{-1}[1/(n-1)+1/n]$."
+      ],
+      "stepsZh": [
+        "单封邮件满足 $P(X_i>t)=e^{-\\lambda t}$。第一封到达时间 $T>t$ 当且仅当全部 $n$ 封都尚未到达，所以 $P(T>t)=e^{-n\\lambda t}$。求导得 $f_T(t)=n\\lambda e^{-n\\lambda t}$，期望为 $1/(n\\lambda)$。",
+        "第二封到达时间 $S>t$ 当且仅当此时到达数为 $0$ 或 $1$。利用独立性，$P(S>t)=e^{-n\\lambda t}+n(1-e^{-\\lambda t})e^{-(n-1)\\lambda t}$。",
+        "化简得 $P(S>t)=ne^{-(n-1)\\lambda t}-(n-1)e^{-n\\lambda t}$。取负导数即得 $g(t)=n(n-1)\\lambda[e^{-(n-1)\\lambda t}-e^{-n\\lambda t}]$。",
+        "把 $g$ 写成：$(n-1)\\lambda$ 参数指数密度的 $n$ 倍减去 $n\\lambda$ 参数指数密度的 $n-1$ 倍。利用各自一阶矩，$E(S)=n/[(n-1)\\lambda]-(n-1)/(n\\lambda)=\\lambda^{-1}[1/(n-1)+1/n]$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/sites/default/files/stepdbquestions/16/16-S1.pdf#page=8"
   }
 }
