@@ -1,0 +1,314 @@
+{
+  "step-2016-p3-q1": {
+    "summary": "For $I_n=\\int_{-\\infty}^{\\infty}(x^2+2ax+b)^{-n}\\,dx$, where $b>a^2$ and $n$ is a positive integer, evaluate $I_1$ using a tangent substitution, prove $2n(b-a^2)I_{n+1}=(2n-1)I_n$, and hence obtain a closed formula for $I_n$ by induction.",
+    "summaryZh": "设 $I_n=\\int_{-\\infty}^{\\infty}(x^2+2ax+b)^{-n}\\,dx$，其中 $b>a^2$ 且 $n$ 为正整数。先用正切代换求 $I_1$，再证明 $2n(b-a^2)I_{n+1}=(2n-1)I_n$，并用归纳法得到 $I_n$ 的通式。",
+    "answer": "$I_1=\\pi/\\sqrt{b-a^2}$ and $I_n=\\dfrac{\\pi}{2^{2n-2}(b-a^2)^{n-1/2}}\\binom{2n-2}{n-1}$.",
+    "answerZh": "$I_1=\\pi/\\sqrt{b-a^2}$，且 $I_n=\\dfrac{\\pi}{2^{2n-2}(b-a^2)^{n-1/2}}\\binom{2n-2}{n-1}$。",
+    "methods": [{
+      "title": "Complete the square, integrate by parts, then iterate",
+      "titleZh": "配方、分部积分并递推",
+      "topics": [{"en":"Reduction formulae","zh":"积分递推"},{"en":"Integration by parts","zh":"分部积分"}],
+      "steps": [
+        "Put $c^2=b-a^2>0$, so $x^2+2ax+b=(x+a)^2+c^2$. With $x+a=c\\tan u$, the endpoints become $\\pm\\pi/2$ and $I_1=c^{-1}\\int_{-\\pi/2}^{\\pi/2}du=\\pi/c$.",
+        "Integrate $I_n$ by parts with $dv=dx$ and $v=x+a$. The boundary term $\\dfrac{x+a}{((x+a)^2+c^2)^n}$ tends to zero, and differentiation of the remaining factor gives $I_n=2n\\int_{-\\infty}^{\\infty}(x+a)^2((x+a)^2+c^2)^{-n-1}dx$.",
+        "Replace $(x+a)^2$ by $((x+a)^2+c^2)-c^2$. Then $I_n=2nI_n-2nc^2I_{n+1}$, hence $2nc^2I_{n+1}=(2n-1)I_n$.",
+        "Starting from $I_1=\\pi/c$ and repeatedly applying the recurrence gives $I_n=\\pi c^{1-2n}(1\\cdot3\\cdots(2n-3))/(2\\cdot4\\cdots(2n-2))$. Writing the double-factorial ratio as $2^{-(2n-2)}\\binom{2n-2}{n-1}$ yields the stated formula."
+      ],
+      "stepsZh": [
+        "令 $c^2=b-a^2>0$，则 $x^2+2ax+b=(x+a)^2+c^2$。作代换 $x+a=c\\tan u$，积分端点变为 $\\pm\\pi/2$，故 $I_1=c^{-1}\\int_{-\\pi/2}^{\\pi/2}du=\\pi/c$。",
+        "对 $I_n$ 分部积分，取 $dv=dx,v=x+a$。边界项 $\\dfrac{x+a}{((x+a)^2+c^2)^n}$ 趋于零；求导后得到 $I_n=2n\\int_{-\\infty}^{\\infty}(x+a)^2((x+a)^2+c^2)^{-n-1}dx$。",
+        "把 $(x+a)^2$ 写成 $((x+a)^2+c^2)-c^2$，得 $I_n=2nI_n-2nc^2I_{n+1}$，所以 $2nc^2I_{n+1}=(2n-1)I_n$。",
+        "从 $I_1=\\pi/c$ 出发反复使用递推式，得到 $I_n=\\pi c^{1-2n}(1\\cdot3\\cdots(2n-3))/(2\\cdot4\\cdots(2n-2))$。再把双阶乘比值写成 $2^{-(2n-2)}\\binom{2n-2}{n-1}$，即得通式。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q1"
+  },
+  "step-2016-p3-q2": {
+    "summary": "Distinct points $P(ap^2,2ap)$, $Q(aq^2,2aq)$ and $R(ar^2,2ar)$ lie on $y^2=4ax$ ($a>0$). The normals at $Q$ and $R$ pass through $P$. Prove $q^2+pq+2=0$, find a fixed point on $QR$, and show that $T=OP\\cap QR$ lies on a fixed line and has distance less than $a/\\sqrt2$ from the $x$-axis.",
+    "summaryZh": "抛物线 $y^2=4ax$（$a>0$）上有互异点 $P(ap^2,2ap),Q(aq^2,2aq),R(ar^2,2ar)$，且 $Q,R$ 处的法线都经过 $P$。证明 $q^2+pq+2=0$，求直线 $QR$ 必经过的定点，并证明 $T=OP\\cap QR$ 位于一条定直线上且到 $x$ 轴的距离小于 $a/\\sqrt2$。",
+    "answer": "$q^2+pq+2=0$ (and similarly for $r$); $QR$ passes through $(-2a,0)$; $T=(-a,-2a/p)$ lies on $x=-a$ and $|y_T|<a/\\sqrt2$.",
+    "answerZh": "$q^2+pq+2=0$（$r$ 同理）；$QR$ 恒过 $(-2a,0)$；$T=(-a,-2a/p)$ 位于 $x=-a$ 上，且 $|y_T|<a/\\sqrt2$。",
+    "methods": [{
+      "title": "Use the cubic of normal parameters and Vieta's formulae",
+      "titleZh": "利用法线参数方程与韦达定理",
+      "topics": [{"en":"Parabola normals","zh":"抛物线法线"},{"en":"Vieta's formulae","zh":"韦达定理"}],
+      "steps": [
+        "At parameter $t$, the normal is $y+tx=2at+at^3$. Requiring it to pass through $P$ gives $(p-t)(t^2+pt+2)=0$. Since $Q\\ne P$, $q^2+pq+2=0$; likewise $r$ satisfies the same quadratic.",
+        "Thus $q+r=-p$ and $qr=2$. The chord through the parameter points $q,r$ has equation $(q+r)y=2x+2aqr$, hence $-py=2x+4a$ and it always passes through $(-2a,0)$.",
+        "The line $OP$ is $y=2x/p$. Solving it with the chord gives $T=(-a,-2a/p)$, so the fixed line is $x=-a$.",
+        "Because $q,r$ are distinct real roots, the discriminant satisfies $p^2-8>0$. Therefore the distance of $T$ from the $x$-axis is $2a/|p|<2a/(2\\sqrt2)=a/\\sqrt2$."
+      ],
+      "stepsZh": [
+        "参数为 $t$ 时，法线方程为 $y+tx=2at+at^3$。令其经过 $P$，得到 $(p-t)(t^2+pt+2)=0$。因 $Q\\ne P$，所以 $q^2+pq+2=0$；$r$ 同样满足该二次方程。",
+        "由韦达定理，$q+r=-p,qr=2$。参数为 $q,r$ 的两点所成弦满足 $(q+r)y=2x+2aqr$，故 $-py=2x+4a$，恒过定点 $(-2a,0)$。",
+        "直线 $OP$ 为 $y=2x/p$。与弦方程联立得 $T=(-a,-2a/p)$，故 $T$ 恒在定直线 $x=-a$ 上。",
+        "由于 $q,r$ 是两个不同实根，判别式 $p^2-8>0$。因此 $T$ 到 $x$ 轴的距离为 $2a/|p|<2a/(2\\sqrt2)=a/\\sqrt2$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q2"
+  },
+  "step-2016-p3-q3": {
+    "summary": "Assume $\\int (x^3-2)e^x/(x+1)^2\\,dx=P(x)e^x/Q(x)+C$ for polynomials $P,Q$. Prove that $x+1$ divides $Q$, compare degrees, and find $P$ when $Q=x+1$. Then prove that no coprime polynomials $P,Q$ can satisfy $\\int e^x/(x+1)\\,dx=P(x)e^x/Q(x)+C$.",
+    "summaryZh": "设 $\\int (x^3-2)e^x/(x+1)^2\\,dx=P(x)e^x/Q(x)+C$，其中 $P,Q$ 为多项式。证明 $x+1$ 整除 $Q$，比较次数，并在 $Q=x+1$ 时求 $P$。随后证明不存在互素多项式 $P,Q$ 使 $\\int e^x/(x+1)\\,dx=P(x)e^x/Q(x)+C$。",
+    "answer": "When $Q=x+1$, $P=x^2-2x$. No coprime polynomial pair represents the second antiderivative in the stated form.",
+    "answerZh": "当 $Q=x+1$ 时，$P=x^2-2x$。第二个不定积分不存在题设形式的互素多项式表示。",
+    "methods": [{
+      "title": "Turn each antiderivative into a polynomial identity",
+      "titleZh": "把不定积分化为多项式恒等式",
+      "topics": [{"en":"Polynomial identities","zh":"多项式恒等式"},{"en":"Factor theorem","zh":"因式定理"}],
+      "steps": [
+        "Differentiate $Pe^x/Q$: it equals $e^x(PQ+P'Q-PQ')/Q^2$. The first integral therefore gives $(x+1)^2(PQ+P'Q-PQ')=(x^3-2)Q^2$. Substituting $x=-1$ shows $Q(-1)=0$.",
+        "If $p=\\deg P$ and $q=\\deg Q$, the left side has degree $p+q+2$ while the right has degree $2q+3$, so $p=q+1$. With $Q=x+1$ and $P=Ax^2+Bx+C$, coefficient comparison gives $A=1,B=-2,C=0$.",
+        "For the second integral the identity is $(x+1)(PQ+P'Q-PQ')=Q^2$. Write the exact power of $x+1$ in $Q$ as $Q=(x+1)^mR$, where $m\\ge1$ and $R(-1)\\ne0$.",
+        "After substitution and cancellation, evaluating at $x=-1$ gives $-mP(-1)R(-1)=0$, so $P(-1)=0$. Thus $x+1$ divides both $P$ and $Q$, contradicting coprimality."
+      ],
+      "stepsZh": [
+        "对 $Pe^x/Q$ 求导，得到 $e^x(PQ+P'Q-PQ')/Q^2$。第一个积分等价于 $(x+1)^2(PQ+P'Q-PQ')=(x^3-2)Q^2$。代入 $x=-1$ 可知 $Q(-1)=0$。",
+        "设 $p=\\deg P,q=\\deg Q$，恒等式左端次数为 $p+q+2$，右端为 $2q+3$，故 $p=q+1$。取 $Q=x+1,P=Ax^2+Bx+C$ 比较系数，得 $A=1,B=-2,C=0$。",
+        "第二个积分对应恒等式 $(x+1)(PQ+P'Q-PQ')=Q^2$。设 $Q$ 中 $x+1$ 的最高次幂为 $Q=(x+1)^mR$，其中 $m\\ge1,R(-1)\\ne0$。",
+        "代入并约去公因子后再令 $x=-1$，得到 $-mP(-1)R(-1)=0$，所以 $P(-1)=0$。于是 $x+1$ 同时整除 $P,Q$，与互素矛盾。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q3"
+  },
+  "step-2016-p3-q4": {
+    "summary": "Telescope $\\sum_{r=1}^N x^r/((1+x^r)(1+x^{r+1}))$, obtain its limit for $|x|<1$, and use it to evaluate $\\sum_{r=1}^{\\infty}\\operatorname{sech}(ry)\\operatorname{sech}((r+1)y)$ and the corresponding bilateral sum over all integers, for $y>0$.",
+    "summaryZh": "对 $\\sum_{r=1}^N x^r/((1+x^r)(1+x^{r+1}))$ 作裂项求和并求 $|x|<1$ 时的极限；再据此计算 $y>0$ 时 $\\sum_{r=1}^{\\infty}\\operatorname{sech}(ry)\\operatorname{sech}((r+1)y)$ 以及对所有整数 $r$ 的双边和。",
+    "answer": "The finite sum is $\\dfrac{x(x^N-1)}{(x-1)(1+x)(1+x^{N+1})}$ and its limit is $x/(1-x^2)$. The one-sided hyperbolic sum is $2e^{-y}\\operatorname{cosech}(2y)$ and the bilateral sum is $2\\operatorname{cosech}y$.",
+    "answerZh": "有限和为 $\\dfrac{x(x^N-1)}{(x-1)(1+x)(1+x^{N+1})}$，极限为 $x/(1-x^2)$。单边双曲函数级数为 $2e^{-y}\\operatorname{cosech}(2y)$，双边级数为 $2\\operatorname{cosech}y$。",
+    "methods": [{
+      "title": "Telescope first, then substitute $x=e^{-2y}$",
+      "titleZh": "先裂项，再令 $x=e^{-2y}$",
+      "topics": [{"en":"Telescoping series","zh":"裂项级数"},{"en":"Hyperbolic functions","zh":"双曲函数"}],
+      "steps": [
+        "Since $1/(1+x^r)-1/(1+x^{r+1})=(x-1)x^r/((1+x^r)(1+x^{r+1}))$, summing telescopes to the stated finite expression. If $|x|<1$, letting $N\\to\\infty$ gives $x/(1-x^2)$.",
+        "Use $\\operatorname{sech}t=2e^{-t}/(1+e^{-2t})$ and set $x=e^{-2y}$. Each product becomes $4e^{-y}x^r/((1+x^r)(1+x^{r+1}))$, so the one-sided sum is $4e^{-y}x/(1-x^2)=2e^{-y}\\operatorname{cosech}(2y)$.",
+        "For the bilateral sum, the terms with $r\\le-2$ equal another copy of the positive-index sum by evenness of $\\operatorname{sech}$. The remaining terms $r=-1,0$ are each $\\operatorname{sech}y$.",
+        "Thus the total is $4e^{-y}\\operatorname{cosech}(2y)+2\\operatorname{sech}y$. Using $\\sinh(2y)=2\\sinh y\\cosh y$ and $e^{-y}+\\sinh y=\\cosh y$ simplifies it to $2\\operatorname{cosech}y$."
+      ],
+      "stepsZh": [
+        "由 $1/(1+x^r)-1/(1+x^{r+1})=(x-1)x^r/((1+x^r)(1+x^{r+1}))$，逐项相消即可得到有限和。若 $|x|<1$，令 $N\\to\\infty$ 得 $x/(1-x^2)$。",
+        "利用 $\\operatorname{sech}t=2e^{-t}/(1+e^{-2t})$ 并令 $x=e^{-2y}$。每一项化为 $4e^{-y}x^r/((1+x^r)(1+x^{r+1}))$，故单边和为 $4e^{-y}x/(1-x^2)=2e^{-y}\\operatorname{cosech}(2y)$。",
+        "双边和中，由 $\\operatorname{sech}$ 的偶性，$r\\le-2$ 的部分等于正下标部分；另有 $r=-1,0$ 两项，均为 $\\operatorname{sech}y$。",
+        "总和为 $4e^{-y}\\operatorname{cosech}(2y)+2\\operatorname{sech}y$。再用 $\\sinh(2y)=2\\sinh y\\cosh y$ 和 $e^{-y}+\\sinh y=\\cosh y$，化简为 $2\\operatorname{cosech}y$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q4"
+  },
+  "step-2016-p3-q5": {
+    "summary": "Use the binomial expansion of $(1+x)^{2m+1}$ to prove $\\binom{2m+1}{m}<2^{2m}$. For $P_{r,s}$, the product of primes in $(r,s]$, prove $P_{m+1,2m+1}$ divides this binomial coefficient and is therefore below $2^{2m}$. Deduce by strong induction that the product $P_{1,n}$ of all primes at most $n$ satisfies $P_{1,n}<4^n$ for every $n\\ge2$.",
+    "summaryZh": "利用 $(1+x)^{2m+1}$ 的二项式展开证明 $\\binom{2m+1}{m}<2^{2m}$。设 $P_{r,s}$ 为区间 $(r,s]$ 内所有素数之积，证明 $P_{m+1,2m+1}$ 整除该二项式系数并小于 $2^{2m}$；再用强归纳法推出对所有 $n\\ge2$，不超过 $n$ 的素数之积 $P_{1,n}<4^n$。",
+    "answer": "$P_{m+1,2m+1}\\mid\\binom{2m+1}{m}<2^{2m}$ and, for all $n\\ge2$, $P_{1,n}<4^n$.",
+    "answerZh": "$P_{m+1,2m+1}\\mid\\binom{2m+1}{m}<2^{2m}$，并且对所有 $n\\ge2$，$P_{1,n}<4^n$。",
+    "methods": [{
+      "title": "Control prime products with a middle binomial coefficient",
+      "titleZh": "用中央二项式系数控制素数乘积",
+      "topics": [{"en":"Prime products","zh":"素数乘积"},{"en":"Strong induction","zh":"强归纳法"}],
+      "steps": [
+        "At $x=1$, the binomial coefficients sum to $2^{2m+1}$. The two equal middle terms are each $\\binom{2m+1}{m}$ and at least one other term is positive, so twice the middle term is strictly less than $2^{2m+1}$.",
+        "Every prime $p$ with $m+1<p\\le2m+1$ divides $(2m+1)!$ but divides neither $m!$ nor $(m+1)!$. Hence all these distinct primes divide $\\binom{2m+1}{m}$, giving $P_{m+1,2m+1}<2^{2m}$.",
+        "Split the primes at $m+1$: $P_{1,2m+1}=P_{1,m+1}P_{m+1,2m+1}$. If the desired bound is known up to $2m$, then this is below $4^{m+1}4^m=4^{2m+1}$.",
+        "Start with $P_{1,2}=2<4^2$. The preceding step proves every odd case from earlier cases; if $n>2$ is even it is not prime, so $P_{1,n}=P_{1,n-1}<4^{n-1}<4^n$. Strong induction completes the proof."
+      ],
+      "stepsZh": [
+        "在二项式展开中令 $x=1$，全部系数之和为 $2^{2m+1}$。两个相等的中间项均为 $\\binom{2m+1}{m}$，且还有其他正项，故两个中间项之和严格小于 $2^{2m+1}$。",
+        "若 $m+1<p\\le2m+1$ 为素数，则 $p$ 整除 $(2m+1)!$，却不整除 $m!$ 或 $(m+1)!$。这些互异素数之积因而整除 $\\binom{2m+1}{m}$，故 $P_{m+1,2m+1}<2^{2m}$。",
+        "按 $m+1$ 分割素数，得 $P_{1,2m+1}=P_{1,m+1}P_{m+1,2m+1}$。若结论对 $2,\\ldots,2m$ 已成立，则该乘积小于 $4^{m+1}4^m=4^{2m+1}$。",
+        "基例为 $P_{1,2}=2<4^2$。上一步处理所有奇数；若 $n>2$ 为偶数，则 $n$ 不是素数，所以 $P_{1,n}=P_{1,n-1}<4^{n-1}<4^n$。强归纳完成证明。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q5"
+  },
+  "step-2016-p3-q6": {
+    "summary": "Classify $A\\sinh x+B\\cosh x$ into shifted $\\cosh$, shifted $\\sinh$, or exponential forms according to $B$ (with $A>0$). Apply this to the intersections of $y=\\operatorname{sech}x$ and $y=a\\tanh x+b$ ($a>0$): derive the intersection coordinates for $b>a$ and $a>b>0$, find exactly when there are two distinct intersections, and characterize tangency and its height.",
+    "summaryZh": "在 $A>0$ 时，按 $B$ 的取值把 $A\\sinh x+B\\cosh x$ 化为平移后的 $\\cosh$、平移后的 $\\sinh$ 或指数函数。再研究 $y=\\operatorname{sech}x$ 与 $y=a\\tanh x+b$（$a>0$）的交点：分别处理 $b>a$ 与 $a>b>0$，求有两个不同交点的充要条件，以及相切条件和切点纵坐标。",
+    "answer": "For $b>a$, $x=\\pm\\operatorname{arcosh}(1/\\sqrt{b^2-a^2})-\\operatorname{artanh}(a/b)$. For $a>b>0$, $x=\\operatorname{arsinh}(1/\\sqrt{a^2-b^2})-\\operatorname{artanh}(b/a)$. There are two distinct intersections iff $a<b<\\sqrt{a^2+1}$; tangency occurs iff $b=\\sqrt{a^2+1}$, at height $1/\\sqrt{a^2+1}$.",
+    "answerZh": "$b>a$ 时，$x=\\pm\\operatorname{arcosh}(1/\\sqrt{b^2-a^2})-\\operatorname{artanh}(a/b)$；$a>b>0$ 时，$x=\\operatorname{arsinh}(1/\\sqrt{a^2-b^2})-\\operatorname{artanh}(b/a)$。恰有两个不同交点当且仅当 $a<b<\\sqrt{a^2+1}$；相切当且仅当 $b=\\sqrt{a^2+1}$，切点纵坐标为 $1/\\sqrt{a^2+1}$。",
+    "methods": [{
+      "title": "Normalize the hyperbolic linear combination",
+      "titleZh": "标准化双曲函数的线性组合",
+      "topics": [{"en":"Hyperbolic functions","zh":"双曲函数"},{"en":"Tangency","zh":"相切条件"}],
+      "steps": [
+        "Matching coefficients gives $A\\sinh x+B\\cosh x=\\sqrt{B^2-A^2}\\cosh(x+\\operatorname{artanh}(A/B))$ when $B>A$; it is $\\sqrt{A^2-B^2}\\sinh(x+\\operatorname{artanh}(B/A))$ when $-A<B<A$. The boundary cases are $Ae^x$ and $-Ae^{-x}$; for $B<-A$ the shifted $\\cosh$ has a minus sign.",
+        "An intersection satisfies $1=a\\sinh x+b\\cosh x$. The shifted forms immediately give the two displayed coordinate formulae. A shifted $\\sinh$ or exponential is one-to-one, so two intersections can occur only in the positive $\\cosh$ case.",
+        "There are two solutions precisely when $b>a$ and $1/\\sqrt{b^2-a^2}>1$, equivalent to $a<b<\\sqrt{a^2+1}$.",
+        "Tangency means the $\\cosh$ equation has a double solution at its minimum, so $\\sqrt{b^2-a^2}=1$. Hence $b=\\sqrt{a^2+1}$ and $x=-\\operatorname{artanh}(a/b)$. Therefore $y=\\operatorname{sech}x=1/b=1/\\sqrt{a^2+1}$."
+      ],
+      "stepsZh": [
+        "比较系数可得：当 $B>A$ 时，$A\\sinh x+B\\cosh x=\\sqrt{B^2-A^2}\\cosh(x+\\operatorname{artanh}(A/B))$；当 $-A<B<A$ 时，化为 $\\sqrt{A^2-B^2}\\sinh(x+\\operatorname{artanh}(B/A))$。边界情形分别为 $Ae^x$、$-Ae^{-x}$；$B<-A$ 时在平移后的 $\\cosh$ 前带负号。",
+        "两曲线相交等价于 $1=a\\sinh x+b\\cosh x$。代入上述标准形式即可得到两组横坐标公式。平移后的 $\\sinh$ 与指数函数均为单调函数，所以两个交点只能来自正的 $\\cosh$ 情形。",
+        "恰有两个解要求 $b>a$ 且 $1/\\sqrt{b^2-a^2}>1$，等价于 $a<b<\\sqrt{a^2+1}$。",
+        "相切时，$\\cosh$ 方程在最小值处有重解，故 $\\sqrt{b^2-a^2}=1$。于是 $b=\\sqrt{a^2+1}$，且 $x=-\\operatorname{artanh}(a/b)$；切点纵坐标为 $\\operatorname{sech}x=1/b=1/\\sqrt{a^2+1}$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q6"
+  },
+  "step-2016-p3-q7": {
+    "summary": "For $\\omega=e^{2\\pi i/n}$ prove $\\prod_{k=0}^{n-1}(z-\\omega^k)=z^n-1$. The vertices $X_0,\\ldots,X_{n-1}$ form a regular unit-radius polygon and $P$ is equidistant from $X_0,X_1$. Evaluate $\\prod|PX_k|$ for even and odd $n$ (including both sides of the symmetry axis), and prove $\\prod_{k=1}^{n-1}|X_0X_k|=n$.",
+    "summaryZh": "设 $\\omega=e^{2\\pi i/n}$，证明 $\\prod_{k=0}^{n-1}(z-\\omega^k)=z^n-1$。正 $n$ 边形顶点 $X_0,\\ldots,X_{n-1}$ 位于单位圆上，点 $P$ 到 $X_0,X_1$ 等距。分别在偶数与奇数 $n$（需区分对称轴两侧）时求 $\\prod|PX_k|$，并证明 $\\prod_{k=1}^{n-1}|X_0X_k|=n$。",
+    "answer": "The distance product is $|OP|^n+1$ for even $n$. For odd $n$ it is $|OP|^n+1$ on the side of $X_0X_1$, and $||OP|^n-1|$ on the opposite ray. Also $\\prod_{k=1}^{n-1}|X_0X_k|=n$.",
+    "answerZh": "偶数 $n$ 时距离积为 $|OP|^n+1$。奇数 $n$ 时，若 $P$ 位于 $X_0X_1$ 一侧的射线上，距离积为 $|OP|^n+1$；位于反向射线上时为 $||OP|^n-1|$。此外 $\\prod_{k=1}^{n-1}|X_0X_k|=n$。",
+    "methods": [{
+      "title": "Encode all distances with roots of unity",
+      "titleZh": "用单位根统一表示所有距离",
+      "topics": [{"en":"Roots of unity","zh":"单位根"},{"en":"Argand geometry","zh":"复平面几何"}],
+      "steps": [
+        "The $n$ distinct numbers $1,\\omega,\\ldots,\\omega^{n-1}$ are all roots of the monic degree-$n$ polynomial $z^n-1$, proving the factorization.",
+        "Rotate the polygon so $X_k=e^{-i\\pi/n}\\omega^k$ and the perpendicular bisector of $X_0X_1$ is the real axis. Write $P=p\\in\\mathbb R$. Taking the modulus of the factorization at $z=pe^{i\\pi/n}$ gives $\\prod|PX_k|=|p^n+1|$.",
+        "For even $n$, $p^n=|OP|^n$. For odd $n$, its sign follows the ray containing $P$, giving the two stated cases; the absolute value is essential on the opposite ray.",
+        "For the vertex product, divide $z^n-1$ by $z-1$ and put $z=1$: $\\prod_{k=1}^{n-1}(1-\\omega^k)=n$. Taking moduli gives the required product of chord lengths."
+      ],
+      "stepsZh": [
+        "$1,\\omega,\\ldots,\\omega^{n-1}$ 是首一 $n$ 次多项式 $z^n-1$ 的全部互异根，因此得到所给因式分解。",
+        "旋转正多边形，使 $X_k=e^{-i\\pi/n}\\omega^k$，此时 $X_0X_1$ 的垂直平分线为实轴。设 $P=p\\in\\mathbb R$，在 $z=pe^{i\\pi/n}$ 处对因式分解取模，得 $\\prod|PX_k|=|p^n+1|$。",
+        "若 $n$ 为偶数，$p^n=|OP|^n$；若 $n$ 为奇数，$p^n$ 的符号由 $P$ 所在射线决定，从而得到两种情形。在反向射线上必须保留绝对值。",
+        "求顶点距离积时，把 $z^n-1$ 除以 $z-1$ 后令 $z=1$，得 $\\prod_{k=1}^{n-1}(1-\\omega^k)=n$。取模即为所求弦长乘积。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q7"
+  },
+  "step-2016-p3-q8": {
+    "summary": "Solve three functional equations by following finite transformation cycles: (i) $f(x)+(1-x)f(-x)=x^2$ for all real $x$; (ii) with $K(x)=(x+1)/(x-1)$, prove $K(K(x))=x$ and solve $g(x)+xg(K(x))=x$ for $x\\ne1$; (iii) solve $h(x)+h(1/(1-x))=1-x-1/(1-x)$ for $x\\ne0,1$.",
+    "summaryZh": "沿有限变换轨道求解三个函数方程：(i) 对所有实数 $x$，$f(x)+(1-x)f(-x)=x^2$；(ii) 设 $K(x)=(x+1)/(x-1)$，先证 $K(K(x))=x$，再解 $g(x)+xg(K(x))=x$（$x\\ne1$）；(iii) 解 $h(x)+h(1/(1-x))=1-x-1/(1-x)$（$x\\ne0,1$）。",
+    "answer": "$f(x)=x$; $g(x)=2x/(x^2+1)$ for $x\\ne1$; $h(x)=1/2-x$ for $x\\ne0,1$.",
+    "answerZh": "$f(x)=x$；当 $x\\ne1$ 时 $g(x)=2x/(x^2+1)$；当 $x\\ne0,1$ 时 $h(x)=1/2-x$。",
+    "methods": [{
+      "title": "Write equations around each transformation cycle",
+      "titleZh": "沿变换周期列方程",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Möbius transformations","zh":"莫比乌斯变换"}],
+      "steps": [
+        "Replace $x$ by $-x$ in (i), producing a second linear equation in $f(x),f(-x)$. Elimination gives $x^2f(x)=x^3$; handle $x=0$ separately to obtain $f(x)=x$, then substitute back.",
+        "Direct simplification gives $K(K(x))=x$. Apply the equation for $g$ at both $x$ and $K(x)$ and eliminate $g(K(x))$; since $x^2+1>0$, division is valid and $g(x)=2x/(x^2+1)$.",
+        "Let $M(x)=1/(1-x)$. On the stated domain, $M^3(x)=x$. Write the equation at the three points $x,M(x),M^2(x)$.",
+        "Adding all three equations and subtracting the two equations not centered at $x$ gives $h(x)=1/2-x$. Direct substitution verifies every result and checks that the transformations stay in their domains."
+      ],
+      "stepsZh": [
+        "在 (i) 中把 $x$ 换成 $-x$，得到关于 $f(x),f(-x)$ 的第二个线性方程。消元得 $x^2f(x)=x^3$；另行处理 $x=0$ 后得到 $f(x)=x$，再代回检验。",
+        "直接化简得 $K(K(x))=x$。分别在 $x$ 与 $K(x)$ 处使用 $g$ 的方程并消去 $g(K(x))$；因 $x^2+1>0$，可除得 $g(x)=2x/(x^2+1)$。",
+        "令 $M(x)=1/(1-x)$。在题设定义域内 $M^3(x)=x$。分别在 $x,M(x),M^2(x)$ 三点写出方程。",
+        "把三式相加，再减去不以 $x$ 为起点的两式，得到 $h(x)=1/2-x$。最后直接代入检验各答案，并确认变换始终留在定义域内。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q8"
+  },
+  "step-2016-p3-q9": {
+    "summary": "Three pegs form an equilateral triangle of side $2a$ on a smooth horizontal table. A particle of mass $m$ is attached to them by identical springs of modulus $\\lambda$ and natural length $l<2a/\\sqrt3$. Find the equilibrium extension. After a small displacement $x$ towards one peg, derive the exact tension in either oblique spring and show that the motion is approximately simple harmonic, finding its period.",
+    "summaryZh": "光滑水平桌面上三根固定钉构成边长 $2a$ 的正三角形。质量为 $m$ 的质点由三根相同弹簧连接到三顶点，弹性模量为 $\\lambda$，原长 $l<2a/\\sqrt3$。求平衡时的伸长量；质点向一个顶点发生小位移 $x$ 后，求两根斜向弹簧的精确张力，并证明近似作简谐运动，求周期。",
+    "answer": "Each equilibrium extension is $2a/\\sqrt3-l$. The oblique tension is $T=\\dfrac{\\lambda}{l}(\\sqrt{4a^2/3+2ax/\\sqrt3+x^2}-l)$. The approximate period is $2\\pi\\sqrt{\\dfrac{4mla}{3(4a-\\sqrt3l)\\lambda}}$.",
+    "answerZh": "平衡时每根弹簧伸长 $2a/\\sqrt3-l$。斜向弹簧张力为 $T=\\dfrac{\\lambda}{l}(\\sqrt{4a^2/3+2ax/\\sqrt3+x^2}-l)$。近似简谐运动周期为 $2\\pi\\sqrt{\\dfrac{4mla}{3(4a-\\sqrt3l)\\lambda}}$。",
+    "methods": [{
+      "title": "Resolve the exact spring forces and linearize",
+      "titleZh": "分解精确弹力并线性化",
+      "topics": [{"en":"Elastic springs","zh":"弹簧弹力"},{"en":"Small oscillations","zh":"小振动"}],
+      "steps": [
+        "At the triangle centre, each peg is $c=2a/\\sqrt3$ away and the three equal tensions are $120^\\circ$ apart, so they balance. Each equilibrium extension is therefore $c-l$.",
+        "Displace the particle distance $x$ towards peg $P$. For either other peg, the included angle at the centre is $120^\\circ$, so the cosine rule gives $r^2=c^2+cx+x^2=4a^2/3+2ax/\\sqrt3+x^2$. Hooke's law gives the stated $T$.",
+        "The two oblique springs have equal transverse components, which cancel. Resolving along the displacement gives the exact equation $m\\ddot x=(\\lambda/l)[-3x-l+l(2x+c)/r]$.",
+        "For small $x$, $r^{-1}\\approx c^{-1}(1-x/(2c))$, hence $(2x+c)/r\\approx1+3x/(2c)$. Thus $\\ddot x\\approx-[3\\lambda(1-l/(2c))/(ml)]x$, giving the stated period after substituting $c=2a/\\sqrt3$."
+      ],
+      "stepsZh": [
+        "在正三角形中心，各顶点距离为 $c=2a/\\sqrt3$，三根等张力弹簧的方向两两成 $120^\\circ$，合力为零。因此每根弹簧的平衡伸长量为 $c-l$。",
+        "质点向顶点 $P$ 位移 $x$。对另两个顶点中的任一个，中心处夹角为 $120^\\circ$，余弦定理给出 $r^2=c^2+cx+x^2=4a^2/3+2ax/\\sqrt3+x^2$。由胡克定律得到题设张力。",
+        "两根斜向弹簧的横向分力大小相等、方向相反。沿位移方向分解精确合力，得 $m\\ddot x=(\\lambda/l)[-3x-l+l(2x+c)/r]$。",
+        "当 $x$ 很小时，$r^{-1}\\approx c^{-1}(1-x/(2c))$，故 $(2x+c)/r\\approx1+3x/(2c)$。于是 $\\ddot x\\approx-[3\\lambda(1-l/(2c))/(ml)]x$；代入 $c=2a/\\sqrt3$ 即得所给周期。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q9"
+  },
+  "step-2016-p3-q10": {
+    "summary": "A particle of mass $m$ lies on a smooth plane inclined at angle $\\alpha$ and is attached to a fixed point above the plane by a string of length $a$ making angle $\\beta$ with the plane. It receives a horizontal impulse parallel to the plane and starts with speed $u$. Prove the condition that it does not immediately leave the plane, and derive a necessary condition for a complete circle while remaining in contact.",
+    "summaryZh": "质量为 $m$ 的质点位于倾角为 $\\alpha$ 的光滑斜面上，由长为 $a$ 的轻绳连接到斜面上方定点，绳与斜面夹角为 $\\beta$。质点受到沿斜面水平方向的冲量后初速为 $u$。证明其不立即离开斜面的条件，并推出保持接触并完成整圆运动的必要条件。",
+    "answer": "No immediate loss of contact is ensured by $ag\\cos(\\alpha+\\beta)>u^2\\tan\\beta$. A complete circle in contact requires $6\\tan\\alpha\\tan\\beta<1$.",
+    "answerZh": "若 $ag\\cos(\\alpha+\\beta)>u^2\\tan\\beta$，质点不会立即离开斜面。保持接触并完成整圆运动必须满足 $6\\tan\\alpha\\tan\\beta<1$。",
+    "methods": [{
+      "title": "Combine in-plane circular motion with the normal reaction",
+      "titleZh": "联立斜面内圆周运动与法向支持力",
+      "topics": [{"en":"Circular motion","zh":"圆周运动"},{"en":"Contact forces","zh":"约束力"}],
+      "steps": [
+        "Let $O$ be the perpendicular projection of the fixed point onto the plane. The particle moves on a circle in the plane of radius $r=a\\cos\\beta$. If $T$ is the tension and $R$ the reaction, perpendicular balance gives $R+T\\sin\\beta=mg\\cos\\alpha$.",
+        "At the initial lowest point, radial motion gives $T\\cos\\beta-mg\\sin\\alpha=mu^2/(a\\cos\\beta)$. Eliminating $T$ yields $R=m[ag\\cos(\\alpha+\\beta)-u^2\\tan\\beta]/(a\\cos\\beta)$, proving the first condition.",
+        "At angular position $\\theta$, energy gives $v^2=u^2-2ga\\cos\\beta\\sin\\alpha(1-\\cos\\theta)$. Substitution into the radial equation shows $R$ is smallest at the bottom, while $T$ is smallest at the top.",
+        "Contact at the bottom requires $u^2\\tan\\beta<ag\\cos(\\alpha+\\beta)$; a taut string at the top requires $u^2\\ge5ag\\sin\\alpha\\cos\\beta$. Compatibility implies $5\\sin\\alpha\\sin\\beta<\\cos(\\alpha+\\beta)$, equivalent to $6\\tan\\alpha\\tan\\beta<1$."
+      ],
+      "stepsZh": [
+        "设固定点在斜面上的垂足为 $O$，质点在斜面内沿半径 $r=a\\cos\\beta$ 的圆运动。若张力为 $T$、支持力为 $R$，垂直斜面方向平衡给出 $R+T\\sin\\beta=mg\\cos\\alpha$。",
+        "初始最低点的径向方程为 $T\\cos\\beta-mg\\sin\\alpha=mu^2/(a\\cos\\beta)$。消去 $T$，得 $R=m[ag\\cos(\\alpha+\\beta)-u^2\\tan\\beta]/(a\\cos\\beta)$，从而得到第一条件。",
+        "在圆周角位置 $\\theta$，能量守恒给出 $v^2=u^2-2ga\\cos\\beta\\sin\\alpha(1-\\cos\\theta)$。代入径向方程可知，支持力在最低点最小，而张力在最高点最小。",
+        "最低点保持接触要求 $u^2\\tan\\beta<ag\\cos(\\alpha+\\beta)$；最高点绳保持张紧要求 $u^2\\ge5ag\\sin\\alpha\\cos\\beta$。两式可同时成立推出 $5\\sin\\alpha\\sin\\beta<\\cos(\\alpha+\\beta)$，即 $6\\tan\\alpha\\tan\\beta<1$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q10"
+  },
+  "step-2016-p3-q11": {
+    "summary": "A car of mass $m$ has constant engine power $P$ and zero acceleration at speed $4U$. Find the distance from speed $U$ to $2U$ when resistance is proportional (i) to speed and (ii) to speed squared, using $\\lambda=P/(16mU^3)$. Then use the supplied logarithm bounds to compare the two distances.",
+    "summaryZh": "质量为 $m$ 的汽车发动机以恒定功率 $P$ 工作，在速度 $4U$ 时加速度为零。分别在阻力正比于速度和正比于速度平方时，求从 $U$ 加速到 $2U$ 的路程；令 $\\lambda=P/(16mU^3)$。再利用给出的对数界比较两段路程。",
+    "answer": "$\\lambda X_1=2\\ln(9/5)-1$, $\\lambda X_2=(4/3)\\ln(9/8)$, and $X_1>X_2$.",
+    "answerZh": "$\\lambda X_1=2\\ln(9/5)-1$，$\\lambda X_2=(4/3)\\ln(9/8)$，且 $X_1>X_2$。",
+    "methods": [{
+      "title": "Use constant power and change the variable from time to distance",
+      "titleZh": "利用恒功率并把时间变量换成路程",
+      "topics": [{"en":"Power and resistance","zh":"功率与阻力"},{"en":"Separable differential equations","zh":"可分离微分方程"}],
+      "steps": [
+        "At speed $v$ the driving force is $P/v$. Since $dv/dt=v\\,dv/dx$, Newton's law gives $dx/dv=mv^2/(P-vR(v))$, to be integrated from $U$ to $2U$.",
+        "If $R=kv$, zero acceleration at $4U$ gives $k=P/(16U^2)$. Put $v=Uw$ and integrate $w^2/(16-w^2)$ from $1$ to $2$ to obtain $\\lambda X_1=2\\ln(9/5)-1$.",
+        "If $R=cv^2$, then $c=P/(64U^3)$. The numerator is proportional to the derivative of $64U^3-v^3$, giving $\\lambda X_2=(4/3)\\ln(9/8)$.",
+        "Rewrite $\\lambda(X_1-X_2)=(4/3)\\ln24-2\\ln5-1$. Using $\\ln24>3.17$ and $\\ln5<1.61$ makes this greater than $(4/3)(3.17)-3.22-1>0$, hence $X_1>X_2$."
+      ],
+      "stepsZh": [
+        "速度为 $v$ 时驱动力为 $P/v$。由 $dv/dt=v\\,dv/dx$，牛顿第二定律给出 $dx/dv=mv^2/(P-vR(v))$，在 $U$ 到 $2U$ 间积分即可。",
+        "若 $R=kv$，在 $4U$ 时加速度为零给出 $k=P/(16U^2)$。令 $v=Uw$，积分 $w^2/(16-w^2)$（$1\\le w\\le2$），得到 $\\lambda X_1=2\\ln(9/5)-1$。",
+        "若 $R=cv^2$，则 $c=P/(64U^3)$。此时分子正比于 $64U^3-v^3$ 的导数，直接积分得 $\\lambda X_2=(4/3)\\ln(9/8)$。",
+        "把差写成 $\\lambda(X_1-X_2)=(4/3)\\ln24-2\\ln5-1$。利用 $\\ln24>3.17$、$\\ln5<1.61$，其大于 $(4/3)(3.17)-3.22-1>0$，故 $X_1>X_2$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q11"
+  },
+  "step-2016-p3-q12": {
+    "summary": "Use Chebyshev's inequality. A coin with head probability $0.2$ is thrown $100n$ times ($n>1$); prove that the probability of obtaining between $16n$ and $24n$ heads is at least $1-1/n$. Then prove $1+n+n^2/2!+\\cdots+n^{2n}/(2n)!\\ge(1-1/n)e^n$.",
+    "summaryZh": "使用切比雪夫不等式。正面概率为 $0.2$ 的硬币独立投掷 $100n$ 次（$n>1$），证明正面次数位于 $16n$ 与 $24n$ 之间的概率至少为 $1-1/n$。再证明 $1+n+n^2/2!+\\cdots+n^{2n}/(2n)!\\ge(1-1/n)e^n$。",
+    "answer": "Both lower bounds are $1-1/n$ after the relevant probability is normalized; hence the two stated inequalities hold.",
+    "answerZh": "相应概率归一化后，两部分的下界均为 $1-1/n$，故题设两不等式成立。",
+    "methods": [{
+      "title": "Choose binomial and Poisson variables with the desired window",
+      "titleZh": "选取与目标区间匹配的二项与泊松变量",
+      "topics": [{"en":"Chebyshev's inequality","zh":"切比雪夫不等式"},{"en":"Poisson distribution","zh":"泊松分布"}],
+      "steps": [
+        "Let $X\\sim\\mathrm{Bin}(100n,0.2)$. Then $E(X)=20n$ and $\\operatorname{sd}(X)=4\\sqrt n$. The required event is $|X-20n|\\le4n$.",
+        "Take $k=\\sqrt n$ in Chebyshev's inequality. Then $k\\sigma=4n$, so the complementary probability is at most $1/n$, proving the first result.",
+        "Let $Y\\sim\\mathrm{Poisson}(n)$. Then $e^{-n}\\sum_{r=0}^{2n}n^r/r!=P(Y\\le2n)$, while $E(Y)=\\operatorname{Var}(Y)=n$.",
+        "Because $Y\\ge0$, the event $|Y-n|>n$ is exactly $Y>2n$. Chebyshev again gives probability at most $1/n$. Taking complements and multiplying by $e^n$ proves the series inequality."
+      ],
+      "stepsZh": [
+        "令 $X\\sim\\mathrm{Bin}(100n,0.2)$，则 $E(X)=20n$，标准差为 $4\\sqrt n$。所求事件正是 $|X-20n|\\le4n$。",
+        "在切比雪夫不等式中取 $k=\\sqrt n$，则 $k\\sigma=4n$，补事件概率至多为 $1/n$，从而得到第一部分。",
+        "令 $Y\\sim\\mathrm{Poisson}(n)$。则 $e^{-n}\\sum_{r=0}^{2n}n^r/r!=P(Y\\le2n)$，且 $E(Y)=\\operatorname{Var}(Y)=n$。",
+        "由于 $Y\\ge0$，事件 $|Y-n|>n$ 等价于 $Y>2n$。再次应用切比雪夫不等式，其概率至多为 $1/n$。取补集并乘以 $e^n$，即得级数不等式。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q12"
+  },
+  "step-2016-p3-q13": {
+    "summary": "Kurtosis is defined by $\\kappa=E[(X-\\mu)^4]/\\sigma^4-3$. Prove translation invariance; show by integration that a normal variable has kurtosis zero; expand the fourth moment of a sum of independent identically distributed mean-zero variables; and prove that the kurtosis of a sum of $n$ i.i.d. variables of kurtosis $\\kappa$ is $\\kappa/n$.",
+    "summaryZh": "峰度定义为 $\\kappa=E[(X-\\mu)^4]/\\sigma^4-3$。证明峰度在平移下不变；用积分证明正态变量峰度为零；展开独立同分布零均值变量之和的四阶矩；并证明 $n$ 个峰度为 $\\kappa$ 的独立同分布变量之和的峰度为 $\\kappa/n$。",
+    "answer": "Translation does not change kurtosis; a normal distribution has kurtosis $0$ under this excess-kurtosis convention; and the sum of $n$ i.i.d. variables has kurtosis $\\kappa/n$.",
+    "answerZh": "平移不改变峰度；按题设超额峰度定义，正态分布峰度为 $0$；$n$ 个独立同分布变量之和的峰度为 $\\kappa/n$。",
+    "methods": [{
+      "title": "Centre the variables and keep only surviving fourth-moment terms",
+      "titleZh": "中心化变量并保留四阶矩中的非零项",
+      "topics": [{"en":"Kurtosis","zh":"峰度"},{"en":"Independence and moments","zh":"独立性与矩"}],
+      "steps": [
+        "If $W=X-a$, then $W-E(W)=X-\\mu$; therefore the variance, fourth central moment and kurtosis are unchanged.",
+        "For $X\\sim N(0,\\sigma^2)$ with density $f$, $f'(x)=-xf(x)/\\sigma^2$. Integrating $x^4f(x)$ by parts twice gives $E(X^4)=3\\sigma^4$, so the excess kurtosis is $3-3=0$.",
+        "For $T=\\sum Y_r$ with independent mean-zero variables, expand $T^4$. Every term containing a variable to its first power has zero expectation. Hence $E(T^4)=\\sum_rE(Y_r^4)+6\\sum_{r<s}E(Y_r^2)E(Y_s^2)$.",
+        "Centre i.i.d. variables $X_r$ as $Y_r=X_r-\\mu$. Then $E(Y_r^2)=\\sigma^2$, $E(Y_r^4)=(\\kappa+3)\\sigma^4$, and $\\operatorname{Var}(T)=n\\sigma^2$. Thus $E(T^4)=n\\sigma^4(\\kappa+3n)$, so dividing by $n^2\\sigma^4$ and subtracting $3$ gives $\\kappa/n$."
+      ],
+      "stepsZh": [
+        "若 $W=X-a$，则 $W-E(W)=X-\\mu$，所以方差、四阶中心矩与峰度均不变。",
+        "对 $X\\sim N(0,\\sigma^2)$，其密度 $f$ 满足 $f'(x)=-xf(x)/\\sigma^2$。对 $x^4f(x)$ 连续两次分部积分，得到 $E(X^4)=3\\sigma^4$，故超额峰度为 $3-3=0$。",
+        "设 $T=\\sum Y_r$，其中各 $Y_r$ 独立且均值为零。展开 $T^4$ 后，任何含某个变量一次幂的项期望都为零。因此 $E(T^4)=\\sum_rE(Y_r^4)+6\\sum_{r<s}E(Y_r^2)E(Y_s^2)$。",
+        "把独立同分布变量中心化为 $Y_r=X_r-\\mu$，则 $E(Y_r^2)=\\sigma^2$、$E(Y_r^4)=(\\kappa+3)\\sigma^4$，且 $\\operatorname{Var}(T)=n\\sigma^2$。于是 $E(T^4)=n\\sigma^4(\\kappa+3n)$；除以 $n^2\\sigma^4$ 再减 $3$，得到 $\\kappa/n$。"
+      ]
+    }],
+    "sourceUrl": "https://step.maths.org/questions/16-s3-q13"
+  }
+}
