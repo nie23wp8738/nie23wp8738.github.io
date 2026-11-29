@@ -1,0 +1,259 @@
+{
+  "usamo-1978-q1": {
+    "summary": "Real numbers $a,b,c,d,e$ satisfy $$a+b+c+d+e=8,\\qquad a^2+b^2+c^2+d^2+e^2=16.$$ Determine the greatest possible value of $e$.",
+    "summaryZh": "实数 $a,b,c,d,e$ 满足 $$a+b+c+d+e=8,\\qquad a^2+b^2+c^2+d^2+e^2=16.$$ 求 $e$ 的最大可能值。",
+    "answer": "$\\displaystyle \\frac{16}{5}$, attained when $a=b=c=d=\\frac65$ and $e=\\frac{16}{5}$.",
+    "answerZh": "$\\displaystyle \\frac{16}{5}$；当 $a=b=c=d=\\frac65,e=\\frac{16}{5}$ 时取到。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1978_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Apply Cauchy--Schwarz to the other four variables",
+        "titleZh": "对其余四个变量使用柯西不等式",
+        "topics": [
+          {
+            "en": "Cauchy--Schwarz inequality",
+            "zh": "柯西—施瓦茨不等式"
+          },
+          {
+            "en": "Equality conditions",
+            "zh": "等号条件"
+          },
+          {
+            "en": "Optimization",
+            "zh": "最值"
+          }
+        ],
+        "steps": [
+          "The two given equations imply $a+b+c+d=8-e$ and $a^2+b^2+c^2+d^2=16-e^2$.",
+          "Cauchy--Schwarz gives $$(a+b+c+d)^2\\le4(a^2+b^2+c^2+d^2),$$ hence $$(8-e)^2\\le4(16-e^2).$$",
+          "After cancellation this becomes $e(5e-16)\\le0$, so $0\\le e\\le16/5$.",
+          "Equality in Cauchy--Schwarz requires $a=b=c=d$. Taking $a=b=c=d=6/5$ and $e=16/5$ satisfies both original equations, so the upper bound is attained."
+        ],
+        "stepsZh": [
+          "由两个已知等式可得 $a+b+c+d=8-e$，以及 $a^2+b^2+c^2+d^2=16-e^2$。",
+          "由柯西—施瓦茨不等式，$$(a+b+c+d)^2\\le4(a^2+b^2+c^2+d^2),$$ 因而 $$(8-e)^2\\le4(16-e^2).$$",
+          "整理并约去相同项，得到 $e(5e-16)\\le0$，所以 $0\\le e\\le16/5$。",
+          "柯西不等式取等要求 $a=b=c=d$。取 $a=b=c=d=6/5,e=16/5$，可直接验证两个原等式均成立，因此上界能够取到。"
+        ]
+      },
+      {
+        "title": "Complete a five-dimensional square",
+        "titleZh": "配成五维球面方程",
+        "topics": [
+          {
+            "en": "Completing the square",
+            "zh": "配方法"
+          },
+          {
+            "en": "Euclidean distance",
+            "zh": "欧氏距离"
+          }
+        ],
+        "steps": [
+          "For $x_1=a,x_2=b,x_3=c,x_4=d,x_5=e$, compute $$\\sum_{i=1}^5\\left(x_i-\\frac65\\right)^2=16-\\frac{12}{5}\\cdot8+5\\cdot\\frac{36}{25}=4.$$",
+          "Every summand is nonnegative, so $(e-6/5)^2\\le4$ and therefore $e\\le16/5$.",
+          "Equality forces the other four squared terms to vanish. Thus $a=b=c=d=6/5$ and $e=16/5$, which indeed obey the given conditions."
+        ],
+        "stepsZh": [
+          "令 $x_1=a,x_2=b,x_3=c,x_4=d,x_5=e$，则 $$\\sum_{i=1}^5\\left(x_i-\\frac65\\right)^2=16-\\frac{12}{5}\\cdot8+5\\cdot\\frac{36}{25}=4.$$",
+          "各项均非负，故 $(e-6/5)^2\\le4$，从而 $e\\le16/5$。",
+          "取等时其余四个平方项必须全为零，因此 $a=b=c=d=6/5,e=16/5$；代回可知条件均满足。"
+        ]
+      }
+    ]
+  },
+  "usamo-1978-q2": {
+    "summary": "A large square map $ABCD$ and a smaller square map $A'B'C'D'$ represent the same region at different scales; corresponding vertices carry the same letters, and the smaller square is superimposed strictly inside the larger one, possibly after a rotation. Prove that exactly one point of the smaller map lies directly above the point of the larger map representing the same location, and give a straightedge construction of it.",
+    "summaryZh": "大正方形地图 $ABCD$ 与小正方形地图 $A'B'C'D'$ 以不同比例表示同一地区；同名字母顶点互相对应，小正方形叠放在大正方形内部，允许发生旋转。证明：小地图上恰有一个点位于大地图中代表同一地点的点的正上方，并给出该点的直尺作图法。",
+    "answer": "There is a unique fixed point of the similarity carrying the large map to the small one. If corresponding sides are not parallel, construct $W=AB\\cap A'B'$, $X=BC\\cap B'C'$, $Y=CD\\cap C'D'$, and $Z=DA\\cap D'A'$; the required point is $WY\\cap XZ$. The parallel case is the center of homothety $AA'\\cap BB'$.",
+    "answerZh": "所求点是把大地图变到小地图的相似变换的唯一不动点。若对应边不平行，作 $W=AB\\cap A'B'$、$X=BC\\cap B'C'$、$Y=CD\\cap C'D'$、$Z=DA\\cap D'A'$，则所求点为 $WY\\cap XZ$；对应边平行时，它是位似中心 $AA'\\cap BB'$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1978_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Construct the fixed point from corresponding side lines",
+        "titleZh": "利用对应边所在直线构造不动点",
+        "topics": [
+          {
+            "en": "Similarities",
+            "zh": "相似变换"
+          },
+          {
+            "en": "Fixed points",
+            "zh": "不动点"
+          },
+          {
+            "en": "Straightedge construction",
+            "zh": "直尺作图"
+          }
+        ],
+        "steps": [
+          "Let $S$ be the similarity that sends each point of the large map to the point with the same map coordinates on the small map. Its scale factor is some $0<r<1$. If two distinct points $P,Q$ were fixed, then $|PQ|=|S(P)S(Q)|=r|PQ|$, impossible. Hence there is at most one required point.",
+          "First suppose $AB\\parallel A'B'$. Then all corresponding sides are parallel. The lines $AA'$ and $BB'$ meet at the center $O$ of the homothety carrying $ABCD$ to $A'B'C'D'$, so $S(O)=O$.",
+          "Now suppose the corresponding sides are not parallel. Extend them and construct $$W=AB\\cap A'B',\\quad X=BC\\cap B'C',\\quad Y=CD\\cap C'D',\\quad Z=DA\\cap D'A'.$$ Draw $WY$ and $XZ$, and set $O=WY\\cap XZ$. Because the small square lies inside the large one, each of these two lines crosses a pair of opposite sides of the small square, so their intersection $O$ lies in the small square.",
+          "Let $WY$ meet $A'D'$ and $B'C'$ at $Z'$ and $X'$, and let $XZ$ meet $A'B'$ and $C'D'$ at $W'$ and $Y'$. Since $WW'\\parallel YY'$, triangles $OWW'$ and $OYY'$ are similar. Thus $O$ divides the strip between $AB,CD$ in the same normalized ratio as it divides the strip between $A'B',C'D'$; equivalently, its two map $y$-coordinates agree.",
+          "Similarly, from $XX'\\parallel ZZ'$ and the corresponding pair of similar triangles, the two normalized $x$-coordinates of $O$ agree. Hence $O$ represents the same location on both maps, so $S(O)=O$. Together with uniqueness, this completes both the proof and construction."
+        ],
+        "stepsZh": [
+          "设相似变换 $S$ 把大地图上的每一点送到小地图上具有相同地图坐标的点。其相似比为 $0<r<1$。若不同的 $P,Q$ 都是不动点，则 $|PQ|=|S(P)S(Q)|=r|PQ|$，矛盾。因此所求点至多一个。",
+          "先设 $AB\\parallel A'B'$，此时所有对应边均平行。直线 $AA'$ 与 $BB'$ 的交点 $O$ 是把 $ABCD$ 变为 $A'B'C'D'$ 的位似中心，故 $S(O)=O$。",
+          "再设对应边不平行。延长各边并作 $$W=AB\\cap A'B',\\quad X=BC\\cap B'C',\\quad Y=CD\\cap C'D',\\quad Z=DA\\cap D'A'.$$ 连接 $WY$、$XZ$，令 $O=WY\\cap XZ$。由于小正方形位于大正方形内部，这两条直线各自穿过小正方形的一对对边，所以 $O$ 位于小正方形内。",
+          "设 $WY$ 分别交 $A'D'$、$B'C'$ 于 $Z'$、$X'$，并设 $XZ$ 分别交 $A'B'$、$C'D'$ 于 $W'$、$Y'$。由 $WW'\\parallel YY'$，三角形 $OWW'$ 与 $OYY'$ 相似。因此 $O$ 在大地图的平行边 $AB,CD$ 之间所处的归一化比例，等于它在小地图的平行边 $A'B',C'D'$ 之间所处的比例；也就是说，两张地图上的 $y$ 坐标相同。",
+          "同理由 $XX'\\parallel ZZ'$ 及相应的相似三角形，可知 $O$ 的两个归一化 $x$ 坐标也相同。因此 $O$ 在两张地图上代表同一地点，即 $S(O)=O$。结合唯一性，证明与作图均告完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-1978-q3": {
+    "summary": "Call a positive integer $n$ good if $$n=a_1+\\cdots+a_k$$ for some positive integers $a_1,\\ldots,a_k$ (repetitions allowed) satisfying $$\\frac1{a_1}+\\cdots+\\frac1{a_k}=1.$$ It is known that every integer from $33$ through $73$ is good. Prove that every integer greater than $73$ is good.",
+    "summaryZh": "若正整数 $n$ 能写成 $$n=a_1+\\cdots+a_k,$$ 其中正整数 $a_1,\\ldots,a_k$ 允许重复，且满足 $$\\frac1{a_1}+\\cdots+\\frac1{a_k}=1,$$ 就称 $n$ 为“好数”。已知 $33$ 至 $73$ 的每个整数都是好数。证明所有大于 $73$ 的整数都是好数。",
+    "answer": "Every integer greater than $73$ is good.",
+    "answerZh": "所有大于 $73$ 的整数都是好数。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1978_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Propagate consecutive blocks by doubling denominators",
+        "titleZh": "将分母加倍并递推连续区间",
+        "topics": [
+          {
+            "en": "Induction on intervals",
+            "zh": "区间归纳"
+          },
+          {
+            "en": "Unit fractions",
+            "zh": "单位分数"
+          },
+          {
+            "en": "Constructive number theory",
+            "zh": "构造性数论"
+          }
+        ],
+        "steps": [
+          "Suppose $n=a_1+\\cdots+a_k$ is good. Replacing each $a_i$ by $2a_i$ makes the sum of reciprocals equal to $1/2$ and the sum of the denominators equal to $2n$.",
+          "Appending $4,4$ contributes reciprocal sum $1/2$ and ordinary sum $8$, so $2n+8$ is good. Alternatively, appending $3,6$ also contributes reciprocal sum $1/2$ but ordinary sum $9$, so $2n+9$ is good.",
+          "Assume every integer in a block $[L,2L+7]$ is good. Applying the two constructions to every $n$ in this block produces the adjacent pairs $2n+8,2n+9$, whose union is the entire block $$[2L+8,4L+23]=[L',2L'+7],\\qquad L'=2L+8.$$",
+          "The given block is $[33,73]=[33,2\\cdot33+7]$. The rule yields successively $[74,155]$, $[156,319]$, and so on. Each new block begins immediately after the preceding one, and their endpoints tend to infinity. Therefore every integer greater than $73$ is good."
+        ],
+        "stepsZh": [
+          "设好数 $n=a_1+\\cdots+a_k$。把每个 $a_i$ 换成 $2a_i$ 后，倒数和变为 $1/2$，而这些分母的普通和变为 $2n$。",
+          "再添入 $4,4$，新增倒数和为 $1/2$、普通和为 $8$，故 $2n+8$ 是好数。或者添入 $3,6$，新增倒数和同样为 $1/2$、普通和为 $9$，故 $2n+9$ 也是好数。",
+          "假设区间 $[L,2L+7]$ 内所有整数都是好数。对其中每个 $n$ 使用上述两种构造，得到相邻的两个数 $2n+8,2n+9$；这些数恰好覆盖整个区间 $$[2L+8,4L+23]=[L',2L'+7],\\qquad L'=2L+8.$$",
+          "已知区间为 $[33,73]=[33,2\\cdot33+7]$。递推后依次得到 $[74,155]$、$[156,319]$ 等区间。每个新区间紧接前一区间，且右端点趋于无穷，因此所有大于 $73$ 的整数都是好数。"
+        ]
+      }
+    ]
+  },
+  "usamo-1978-q4": {
+    "summary": "(a) Prove that a tetrahedron whose six dihedral angles are equal is regular. (b) Must a tetrahedron be regular if only five of its six dihedral angles are equal? Justify the answer.",
+    "summaryZh": "(a) 证明：若一个四面体的六个二面角全部相等，则它是正四面体。(b) 若仅有五个二面角相等，该四面体是否必为正四面体？说明理由。",
+    "answer": "(a) Yes: equality of all six dihedral angles forces a regular tetrahedron. (b) No; a tetrahedron with exactly five equal dihedral angles exists.",
+    "answerZh": "(a) 六个二面角全相等时必为正四面体。(b) 不一定；存在恰有五个相等二面角的非正四面体。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1978_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Use face normals and give an explicit counterexample",
+        "titleZh": "利用面法向量并构造明确反例",
+        "topics": [
+          {
+            "en": "Dihedral angles",
+            "zh": "二面角"
+          },
+          {
+            "en": "Normal vectors",
+            "zh": "法向量"
+          },
+          {
+            "en": "Tetrahedral symmetry",
+            "zh": "四面体对称性"
+          },
+          {
+            "en": "Gram matrices",
+            "zh": "格拉姆矩阵"
+          }
+        ],
+        "steps": [
+          "Let the insphere of the tetrahedron have center $O$, radius $r$, and contact points $W_1,W_2,W_3,W_4$ on its four faces. The unit vectors $n_i=OW_i/r$ are normals to those faces. The angle between two outward normals is the supplement of the corresponding interior dihedral angle.",
+          "If all six dihedral angles are equal, then all six dot products $n_i\\cdot n_j$ $(i\\ne j)$ are equal. Hence the six chords $W_iW_j$ of the sphere are equal, so $W_1W_2W_3W_4$ is a regular tetrahedron.",
+          "The original four faces are the tangent planes to the same sphere at $W_1,W_2,W_3,W_4$. Every rotational symmetry of the regular contact tetrahedron permutes these tangent planes, and therefore permutes the vertices and edges of the original tetrahedron. The tetrahedral rotations act transitively on its six edges, so all six edges are equal. This proves part (a).",
+          "For part (b), consider the four unit vectors $$n_1=\\left(\\frac{\\sqrt{10}}4,\\frac{\\sqrt6}4,0\\right),\\quad n_2=\\left(-\\frac{\\sqrt{10}}4,\\frac{\\sqrt6}4,0\\right),$$ $$n_3=\\left(0,-\\frac{\\sqrt6}6,\\frac{\\sqrt{30}}6\\right),\\quad n_4=\\left(0,-\\frac{\\sqrt6}6,-\\frac{\\sqrt{30}}6\\right).$$ Direct calculation gives $n_i\\cdot n_j=-1/4$ for five of the six pairs, while $n_3\\cdot n_4=-2/3$.",
+          "Moreover, $$n_1+n_2+\\frac32n_3+\\frac32n_4=0,$$ with all coefficients positive, and the vectors span $\\mathbb R^3$. Consequently the four half-spaces $n_i\\cdot x\\le1$ form a bounded tetrahedron containing the unit sphere, with outward face normals $n_i$. Five of its dihedral angles are equal and the sixth is different, so it is not regular. Thus the answer to part (b) is no."
+        ],
+        "stepsZh": [
+          "设四面体内切球的球心为 $O$、半径为 $r$，并设它与四个面的切点为 $W_1,W_2,W_3,W_4$。单位向量 $n_i=OW_i/r$ 是相应面的法向量。两个外法向量之间的夹角是相应内部二面角的补角。",
+          "若六个二面角全相等，则六个内积 $n_i\\cdot n_j$（$i\\ne j$）全相等。因此球面上的六条弦 $W_iW_j$ 全等，故 $W_1W_2W_3W_4$ 是正四面体。",
+          "原四面体的四个面正是该球在 $W_1,W_2,W_3,W_4$ 处的切平面。切点正四面体的每个旋转对称都会置换这些切平面，因而置换原四面体的顶点和棱。正四面体旋转群对六条棱具有传递性，所以原四面体六条棱全等，(a) 得证。",
+          "对 (b)，考虑四个单位向量 $$n_1=\\left(\\frac{\\sqrt{10}}4,\\frac{\\sqrt6}4,0\\right),\\quad n_2=\\left(-\\frac{\\sqrt{10}}4,\\frac{\\sqrt6}4,0\\right),$$ $$n_3=\\left(0,-\\frac{\\sqrt6}6,\\frac{\\sqrt{30}}6\\right),\\quad n_4=\\left(0,-\\frac{\\sqrt6}6,-\\frac{\\sqrt{30}}6\\right).$$ 直接计算可得，六对向量中有五对满足 $n_i\\cdot n_j=-1/4$，而 $n_3\\cdot n_4=-2/3$。",
+          "此外，$$n_1+n_2+\\frac32n_3+\\frac32n_4=0,$$ 且所有系数为正，这四个向量张成 $\\mathbb R^3$。所以四个半空间 $n_i\\cdot x\\le1$ 围成一个包含单位球的有界四面体，其各面外法向量正是 $n_i$。该四面体有五个相等二面角，第六个不同，因此不是正四面体。(b) 的答案是否定的。"
+        ]
+      }
+    ]
+  },
+  "usamo-1978-q5": {
+    "summary": "Nine mathematicians attend a conference. Among every three of them, at least two speak a common language. Each mathematician speaks at most three languages. Prove that some language is spoken by at least three of the mathematicians.",
+    "summaryZh": "九位数学家参加会议。任取其中三人，至少有两人会说同一种语言；每位数学家至多会说三种语言。证明：至少有三位数学家会说同一种语言。",
+    "answer": "At least three mathematicians share one language.",
+    "answerZh": "必有至少三位数学家会说同一种语言。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1978_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Build an independent triple",
+        "titleZh": "构造两两不通语言的三人组",
+        "topics": [
+          {
+            "en": "Graph theory",
+            "zh": "图论"
+          },
+          {
+            "en": "Pigeonhole principle",
+            "zh": "抽屉原理"
+          },
+          {
+            "en": "Contradiction",
+            "zh": "反证法"
+          }
+        ],
+        "steps": [
+          "Suppose, for contradiction, that no language is spoken by three mathematicians. Join two mathematicians by an edge when they share a language.",
+          "For any mathematician $A$, each of the at most three languages spoken by $A$ can connect $A$ to at most one other person; otherwise that language would be shared by three people. Thus every vertex has degree at most $3$.",
+          "Choose $A$. Among the other eight people, at least five are not adjacent to $A$. Choose one of them as $B$. Since $B$ has degree at most $3$, among the other four people in this set at least one, say $C$, is not adjacent to $B$.",
+          "Now none of the pairs $A,B,C$ shares a language, contradicting the hypothesis about every three mathematicians. Therefore some language is spoken by at least three people."
+        ],
+        "stepsZh": [
+          "反设没有任何一种语言被三人共同掌握。若两位数学家会说同一种语言，就在相应两点之间连边。",
+          "对任意数学家 $A$，他至多掌握三种语言；在反设下，每种语言至多把 $A$ 与另一人相连，否则便有三人共同掌握该语言。因此图中每个顶点的度数至多为 $3$。",
+          "任取 $A$。其余八人中至少五人与 $A$ 不相邻，从中选一人为 $B$。由于 $B$ 的度数至多为 $3$，在这五人中除 $B$ 外的四人里，至少有一人 $C$ 与 $B$ 不相邻。",
+          "于是 $A,B,C$ 三人中的任意两人都没有共同语言，这与题设矛盾。因此必有某种语言被至少三人共同掌握。"
+        ]
+      },
+      {
+        "title": "Use Mantel's theorem on the complement graph",
+        "titleZh": "在补图上使用曼特尔定理",
+        "topics": [
+          {
+            "en": "Complement graph",
+            "zh": "补图"
+          },
+          {
+            "en": "Mantel's theorem",
+            "zh": "曼特尔定理"
+          },
+          {
+            "en": "Extremal graph theory",
+            "zh": "极值图论"
+          }
+        ],
+        "steps": [
+          "Again suppose no language is spoken by three people. In the shared-language graph $G$, the same language-count argument gives $\\deg_G(v)\\le3$ for every vertex.",
+          "Hence every vertex of the complement $\\overline G$ has degree at least $8-3=5$, so $$e(\\overline G)\\ge\\frac{9\\cdot5}{2}>20.$$",
+          "Mantel's theorem says that a triangle-free graph on nine vertices has at most $\\lfloor9^2/4\\rfloor=20$ edges. Thus $\\overline G$ contains a triangle.",
+          "The three vertices of this triangle are pairwise nonadjacent in $G$, so no two of the corresponding mathematicians share a language. This contradicts the hypothesis, proving the result."
+        ],
+        "stepsZh": [
+          "仍反设没有一种语言被三人共同掌握。在共同语言图 $G$ 中，由相同的语言数论证可知每个顶点都满足 $\\deg_G(v)\\le3$。",
+          "因此补图 $\\overline G$ 中每个顶点的度数至少为 $8-3=5$，从而 $$e(\\overline G)\\ge\\frac{9\\cdot5}{2}>20.$$",
+          "曼特尔定理指出，九个顶点的无三角形图至多有 $\\lfloor9^2/4\\rfloor=20$ 条边。因此 $\\overline G$ 中必有一个三角形。",
+          "这个三角形的三个顶点在 $G$ 中两两不相邻，即对应的三位数学家任意两人都没有共同语言，与题设矛盾，结论得证。"
+        ]
+      }
+    ]
+  }
+}
