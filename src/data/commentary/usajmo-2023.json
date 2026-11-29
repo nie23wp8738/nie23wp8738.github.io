@@ -1,0 +1,200 @@
+{
+  "usajmo-2023-q1": {
+    "summary": "Find all triples of positive integers $(x,y,z)$ satisfying $$2(x+y+z+2xyz)^2=(2xy+2yz+2zx+1)^2+2023.$$",
+    "summaryZh": "求所有正整数三元组 $(x,y,z)$，使得 $$2(x+y+z+2xyz)^2=(2xy+2yz+2zx+1)^2+2023.$$",
+    "answer": "Exactly $(x,y,z)=(3,3,2)$ and its permutations.",
+    "answerZh": "恰为 $(x,y,z)=(3,3,2)$ 的所有排列。",
+    "methods": [
+      {
+        "title": "Factor the equation with a quadratic norm",
+        "titleZh": "用二次域范数分解方程",
+        "topics": [
+          {"en": "Diophantine equations", "zh": "丢番图方程"},
+          {"en": "Difference of squares", "zh": "平方差"},
+          {"en": "Divisor analysis", "zh": "因数分析"}
+        ],
+        "steps": [
+          "Expanding both sides, or taking the norm of $(1+x\\sqrt2)(1+y\\sqrt2)(1+z\\sqrt2)$ in $\\mathbb Q(\\sqrt2)$, gives the identity $$2(x+y+z+2xyz)^2-(2xy+2yz+2zx+1)^2=(2x^2-1)(2y^2-1)(2z^2-1).$$ Thus the original equation is equivalent to $$(2x^2-1)(2y^2-1)(2z^2-1)=2023=7\\cdot17^2.\\tag{1}$$",
+          "For a positive integer $t$, the factor $2t^2-1$ is a positive odd divisor of $2023$. The divisors of $2023$ are $$1,7,17,119,289,2023.$$ Solving $2t^2-1=d$ for these six values shows that only $$d=1,7,17$$ occur, corresponding respectively to $t=1,2,3$.",
+          "There are three factors in (1). Their product must contain one factor $7$ and two factors $17$. A factor $1$ would force the other two factors to have product $2023$, but no pair from $\\{1,7,17\\}$ has that product. Hence the three factors are $7,17,17$ in some order.",
+          "Therefore $x,y,z$ are $2,3,3$ in some order. Conversely, substituting these values into (1), and hence into the identity above, verifies every permutation. No other triples are possible."
+        ],
+        "stepsZh": [
+          "直接展开两边，或在 $\\mathbb Q(\\sqrt2)$ 中对 $(1+x\\sqrt2)(1+y\\sqrt2)(1+z\\sqrt2)$ 取范数，可得恒等式 $$2(x+y+z+2xyz)^2-(2xy+2yz+2zx+1)^2=(2x^2-1)(2y^2-1)(2z^2-1).$$ 因而原方程等价于 $$(2x^2-1)(2y^2-1)(2z^2-1)=2023=7\\cdot17^2.\\tag{1}$$",
+          "对正整数 $t$，因子 $2t^2-1$ 是 $2023$ 的正奇因数。$2023$ 的全部正因数为 $$1,7,17,119,289,2023.$$ 对这六个数逐一解 $2t^2-1=d$，只有 $$d=1,7,17$$ 可行，分别对应 $t=1,2,3$。",
+          "(1) 中共有三个因子，其乘积需要包含一个因子 $7$ 和两个因子 $17$。若其中一个因子为 $1$，则另两个因子的乘积应为 $2023$，但集合 $\\{1,7,17\\}$ 中没有两个数的乘积等于 $2023$。所以三个因子只能是 $7,17,17$ 的某种排列。",
+          "因此 $x,y,z$ 必为 $2,3,3$ 的某种排列。反过来代入 (1)，再利用上述恒等式，即可验证这些排列全部满足原方程，且不存在其他解。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2023-notes.pdf"
+  },
+  "usajmo-2023-q2": {
+    "summary": "In an acute triangle $ABC$, let $M$ be the midpoint of $BC$, and let $P$ be the foot of the perpendicular from $C$ to $AM$. The circumcircle of $ABP$ meets line $BC$ again at $Q\\ne B$. If $N$ is the midpoint of $AQ$, prove that $NB=NC$.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，$M$ 是 $BC$ 的中点，$P$ 是点 $C$ 到直线 $AM$ 的垂足。三角形 $ABP$ 的外接圆与直线 $BC$ 除 $B$ 外再次交于 $Q$。若 $N$ 是 $AQ$ 的中点，证明 $NB=NC$。",
+    "answer": "$N$ lies on the perpendicular bisector of $BC$, so $NB=NC$.",
+    "answerZh": "$N$ 位于 $BC$ 的垂直平分线上，因此 $NB=NC$。",
+    "methods": [
+      {
+        "title": "Two power-of-a-point relations",
+        "titleZh": "两次使用点幂",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Midpoint theorem", "zh": "中位线定理"}
+        ],
+        "steps": [
+          "Let $D$ be the foot of the altitude from $A$ to $BC$. Since $\\angle ADC=\\angle APC=90^\\circ$, the four points $A,D,P,C$ are concyclic.",
+          "Apply power of point $M$ to the given circle through $A,B,P,Q$. Using directed lengths along $BC$ and $AM$, $$\\overline{MB}\\cdot\\overline{MQ}=\\overline{MA}\\cdot\\overline{MP}.\\tag{1}$$ Apply power of point $M$ to the circle through $A,D,P,C$: $$\\overline{MC}\\cdot\\overline{MD}=\\overline{MA}\\cdot\\overline{MP}.\\tag{2}$$",
+          "Orient line $BC$ from $B$ to $C$. Since $M$ is its midpoint, $\\overline{MB}=-\\overline{MC}$. Comparing (1) and (2) therefore gives $\\overline{MQ}=-\\overline{MD}$. Hence $Q$ is the reflection of $D$ in $M$, so $M$ is the midpoint of $DQ$.",
+          "In triangle $ADQ$, the points $N$ and $M$ are the midpoints of $AQ$ and $DQ$, respectively. The midpoint theorem gives $MN\\parallel AD$. Since $AD\\perp BC$, we have $MN\\perp BC$.",
+          "The line through the midpoint $M$ of $BC$ perpendicular to $BC$ is its perpendicular bisector. Thus $N$ lies on that line, and therefore $NB=NC$."
+        ],
+        "stepsZh": [
+          "设 $D$ 为点 $A$ 到 $BC$ 的垂足。由于 $\\angle ADC=\\angle APC=90^\\circ$，四点 $A,D,P,C$ 共圆。",
+          "对题设圆 $ABPQ$ 从点 $M$ 使用点幂，并在直线 $BC$ 与 $AM$ 上采用有向线段，得到 $$\\overline{MB}\\cdot\\overline{MQ}=\\overline{MA}\\cdot\\overline{MP}.\\tag{1}$$ 再对圆 $ADPC$ 从点 $M$ 使用点幂，得到 $$\\overline{MC}\\cdot\\overline{MD}=\\overline{MA}\\cdot\\overline{MP}.\\tag{2}$$",
+          "把直线 $BC$ 的正方向取为从 $B$ 指向 $C$。由于 $M$ 是其中点，$\\overline{MB}=-\\overline{MC}$。比较 (1)、(2) 可得 $\\overline{MQ}=-\\overline{MD}$。因此 $Q$ 是 $D$ 关于 $M$ 的对称点，即 $M$ 是 $DQ$ 的中点。",
+          "在三角形 $ADQ$ 中，$N$、$M$ 分别是 $AQ$、$DQ$ 的中点。由中位线定理，$MN\\parallel AD$。又因 $AD\\perp BC$，所以 $MN\\perp BC$。",
+          "过 $BC$ 中点 $M$ 且垂直于 $BC$ 的直线就是 $BC$ 的垂直平分线。故 $N$ 在该直线上，从而 $NB=NC$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2023-notes.pdf"
+  },
+  "usajmo-2023-q3": {
+    "summary": "Let $n$ be odd. A maximal grid-aligned domino configuration $C$ on an $n\\times n$ board uses $(n^2-1)/2$ nonoverlapping dominoes and leaves one square uncovered. A move slides, without rotating, a domino into the uncovered square. If $k(C)$ is the number of configurations reachable by repeated moves, determine the maximum possible value of $k(C)$.",
+    "summaryZh": "设 $n$ 为奇数。在 $n\\times n$ 方格板上，用 $(n^2-1)/2$ 块互不重叠且沿网格方向放置的多米诺骨牌覆盖除一个格子外的全部格子，称为极大配置 $C$。一次操作允许在不旋转的情况下把一块骨牌滑入空格。记从 $C$ 出发反复操作可到达的不同配置数为 $k(C)$，求 $k(C)$ 的最大可能值。",
+    "answer": "The maximum is $$\\left(\\frac{n+1}{2}\\right)^2.$$",
+    "answerZh": "最大值为 $$\\left(\\frac{n+1}{2}\\right)^2.$$",
+    "methods": [
+      {
+        "title": "Encode slides by a rooted tree",
+        "titleZh": "把滑动过程编码为有根树",
+        "topics": [
+          {"en": "Graph theory", "zh": "图论"},
+          {"en": "Trees", "zh": "树"},
+          {"en": "Domino tilings", "zh": "多米诺铺砌"},
+          {"en": "Extremal construction", "zh": "极值构造"}
+        ],
+        "steps": [
+          "Give the board coordinates $(i,j)\\in\\{1,\\ldots,n\\}^2$, and suppose the empty square is $(r,s)$. A slide moves the hole two units horizontally or vertically, so the parity of each coordinate of the hole never changes. Call the squares whose two coordinate parities match those of $(r,s)$ special. There are at most $((n+1)/2)^2$ such squares.",
+          "Build a directed graph on the special squares. If a domino covers a special square $u$, look along the domino from $u$ through its other square; if the next special square $v$ is still on the board, draw $u\\to v$. Each special square has outdegree at most one, and the empty square has outdegree zero.",
+          "Consider the weakly connected component $T$ containing the empty square. It has no undirected cycle. Indeed, on a cycle every vertex has outdegree at most one, so all cycle edges would have to point consistently around a directed cycle. Such a component could not also contain the empty vertex of outdegree zero. Thus the underlying graph of $T$ is a tree, and all its arrows point toward the current hole.",
+          "Sliding a domino into the hole reverses exactly the edge joining the old and new hole. For a fixed underlying tree, choosing any vertex $v$ as the hole and directing every edge toward $v$ gives one reachable configuration; successive reversals along the unique path move the hole to $v$. Conversely, every reachable configuration has one of these vertices as its hole. Therefore $$k(C)=|V(T)|\\le\\left(\\frac{n+1}{2}\\right)^2.\\tag{1}$$",
+          "It remains to attain equality. Take the odd-odd squares and order them in a row-by-row snake: left-to-right in the first odd row, right-to-left in the next, and so on. Leave the first square empty. For each later special square, place a domino from it one step toward its predecessor in the snake. The unused cells in every intervening even row occur in adjacent pairs and are tiled horizontally. This is a valid full configuration whose graph on the odd-odd squares is the spanning snake path.",
+          "For this construction, $T$ contains all $((n+1)/2)^2$ odd-odd squares, so equality holds in (1). The construction also covers $n=1$, where there is one empty square and no domino. Hence the stated value is the maximum for every odd positive $n$."
+        ],
+        "stepsZh": [
+          "给方格编号 $(i,j)\\in\\{1,\\ldots,n\\}^2$，设空格为 $(r,s)$。一次滑动使空格沿水平或竖直方向移动两个单位，因此空格两个坐标的奇偶性始终不变。把两个坐标奇偶性分别与 $(r,s)$ 相同的格子称为特殊格；这类格子的数量至多为 $((n+1)/2)^2$。",
+          "以特殊格为顶点构造有向图。若某块骨牌覆盖特殊格 $u$，则沿着骨牌从 $u$ 经过其另一格继续看；若下一特殊格 $v$ 仍在棋盘内，就画有向边 $u\\to v$。每个特殊格的出度至多为 $1$，空格的出度为 $0$。",
+          "考察包含空格的弱连通分支 $T$。其无向底图不可能含环：若存在环，由于环上每个顶点出度至多为 $1$，环上的箭头只能首尾一致地构成有向环；这样的分支不可能同时包含出度为 $0$ 的空格。因此 $T$ 的无向底图是一棵树，且所有箭头都指向当前空格。",
+          "把骨牌滑入空格，恰好会反转连接新旧空格的那条边。固定这棵无向树后，任选顶点 $v$ 作为空格，并把所有边都朝 $v$ 定向，就得到一个可达配置；沿树中的唯一道路逐次反转边，即可把空格移到 $v$。反之，每个可达配置的空格也只能是这些顶点之一。因此 $$k(C)=|V(T)|\\le\\left(\\frac{n+1}{2}\\right)^2.\\tag{1}$$",
+          "下面构造取等情形。把所有奇行奇列格按蛇形排序：第一条奇数行从左到右，下一条奇数行从右到左，如此交替。令第一个特殊格为空；对其后的每个特殊格，从该格向蛇形序列的前一个特殊格方向放置一块骨牌。各条中间偶数行中尚未覆盖的格子两两相邻，可用横放骨牌补齐。由此得到合法的极大配置，其特殊格图正是贯穿全部奇行奇列格的蛇形路径。",
+          "在该构造中，$T$ 含有全部 $((n+1)/2)^2$ 个奇行奇列格，故 (1) 取等。$n=1$ 时棋盘只有一个空格、没有骨牌，也符合该构造。因此对每个正奇数 $n$，所求最大值均为上述数值。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2023-notes.pdf"
+  },
+  "usajmo-2023-q4": {
+    "summary": "On an infinite grid of initially white unit squares, Blake and Ruby alternate, with Blake first. Blake colors one white square blue; Ruby colors two white squares red. Blake may stop after any of his turns. His score is the area, in unit squares, of the largest simple polygon made only of blue squares. Determine the largest score Blake can guarantee.",
+    "summaryZh": "在无限方格中，所有单位格最初均为白色。Blake 与 Ruby 轮流行动，Blake 先手：Blake 每次把一个白格染蓝，Ruby 每次把两个白格染红。Blake 可在自己的任一回合后结束游戏；其得分为仅由蓝色单位格组成的最大简单多边形的面积（以单位格数计）。求 Blake 能保证得到的最大分数。",
+    "answer": "Blake can guarantee exactly $4$.",
+    "answerZh": "Blake 恰能保证得到 $4$ 分。",
+    "methods": [
+      {
+        "title": "A growth strategy and a $2\\times2$ window defence",
+        "titleZh": "连通增长策略与 $2\\times2$ 窗口防守",
+        "topics": [
+          {"en": "Combinatorial games", "zh": "组合博弈"},
+          {"en": "Grid coloring", "zh": "方格染色"},
+          {"en": "Polyomino boundary", "zh": "多格骨牌边界"},
+          {"en": "Pairing strategy", "zh": "配对策略"}
+        ],
+        "steps": [
+          "First Blake can force at least four connected blue squares. He begins anywhere and, after that, always colors a white square sharing an edge with the current connected blue region. A connected region of one, two, or three cells has at least $4,6,7$ distinct neighbouring cells, respectively. These numbers are all greater than $2,4,6$, the total numbers of red cells Ruby has colored after the corresponding turns.",
+          "Consequently, while Blake has at most three connected blue cells, Ruby cannot have colored every neighbouring cell red. Blake can always enlarge the same connected region once more and then stop with a blue polyomino of area $4$. Thus the guaranteed score is at least $4$.",
+          "For the upper bound, Ruby partitions the plane into disjoint $2\\times2$ windows. Whenever Blake colors a cell $c$ blue, Ruby colors every still-white edge-neighbour of $c$ lying in the same window as $c$; there are at most two. If fewer than two such cells are available, she uses her remaining move or moves on arbitrary white cells.",
+          "Under this rule, no window ever contains two edge-adjacent blue cells: after the first of such a pair was played, the other would immediately have been colored red. Now consider any connected blue component and one of its cells. A path may cross a window boundary, but once it does, the same rule forces every further step to remain among the four cells surrounding that boundary corner. Each outward neighbour of this $2\\times2$ cluster lies in the same window as one of the cluster cells and is red.",
+          "Hence every edge-connected blue component is contained in one such four-cell cluster and has area at most $4$. Any simple polygon made from blue unit squares lies within a connected blue component, so Blake's score is at most $4$. Combining both strategies, the largest score he can guarantee is exactly $4$."
+        ],
+        "stepsZh": [
+          "先证明 Blake 至少能保证得到四个连通蓝格。他任选一格开始，之后总把一个与当前蓝色连通块共边的白格染蓝。由 $1,2,3$ 个格子组成的连通区域，外部相邻格的数量分别至少为 $4,6,7$；它们分别严格大于 Ruby 在相应轮次后已染红的格子总数 $2,4,6$。",
+          "因此，当 Blake 的蓝色连通块至多含三个格子时，Ruby 不可能把它的全部相邻格都染红。Blake 总能把同一连通块再扩大一格，并在得到面积为 $4$ 的蓝色多格骨牌后停止。所以可保证的分数至少为 $4$。",
+          "为证明上界，Ruby 先把整个平面分割为互不重叠的 $2\\times2$ 窗口。每当 Blake 把格子 $c$ 染蓝，Ruby 就把与 $c$ 共边且位于同一窗口内的所有仍为白色的格子染红；这样的格子至多有两个。若不足两个，她把剩余操作任意用于其他白格。",
+          "按此规则，任何窗口内都不会出现两个共边蓝格：这对格子中先出现的一个会使另一个立即变红。现在考察任意蓝色连通块及其中一格。蓝色道路可以跨过窗口边界，但一旦跨过，该规则会迫使之后的道路只能停留在围绕这一窗口边界交点的四个格子中；这个 $2\\times2$ 小块的每个向外相邻格，都与其中某个蓝格同属一个原窗口，因而已被染红。",
+          "所以每个按边连通的蓝色分支都包含在这样的四格小块中，面积至多为 $4$。任何由蓝色单位格组成的简单多边形都属于某个蓝色连通分支，故 Blake 的得分至多为 $4$。结合上下界，所求保证分数恰为 $4$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2023-notes.pdf"
+  },
+  "usajmo-2023-q5": {
+    "summary": "Fix positive integers $a$ and $N$, and write $N$ positive integers on a blackboard. Alice replaces one entry $n$ by $n+a$; Bob replaces one even entry $n$ by $n/2$. Alice moves first, and the game ends when Bob has no legal move. If Bob has a strategy that forces termination against every play by Alice, prove that every possible play by both players terminates.",
+    "summaryZh": "固定正整数 $a,N$，并在黑板上写下 $N$ 个正整数。Alice 每回合把某个数 $n$ 替换为 $n+a$；Bob 每回合把某个偶数 $n$ 替换为 $n/2$。Alice 先手，双方轮流行动；若轮到 Bob 时没有合法操作，游戏结束。已知无论 Alice 如何行动，Bob 都有策略迫使游戏最终结束。证明：事实上，无论 Alice 与 Bob 各自如何行动，游戏都必然结束。",
+    "answer": "Under the stated hypothesis, every play terminates.",
+    "answerZh": "在题设假设下，任意双方走法都会终止。",
+    "methods": [
+      {
+        "title": "Classify positions with the $2$-adic valuation",
+        "titleZh": "用 $2$-进赋值刻画局面",
+        "topics": [
+          {"en": "$2$-adic valuation", "zh": "$2$-进赋值"},
+          {"en": "Strategy stealing", "zh": "策略反推"},
+          {"en": "Termination", "zh": "终止性"},
+          {"en": "Invariants", "zh": "不变量"}
+        ],
+        "steps": [
+          "Write $v_2(m)$ for the exponent of $2$ in a positive integer $m$. If $N=1$, neither player ever has a choice of entry, so Bob's assumed terminating strategy is the only possible play; the conclusion is immediate. Assume henceforth that $N\\ge2$.",
+          "Suppose first that every current entry $x$ satisfies $v_2(x)<v_2(a)$. Alice's move preserves $v_2(x)$, because adding a number with strictly larger $2$-adic valuation does not change the smaller valuation. Each Bob move decreases the valuation of his chosen even entry by exactly one. Thus after exactly $\\sum_x v_2(x)$ Bob moves all entries are odd, regardless of either player's choices, and the game ends.",
+          "We prove that the alternative is incompatible with the hypothesis. Suppose some entry $x$ has $v_2(x)\\ge v_2(a)$, and designate it as the protected entry. Alice uses the following strategy: if $v_2(x)=v_2(a)$, add $a$ to $x$; otherwise, add $a$ to any one of the other $N-1$ entries.",
+          "If $v_2(x)=v_2(a)$, then $v_2(x+a)>v_2(a)$. Hence immediately before each Bob turn the protected entry has valuation greater than $v_2(a)$. Bob can halve it at most once on that turn, so immediately after his turn it still has valuation at least $v_2(a)$; if Bob acts elsewhere, its valuation is unchanged. Induction shows this remains true forever.",
+          "Therefore, under Alice's strategy, Bob always has at least the protected even entry available and the game can never end, no matter how Bob plays. This contradicts the premise that Bob can force termination against every Alice strategy. Consequently the initial position must satisfy $v_2(x)<v_2(a)$ for every entry, and Step 2 then shows that all possible plays terminate."
+        ],
+        "stepsZh": [
+          "记 $v_2(m)$ 为正整数 $m$ 中素因子 $2$ 的指数。若 $N=1$，双方都没有选择操作对象的自由，因此 Bob 所谓能终止的策略就是唯一可能的走法，结论立即成立。以下设 $N\\ge2$。",
+          "先设当前每个数 $x$ 都满足 $v_2(x)<v_2(a)$。Alice 的操作不会改变 $v_2(x)$，因为给一个数加上 $2$-进赋值严格更大的数时，较小的赋值保持不变。Bob 每次把一个偶数除以 $2$，使该数的赋值恰减少 $1$。所以无论双方如何选择，经过恰好 $\\sum_x v_2(x)$ 次 Bob 操作后，所有数都变成奇数，游戏结束。",
+          "下面证明另一种情形与题设矛盾。若某个数 $x$ 满足 $v_2(x)\\ge v_2(a)$，把它指定为受保护的数。Alice 采用如下策略：若 $v_2(x)=v_2(a)$，就在 $x$ 上加 $a$；否则就在另外 $N-1$ 个数中的任意一个上加 $a$。",
+          "当 $v_2(x)=v_2(a)$ 时，有 $v_2(x+a)>v_2(a)$。因此每次轮到 Bob 之前，受保护数的赋值都严格大于 $v_2(a)$。Bob 在一个回合中至多把它除以 $2$ 一次，所以回合后它的赋值仍至少为 $v_2(a)$；若 Bob 操作其他数，则其赋值不变。归纳可知这一性质永远保持。",
+          "于是采用该 Alice 策略时，无论 Bob 如何走，他始终至少可以操作这个受保护的偶数，游戏永不终止。这与“Bob 能对付 Alice 的任意策略并迫使终止”的前提矛盾。因此初始局面必满足每个数 $x$ 都有 $v_2(x)<v_2(a)$，再由第 2 步可知双方的任意走法都会终止。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2023-notes.pdf"
+  },
+  "usajmo-2023-q6": {
+    "summary": "An isosceles triangle $ABC$ with $AB=AC$ is inscribed in a circle $\\omega$. Choose $D$ inside segment $BC$ with $BD\\ne DC$. Ray $AD$ meets $\\omega$ again at $E$. A point $F\\ne E$ on $\\omega$ satisfies $\\angle DFE=90^\\circ$. Line $FE$ meets rays $AB$ and $AC$ at $X$ and $Y$. Prove that $\\angle XDE=\\angle EDY$.",
+    "summaryZh": "等腰三角形 $ABC$ 满足 $AB=AC$，并内接于圆 $\\omega$。在 $BC$ 内部取点 $D$，且 $BD\\ne DC$。射线 $AD$ 与 $\\omega$ 再次交于 $E$。在 $\\omega$ 上取 $F\\ne E$，使 $\\angle DFE=90^\\circ$。直线 $FE$ 分别与射线 $AB,AC$ 交于 $X,Y$。证明 $\\angle XDE=\\angle EDY$。",
+    "answer": "The lines $DX$ and $DY$ are reflections across $DE$, so $\\angle XDE=\\angle EDY$.",
+    "answerZh": "直线 $DX$ 与 $DY$ 关于 $DE$ 对称，因此 $\\angle XDE=\\angle EDY$。",
+    "methods": [
+      {
+        "title": "Reflect two congruent circles and their radical axes",
+        "titleZh": "反射两个全等圆及其根轴",
+        "topics": [
+          {"en": "Radical axes", "zh": "根轴"},
+          {"en": "Circle reflection", "zh": "圆的反射"},
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"}
+        ],
+        "steps": [
+          "Let $\\Gamma_B$ and $\\Gamma_C$ be the circumcircles of $ABD$ and $ACD$. Their radii are $$R_B=\\frac{AB}{2\\sin\\angle ADB},\\qquad R_C=\\frac{AC}{2\\sin\\angle ADC}.$$ Since $AB=AC$ and $\\angle ADB+\\angle ADC=180^\\circ$, we have $R_B=R_C$.",
+          "Both circle centres lie on the perpendicular bisector of the common chord $AD$. Equal radii put the two distinct centres at equal distances on opposite sides of line $AD$; hence $\\Gamma_B$ and $\\Gamma_C$ are reflections of each other across line $AD$, which is the same line as $DE$.",
+          "Because $\\angle DFE=90^\\circ$, the circle $\\Gamma$ through $D,E,F$ has diameter $DE$. It is therefore symmetric about line $DE$.",
+          "We identify the first radical axis. Since $A,B,E,F$ lie on $\\omega$ and $X=AB\\cap EF$, power of point $X$ to $\\omega$ gives $$XA\\cdot XB=XE\\cdot XF.$$ The left side is the power of $X$ to $\\Gamma_B$, and the right side is its power to $\\Gamma$. Thus $X$ lies on the radical axis of $\\Gamma_B$ and $\\Gamma$. Since $D$ lies on both circles, that radical axis is line $DX$.",
+          "Similarly, from $Y=AC\\cap EF$ and the cyclic points $A,C,E,F$, $$YA\\cdot YC=YE\\cdot YF,$$ so line $DY$ is the radical axis of $\\Gamma_C$ and $\\Gamma$.",
+          "Reflection across $DE$ exchanges $\\Gamma_B$ with $\\Gamma_C$ and fixes $\\Gamma$. It must therefore exchange their radical axes $DX$ and $DY$. Hence these two lines make equal angles with the mirror line $DE$, which is exactly $$\\angle XDE=\\angle EDY.$$"
+        ],
+        "stepsZh": [
+          "设 $\\Gamma_B,\\Gamma_C$ 分别为三角形 $ABD,ACD$ 的外接圆。它们的半径为 $$R_B=\\frac{AB}{2\\sin\\angle ADB},\\qquad R_C=\\frac{AC}{2\\sin\\angle ADC}.$$ 因为 $AB=AC$ 且 $\\angle ADB+\\angle ADC=180^\\circ$，所以 $R_B=R_C$。",
+          "两个圆的圆心都位于公共弦 $AD$ 的垂直平分线上。半径相等意味着两个不同圆心到直线 $AD$ 的距离相等且位于两侧，因此 $\\Gamma_B$ 与 $\\Gamma_C$ 关于直线 $AD$ 对称；而直线 $AD$ 与直线 $DE$ 是同一直线。",
+          "由于 $\\angle DFE=90^\\circ$，过 $D,E,F$ 的圆 $\\Gamma$ 以 $DE$ 为直径，所以它关于直线 $DE$ 对称。",
+          "先确定第一条根轴。因为 $A,B,E,F$ 都在 $\\omega$ 上，且 $X=AB\\cap EF$，从点 $X$ 对 $\\omega$ 使用点幂得 $$XA\\cdot XB=XE\\cdot XF.$$ 左边是 $X$ 对 $\\Gamma_B$ 的幂，右边是 $X$ 对 $\\Gamma$ 的幂，所以 $X$ 位于 $\\Gamma_B$ 与 $\\Gamma$ 的根轴上。点 $D$ 又属于两圆，因此该根轴就是直线 $DX$。",
+          "同理，由 $Y=AC\\cap EF$ 以及 $A,C,E,F$ 共圆，得到 $$YA\\cdot YC=YE\\cdot YF,$$ 所以直线 $DY$ 是 $\\Gamma_C$ 与 $\\Gamma$ 的根轴。",
+          "关于 $DE$ 的反射交换 $\\Gamma_B$ 与 $\\Gamma_C$，并保持 $\\Gamma$ 不变，因此也必交换两条根轴 $DX,DY$。所以这两条直线与对称轴 $DE$ 的夹角相等，即 $$\\angle XDE=\\angle EDY.$$"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2023-notes.pdf"
+  }
+}
