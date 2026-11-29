@@ -1,0 +1,215 @@
+{
+  "aime-2018i-q1": {
+    "summary": "For integers $1\\le a\\le100$ and $b\\ge0$, count the ordered pairs $(a,b)$ for which $x^2+ax+b$ is a product of two linear factors with integer coefficients. If the count is $S$, find $S\\bmod1000$.",
+    "summaryZh": "对整数 $1\\le a\\le100$ 与 $b\\ge0$，统计使 $x^2+ax+b$ 能分解为两个整系数一次因式乘积的有序对 $(a,b)$ 个数 $S$，求 $S$ 除以 $1000$ 的余数。",
+    "answer": "600",
+    "answerZh": "600",
+    "methods": [
+      {
+        "title": "Count square discriminants", "titleZh": "按平方判别式计数",
+        "topics": [{"en":"Quadratic discriminant","zh":"二次方程判别式"},{"en":"Parity","zh":"奇偶性"},{"en":"Summation","zh":"求和"}],
+        "steps": ["Integer factorisation is equivalent to $a^2-4b=d^2$ for an integer $d\\ge0$. Thus $b=(a^2-d^2)/4$, so $0\\le d\\le a$ and $d$ has the same parity as $a$.", "For fixed $a$, the number of allowable $d$ is $\\lfloor a/2\\rfloor+1$. Pairing $a=2k-1$ and $a=2k$ gives $k+(k+1)$ choices for $k=1,\\ldots,50$.", "Hence $S=\\sum_{k=1}^{50}(2k+1)=2\\cdot1275+50=2600$, whose required remainder is $600$."],
+        "stepsZh": ["能作整系数因式分解等价于 $a^2-4b=d^2$，其中整数 $d\\ge0$。于是 $b=(a^2-d^2)/4$，故 $0\\le d\\le a$ 且 $d$ 与 $a$ 同奇偶。", "固定 $a$ 时，可取的 $d$ 有 $\\lfloor a/2\\rfloor+1$ 个。将 $a=2k-1$ 与 $a=2k$ 配对，每组分别有 $k$ 与 $k+1$ 种。", "所以 $S=\\sum_{k=1}^{50}(2k+1)=2\\cdot1275+50=2600$，所求余数为 $600$。"]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/1"
+  },
+  "aime-2018i-q2": {
+    "summary": "A number $n$ has digit strings $\\overline{abc}_{14}$, $\\overline{acb}_{15}$, and $\\overline{acac}_{6}$, where $a>0$. Find the base-ten value of $n$.",
+    "summaryZh": "同一个数 $n$ 在十四进制、十五进制和六进制中分别写成 $\\overline{abc}_{14}$、$\\overline{acb}_{15}$ 与 $\\overline{acac}_{6}$，其中 $a>0$。求 $n$ 的十进制表示。",
+    "answer": "925",
+    "answerZh": "925",
+    "methods": [{
+      "title": "Translate the place values", "titleZh": "展开各进制数位",
+      "topics": [{"en":"Number bases","zh":"进位制"},{"en":"Diophantine equations","zh":"丢番图方程"}],
+      "steps": ["Equating the base-14 and base-15 forms gives $196a+14b+c=225a+15c+b$, or $13b=29a+14c$.", "Equating the base-14 and base-6 forms gives $196a+14b+c=222a+37c$, or $7b=13a+18c$.", "Eliminating $b$ yields $a=4c$. Since $a,c$ are base-6 digits and $a>0$, the only possibility is $(a,c)=(4,1)$; then $b=10$.", "Therefore $n=4\\cdot14^2+10\\cdot14+1=925$."],
+      "stepsZh": ["比较十四进制与十五进制表示，得 $196a+14b+c=225a+15c+b$，即 $13b=29a+14c$。", "比较十四进制与六进制表示，得 $196a+14b+c=222a+37c$，即 $7b=13a+18c$。", "消去 $b$ 得 $a=4c$。因为 $a,c$ 都是六进制数字且 $a>0$，只能有 $(a,c)=(4,1)$，进而 $b=10$。", "因此 $n=4\\cdot14^2+10\\cdot14+1=925$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/2"
+  },
+  "aime-2018i-q3": {
+    "summary": "Kathy has five red and five green cards. After shuffling all ten, she lays out five cards in a row. She is happy exactly when the displayed red cards form one contiguous block and the displayed green cards form one contiguous block; an absent colour is allowed. If the probability is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "Kathy 有五张红卡和五张绿卡。她洗匀十张卡后依次摆出五张。只有当摆出的红卡连成一个连续块且绿卡也连成一个连续块时她才满意；某种颜色未出现也允许。若该概率的最简分数为 $m/n$，求 $m+n$。",
+    "answer": "157",
+    "answerZh": "157",
+    "methods": [
+      {
+        "title": "Condition on the number of red cards", "titleZh": "按红卡张数分类",
+        "topics": [{"en":"Hypergeometric probability","zh":"超几何概率"},{"en":"Block arrangements","zh":"相邻成块排列"}],
+        "steps": ["If exactly $k$ of the five displayed cards are red, that event has weight $\\binom5k\\binom5{5-k}$ among the $\\binom{10}5$ possible five-card selections.", "For $k=0$ or $5$, the colour order is automatically good. For $1\\le k\\le4$, exactly two of the $\\binom5k$ colour strings are good: all red then all green, or the reverse.", "Thus the favourable numerator before division by $\\binom{10}5$ is $2+2(5+10+10+5)=62$. The probability is $62/252=31/126$, so $m+n=31+126=157$."],
+        "stepsZh": ["若摆出的五张中恰有 $k$ 张红卡，则在 $\\binom{10}5$ 种选卡结果中，该类的权重为 $\\binom5k\\binom5{5-k}$。", "$k=0$ 或 $5$ 时自动满足条件；当 $1\\le k\\le4$ 时，$\\binom5k$ 种颜色序列中只有“先红后绿”和“先绿后红”两种合格。", "因此除以 $\\binom{10}5$ 前的有利计数为 $2+2(5+10+10+5)=62$。概率为 $62/252=31/126$，故 $m+n=157$。"]
+      },
+      {
+        "title": "Count ordered displays directly", "titleZh": "直接统计有序摆法",
+        "topics": [{"en":"Permutations","zh":"排列"},{"en":"Casework","zh":"分类讨论"}],
+        "steps": ["There are $P(10,5)=30240$ ordered displays of five distinct cards.", "For a fixed colour string with $k$ red positions, the cards can be assigned in $P(5,k)P(5,5-k)$ ways. Summing the one good string for $k=0,5$ and two good strings for $k=1,2,3,4$ gives $7440$ displays.", "Therefore the probability is $7440/30240=31/126$, again giving $157$."],
+        "stepsZh": ["五张不同卡片的有序摆法共有 $P(10,5)=30240$ 种。", "固定含 $k$ 个红色位置的颜色序列，具体卡片有 $P(5,k)P(5,5-k)$ 种填法。对 $k=0,5$ 各取一种合格序列，对 $k=1,2,3,4$ 各取两种，合计 $7440$ 种。", "所以概率为 $7440/30240=31/126$，仍得 $157$。"]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/3"
+  },
+  "aime-2018i-q4": {
+    "summary": "In triangle $ABC$, $AB=AC=10$ and $BC=12$. Point $D$ is strictly inside segment $AB$, and $E$ is strictly inside segment $AC$, with $AD=DE=EC$. Write $AD=p/q$ in lowest terms and find $p+q$.",
+    "summaryZh": "在三角形 $ABC$ 中，$AB=AC=10$、$BC=12$。点 $D$、$E$ 分别严格位于线段 $AB$、$AC$ 内部，并满足 $AD=DE=EC$。若 $AD=p/q$ 为最简分数，求 $p+q$。",
+    "answer": "289",
+    "answerZh": "289",
+    "methods": [{
+      "title": "Coordinate the isosceles triangle", "titleZh": "建立等腰三角形坐标系",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": ["Place $A=(0,8)$, $B=(-6,0)$, and $C=(6,0)$. Let the common length be $t=AD=DE=EC$.", "Dividing the equal sides in the required ratios gives $D=(-3t/5,\\,8-4t/5)$ and $E=(6-3t/5,\\,4t/5)$.", "The equation $DE=t$ becomes $36+(8t/5-8)^2=t^2$, or $39t^2-640t+2500=0$. Its roots are $10$ and $250/39$.", "The root $10$ puts the points at endpoints and violates the strict-interior condition. Hence $AD=250/39$, so $p+q=250+39=289$."],
+      "stepsZh": ["取 $A=(0,8)$、$B=(-6,0)$、$C=(6,0)$，并设公共长度 $t=AD=DE=EC$。", "按两腰上的分点比例可得 $D=(-3t/5,\\,8-4t/5)$、$E=(6-3t/5,\\,4t/5)$。", "$DE=t$ 给出 $36+(8t/5-8)^2=t^2$，即 $39t^2-640t+2500=0$，两根为 $10$ 与 $250/39$。", "$t=10$ 会使分点落在端点，不符合严格位于内部的条件。因此 $AD=250/39$，故 $p+q=289$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/4"
+  },
+  "aime-2018i-q5": {
+    "summary": "For every real pair $(x,y)$ satisfying $\\log_2(2x+y)=\\log_4(x^2+xy+7y^2)$, a real number $K$ also satisfies $\\log_3(3x+y)=\\log_9(3x^2+4xy+Ky^2)$. Find the product of all possible values of $K$.",
+    "summaryZh": "对每个满足 $\\log_2(2x+y)=\\log_4(x^2+xy+7y^2)$ 的实数有序对 $(x,y)$，存在实数 $K$ 使 $\\log_3(3x+y)=\\log_9(3x^2+4xy+Ky^2)$。求所有可能的 $K$ 之积。",
+    "answer": "189",
+    "answerZh": "189",
+    "methods": [{
+      "title": "Square both logarithmic arguments", "titleZh": "利用换底关系平方真数",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Factorisation","zh":"因式分解"},{"en":"Domain restrictions","zh":"定义域限制"}],
+      "steps": ["Because $\\log_4Q=\\tfrac12\\log_2Q$, the first equality and its domain imply $(2x+y)^2=x^2+xy+7y^2$.", "After simplification, $3(x+2y)(x-y)=0$. Thus either $x=-2y$ with $y<0$, or $x=y$ with $y>0$; the inequalities come from $2x+y>0$.", "The second equality similarly gives $(3x+y)^2=3x^2+4xy+Ky^2$. Substitution yields $K=21$ in the first case and $K=9$ in the second.", "Their product is $21\\cdot9=189$."],
+      "stepsZh": ["因为 $\\log_4Q=\\tfrac12\\log_2Q$，第一个等式连同其定义域给出 $(2x+y)^2=x^2+xy+7y^2$。", "整理得 $3(x+2y)(x-y)=0$，所以要么 $x=-2y$ 且 $y<0$，要么 $x=y$ 且 $y>0$；符号限制来自 $2x+y>0$。", "第二个等式同理化为 $(3x+y)^2=3x^2+4xy+Ky^2$。分别代入两类关系，得到 $K=21$ 与 $K=9$。", "所有可能值之积为 $21\\cdot9=189$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/5"
+  },
+  "aime-2018i-q6": {
+    "summary": "Let $N$ be the number of complex numbers $z$ such that $|z|=1$ and $z^{6!}-z^{5!}$ is real. Find $N\\bmod1000$.",
+    "summaryZh": "设 $N$ 为满足 $|z|=1$ 且 $z^{6!}-z^{5!}$ 为实数的复数 $z$ 的个数，求 $N$ 除以 $1000$ 的余数。",
+    "answer": "440",
+    "answerZh": "440",
+    "methods": [{
+      "title": "Factor the imaginary part", "titleZh": "分解虚部的三角函数",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Trigonometric equations","zh":"三角方程"},{"en":"Roots of unity","zh":"单位根"}],
+      "steps": ["Write $z=e^{i\\theta}$ with $0\\le\\theta<2\\pi$. Reality is equivalent to $\\sin720\\theta-\\sin120\\theta=0$.", "Using the sum-to-product identity gives $2\\cos420\\theta\\sin300\\theta=0$.", "$\\sin300\\theta=0$ produces $600$ values, while $\\cos420\\theta=0$ produces $840$ values in the interval. The two sets are disjoint: a common solution would force an even integer to equal an odd integer after clearing the equations.", "Thus $N=600+840=1440$, and the requested remainder is $440$."],
+      "stepsZh": ["令 $z=e^{i\\theta}$，其中 $0\\le\\theta<2\\pi$。原式为实数等价于 $\\sin720\\theta-\\sin120\\theta=0$。", "利用和差化积，得到 $2\\cos420\\theta\\sin300\\theta=0$。", "$\\sin300\\theta=0$ 在区间内给出 $600$ 个值，$\\cos420\\theta=0$ 给出 $840$ 个值。两组无交集，因为联立后清除分母会要求偶数等于奇数。", "所以 $N=600+840=1440$，所求余数为 $440$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/6"
+  },
+  "aime-2018i-q7": {
+    "summary": "A right regular hexagonal prism has height $2$ and base side length $1$. Among the triangles determined by any three of its twelve vertices, how many are isosceles, including equilateral triangles?",
+    "summaryZh": "一个直正六棱柱的高为 $2$，底面正六边形的边长为 $1$。从十二个顶点中任取三个所成的三角形里，有多少个是等腰三角形（含等边三角形）？",
+    "answer": "052",
+    "answerZh": "052",
+    "methods": [{
+      "title": "Classify by occupied bases", "titleZh": "按顶点所在底面分类",
+      "topics": [{"en":"Three-dimensional geometry","zh":"立体几何"},{"en":"Casework","zh":"分类讨论"},{"en":"Symmetry","zh":"对称性"}],
+      "steps": ["Within one regular-hexagon base there are $2$ equilateral and $6$ other isosceles triangles. The two bases therefore contribute $2(2+6)=16$.", "For triangles using both bases, first choose which base supplies two vertices. If those two vertices are adjacent, no choice on the other base works. If one vertex lies between them, there are $6\\cdot2=12$ triangles; if they are opposite, there are $3\\cdot2=6$.", "There are two choices for the base containing the pair, so the cross-base contribution is $2(12+6)=36$. The total is $16+36=52$, recorded as $052$."],
+      "stepsZh": ["在一个正六边形底面内，可取出 $2$ 个等边三角形和 $6$ 个其他等腰三角形，两个底面共贡献 $2(2+6)=16$ 个。", "再考虑跨越两个底面的三角形，并先选哪一个底面提供两个顶点。若这两个顶点相邻，则无解；若中间隔一个顶点，则有 $6\\cdot2=12$ 个；若为对顶点，则有 $3\\cdot2=6$ 个。", "提供顶点对的底面有两种选择，所以跨底面贡献 $2(12+6)=36$。总数为 $16+36=52$，按三位数记为 $052$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/7"
+  },
+  "aime-2018i-q8": {
+    "summary": "A convex equiangular hexagon $ABCDEF$ has $AB=6$, $BC=8$, $CD=10$, and $DE=12$; hence every interior angle is $120^\\circ$. If $d$ is the diameter of the largest circle contained in the hexagon, find $d^2$.",
+    "summaryZh": "凸等角六边形 $ABCDEF$ 满足 $AB=6$、$BC=8$、$CD=10$、$DE=12$，因此每个内角均为 $120^\\circ$。若其内接最大圆的直径为 $d$，求 $d^2$。",
+    "answer": "147",
+    "answerZh": "147",
+    "methods": [{
+      "title": "Use the three parallel-side widths", "titleZh": "比较三组平行边间距",
+      "topics": [{"en":"Equiangular polygons","zh":"等角多边形"},{"en":"Parallel lines","zh":"平行线"},{"en":"Optimisation","zh":"最优化"}],
+      "steps": ["Successive side directions differ by $60^\\circ$. Vector closure gives $EF+FA=BC+CD=18$ and $FA-EF=14$, so $EF=2$ and $FA=16$.", "The three pairs of opposite sides are parallel. Their separations are obtained by multiplying the relevant two-side sums by $\\sqrt3/2$; the smallest is the distance between lines $CD$ and $FA$, namely $(\\sqrt3/2)(AB+BC)=7\\sqrt3$.", "Therefore every inscribed circle has diameter at most $7\\sqrt3$. The midpoint of the common perpendicular from $D$ to $FA$ is at least $7\\sqrt3/2$ from all six sides (direct projection onto the three side directions verifies this), so a circle of that diameter fits.", "Hence $d=7\\sqrt3$ and $d^2=147$."],
+      "stepsZh": ["相邻边的方向依次相差 $60^\\circ$。由边向量闭合可得 $EF+FA=BC+CD=18$ 以及 $FA-EF=14$，所以 $EF=2$、$FA=16$。", "三组对边分别平行。相应间距等于有关两条邻边长度和的 $\\sqrt3/2$ 倍；其中最小的是直线 $CD$ 与 $FA$ 之间的距离，即 $(\\sqrt3/2)(AB+BC)=7\\sqrt3$。", "因此任何内接圆的直径都不超过 $7\\sqrt3$。从 $D$ 向 $FA$ 作公垂线，其中心点到六条边的距离均不小于 $7\\sqrt3/2$；沿三组边方向直接投影即可验证，故该直径确实可达。", "于是 $d=7\\sqrt3$，从而 $d^2=147$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/8"
+  },
+  "aime-2018i-q9": {
+    "summary": "How many four-element subsets of $\\{1,2,\\ldots,20\\}$ contain two distinct elements summing to $16$ and also two distinct elements summing to $24$? The two witnessing pairs may share an element.",
+    "summaryZh": "集合 $\\{1,2,\\ldots,20\\}$ 的四元子集中，有多少个既含一对和为 $16$ 的不同元素，又含一对和为 $24$ 的不同元素？两组见证数对允许有公共元素。",
+    "answer": "210",
+    "answerZh": "210",
+    "methods": [{
+      "title": "Separate disjoint and overlapping pairs", "titleZh": "区分两数对相离与相交",
+      "topics": [{"en":"Subsets","zh":"子集"},{"en":"Inclusion-exclusion","zh":"容斥原理"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": ["First suppose the sum-$16$ pair and sum-$24$ pair are disjoint. There are $7$ possible pairs for $16$ and $8$ for $24$. Of the $56$ pairings, $10$ share an element, leaving $46$ four-element sets.", "Now suppose the two witnessing pairs share an element $a$. Then the other two forced elements are $16-a$ and $24-a$. Exactly $10$ values of $a$ make these three elements distinct and lie in the range.", "For each such $a$, the fourth element has $17$ choices, giving $170$. Exactly six sets are counted twice because two of their elements can play the role of $a$, so this case contributes $170-6=164$.", "The two cases are disjoint, hence the answer is $46+164=210$."],
+      "stepsZh": ["先设和为 $16$ 与和为 $24$ 的两组数对互不相交。和为 $16$ 的数对有 $7$ 个，和为 $24$ 的有 $8$ 个；$56$ 种配对中有 $10$ 种存在公共元素，故得到 $46$ 个四元子集。", "再设两组见证数对有公共元素 $a$，则另外两个元素被迫为 $16-a$ 与 $24-a$。恰有 $10$ 个 $a$ 使这三个数互异且都在范围内。", "每个 $a$ 对第四个元素有 $17$ 种选择，初计 $170$ 个。其中恰有六个集合可由两个不同元素充当 $a$，因而被重复计算，故本类有 $170-6=164$ 个。", "两类互斥，所以答案为 $46+164=210$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/9"
+  },
+  "aime-2018i-q10": {
+    "summary": "A wheel consists of two concentric circles joined by five equally spaced spokes; each spoke-circle intersection is a vertex, so there are five inner and five outer vertices. A bug starts at an inner vertex $A$ and moves along one edge per step. On the inner circle it may move only counterclockwise, on the outer circle only clockwise, and along a spoke it may move either way. Let $n$ be the number of 15-step paths returning to $A$. Find $n\\bmod1000$.",
+    "summaryZh": "一个轮形图由两个同心圆及五条等间隔辐条组成，每个辐条与圆的交点都是顶点，故内外圆各有五个顶点。虫子从内圆顶点 $A$ 出发，每步沿一条边移动；在内圆上只能逆时针走，在外圆上只能顺时针走，而辐条可双向通过。设走 $15$ 步后回到 $A$ 的路径数为 $n$，求 $n$ 除以 $1000$ 的余数。",
+    "answer": "004",
+    "answerZh": "004",
+    "methods": [{
+      "title": "Encode each move by its net direction", "titleZh": "按净方向编码每一步",
+      "topics": [{"en":"Bijections","zh":"双射"},{"en":"Binomial coefficients","zh":"二项式系数"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": ["Call a move $X$ if it is counterclockwise on the inner circle or inward on a spoke; call it $Y$ if it is clockwise on the outer circle or outward on a spoke. From any current vertex, each letter determines exactly one legal move.", "Returning to the inner starting point requires the last move to be $X$. The net cyclic displacement, $\\#X-\\#Y$, must be a multiple of $5$.", "Among the first $14$ moves, the number of $X$ moves can therefore be $4$, $9$, or $14$. Thus $n=\\binom{14}4+\\binom{14}9+\\binom{14}{14}=1001+2002+1=3004$.", "The required remainder is $004$."],
+      "stepsZh": ["若一步是在内圆逆时针走或沿辐条向内走，记为 $X$；若是在外圆顺时针走或沿辐条向外走，记为 $Y$。从任一当前顶点出发，每个字母都唯一确定一步合法移动。", "回到内圆起点要求最后一步为 $X$，并且环向净位移 $\\#X-\\#Y$ 必须是 $5$ 的倍数。", "因此前 $14$ 步中 $X$ 的个数只能为 $4,9,14$。故 $n=\\binom{14}4+\\binom{14}9+\\binom{14}{14}=1001+2002+1=3004$。", "所求三位余数为 $004$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/10"
+  },
+  "aime-2018i-q11": {
+    "summary": "Find the least positive integer $n$ for which the two rightmost base-$143$ digits of $3^n$ are $01$.",
+    "summaryZh": "求最小正整数 $n$，使 $3^n$ 的 $143$ 进制表示的末两位为 $01$。",
+    "answer": "195",
+    "answerZh": "195",
+    "methods": [{
+      "title": "Compute the order modulo $143^2$", "titleZh": "计算模 $143^2$ 的乘法阶",
+      "topics": [{"en":"Multiplicative order","zh":"乘法阶"},{"en":"Chinese remainder theorem","zh":"中国剩余定理"},{"en":"Binomial theorem","zh":"二项式定理"}],
+      "steps": ["The last two base-$143$ digits are $01$ exactly when $3^n\\equiv1\\pmod{143^2}$. Since $143^2=11^2\\cdot13^2$, impose the two prime-square congruences separately.", "Modulo $11^2$, $3^5=243=2\\cdot121+1$, and no smaller positive exponent works, so $5\\mid n$.", "Modulo $13$, the order is $3$. Write $n=3k$; then $3^n=27^k=(1+26)^k\\equiv1+26k\\pmod{169}$, which equals $1$ exactly when $13\\mid k$. Thus $39\\mid n$.", "Because $5$ and $39$ are coprime, the least common multiple is $5\\cdot39=195$."],
+      "stepsZh": ["末两位为 $01$ 等价于 $3^n\\equiv1\\pmod{143^2}$。由于 $143^2=11^2\\cdot13^2$，可分别处理两个素数平方模数。", "模 $11^2$ 时，$3^5=243=2\\cdot121+1$，且更小的正指数均不成立，因此 $5\\mid n$。", "模 $13$ 时，$3$ 的阶为 $3$。设 $n=3k$，则 $3^n=27^k=(1+26)^k\\equiv1+26k\\pmod{169}$；它等于 $1$ 当且仅当 $13\\mid k$，故 $39\\mid n$。", "因为 $5$ 与 $39$ 互素，最小公倍数为 $5\\cdot39=195$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/11"
+  },
+  "aime-2018i-q12": {
+    "summary": "Choose a subset $T$ uniformly from all subsets of $U=\\{1,2,\\ldots,18\\}$. Let $s(T)$ be its element sum, with $s(\\varnothing)=0$. If $\\Pr(3\\mid s(T))=m/n$ in lowest terms, find $m$.",
+    "summaryZh": "从 $U=\\{1,2,\\ldots,18\\}$ 的所有子集中等概率选取 $T$，并令 $s(T)$ 为元素和，规定 $s(\\varnothing)=0$。若 $\\Pr(3\\mid s(T))=m/n$ 为最简分数，求 $m$。",
+    "answer": "683",
+    "answerZh": "683",
+    "methods": [
+      {
+        "title": "Complement one residue class", "titleZh": "对一个剩余类取补集",
+        "topics": [{"en":"Subsets","zh":"子集"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Vandermonde identity","zh":"范德蒙德恒等式"}],
+        "steps": ["Let $A,B,C$ be the six elements congruent to $1,2,0$ modulo $3$, respectively. If $a=|T\\cap A|$ and $b=|T\\cap B|$, then $s(T)\\equiv a-b\\pmod3$; choices from $C$ do not affect divisibility.", "On $A\\cup B$, map $T$ to $T^*=(T\\cap A)\\cup(B\\setminus T)$. Then $|T^*|=6+a-b$, so $3\\mid s(T)$ exactly when $3\\mid|T^*|$.", "The number of such subsets of the twelve elements is $\\binom{12}0+\\binom{12}3+\\binom{12}6+\\binom{12}9+\\binom{12}{12}=1366$.", "Thus the probability is $1366/2^{12}=683/2048$, already reduced, and $m=683$."],
+        "stepsZh": ["把元素按模 $3$ 余数分成各含六个元素的 $A,B,C$，分别对应余数 $1,2,0$。若 $a=|T\\cap A|$、$b=|T\\cap B|$，则 $s(T)\\equiv a-b\\pmod3$；从 $C$ 中怎样选择都不影响整除性。", "在 $A\\cup B$ 上定义 $T^*=(T\\cap A)\\cup(B\\setminus T)$。于是 $|T^*|=6+a-b$，故 $3\\mid s(T)$ 当且仅当 $3\\mid|T^*|$。", "十二个元素中大小为 $3$ 的倍数的子集数为 $\\binom{12}0+\\binom{12}3+\\binom{12}6+\\binom{12}9+\\binom{12}{12}=1366$。", "所以概率为 $1366/2^{12}=683/2048$，已最简，故 $m=683$。"]
+      },
+      {
+        "title": "Apply a roots-of-unity filter", "titleZh": "使用单位根筛选",
+        "topics": [{"en":"Generating functions","zh":"生成函数"},{"en":"Roots of unity","zh":"单位根筛"}],
+        "steps": ["The generating polynomial for subset sums is $F(x)=\\prod_{k=1}^{18}(1+x^k)$. If $\\omega^3=1$ and $\\omega\\ne1$, the count $N$ of sums divisible by $3$ is $N=(F(1)+F(\\omega)+F(\\omega^2))/3$.", "$F(1)=2^{18}$. Grouping the six complete residue triples gives $F(\\omega)=F(\\omega^2)=2^6=64$.", "Therefore $N=(2^{18}+128)/3$, so the probability is $N/2^{18}=(2^{11}+1)/(3\\cdot2^{11})=683/2048$."],
+        "stepsZh": ["子集和的生成函数为 $F(x)=\\prod_{k=1}^{18}(1+x^k)$。若 $\\omega^3=1$ 且 $\\omega\\ne1$，则和能被 $3$ 整除的子集数为 $N=(F(1)+F(\\omega)+F(\\omega^2))/3$。", "$F(1)=2^{18}$。将六组完整的模 $3$ 剩余类组合起来，可得 $F(\\omega)=F(\\omega^2)=2^6=64$。", "因此 $N=(2^{18}+128)/3$，所求概率为 $N/2^{18}=(2^{11}+1)/(3\\cdot2^{11})=683/2048$。"]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/12"
+  },
+  "aime-2018i-q13": {
+    "summary": "Triangle $ABC$ has $AB=30$, $BC=32$, and $AC=34$. Point $X$ varies in the interior of $BC$. Let $I_1$ and $I_2$ be the incenters of triangles $ABX$ and $ACX$, respectively. Find the minimum area of triangle $AI_1I_2$.",
+    "summaryZh": "三角形 $ABC$ 的边长为 $AB=30$、$BC=32$、$AC=34$。点 $X$ 在线段 $BC$ 内部移动，$I_1$、$I_2$ 分别是三角形 $ABX$、$ACX$ 的内心。求三角形 $AI_1I_2$ 面积的最小值。",
+    "answer": "126",
+    "answerZh": "126",
+    "methods": [{
+      "title": "Express the area with half-angles", "titleZh": "用半角公式表示面积",
+      "topics": [{"en":"Incenters","zh":"内心"},{"en":"Law of sines","zh":"正弦定理"},{"en":"Half-angle identities","zh":"半角公式"},{"en":"Optimisation","zh":"最优化"}],
+      "steps": ["Set $a=BC=32$, $b=CA=34$, $c=AB=30$, and $\\alpha=\\angle AXB$. Since both $AI_1$ and $AI_2$ bisect angles at $A$, $\\angle I_1AI_2=A/2$.", "Applying the sine rule in the two smaller triangles formed with the incenters gives $AI_1=c\\sin(B/2)/\\cos(\\alpha/2)$ and $AI_2=b\\sin(C/2)/\\sin(\\alpha/2)$.", "Consequently $[AI_1I_2]=bc\\sin(A/2)\\sin(B/2)\\sin(C/2)/\\sin\\alpha$. This is minimized when $\\sin\\alpha=1$, attainable when $AX\\perp BC$.", "Using the half-angle identities, the minimum equals $((a-b+c)(b-c+a)(c-a+b))/(8a)$. Substitution gives $(28\\cdot36\\cdot32)/(8\\cdot32)=126$."],
+      "stepsZh": ["设 $a=BC=32$、$b=CA=34$、$c=AB=30$，并令 $\\alpha=\\angle AXB$。由于 $AI_1$ 与 $AI_2$ 都平分顶点 $A$ 处的相应角，故 $\\angle I_1AI_2=A/2$。", "在包含两个内心的相应小三角形中应用正弦定理，可得 $AI_1=c\\sin(B/2)/\\cos(\\alpha/2)$ 与 $AI_2=b\\sin(C/2)/\\sin(\\alpha/2)$。", "因此 $[AI_1I_2]=bc\\sin(A/2)\\sin(B/2)\\sin(C/2)/\\sin\\alpha$。当 $\\sin\\alpha=1$ 时取最小值，这在 $AX\\perp BC$ 时可以达到。", "利用半角恒等式，最小值化为 $((a-b+c)(b-c+a)(c-a+b))/(8a)$。代入得 $(28\\cdot36\\cdot32)/(8\\cdot32)=126$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/13"
+  },
+  "aime-2018i-q14": {
+    "summary": "The vertices of a heptagon occur in cyclic order $S,P_1,P_2,P_3,E,P_4,P_5$. A frog starts at $S$. From any vertex other than $E$, it may jump to either adjacent vertex; upon reaching $E$, it stops. How many distinct jump sequences of at most $12$ jumps end at $E$?",
+    "summaryZh": "一个七边形的顶点按环形顺序为 $S,P_1,P_2,P_3,E,P_4,P_5$。青蛙从 $S$ 出发，在除 $E$ 外的任一顶点都可跳到相邻两个顶点之一；一旦到达 $E$ 就停止。求不超过 $12$ 跳且终点为 $E$ 的不同跳跃序列数。",
+    "answer": "351",
+    "answerZh": "351",
+    "methods": [{
+      "title": "Compress symmetric vertices into states", "titleZh": "把对称顶点压缩为状态",
+      "topics": [{"en":"Recurrences","zh":"递推"},{"en":"State compression","zh":"状态压缩"},{"en":"Symmetry","zh":"对称性"}],
+      "steps": ["Before the frog reaches $E$, group the vertices as $A=\\{S,P_1\\}$, $B=\\{P_2,P_5\\}$, and $C=\\{P_3,P_4\\}$. Let $a_n,b_n,c_n$ count length-$n$ paths from $S$ ending in these groups without visiting $E$.", "Adjacency gives $a_{n+1}=a_n+b_n$, $b_{n+1}=a_n+c_n$, and $c_{n+1}=b_n$, with $(a_0,b_0,c_0)=(1,0,0)$.", "Iteration gives $c_0,\\ldots,c_{11}=0,0,1,1,3,4,9,14,28,47,89,155$.", "A path reaches $E$ on jump $n+1$ precisely by being in $C$ after $n$ jumps. Hence the required total is $\\sum_{n=0}^{11}c_n=351$."],
+      "stepsZh": ["在到达 $E$ 之前，将顶点分组为 $A=\\{S,P_1\\}$、$B=\\{P_2,P_5\\}$、$C=\\{P_3,P_4\\}$。令 $a_n,b_n,c_n$ 表示从 $S$ 出发、未经过 $E$、走 $n$ 步后落在各组的路径数。", "由邻接关系得到 $a_{n+1}=a_n+b_n$、$b_{n+1}=a_n+c_n$、$c_{n+1}=b_n$，初值为 $(a_0,b_0,c_0)=(1,0,0)$。", "逐步递推得 $c_0,\\ldots,c_{11}=0,0,1,1,3,4,9,14,28,47,89,155$。", "第 $n+1$ 跳到达 $E$ 当且仅当前 $n$ 跳后位于 $C$。因此总数为 $\\sum_{n=0}^{11}c_n=351$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/14"
+  },
+  "aime-2018i-q15": {
+    "summary": "Four sticks of distinct lengths can be arranged, in the three noncongruent cyclic orders, into convex cyclic quadrilaterals $A,B,C$, each with circumradius $1$. Let $\\phi_A,\\phi_B,\\phi_C$ be the acute angles between their diagonals. Given $\\sin\\phi_A=2/3$, $\\sin\\phi_B=3/5$, and $\\sin\\phi_C=6/7$, all three quadrilaterals have the same area $K=m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "四根长度互不相同的木棒按三种非全等的循环顺序可组成凸圆内接四边形 $A,B,C$，三者的外接圆半径均为 $1$。设各四边形两条对角线的锐夹角分别为 $\\phi_A,\\phi_B,\\phi_C$，且 $\\sin\\phi_A=2/3$、$\\sin\\phi_B=3/5$、$\\sin\\phi_C=6/7$。三者面积相同，为最简分数 $K=m/n$，求 $m+n$。",
+    "answer": "059",
+    "answerZh": "059",
+    "methods": [{
+      "title": "Relate swapped side orders to diagonal chords", "titleZh": "用换序四边形联系对角弦",
+      "topics": [{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Inscribed angles","zh":"圆周角"},{"en":"Area by diagonals","zh":"对角线面积公式"}],
+      "steps": ["Label quadrilateral $A$ as $WXYZ$ in cyclic order, with side lengths $a,b,c,d$. On arc $XY$, choose $Y'$ so that $XY'=YZ=c$. Then $WXY'Z$ has side order $a,c,b,d$ and is congruent to quadrilateral $B$.", "Let $P=XZ\\cap WY'$. The intersecting-chords and inscribed-angle theorems show that the angle between $XZ$ and $WY'$ equals $\\angle WXY$ (up to supplement). Hence $\\sin\\angle WXY=\\sin\\phi_B$. The analogous construction for the third side order gives $\\sin\\angle ZWX=\\sin\\phi_C$.", "Triangles $WXY$ and $WXZ$ lie on the unit circle. The chord formula therefore gives the diagonals $WY=2\\sin\\phi_B$ and $XZ=2\\sin\\phi_C$.", "The area of $A$ from its diagonals is $K=\\tfrac12(WY)(XZ)\\sin\\phi_A=2\\sin\\phi_A\\sin\\phi_B\\sin\\phi_C$.", "Therefore $K=2\\cdot\\frac23\\cdot\\frac35\\cdot\\frac67=\\frac{24}{35}$. Thus $m+n=24+35=59$, recorded as $059$."],
+      "stepsZh": ["将四边形 $A$ 按圆周顺序记为 $WXYZ$，四边依次为 $a,b,c,d$。在弧 $XY$ 上取点 $Y'$，使 $XY'=YZ=c$，则 $WXY'Z$ 的边长顺序为 $a,c,b,d$，与四边形 $B$ 全等。", "令 $P=XZ\\cap WY'$。由相交弦角定理和圆周角定理，$XZ$ 与 $WY'$ 的夹角与 $\\angle WXY$ 相等或互补，因此 $\\sin\\angle WXY=\\sin\\phi_B$。对第三种边长顺序作同样构造，得到 $\\sin\\angle ZWX=\\sin\\phi_C$。", "三角形 $WXY$ 与 $WXZ$ 都内接于单位圆。由弦长公式，两条对角线满足 $WY=2\\sin\\phi_B$、$XZ=2\\sin\\phi_C$。", "四边形 $A$ 的面积由两条对角线给出：$K=\\tfrac12(WY)(XZ)\\sin\\phi_A=2\\sin\\phi_A\\sin\\phi_B\\sin\\phi_C$。", "因此 $K=2\\cdot\\frac23\\cdot\\frac35\\cdot\\frac67=\\frac{24}{35}$，故 $m+n=24+35=59$，按三位数记为 $059$。"]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2018I/problem/15"
+  }
+}
