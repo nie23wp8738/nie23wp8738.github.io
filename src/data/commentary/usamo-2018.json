@@ -1,0 +1,212 @@
+{
+  "usamo-2018-q1": {
+    "summary": "Let $a,b,c$ be positive real numbers satisfying $a+b+c=4\\sqrt[3]{abc}$. Prove that $2(ab+bc+ca)+4\\min(a^2,b^2,c^2)\\ge a^2+b^2+c^2$.",
+    "summaryZh": "设正实数 $a,b,c$ 满足 $a+b+c=4\\sqrt[3]{abc}$。证明 $2(ab+bc+ca)+4\\min(a^2,b^2,c^2)\\ge a^2+b^2+c^2$。",
+    "answer": "The inequality always holds. After scaling so that the smallest variable is $1$, it reduces to $4t(t-2)^2\\ge0$.",
+    "answerZh": "不等式恒成立。把最小的变量缩放为 $1$ 后，结论化为 $4t(t-2)^2\\ge0$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2018-notes.pdf",
+    "methods": [
+      {
+        "title": "Homogeneity and one-variable reduction",
+        "titleZh": "齐次化与一元化简",
+        "topics": [
+          { "en": "Homogeneous inequalities", "zh": "齐次不等式" },
+          { "en": "Substitution", "zh": "代换" },
+          { "en": "Equality cases", "zh": "等号条件" }
+        ],
+        "steps": [
+          "The hypothesis and conclusion are homogeneous. Relabel the variables so that $c=\\min(a,b,c)$, then divide all three variables by $c$. It is therefore enough to treat $c=1$ and $a,b\\ge1$.",
+          "The condition becomes $a+b+1=4\\sqrt[3]{ab}$. Put $t=\\sqrt[3]{ab}>0$; then $ab=t^3$ and $a+b=4t-1$.",
+          "With $c=1$, the desired inequality is $2(ab+a+b)+4\\ge a^2+b^2+1$. Since $a^2+b^2=(a+b)^2-2ab$, this is equivalent to $4ab+2a+2b+3\\ge(a+b)^2$.",
+          "Substitute $ab=t^3$ and $a+b=4t-1$. The difference between the left and right sides is $4t^3+2(4t-1)+3-(4t-1)^2=4t(t-2)^2\\ge0$.",
+          "Thus the inequality holds. Equality requires $t=2$; under the normalization, $ab=8$ and $a+b=7$, so $\\{a,b\\}=\\{(7-\\sqrt{17})/2,(7+\\sqrt{17})/2\\}$. Permuting and applying a common positive scale gives all equality cases."
+        ],
+        "stepsZh": [
+          "题设与结论都是齐次的。不妨重新命名变量使 $c=\\min(a,b,c)$，再把三个变量同时除以 $c$。因此只需证明 $c=1$ 且 $a,b\\ge1$ 的情形。",
+          "条件化为 $a+b+1=4\\sqrt[3]{ab}$。令 $t=\\sqrt[3]{ab}>0$，则 $ab=t^3$、$a+b=4t-1$。",
+          "当 $c=1$ 时，待证式为 $2(ab+a+b)+4\\ge a^2+b^2+1$。利用 $a^2+b^2=(a+b)^2-2ab$，它等价于 $4ab+2a+2b+3\\ge(a+b)^2$。",
+          "代入 $ab=t^3$ 与 $a+b=4t-1$，左边减右边等于 $4t^3+2(4t-1)+3-(4t-1)^2=4t(t-2)^2\\ge0$。",
+          "所以不等式成立。等号要求 $t=2$；在归一化下 $ab=8$、$a+b=7$，故 $\\{a,b\\}=\\{(7-\\sqrt{17})/2,(7+\\sqrt{17})/2\\}$。再作变量置换和统一的正比例缩放即可得到全部等号情形。"
+        ]
+      }
+    ]
+  },
+  "usamo-2018-q2": {
+    "summary": "Find all functions $f:(0,\\infty)\\to(0,\\infty)$ such that $f(x+1/y)+f(y+1/z)+f(z+1/x)=1$ for all $x,y,z>0$ with $xyz=1$.",
+    "summaryZh": "求所有函数 $f:(0,\\infty)\\to(0,\\infty)$，使得对任意满足 $xyz=1$ 的正数 $x,y,z$，均有 $f(x+1/y)+f(y+1/z)+f(z+1/x)=1$。",
+    "answer": "$f(t)=\\dfrac{\\lambda}{t+1}+\\dfrac{1-\\lambda}{3}$ for an arbitrary $\\lambda\\in[-1/2,1]$.",
+    "answerZh": "$f(t)=\\dfrac{\\lambda}{t+1}+\\dfrac{1-\\lambda}{3}$，其中参数 $\\lambda\\in[-1/2,1]$ 任取。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2018-notes.pdf",
+    "methods": [
+      {
+        "title": "Simplex substitution and bounded Jensen equation",
+        "titleZh": "单纯形代换与有界 Jensen 方程",
+        "topics": [
+          { "en": "Functional equations", "zh": "函数方程" },
+          { "en": "Jensen equation", "zh": "Jensen 方程" },
+          { "en": "Affine functions", "zh": "仿射函数" }
+        ],
+        "steps": [
+          "Write $x=b/c$, $y=c/a$, and $z=a/b$ for arbitrary $a,b,c>0$. Then $xyz=1$ and the equation becomes $\\sum_{cyc}f((b+c)/a)=1$.",
+          "Define $g:(0,1)\\to(0,\\infty)$ by $g(s)=f(1/s-1)$. Since $a/(a+b+c)\\in(0,1)$, the transformed equation is $g(u)+g(v)+g(w)=1$ whenever $u,v,w>0$ and $u+v+w=1$.",
+          "For $u,v>0$ with $u+v<1$, compare the triples $(u,v,1-u-v)$ and $((u+v)/2,(u+v)/2,1-u-v)$. This gives $g(u)+g(v)=2g((u+v)/2)$, the midpoint Jensen equation on $(0,1)$.",
+          "The original three-term identity also gives $0<g(s)<1$ for every $s\\in(0,1)$. A midpoint-Jensen function that is bounded on an interval is continuous and hence affine; therefore $g(s)=\\lambda s+\\mu$ on $(0,1)$.",
+          "Putting $u=v=w=1/3$ yields $3g(1/3)=1$, so $\\lambda+3\\mu=1$ and $\\mu=(1-\\lambda)/3$. Returning to $f$ gives $f(t)=\\lambda/(t+1)+(1-\\lambda)/3$.",
+          "This affine expression is positive for every $s\\in(0,1)$ exactly when its endpoint limits satisfy $\\mu\\ge0$ and $\\lambda+\\mu\\ge0$. These conditions are $\\lambda\\le1$ and $\\lambda\\ge-1/2$.",
+          "Conversely, for any $\\lambda\\in[-1/2,1]$ the displayed $f$ is positive, and after the substitution the three values add to $\\lambda(u+v+w)+3(1-\\lambda)/3=1$. Hence all and only these functions work."
+        ],
+        "stepsZh": [
+          "对任意正数 $a,b,c$，令 $x=b/c$、$y=c/a$、$z=a/b$。于是 $xyz=1$，原方程化为 $\\sum_{cyc}f((b+c)/a)=1$。",
+          "定义 $g:(0,1)\\to(0,\\infty)$ 为 $g(s)=f(1/s-1)$。由于 $a/(a+b+c)\\in(0,1)$，变换后的方程是：只要 $u,v,w>0$ 且 $u+v+w=1$，就有 $g(u)+g(v)+g(w)=1$。",
+          "对满足 $u,v>0$、$u+v<1$ 的 $u,v$，比较三元组 $(u,v,1-u-v)$ 与 $((u+v)/2,(u+v)/2,1-u-v)$，得到 $g(u)+g(v)=2g((u+v)/2)$，即 $(0,1)$ 上的中点 Jensen 方程。",
+          "原来的三项恒等式还说明对每个 $s\\in(0,1)$ 都有 $0<g(s)<1$。区间上有界的中点 Jensen 函数必连续，从而必为仿射函数；因此 $g(s)=\\lambda s+\\mu$。",
+          "取 $u=v=w=1/3$ 得 $3g(1/3)=1$，所以 $\\lambda+3\\mu=1$，即 $\\mu=(1-\\lambda)/3$。换回 $f$，得到 $f(t)=\\lambda/(t+1)+(1-\\lambda)/3$。",
+          "这个仿射式对所有 $s\\in(0,1)$ 为正，当且仅当两个端点极限满足 $\\mu\\ge0$ 与 $\\lambda+\\mu\\ge0$。它们分别等价于 $\\lambda\\le1$ 与 $\\lambda\\ge-1/2$。",
+          "反之，任取 $\\lambda\\in[-1/2,1]$，上述 $f$ 都为正；代换后，三个函数值之和为 $\\lambda(u+v+w)+3(1-\\lambda)/3=1$。故这正是全部解。"
+        ]
+      }
+    ]
+  },
+  "usamo-2018-q3": {
+    "summary": "Let $n\\ge2$, and let $a_1,\\ldots,a_m$ be the $m=\\varphi(n)$ positive integers less than $n$ and relatively prime to $n$. Assume every prime divisor of $m$ also divides $n$. Prove that $m\\mid a_1^k+\\cdots+a_m^k$ for every positive integer $k$.",
+    "summaryZh": "设 $n\\ge2$，并令 $a_1,\\ldots,a_m$ 为所有小于 $n$ 且与 $n$ 互素的正整数，其中 $m=\\varphi(n)$。假设 $m$ 的每个素因子都整除 $n$。证明：对任意正整数 $k$，都有 $m\\mid a_1^k+\\cdots+a_m^k$。",
+    "answer": "The sum is divisible by $m=\\varphi(n)$ for every positive integer $k$.",
+    "answerZh": "对每个正整数 $k$，该幂和都能被 $m=\\varphi(n)$ 整除。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2018-notes.pdf",
+    "methods": [
+      {
+        "title": "$p$-adic valuation of reduced-residue power sums",
+        "titleZh": "既约剩余系幂和的 $p$-进赋值",
+        "topics": [
+          { "en": "Euler totient function", "zh": "欧拉函数" },
+          { "en": "$p$-adic valuation", "zh": "$p$-进赋值" },
+          { "en": "Power sums", "zh": "幂和" }
+        ],
+        "steps": [
+          "Let $U(N)=\\{1\\le r<N:\\gcd(r,N)=1\\}$ and $S(N,k)=\\sum_{r\\in U(N)}r^k$. We prove the stronger lemma: if a prime $p$ divides $N$, then $v_p(S(N,k))\\ge v_p(\\varphi(N))$.",
+          "For a prime power, $S(p^e,k)\\equiv0\\pmod{p^{e-1}}$. Indeed, reducing the units modulo $p^{e-1}$ gives $p$ lifts of every unit, and each lift has the same $k$th power modulo $p^{e-1}$. Thus $S(p^e,k)\\equiv pS(p^{e-1},k)\\pmod{p^{e-1}}$, and induction on $e$ proves the claim.",
+          "We also use the elementary power-sum estimate $v_p(1^j+2^j+\\cdots+t^j)\\ge v_p(t)-1$ for $j,t\\ge1$. It follows by induction on $v_p(t)$ after grouping the terms into equal blocks modulo the appropriate power of $p$.",
+          "Fix $p\\mid N$ and build $N$ by adjoining prime factors. Suppose first that a new prime $q\\nmid N$ is adjoined. The reduced residues satisfy $U(Nq)=\\{a+Nh:a\\in U(N),0\\le h<q\\}\\setminus qU(N)$. Expanding gives $S(Nq,k)=(q-q^k)S(N,k)+\\sum_{j=1}^k\\binom{k}{j}N^jS(N,k-j)\\sum_{h=1}^{q-1}h^j$.",
+          "The totient acquires $v_p(q-1)$ extra factors of $p$. In the first term, $q-q^k$ is divisible by the same power of $p$ as $q-1$ whenever that power is positive. In every remaining term, $N^j$ supplies at least one $p$, the last power sum supplies at least $v_p(q-1)-1$, and the induction hypothesis supplies $v_p(\\varphi(N))$. Hence every term has the required valuation.",
+          "If $q\\mid N$, then $U(Nq)=\\{a+Nh:a\\in U(N),0\\le h<q\\}$ and the same expansion has leading term $qS(N,k)$. If $q=p$, every term gains the one new factor of $p$ occurring in $\\varphi(Nq)=q\\varphi(N)$; if $q\\ne p$, no new $p$-factor is required. This completes the induction and proves the lemma.",
+          "Now let $p^r\\Vert m=\\varphi(n)$. By the hypothesis, $p\\mid n$, so the lemma gives $v_p(S(n,k))\\ge v_p(\\varphi(n))=r$. This holds for every prime power dividing $m$, hence $m\\mid S(n,k)=a_1^k+\\cdots+a_m^k$."
+        ],
+        "stepsZh": [
+          "令 $U(N)=\\{1\\le r<N:\\gcd(r,N)=1\\}$，并记 $S(N,k)=\\sum_{r\\in U(N)}r^k$。我们证明更强的引理：若素数 $p$ 整除 $N$，则 $v_p(S(N,k))\\ge v_p(\\varphi(N))$。",
+          "先看素数幂：$S(p^e,k)\\equiv0\\pmod{p^{e-1}}$。把模 $p^e$ 的单位约化到模 $p^{e-1}$，每个单位恰有 $p$ 个提升，且这些提升的 $k$ 次幂模 $p^{e-1}$ 相同。因此 $S(p^e,k)\\equiv pS(p^{e-1},k)\\pmod{p^{e-1}}$，对 $e$ 归纳即可。",
+          "还要用到初等幂和估计：对 $j,t\\ge1$，有 $v_p(1^j+2^j+\\cdots+t^j)\\ge v_p(t)-1$。按 $v_p(t)$ 归纳，并把各项按相应的 $p$ 的幂分成等长剩余类块，即可得到该估计。",
+          "固定 $p\\mid N$，逐个加入 $N$ 的其他素因子。先设新加入的素数 $q\\nmid N$。既约剩余系满足 $U(Nq)=\\{a+Nh:a\\in U(N),0\\le h<q\\}\\setminus qU(N)$。由二项式展开，$S(Nq,k)=(q-q^k)S(N,k)+\\sum_{j=1}^k\\binom{k}{j}N^jS(N,k-j)\\sum_{h=1}^{q-1}h^j$。",
+          "此时 $\\varphi(Nq)$ 比 $\\varphi(N)$ 多出 $v_p(q-1)$ 个因子 $p$。第一项中的 $q-q^k$ 在需要时含有至少同样多的 $p$；其余每一项中，$N^j$ 至少提供一个 $p$，末尾幂和至少提供 $v_p(q-1)-1$ 个，而归纳假设提供 $v_p(\\varphi(N))$ 个。因此每项的赋值都足够。",
+          "若 $q\\mid N$，则 $U(Nq)=\\{a+Nh:a\\in U(N),0\\le h<q\\}$，同一展开式的首项变为 $qS(N,k)$。当 $q=p$ 时，每一项都多出 $\\varphi(Nq)=q\\varphi(N)$ 所需的一个因子 $p$；当 $q\\ne p$ 时，不需要新的 $p$ 因子。归纳完成，引理得证。",
+          "最后，设 $p^r\\Vert m=\\varphi(n)$。题设保证 $p\\mid n$，故引理给出 $v_p(S(n,k))\\ge v_p(\\varphi(n))=r$。这对 $m$ 的每个素因子都成立，所以 $m\\mid S(n,k)=a_1^k+\\cdots+a_m^k$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2018-q4": {
+    "summary": "Let $p$ be a prime and $a_1,\\ldots,a_p$ be integers. Prove that some integer $k$ makes $a_1+k,a_2+2k,\\ldots,a_p+pk$ occupy at least $p/2$ distinct residue classes modulo $p$.",
+    "summaryZh": "设 $p$ 为素数，$a_1,\\ldots,a_p$ 为整数。证明存在整数 $k$，使 $a_1+k,a_2+2k,\\ldots,a_p+pk$ 模 $p$ 至少产生 $p/2$ 个不同的余数。",
+    "answer": "Such a $k$ always exists; in fact one can obtain at least $(p+1)/2$ distinct residues.",
+    "answerZh": "这样的 $k$ 总是存在；事实上可保证至少得到 $(p+1)/2$ 个不同余数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2018-notes.pdf",
+    "methods": [
+      {
+        "title": "Average the collision graphs",
+        "titleZh": "碰撞图的平均边数",
+        "topics": [
+          { "en": "Graph theory", "zh": "图论" },
+          { "en": "Pigeonhole principle", "zh": "抽屉原理" },
+          { "en": "Modular arithmetic", "zh": "模运算" }
+        ],
+        "steps": [
+          "It is enough to take $k$ modulo $p$. For each $k\\in\\mathbb F_p$, form a graph $G_k$ on vertices $1,2,\\ldots,p$; join distinct $i,j$ precisely when $a_i+ik\\equiv a_j+jk\\pmod p$.",
+          "For a fixed pair $i\\ne j$, the congruence is equivalent to $k\\equiv-(a_i-a_j)/(i-j)\\pmod p$. Since $i-j$ is nonzero in $\\mathbb F_p$, this pair is an edge of exactly one of the $p$ graphs.",
+          "Therefore $\\sum_{k\\in\\mathbb F_p}e(G_k)=\\binom p2$. By averaging, some $G_k$ has at most $\\binom p2/p=(p-1)/2$ edges.",
+          "All vertices in one connected component of $G_k$ give the same residue, while vertices giving different residues lie in different components. Thus the number of distinct residues is exactly the number of connected components of $G_k$.",
+          "A graph on $p$ vertices with $e$ edges has at least $p-e$ connected components. For the chosen $k$, this is at least $p-(p-1)/2=(p+1)/2>p/2$, proving the claim."
+        ],
+        "stepsZh": [
+          "只需在模 $p$ 的意义下选择 $k$。对每个 $k\\in\\mathbb F_p$，在顶点 $1,2,\\ldots,p$ 上构造图 $G_k$：当且仅当 $a_i+ik\\equiv a_j+jk\\pmod p$ 时连接不同顶点 $i,j$。",
+          "固定 $i\\ne j$，上述同余式等价于 $k\\equiv-(a_i-a_j)/(i-j)\\pmod p$。由于 $i-j$ 在 $\\mathbb F_p$ 中非零，这一对顶点恰好在 $p$ 张图中的一张里形成边。",
+          "因此 $\\sum_{k\\in\\mathbb F_p}e(G_k)=\\binom p2$。由平均值原理，存在某个 $G_k$ 的边数至多为 $\\binom p2/p=(p-1)/2$。",
+          "$G_k$ 的同一连通分量内所有顶点给出相同余数，而余数不同的顶点必属于不同分量。因此不同余数的个数恰好等于 $G_k$ 的连通分量数。",
+          "含 $p$ 个顶点、$e$ 条边的图至少有 $p-e$ 个连通分量。对所选的 $k$，该数至少为 $p-(p-1)/2=(p+1)/2>p/2$，结论成立。"
+        ]
+      }
+    ]
+  },
+  "usamo-2018-q5": {
+    "summary": "Let $ABCD$ be a convex cyclic quadrilateral. Put $E=AC\\cap BD$, $F=AB\\cap CD$, and $G=DA\\cap BC$. The circumcircle of $ABE$ meets line $CB$ again at $P$, and the circumcircle of $ADE$ meets line $CD$ again at $Q$. Assume the orders are $C,B,P,G$ and $C,Q,D,F$. If $M=FP\\cap GQ$, prove that $\\angle MAC=90^\\circ$.",
+    "summaryZh": "设 $ABCD$ 为凸圆内接四边形，令 $E=AC\\cap BD$、$F=AB\\cap CD$、$G=DA\\cap BC$。三角形 $ABE$ 的外接圆除 $B$ 外再交直线 $CB$ 于 $P$，三角形 $ADE$ 的外接圆除 $D$ 外再交直线 $CD$ 于 $Q$。已知直线上的顺序分别为 $C,B,P,G$ 与 $C,Q,D,F$。若 $M=FP\\cap GQ$，证明 $\\angle MAC=90^\\circ$。",
+    "answer": "$AM\\perp AC$.",
+    "answerZh": "$AM\\perp AC$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2018-notes.pdf",
+    "methods": [
+      {
+        "title": "Miquel point, complete quadrilateral, and Pappus",
+        "titleZh": "Miquel 点、完全四边形与 Pappus 定理",
+        "topics": [
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" },
+          { "en": "Miquel theorem", "zh": "Miquel 定理" },
+          { "en": "Pappus theorem", "zh": "Pappus 定理" }
+        ],
+        "steps": [
+          "The complete configuration can be reconstructed from two base lines: $B,P,G$ lie on line $BC$, while $D,Q,F$ lie on line $CD$. The three cross-intersections used later are $H=PD\\cap BQ$, $M=PF\\cap GQ$, and $A=BF\\cap GD$.",
+          "By power of $C$ to the circles $(ABE)$ and $(ADE)$, $CB\\cdot CP=CA\\cdot CE=CD\\cdot CQ$. Hence $B,P,Q,D$ are concyclic.",
+          "Moreover, directed angles give $\\angle AEP=\\angle ABP=\\angle ABC=\\angle ADC=\\angle ADQ=\\angle AEQ$. Thus $E,P,Q$ are collinear.",
+          "Now consider the complete quadrilateral formed by the four lines $PB,QD,PQ,BD$. Its three diagonal points are $C=PB\\cap QD$, $E=PQ\\cap BD$, and $H=PD\\cap BQ$. The circles through the triples at its four vertices have common Miquel point $A$: the required incidences are exactly the given circles $(ABEP)$, $(ADEQ)$, the original circle $(ABCD)$, and the cyclic quadrilateral $BPQD$.",
+          "Use the standard Miquel-foot lemma for a cyclic complete quadrilateral: if $C=PB\\cap QD$, $E=PQ\\cap BD$, $H=PD\\cap BQ$, and a point $A\\in CE$ lies on the three Miquel circles $(PBE)$, $(QDE)$, and $(CBD)$, then $A$ is the perpendicular foot from $H$ to $CE$. The lemma follows directly by writing the four equal directed angles supplied by these circles and adding them to $90^\\circ$. Hence $AH\\perp CE$; since $C,E,A$ are collinear, $AH\\perp AC$.",
+          "Apply Pappus's theorem to the collinear triples $(B,P,G)$ and $(D,Q,F)$. The three cross-intersections are $BQ\\cap PD=H$, $PF\\cap GQ=M$, and $BF\\cap GD=A$, so Pappus yields $H,M,A$ collinear.",
+          "Therefore $AM$ is the same line as $AH$, and $AM\\perp AC$. Hence $\\angle MAC=90^\\circ$, as required."
+        ],
+        "stepsZh": [
+          "整个构型可由两条基线重建：$B,P,G$ 共线于 $BC$，而 $D,Q,F$ 共线于 $CD$。稍后需要的三个交点为 $H=PD\\cap BQ$、$M=PF\\cap GQ$、$A=BF\\cap GD$。",
+          "分别对圆 $(ABE)$ 与 $(ADE)$ 使用点 $C$ 的幂，得到 $CB\\cdot CP=CA\\cdot CE=CD\\cdot CQ$。因此 $B,P,Q,D$ 四点共圆。",
+          "再作有向角追踪：$\\angle AEP=\\angle ABP=\\angle ABC=\\angle ADC=\\angle ADQ=\\angle AEQ$，所以 $E,P,Q$ 共线。",
+          "考虑由四条直线 $PB,QD,PQ,BD$ 组成的完全四边形。它的三个对角点是 $C=PB\\cap QD$、$E=PQ\\cap BD$ 与 $H=PD\\cap BQ$。其四个顶点三角形的外接圆有共同的 Miquel 点 $A$：所需的共圆关系正是题设圆 $(ABEP)$、$(ADEQ)$、原圆 $(ABCD)$ 以及刚证明的圆内接四边形 $BPQD$。",
+          "使用圆内接完全四边形的标准 Miquel 垂足引理：若 $C=PB\\cap QD$、$E=PQ\\cap BD$、$H=PD\\cap BQ$，且 $A\\in CE$ 同时位于三个 Miquel 圆 $(PBE)$、$(QDE)$、$(CBD)$ 上，则 $A$ 正是 $H$ 到 $CE$ 的垂足。把这三个圆给出的四个有向角依次相加为 $90^\\circ$，即可直接证明该引理。因此 $AH\\perp CE$；又因 $C,E,A$ 共线，故 $AH\\perp AC$。",
+          "对两组共线点 $(B,P,G)$ 与 $(D,Q,F)$ 应用 Pappus 定理。三组交叉连线的交点分别为 $BQ\\cap PD=H$、$PF\\cap GQ=M$、$BF\\cap GD=A$，所以 $H,M,A$ 共线。",
+          "于是 $AM$ 就是直线 $AH$，从而 $AM\\perp AC$，即 $\\angle MAC=90^\\circ$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2018-q6": {
+    "summary": "Let $a_n$ be the number of permutations $(x_1,\\ldots,x_n)$ of $(1,\\ldots,n)$ for which the ratios $x_k/k$ are pairwise distinct. Prove that $a_n$ is odd for every $n\\ge1$.",
+    "summaryZh": "设 $a_n$ 为满足各比值 $x_k/k$ 两两不同的排列 $(x_1,\\ldots,x_n)$（它是 $(1,\\ldots,n)$ 的排列）的个数。证明对每个 $n\\ge1$，$a_n$ 都是奇数。",
+    "answer": "$a_n$ is odd for every $n\\ge1$.",
+    "answerZh": "对所有 $n\\ge1$，$a_n$ 均为奇数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2018-notes.pdf",
+    "methods": [
+      {
+        "title": "Inverse pairing and a parity graph on matchings",
+        "titleZh": "逆排列配对与匹配图的奇偶性",
+        "topics": [
+          { "en": "Permutation involutions", "zh": "排列对合" },
+          { "en": "Graph matchings", "zh": "图匹配" },
+          { "en": "Parity", "zh": "奇偶性" }
+        ],
+        "steps": [
+          "If a valid permutation $x$ is replaced by its inverse, the ratios are replaced in reciprocal pairs, so the inverse is also valid. Every non-involution is paired with a distinct inverse; hence $a_n$ has the same parity as the number of valid involutions.",
+          "A valid involution has at most one fixed point, because every fixed point contributes the ratio $1$. Thus it corresponds to a perfect matching of $\\{1,\\ldots,n\\}$ when $n$ is even, or a matching leaving exactly one vertex unmatched when $n$ is odd.",
+          "Label an edge $\\{i,j\\}$, with $i<j$, by $i/j$. A matching represents a valid involution exactly when all its edge labels are distinct: the transposition exchanging $i$ and $j$ contributes the two reciprocal ratios $j/i$ and $i/j$, and labels below $1$ cannot collide with their reciprocals above $1$.",
+          "If two disjoint edges $\\{a,b\\}$ and $\\{c,d\\}$ have the same label, then cross-multiplication shows that replacing them by the other compatible pairing produces two equal labels again. Call two maximum matchings neighbors when one is obtained from the other by independently applying such switches to disjoint pairs of equal-labeled edges.",
+          "Suppose a label occurs $r$ times in a matching. The number of ways to choose disjoint pairs of these edges and switch them is $\\sum_s\\binom r{2s}(2s-1)!!$. Modulo $2$, this equals $\\sum_s\\binom r{2s}=2^{r-1}$, which is odd exactly when $r=1$. Taking the product over labels, a matching has an odd number of neighbors including itself exactly when all its labels are distinct.",
+          "Create a simple graph $\\Gamma$ whose vertices are all maximum matchings and whose edges join distinct neighboring matchings. A valid matching is isolated. Every invalid matching has odd degree, because its neighbor count including itself is even.",
+          "By the handshaking lemma, the number of odd-degree vertices is even. The total number of maximum matchings is $(2\\lceil n/2\\rceil-1)!!$, an odd number. Therefore the remaining isolated vertices—precisely the valid matchings—are odd in number.",
+          "Thus the number of valid involutions is odd, and the inverse-pairing argument shows that $a_n$ itself is odd for every $n$."
+        ],
+        "stepsZh": [
+          "若把一个合格排列 $x$ 换成逆排列，其相应比值成对取倒数，因此逆排列仍然合格。每个非对合排列都与一个不同的逆排列配成一对，所以 $a_n$ 与合格对合排列的个数同奇偶。",
+          "合格对合至多有一个不动点，因为每个不动点都会产生比值 $1$。因此当 $n$ 为偶数时，它对应 $\\{1,\\ldots,n\\}$ 的一个完美匹配；当 $n$ 为奇数时，它对应一个恰留一个顶点未匹配的匹配。",
+          "对边 $\\{i,j\\}$（$i<j$）标记 $i/j$。一个匹配表示合格对合，当且仅当所有边标记两两不同：交换 $i$ 与 $j$ 的换位产生互为倒数的两个比值 $j/i$ 与 $i/j$，而小于 $1$ 的标记不可能与大于 $1$ 的倒数相撞。",
+          "若两条不相交边 $\\{a,b\\}$、$\\{c,d\\}$ 具有相同标记，交叉相乘可知，把它们改为另一种交叉配对后，新得到的两条边仍具有相同标记。若两个最大匹配可通过对若干对标记相同且互不相交的边独立施行这种交换而互相得到，就称它们相邻。",
+          "若某个标记在匹配中出现 $r$ 次，对其中若干对不相交边施行交换的方式数为 $\\sum_s\\binom r{2s}(2s-1)!!$。模 $2$ 时它等于 $\\sum_s\\binom r{2s}=2^{r-1}$，只有 $r=1$ 时为奇数。对所有标记相乘可知：一个匹配的邻居数（包括自身）为奇数，当且仅当它的全部标记互异。",
+          "构造简单图 $\\Gamma$：顶点为所有最大匹配，两个不同顶点在对应匹配相邻时连边。合格匹配是孤立点；每个不合格匹配的度数为奇数，因为其包括自身在内的邻居数为偶数。",
+          "由握手定理，奇度顶点个数为偶数。最大匹配总数为 $(2\\lceil n/2\\rceil-1)!!$，这是奇数。因此剩余的孤立点——也就是合格匹配——共有奇数个。",
+          "所以合格对合排列的个数为奇数，再结合逆排列配对，得到 $a_n$ 对每个 $n$ 都是奇数。"
+        ]
+      }
+    ]
+  }
+}
