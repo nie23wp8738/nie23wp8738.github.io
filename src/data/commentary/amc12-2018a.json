@@ -1,0 +1,562 @@
+{
+  "amc12-2018a-q1": {
+    "summary": "An urn initially contains $100$ balls, $36\\%$ of them red. Only blue balls are removed. Determine how many blue balls must be removed so that the red balls become $72\\%$ of those remaining.",
+    "summaryZh": "一个坛中原有 $100$ 个球，其中 $36\\%$ 是红球。只移走蓝球，求需移走多少个蓝球，才能使剩余球中红球占 $72\\%$。",
+    "answer": "D. $50$",
+    "answerZh": "D．$50$",
+    "methods": [{
+      "title": "Keep the red count fixed",
+      "titleZh": "固定红球数量",
+      "topics": [{"en": "Percentage", "zh": "百分比"}, {"en": "Linear equation", "zh": "一次方程"}],
+      "steps": [
+        "There are $0.36(100)=36$ red balls, and this number does not change.",
+        "If $T$ balls remain, then $36/T=0.72$, so $T=50$.",
+        "The number removed is $100-50=50$; all of them are blue."
+      ],
+      "stepsZh": [
+        "红球共有 $0.36(100)=36$ 个，而且数量保持不变。",
+        "若最后剩下 $T$ 个球，则 $36/T=0.72$，所以 $T=50$。",
+        "因此移走 $100-50=50$ 个球，且它们全是蓝球。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/1"
+  },
+  "amc12-2018a-q2": {
+    "summary": "Rocks weighing $5$, $4$, and $1$ pounds are worth $14$, $11$, and $2$ dollars each, respectively, with at least $20$ rocks of every type available. Find the greatest value that can be carried subject to an $18$-pound limit.",
+    "summaryZh": "三类石头分别重 $5,4,1$ 磅，每块价值分别为 $14,11,2$ 美元，每类至少有 $20$ 块。在总重量不超过 $18$ 磅时，求可携带石头的最大总价值。",
+    "answer": "C. $50$",
+    "answerZh": "C．$50$",
+    "methods": [{
+      "title": "Finite knapsack casework",
+      "titleZh": "有限背包分类",
+      "topics": [{"en": "Optimization", "zh": "最优化"}, {"en": "Casework", "zh": "分类讨论"}],
+      "steps": [
+        "The values per pound are $14/5=2.8$, $11/4=2.75$, and $2$. Hence, after fixing the number of $5$-pound rocks, use as many $4$-pound rocks as possible and fill the residue with $1$-pound rocks.",
+        "For $0,1,2,3$ five-pound rocks, the best values are respectively $48,49,50,48$ dollars.",
+        "The maximum $50$ is achieved by two $5$-pound and two $4$-pound rocks: $2(5)+2(4)=18$ and $2(14)+2(11)=50$."
+      ],
+      "stepsZh": [
+        "三类石头每磅价值依次为 $14/5=2.8,11/4=2.75,2$。固定 $5$ 磅石头的数量后，应尽量多取 $4$ 磅石头，再用 $1$ 磅石头填满剩余重量。",
+        "分别取 $0,1,2,3$ 块 $5$ 磅石头时，能够达到的最优价值依次为 $48,49,50,48$ 美元。",
+        "两块 $5$ 磅石头与两块 $4$ 磅石头恰重 $18$ 磅，价值 $2(14)+2(11)=50$，故最大值为 $50$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/2"
+  },
+  "amc12-2018a-q3": {
+    "summary": "Schedule the three distinct courses algebra, geometry, and number theory into three of six periods so that no two mathematics courses occupy consecutive periods. Count all schedules; the other three periods are irrelevant.",
+    "summaryZh": "将代数、几何、数论三门不同课程安排在一天的六个课时中，要求任意两门数学课不相邻；其余三个课时的课程不计。求安排总数。",
+    "answer": "E. $24$",
+    "answerZh": "E．$24$",
+    "methods": [{
+      "title": "Choose periods, then permute courses",
+      "titleZh": "先选课时，再排列课程",
+      "topics": [{"en": "Restricted arrangements", "zh": "限制排列"}, {"en": "Permutation", "zh": "排列"}],
+      "steps": [
+        "The three nonconsecutive period sets are $\\{1,3,5\\},\\{1,3,6\\},\\{1,4,6\\},\\{2,4,6\\}$, so there are $4$ choices of periods.",
+        "The three named courses can be assigned to any chosen set in $3!=6$ orders.",
+        "Thus the total is $4\\cdot6=24$."
+      ],
+      "stepsZh": [
+        "三个互不相邻的课时集合只有 $\\{1,3,5\\},\\{1,3,6\\},\\{1,4,6\\},\\{2,4,6\\}$，共 $4$ 种。",
+        "三门不同课程可在所选课时中作 $3!=6$ 种排列。",
+        "总数为 $4\\cdot6=24$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/3"
+  },
+  "amc12-2018a-q4": {
+    "summary": "Alice says the distance $d$ to the nearest town is at least $6$ miles, Bob says it is at most $5$, and Charlie says it is at most $4$. All three statements are false. Determine the interval of possible $d$.",
+    "summaryZh": "Alice 说到最近城镇的距离 $d$ 至少为 $6$ 英里，Bob 说至多为 $5$ 英里，Charlie 说至多为 $4$ 英里。三句话都错误，求 $d$ 的所有可能取值区间。",
+    "answer": "D. $(5,6)$",
+    "answerZh": "D．$(5,6)$",
+    "methods": [{
+      "title": "Negate and intersect",
+      "titleZh": "逐句否定并取交集",
+      "topics": [{"en": "Logic", "zh": "逻辑"}, {"en": "Inequality", "zh": "不等式"}],
+      "steps": [
+        "Negating Alice's statement gives $d<6$; negating Bob's gives $d>5$; negating Charlie's gives $d>4$.",
+        "Their intersection is $5<d<6$, namely $(5,6)$."
+      ],
+      "stepsZh": [
+        "Alice 的话为假得到 $d<6$；Bob 的话为假得到 $d>5$；Charlie 的话为假得到 $d>4$。",
+        "三者的交集是 $5<d<6$，即 $(5,6)$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/4"
+  },
+  "amc12-2018a-q5": {
+    "summary": "Find the sum of all real values of $k$ for which $x^2-3x+2$ and $x^2-5x+k$ share a root.",
+    "summaryZh": "求所有使二次多项式 $x^2-3x+2$ 与 $x^2-5x+k$ 有公共根的实数 $k$ 之和。",
+    "answer": "E. $10$",
+    "answerZh": "E．$10$",
+    "methods": [{
+      "title": "Test the two possible common roots",
+      "titleZh": "检验两个可能的公共根",
+      "topics": [{"en": "Quadratic factoring", "zh": "二次式因式分解"}, {"en": "Common root", "zh": "公共根"}],
+      "steps": [
+        "$x^2-3x+2=(x-1)(x-2)$, so any common root is $1$ or $2$.",
+        "Substitution into $x^2-5x+k=0$ gives $k=4$ from $x=1$ and $k=6$ from $x=2$.",
+        "Both work, and their sum is $4+6=10$."
+      ],
+      "stepsZh": [
+        "$x^2-3x+2=(x-1)(x-2)$，所以公共根只能是 $1$ 或 $2$。",
+        "代入 $x^2-5x+k=0$，由 $x=1$ 得 $k=4$，由 $x=2$ 得 $k=6$。",
+        "两者均成立，故所求和为 $4+6=10$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/5"
+  },
+  "amc12-2018a-q6": {
+    "summary": "Positive integers $m,n$ satisfy $m+10<n+1$. Both the mean and median of $\\{m,m+4,m+10,n+1,n+2,2n\\}$ equal $n$. Find $m+n$.",
+    "summaryZh": "正整数 $m,n$ 满足 $m+10<n+1$。集合 $\\{m,m+4,m+10,n+1,n+2,2n\\}$ 的平均数与中位数都等于 $n$。求 $m+n$。",
+    "answer": "B. $21$",
+    "answerZh": "B．$21$",
+    "methods": [{
+      "title": "Use the median and mean equations",
+      "titleZh": "联立中位数与平均数方程",
+      "topics": [{"en": "Mean and median", "zh": "平均数与中位数"}, {"en": "System of equations", "zh": "方程组"}],
+      "steps": [
+        "The inequality puts the six values in increasing order. Hence the median condition is $((m+10)+(n+1))/2=n$, so $m=n-11$.",
+        "The mean condition becomes $((n-11)+(n-7)+(n-1)+(n+1)+(n+2)+2n)/6=n$.",
+        "Thus $7n-16=6n$, so $n=16$, $m=5$, and $m+n=21$."
+      ],
+      "stepsZh": [
+        "题设不等式保证六个数按所列顺序递增。中位数条件为 $((m+10)+(n+1))/2=n$，故 $m=n-11$。",
+        "平均数条件化为 $((n-11)+(n-7)+(n-1)+(n+1)+(n+2)+2n)/6=n$。",
+        "于是 $7n-16=6n$，得到 $n=16,m=5$，所以 $m+n=21$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/6"
+  },
+  "amc12-2018a-q7": {
+    "summary": "Count the integer values of $n$ (positive, zero, or negative) for which $4000(2/5)^n$ is an integer.",
+    "summaryZh": "求使 $4000(2/5)^n$ 为整数的整数 $n$（可正、可零、可负）的个数。",
+    "answer": "E. $9$",
+    "answerZh": "E．$9$",
+    "methods": [{
+      "title": "Track prime exponents",
+      "titleZh": "比较素因子指数",
+      "topics": [{"en": "Prime factorization", "zh": "质因数分解"}, {"en": "Integer exponents", "zh": "整数指数"}],
+      "steps": [
+        "$4000=2^5\\cdot5^3$, so $4000(2/5)^n=2^{5+n}5^{3-n}$.",
+        "This is an integer exactly when $5+n\\ge0$ and $3-n\\ge0$, or $-5\\le n\\le3$.",
+        "There are $3-(-5)+1=9$ integers in this interval."
+      ],
+      "stepsZh": [
+        "$4000=2^5\\cdot5^3$，因此 $4000(2/5)^n=2^{5+n}5^{3-n}$。",
+        "它为整数当且仅当 $5+n\\ge0$ 且 $3-n\\ge0$，即 $-5\\le n\\le3$。",
+        "该闭区间内共有 $3-(-5)+1=9$ 个整数。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/7"
+  },
+  "amc12-2018a-q8": {
+    "summary": "All triangles in a subdivision of isosceles triangle $ABC$ are similar to $ABC$. A segment $DE\\parallel BC$ cuts off triangle $ADE$; in the subdivision, $DE$ spans four bases of a smallest triangle. Each of the seven smallest triangles has area $1$, while $[ABC]=40$. Find the area of trapezoid $DBCE$.",
+    "summaryZh": "等腰三角形 $ABC$ 被分割成若干个与 $ABC$ 相似的三角形。平行于 $BC$ 的线段 $DE$ 截出三角形 $ADE$，且在分割图中 $DE$ 的长度等于最小三角形底边的 $4$ 倍。七个最小三角形的面积均为 $1$，而 $[ABC]=40$。求梯形 $DBCE$ 的面积。",
+    "answer": "E. $24$",
+    "answerZh": "E．$24$",
+    "methods": [{
+      "title": "Square the similarity scale",
+      "titleZh": "相似比平方得到面积比",
+      "topics": [{"en": "Similar triangles", "zh": "相似三角形"}, {"en": "Area scaling", "zh": "面积缩放"}],
+      "steps": [
+        "Triangle $ADE$ is similar to a smallest triangle with linear scale factor $4$.",
+        "Therefore $[ADE]=4^2\\cdot1=16$.",
+        "The trapezoid is the remainder of $ABC$, so $[DBCE]=40-16=24$."
+      ],
+      "stepsZh": [
+        "三角形 $ADE$ 与一个最小三角形相似，线性比为 $4$。",
+        "因此 $[ADE]=4^2\\cdot1=16$。",
+        "梯形是大三角形的剩余部分，故 $[DBCE]=40-16=24$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/8"
+  },
+  "amc12-2018a-q9": {
+    "summary": "Determine the largest subset of $y\\in[0,\\pi]$ such that $\\sin(x+y)\\le\\sin x+\\sin y$ for every $x\\in[0,\\pi]$.",
+    "summaryZh": "确定 $y\\in[0,\\pi]$ 的最大取值范围，使得对每个 $x\\in[0,\\pi]$ 都有 $\\sin(x+y)\\le\\sin x+\\sin y$。",
+    "answer": "E. $0\\le y\\le\\pi$",
+    "answerZh": "E．$0\\le y\\le\\pi$",
+    "methods": [{
+      "title": "Expand the sine of a sum",
+      "titleZh": "展开和角正弦",
+      "topics": [{"en": "Trigonometric identity", "zh": "三角恒等式"}, {"en": "Inequality", "zh": "不等式"}],
+      "steps": [
+        "For $x,y\\in[0,\\pi]$, both sines are nonnegative and $\\cos x,\\cos y\\le1$.",
+        "$\\sin(x+y)=\\sin x\\cos y+\\cos x\\sin y\\le\\sin x+\\sin y$.",
+        "Hence every $y$ in the entire interval $[0,\\pi]$ works."
+      ],
+      "stepsZh": [
+        "当 $x,y\\in[0,\\pi]$ 时，两个正弦值均非负，且 $\\cos x,\\cos y\\le1$。",
+        "$\\sin(x+y)=\\sin x\\cos y+\\cos x\\sin y\\le\\sin x+\\sin y$。",
+        "因此整个区间 $[0,\\pi]$ 中的每个 $y$ 都成立。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/9"
+  },
+  "amc12-2018a-q10": {
+    "summary": "Count the distinct real ordered pairs $(x,y)$ satisfying $x+3y=3$ and $\\big||x|-|y|\\big|=1$.",
+    "summaryZh": "求满足 $x+3y=3$ 且 $\\big||x|-|y|\\big|=1$ 的不同实数有序对 $(x,y)$ 的个数。",
+    "answer": "C. $3$",
+    "answerZh": "C．$3$",
+    "methods": [{
+      "title": "Resolve the absolute values into four lines",
+      "titleZh": "将绝对值拆成四条直线",
+      "topics": [{"en": "Absolute value", "zh": "绝对值"}, {"en": "Casework", "zh": "分类讨论"}],
+      "steps": [
+        "The second equation is equivalent to the four cases $x=y\\pm1$ and $x=-y\\pm1$.",
+        "Solving each with $x+3y=3$ gives $(3/2,1/2)$, $(0,1)$, $(0,1)$ again, and $(-3,2)$.",
+        "After removing the duplicate, there are $3$ distinct ordered pairs, each of which checks in the original equation."
+      ],
+      "stepsZh": [
+        "第二个方程等价于四种情况 $x=y\\pm1$ 与 $x=-y\\pm1$。",
+        "分别与 $x+3y=3$ 联立，得到 $(3/2,1/2),(0,1),(0,1),(-3,2)$。",
+        "去掉重复解后共有 $3$ 个不同有序对，并且都满足原方程。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/10"
+  },
+  "amc12-2018a-q11": {
+    "summary": "In right triangle $ACB$ with $AB=5$, $AC=4$, and $BC=3$, the paper is folded so that vertex $A$ lands on $B$. The crease is the perpendicular bisector of $AB$: it meets $AB$ at its midpoint $D$ and meets $AC$ at $E$. Find $DE$.",
+    "summaryZh": "在直角三角形 $ACB$ 中，$AB=5,AC=4,BC=3$。把纸折叠使顶点 $A$ 落在 $B$ 上；折痕为 $AB$ 的垂直平分线，与 $AB$ 交于中点 $D$，与 $AC$ 交于 $E$。求 $DE$。",
+    "answer": "D. $\\dfrac{15}{8}$",
+    "answerZh": "D．$\\dfrac{15}{8}$",
+    "methods": [{
+      "title": "Use the similarity created by the crease",
+      "titleZh": "利用折痕形成的相似三角形",
+      "topics": [{"en": "Paper folding", "zh": "折叠"}, {"en": "Similarity", "zh": "相似"}],
+      "steps": [
+        "Because the crease maps $A$ to $B$, $D$ is the midpoint of $AB$, so $AD=5/2$, and $DE\\perp AB$.",
+        "Triangles $ADE$ and $ACB$ are similar, giving $DE/AD=BC/AC=3/4$.",
+        "Thus $DE=(5/2)(3/4)=15/8$."
+      ],
+      "stepsZh": [
+        "折痕把 $A$ 映到 $B$，所以 $D$ 是 $AB$ 中点，$AD=5/2$，且 $DE\\perp AB$。",
+        "三角形 $ADE$ 与 $ACB$ 相似，因此 $DE/AD=BC/AC=3/4$。",
+        "故 $DE=(5/2)(3/4)=15/8$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/11"
+  },
+  "amc12-2018a-q12": {
+    "summary": "Choose a $6$-element subset $S$ of $\\{1,2,\\ldots,12\\}$ such that no larger selected element is a multiple of a smaller selected element. Determine the smallest possible value of the least element of $S$.",
+    "summaryZh": "从 $\\{1,2,\\ldots,12\\}$ 中选出一个六元子集 $S$，要求任意两个选中元素中较大的数都不是较小数的倍数。求 $S$ 中最小元素可能达到的最小值。",
+    "answer": "C. $4$",
+    "answerZh": "C．$4$",
+    "methods": [{
+      "title": "Partition into divisibility chains",
+      "titleZh": "按整除链分组",
+      "topics": [{"en": "Divisibility", "zh": "整除"}, {"en": "Pigeonhole principle", "zh": "抽屉原理"}, {"en": "Extremal argument", "zh": "极值论证"}],
+      "steps": [
+        "Partition the numbers into chains $\\{1,2,4,8\\},\\{3,6,12\\},\\{5,10\\},\\{7\\},\\{9\\},\\{11\\}$. At most one element can be chosen from each chain.",
+        "A six-element set must use every chain, so it contains $7,9,11$. Because $9$ is selected, $3$ is not; the second chain contributes $6$ or $12$, which rules out $1$ and $2$ from the first chain.",
+        "Thus the least element is at least $4$. Equality is attained by $\\{4,5,6,7,9,11\\}$, so the answer is $4$."
+      ],
+      "stepsZh": [
+        "把这些数分成整除链 $\\{1,2,4,8\\},\\{3,6,12\\},\\{5,10\\},\\{7\\},\\{9\\},\\{11\\}$。每条链至多选一个元素。",
+        "六元集合必须从每条链各选一个，因此必含 $7,9,11$。选了 $9$ 后不能选 $3$；第二条链只能选 $6$ 或 $12$，从而第一条链不能选 $1,2$。",
+        "所以最小元素至少为 $4$。集合 $\\{4,5,6,7,9,11\\}$ 满足要求，故最小可能值确为 $4$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/12"
+  },
+  "amc12-2018a-q13": {
+    "summary": "Count the nonnegative integers representable as $\\sum_{i=0}^{7}a_i3^i$, where every coefficient $a_i$ is one of $-1,0,1$.",
+    "summaryZh": "求可表示为 $\\sum_{i=0}^{7}a_i3^i$ 的非负整数个数，其中每个系数 $a_i\\in\\{-1,0,1\\}$。",
+    "answer": "D. $3281$",
+    "answerZh": "D．$3281$",
+    "methods": [{
+      "title": "Shift to ordinary ternary digits",
+      "titleZh": "平移为普通三进制数码",
+      "topics": [{"en": "Balanced ternary", "zh": "平衡三进制"}, {"en": "Bijection", "zh": "双射"}, {"en": "Symmetry", "zh": "对称性"}],
+      "steps": [
+        "Replacing each $a_i$ by $a_i+1\\in\\{0,1,2\\}$ gives a bijection with all eight-digit ternary strings, so there are $3^8=6561$ distinct represented integers.",
+        "Negating every coefficient pairs each positive value with a negative value, while $0$ is unpaired.",
+        "Hence the number of nonnegative values is $1+(6561-1)/2=3281$."
+      ],
+      "stepsZh": [
+        "把每个 $a_i$ 改为 $a_i+1\\in\\{0,1,2\\}$，便与所有八位三进制数码串建立双射，因此共有 $3^8=6561$ 个不同取值。",
+        "把所有系数取相反数，会把每个正值与一个负值配对，而 $0$ 单独留下。",
+        "所以非负值个数为 $1+(6561-1)/2=3281$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/13"
+  },
+  "amc12-2018a-q14": {
+    "summary": "For positive $x\\ne1/3,1/2$, solve $\\log_{3x}4=\\log_{2x}8$. If the solution is the reduced fraction $p/q$, find $p+q$.",
+    "summaryZh": "对正数 $x\\ne1/3,1/2$，解方程 $\\log_{3x}4=\\log_{2x}8$。若解写成最简分数 $p/q$，求 $p+q$。",
+    "answer": "D. $31$",
+    "answerZh": "D．$31$",
+    "methods": [{
+      "title": "Change the logarithm base",
+      "titleZh": "换底化简",
+      "topics": [{"en": "Logarithm", "zh": "对数"}, {"en": "Exponentiation", "zh": "指数化"}],
+      "steps": [
+        "Changing to base $2$ gives $2/\\log_2(3x)=3/\\log_2(2x)$.",
+        "Thus $2\\log_2(2x)=3\\log_2(3x)$, so $(2x)^2=(3x)^3$.",
+        "Since $x>0$, $4x^2=27x^3$ yields $x=4/27$. Therefore $p+q=4+27=31$."
+      ],
+      "stepsZh": [
+        "换成以 $2$ 为底，得到 $2/\\log_2(3x)=3/\\log_2(2x)$。",
+        "于是 $2\\log_2(2x)=3\\log_2(3x)$，从而 $(2x)^2=(3x)^3$。",
+        "由 $x>0$，方程 $4x^2=27x^3$ 给出 $x=4/27$，故 $p+q=4+27=31$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/14"
+  },
+  "amc12-2018a-q15": {
+    "summary": "A $7\\times7$ black-and-white grid is unchanged by every rotation through a multiple of $90^\\circ$ and by reflection in either diagonal or either line through the midpoints of opposite sides. Both colors must occur. Count the grids.",
+    "summaryZh": "一个 $7\\times7$ 黑白方格图在任意 $90^\\circ$ 倍数的旋转，以及关于两条对角线或两条对边中点连线的反射下都保持不变，并且黑白两色都必须出现。求这样的图案数。",
+    "answer": "B. $1022$",
+    "answerZh": "B．$1022$",
+    "methods": [{
+      "title": "Count dihedral symmetry orbits",
+      "titleZh": "计算二面体对称轨道",
+      "topics": [{"en": "Symmetry", "zh": "对称性"}, {"en": "Group action orbits", "zh": "群作用轨道"}, {"en": "Counting", "zh": "计数"}],
+      "steps": [
+        "Index rows and columns by $-3,-2,\\ldots,3$. Rotations and reflections can change signs and exchange coordinates.",
+        "Thus an orbit is determined by the sorted pair $(u,v)$ from $(|x|,|y|)$ with $0\\le u\\le v\\le3$. There are $4+3+2+1=10$ such pairs.",
+        "Choose one color for each orbit: $2^{10}$ colorings. Excluding the all-black and all-white grids leaves $2^{10}-2=1022$."
+      ],
+      "stepsZh": [
+        "用 $-3,-2,\\ldots,3$ 标记行列。旋转与反射可以改变坐标符号并交换两个坐标。",
+        "因此每个轨道由 $(|x|,|y|)$ 排序后的 $(u,v)$ 决定，其中 $0\\le u\\le v\\le3$，共有 $4+3+2+1=10$ 个轨道。",
+        "每个轨道独立选一种颜色，共 $2^{10}$ 种；去掉全黑和全白，得到 $2^{10}-2=1022$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/15"
+  },
+  "amc12-2018a-q16": {
+    "summary": "Find all real parameters $a$ for which the circle $x^2+y^2=a^2$ and parabola $y=x^2-a$ intersect at exactly three real points.",
+    "summaryZh": "求所有实参数 $a$，使圆 $x^2+y^2=a^2$ 与抛物线 $y=x^2-a$ 恰有三个实交点。",
+    "answer": "E. $a>\\dfrac12$",
+    "answerZh": "E．$a>\\dfrac12$",
+    "methods": [{
+      "title": "Eliminate $y$ and count roots",
+      "titleZh": "消去 $y$ 并计数根",
+      "topics": [{"en": "Circle and parabola", "zh": "圆与抛物线"}, {"en": "Root counting", "zh": "根的计数"}],
+      "steps": [
+        "Substitute $y=x^2-a$ into the circle: $x^2+(x^2-a)^2=a^2$, which factors as $x^2(x^2-(2a-1))=0$.",
+        "$x=0$ always gives the single point $(0,-a)$. Two additional points occur exactly when $2a-1>0$.",
+        "Therefore there are exactly three intersections precisely for $a>1/2$."
+      ],
+      "stepsZh": [
+        "将 $y=x^2-a$ 代入圆方程，得到 $x^2+(x^2-a)^2=a^2$，即 $x^2(x^2-(2a-1))=0$。",
+        "$x=0$ 始终给出唯一交点 $(0,-a)$；当且仅当 $2a-1>0$ 时，另有两个非零实根。",
+        "因此恰有三个交点的条件是 $a>1/2$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/16"
+  },
+  "amc12-2018a-q17": {
+    "summary": "A right-triangular field has legs $3$ and $4$. At the right-angle vertex an axis-aligned square of side $x$ is left unplanted, with two sides lying on the legs. The shortest distance from the square to the hypotenuse is $2$. Find the fraction of the triangular field that is planted.",
+    "summaryZh": "一块直角三角形田地的两条直角边长为 $3,4$。在直角顶点处留出边长为 $x$ 的正方形不种植，正方形两边沿两条直角边放置；该正方形到斜边的最短距离为 $2$。求田地中已种植部分所占比例。",
+    "answer": "D. $\\dfrac{145}{147}$",
+    "answerZh": "D．$\\dfrac{145}{147}$",
+    "methods": [{
+      "title": "Decompose the triangle by areas",
+      "titleZh": "按面积分割三角形",
+      "topics": [{"en": "Area decomposition", "zh": "面积分割"}, {"en": "Right triangle", "zh": "直角三角形"}],
+      "steps": [
+        "The triangle has area $6$ and hypotenuse $5$. Partition it into the square, two right triangles beside the square, and the outer triangle whose base is the hypotenuse and whose altitude is $2$.",
+        "Thus $6=x^2+x(3-x)/2+x(4-x)/2+2(5)/2=7x/2+5$, so $x=2/7$.",
+        "The planted fraction is $(6-x^2)/6=(6-4/49)/6=145/147$."
+      ],
+      "stepsZh": [
+        "大三角形面积为 $6$，斜边长为 $5$。将其分成正方形、正方形两侧的两个直角三角形，以及以斜边为底且高为 $2$ 的外侧三角形。",
+        "因此 $6=x^2+x(3-x)/2+x(4-x)/2+2(5)/2=7x/2+5$，解得 $x=2/7$。",
+        "已种植比例为 $(6-x^2)/6=(6-4/49)/6=145/147$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/17"
+  },
+  "amc12-2018a-q18": {
+    "summary": "Triangle $ABC$ has $AB=50$, $AC=10$, and area $120$. Points $D,E$ are the midpoints of $AB,AC$. The bisector of $\\angle BAC$ meets $DE$ at $F$ and $BC$ at $G$. Find the area of quadrilateral $FDBG$.",
+    "summaryZh": "三角形 $ABC$ 满足 $AB=50,AC=10$，面积为 $120$。$D,E$ 分别为 $AB,AC$ 的中点。$\\angle BAC$ 的角平分线分别与 $DE,BC$ 交于 $F,G$。求四边形 $FDBG$ 的面积。",
+    "answer": "D. $75$",
+    "answerZh": "D．$75$",
+    "methods": [{
+      "title": "Combine midpoint and angle-bisector ratios",
+      "titleZh": "结合中点与角平分线比例",
+      "topics": [{"en": "Angle bisector theorem", "zh": "角平分线定理"}, {"en": "Area ratio", "zh": "面积比"}],
+      "steps": [
+        "Because $D,E$ are midpoints, $[ADE]=[ABC]/4=30$, so trapezoid $EDBC$ has area $90$.",
+        "The angle-bisector theorem gives $BG/BC=DF/DE=AB/(AB+AC)=5/6$.",
+        "The two trapezoids share the same height, so $[FDBG]=(5/6)[EDBC]=(5/6)90=75$."
+      ],
+      "stepsZh": [
+        "由于 $D,E$ 为中点，$[ADE]=[ABC]/4=30$，所以梯形 $EDBC$ 面积为 $90$。",
+        "角平分线定理给出 $BG/BC=DF/DE=AB/(AB+AC)=5/6$。",
+        "两个梯形等高，因此 $[FDBG]=(5/6)[EDBC]=(5/6)90=75$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/18"
+  },
+  "amc12-2018a-q19": {
+    "summary": "Let $A$ be the positive integers whose only possible prime factors are $2,3,5$. The sum of the reciprocals of every element of $A$ is the reduced fraction $m/n$. Find $m+n$.",
+    "summaryZh": "设 $A$ 为所有质因子只可能是 $2,3,5$ 的正整数的集合。把 $A$ 中所有元素的倒数相加，得到最简分数 $m/n$。求 $m+n$。",
+    "answer": "C. $19$",
+    "answerZh": "C．$19$",
+    "methods": [{
+      "title": "Factor the sum into geometric series",
+      "titleZh": "把总和分解为几何级数乘积",
+      "topics": [{"en": "Geometric series", "zh": "几何级数"}, {"en": "Unique prime factorization", "zh": "唯一分解"}],
+      "steps": [
+        "Every element is uniquely $2^i3^j5^k$ with $i,j,k\\ge0$.",
+        "The reciprocal sum factors as $(\\sum_{i\\ge0}2^{-i})(\\sum_{j\\ge0}3^{-j})(\\sum_{k\\ge0}5^{-k})$.",
+        "Its value is $2\\cdot(3/2)\\cdot(5/4)=15/4$, so $m+n=15+4=19$."
+      ],
+      "stepsZh": [
+        "每个元素都可唯一写成 $2^i3^j5^k$，其中 $i,j,k\\ge0$。",
+        "倒数总和分解为 $(\\sum_{i\\ge0}2^{-i})(\\sum_{j\\ge0}3^{-j})(\\sum_{k\\ge0}5^{-k})$。",
+        "其值为 $2\\cdot(3/2)\\cdot(5/4)=15/4$，故 $m+n=15+4=19$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/19"
+  },
+  "amc12-2018a-q20": {
+    "summary": "In isosceles right triangle $ABC$ with $AB=AC=3$, let $M$ be the midpoint of hypotenuse $BC$. Points $I\\in AC$ and $E\\in AB$ satisfy $AI>AE$, quadrilateral $AIME$ is cyclic, and $[EMI]=2$. Express $CI=(a-\\sqrt b)/c$ in the required squarefree form and find $a+b+c$.",
+    "summaryZh": "在等腰直角三角形 $ABC$ 中，$AB=AC=3$，$M$ 为斜边 $BC$ 的中点。点 $I\\in AC,E\\in AB$ 满足 $AI>AE$，四边形 $AIME$ 共圆，且 $[EMI]=2$。若 $CI=(a-\\sqrt b)/c$，其中 $b$ 无平方因子，求 $a+b+c$。",
+    "answer": "D. $12$",
+    "answerZh": "D．$12$",
+    "methods": [{
+      "title": "Cyclic right angle and cosine law",
+      "titleZh": "共圆直角与余弦定理",
+      "topics": [{"en": "Cyclic quadrilateral", "zh": "圆内接四边形"}, {"en": "Law of cosines", "zh": "余弦定理"}, {"en": "Triangle area", "zh": "三角形面积"}],
+      "steps": [
+        "Since $\\angle A=90^\\circ$ and $AIME$ is cyclic, $\\angle IME=90^\\circ$. Put $x=CI$ and $y=BE$.",
+        "Here $CM=BM=3\\sqrt2/2$ and the base angles are $45^\\circ$. The cosine law gives $IM^2=x^2-3x+9/2$ and $ME^2=y^2-3y+9/2$.",
+        "Comparing the Pythagorean relations in triangles $IME$ and $IAE$ yields $x+y=3$. Since $[IME]=IM\\cdot ME/2=2$, we have $IM^2ME^2=16$.",
+        "Substituting $y=3-x$ makes $IM^2=ME^2$, hence $x^2-3x+9/2=4$. Thus $x=(3\\pm\\sqrt7)/2$; $AI>AE$ selects $x=(3-\\sqrt7)/2$, giving $a+b+c=3+7+2=12$."
+      ],
+      "stepsZh": [
+        "因 $\\angle A=90^\\circ$ 且 $AIME$ 共圆，所以对角 $\\angle IME=90^\\circ$。令 $x=CI,y=BE$。",
+        "$CM=BM=3\\sqrt2/2$，底角均为 $45^\\circ$。余弦定理给出 $IM^2=x^2-3x+9/2$ 与 $ME^2=y^2-3y+9/2$。",
+        "比较直角三角形 $IME$ 与 $IAE$ 中的勾股关系，得到 $x+y=3$。又由 $[IME]=IM\\cdot ME/2=2$，有 $IM^2ME^2=16$。",
+        "代入 $y=3-x$ 后 $IM^2=ME^2$，故 $x^2-3x+9/2=4$。解得 $x=(3\\pm\\sqrt7)/2$；条件 $AI>AE$ 选取 $x=(3-\\sqrt7)/2$，所以 $a+b+c=12$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/20"
+  },
+  "amc12-2018a-q21": {
+    "summary": "Among $x^{19}+2018x^{11}+1$, $x^{17}+2018x^{11}+1$, $x^{19}+2018x^{13}+1$, $x^{17}+2018x^{13}+1$, and $2019x+2018$, determine which polynomial has the greatest real root.",
+    "summaryZh": "在 $x^{19}+2018x^{11}+1$、$x^{17}+2018x^{11}+1$、$x^{19}+2018x^{13}+1$、$x^{17}+2018x^{13}+1$ 与 $2019x+2018$ 中，判断哪个多项式的最大实根最大。",
+    "answer": "B. $x^{17}+2018x^{11}+1$",
+    "answerZh": "B．$x^{17}+2018x^{11}+1$",
+    "methods": [{
+      "title": "Compare the unique roots on $(-1,0)$",
+      "titleZh": "比较 $(-1,0)$ 内的唯一根",
+      "topics": [{"en": "Polynomial roots", "zh": "多项式根"}, {"en": "Pointwise comparison", "zh": "逐点比较"}],
+      "steps": [
+        "Each polynomial in A--D has exactly one real root, lying in $(-1,0)$, and is increasing there.",
+        "For $-1<x<0$, $x^{19}>x^{17}$ and $x^{13}>x^{11}$. Hence the A, C, and D polynomials are pointwise larger than B, so their zero crossings lie to the left of B's.",
+        "Choice E has root $e=-2018/2019$. At $e$, polynomial B is less than $-2018(9/10)^{11}+1<0$; since B is increasing, its root lies to the right of $e$ as well.",
+        "Therefore choice B has the greatest real root."
+      ],
+      "stepsZh": [
+        "A--D 中每个多项式都恰有一个实根，且位于 $(-1,0)$，并在该区间递增。",
+        "当 $-1<x<0$ 时，$x^{19}>x^{17}$ 且 $x^{13}>x^{11}$。因此 A、C、D 的函数值逐点大于 B，其零点都在 B 的零点左侧。",
+        "E 的根为 $e=-2018/2019$。在 $e$ 处，B 的值小于 $-2018(9/10)^{11}+1<0$；B 递增，所以其根也在 $e$ 的右侧。",
+        "故 B 的实根最大。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/21"
+  },
+  "amc12-2018a-q22": {
+    "summary": "The two square roots of $4+4\\sqrt{15}\\,i$ and the two square roots of $2+2\\sqrt3\\,i$ form a parallelogram in the complex plane. Its area is $p\\sqrt q-r\\sqrt s$ with squarefree $q,s$. Find $p+q+r+s$.",
+    "summaryZh": "$4+4\\sqrt{15}\\,i$ 的两个平方根与 $2+2\\sqrt3\\,i$ 的两个平方根在复平面上组成一个平行四边形。其面积为 $p\\sqrt q-r\\sqrt s$，其中 $q,s$ 无平方因子。求 $p+q+r+s$。",
+    "answer": "A. $20$",
+    "answerZh": "A．$20$",
+    "methods": [{
+      "title": "Find the roots and use a determinant",
+      "titleZh": "求平方根并用行列式算面积",
+      "topics": [{"en": "Complex numbers", "zh": "复数"}, {"en": "Determinant area", "zh": "行列式面积"}],
+      "steps": [
+        "Writing $z=a+bi$ and matching real and imaginary parts gives the first pair $\\pm(\\sqrt{10}+\\sqrt6\\,i)$ and the second pair $\\pm(\\sqrt3+i)$.",
+        "The centrally symmetric parallelogram with vertices $\\pm u,\\pm v$ has area $2|\\det(u,v)|$.",
+        "Here the area is $2|\\sqrt{10}\\cdot1-\\sqrt6\\sqrt3|=2(3\\sqrt2-\\sqrt{10})=6\\sqrt2-2\\sqrt{10}$.",
+        "Thus $(p,q,r,s)=(6,2,2,10)$ and the requested sum is $20$."
+      ],
+      "stepsZh": [
+        "令 $z=a+bi$ 并比较实部、虚部，第一组平方根为 $\\pm(\\sqrt{10}+\\sqrt6\\,i)$，第二组为 $\\pm(\\sqrt3+i)$。",
+        "顶点为 $\\pm u,\\pm v$ 的中心对称平行四边形面积为 $2|\\det(u,v)|$。",
+        "本题面积为 $2|\\sqrt{10}\\cdot1-\\sqrt6\\sqrt3|=2(3\\sqrt2-\\sqrt{10})=6\\sqrt2-2\\sqrt{10}$。",
+        "因此 $(p,q,r,s)=(6,2,2,10)$，所求和为 $20$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/22"
+  },
+  "amc12-2018a-q23": {
+    "summary": "In triangle $PAT$, $\\angle P=36^\\circ$, $\\angle A=56^\\circ$, and $PA=10$. Points $U\\in TP$ and $G\\in TA$ satisfy $PU=AG=1$. Let $M,N$ be the midpoints of $PA,UG$. Find the acute angle between lines $MN$ and $PA$.",
+    "summaryZh": "在三角形 $PAT$ 中，$\\angle P=36^\\circ,\\angle A=56^\\circ,PA=10$。点 $U\\in TP,G\\in TA$ 满足 $PU=AG=1$。$M,N$ 分别为 $PA,UG$ 的中点。求直线 $MN$ 与 $PA$ 所成锐角。",
+    "answer": "E. $80^\\circ$",
+    "answerZh": "E．$80^\\circ$",
+    "methods": [{
+      "title": "Create a parallelogram and a midline",
+      "titleZh": "构造平行四边形与中位线",
+      "topics": [{"en": "Auxiliary construction", "zh": "辅助构造"}, {"en": "Parallelogram", "zh": "平行四边形"}, {"en": "Angle chasing", "zh": "角度追踪"}],
+      "steps": [
+        "Extend $PN$ through $N$ to $Q$ with $PN=NQ$. Since $N$ is the midpoint of both $UG$ and $PQ$, quadrilateral $UPGQ$ is a parallelogram. Thus $GQ\\parallel PT$ and $GQ=PU=AG=1$.",
+        "$\\angle QGA=180^\\circ-\\angle T=\\angle P+\\angle A=92^\\circ$. Isosceles triangle $QGA$ then gives $\\angle QAG=44^\\circ$.",
+        "In triangle $QPA$, points $M,N$ are midpoints, so $MN\\parallel AQ$. Hence $\\angle NMP=\\angle QAP=44^\\circ+56^\\circ=100^\\circ$.",
+        "The acute angle between the two lines is $180^\\circ-100^\\circ=80^\\circ$."
+      ],
+      "stepsZh": [
+        "延长 $PN$ 到 $Q$，使 $PN=NQ$。由于 $N$ 同时是 $UG$ 与 $PQ$ 的中点，四边形 $UPGQ$ 为平行四边形，因此 $GQ\\parallel PT$ 且 $GQ=PU=AG=1$。",
+        "$\\angle QGA=180^\\circ-\\angle T=\\angle P+\\angle A=92^\\circ$。等腰三角形 $QGA$ 给出 $\\angle QAG=44^\\circ$。",
+        "在三角形 $QPA$ 中，$M,N$ 为两边中点，所以 $MN\\parallel AQ$。于是 $\\angle NMP=\\angle QAP=44^\\circ+56^\\circ=100^\\circ$。",
+        "两直线所成锐角为 $180^\\circ-100^\\circ=80^\\circ$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/23"
+  },
+  "amc12-2018a-q24": {
+    "summary": "Alice chooses uniformly from $[0,1]$ and Bob uniformly from $[1/2,2/3]$. Carol chooses a fixed number $c\\in[0,1]$ and wins when her number lies strictly between the other two. Find the choice of $c$ maximizing her winning probability.",
+    "summaryZh": "Alice 在 $[0,1]$ 上均匀随机取数，Bob 在 $[1/2,2/3]$ 上均匀随机取数。Carol 固定选择 $c\\in[0,1]$，当她的数严格位于另外两人数之间时获胜。求使胜率最大的 $c$。",
+    "answer": "B. $\\dfrac{13}{24}$",
+    "answerZh": "B．$\\dfrac{13}{24}$",
+    "methods": [{
+      "title": "Optimize a piecewise probability",
+      "titleZh": "分段计算并优化概率",
+      "topics": [{"en": "Geometric probability", "zh": "几何概率"}, {"en": "Quadratic optimization", "zh": "二次函数最优化"}],
+      "steps": [
+        "If $c\\le1/2$, Carol wins only when Alice is below $c$, so the probability is $c\\le1/2$. If $c\\ge2/3$, it is $1-c\\le1/3$.",
+        "For $1/2<c<2/3$, the two winning orders have probabilities $c(4-6c)$ and $(1-c)(6c-3)$.",
+        "Their sum is $-12c^2+13c-3$, a downward parabola maximized at $c=13/24$.",
+        "This point lies in the middle interval and gives probability exceeding the boundary maximum $1/2$, so it is globally optimal."
+      ],
+      "stepsZh": [
+        "若 $c\\le1/2$，Carol 只有在 Alice 取数小于 $c$ 时获胜，概率为 $c\\le1/2$；若 $c\\ge2/3$，概率为 $1-c\\le1/3$。",
+        "当 $1/2<c<2/3$ 时，两种获胜次序的概率分别为 $c(4-6c)$ 与 $(1-c)(6c-3)$。",
+        "总概率为 $-12c^2+13c-3$，这是开口向下的抛物线，在 $c=13/24$ 处达到最大。",
+        "该点位于中间区间内，且最大值超过边界情形的 $1/2$，故它是全局最优选择。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/24"
+  },
+  "amc12-2018a-q25": {
+    "summary": "For nonzero decimal digits $a,b,c$, let $A_n$ and $B_n$ be the $n$-digit repdigits consisting only of $a$ and $b$, while $C_n$ is the $2n$-digit repdigit consisting only of $c$. Find the greatest possible $a+b+c$ such that $C_n-B_n=A_n^2$ holds for at least two positive integers $n$.",
+    "summaryZh": "对非零十进制数码 $a,b,c$，令 $A_n,B_n$ 分别为由 $a,b$ 重复组成的 $n$ 位数，$C_n$ 为由 $c$ 重复组成的 $2n$ 位数。若 $C_n-B_n=A_n^2$ 对至少两个正整数 $n$ 成立，求 $a+b+c$ 的最大值。",
+    "answer": "D. $18$",
+    "answerZh": "D．$18$",
+    "methods": [{
+      "title": "Convert repdigits to geometric sums",
+      "titleZh": "把重复数码写成几何和",
+      "topics": [{"en": "Repdigits", "zh": "重复数码"}, {"en": "Polynomial identity", "zh": "恒等式"}, {"en": "Diophantine constraints", "zh": "丢番图限制"}],
+      "steps": [
+        "$A_n=a(10^n-1)/9$, $B_n=b(10^n-1)/9$, and $C_n=c(10^{2n}-1)/9$.",
+        "After substitution and division by $(10^n-1)/9$, $(9c-a^2)10^n=9b-9c-a^2$.",
+        "If this holds for two distinct $n$, subtracting the two equations forces $9c-a^2=0$; then also $9b-9c-a^2=0$. Hence $c=a^2/9$ and $b=2a^2/9$.",
+        "Since $a,b,c$ are digits, $a=3$ gives $(3,2,1)$ and $a=6$ gives $(6,8,4)$; $a=9$ would give invalid $b=18$. The greatest valid sum is $6+8+4=18$."
+      ],
+      "stepsZh": [
+        "$A_n=a(10^n-1)/9$，$B_n=b(10^n-1)/9$，$C_n=c(10^{2n}-1)/9$。",
+        "代入并除以 $(10^n-1)/9$，得到 $(9c-a^2)10^n=9b-9c-a^2$。",
+        "若它对两个不同的 $n$ 成立，两式相减迫使 $9c-a^2=0$；再代回得 $9b-9c-a^2=0$。所以 $c=a^2/9,b=2a^2/9$。",
+        "由于 $a,b,c$ 都是数码，$a=3$ 得 $(3,2,1)$，$a=6$ 得 $(6,8,4)$；$a=9$ 会给出非法的 $b=18$。最大有效和为 $6+8+4=18$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/amc12/2018A/problem/25"
+  }
+}
