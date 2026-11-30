@@ -1,0 +1,166 @@
+{
+  "usamo-1980-q1": {
+    "summary": "An unequal-arm balance also has pans of unequal weight. Three objects have true weights $A,B,C$. When each object is put in the left pan, the standard counterweights required in the right pan are $A_1,B_1,C_1$, respectively. When the first two objects are put in the right pan, the counterweights required in the left pan are $A_2,B_2$. Express the true weight $C$ in terms of the five readings.",
+    "summaryZh": "一架双盘天平的两臂不等长，两只秤盘的重量也不相等。三个物体的真实重量分别为 $A,B,C$。把三个物体依次放在左盘时，右盘所需的标准砝码重量分别为 $A_1,B_1,C_1$；把前两个物体放在右盘时，左盘所需砝码分别为 $A_2,B_2$。用这五个读数表示 $C$。",
+    "answer": "Let $h=\\sqrt{\\dfrac{A_2-B_2}{A_1-B_1}}$. Then $$C=hC_1+\\frac{A_1B_2-A_2B_1}{(A_1-B_1)(h+1)}.$$ Equivalently, substitute the displayed positive square root for $h$.",
+    "answerZh": "令 $h=\\sqrt{\\dfrac{A_2-B_2}{A_1-B_1}}$，则 $$C=hC_1+\\frac{A_1B_2-A_2B_1}{(A_1-B_1)(h+1)}.$$ 其中 $h$ 取正平方根。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1980_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Calibrate the balance by an affine law",
+        "titleZh": "用仿射关系校准天平",
+        "topics": [
+          { "en": "Systems of equations", "zh": "方程组" },
+          { "en": "Affine calibration", "zh": "仿射校准" },
+          { "en": "Physical modelling", "zh": "物理建模" }
+        ],
+        "steps": [
+          "The unequal arm lengths and unequal pan weights are fixed. Hence there are constants $h>0$ and $k$ such that whenever a true weight $X$ in the left pan balances a standard weight $t$ in the right pan, $$X=ht+k.$$ The multiplier records the arm-length ratio, while the constant records the pan-weight offset.",
+          "For the first object, its left-pan reading gives $A=hA_1+k$. When the same object is put in the right pan, its right-pan reading gives $A_2=hA+k$. Therefore $$A_2=h^2A_1+(h+1)k.$$ In the same way, $$B_2=h^2B_1+(h+1)k.$$",
+          "Subtracting the two calibration equations yields $$h^2=\\frac{A_2-B_2}{A_1-B_1}.$$ Since arm lengths are positive, take $$h=\\sqrt{\\frac{A_2-B_2}{A_1-B_1}}.$$ The distinct calibration weights ensure $A_1\\ne B_1$, and the physical readings make the ratio positive.",
+          "Eliminating $h^2$ from the first calibration equation gives $$\\begin{aligned}(h+1)k&=A_2-h^2A_1\\\\&=\\frac{A_1B_2-A_2B_1}{A_1-B_1},\\end{aligned}$$ so $$k=\\frac{A_1B_2-A_2B_1}{(A_1-B_1)(h+1)}.$$",
+          "Finally, the third object is placed in the left pan and has reading $C_1$, so the same balance law gives $C=hC_1+k$. Substituting the calibrated values of $h$ and $k$ produces the stated formula."
+        ],
+        "stepsZh": [
+          "两臂长度及两盘重量都固定，因此存在常数 $h>0,k$，使得真实重量 $X$ 放在左盘、右盘放标准砝码 $t$ 并达到平衡时，必有 $$X=ht+k.$$ 其中乘数反映臂长之比，常数反映两盘自重造成的偏移。",
+          "对第一个物体，左盘称量给出 $A=hA_1+k$；把同一物体放到右盘时，读数满足 $A_2=hA+k$。故 $$A_2=h^2A_1+(h+1)k.$$ 同理，第二个物体满足 $$B_2=h^2B_1+(h+1)k.$$",
+          "两式相减得到 $$h^2=\\frac{A_2-B_2}{A_1-B_1}.$$ 由于天平臂长为正，应取 $$h=\\sqrt{\\frac{A_2-B_2}{A_1-B_1}}.$$ 两个校准物体重量不同，保证 $A_1\\ne B_1$；实际称量也保证根号内比值为正。",
+          "由第一条校准式消去 $h^2$：$$\\begin{aligned}(h+1)k&=A_2-h^2A_1\\\\&=\\frac{A_1B_2-A_2B_1}{A_1-B_1},\\end{aligned}$$ 因而 $$k=\\frac{A_1B_2-A_2B_1}{(A_1-B_1)(h+1)}.$$",
+          "第三个物体放在左盘时读数为 $C_1$，所以仍由同一关系得到 $C=hC_1+k$。代入已经校准出的 $h,k$，即得答案中的公式。"
+        ]
+      }
+    ]
+  },
+  "usamo-1980-q2": {
+    "summary": "For distinct real numbers $a_1<a_2<\\cdots<a_n$, determine the largest possible number of index triples $i<j<k$ for which $(a_i,a_j,a_k)$ is a three-term arithmetic progression.",
+    "summaryZh": "给定互不相同的实数 $a_1<a_2<\\cdots<a_n$，求满足 $i<j<k$ 且 $(a_i,a_j,a_k)$ 构成三项等差数列的指标三元组最大个数。",
+    "answer": "If $n=2m+1$, the maximum is $m^2$. If $n=2m$, the maximum is $m(m-1)$.",
+    "answerZh": "若 $n=2m+1$，最大值为 $m^2$；若 $n=2m$，最大值为 $m(m-1)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1980_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Count possible progressions by their middle term",
+        "titleZh": "按中项统计可能的等差数列",
+        "topics": [
+          { "en": "Arithmetic progressions", "zh": "等差数列" },
+          { "en": "Extremal counting", "zh": "极值计数" },
+          { "en": "Sharp constructions", "zh": "取等构造" }
+        ],
+        "steps": [
+          "Fix $j$. Once a lower term $a_i$ with $i<j$ is chosen, the required upper term is forced to be $a_k=2a_j-a_i$; hence it can occur at most once. Similarly, counting from the upper side gives at most one lower partner for each $k>j$.",
+          "Therefore the number of progressions having middle term $a_j$ is at most $$\\min(j-1,n-j).$$ Summing over all possible middle indices gives a universal upper bound independent of the actual real values.",
+          "If $n=2m+1$, the bound is $$1+2+\\cdots+m+(m-1)+\\cdots+2+1=m^2.$$",
+          "If $n=2m$, the bound is $$1+2+\\cdots+(m-1)+(m-1)+\\cdots+2+1=m(m-1).$$",
+          "Both bounds are attained by $a_j=j$. Indeed, for each fixed middle index $j$, every $d$ with $1\\le d\\le\\min(j-1,n-j)$ gives the progression $(j-d,j,j+d)$. Thus all terms in the upper-bound sum are attained simultaneously, proving the two formulas are exact."
+        ],
+        "stepsZh": [
+          "固定中项指标 $j$。一旦选定较小项 $a_i$（$i<j$），较大项必须等于 $a_k=2a_j-a_i$，所以至多有一个对应的 $k$。反过来，每个 $k>j$ 也至多对应一个较小项。",
+          "因此，以 $a_j$ 为中项的三项等差数列个数至多为 $$\\min(j-1,n-j).$$ 对所有可能的 $j$ 求和，即得到一个与实数具体取值无关的统一上界。",
+          "若 $n=2m+1$，上界为 $$1+2+\\cdots+m+(m-1)+\\cdots+2+1=m^2.$$",
+          "若 $n=2m$，上界为 $$1+2+\\cdots+(m-1)+(m-1)+\\cdots+2+1=m(m-1).$$",
+          "取 $a_j=j$ 时两种上界均能达到。事实上，对固定的 $j$，每个满足 $1\\le d\\le\\min(j-1,n-j)$ 的整数 $d$ 都给出等差数列 $(j-d,j,j+d)$。所以上界求和中的每一项可同时取到，从而证明答案精确。"
+        ]
+      }
+    ]
+  },
+  "usamo-1980-q3": {
+    "summary": "For real $x,y,z,A,B,C$, suppose $A+B+C$ is an integer multiple of $\\pi$. Define $$F_r=x^r\\sin(rA)+y^r\\sin(rB)+z^r\\sin(rC).$$ Prove that $F_1=F_2=0$ implies $F_r=0$ for every positive integer $r$.",
+    "summaryZh": "设 $x,y,z,A,B,C$ 均为实数，且 $A+B+C$ 是 $\\pi$ 的整数倍。定义 $$F_r=x^r\\sin(rA)+y^r\\sin(rB)+z^r\\sin(rC).$$ 证明：若 $F_1=F_2=0$，则对每个正整数 $r$ 都有 $F_r=0$。",
+    "answer": "All $F_r$ vanish. The complex numbers $xe^{iA},ye^{iB},ze^{iC}$ have real elementary symmetric functions, so every one of their power sums is real; its imaginary part is $F_r$.",
+    "answerZh": "所有 $F_r$ 都等于 $0$。复数 $xe^{iA},ye^{iB},ze^{iC}$ 的基本对称式均为实数，因此它们的每个幂和都是实数，而该幂和的虚部正是 $F_r$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1980_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Use complex power sums and a real recurrence",
+        "titleZh": "利用复幂和与实系数递推",
+        "topics": [
+          { "en": "Complex numbers", "zh": "复数" },
+          { "en": "Newton sums", "zh": "牛顿和" },
+          { "en": "Linear recurrences", "zh": "线性递推" }
+        ],
+        "steps": [
+          "Set $$u=xe^{iA},\\qquad v=ye^{iB},\\qquad w=ze^{iC},$$ and write $S_r=u^r+v^r+w^r$. Then $\\operatorname{Im}S_r=F_r$. Thus the assumptions say that $S_1$ and $S_2$ are real.",
+          "The first two elementary symmetric functions are real: $$u+v+w=S_1\\in\\mathbb R,$$ and $$uv+vw+wu=\\frac{S_1^2-S_2}{2}\\in\\mathbb R.$$",
+          "The third one is also real because $$uvw=xyz\\,e^{i(A+B+C)}=xyz(-1)^q\\in\\mathbb R$$ for some integer $q$. Hence $u,v,w$ are the roots of a monic cubic $$t^3-\\sigma_1t^2+\\sigma_2t-\\sigma_3=0$$ whose coefficients $\\sigma_1,sigma_2,sigma_3$ are all real.",
+          "Substitute $t=u,v,w$ into the cubic, multiply by $t^r$, and add. For every $r\\ge0$ this gives $$S_{r+3}=\\sigma_1S_{r+2}-\\sigma_2S_{r+1}+\\sigma_3S_r.$$",
+          "Here $S_0=3$, $S_1$, and $S_2$ are real. The recurrence has real coefficients, so induction shows that every $S_r$ is real. Therefore $F_r=\\operatorname{Im}S_r=0$ for every positive integer $r$, as required."
+        ],
+        "stepsZh": [
+          "令 $$u=xe^{iA},\\qquad v=ye^{iB},\\qquad w=ze^{iC},$$ 并记 $S_r=u^r+v^r+w^r$。则 $\\operatorname{Im}S_r=F_r$，所以题设等价于 $S_1,S_2$ 都是实数。",
+          "前两个基本对称式为实数：$$u+v+w=S_1\\in\\mathbb R,$$ 且 $$uv+vw+wu=\\frac{S_1^2-S_2}{2}\\in\\mathbb R.$$",
+          "第三个基本对称式也是实数。事实上，对某个整数 $q$，$$uvw=xyz\\,e^{i(A+B+C)}=xyz(-1)^q\\in\\mathbb R.$$ 因而 $u,v,w$ 是实系数首一三次多项式 $$t^3-\\sigma_1t^2+\\sigma_2t-\\sigma_3=0$$ 的三个根。",
+          "把 $t=u,v,w$ 分别代入该三次方程，乘以 $t^r$ 后相加。对每个 $r\\ge0$，得到 $$S_{r+3}=\\sigma_1S_{r+2}-\\sigma_2S_{r+1}+\\sigma_3S_r.$$",
+          "初值 $S_0=3$、$S_1$、$S_2$ 都是实数，且递推系数全为实数。因此由归纳法可知每个 $S_r$ 都是实数。于是对任意正整数 $r$，都有 $F_r=\\operatorname{Im}S_r=0$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1980-q4": {
+    "summary": "A sphere is tangent internally to all four faces of a tetrahedron, and each tangency point is the centroid of its face. Prove that all six edges of the tetrahedron are equal.",
+    "summaryZh": "一个球内切于四面体的四个面，并且每个切点恰为相应三角形面的重心。证明这个四面体的六条棱全部相等。",
+    "answer": "The tetrahedron is regular.",
+    "answerZh": "该四面体是正四面体。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1980_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Compare tangent lengths at adjacent faces",
+        "titleZh": "比较相邻面的切线段长度",
+        "topics": [
+          { "en": "Tangent lengths", "zh": "切线段" },
+          { "en": "Centroid vectors", "zh": "重心向量" },
+          { "en": "Tetrahedra", "zh": "四面体" }
+        ],
+        "steps": [
+          "Let the tetrahedron be $ABCD$. Denote by $P$ and $Q$ the tangency points on the adjacent faces $ABC$ and $ABD$. By hypothesis, $$P=\\frac{A+B+C}{3},\\qquad Q=\\frac{A+B+D}{3}$$ in vector notation.",
+          "From a point outside a sphere, all tangent segments to the sphere have equal length. Since both face planes through $A$ are tangent to the insphere at $P,Q$, we have $AP=AQ$. Similarly, $BP=BQ$.",
+          "Choose $A$ as the origin and write the position vectors of $B,C,D$ as $b,c,d$. The equality $AP=AQ$ becomes $$|b+c|^2=|b+d|^2,$$ or $$|c|^2-|d|^2+2b\\cdot(c-d)=0.\\tag{1}$$",
+          "The equality $BP=BQ$ becomes $$|c-2b|^2=|d-2b|^2,$$ or $$|c|^2-|d|^2-4b\\cdot(c-d)=0.\\tag{2}$$",
+          "Subtracting (2) from (1) gives $6b\\cdot(c-d)=0$. Returning to either equation gives $|c|=|d|$. Hence $$AC=AD,$$ and also $$BC^2=|c-b|^2=|d-b|^2=BD^2.$$ Thus, for the two faces sharing edge $AB$, the remaining vertices $C,D$ are equidistant from both ends of that edge.",
+          "Apply the same argument to the adjacent faces $ABC$ and $ACD$, which share edge $AC$. It gives $AB=AD$ and $BC=CD$. Combining these with $AC=AD$ and $BC=BD$ yields $$AB=AC=AD\\quad\\text{and}\\quad BC=BD=CD.$$",
+          "Finally, applying the adjacent-face conclusion to the faces $ABC$ and $BCD$ sharing $BC$ gives $AB=BD$ and $AC=CD$. Either equality makes the two equal groups coincide, so all six edges are equal and the tetrahedron is regular."
+        ],
+        "stepsZh": [
+          "设四面体为 $ABCD$，球在相邻两面 $ABC,ABD$ 上的切点分别为 $P,Q$。由题设，这两个点是相应面的重心，因此用向量表示为 $$P=\\frac{A+B+C}{3},\\qquad Q=\\frac{A+B+D}{3}.$$",
+          "从球外同一点引球的所有切线段长度相等。经过 $A$ 的两个面平面分别在 $P,Q$ 处与内球相切，所以 $AP=AQ$；同理，从 $B$ 出发有 $BP=BQ$。",
+          "以 $A$ 为原点，分别用 $b,c,d$ 表示 $B,C,D$ 的位置向量。由 $AP=AQ$ 得 $$|b+c|^2=|b+d|^2,$$ 即 $$|c|^2-|d|^2+2b\\cdot(c-d)=0.\\tag{1}$$",
+          "由 $BP=BQ$ 得 $$|c-2b|^2=|d-2b|^2,$$ 即 $$|c|^2-|d|^2-4b\\cdot(c-d)=0.\\tag{2}$$",
+          "用 (1) 减去 (2)，得到 $6b\\cdot(c-d)=0$。代回任一式可得 $|c|=|d|$，所以 $$AC=AD.$$ 又有 $$BC^2=|c-b|^2=|d-b|^2=BD^2.$$ 因而，对于共棱 $AB$ 的两个面，另两个顶点 $C,D$ 到该棱两端分别等距。",
+          "对共棱 $AC$ 的相邻面 $ABC,ACD$ 使用同一结论，得到 $AB=AD$ 以及 $BC=CD$。结合 $AC=AD$ 和 $BC=BD$，可得 $$AB=AC=AD,\\qquad BC=BD=CD.$$",
+          "最后，对共棱 $BC$ 的相邻面 $ABC,BCD$ 再用一次同一结论，得到 $AB=BD$ 以及 $AC=CD$。任取其中一个等式，都可把上一步的两组等长边连接起来，故六条棱全部相等，四面体为正四面体。"
+        ]
+      }
+    ]
+  },
+  "usamo-1980-q5": {
+    "summary": "For $0\\le x,y,z\\le1$, prove that $$\\frac{x}{1+y+z}+\\frac{y}{1+z+x}+\\frac{z}{1+x+y}\\le 1-(1-x)(1-y)(1-z).$$",
+    "summaryZh": "设 $0\\le x,y,z\\le1$，证明 $$\\frac{x}{1+y+z}+\\frac{y}{1+z+x}+\\frac{z}{1+x+y}\\le 1-(1-x)(1-y)(1-z).$$",
+    "answer": "The inequality holds for every $(x,y,z)\\in[0,1]^3$; equivalently, the left-hand side plus $(1-x)(1-y)(1-z)$ is at most $1$.",
+    "answerZh": "不等式对所有 $(x,y,z)\\in[0,1]^3$ 均成立；等价地，左端再加上 $(1-x)(1-y)(1-z)$ 后不超过 $1$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1980_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Use separate convexity on the unit cube",
+        "titleZh": "利用单位立方体上的逐变量凸性",
+        "topics": [
+          { "en": "Inequalities", "zh": "不等式" },
+          { "en": "Convexity", "zh": "凸性" },
+          { "en": "Endpoint principle", "zh": "端点原理" }
+        ],
+        "steps": [
+          "Define $$G(x,y,z)=\\frac{x}{1+y+z}+\\frac{y}{1+z+x}+\\frac{z}{1+x+y}+(1-x)(1-y)(1-z).$$ The desired inequality is $G(x,y,z)\\le1$.",
+          "Hold $y,z$ fixed. A direct differentiation gives $$\\frac{\\partial^2G}{\\partial x^2}=\\frac{2y}{(1+z+x)^3}+\\frac{2z}{(1+x+y)^3}\\ge0.$$ Thus $G$ is convex as a function of $x$ on $[0,1]$. By symmetry it is also convex in each of $y$ and $z$ separately.",
+          "A convex function on an interval is no larger than the greater of its endpoint values. Therefore, for any fixed $y,z$, replacing $x$ by either $0$ or $1$ can only increase or preserve $G$. Repeat this argument for $y$ and then for $z$. It follows that the maximum of $G$ on the cube $[0,1]^3$ occurs at one of its eight vertices.",
+          "At a vertex, let exactly $r$ of $x,y,z$ equal $1$. If $r=0$, then $G=(1-x)(1-y)(1-z)=1$. If $r\\ge1$, the product term is $0$, and each of the $r$ nonzero fractions has denominator $r$, so their sum is $r\\cdot(1/r)=1$.",
+          "Hence every vertex has value $1$, and separate convexity gives $G(x,y,z)\\le1$ throughout the cube. Moving the product term to the right yields exactly the required inequality."
+        ],
+        "stepsZh": [
+          "定义 $$G(x,y,z)=\\frac{x}{1+y+z}+\\frac{y}{1+z+x}+\\frac{z}{1+x+y}+(1-x)(1-y)(1-z).$$ 原不等式等价于 $G(x,y,z)\\le1$。",
+          "固定 $y,z$，直接求导得 $$\\frac{\\partial^2G}{\\partial x^2}=\\frac{2y}{(1+z+x)^3}+\\frac{2z}{(1+x+y)^3}\\ge0.$$ 因此 $G$ 关于 $x$ 在 $[0,1]$ 上为凸函数。由对称性，$G$ 关于 $y,z$ 也分别为凸函数。",
+          "区间上的凸函数在内部点的函数值不超过两个端点值中的较大者。因此固定 $y,z$ 后，可把 $x$ 换成 $0$ 或 $1$，使 $G$ 不减；再依次对 $y,z$ 做同样处理。于是 $G$ 在立方体 $[0,1]^3$ 上的最大值必在八个顶点之一取得。",
+          "在一个顶点处，设 $x,y,z$ 中恰有 $r$ 个等于 $1$。若 $r=0$，则 $G=(1-x)(1-y)(1-z)=1$。若 $r\\ge1$，乘积项为 $0$，而 $r$ 个非零分式的分母都等于 $r$，故它们的和为 $r\\cdot(1/r)=1$。",
+          "所以八个顶点处均有 $G=1$。由逐变量凸性，整个单位立方体上都有 $G(x,y,z)\\le1$。把乘积项移到右端，正好得到题目要求的不等式。"
+        ]
+      }
+    ]
+  }
+}
