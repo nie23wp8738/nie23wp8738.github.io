@@ -1,0 +1,450 @@
+{
+  "aime-2004i-q1": {
+    "summary": "A four-digit positive integer has four consecutive digits written in strictly decreasing order. As the leading digit ranges over every valid possibility, add the remainders obtained when the integers are divided by $37$.",
+    "summaryZh": "一个四位正整数的四个数码是四个连续整数，并且从左到右严格递减。让首位数码取遍所有合法值，求这些整数除以 $37$ 所得余数之和。",
+    "answer": "217",
+    "answerZh": "217",
+    "methods": [
+      {
+        "title": "Express every number using its leading digit",
+        "titleZh": "用首位数码表示所有整数",
+        "topics": [{"en":"Place value","zh":"数位表示"},{"en":"Modular arithmetic","zh":"模运算"}],
+        "steps": [
+          "Let the leading digit be $a$. The number is $1000a+100(a-1)+10(a-2)+(a-3)=1111a-123$, where $a=3,4,\\ldots,9$.",
+          "Since $1111\\equiv1\\pmod{37}$ and $123\\equiv12\\pmod{37}$, the number is congruent to $a-12\\equiv a+25\\pmod{37}$.",
+          "For $a=3,\\ldots,9$, these are the actual remainders $28,29,\\ldots,34$.",
+          "Their sum is $7(28+34)/2=217$."
+        ],
+        "stepsZh": [
+          "设首位数码为 $a$。该数为 $1000a+100(a-1)+10(a-2)+(a-3)=1111a-123$，其中 $a=3,4,\\ldots,9$。",
+          "因为 $1111\\equiv1\\pmod{37}$ 且 $123\\equiv12\\pmod{37}$，所以该数模 $37$ 同余于 $a-12\\equiv a+25$。",
+          "当 $a=3,\\ldots,9$ 时，实际余数依次为 $28,29,\\ldots,34$。",
+          "余数之和为 $7(28+34)/2=217$。"
+        ]
+      },
+      {
+        "title": "Use an arithmetic progression of remainders",
+        "titleZh": "利用余数的等差数列",
+        "topics": [{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Remainders","zh":"余数"}],
+        "steps": [
+          "The seven valid integers run from $3210$ to $9876$ and differ successively by $1111$.",
+          "Now $3210$ leaves remainder $28$ modulo $37$, while $1111$ leaves remainder $1$.",
+          "Thus the seven remainders are the arithmetic progression $28,29,\\ldots,34$, whose sum is $217$."
+        ],
+        "stepsZh": [
+          "七个合法整数从 $3210$ 到 $9876$，相邻两数相差 $1111$。",
+          "$3210$ 除以 $37$ 的余数为 $28$，而 $1111$ 除以 $37$ 的余数为 $1$。",
+          "所以七个余数构成等差数列 $28,29,\\ldots,34$，其和为 $217$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/1"
+  },
+  "aime-2004i-q2": {
+    "summary": "Set $A$ contains $m$ consecutive integers with total $2m$, while set $B$ contains $2m$ consecutive integers with total $m$. The greatest elements of the two sets differ in absolute value by $99$. Determine the positive integer $m$.",
+    "summaryZh": "集合 $A$ 含有 $m$ 个连续整数且总和为 $2m$；集合 $B$ 含有 $2m$ 个连续整数且总和为 $m$。两集合最大元素之差的绝对值为 $99$。求正整数 $m$。",
+    "answer": "201",
+    "answerZh": "201",
+    "methods": [{
+      "title": "Use the means of consecutive integers",
+      "titleZh": "利用连续整数的平均数",
+      "topics": [{"en":"Arithmetic sequences","zh":"等差数列"},{"en":"Mean","zh":"平均数"},{"en":"Absolute value","zh":"绝对值"}],
+      "steps": [
+        "The mean of $A$ is $2$. Therefore $m$ must be odd, and the greatest element of $A$ is $2+(m-1)/2$.",
+        "The mean of the $2m$ integers in $B$ is $1/2$. Hence they are centered between $0$ and $1$, so the greatest element is $m$.",
+        "The given condition becomes $|2+(m-1)/2-m|=99$, or $|3-m|=198$.",
+        "The positive solution is $m=201$."
+      ],
+      "stepsZh": [
+        "$A$ 的平均数为 $2$。因此 $m$ 必须为奇数，且 $A$ 的最大元素为 $2+(m-1)/2$。",
+        "$B$ 中 $2m$ 个整数的平均数为 $1/2$，故它们关于 $0$ 与 $1$ 的中点对称，最大元素为 $m$。",
+        "题设化为 $|2+(m-1)/2-m|=99$，即 $|3-m|=198$。",
+        "正整数解为 $m=201$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/2"
+  },
+  "aime-2004i-q3": {
+    "summary": "A convex polyhedron has $26$ vertices, $60$ edges, $24$ triangular faces, and $12$ quadrilateral faces. A space diagonal joins two vertices that are neither adjacent nor contained in one common face. Count its space diagonals.",
+    "summaryZh": "一个凸多面体有 $26$ 个顶点、$60$ 条棱、$24$ 个三角形面和 $12$ 个四边形面。空间对角线连接两个既不相邻、也不位于同一面上的顶点。求空间对角线条数。",
+    "answer": "241",
+    "answerZh": "241",
+    "methods": [{
+      "title": "Classify all pairs of vertices",
+      "titleZh": "分类所有顶点对",
+      "topics": [{"en":"Polyhedra","zh":"多面体"},{"en":"Complementary counting","zh":"补集计数"}],
+      "steps": [
+        "Every pair of vertices determines exactly one edge, one face diagonal, or one space diagonal. There are $\\binom{26}{2}=325$ vertex pairs.",
+        "The polyhedron has $60$ edges. Triangular faces have no diagonals, and each of the $12$ quadrilateral faces contributes $2$ face diagonals.",
+        "For a convex polyhedron, a face diagonal belongs to only that face, so there are $24$ face diagonals in total.",
+        "Therefore the number of space diagonals is $325-60-24=241$."
+      ],
+      "stepsZh": [
+        "任意一对顶点恰好确定一条棱、一条面对角线或一条空间对角线。顶点对共有 $\\binom{26}{2}=325$ 对。",
+        "多面体有 $60$ 条棱。三角形面没有对角线，每个四边形面有 $2$ 条面对角线。",
+        "凸多面体的一条面对角线不会同时属于另一个面，所以面对角线共有 $12\\cdot2=24$ 条。",
+        "因此空间对角线共有 $325-60-24=241$ 条。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/3"
+  },
+  "aime-2004i-q4": {
+    "summary": "Inside a square of side $2$, consider every length-$2$ segment whose endpoints lie on two adjacent sides. The collection of all such midpoints bounds a central region. If its area rounded to the nearest hundredth is $k$, find $100k$.",
+    "summaryZh": "在边长为 $2$ 的正方形中，考虑所有长度为 $2$、且两个端点分别位于两条相邻边上的线段。这些线段的中点轨迹围成一个中心区域。若该区域面积四舍五入到百分位为 $k$，求 $100k$。",
+    "answer": "086",
+    "answerZh": "086",
+    "methods": [
+      {
+        "title": "Use the median to a right-triangle hypotenuse",
+        "titleZh": "利用直角三角形斜边中线",
+        "topics": [{"en":"Right triangles","zh":"直角三角形"},{"en":"Circle area","zh":"圆面积"}],
+        "steps": [
+          "For endpoints $P,Q$ on two sides meeting at a corner $A$, triangle $PAQ$ is right with hypotenuse $PQ=2$.",
+          "If $M$ is the midpoint of $PQ$, the hypotenuse-median theorem gives $AM=1$. Thus the possible midpoints trace a quarter-circle of radius $1$ at each corner.",
+          "The central region is the square after four quarter-disks of radius $1$ are removed. Its area is $4-\\pi$.",
+          "Since $4-\\pi\\approx0.8584$, the nearest hundredth is $k=0.86$, and $100k=86$, recorded as $086$."
+        ],
+        "stepsZh": [
+          "设端点 $P,Q$ 位于相交于顶点 $A$ 的两条邻边上，则三角形 $PAQ$ 是斜边 $PQ=2$ 的直角三角形。",
+          "若 $M$ 为 $PQ$ 中点，则由斜边中线定理 $AM=1$。所以每个顶点附近的中点轨迹是一段半径为 $1$ 的四分之一圆。",
+          "中心区域等于正方形减去四个半径为 $1$ 的四分之一圆盘，面积为 $4-\\pi$。",
+          "因为 $4-\\pi\\approx0.8584$，四舍五入得 $k=0.86$，所以 $100k=86$，记为 $086$。"
+        ]
+      },
+      {
+        "title": "Derive the midpoint locus with coordinates",
+        "titleZh": "用坐标推导中点轨迹",
+        "topics": [{"en":"Coordinate geometry","zh":"坐标几何"},{"en":"Locus","zh":"轨迹"}],
+        "steps": [
+          "Place one corner at the origin and put the adjacent sides on the axes. Write the endpoints as $(a,0)$ and $(0,b)$.",
+          "The segment has length $2$, so $a^2+b^2=4$. Its midpoint is $(x,y)=(a/2,b/2)$.",
+          "Therefore $x^2+y^2=1$, producing a quarter-circle. Repeating at all four corners gives central area $4-\\pi$ and hence answer $086$."
+        ],
+        "stepsZh": [
+          "把一个顶点置于原点，并令两条邻边位于坐标轴上。端点可写成 $(a,0)$ 与 $(0,b)$。",
+          "线段长度为 $2$，故 $a^2+b^2=4$。其中点为 $(x,y)=(a/2,b/2)$。",
+          "于是 $x^2+y^2=1$，轨迹为四分之一圆。四个顶点的轨迹围成面积 $4-\\pi$ 的区域，答案为 $086$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/4"
+  },
+  "aime-2004i-q5": {
+    "summary": "In a two-day contest, each competitor attempts $500$ points in total. Alpha scores $160$ of $300$ attempted points on day 1 and $140$ of $200$ on day 2. Beta attempts a different day-1 total, earns a positive integer score each day, and has a lower success rate than Alpha on each corresponding day. If Beta's largest possible overall rate is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "一场两日竞赛中，每位选手两天共尝试 $500$ 分。Alpha 第一天尝试 $300$ 分得 $160$ 分，第二天尝试 $200$ 分得 $140$ 分。Beta 第一天尝试的分值不是 $300$，每天得分均为正整数，且每天成功率都低于 Alpha 对应日期的成功率。若 Beta 最大可能总成功率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "849",
+    "answerZh": "849",
+    "methods": [{
+      "title": "Prove a sharp upper bound",
+      "titleZh": "证明并达到上界",
+      "topics": [{"en":"Rates","zh":"比率"},{"en":"Extremal argument","zh":"极值论证"},{"en":"Simpson's paradox","zh":"辛普森悖论"}],
+      "steps": [
+        "Alpha's daily rates are $8/15$ and $7/10$, and $8/15<7/10$.",
+        "Beta's rate is below $7/10$ on both days. With $500$ attempted points altogether, Beta's integer total score is therefore less than $350$, hence at most $349$.",
+        "The bound is attainable: Beta may score $1$ of $2$ attempted points on day 1 and $348$ of $498$ on day 2. Indeed $1/2<8/15$ and $348/498<7/10$.",
+        "Thus the maximum overall rate is $349/500$. It is already reduced, so $m+n=349+500=849$."
+      ],
+      "stepsZh": [
+        "Alpha 两天的成功率分别为 $8/15$ 与 $7/10$，且 $8/15<7/10$。",
+        "Beta 两天的成功率都小于 $7/10$。两天共尝试 $500$ 分，因此总得分严格小于 $350$；因得分为整数，至多为 $349$。",
+        "该上界可以达到：第一天尝试 $2$ 分得 $1$ 分，第二天尝试 $498$ 分得 $348$ 分。确有 $1/2<8/15$ 且 $348/498<7/10$。",
+        "故最大总成功率为 $349/500$，已经最简，所以 $m+n=349+500=849$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/5"
+  },
+  "aime-2004i-q6": {
+    "summary": "A four-digit integer with distinct digits is called snakelike when its digits satisfy $a_1<a_2>a_3<a_4$. Count the snakelike integers from $1000$ through $9999$.",
+    "summaryZh": "一个四位整数的数码互不相同，且满足 $a_1<a_2>a_3<a_4$ 时称为蛇形数。求 $1000$ 到 $9999$ 之间蛇形数的个数。",
+    "answer": "882",
+    "answerZh": "882",
+    "methods": [{
+      "title": "Choose the digits, then count valid orders",
+      "titleZh": "先选数码，再统计排列",
+      "topics": [{"en":"Restricted arrangements","zh":"限制排列"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "For any four distinct digits $w<x<y<z$, count orders satisfying $a_1<a_2>a_3<a_4$. If $z$ is in position $4$, there are $2$ orders; if $z$ is in position $2$, there are $3$. Thus there are $5$ orders in all.",
+        "When zero is not selected, choose four digits from $1,\\ldots,9$. All five orders are four-digit integers, contributing $5\\binom94=630$.",
+        "When zero is selected, choose the other three digits in $\\binom93$ ways. Zero cannot lead the number, and the three surviving orders place zero in position $3$.",
+        "This case contributes $3\\binom93=252$, so the total is $630+252=882$."
+      ],
+      "stepsZh": [
+        "对任意四个不同数码 $w<x<y<z$，统计满足 $a_1<a_2>a_3<a_4$ 的排列。若 $z$ 在第 $4$ 位，有 $2$ 种；若 $z$ 在第 $2$ 位，有 $3$ 种，共 $5$ 种。",
+        "若不选 $0$，从 $1,\\ldots,9$ 中选四个数码，五种排列都合法，得到 $5\\binom94=630$ 个。",
+        "若选 $0$，另三个数码有 $\\binom93$ 种选法。$0$ 不能位于首位，五种排列中恰有三种把 $0$ 放在第 $3$ 位而合法。",
+        "这一类有 $3\\binom93=252$ 个，总数为 $630+252=882$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/6"
+  },
+  "aime-2004i-q7": {
+    "summary": "Let $C$ be the coefficient of $x^2$ in $(1-x)(1+2x)(1-3x)\\cdots(1+14x)(1-15x)$. Determine $|C|$.",
+    "summaryZh": "设 $C$ 为乘积 $(1-x)(1+2x)(1-3x)\\cdots(1+14x)(1-15x)$ 展开式中 $x^2$ 的系数。求 $|C|$。",
+    "answer": "588",
+    "answerZh": "588",
+    "methods": [
+      {
+        "title": "Use the second elementary symmetric sum",
+        "titleZh": "使用二阶基本对称和",
+        "topics": [{"en":"Polynomial coefficients","zh":"多项式系数"},{"en":"Sum of squares","zh":"平方和"}],
+        "steps": [
+          "Write the product as $\\prod_{k=1}^{15}(1+a_kx)$ with $a_k=(-1)^kk$. Then $C=\\sum_{i<j}a_ia_j$.",
+          "Use $2C=(\\sum a_k)^2-\\sum a_k^2$. Pairing terms gives $\\sum a_k=(-1+2)+\\cdots+(-13+14)-15=-8$.",
+          "Also $\\sum a_k^2=1^2+\\cdots+15^2=15\\cdot16\\cdot31/6=1240$.",
+          "Therefore $C=(64-1240)/2=-588$, so $|C|=588$."
+        ],
+        "stepsZh": [
+          "把乘积写成 $\\prod_{k=1}^{15}(1+a_kx)$，其中 $a_k=(-1)^kk$。则 $C=\\sum_{i<j}a_ia_j$。",
+          "利用 $2C=(\\sum a_k)^2-\\sum a_k^2$。配对可得 $\\sum a_k=(-1+2)+\\cdots+(-13+14)-15=-8$。",
+          "又有 $\\sum a_k^2=1^2+\\cdots+15^2=15\\cdot16\\cdot31/6=1240$。",
+          "所以 $C=(64-1240)/2=-588$，从而 $|C|=588$。"
+        ]
+      },
+      {
+        "title": "Compare the product at $x$ and $-x$",
+        "titleZh": "比较 $x$ 与 $-x$ 处的乘积",
+        "topics": [{"en":"Even and odd parts","zh":"奇偶部分"},{"en":"Coefficient comparison","zh":"系数比较"}],
+        "steps": [
+          "Let $f(x)$ denote the product. Its first terms are $f(x)=1-8x+Cx^2+\\cdots$.",
+          "Then $f(x)f(-x)=1+(2C-64)x^2+\\cdots$.",
+          "But directly $f(x)f(-x)=\\prod_{k=1}^{15}(1-k^2x^2)$, whose $x^2$ coefficient is $-(1^2+\\cdots+15^2)=-1240$.",
+          "Thus $2C-64=-1240$, giving $C=-588$ and $|C|=588$."
+        ],
+        "stepsZh": [
+          "记该乘积为 $f(x)$，其开头为 $f(x)=1-8x+Cx^2+\\cdots$。",
+          "于是 $f(x)f(-x)=1+(2C-64)x^2+\\cdots$。",
+          "另一方面，直接相乘得 $f(x)f(-x)=\\prod_{k=1}^{15}(1-k^2x^2)$，其 $x^2$ 系数为 $-(1^2+\\cdots+15^2)=-1240$。",
+          "故 $2C-64=-1240$，得到 $C=-588$，所以 $|C|=588$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/7"
+  },
+  "aime-2004i-q8": {
+    "summary": "A regular $n$-pointed star is a closed path through $n$ coplanar vertices, with equal edge lengths and equal vertex angles, turning counterclockwise by less than $180^\\circ$ at every vertex; no three vertices are collinear and every edge crosses another edge away from its endpoints. Count the non-similar regular $1000$-pointed stars.",
+    "summaryZh": "正则 $n$ 角星是经过 $n$ 个共面顶点的闭合折线路径：各边等长、各顶点角相等，每个顶点都以小于 $180^\\circ$ 的角逆时针转向；任意三点不共线，且每条边都在非端点处与另一条边相交。求互不相似的正则 $1000$ 角星数量。",
+    "answer": "199",
+    "answerZh": "199",
+    "methods": [{
+      "title": "Classify stars by their constant step",
+      "titleZh": "按固定步长分类星形",
+      "topics": [{"en":"Euler's totient function","zh":"欧拉函数"},{"en":"Regular polygons","zh":"正多边形"},{"en":"Greatest common divisor","zh":"最大公因数"}],
+      "steps": [
+        "The equal lengths and equal turning angles force the vertices to be equally spaced on a circle. A star is obtained by moving a fixed step $d$ among the $n$ positions.",
+        "The path visits all $n$ vertices exactly when $\\gcd(d,n)=1$. Steps $d=1$ and $d=n-1$ give the ordinary convex polygon, so they are excluded.",
+        "For $n=1000=2^3\\cdot5^3$, there are $\\varphi(1000)=1000(1-1/2)(1-1/5)=400$ coprime steps.",
+        "After removing $1$ and $999$, $398$ steps remain. Steps $d$ and $1000-d$ trace the same star in opposite directions, so they form pairs.",
+        "Hence the number of similarity classes is $398/2=199$."
+      ],
+      "stepsZh": [
+        "等边长与等转角迫使所有顶点等距分布在同一圆上。一个星形可由在 $n$ 个位置中每次跨越固定步长 $d$ 得到。",
+        "路径恰好遍历全部 $n$ 个顶点当且仅当 $\\gcd(d,n)=1$。步长 $d=1$ 与 $d=n-1$ 只得到普通凸多边形，应排除。",
+        "对 $n=1000=2^3\\cdot5^3$，互素步长数为 $\\varphi(1000)=1000(1-1/2)(1-1/5)=400$。",
+        "去掉 $1$ 与 $999$ 后剩 $398$ 个。步长 $d$ 与 $1000-d$ 以相反方向描出同一个星形，因此两两配对。",
+        "所以相似类别数为 $398/2=199$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/8"
+  },
+  "aime-2004i-q9": {
+    "summary": "A $3$-$4$-$5$ triangle and a $6$-by-$7$ rectangle are each cut by one segment into a triangle $U_i$ and a trapezoid $V_i$. The cuts are chosen so that $U_1\\sim U_2$ and $V_1\\sim V_2$. If the minimum possible area of $U_1$ is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "一个 $3$-$4$-$5$ 三角形与一个 $6\\times7$ 矩形分别被一条线段分成三角形 $U_i$ 和梯形 $V_i$，并满足 $U_1\\sim U_2$、$V_1\\sim V_2$。若 $U_1$ 的最小可能面积为最简分数 $m/n$，求 $m+n$。",
+    "answer": "035",
+    "answerZh": "035",
+    "methods": [{
+      "title": "Examine the two rectangle orientations",
+      "titleZh": "考察矩形中的两种方向",
+      "topics": [{"en":"Similarity","zh":"相似"},{"en":"Area ratios","zh":"面积比"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "A segment that cuts a rectangle into one triangle and one trapezoid must start at a rectangle vertex. Since $U_2$ is right, both $U_1$ and the original $3$-$4$-$5$ triangle are similar.",
+        "A similar right triangle can fit at a rectangle corner in two relevant ways: its legs are $(6,9/2)$ or $(7,21/4)$. The other orientations would require a leg longer than the corresponding side.",
+        "In the first case, the parallel bases of $V_2$ are $7$ and $7-9/2=5/2$, giving ratio $5/14$. In the second case they are $6$ and $6-21/4=3/4$, giving ratio $1/8$.",
+        "Trapezoid similarity forces the small cut-parallel side in the original triangle to have the same ratio to the side of length $3$. Therefore $[U_1]=6(5/14)^2=75/98$ or $[U_1]=6(1/8)^2=3/32$.",
+        "The minimum is $3/32$, so $m+n=3+32=35$, recorded as $035$."
+      ],
+      "stepsZh": [
+        "矩形中一条线段若要分出一个三角形和一个梯形，就必须从矩形的一个顶点出发。因为 $U_2$ 是直角三角形，所以 $U_1$ 与原 $3$-$4$-$5$ 三角形都相似。",
+        "在矩形顶角处可行的相似直角三角形有两种：两直角边分别为 $(6,9/2)$ 或 $(7,21/4)$；其他方向会使一条直角边超过矩形边长。",
+        "第一种情况下，$V_2$ 的两底为 $7$ 与 $7-9/2=5/2$，比为 $5/14$；第二种情况下，两底为 $6$ 与 $6-21/4=3/4$，比为 $1/8$。",
+        "由两梯形相似，原三角形中与长度 $3$ 的边平行的截线也具有相同的比例。因此 $[U_1]=6(5/14)^2=75/98$，或 $[U_1]=6(1/8)^2=3/32$。",
+        "最小值为 $3/32$，故 $m+n=3+32=35$，记为 $035$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/9"
+  },
+  "aime-2004i-q10": {
+    "summary": "A radius-$1$ circle is placed uniformly at random inside a $15$-by-$36$ rectangle, subject to remaining completely inside. If the probability that it does not touch one chosen diagonal is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在一个 $15\\times36$ 矩形内均匀随机放置半径为 $1$ 的圆，并要求圆完全位于矩形内部。若该圆不接触指定对角线的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "817",
+    "answerZh": "817",
+    "methods": [
+      {
+        "title": "Measure the center region with coordinates",
+        "titleZh": "用坐标计算圆心区域",
+        "topics": [{"en":"Geometric probability","zh":"几何概率"},{"en":"Distance to a line","zh":"点到直线距离"}],
+        "steps": [
+          "Put the rectangle at $0\\le x\\le36$, $0\\le y\\le15$. The circle center is uniform on $[1,35]\\times[1,14]$, whose area is $34\\cdot13=442$.",
+          "The diagonal from $(0,0)$ to $(36,15)$ has equation $5x-12y=0$. The circle misses it exactly when $|5x-12y|/13>1$.",
+          "On one side, the boundary $5x-12y=13$ cuts from $(5,1)$ to $(35,27/2)$. The favorable part is a right triangle with legs $30$ and $25/2$, so its area is $375/2$.",
+          "A half-turn about the rectangle center gives an equal triangle on the other side. Thus the favorable area is $375$.",
+          "The probability is $375/442$, already reduced, and $m+n=375+442=817$."
+        ],
+        "stepsZh": [
+          "把矩形置于 $0\\le x\\le36$、$0\\le y\\le15$。圆心均匀分布在 $[1,35]\\times[1,14]$ 上，面积为 $34\\cdot13=442$。",
+          "从 $(0,0)$ 到 $(36,15)$ 的对角线方程为 $5x-12y=0$。圆不接触它当且仅当 $|5x-12y|/13>1$。",
+          "在一侧，边界直线 $5x-12y=13$ 从 $(5,1)$ 延伸到 $(35,27/2)$，有利区域是两直角边分别为 $30$ 与 $25/2$ 的直角三角形，面积为 $375/2$。",
+          "绕矩形中心旋转 $180^\\circ$，另一侧有一个全等区域，所以有利总面积为 $375$。",
+          "所求概率为最简分数 $375/442$，故 $m+n=375+442=817$。"
+        ]
+      },
+      {
+        "title": "Use the inradius of two right triangles",
+        "titleZh": "利用两个直角三角形的内切圆半径",
+        "topics": [{"en":"Inradius","zh":"内切圆半径"},{"en":"Similarity","zh":"相似"}],
+        "steps": [
+          "The diagonal divides the rectangle into two congruent $15$-$36$-$39$ right triangles. Their inradius is $(15+36-39)/2=6$.",
+          "Within either triangle, centers more than $1$ from all three sides form an inner similar triangle whose inradius is $5$. Its linear scale is therefore $5/6$.",
+          "Each original triangle has area $270$, so each inner triangle has area $270(5/6)^2=375/2$.",
+          "The two inner triangles have total area $375$ inside the allowable center rectangle of area $442$, again giving $375/442$ and answer $817$."
+        ],
+        "stepsZh": [
+          "对角线把矩形分成两个全等的 $15$-$36$-$39$ 直角三角形，其内切圆半径为 $(15+36-39)/2=6$。",
+          "在任一三角形中，到三边距离都大于 $1$ 的圆心组成一个内侧相似三角形，其内切圆半径为 $5$，线性相似比为 $5/6$。",
+          "原三角形面积为 $270$，故每个内侧三角形面积为 $270(5/6)^2=375/2$。",
+          "两个内侧三角形总面积为 $375$，而允许圆心区域面积为 $442$，所以概率仍为 $375/442$，答案为 $817$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/10"
+  },
+  "aime-2004i-q11": {
+    "summary": "A right circular cone has radius $3$, height $4$, and its original exterior, including the base, is painted. A plane parallel to the base cuts off a smaller cone $C$ and leaves a frustum $F$; the new cut faces are unpainted. The ratio of painted areas $C:F$ equals the volume ratio $C:F$, both equal to $k=m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "一个直圆锥底面半径为 $3$、高为 $4$，原外表面（包括底面）全部涂色。用平行于底面的平面截出小圆锥 $C$，余下为圆台 $F$；新截面没有涂色。已知两部分涂色面积之比 $C:F$ 与体积之比 $C:F$ 相等，均为最简分数 $k=m/n$。求 $m+n$。",
+    "answer": "512",
+    "answerZh": "512",
+    "methods": [{
+      "title": "Equate area and volume scaling ratios",
+      "titleZh": "令面积比与体积比相等",
+      "topics": [{"en":"Cone surface area","zh":"圆锥表面积"},{"en":"Similarity scaling","zh":"相似缩放"}],
+      "steps": [
+        "The cone has slant height $5$. Its painted lateral area is $15\\pi$ and its painted base area is $9\\pi$, for total $24\\pi$.",
+        "Let the small cone have linear scale $t$ relative to the original. Its painted part is only the original lateral surface, of area $15\\pi t^2$; the frustum has painted area $24\\pi-15\\pi t^2$.",
+        "The volume fractions of the small cone and frustum are $t^3$ and $1-t^3$. Equating ratios gives $15t^2/(24-15t^2)=t^3/(1-t^3)$.",
+        "After cross-multiplication the $t^5$ terms cancel, leaving $15t^2=24t^3$, so $t=5/8$.",
+        "Thus $k=t^3/(1-t^3)=125/387$, and $m+n=125+387=512$."
+      ],
+      "stepsZh": [
+        "圆锥母线长为 $5$。涂色侧面积为 $15\\pi$，涂色底面积为 $9\\pi$，总涂色面积为 $24\\pi$。",
+        "设小圆锥与原圆锥的线性相似比为 $t$。小圆锥的涂色部分只有原侧面，面积为 $15\\pi t^2$；圆台涂色面积为 $24\\pi-15\\pi t^2$。",
+        "小圆锥与圆台的体积分数分别为 $t^3$ 与 $1-t^3$。令两种比值相等，得 $15t^2/(24-15t^2)=t^3/(1-t^3)$。",
+        "交叉相乘后 $t^5$ 项消去，得到 $15t^2=24t^3$，所以 $t=5/8$。",
+        "因此 $k=t^3/(1-t^3)=125/387$，故 $m+n=125+387=512$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/11"
+  },
+  "aime-2004i-q12": {
+    "summary": "For $0<x\\le1$ and $0<y\\le1$, retain the ordered pair $(x,y)$ when both $\\lfloor\\log_2(1/x)\\rfloor$ and $\\lfloor\\log_5(1/y)\\rfloor$ are even. If the retained region has area $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "对 $0<x\\le1$、$0<y\\le1$，当 $\\lfloor\\log_2(1/x)\\rfloor$ 与 $\\lfloor\\log_5(1/y)\\rfloor$ 都是偶数时保留有序对 $(x,y)$。若所得区域面积为最简分数 $m/n$，求 $m+n$。",
+    "answer": "014",
+    "answerZh": "014",
+    "methods": [{
+      "title": "Sum the allowed interval lengths",
+      "titleZh": "求允许区间长度之和",
+      "topics": [{"en":"Floor functions","zh":"取整函数"},{"en":"Logarithms","zh":"对数"},{"en":"Geometric series","zh":"等比级数"}],
+      "steps": [
+        "$\\lfloor\\log_2(1/x)\\rfloor=2k$ exactly when $2^{-2k-1}<x\\le2^{-2k}$. The total length of these intervals is $\\sum_{k\\ge0}2^{-2k-1}=2/3$.",
+        "Similarly, the permitted $y$ intervals are $5^{-2k-1}<y\\le5^{-2k}$. Their total length is $\\sum_{k\\ge0}(4/5)25^{-k}=5/6$.",
+        "The conditions on $x$ and $y$ are independent, so the region is the Cartesian product of the two allowed one-dimensional sets.",
+        "Its area is $(2/3)(5/6)=5/9$. Hence $m+n=5+9=14$, recorded as $014$."
+      ],
+      "stepsZh": [
+        "$\\lfloor\\log_2(1/x)\\rfloor=2k$ 当且仅当 $2^{-2k-1}<x\\le2^{-2k}$。这些区间的总长度为 $\\sum_{k\\ge0}2^{-2k-1}=2/3$。",
+        "同理，允许的 $y$ 区间为 $5^{-2k-1}<y\\le5^{-2k}$，总长度为 $\\sum_{k\\ge0}(4/5)25^{-k}=5/6$。",
+        "$x$ 与 $y$ 的条件相互独立，所以所求区域是两个一维允许集合的笛卡尔积。",
+        "面积为 $(2/3)(5/6)=5/9$，故 $m+n=5+9=14$，记为 $014$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/12"
+  },
+  "aime-2004i-q13": {
+    "summary": "The polynomial $P(x)=(1+x+\\cdots+x^{17})^2-x^{17}$ has $34$ complex roots written with arguments $2\\pi\\alpha_k$, where $0<\\alpha_1\\le\\cdots\\le\\alpha_{34}<1$. If the sum of the five smallest $\\alpha_k$ is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "多项式 $P(x)=(1+x+\\cdots+x^{17})^2-x^{17}$ 有 $34$ 个复根，其辐角写为 $2\\pi\\alpha_k$，其中 $0<\\alpha_1\\le\\cdots\\le\\alpha_{34}<1$。若最小的五个 $\\alpha_k$ 之和为最简分数 $m/n$，求 $m+n$。",
+    "answer": "482",
+    "answerZh": "482",
+    "methods": [{
+      "title": "Factor into roots of unity",
+      "titleZh": "分解为单位根",
+      "topics": [{"en":"Roots of unity","zh":"单位根"},{"en":"Polynomial factorization","zh":"多项式因式分解"}],
+      "steps": [
+        "For $x\\ne1$, multiply by $(x-1)^2$ and use $1+x+\\cdots+x^{17}=(x^{18}-1)/(x-1)$.",
+        "Then $(x-1)^2P(x)=(x^{18}-1)^2-x^{17}(x-1)^2=(x^{19}-1)(x^{17}-1)$.",
+        "The roots of $P$ are therefore all nontrivial $17$th and $19$th roots of unity. Their positive normalized arguments are $k/17$ and $k/19$.",
+        "The five smallest are $1/19,1/17,2/19,2/17,3/19$. Their sum is $6/19+3/17=159/323$.",
+        "This fraction is reduced, so $m+n=159+323=482$."
+      ],
+      "stepsZh": [
+        "当 $x\\ne1$ 时，两边乘以 $(x-1)^2$，并利用 $1+x+\\cdots+x^{17}=(x^{18}-1)/(x-1)$。",
+        "于是 $(x-1)^2P(x)=(x^{18}-1)^2-x^{17}(x-1)^2=(x^{19}-1)(x^{17}-1)$。",
+        "因此 $P$ 的根恰为所有非平凡的 $17$ 次与 $19$ 次单位根，其正的归一化辐角为 $k/17$ 与 $k/19$。",
+        "最小五项为 $1/19,1/17,2/19,2/17,3/19$，其和为 $6/19+3/17=159/323$。",
+        "该分数已最简，所以 $m+n=159+323=482$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/13"
+  },
+  "aime-2004i-q14": {
+    "summary": "A $20$-foot taut rope is tied at ground level to a cylindrical tower of radius $8$ and to an animal at height $4$. The animal is horizontally $4$ feet from the nearest point of the tower. If the rope length touching the tower is $(a-\\sqrt b)/c$, where $a,b,c$ are positive integers and $c$ is prime, find $a+b+c$.",
+    "summaryZh": "一根长 $20$ 英尺且绷紧的绳子，一端系在半径为 $8$ 英尺的圆柱塔底部地面处，另一端系在离地 $4$ 英尺的动物身上。动物到塔面最近点的水平距离为 $4$ 英尺。若绳子与塔面接触部分的长度为 $(a-\\sqrt b)/c$，其中 $a,b,c$ 为正整数且 $c$ 为素数，求 $a+b+c$。",
+    "answer": "813",
+    "answerZh": "813",
+    "methods": [{
+      "title": "Unroll the cylinder and compare projections",
+      "titleZh": "展开圆柱面并比较投影",
+      "topics": [{"en":"Cylinder nets","zh":"圆柱展开图"},{"en":"Tangents","zh":"切线"},{"en":"Pythagorean theorem","zh":"勾股定理"}],
+      "steps": [
+        "After the cylindrical wall is unrolled, the taut rope is straight. Its total vertical rise is $4$, so its total horizontal projection is $\\sqrt{20^2-4^2}=8\\sqrt6$. Hence rope length divided by horizontal projection is $20/(8\\sqrt6)=5/(2\\sqrt6)$.",
+        "Viewed from above, the rope leaves the tower tangentially. The endpoint is $8+4=12$ feet from the tower axis, so the free part's horizontal projection is $\\sqrt{12^2-8^2}=4\\sqrt5$.",
+        "The free rope length is therefore $(5/(2\\sqrt6))(4\\sqrt5)=5\\sqrt{30}/3$.",
+        "The part touching the tower has length $20-5\\sqrt{30}/3=(60-\\sqrt{750})/3$.",
+        "Thus $(a,b,c)=(60,750,3)$ and $a+b+c=813$."
+      ],
+      "stepsZh": [
+        "把圆柱侧面展开后，绷紧的绳子成为直线。绳子总竖直高度差为 $4$，故总水平投影长为 $\\sqrt{20^2-4^2}=8\\sqrt6$，绳长与水平投影之比为 $20/(8\\sqrt6)=5/(2\\sqrt6)$。",
+        "从上方看，绳子离开塔面时与圆相切。绳端到塔轴的距离为 $8+4=12$，所以自由部分的水平投影长为 $\\sqrt{12^2-8^2}=4\\sqrt5$。",
+        "因此自由部分绳长为 $(5/(2\\sqrt6))(4\\sqrt5)=5\\sqrt{30}/3$。",
+        "贴在塔面上的绳长为 $20-5\\sqrt{30}/3=(60-\\sqrt{750})/3$。",
+        "所以 $(a,b,c)=(60,750,3)$，从而 $a+b+c=813$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/14"
+  },
+  "aime-2004i-q15": {
+    "summary": "For positive integers define $f(1)=1$; if $10\\mid x$, set $f(x)=x/10$; otherwise set $f(x)=x+1$. Starting with $x_1=x$ and $x_{n+1}=f(x_n)$, let $d(x)$ be the first index for which $x_n=1$. If exactly $m$ positive integers satisfy $d(x)=20$, find the sum of the distinct prime factors of $m$.",
+    "summaryZh": "对正整数定义：$f(1)=1$；若 $10\\mid x$，令 $f(x)=x/10$；否则令 $f(x)=x+1$。从 $x_1=x$ 开始递推 $x_{n+1}=f(x_n)$，并设 $d(x)$ 为首次出现 $x_n=1$ 的下标。若恰有 $m$ 个正整数满足 $d(x)=20$，求 $m$ 的不同素因子之和。",
+    "answer": "511",
+    "answerZh": "511",
+    "methods": [{
+      "title": "Count a backward preimage tree",
+      "titleZh": "统计逆向原像树",
+      "topics": [{"en":"Recursive counting","zh":"递归计数"},{"en":"Tree diagrams","zh":"树形图"},{"en":"Prime factorization","zh":"素因数分解"}],
+      "steps": [
+        "Work backward from $1$. A value $z$ always has predecessor $10z$; it also has predecessor $z-1$ unless $z-1$ is divisible by $10$ or equals $1$. Thus a node has two children except when it is $2$ or ends in digit $1$.",
+        "Starting with column $1$ equal to $\\{1\\}$ and column $2$ equal to $\\{10\\}$, a fully binary tree would have $2^{18}$ nodes in column $20$.",
+        "The node $2$ occurs in column $10$ and has one missing child. That missing branch would have produced $2^{19-10}=2^9$ nodes in column $20$.",
+        "For each $k=12,\\ldots,19$, column $k$ contains $2^{k-12}$ one-child nodes ending in $1$. Each removes $2^{19-k}$ descendants from column $20$, so every column removes $2^7$ and the eight columns remove $8\\cdot2^7$.",
+        "Therefore $m=2^{18}-2^9-8\\cdot2^7=2^9(512-1-2)=2^9\\cdot509$.",
+        "Since $509$ is prime, the distinct prime factors are $2$ and $509$, whose sum is $511$."
+      ],
+      "stepsZh": [
+        "从 $1$ 逆向构造。数值 $z$ 总有前驱 $10z$；除非 $z-1$ 是 $10$ 的倍数或等于 $1$，它还具有前驱 $z-1$。因此除数值 $2$ 或末位为 $1$ 的结点外，每个结点都有两个子结点。",
+        "第 $1$ 列为 $\\{1\\}$、第 $2$ 列为 $\\{10\\}$。若之后完全二叉，则第 $20$ 列应有 $2^{18}$ 个结点。",
+        "数值 $2$ 位于第 $10$ 列，缺少一个分支；该分支原本会在第 $20$ 列产生 $2^{19-10}=2^9$ 个结点。",
+        "对每个 $k=12,\\ldots,19$，第 $k$ 列有 $2^{k-12}$ 个末位为 $1$ 的单子结点。每个结点使第 $20$ 列少 $2^{19-k}$ 个后代，所以每列都少 $2^7$ 个，八列共少 $8\\cdot2^7$ 个。",
+        "因此 $m=2^{18}-2^9-8\\cdot2^7=2^9(512-1-2)=2^9\\cdot509$。",
+        "由于 $509$ 是素数，$m$ 的不同素因子为 $2$ 与 $509$，其和为 $511$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004I/problem/15"
+  }
+}
