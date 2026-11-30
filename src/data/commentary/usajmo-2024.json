@@ -1,0 +1,225 @@
+{
+  "usajmo-2024-q1": {
+    "summary": "A cyclic quadrilateral $ABCD$ has $AB=7$ and $CD=8$. Points $P,Q$ lie on segment $AB$ with $AP=BQ=3$, while points $R,S$ lie on segment $CD$ with $CR=DS=2$. Prove that $PQRS$ is cyclic.",
+    "summaryZh": "圆内接四边形 $ABCD$ 满足 $AB=7,CD=8$。点 $P,Q$ 位于线段 $AB$ 上，且 $AP=BQ=3$；点 $R,S$ 位于线段 $CD$ 上，且 $CR=DS=2$。证明四边形 $PQRS$ 也内接于圆。",
+    "answer": "$P,Q,R,S$ lie on a circle concentric with the circumcircle of $ABCD$.",
+    "answerZh": "$P,Q,R,S$ 位于一个与 $ABCD$ 外接圆同心的圆上。",
+    "methods": [
+      {
+        "title": "Compare distances from the circumcenter",
+        "titleZh": "比较各点到外心的距离",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Chord geometry", "zh": "弦的几何性质"},
+          {"en": "Pythagorean theorem", "zh": "勾股定理"}
+        ],
+        "steps": [
+          "Let $O$ and $\\rho$ be the center and radius of the circumcircle of $ABCD$. Since $AP=BQ=3$ and $AB=7$, the midpoint $M$ of $AB$ is also the midpoint of $PQ$, with $AM=BM=7/2$ and $PM=QM=1/2$.",
+          "The line $OM$ is perpendicular to chord $AB$. Therefore $$OP^2=OM^2+PM^2=(\\rho^2-AM^2)+PM^2=\\rho^2-\\frac{49}{4}+\\frac14=\\rho^2-12.$$ The same computation gives $OQ^2=\\rho^2-12$.",
+          "Similarly, $CR=DS=2$ and $CD=8$. If $N$ is the common midpoint of $CD$ and $RS$, then $CN=DN=4$ and $RN=SN=2$. Hence $$OR^2=ON^2+RN^2=(\\rho^2-16)+4=\\rho^2-12,$$ and likewise $OS^2=\\rho^2-12$.",
+          "Thus $OP=OQ=OR=OS$. These four points lie on the circle centered at $O$ with radius $\\sqrt{\\rho^2-12}$, so $PQRS$ is cyclic."
+        ],
+        "stepsZh": [
+          "设 $O,\\rho$ 分别为四边形 $ABCD$ 外接圆的圆心与半径。由于 $AP=BQ=3$ 且 $AB=7$，$AB$ 的中点 $M$ 同时也是 $PQ$ 的中点，并且 $AM=BM=7/2$、$PM=QM=1/2$。",
+          "圆心到弦中点的连线垂直于弦，因此 $$OP^2=OM^2+PM^2=(\\rho^2-AM^2)+PM^2=\\rho^2-\\frac{49}{4}+\\frac14=\\rho^2-12.$$ 同理 $OQ^2=\\rho^2-12$。",
+          "类似地，$CR=DS=2$ 且 $CD=8$。若 $N$ 为 $CD$ 与 $RS$ 的公共中点，则 $CN=DN=4$、$RN=SN=2$，所以 $$OR^2=ON^2+RN^2=(\\rho^2-16)+4=\\rho^2-12,$$ 且 $OS^2=\\rho^2-12$。",
+          "于是 $OP=OQ=OR=OS$。四点都位于以 $O$ 为圆心、$\\sqrt{\\rho^2-12}$ 为半径的圆上，故 $PQRS$ 为圆内接四边形。"
+        ]
+      },
+      {
+        "title": "Add the same constant to two power products",
+        "titleZh": "在两组点幂乘积上加同一常数",
+        "topics": [
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Secant products", "zh": "割线乘积"},
+          {"en": "Parallel-chord case", "zh": "平行弦情形"}
+        ],
+        "steps": [
+          "First suppose lines $AB$ and $CD$ meet at $T$. Directed lengths allow all orders of the four vertices to be treated uniformly. Put $TA=x$ and $TD=y$ in one representative order, so $TB=x+7$ and $TC=y+8$.",
+          "Because $A,B,C,D$ are concyclic, power of $T$ gives $$x(x+7)=y(y+8).\\tag{1}$$ The selected points have directed distances $TP=x+3$, $TQ=x+4$, $TS=y+2$, and $TR=y+6$.",
+          "Now $$(x+3)(x+4)=x(x+7)+12,$$ while $$(y+2)(y+6)=y(y+8)+12.$$ Equation (1) therefore gives $TP\\cdot TQ=TS\\cdot TR$, which is the converse of the secant-power criterion. Hence $P,Q,R,S$ are concyclic.",
+          "If $AB\\parallel CD$, the original cyclic quadrilateral is an isosceles trapezoid. The equal end cuts make $PQRS$ another isosceles trapezoid with $PQ\\parallel RS$, and every isosceles trapezoid is cyclic."
+        ],
+        "stepsZh": [
+          "先设直线 $AB$ 与 $CD$ 交于 $T$。采用有向线段可统一处理顶点的不同次序。在一种代表性次序下记 $TA=x,TD=y$，则 $TB=x+7,TC=y+8$。",
+          "由于 $A,B,C,D$ 共圆，从点 $T$ 使用点幂得到 $$x(x+7)=y(y+8).\\tag{1}$$ 所取各点到 $T$ 的有向距离分别为 $TP=x+3,TQ=x+4,TS=y+2,TR=y+6$。",
+          "注意 $$(x+3)(x+4)=x(x+7)+12,$$ 且 $$(y+2)(y+6)=y(y+8)+12.$$ 由 (1) 可得 $TP\\cdot TQ=TS\\cdot TR$。利用割线点幂定理的逆命题，四点 $P,Q,R,S$ 共圆。",
+          "若 $AB\\parallel CD$，原圆内接四边形是等腰梯形。两条弦两端截去相等长度后，$PQRS$ 仍为等腰梯形且 $PQ\\parallel RS$；等腰梯形必为圆内接四边形。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2024-notes.pdf"
+  },
+  "usajmo-2024-q2": {
+    "summary": "For positive integers $m,n$, let $S=\\{(x,y):1\\le x\\le2m,\\ 1\\le y\\le2n\\}$ be a rectangular array of lattice points. A happy configuration consists of $mn$ axis-parallel rectangles such that every point of $S$ is a vertex of exactly one rectangle. Prove that the number of happy configurations is odd.",
+    "summaryZh": "对正整数 $m,n$，令 $S=\\{(x,y):1\\le x\\le2m,\\ 1\\le y\\le2n\\}$ 为一个格点阵。若用 $mn$ 个边平行于坐标轴的矩形，使 $S$ 中每个格点恰为其中一个矩形的顶点，则称该配置为快乐配置。证明快乐配置的总数为奇数。",
+    "answer": "The number of happy configurations is odd for every positive pair $(m,n)$.",
+    "answerZh": "对任意正整数 $m,n$，快乐配置的数量均为奇数。",
+    "methods": [
+      {
+        "title": "Pair configurations by swapping two columns",
+        "titleZh": "交换两列并把配置配对",
+        "topics": [
+          {"en": "Involutions", "zh": "对合"},
+          {"en": "Parity", "zh": "奇偶性"},
+          {"en": "Induction", "zh": "归纳法"},
+          {"en": "Perfect matchings", "zh": "完全匹配"}
+        ],
+        "steps": [
+          "Let $F(m,n)$ be the number of happy configurations on a $2m$-by-$2n$ array of points. When $m=1$, each rectangle must use both point-columns, so a configuration is exactly a pairing of the $2n$ points in either column. Hence $$F(1,n)=(2n-1)!!,$$ which is odd.",
+          "For $m\\ge2$, define an involution $\\tau$ by swapping the last two point-columns in every rectangle of a configuration. Configurations not fixed by $\\tau$ occur in disjoint pairs $\\{C,\\tau(C)\\}$ and contribute an even number.",
+          "A fixed configuration cannot contain a rectangle joining exactly one of the last two columns to an earlier column. Such a rectangle would be carried to a distinct rectangle sharing its two earlier-column vertices, contradicting the rule that every lattice point is used exactly once. Thus the final two columns are self-contained.",
+          "Conversely, any independent happy configuration on the first $2m-2$ columns and any happy configuration on the last two columns combine to give a fixed configuration. Therefore the number of fixed points is $$F(m-1,n)F(1,n).$$ Taking parity and using the oddness of $F(1,n)$ gives $$F(m,n)\\equiv F(m-1,n)\\pmod2.$$",
+          "Induction on $m$ reduces every $F(m,n)$ to the odd base value $F(1,n)$. Hence the required number is odd."
+        ],
+        "stepsZh": [
+          "记 $F(m,n)$ 为 $2m$ 列、$2n$ 行格点阵上的快乐配置数。当 $m=1$ 时，每个矩形必须使用仅有的两列，因此一个配置等价于把任一列上的 $2n$ 个点两两配对。故 $$F(1,n)=(2n-1)!!,$$ 为奇数。",
+          "对 $m\\ge2$，定义对合 $\\tau$：把一个配置中最后两列格点整体交换。所有不被 $\\tau$ 固定的配置组成互不相交的二元组 $\\{C,\\tau(C)\\}$，因此对总数的贡献为偶数。",
+          "固定配置中不可能有矩形把最后两列中的恰好一列连接到前面的某列。否则交换后会得到另一个矩形，并与原矩形共用前面那一列上的两个顶点，这与每个格点恰使用一次矛盾。因此最后两列必须自成一个子配置。",
+          "反过来，把前 $2m-2$ 列上的任意快乐配置与最后两列上的任意快乐配置合并，就得到一个固定配置。所以固定点数为 $$F(m-1,n)F(1,n).$$ 取模 $2$ 并利用 $F(1,n)$ 为奇数，得到 $$F(m,n)\\equiv F(m-1,n)\\pmod2.$$",
+          "对 $m$ 归纳，所有 $F(m,n)$ 都与奇数 $F(1,n)$ 同奇偶，因此所求配置数必为奇数。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2024-notes.pdf"
+  },
+  "usajmo-2024-q3": {
+    "summary": "Define positive integers recursively by $a_1=2$ and $$a_{n+1}=a_n^{\\,n+1}-1\\qquad(n\\ge1).$$ Prove that for every odd prime $p$ and every positive integer $k$, at least one term is divisible by $p^k$.",
+    "summaryZh": "定义正整数数列 $a_1=2$，并令 $$a_{n+1}=a_n^{\\,n+1}-1\\qquad(n\\ge1).$$ 证明：对任意奇素数 $p$ 与正整数 $k$，数列中至少有一项能被 $p^k$ 整除。",
+    "answer": "For every odd prime $p$ and $k\\ge1$, a term divisible by $p^k$ always exists.",
+    "answerZh": "对每个奇素数 $p$ 与 $k\\ge1$，总存在一项可被 $p^k$ 整除。",
+    "methods": [
+      {
+        "title": "Combine Fermat, a divisibility jump, and LTE",
+        "titleZh": "结合费马定理、整除跃升与 LTE",
+        "topics": [
+          {"en": "Fermat's little theorem", "zh": "费马小定理"},
+          {"en": "Chinese remainder theorem", "zh": "中国剩余定理"},
+          {"en": "Lifting the exponent", "zh": "指数提升引理"},
+          {"en": "$p$-adic valuation", "zh": "$p$-进赋值"}
+        ],
+        "steps": [
+          "First, if $p-1\\mid n$, then either $p\\mid a_{n-1}$ or $p\\mid a_n$. Indeed, if $p\\nmid a_{n-1}$, Fermat's theorem and the recurrence give $$a_n=a_{n-1}^{n}-1\\equiv0\\pmod p.\\tag{1}$$",
+          "Second, when $n$ is even, $$a_n^{n+1}\\mid a_{n+2}.\\tag{2}$$ To see this, write $a_{n+1}=a_n^{n+1}-1$. Since $n+2$ is even, $X^{n+2}-1$ is divisible by $X+1$; substituting $X=a_{n+1}$ shows that $a_{n+2}=a_{n+1}^{n+2}-1$ is divisible by $a_{n+1}+1=a_n^{n+1}$.",
+          "Choose a sufficiently large positive $n$ by the Chinese remainder theorem so that $$n\\equiv0\\pmod{p-1},\\qquad n\\equiv1\\pmod{p^{k-1}},$$ and $n+1\\ge k$. The first congruence makes $n$ even. By (1), either $p\\mid a_n$ or $p\\mid a_{n-1}$.",
+          "If $p\\mid a_n$, (2) gives $p^{n+1}\\mid a_{n+2}$, hence $p^k\\mid a_{n+2}$.",
+          "Suppose instead that $p\\mid a_{n-1}=a_{n-2}^{n-1}-1$. Then $p\\nmid a_{n-2}$, since otherwise $a_{n-1}\\equiv-1\\pmod p$. Also $n-1\\equiv-1\\pmod{p-1}$; Fermat's theorem turns $a_{n-2}^{n-1}\\equiv1\\pmod p$ into $a_{n-2}^{-1}\\equiv1\\pmod p$, so $a_{n-2}\\equiv1\\pmod p$.",
+          "LTE now applies because $p$ is odd: $$v_p(a_{n-1})=v_p(a_{n-2}^{n-1}-1)=v_p(a_{n-2}-1)+v_p(n-1).$$ The first term is at least $1$, while $p^{k-1}\\mid n-1$, so the second is at least $k-1$. Thus $v_p(a_{n-1})\\ge k$, completing both cases."
+        ],
+        "stepsZh": [
+          "先证：若 $p-1\\mid n$，则 $p\\mid a_{n-1}$ 或 $p\\mid a_n$。事实上，若 $p\\nmid a_{n-1}$，由费马小定理和递推式，$$a_n=a_{n-1}^{n}-1\\equiv0\\pmod p.\\tag{1}$$",
+          "再证：当 $n$ 为偶数时，$$a_n^{n+1}\\mid a_{n+2}.\\tag{2}$$ 记 $a_{n+1}=a_n^{n+1}-1$。由于 $n+2$ 为偶数，$X^{n+2}-1$ 可被 $X+1$ 整除；令 $X=a_{n+1}$，则 $a_{n+2}=a_{n+1}^{n+2}-1$ 可被 $a_{n+1}+1=a_n^{n+1}$ 整除。",
+          "由中国剩余定理选取充分大的正整数 $n$，使 $$n\\equiv0\\pmod{p-1},\\qquad n\\equiv1\\pmod{p^{k-1}},$$ 且 $n+1\\ge k$。第一个同余式还保证 $n$ 为偶数。由 (1)，必有 $p\\mid a_n$ 或 $p\\mid a_{n-1}$。",
+          "若 $p\\mid a_n$，则 (2) 给出 $p^{n+1}\\mid a_{n+2}$，从而 $p^k\\mid a_{n+2}$。",
+          "下面设 $p\\mid a_{n-1}=a_{n-2}^{n-1}-1$。此时 $p\\nmid a_{n-2}$，否则 $a_{n-1}\\equiv-1\\pmod p$。又因 $n-1\\equiv-1\\pmod{p-1}$，费马小定理把 $a_{n-2}^{n-1}\\equiv1\\pmod p$ 化为 $a_{n-2}^{-1}\\equiv1\\pmod p$，故 $a_{n-2}\\equiv1\\pmod p$。",
+          "由于 $p$ 为奇素数，可应用 LTE：$$v_p(a_{n-1})=v_p(a_{n-2}^{n-1}-1)=v_p(a_{n-2}-1)+v_p(n-1).$$ 第一项至少为 $1$，而 $p^{k-1}\\mid n-1$ 使第二项至少为 $k-1$。因此 $v_p(a_{n-1})\\ge k$，两种情形均已完成。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2024-notes.pdf"
+  },
+  "usajmo-2024-q4": {
+    "summary": "For $n\\ge3$, color every cell of an $n\\times n$ grid red or blue. The coloring is called orderly if every permutation of its rows can be followed by a column permutation restoring the original grid, and every permutation of its columns can similarly be followed by a row permutation restoring it. Determine the number of orderly colorings in terms of $n$.",
+    "summaryZh": "设 $n\\ge3$，把 $n\\times n$ 方格的每个格子染成红色或蓝色。若任意行置换后都能再作某个列置换恢复原图，并且任意列置换后都能再作某个行置换恢复原图，则称该染色为有序染色。求有序染色的总数。",
+    "answer": "There are exactly $$2n!+2$$ orderly colorings.",
+    "answerZh": "有序染色恰有 $$2n!+2$$ 种。",
+    "methods": [
+      {
+        "title": "Classify columns by their numbers of red cells",
+        "titleZh": "按每列红格数量分类",
+        "topics": [
+          {"en": "Group actions", "zh": "群作用"},
+          {"en": "Binary matrices", "zh": "二元矩阵"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"},
+          {"en": "Permutation matrices", "zh": "置换矩阵"}
+        ],
+        "steps": [
+          "Fix a column containing $r$ red cells. As the rows are permuted, this column can become any one of the $\\binom nr$ binary column patterns with $r$ red entries. The first orderly condition says every such pattern must already occur among the original $n$ columns, because a following column permutation must restore the original grid. Hence $$\\binom nr\\le n.\\tag{1}$$",
+          "For $n\\ge3$, inequality (1) forces $$r\\in\\{0,1,n-1,n\\}.$$ Indeed, for $2\\le r\\le n-2$ the binomial coefficient is at least $\\binom n2>n$; when $n=3$ there are no such intermediate values.",
+          "If one column has exactly one red cell, all $n$ possible one-red patterns must occur and exhaust the columns. Thus every row and every column has exactly one red cell. Such colorings are precisely the $n!$ permutation matrices.",
+          "If one column has exactly one blue cell, the complementary argument gives another $n!$ colorings, with exactly one blue cell in each row and column.",
+          "The only remaining possibility is that every column is monochromatic. Then all rows are identical, so a row permutation changes nothing. The second orderly condition requires every column permutation itself to preserve the grid; therefore all columns have the same color. This gives the all-red and all-blue grids.",
+          "Each listed coloring is orderly: row permutations of a permutation matrix can be undone by column permutations, and conversely; the same holds for its color complement, while the two constant grids never change. The total is therefore $n!+n!+2=2n!+2$."
+        ],
+        "stepsZh": [
+          "固定一列，并设其中有 $r$ 个红格。任意置换各行后，这一列可以变成任意一种含 $r$ 个红格的二元列向量，共有 $\\binom nr$ 种。第一个有序条件要求这些列向量全部已经出现在原来的 $n$ 列中，因为随后只能通过置换列来恢复原图。因此 $$\\binom nr\\le n.\\tag{1}$$",
+          "对 $n\\ge3$，(1) 迫使 $$r\\in\\{0,1,n-1,n\\}.$$ 因为当 $2\\le r\\le n-2$ 时，二项式系数至少为 $\\binom n2>n$；而 $n=3$ 时没有这种中间取值。",
+          "若某列恰有一个红格，则所有 $n$ 种单红格列向量都必须出现，并恰好占满全部列。因此每行每列恰有一个红格。这类染色正是 $n!$ 个置换矩阵。",
+          "若某列恰有一个蓝格，对颜色取补可得另外 $n!$ 种染色，其中每行每列恰有一个蓝格。",
+          "剩余情形是每一列均为单色。此时所有行完全相同，行置换不产生任何变化。第二个有序条件要求任意列置换本身就保持原图，所以全部列必须同色，得到全红与全蓝两种染色。",
+          "上述染色都确实有序：置换矩阵的行置换可由列置换撤销，反之亦然；其颜色补也相同，而两个常值方格始终不变。故总数为 $n!+n!+2=2n!+2$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2024-notes.pdf"
+  },
+  "usajmo-2024-q5": {
+    "summary": "Find all functions $f:\\mathbb R\\to\\mathbb R$ satisfying $$f(x^2-y)+2y f(x)=f(f(x))+f(y)$$ for every pair of real numbers $x,y$.",
+    "summaryZh": "求所有函数 $f:\\mathbb R\\to\\mathbb R$，使对任意实数 $x,y$ 都有 $$f(x^2-y)+2y f(x)=f(f(x))+f(y).$$",
+    "answer": "Exactly $$f(x)\\equiv0,\\qquad f(x)=x^2,\\qquad f(x)=-x^2.$$",
+    "answerZh": "恰有 $$f(x)\\equiv0,\\qquad f(x)=x^2,\\qquad f(x)=-x^2.$$",
+    "methods": [
+      {
+        "title": "Use symmetry to force a quadratic form",
+        "titleZh": "利用对称性迫使函数为二次型",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Even functions", "zh": "偶函数"},
+          {"en": "Symmetric substitutions", "zh": "对称代换"}
+        ],
+        "steps": [
+          "Write $P(x,y)$ for the given equation. From $P(1,0)$ we get $f(1)=f(f(1))+f(0)$, whereas $P(1,1/2)$ gives $f(1)=f(f(1))$. Hence $f(0)=0$.",
+          "Now $P(0,y)$ yields $f(-y)=f(y)$, so $f$ is even. Also $P(x,0)$ and $P(x,x^2/2)$ give, respectively, $$f(x^2)=f(f(x)),\\qquad x^2f(x)=f(f(x)).$$ Therefore $$f(x^2)=f(f(x))=x^2f(x).\\tag{1}$$",
+          "Use $P(x,y^2)$: $$f(x^2-y^2)+2y^2f(x)=f(f(x))+f(y^2).\\tag{2}$$ Interchanging $x,y$ leaves the right side unchanged, because $f(f(x))=f(x^2)$ and $f(f(y))=f(y^2)$. Evenness also gives $f(x^2-y^2)=f(y^2-x^2)$.",
+          "Subtracting the interchanged equations gives $$y^2f(x)=x^2f(y)$$ for all reals $x,y$. Set $y=1$ and write $c=f(1)$; then $$f(x)=cx^2\\qquad\\text{for every }x.$$",
+          "Substitute this form into the original equation. Its left side becomes $c(x^2-y)^2+2c yx^2=cx^4+cy^2$, while the right side is $c^3x^4+cy^2$. Thus $c=c^3$, so $c\\in\\{-1,0,1\\}$.",
+          "Direct substitution verifies all three functions $-x^2,0,x^2$. Hence the list is complete."
+        ],
+        "stepsZh": [
+          "记题设等式为 $P(x,y)$。由 $P(1,0)$ 得 $f(1)=f(f(1))+f(0)$，而 $P(1,1/2)$ 给出 $f(1)=f(f(1))$，故 $f(0)=0$。",
+          "于是 $P(0,y)$ 给出 $f(-y)=f(y)$，所以 $f$ 为偶函数。再由 $P(x,0)$ 与 $P(x,x^2/2)$ 分别得到 $$f(x^2)=f(f(x)),\\qquad x^2f(x)=f(f(x)).$$ 因此 $$f(x^2)=f(f(x))=x^2f(x).\\tag{1}$$",
+          "在 $P(x,y^2)$ 中有 $$f(x^2-y^2)+2y^2f(x)=f(f(x))+f(y^2).\\tag{2}$$ 交换 $x,y$ 后，利用 $f(f(x))=f(x^2)$ 与 $f(f(y))=f(y^2)$，右端不变；偶性又给出 $f(x^2-y^2)=f(y^2-x^2)$。",
+          "两式相减得到对所有实数 $x,y$ 都有 $$y^2f(x)=x^2f(y).$$ 令 $y=1$，并记 $c=f(1)$，便有 $$f(x)=cx^2\\qquad\\text{对所有 }x.$$",
+          "把该形式代回原方程。左端为 $c(x^2-y)^2+2c yx^2=cx^4+cy^2$，右端为 $c^3x^4+cy^2$。故 $c=c^3$，即 $c\\in\\{-1,0,1\\}$。",
+          "直接代入可验证 $-x^2,0,x^2$ 三个函数都满足方程，因此解已全部找出。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2024-notes.pdf"
+  },
+  "usajmo-2024-q6": {
+    "summary": "Inside an acute triangle $ABC$, choose $D$ so that $\\angle DAC=\\angle ACB$ and $\\angle BDC=90^\\circ+\\angle BAC$. Choose $E$ on ray $BD$ with $AE=EC$, and let $M$ be the midpoint of $BC$. Prove that line $AB$ is tangent to the circumcircle of $BEM$.",
+    "summaryZh": "在锐角三角形 $ABC$ 内取点 $D$，使 $\\angle DAC=\\angle ACB$ 且 $\\angle BDC=90^\\circ+\\angle BAC$。在射线 $BD$ 上取点 $E$，使 $AE=EC$；令 $M$ 为 $BC$ 的中点。证明直线 $AB$ 与三角形 $BEM$ 的外接圆相切。",
+    "answer": "$AB$ is tangent to the circumcircle of $BEM$ at $B$.",
+    "answerZh": "$AB$ 在点 $B$ 处与三角形 $BEM$ 的外接圆相切。",
+    "methods": [
+      {
+        "title": "Complete an isosceles trapezoid and reflect a point",
+        "titleZh": "补成等腰梯形并作点反射",
+        "topics": [
+          {"en": "Isosceles trapezoids", "zh": "等腰梯形"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Homothety", "zh": "位似"},
+          {"en": "Tangent-chord theorem", "zh": "切线弦定理"}
+        ],
+        "steps": [
+          "Complete $A,B,Q,C$ to an isosceles trapezoid with $AC\\parallel BQ$. Its symmetry gives $\\angle QAC=\\angle ACB$, so the hypothesis $\\angle DAC=\\angle ACB$ places $A,D,Q$ on one line.",
+          "Reflect $B$ across $E$ to a point $F$; hence $B,E,F$ are collinear and $E$ is the midpoint of $BF$. Since $M$ is the midpoint of $BC$, the midpoint theorem gives $EM\\parallel FC$.",
+          "We also have $QF\\perp AC$. Indeed, $AE=EC$ puts $E$ on the perpendicular bisector of $AC$. The midpoint of $BQ$ lies on the same symmetry axis of the isosceles trapezoid. Under the homothety centered at $B$ with factor $2$, these two points map to $F$ and $Q$, so their joining line maps to $QF$ and remains perpendicular to $AC$.",
+          "We claim that $D,Q,C,F$ are cyclic. Using directed angles, the condition at $D$ gives $$\\angle FDC=180^\\circ-\\angle BDC=90^\\circ-\\angle BAC.$$ The base angles of the isosceles trapezoid satisfy $\\angle QCA=\\angle BAC$, and $QF\\perp AC$, so $$\\angle FQC=90^\\circ-\\angle QCA=90^\\circ-\\angle BAC.$$ Thus $\\angle FDC=\\angle FQC$, proving the claim.",
+          "Now chase angles: $$\\angle BEM=\\angle BFC=\\angle DFC=\\angle DQC=\\angle AQC.$$ The first equality uses $EM\\parallel FC$; the next uses the collinearity of $B,D,E,F$; the cyclic quadrilateral gives the third relevant equality; and $A,D,Q$ are collinear.",
+          "By symmetry of the isosceles trapezoid, $\\angle AQC=\\angle ABC=\\angle ABM$. Hence $$\\angle BEM=\\angle ABM.$$ By the converse tangent-chord theorem, line $AB$ is tangent at $B$ to the circumcircle of $BEM$."
+        ],
+        "stepsZh": [
+          "补点 $Q$，使 $A,B,Q,C$ 构成以 $AC\\parallel BQ$ 为底边的等腰梯形。由其对称性，$\\angle QAC=\\angle ACB$；再结合 $\\angle DAC=\\angle ACB$，得到 $A,D,Q$ 三点共线。",
+          "把点 $B$ 关于 $E$ 反射到点 $F$，于是 $B,E,F$ 共线，且 $E$ 是 $BF$ 的中点。又因为 $M$ 是 $BC$ 的中点，由中位线定理可得 $EM\\parallel FC$。",
+          "还有 $QF\\perp AC$。事实上，$AE=EC$ 说明 $E$ 位于 $AC$ 的垂直平分线上；等腰梯形的对称轴也经过 $BQ$ 的中点。以 $B$ 为中心、比例为 $2$ 的位似分别把这两个点映到 $F,Q$，所以它们的连线映成 $QF$，仍垂直于 $AC$。",
+          "下面证明 $D,Q,C,F$ 共圆。用有向角，点 $D$ 处的条件给出 $$\\angle FDC=180^\\circ-\\angle BDC=90^\\circ-\\angle BAC.$$ 等腰梯形的底角满足 $\\angle QCA=\\angle BAC$，又因 $QF\\perp AC$，$$\\angle FQC=90^\\circ-\\angle QCA=90^\\circ-\\angle BAC.$$ 因此 $\\angle FDC=\\angle FQC$，四点共圆。",
+          "现在追角：$$\\angle BEM=\\angle BFC=\\angle DFC=\\angle DQC=\\angle AQC.$$ 第一处利用 $EM\\parallel FC$；随后利用 $B,D,E,F$ 共线；圆内接四边形给出相应圆周角相等；最后利用 $A,D,Q$ 共线。",
+          "由等腰梯形的对称性，$\\angle AQC=\\angle ABC=\\angle ABM$。所以 $$\\angle BEM=\\angle ABM.$$ 根据切线弦定理的逆命题，直线 $AB$ 在 $B$ 点与 $BEM$ 的外接圆相切。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2024-notes.pdf"
+  }
+}
