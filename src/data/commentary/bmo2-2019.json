@@ -1,0 +1,161 @@
+{
+  "bmo2-2019-q1": {
+    "summary": "In a non-degenerate triangle $ABC$, let $L$ be the line through $B$ perpendicular to $AB$. The altitude from $A$ to $BC$ meets $L$ at $D$, and the perpendicular bisector of $BC$ meets $L$ at $P$. If $E$ is the perpendicular projection of $D$ onto $AC$, prove that $\\triangle BPE$ is isosceles.",
+    "summaryZh": "在非退化三角形 $ABC$ 中，过 $B$ 作 $AB$ 的垂线 $L$。从 $A$ 向 $BC$ 作垂线并与 $L$ 交于 $D$；$BC$ 的垂直平分线与 $L$ 交于 $P$。设 $E$ 是 $D$ 在 $AC$ 上的垂足，证明 $\\triangle BPE$ 为等腰三角形。",
+    "answer": "$PB=PE$; in fact, $P$ is the circumcentre of $\\triangle BCE$.",
+    "answerZh": "$PB=PE$；事实上，$P$ 是 $\\triangle BCE$ 的外心。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2019.pdf#page=2",
+    "methods": [
+      {
+        "title": "Identify a hidden circumcentre",
+        "titleZh": "识别隐藏的外心",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Tangent-chord theorem", "zh": "切线弦定理"},
+          {"en": "Circumcentres", "zh": "外心"}
+        ],
+        "steps": [
+          "Because $BD\\perp AB$ and $DE\\perp AC$ with $E\\in AC$, we have $\\angle ABD=\\angle AED=90^\\circ$. Hence $A,B,D,E$ lie on the circle with diameter $AD$.",
+          "Angles subtending the same chord $AE$ give $\\angle ABE=\\angle ADE$. Also $AD\\perp BC$ and $DE\\perp AC$, so rotating both lines by $90^\\circ$ shows $\\angle ADE=\\angle BCA=\\angle BCE$. Directed angles make this statement valid even when some of the constructed points lie on extensions of the sides.",
+          "Thus $\\angle ABE=\\angle BCE$. By the converse of the tangent-chord theorem, $AB$ is tangent at $B$ to the circumcircle of $BCE$.",
+          "Let $O$ be the centre of that circle. Since the radius at a point of tangency is perpendicular to the tangent, $OB\\perp AB$, so $O$ lies on $L$. Since $OB=OC$, the point $O$ also lies on the perpendicular bisector of $BC$.",
+          "The two defining lines of $P$ meet at only one point, so $O=P$. Therefore $PB=PE$ as radii of the same circle, and $\\triangle BPE$ is isosceles."
+        ],
+        "stepsZh": [
+          "因为 $BD\\perp AB$，且 $E\\in AC$、$DE\\perp AC$，所以 $\\angle ABD=\\angle AED=90^\\circ$。因此 $A,B,D,E$ 共圆，其外接圆以 $AD$ 为直径。",
+          "同弦 $AE$ 所对的圆周角相等，故 $\\angle ABE=\\angle ADE$。又因 $AD\\perp BC$、$DE\\perp AC$，把两条边同时旋转 $90^\\circ$ 可得 $\\angle ADE=\\angle BCA=\\angle BCE$。使用有向角时，即使某些构造点落在边的延长线上，该等式仍然成立。",
+          "于是 $\\angle ABE=\\angle BCE$。由切线弦定理的逆定理，$AB$ 是三点 $B,C,E$ 所在圆在 $B$ 点的切线。",
+          "设该圆圆心为 $O$。切点处半径垂直于切线，所以 $OB\\perp AB$，即 $O$ 在直线 $L$ 上；又因 $OB=OC$，所以 $O$ 也在 $BC$ 的垂直平分线上。",
+          "$P$ 正是上述两条直线的唯一交点，因此 $O=P$。于是 $PB$ 与 $PE$ 都是同一圆的半径，故 $PB=PE$，$\\triangle BPE$ 为等腰三角形。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2019-q2": {
+    "summary": "Place $n^2$ pieces on an $n^2\\times n^2$ square board so that initially there is exactly one piece in every row and every column. Each piece must then move to a new square whose centre is Euclidean distance $n$ from its old centre, and the final placement must again have one piece in every row and every column. Determine all positive integers $n$ for which this is possible.",
+    "summaryZh": "在 $n^2\\times n^2$ 的方格棋盘上放置 $n^2$ 枚棋子，使初始时每行、每列恰有一枚棋子。随后每枚棋子都移动到另一个方格，且新旧方格中心的欧氏距离为 $n$；移动后仍要求每行、每列恰有一枚棋子。求所有可行的正整数 $n$。",
+    "answer": "Exactly the positive even integers $n$.",
+    "answerZh": "恰为所有正偶数 $n$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2019.pdf#page=2",
+    "methods": [
+      {
+        "title": "An explicit row permutation and a parity obstruction",
+        "titleZh": "显式行置换与奇偶染色障碍",
+        "topics": [
+          {"en": "Constructive combinatorics", "zh": "构造组合"},
+          {"en": "Checkerboard colouring", "zh": "棋盘染色"},
+          {"en": "Permutations and parity", "zh": "置换与奇偶性"}
+        ],
+        "steps": [
+          "First suppose $n$ is even and put $N=n^2$. Since $2n\\mid N$, split the $N$ row indices into consecutive blocks of length $2n$. Define a permutation $\\sigma$ of the rows by swapping the first and second halves of every block: $\\sigma(r)=r+n$ in a block's first $n$ rows and $\\sigma(r)=r-n$ in its last $n$ rows.",
+          "Initially put one piece at $(r,r)$ for every $1\\le r\\le N$. Move it vertically to $(\\sigma(r),r)$. Every move has length $|\\sigma(r)-r|=n$. The columns remain all distinct, and the rows are all distinct because $\\sigma$ is a permutation. Hence every even $n$ works.",
+          "Now suppose $n$ is odd, so $N=n^2$ is odd. Colour square $(r,c)$ black when $r$ and $c$ have the same parity and white otherwise. Any placement with one piece in each row and column corresponds to a permutation $c=\\pi(r)$.",
+          "In such a placement the number of white pieces is even. Indeed, the number of odd rows matched to even columns equals the number of even rows matched to odd columns: both measure the surplus needed to match the same numbers of odd row and odd column labels. The white pieces are precisely these two equally large groups. Since there are $N$ pieces and $N$ is odd, every valid placement therefore has an odd number of pieces on black squares.",
+          "If a piece moves by the integer displacement $(a,b)$, then $a^2+b^2=n^2$ is odd. Exactly one of $a,b$ is odd, so the move changes the parity of $r+c$ and hence changes the square's colour.",
+          "All $N$ pieces change colour. An odd initial number of black pieces would therefore become $N$ minus an odd number, which is even. But the final one-per-row-and-column placement must again have an odd number on black squares. This contradiction rules out every odd $n$, completing the classification."
+        ],
+        "stepsZh": [
+          "先设 $n$ 为偶数，并令 $N=n^2$。因为 $2n\\mid N$，可把 $N$ 个行号分成若干个连续的、长度为 $2n$ 的区块。在每个区块内交换前后两半：前 $n$ 行定义 $\\sigma(r)=r+n$，后 $n$ 行定义 $\\sigma(r)=r-n$。这样得到行号的一个置换 $\\sigma$。",
+          "初始时在每个 $(r,r)$ 处放一枚棋子，其中 $1\\le r\\le N$。把该棋子竖直移动到 $(\\sigma(r),r)$。每次移动距离都是 $|\\sigma(r)-r|=n$；列号仍两两不同，而因 $\\sigma$ 是置换，行号也两两不同。因此每个偶数 $n$ 都可行。",
+          "再设 $n$ 为奇数，则 $N=n^2$ 也是奇数。若方格 $(r,c)$ 的行列编号同奇偶，就把它染成黑色，否则染成白色。每行、每列各有一枚棋子的摆放可表示为置换 $c=\\pi(r)$。",
+          "在任意这样的摆放中，白格上的棋子数必为偶数。事实上，‘奇行配偶列’的数目等于‘偶行配奇列’的数目，因为奇数行号与奇数列号的总数相同；白格上的棋子恰好由这两个等量的部分组成。棋子总数 $N$ 为奇数，所以黑格上的棋子数必为奇数。",
+          "若一枚棋子的整数位移为 $(a,b)$，则 $a^2+b^2=n^2$ 为奇数。因此 $a,b$ 中恰有一个是奇数，移动必改变 $r+c$ 的奇偶性，也就必定改变所在方格的颜色。",
+          "全部 $N$ 枚棋子都会换色。初始黑格棋子数为奇数，移动后的黑格棋子数便是‘奇数 $N$ 减去一个奇数’，从而为偶数；但最终摆放仍是每行、每列各一枚，黑格棋子数又必须是奇数，矛盾。因此所有奇数 $n$ 都不可行。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2019-q3": {
+    "summary": "Let $p$ be an odd prime. Count the non-empty subsets of $\\{1,2,\\ldots,p-1\\}$ whose element sum is divisible by $p$.",
+    "summaryZh": "设 $p$ 为奇素数。求集合 $\\{1,2,\\ldots,p-1\\}$ 的所有非空子集中，元素和能被 $p$ 整除的子集个数。",
+    "answer": "$\\displaystyle \\frac{2^{p-1}-1}{p}$.",
+    "answerZh": "$\\displaystyle \\frac{2^{p-1}-1}{p}$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2019.pdf#page=2",
+    "methods": [
+      {
+        "title": "Translation orbits in $\\mathbb Z_p$",
+        "titleZh": "$\\mathbb Z_p$ 中的平移轨道",
+        "topics": [
+          {"en": "Group actions", "zh": "群作用"},
+          {"en": "Modular subset sums", "zh": "模意义下的子集和"},
+          {"en": "Orbit counting", "zh": "轨道计数"}
+        ],
+        "steps": [
+          "Work first with the complete residue set $U=\\mathbb Z_p=\\{0,1,\\ldots,p-1\\}$. For $t\\in\\mathbb Z_p$, translate a subset $A$ to $A+t=\\{a+t:a\\in A\\}$, with all entries reduced modulo $p$.",
+          "Apart from $\\varnothing$ and $U$, every translation orbit has exactly $p$ members. Indeed, if $A+t=A$ for some nonzero $t$, then repeatedly adding $t$ moves any one element through every residue because $p$ is prime; hence a non-empty invariant $A$ would have to equal $U$.",
+          "Suppose an orbit consists of $k$-element subsets, where $1\\le k\\le p-1$. Translation by $t$ changes the element sum by $kt$ modulo $p$. Since $k$ is invertible modulo $p$, the $p$ subsets in the orbit have all $p$ possible sum residues exactly once. Thus every nontrivial orbit contributes exactly one zero-sum subset.",
+          "There are $(2^p-2)/p$ nontrivial orbits, and both fixed subsets $\\varnothing,U$ have sum divisible by $p$. Hence the number of zero-sum subsets of $U$ is $(2^p-2)/p+2$.",
+          "Adding or removing $0$ does not change a subset sum. Therefore the zero-sum subsets of $U$ occur in pairs $B$ and $B\\cup\\{0\\}$, where $B\\subseteq\\{1,\\ldots,p-1\\}$. The number of zero-sum subsets $B$ is half the preceding total, namely $(2^{p-1}-1)/p+1$.",
+          "This count includes the empty subset. Removing it leaves $\\frac{2^{p-1}-1}{p}$ non-empty subsets, as required."
+        ],
+        "stepsZh": [
+          "先在完整剩余系 $U=\\mathbb Z_p=\\{0,1,\\ldots,p-1\\}$ 上计数。对 $t\\in\\mathbb Z_p$，把子集 $A$ 平移为 $A+t=\\{a+t:a\\in A\\}$，其中所有元素都按模 $p$ 化简。",
+          "除 $\\varnothing$ 与 $U$ 外，每个平移轨道都恰含 $p$ 个子集。若对某个非零 $t$ 有 $A+t=A$，从 $A$ 中任一元素开始不断加 $t$；因 $p$ 为素数，这会遍历全部剩余类。因此非空且平移不变的 $A$ 只能是 $U$。",
+          "设一个轨道中的子集都有 $k$ 个元素，其中 $1\\le k\\le p-1$。平移 $t$ 会使元素和在模 $p$ 意义下增加 $kt$。因 $k$ 在模 $p$ 下可逆，当 $t$ 遍历所有剩余类时，轨道中 $p$ 个子集的和也恰好遍历全部 $p$ 个剩余类。因此每个非平凡轨道恰贡献一个零和子集。",
+          "非平凡轨道共有 $(2^p-2)/p$ 个；两个不动子集 $\\varnothing,U$ 的元素和也都能被 $p$ 整除。因此 $U$ 的零和子集总数为 $(2^p-2)/p+2$。",
+          "添加或删去元素 $0$ 不会改变子集和。因此 $U$ 的零和子集可两两配对为 $B$ 与 $B\\cup\\{0\\}$，其中 $B\\subseteq\\{1,\\ldots,p-1\\}$。所以非零剩余类集合的零和子集数是前述总数的一半，即 $(2^{p-1}-1)/p+1$。",
+          "其中还包含空集。删去空集后，所求非空子集数为 $\\frac{2^{p-1}-1}{p}$。"
+        ]
+      },
+      {
+        "title": "Roots-of-unity filter",
+        "titleZh": "单位根筛法",
+        "topics": [
+          {"en": "Roots of unity", "zh": "单位根"},
+          {"en": "Generating functions", "zh": "生成函数"},
+          {"en": "Cyclotomic products", "zh": "分圆乘积"}
+        ],
+        "steps": [
+          "Let $\\omega=e^{2\\pi i/p}$. The indicator that an integer $s$ is divisible by $p$ is $\\frac1p\\sum_{j=0}^{p-1}\\omega^{js}$.",
+          "Summing this indicator over every subset of $\\{1,\\ldots,p-1\\}$ gives the number $T$ of zero-sum subsets: $T=\\frac1p\\sum_{j=0}^{p-1}\\prod_{a=1}^{p-1}(1+\\omega^{ja})$.",
+          "The term $j=0$ is $2^{p-1}$. If $j\\ne0$, multiplication by $j$ permutes the nonzero residues, so the product equals $\\prod_{a=1}^{p-1}(1+\\omega^a)$.",
+          "From $\\prod_{a=1}^{p-1}(x-\\omega^a)=(x^p-1)/(x-1)$ and oddness of $p$, substituting $x=-1$ yields $\\prod_{a=1}^{p-1}(1+\\omega^a)=1$.",
+          "Consequently $T=\\frac{2^{p-1}+p-1}{p}=\\frac{2^{p-1}-1}{p}+1$. After excluding the empty subset, the answer is $\\frac{2^{p-1}-1}{p}$."
+        ],
+        "stepsZh": [
+          "令 $\\omega=e^{2\\pi i/p}$。整数 $s$ 能被 $p$ 整除的示性函数为 $\\frac1p\\sum_{j=0}^{p-1}\\omega^{js}$。",
+          "对 $\\{1,\\ldots,p-1\\}$ 的全部子集求和，可得零和子集总数 $T=\\frac1p\\sum_{j=0}^{p-1}\\prod_{a=1}^{p-1}(1+\\omega^{ja})$。",
+          "$j=0$ 对应的项为 $2^{p-1}$。当 $j\\ne0$ 时，乘以 $j$ 会置换所有非零剩余类，因此乘积等于 $\\prod_{a=1}^{p-1}(1+\\omega^a)$。",
+          "由 $\\prod_{a=1}^{p-1}(x-\\omega^a)=(x^p-1)/(x-1)$，并利用 $p$ 为奇数，在 $x=-1$ 处代入可得 $\\prod_{a=1}^{p-1}(1+\\omega^a)=1$。",
+          "所以 $T=\\frac{2^{p-1}+p-1}{p}=\\frac{2^{p-1}-1}{p}+1$。再删去空集，答案即为 $\\frac{2^{p-1}-1}{p}$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2019-q4": {
+    "summary": "Determine every non-decreasing function $f:(0,\\infty)\\to(0,\\infty)$ satisfying $f(x^4)+f(x^2)+f(x)+f(1)=x^4+x^2+x+1$ for every $x>0$.",
+    "summaryZh": "求所有非减函数 $f:(0,\\infty)\\to(0,\\infty)$，使得对每个 $x>0$ 都有 $f(x^4)+f(x^2)+f(x)+f(1)=x^4+x^2+x+1$。",
+    "answer": "The unique solution is $f(x)=x$ for all $x>0$.",
+    "answerZh": "唯一解为对所有 $x>0$，$f(x)=x$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2019.pdf#page=2",
+    "methods": [
+      {
+        "title": "An invariant error term and one-sided signs",
+        "titleZh": "误差项不变量与单侧符号",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Monotone functions", "zh": "单调函数"},
+          {"en": "Iteration and limits", "zh": "迭代与极限"}
+        ],
+        "steps": [
+          "Set $x=1$. The equation gives $4f(1)=4$, so $f(1)=1$.",
+          "Define the error $g(x)=f(x)-x$. The original equation becomes $g(x)+g(x^2)+g(x^4)=0$. Replacing $x$ by $x^2$ and subtracting the two equations gives $g(x^8)=g(x)$.",
+          "The same identity applied to eighth roots shows $g(x^{1/8^m})=g(x)$ for every positive integer $m$.",
+          "Fix $x>1$ and put $y_m=x^{1/8^m}$. Then $y_m>1$ and $y_m\\to1$. Monotonicity gives $f(y_m)\\ge f(1)=1$, while invariance gives $f(y_m)=y_m+g(x)$. Passing to the limit yields $g(x)\\ge0$.",
+          "If $0<x<1$, the same roots satisfy $y_m<1$ and $y_m\\to1$. Now monotonicity gives $f(y_m)\\le1$, hence $y_m+g(x)\\le1$; the limit yields $g(x)\\le0$.",
+          "For $x>1$, all three numbers $x,x^2,x^4$ exceed $1$, so the three terms in $g(x)+g(x^2)+g(x^4)=0$ are nonnegative. They must all be zero. For $0<x<1$, all three are nonpositive and again must all be zero. Together with $g(1)=0$, this proves $g\\equiv0$, hence $f(x)=x$.",
+          "Finally, $f(x)=x$ is positive and increasing and satisfies the displayed equation, so it is indeed the unique solution."
+        ],
+        "stepsZh": [
+          "令 $x=1$，原式给出 $4f(1)=4$，所以 $f(1)=1$。",
+          "定义误差函数 $g(x)=f(x)-x$。原方程化为 $g(x)+g(x^2)+g(x^4)=0$。把 $x$ 换成 $x^2$，再与原式相减，得到 $g(x^8)=g(x)$。",
+          "把同一恒等式用于八次方根，可知对每个正整数 $m$，都有 $g(x^{1/8^m})=g(x)$。",
+          "固定 $x>1$，令 $y_m=x^{1/8^m}$。则 $y_m>1$ 且 $y_m\\to1$。由非减性，$f(y_m)\\ge f(1)=1$；由不变量，$f(y_m)=y_m+g(x)$。令 $m\\to\\infty$，得到 $g(x)\\ge0$。",
+          "若 $0<x<1$，同样的八次方根满足 $y_m<1$ 且趋于 $1$。此时非减性给出 $f(y_m)\\le1$，所以 $y_m+g(x)\\le1$；取极限得到 $g(x)\\le0$。",
+          "当 $x>1$ 时，$x,x^2,x^4$ 都大于 $1$，故 $g(x)+g(x^2)+g(x^4)=0$ 中三项均非负，只能全部为零。当 $0<x<1$ 时三项均非正，也只能全部为零。再结合 $g(1)=0$，得到 $g\\equiv0$，即 $f(x)=x$。",
+          "最后，$f(x)=x$ 的确为取正值的增函数，并满足题设等式，所以它就是唯一解。"
+        ]
+      }
+    ]
+  }
+}
