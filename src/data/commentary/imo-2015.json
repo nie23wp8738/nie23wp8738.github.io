@@ -1,0 +1,233 @@
+{
+  "imo-2015-q1": {
+    "summary": "A finite set $S$ of points in the plane is called balanced when every pair of distinct points $A,B\\in S$ has a witness $C\\in S$ with $AC=BC$. It is called centre-free when no point $P\\in S$ is equidistant from three distinct members of $S$. (a) Construct a balanced set of $n$ points for every integer $n\\ge3$. (b) Determine the integers $n\\ge3$ for which a balanced centre-free set of $n$ points exists.",
+    "summaryZh": "若平面有限点集 $S$ 中任意两个不同点 $A,B$ 都能在 $S$ 中找到一点 $C$，使 $AC=BC$，则称 $S$ 为平衡点集。若不存在点 $P\\in S$ 与 $S$ 中三个不同点等距，则称 $S$ 无中心。(a) 对每个整数 $n\\ge3$ 构造一个含 $n$ 点的平衡点集；(b) 求所有能构造含 $n$ 点的平衡无中心点集的整数 $n\\ge3$。",
+    "answer": "(a) Such a balanced set exists for every $n\\ge3$. (b) A balanced centre-free set exists exactly when $n$ is odd.",
+    "answerZh": "(a) 每个 $n\\ge3$ 都可构造；(b) 当且仅当 $n$ 为奇数时可构造平衡无中心点集。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2015/2015_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Points on a circle and a witness double count",
+        "titleZh": "圆周构造与见证点双计数",
+        "topics": [
+          { "en": "Combinatorial geometry", "zh": "组合几何" },
+          { "en": "Double counting", "zh": "双计数" },
+          { "en": "Regular polygons", "zh": "正多边形" }
+        ],
+        "steps": [
+          "For part (a), put a point $O$ at the centre of a circle. We shall choose the other $n-1$ points on the circle. Any pair of circle points is witnessed by $O$, so it only remains to ensure that each circle point $A$ has another circle point $C$ with $OC=AC$.",
+          "A chord has the same length as the radius precisely when it subtends a central angle of $60^\\circ$. If $n-1$ is even, arrange the circle points in disjoint pairs separated by $60^\\circ$. If $n-1$ is odd, use one triple at angles $\\theta,\\theta+60^\\circ,\\theta+120^\\circ$ and pair all remaining points in the same way. The pairs may be rotated slightly and independently to avoid coincidences.",
+          "Every circle point now has a partner at angular distance $60^\\circ$, which witnesses its pair with $O$. Together with the centre witnessing every pair of circle points, this proves the construction for every $n\\ge3$.",
+          "For part (b), suppose first that $n$ is odd. Take the vertices of a regular $n$-gon. For vertices with indices $i,j$ modulo $n$, the congruence $2k\\equiv i+j\\pmod n$ has a solution because $2$ is invertible modulo odd $n$. The vertex $k$ is the midpoint of one of the two arcs and is therefore equidistant from vertices $i,j$. Hence the set is balanced.",
+          "Any three distinct vertices of the regular polygon are non-collinear and have the circle centre as their unique common equidistant point. That centre is not a vertex, so no member of the set is equidistant from three other vertices. Thus the construction is centre-free.",
+          "Conversely, fix a point $P$ in a centre-free set of $n$ points. Among the other $n-1$ points, at most two can occur at any one distance from $P$; otherwise $P$ would be equidistant from three of them. Hence $P$ can witness at most $\\lfloor(n-1)/2\\rfloor$ unordered pairs.",
+          "Every one of the $\\binom n2$ pairs needs at least one witness. Counting witness-pair incidences gives $$\\binom n2\\le n\\left\\lfloor\\frac{n-1}{2}\\right\\rfloor.$$ If $n$ were even, the right side would be $n(n-2)/2<n(n-1)/2$, impossible. Therefore $n$ must be odd, completing the classification."
+        ],
+        "stepsZh": [
+          "对 (a)，先取圆心 $O$，再在一个以 $O$ 为圆心的圆上选取其余 $n-1$ 个点。任意两个圆周点都由 $O$ 作为等距见证点；因此只需保证每个圆周点 $A$ 都有另一个圆周点 $C$ 满足 $OC=AC$。",
+          "弦长等于半径当且仅当它所对的圆心角为 $60^\\circ$。若 $n-1$ 为偶数，把圆周点分成若干对，每对相隔 $60^\\circ$；若 $n-1$ 为奇数，先放置角位置为 $\\theta,\\theta+60^\\circ,\\theta+120^\\circ$ 的三个点，再把其余点两两配成相隔 $60^\\circ$ 的点对。各点对可分别作很小的转动以避免重合。",
+          "这样每个圆周点都有一个相隔 $60^\\circ$ 的搭档，它能见证该点与 $O$ 的配对；而 $O$ 又见证任意两个圆周点。因此每个 $n\\ge3$ 都有平衡点集。",
+          "对 (b)，先设 $n$ 为奇数，取正 $n$ 边形的全部顶点。对模 $n$ 的顶点编号 $i,j$，由于 $2$ 在奇数模 $n$ 下可逆，同余式 $2k\\equiv i+j\\pmod n$ 有解；顶点 $k$ 是两点某段圆弧的中点，故与顶点 $i,j$ 等距。因此该点集平衡。",
+          "正多边形任意三个不同顶点不共线，它们唯一的等距点是外接圆圆心，而圆心不属于顶点集。因此集合内没有点能同时与三个不同顶点等距，所构造点集无中心。",
+          "反过来，在一个无中心的 $n$ 点集合中固定点 $P$。其余 $n-1$ 个点中，同一距离至多出现两次，否则 $P$ 将与三个点等距。所以 $P$ 至多能见证 $\\lfloor(n-1)/2\\rfloor$ 个无序点对。",
+          "全部 $\\binom n2$ 个点对都至少需要一个见证点。双计数“见证点—点对”关联数，得到 $$\\binom n2\\le n\\left\\lfloor\\frac{n-1}{2}\\right\\rfloor.$$ 若 $n$ 为偶数，右端为 $n(n-2)/2<n(n-1)/2$，矛盾。因此 $n$ 必须为奇数，分类完成。"
+        ]
+      }
+    ]
+  },
+  "imo-2015-q2": {
+    "summary": "Determine all triples $(a,b,c)$ of positive integers for which each of $$ab-c,\\qquad bc-a,\\qquad ca-b$$ is a power $2^r$ with $r$ a non-negative integer.",
+    "summaryZh": "求所有正整数三元组 $(a,b,c)$，使得 $$ab-c,\\qquad bc-a,\\qquad ca-b$$ 均为形如 $2^r$ 的数，其中 $r$ 为非负整数。",
+    "answer": "Up to permutation, the solutions are $$(2,2,2),\\quad(2,2,3),\\quad(2,6,11),\\quad(3,5,7).$$",
+    "answerZh": "除去排列次序，全部解为 $$(2,2,2),\\quad(2,2,3),\\quad(2,6,11),\\quad(3,5,7).$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2015/2015_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Ordering, parity, and gcd bounds",
+        "titleZh": "排序、奇偶分类与最大公因数估计",
+        "topics": [
+          { "en": "Diophantine equations", "zh": "丢番图方程" },
+          { "en": "Parity", "zh": "奇偶性" },
+          { "en": "$2$-adic valuation", "zh": "$2$ 进赋值" }
+        ],
+        "steps": [
+          "The condition is symmetric, so assume $a\\ge b\\ge c$. Positivity of $bc-a$ rules out $c=1$, hence $c>1$. Put $$X=ab-c,\\qquad Y=ca-b,\\qquad Z=bc-a.$$ Then $X\\ge Y\\ge Z$, so, because all three are powers of $2$, $$\\gcd(X,Y)=Y.\\tag{1}$$",
+          "If $a$ is even, then $$Y\\le\\gcd\\bigl(X,aY+X\\bigr)=\\gcd\\bigl(ab-c,c(a^2-1)\\bigr)\\le c,$$ because $a^2-1$ is odd. Thus $c(a-1)\\le b\\le a$. Since $c\\ge2$, this forces $a=2$, and then $a=b=c=2$.",
+          "Now let $a$ be odd. The integers $b,c$ must have the same parity: if their parities differed, both $X$ and $Y$ would be odd powers of $2$, hence both would equal $1$, and $X=Y$ would imply $b=c$. We therefore have two cases.",
+          "Suppose first that $a,b,c$ are all odd. Equalities $a=b$ or $b=c$ would make an odd factor greater than $1$ divide one of the powers of $2$, so in fact $a>b>c>1$. From (1), $$Y\\le 2^{\\nu_2(a^2-1)}\\le2a+2.$$ Since $a-b\\ge2$, this gives $ca-b\\le3a-b$, so $c=3$; equality in the same bound then forces $a-b=2$.",
+          "With $c=3$ and $a=b+2$, we have $Y=2b+6$ and $Z=2b-2$. They are distinct powers of $2$, so $Y\\ge2Z$. Hence $2b+6\\ge4b-4$, giving $b\\le5$. As $b>3$ is odd, $(a,b,c)=(7,5,3)$.",
+          "It remains to take $a$ odd and $b,c$ even. Then $Z=bc-a$ is odd, so $Z=1$ and $a=bc-1$. Consequently $$Y=ca-b=bc^2-b-c.$$ The identity $$c^3-b-c=(1-c^2)X+(a+1)Y\\tag{2}$$ shows that $Y$ divides $c^3-b-c$.",
+          "If the left side of (2) is nonzero, its absolute value must be at least $Y$. For $b>c\\ge2$, direct comparison gives $|c^3-b-c|<bc^2-b-c=Y$, a contradiction; hence $b=c$. Then $a=c^2-1$ and $X=c(c^2-2)$ is a power of $2$. Since $c$ is even and $c^2-2\\equiv2\\pmod4$, this forces $c^2-2=2$, so $(a,b,c)=(3,2,2)$.",
+          "If $c^3-b-c=0$, then $b=c^3-c$, $a=c^4-c^2-1$, and $$Y=c^3(c^2-2)$$ is a power of $2$. The same valuation argument gives $c=2$, hence $(a,b,c)=(11,6,2)$. Restoring all permutations and checking the four displayed families completes the solution."
+        ],
+        "stepsZh": [
+          "题设关于 $a,b,c$ 对称，不妨设 $a\\ge b\\ge c$。由 $bc-a>0$ 可排除 $c=1$，故 $c>1$。记 $$X=ab-c,\\qquad Y=ca-b,\\qquad Z=bc-a.$$ 有 $X\\ge Y\\ge Z$；三者均为 $2$ 的幂，所以 $$\\gcd(X,Y)=Y.\\tag{1}$$",
+          "若 $a$ 为偶数，则 $$Y\\le\\gcd\\bigl(X,aY+X\\bigr)=\\gcd\\bigl(ab-c,c(a^2-1)\\bigr)\\le c,$$ 因为 $a^2-1$ 为奇数。于是 $c(a-1)\\le b\\le a$。结合 $c\\ge2$，只能有 $a=2$，进而 $a=b=c=2$。",
+          "以下设 $a$ 为奇数。此时 $b,c$ 必须同奇偶：若二者奇偶不同，则 $X,Y$ 都是奇数形式的 $2$ 的幂，故均等于 $1$；由 $X=Y$ 又会推出 $b=c$，矛盾。因此只需讨论两个同奇偶情形。",
+          "先设 $a,b,c$ 全为奇数。若 $a=b$ 或 $b=c$，某个大于 $1$ 的奇因子将整除一个 $2$ 的幂，不可能，所以 $a>b>c>1$。由式 (1)，$$Y\\le2^{\\nu_2(a^2-1)}\\le2a+2.$$ 又 $a-b\\ge2$，故 $ca-b\\le3a-b$，于是 $c=3$；同一估计进一步迫使 $a-b=2$。",
+          "代入 $c=3$、$a=b+2$，得到 $Y=2b+6$、$Z=2b-2$。它们是两个不同的 $2$ 的幂，故 $Y\\ge2Z$。于是 $2b+6\\ge4b-4$，即 $b\\le5$。由于 $b>3$ 且为奇数，得到 $(a,b,c)=(7,5,3)$。",
+          "最后设 $a$ 为奇数、$b,c$ 均为偶数。此时 $Z=bc-a$ 为正奇数，所以 $Z=1$，即 $a=bc-1$。从而 $$Y=ca-b=bc^2-b-c.$$ 恒等式 $$c^3-b-c=(1-c^2)X+(a+1)Y\\tag{2}$$ 表明 $Y\\mid(c^3-b-c)$。",
+          "若式 (2) 左端非零，则其绝对值至少为 $Y$。但当 $b>c\\ge2$ 时直接比较可得 $|c^3-b-c|<bc^2-b-c=Y$，矛盾；所以 $b=c$。于是 $a=c^2-1$，且 $X=c(c^2-2)$ 为 $2$ 的幂。因为 $c$ 为偶数且 $c^2-2\\equiv2\\pmod4$，只能有 $c^2-2=2$，故 $(a,b,c)=(3,2,2)$。",
+          "若 $c^3-b-c=0$，则 $b=c^3-c$、$a=c^4-c^2-1$，且 $$Y=c^3(c^2-2)$$ 为 $2$ 的幂。同样利用 $2$ 进赋值可得 $c=2$，从而 $(a,b,c)=(11,6,2)$。恢复所有排列，并直接检验四类结果，即得全部解。"
+        ]
+      }
+    ]
+  },
+  "imo-2015-q3": {
+    "summary": "Let $ABC$ be acute with $AB>AC$. Its circumcircle is $\\Gamma$, its orthocentre is $H$, the altitude from $A$ meets $BC$ at $F$, and $M$ is the midpoint of $BC$. Choose $Q\\in\\Gamma$ with $\\angle HQA=90^\\circ$, then choose $K\\in\\Gamma$ with $\\angle HKQ=90^\\circ$. Assume $A,B,C,K,Q$ are distinct and occur on $\\Gamma$ in that order. Prove that the circumcircles of $KQH$ and $FKM$ are tangent.",
+    "summaryZh": "设锐角三角形 $ABC$ 满足 $AB>AC$，其外接圆为 $\\Gamma$、垂心为 $H$；从 $A$ 引出的高交 $BC$ 于 $F$，$M$ 为 $BC$ 中点。在 $\\Gamma$ 上取点 $Q$ 使 $\\angle HQA=90^\\circ$，再取点 $K$ 使 $\\angle HKQ=90^\\circ$。假设 $A,B,C,K,Q$ 互异，并依次位于 $\\Gamma$ 上。证明三角形 $KQH$ 与 $FKM$ 的外接圆相切。",
+    "answer": "The circumcircles $(KQH)$ and $(FKM)$ are tangent.",
+    "answerZh": "圆 $(KQH)$ 与圆 $(FKM)$ 相切。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2015/2015_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Negative inversion and the nine-point circle",
+        "titleZh": "负反演与九点圆",
+        "topics": [
+          { "en": "Inversion", "zh": "反演" },
+          { "en": "Nine-point circle", "zh": "九点圆" },
+          { "en": "Tangency", "zh": "相切" }
+        ],
+        "steps": [
+          "Use the negative inversion centred at $H$ that interchanges $A$ and $F$. This standard orthocentre inversion sends the circumcircle $\\Gamma$ to the nine-point circle. The right-angle condition at $Q$ gives the pair $Q\\leftrightarrow M$.",
+          "Let $L$ be the image of $K$. Since $\\angle HKQ=90^\\circ$, the circle with diameter $HQ$ passes through $K$; its image is the line through $M$ perpendicular to $HM$. Thus $L$ is the point on the nine-point circle satisfying $ML\\perp MH$.",
+          "Under the inversion, the circle $(KQH)$, which passes through the inversion centre, becomes the line $LM$. The circle $(FKM)$ becomes the circle $(AQL)$. Since inversion preserves angles, it is enough to prove that $LM$ is tangent to $(AQL)$ at $L$.",
+          "Because $H,Q,M$ are collinear and $AQ\\perp HQ$, while $LM\\perp HM$, we have $$LM\\parallel AQ.\\tag{1}$$",
+          "Let $N,T$ be the midpoints of $HQ,HA$, respectively. Both lie on the nine-point circle, and $MT$ is a diameter. Also $LN$ is a diameter because $\\angle LMN=90^\\circ$. Hence $LTNM$ is a rectangle. The standard midpoint relations in this configuration give $O\\in LT$, where $O$ is the circumcentre of $ABC$.",
+          "From (1), $LT\\parallel HQ\\perp AQ$, so $OL\\perp AQ$. Since $OA=OQ$, the line through $O$ perpendicular to $AQ$ is the perpendicular bisector of $AQ$. Therefore $$LA=LQ.\\tag{2}$$",
+          "In the isosceles triangle $AQL$, (2) makes the base angles at $A,Q$ equal. Together with $LM\\parallel AQ$, the tangent-chord converse shows that $LM$ is tangent to $(AQL)$ at $L$. Inverting back proves that $(KQH)$ and $(FKM)$ are tangent."
+        ],
+        "stepsZh": [
+          "作以 $H$ 为中心、把 $A$ 与 $F$ 互换的负反演。垂心构型中的这一标准反演把三角形 $ABC$ 的外接圆 $\\Gamma$ 映为九点圆；由点 $Q$ 处的直角条件，可得对应点对 $Q\\leftrightarrow M$。",
+          "设 $K$ 的像为 $L$。因为 $\\angle HKQ=90^\\circ$，以 $HQ$ 为直径的圆经过 $K$；该圆在反演下变成经过 $M$ 且垂直于 $HM$ 的直线。因此 $L$ 是九点圆上满足 $ML\\perp MH$ 的点。",
+          "经过反演中心的圆 $(KQH)$ 变为直线 $LM$；圆 $(FKM)$ 变为圆 $(AQL)$。反演保角，所以只需证明 $LM$ 在 $L$ 点与圆 $(AQL)$ 相切。",
+          "由于 $H,Q,M$ 共线，且 $AQ\\perp HQ$、$LM\\perp HM$，所以 $$LM\\parallel AQ.\\tag{1}$$",
+          "分别令 $N,T$ 为 $HQ,HA$ 的中点。二者均在九点圆上，且 $MT$ 是九点圆的一条直径。又因 $\\angle LMN=90^\\circ$，$LN$ 也是直径，故 $LTNM$ 为矩形。该构型中的中点关系进一步给出外心 $O$ 位于直线 $LT$ 上。",
+          "由式 (1)，$LT\\parallel HQ\\perp AQ$，从而 $OL\\perp AQ$。又 $OA=OQ$，所以经过 $O$ 且垂直于 $AQ$ 的直线正是 $AQ$ 的垂直平分线，于是 $$LA=LQ.\\tag{2}$$",
+          "在等腰三角形 $AQL$ 中，式 (2) 使 $A,Q$ 两处底角相等；再结合 $LM\\parallel AQ$，由弦切角定理的逆定理可知 $LM$ 在 $L$ 处与圆 $(AQL)$ 相切。反演回去，即得圆 $(KQH)$ 与圆 $(FKM)$ 相切。"
+        ]
+      }
+    ]
+  },
+  "imo-2015-q4": {
+    "summary": "Triangle $ABC$ has circumcircle $\\Omega$ and circumcentre $O$. A circle $\\Gamma$ centred at $A$ cuts $BC$ at $D,E$, with the order $B,D,E,C$. The circles $\\Gamma$ and $\\Omega$ meet at $F,G$, and the order on $\\Omega$ is $A,F,B,C,G$. Let the circle through $B,D,F$ meet segment $AB$ again at $K$, and let the circle through $C,G,E$ meet segment $CA$ again at $L$. If $FK$ and $GL$ are distinct and meet at $X$, prove that $X$ lies on $AO$.",
+    "summaryZh": "三角形 $ABC$ 的外接圆为 $\\Omega$、外心为 $O$。以 $A$ 为圆心的圆 $\\Gamma$ 与线段 $BC$ 交于 $D,E$，且次序为 $B,D,E,C$。圆 $\\Gamma$ 与 $\\Omega$ 交于 $F,G$，它们在 $\\Omega$ 上的次序为 $A,F,B,C,G$。圆 $(BDF)$ 与线段 $AB$ 的另一交点为 $K$，圆 $(CGE)$ 与线段 $CA$ 的另一交点为 $L$。若直线 $FK$ 与 $GL$ 不重合并交于 $X$，证明 $X$ 位于直线 $AO$ 上。",
+    "answer": "$X\\in AO$.",
+    "answerZh": "$X\\in AO$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2015/2015_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Common-chord perpendicular bisector and an angle chase",
+        "titleZh": "公共弦垂直平分线与有向角追踪",
+        "topics": [
+          { "en": "Circle geometry", "zh": "圆几何" },
+          { "en": "Directed angles", "zh": "有向角" },
+          { "en": "Homothety", "zh": "位似" }
+        ],
+        "steps": [
+          "Since $AF=AG$, the line of centres $AO$ is the perpendicular bisector of the common chord $FG$. Therefore it is enough to prove $XF=XG$, or equivalently $$\\angle GFK=\\angle LGF.\\tag{1}$$",
+          "Let $F_2$ be the second intersection of $FG$ with $(BDF)$, and let $G_2$ be the second intersection of $FG$ with $(CGE)$. Directed-angle calculations in the four cyclic quadrilaterals give $$FD\\parallel G_2C,\\quad F_2B\\parallel GE,\\quad FB\\parallel G_2E,\\quad F_2D\\parallel GC.\\tag{2}$$ Thus the cyclic quadrilaterals $FBDF_2$ and $G_2ECG$ are similarly oriented and homothetic.",
+          "Because $F,F_2,B,D,K$ lie on one circle and $K\\in AB$, $$\\angle GFK=\\angle F_2BK=\\angle F_2BF-\\angle ABF=\\angle F_2DF-\\angle ABF.\\tag{3}$$",
+          "The parallel relations (2) change $\\angle F_2DF$ into $\\angle GCG_2$. Moreover $AF=AG$, so the equal chords from $A$ give $$\\angle ABF=\\angle GCA.$$ Substituting into (3), $$\\angle GFK=\\angle GCG_2-\\angle GCA=\\angle LCG_2.$$",
+          "Finally $C,G,E,G_2,L$ lie on the circle $(CGE)$, while $F,G,G_2$ are collinear. Hence $$\\angle LCG_2=\\angle LGF.$$ This proves (1), so $XF=XG$. Thus $X$ lies on the perpendicular bisector of $FG$, namely $AO$."
+        ],
+        "stepsZh": [
+          "由于 $AF=AG$，两圆圆心连线 $AO$ 是公共弦 $FG$ 的垂直平分线。因此只需证明 $XF=XG$，等价地证明 $$\\angle GFK=\\angle LGF.\\tag{1}$$",
+          "令 $F_2$ 为直线 $FG$ 与圆 $(BDF)$ 的另一交点，$G_2$ 为直线 $FG$ 与圆 $(CGE)$ 的另一交点。对相关圆内接四边形作有向角计算，得到 $$FD\\parallel G_2C,\\quad F_2B\\parallel GE,\\quad FB\\parallel G_2E,\\quad F_2D\\parallel GC.\\tag{2}$$ 因而圆内接四边形 $FBDF_2$ 与 $G_2ECG$ 具有相同方向并互为位似。",
+          "由于 $F,F_2,B,D,K$ 共圆，且 $K\\in AB$，有 $$\\angle GFK=\\angle F_2BK=\\angle F_2BF-\\angle ABF=\\angle F_2DF-\\angle ABF.\\tag{3}$$",
+          "利用式 (2) 的平行关系，可把 $\\angle F_2DF$ 改写为 $\\angle GCG_2$。又因 $AF=AG$，相应圆周角满足 $$\\angle ABF=\\angle GCA.$$ 代入式 (3)，$$\\angle GFK=\\angle GCG_2-\\angle GCA=\\angle LCG_2.$$",
+          "最后，$C,G,E,G_2,L$ 位于圆 $(CGE)$ 上，而 $F,G,G_2$ 共线，所以 $$\\angle LCG_2=\\angle LGF.$$ 式 (1) 得证，故 $XF=XG$。于是 $X$ 位于 $FG$ 的垂直平分线 $AO$ 上。"
+        ]
+      }
+    ]
+  },
+  "imo-2015-q5": {
+    "summary": "Determine every function $f:\\mathbb R\\to\\mathbb R$ satisfying, for all real $x,y$, $$f\\bigl(x+f(x+y)\\bigr)+f(xy)=x+f(x+y)+y f(x).$$",
+    "summaryZh": "求所有函数 $f:\\mathbb R\\to\\mathbb R$，使任意实数 $x,y$ 都满足 $$f\\bigl(x+f(x+y)\\bigr)+f(xy)=x+f(x+y)+y f(x).$$",
+    "answer": "The two solutions are $f(x)=x$ and $f(x)=2-x$ for all real $x$.",
+    "answerZh": "全部解为 $f(x)=x$ 与 $f(x)=2-x$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2015/2015_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Separate the two values of $f(0)$ and control fixed points",
+        "titleZh": "按 $f(0)$ 分支并控制不动点",
+        "topics": [
+          { "en": "Functional equations", "zh": "函数方程" },
+          { "en": "Fixed points", "zh": "不动点" },
+          { "en": "Odd functions", "zh": "奇函数" }
+        ],
+        "steps": [
+          "Write the assertion as $P(x,y)$ and let $S=\\{t\\in\\mathbb R:f(t)=t\\}$. From $P(0,0)$, $$f(f(0))=0.$$ Substituting $y=f(0)$ into $P(0,y)$ then gives $2f(0)=f(0)^2$, so $$f(0)\\in\\{0,2\\}.\\tag{1}$$",
+          "Also, $P(x,1)$ simplifies to $$f\\bigl(x+f(x+1)\\bigr)=x+f(x+1),$$ hence $$x+f(x+1)\\in S\\qquad\\text{for every }x.\\tag{2}$$",
+          "Suppose first that $f(0)=2$. If $t\\in S$, then $P(0,t)$ gives $t+2=t+2t$, so $t=1$. Thus (2) must always equal $1$, and therefore $f(u)=2-u$ for every real $u$.",
+          "Now assume $f(0)=0$. The substitutions $P(-1,1)$ and $P(1,-1)$ give $f(-1)=-1$ and $f(1)=1$. Moreover, $P(x,0)$ and $P(x-1,1)$ show respectively that $$x+f(x)\\in S,\\qquad x-1+f(x)\\in S.\\tag{3}$$",
+          "Apply $P(1,x+f(x)-1)$. The two quantities in (3) are fixed points, so the equation reduces to $$f(x+1+f(x))=x+1+f(x).$$ Replacing $x$ by $x-1$ shows that $x+f(x-1)$ is also a fixed point.",
+          "Now $P(x,-1)$ becomes $$x+f(x-1)+f(-x)=x+f(x-1)-f(x),$$ because its first argument is the fixed point just obtained. Hence $$f(-x)=-f(x)$$ for every $x$: the function is odd.",
+          "Finally compare $P(x,-x)$ and $P(-x,x)$. Using $f(0)=0$ and oddness, these equations are $$f(x)+f(-x^2)=x-xf(x),$$ $$-f(x)+f(-x^2)=-x-xf(x).$$ Subtraction yields $2f(x)=2x$, hence $f(x)=x$. Direct substitution verifies both $f(x)=x$ and $f(x)=2-x$."
+        ],
+        "stepsZh": [
+          "把题设等式记为 $P(x,y)$，并令 $S=\\{t\\in\\mathbb R:f(t)=t\\}$。由 $P(0,0)$ 得 $$f(f(0))=0.$$ 再在 $P(0,y)$ 中取 $y=f(0)$，得到 $2f(0)=f(0)^2$，故 $$f(0)\\in\\{0,2\\}.\\tag{1}$$",
+          "另一方面，$P(x,1)$ 化为 $$f\\bigl(x+f(x+1)\\bigr)=x+f(x+1),$$ 所以对每个实数 $x$，都有 $$x+f(x+1)\\in S.\\tag{2}$$",
+          "先设 $f(0)=2$。若 $t\\in S$，则 $P(0,t)$ 给出 $t+2=t+2t$，故 $t=1$。因此式 (2) 中的量恒等于 $1$，从而对任意实数 $u$ 都有 $f(u)=2-u$。",
+          "以下设 $f(0)=0$。代入 $P(-1,1)$、$P(1,-1)$ 可得 $f(-1)=-1$、$f(1)=1$。此外，$P(x,0)$ 与 $P(x-1,1)$ 分别给出 $$x+f(x)\\in S,\\qquad x-1+f(x)\\in S.\\tag{3}$$",
+          "在 $P(1,x+f(x)-1)$ 中，利用式 (3) 中两个量都是不动点，等式化为 $$f(x+1+f(x))=x+1+f(x).$$ 把其中的 $x$ 换成 $x-1$，可知 $x+f(x-1)$ 也是不动点。",
+          "此时 $P(x,-1)$ 的第一项自变量正是上述不动点，因此化为 $$x+f(x-1)+f(-x)=x+f(x-1)-f(x).$$ 所以对每个 $x$，$$f(-x)=-f(x),$$ 即 $f$ 为奇函数。",
+          "最后比较 $P(x,-x)$ 与 $P(-x,x)$。利用 $f(0)=0$ 及奇性，得到 $$f(x)+f(-x^2)=x-xf(x),$$ $$-f(x)+f(-x^2)=-x-xf(x).$$ 两式相减即得 $2f(x)=2x$，故 $f(x)=x$。直接代回可验证 $f(x)=x$ 与 $f(x)=2-x$ 均为解。"
+        ]
+      }
+    ]
+  },
+  "imo-2015-q6": {
+    "summary": "An integer sequence $a_1,a_2,\\ldots$ satisfies $1\\le a_j\\le2015$ for every $j$, and the integers $k+a_k$ are pairwise distinct. Prove that there are positive integers $b,N$ such that, whenever $n>m\\ge N$, $$\\left|\\sum_{j=m+1}^{n}(a_j-b)\\right|\\le1007^2.$$",
+    "summaryZh": "整数数列 $a_1,a_2,\\ldots$ 满足：对每个 $j$，$1\\le a_j\\le2015$；并且所有整数 $k+a_k$ 两两不同。证明存在正整数 $b,N$，使任意 $n>m\\ge N$ 都有 $$\\left|\\sum_{j=m+1}^{n}(a_j-b)\\right|\\le1007^2.$$",
+    "answer": "Such $b,N$ always exist; one may take $b$ to be the number of chains of the injective map $k\\mapsto k+a_k$ and $N$ after the last chain begins.",
+    "answerZh": "这样的 $b,N$ 总存在；可令 $b$ 为单射 $k\\mapsto k+a_k$ 的链条数，并让 $N$ 不小于最后一条链的起点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2015/2015_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Decompose the injective map into increasing chains",
+        "titleZh": "把单射分解为递增链",
+        "topics": [
+          { "en": "Sequences", "zh": "数列" },
+          { "en": "Injective maps", "zh": "单射" },
+          { "en": "Telescoping sums", "zh": "望远镜求和" }
+        ],
+        "steps": [
+          "Define $T(k)=k+a_k$. The hypothesis says that $T$ is injective, while $1\\le T(k)-k\\le2015$. Draw an arrow $k\\to T(k)$. Every vertex has one outgoing arrow and at most one incoming arrow, so the positive integers split into disjoint increasing chains, with each gap between consecutive members at most $2015$.",
+          "There are at most $2015$ chains. Indeed, after any chain has begun, its next member after an integer $t$ lies among $t+1,\\ldots,t+2015$; distinct chains have distinct next members. Consequently only finitely many chains occur. Let their number be $b$, and choose $N$ not smaller than the last starting point.",
+          "For a chain $c$ and $t\\ge N$, define $$u_c(t)=\\min\\{x\\in c:x>t\\}.$$ Summing the arrow lengths $a_j=T(j)-j$ along each chain telescopes, giving $$\\sum_{j=m+1}^{n}a_j=\\sum_c\\bigl(u_c(n)-u_c(m)\\bigr).$$ Therefore $$\\sum_{j=m+1}^{n}(a_j-b)=\\sum_c\\bigl(u_c(n)-n\\bigr)-\\sum_c\\bigl(u_c(m)-m\\bigr).\\tag{1}$$",
+          "For fixed $t$, the $b$ gaps $u_c(t)-t$ are distinct members of $\\{1,2,\\ldots,2015\\}$, and one of them is $1$ because $t+1$ belongs to a chain. Hence their sum lies between $$1+2+\\cdots+b$$ and $$1+2015+2014+\\cdots+(2015-(b-2)).$$",
+          "The difference of these two extremes is $$(b-1)(2015-b)\\le1007^2.$$ Applying this bound to the difference of the two gap sums in (1) proves the required inequality."
+        ],
+        "stepsZh": [
+          "定义 $T(k)=k+a_k$。题设说明 $T$ 为单射，且 $1\\le T(k)-k\\le2015$。画出有向边 $k\\to T(k)$；每个顶点恰有一条出边，至多有一条入边，所以正整数被分成若干条互不相交的递增链，且链上相邻元素之差至多为 $2015$。",
+          "链条数至多为 $2015$。事实上，一条链开始后，它在整数 $t$ 之后的首个元素必位于 $t+1,\\ldots,t+2015$ 中；不同链的该元素互不相同。因此链条总数有限。令其总数为 $b$，并取 $N$ 不小于最后一条链的起点。",
+          "对链 $c$ 及 $t\\ge N$，定义 $$u_c(t)=\\min\\{x\\in c:x>t\\}.$$ 在每条链上对边长 $a_j=T(j)-j$ 作望远镜求和，得到 $$\\sum_{j=m+1}^{n}a_j=\\sum_c\\bigl(u_c(n)-u_c(m)\\bigr).$$ 因而 $$\\sum_{j=m+1}^{n}(a_j-b)=\\sum_c\\bigl(u_c(n)-n\\bigr)-\\sum_c\\bigl(u_c(m)-m\\bigr).\\tag{1}$$",
+          "固定 $t$。$b$ 个间距 $u_c(t)-t$ 是集合 $\\{1,2,\\ldots,2015\\}$ 中互不相同的数；又因为 $t+1$ 属于某条链，其中必有一个间距为 $1$。所以这些间距之和介于 $$1+2+\\cdots+b$$ 与 $$1+2015+2014+\\cdots+(2015-(b-2))$$ 之间。",
+          "两个极值之差为 $$(b-1)(2015-b)\\le1007^2.$$ 把这一振幅估计用于式 (1) 中两个间距和之差，即得题设不等式。"
+        ]
+      },
+      {
+        "title": "The equivalent juggling model",
+        "titleZh": "等价的杂耍模型",
+        "topics": [
+          { "en": "Invariants", "zh": "不变量" },
+          { "en": "Bounding", "zh": "界的估计" },
+          { "en": "Combinatorial models", "zh": "组合模型" }
+        ],
+        "steps": [
+          "Interpret $a_t$ as a throw whose next landing time is $t+a_t$. The distinctness of these landing times means no two balls ever occupy the same height. Because every throw lasts between $1$ and $2015$ time units, the possible heights are $0,1,\\ldots,2014$, so at most $2015$ balls can be in use.",
+          "Whenever no ball is due to land, introduce a new ball; otherwise catch and rethrow the landing ball. The number of balls never decreases and is bounded, so eventually it stabilises. Let the stable number be $b$ and choose $N$ after the final new ball is introduced.",
+          "For $t\\ge N$, observe the system just before the next throw and let $S_t$ be the sum of the $b$ distinct heights. One ball has height $0$. Catching it, throwing it for $a_{t+1}$ time units, and advancing one time step gives $$S_{t+1}-S_t=a_{t+1}-b.$$ Hence $$\\sum_{j=m+1}^{n}(a_j-b)=S_n-S_m.$$",
+          "The $b$ distinct heights lie in $\\{0,1,\\ldots,2014\\}$ and include $0$. Their possible sums differ by at most $$(b-1)(2015-b)\\le1007^2.$$ Therefore $|S_n-S_m|\\le1007^2$, which is the required estimate."
+        ],
+        "stepsZh": [
+          "把 $a_t$ 解释为一次抛球，其下一次落下时刻为 $t+a_t$。这些落下时刻两两不同，意味着不会有两只球处于同一高度。每次抛球持续 $1$ 到 $2015$ 个时间单位，因此可能的高度为 $0,1,\\ldots,2014$，空中至多有 $2015$ 只球。",
+          "若某时刻没有球落下，就加入一只新球；若有球落下，则接住并重新抛出。球数只增不减且有上界，因此最终稳定。令稳定后的球数为 $b$，并取 $N$ 大于最后一次加入新球的时刻。",
+          "对 $t\\ge N$，在下一次抛球前观察系统，令 $S_t$ 为 $b$ 个互异高度之和；此时有一只球高度为 $0$。接住它、把它抛出 $a_{t+1}$ 个时间单位，再让时间前进一格，可得 $$S_{t+1}-S_t=a_{t+1}-b.$$ 因而 $$\\sum_{j=m+1}^{n}(a_j-b)=S_n-S_m.$$",
+          "$b$ 个互异高度属于 $\\{0,1,\\ldots,2014\\}$ 且包含 $0$，所以高度和的最大振幅不超过 $$(b-1)(2015-b)\\le1007^2.$$ 于是 $|S_n-S_m|\\le1007^2$，结论成立。"
+        ]
+      }
+    ]
+  }
+}
