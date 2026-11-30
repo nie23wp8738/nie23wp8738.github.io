@@ -1,0 +1,381 @@
+{
+  "aime-2005i-q1": {
+    "summary": "Six congruent circles form a ring: each is externally tangent to its two neighbors, and all six are internally tangent to a circle of radius $30$. If $K$ is the area inside the large circle but outside the six small circles, find $\\lfloor K\\rfloor$.",
+    "summaryZh": "六个全等圆首尾相接成环，每个小圆与相邻两个小圆外切，并且六个小圆都与一个半径为 $30$ 的大圆内切。设大圆内、六个小圆外的面积为 $K$，求 $\\lfloor K\\rfloor$。",
+    "answer": "942",
+    "answerZh": "942",
+    "methods": [{
+      "title": "Use the regular hexagon of centers",
+      "titleZh": "利用圆心构成的正六边形",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Regular hexagons","zh":"正六边形"},{"en":"Area","zh":"面积"}],
+      "steps": [
+        "Let each small circle have radius $r$. Adjacent centers are $2r$ apart, so the six centers form a regular hexagon of side $2r$.",
+        "A regular hexagon's circumradius equals its side. Thus each small center is $2r$ from the large center. Internal tangency gives $2r+r=30$, hence $r=10$.",
+        "Therefore $K=\\pi(30^2-6\\cdot10^2)=300\\pi$.",
+        "Using $3.14<\\pi<22/7$ gives $942<300\\pi<943$. Hence $\\lfloor K\\rfloor=942$."
+      ],
+      "stepsZh": [
+        "设每个小圆半径为 $r$。相邻两小圆圆心距为 $2r$，所以六个圆心构成边长为 $2r$ 的正六边形。",
+        "正六边形的外接圆半径等于边长，因此每个小圆圆心到大圆圆心的距离为 $2r$。由内切得 $2r+r=30$，故 $r=10$。",
+        "于是 $K=\\pi(30^2-6\\cdot10^2)=300\\pi$。",
+        "由 $3.14<\\pi<22/7$ 可得 $942<300\\pi<943$，所以 $\\lfloor K\\rfloor=942$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/1"
+  },
+  "aime-2005i-q2": {
+    "summary": "For each positive integer $k$, let $S_k$ be the increasing arithmetic sequence with first term $1$ and common difference $k$. For how many values of $k$ does $S_k$ contain $2005$?",
+    "summaryZh": "对每个正整数 $k$，设 $S_k$ 是首项为 $1$、公差为 $k$ 的递增整数等差数列。共有多少个 $k$ 使 $S_k$ 含有项 $2005$？",
+    "answer": "012",
+    "answerZh": "012",
+    "methods": [{
+      "title": "Convert the term condition into divisibility",
+      "titleZh": "把项条件转化为整除条件",
+      "topics": [{"en":"Arithmetic sequences","zh":"等差数列"},{"en":"Divisor counting","zh":"因数计数"}],
+      "steps": [
+        "The $n$th term is $1+(n-1)k$.",
+        "Thus $2005$ occurs exactly when $(n-1)k=2004$ for an integer $n\\ge2$, equivalently when $k$ is a positive divisor of $2004$.",
+        "Factor $2004=2^2\\cdot3\\cdot167$.",
+        "It has $(2+1)(1+1)(1+1)=12$ positive divisors, so the AIME answer is $012$."
+      ],
+      "stepsZh": [
+        "数列第 $n$ 项为 $1+(n-1)k$。",
+        "$2005$ 出现当且仅当某个整数 $n\\ge2$ 满足 $(n-1)k=2004$，也就是 $k$ 是 $2004$ 的正因数。",
+        "分解得 $2004=2^2\\cdot3\\cdot167$。",
+        "其正因数个数为 $(2+1)(1+1)(1+1)=12$，按 AIME 格式记为 $012$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/2"
+  },
+  "aime-2005i-q3": {
+    "summary": "How many positive integers have exactly three proper divisors, all of which are less than $50$? A proper divisor of $n$ is a positive divisor other than $n$ itself.",
+    "summaryZh": "有多少个正整数恰有三个真因数，并且这三个真因数都小于 $50$？这里真因数指除该数本身以外的正因数。",
+    "answer": "109",
+    "answerZh": "109",
+    "methods": [{
+      "title": "Classify integers with four divisors",
+      "titleZh": "分类恰有四个正因数的整数",
+      "topics": [{"en":"Divisor structure","zh":"因数结构"},{"en":"Prime numbers","zh":"质数"},{"en":"Combinations","zh":"组合"}],
+      "steps": [
+        "Exactly three proper divisors means exactly four positive divisors in total.",
+        "Such an integer is either $pq$ for distinct primes $p,q$, with proper divisors $1,p,q$, or $p^3$ for a prime $p$, with proper divisors $1,p,p^2$.",
+        "For $pq$, both primes must be below $50$. There are $15$ such primes, giving $\\binom{15}{2}=105$ products.",
+        "For $p^3$, require $p^2<50$, so $p=2,3,5,7$: four more integers. The total is $105+4=109$."
+      ],
+      "stepsZh": [
+        "恰有三个真因数等价于总共有四个正因数。",
+        "这样的整数只能是两个不同质数的乘积 $pq$（真因数为 $1,p,q$），或质数立方 $p^3$（真因数为 $1,p,p^2$）。",
+        "在 $pq$ 情形中，$p,q$ 都须小于 $50$。小于 $50$ 的质数有 $15$ 个，因此共有 $\\binom{15}{2}=105$ 个乘积。",
+        "在 $p^3$ 情形中需 $p^2<50$，故 $p=2,3,5,7$，再得 $4$ 个。总数为 $105+4=109$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/3"
+  },
+  "aime-2005i-q4": {
+    "summary": "A marching band leaves $5$ members after forming the largest possible square, but all members exactly fill a rectangle having $7$ more rows than columns. Find the maximum possible number of band members.",
+    "summaryZh": "一个乐队排成尽可能大的正方形方阵后余下 $5$ 人；若排成长方形，行数比列数多 $7$，则恰好排满。求乐队人数的最大可能值。",
+    "answer": "294",
+    "answerZh": "294",
+    "methods": [{
+      "title": "Complete the square and factor",
+      "titleZh": "配方并因式分解",
+      "topics": [{"en":"Diophantine equations","zh":"丢番图方程"},{"en":"Difference of squares","zh":"平方差"}],
+      "steps": [
+        "Write the number of members as $n=s^2+5=x(x+7)$, where the rectangle has $x$ columns and $x+7$ rows.",
+        "From $x^2+7x=s^2+5$, multiply by $4$ and complete the square: $(2x+7)^2-(2s)^2=69$.",
+        "Hence $(2x+7-2s)(2x+7+2s)=69$. The positive factor pairs are $(1,69)$ and $(3,23)$.",
+        "They give $(x,s,n)=(14,17,294)$ and $(3,5,30)$ respectively. Therefore the maximum is $294$."
+      ],
+      "stepsZh": [
+        "设总人数为 $n=s^2+5=x(x+7)$，其中长方形有 $x$ 列、$x+7$ 行。",
+        "由 $x^2+7x=s^2+5$，乘以 $4$ 并配方得 $(2x+7)^2-(2s)^2=69$。",
+        "所以 $(2x+7-2s)(2x+7+2s)=69$。正因数对只有 $(1,69)$ 与 $(3,23)$。",
+        "两组分别给出 $(x,s,n)=(14,17,294)$ 与 $(3,5,30)$，故最大人数为 $294$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/4"
+  },
+  "aime-2005i-q5": {
+    "summary": "Robert has four indistinguishable gold coins and four indistinguishable silver coins. Each coin bears a face on exactly one side. He stacks all eight coins so that no adjacent pair is face to face. Count the distinguishable stacks.",
+    "summaryZh": "Robert 有四枚不可区分的金币和四枚不可区分的银币。每枚硬币恰有一面刻有人脸。他把八枚硬币叠成一摞，要求任意相邻两枚都不以人脸面相对。求可区分的堆叠方式数。",
+    "answer": "630",
+    "answerZh": "630",
+    "methods": [{
+      "title": "Separate orientation from metal color",
+      "titleZh": "分别统计朝向与材质位置",
+      "topics": [{"en":"Restricted arrangements","zh":"限制排列"},{"en":"Multiplication principle","zh":"乘法原理"}],
+      "steps": [
+        "Read from bottom to top and record $U$ when the engraved face is up and $D$ when it is down.",
+        "A face-to-face pair occurs exactly as the adjacent pattern $UD$. Therefore a valid string has every $D$ before every $U$, so it is $D^iU^{8-i}$ for $i=0,1,\\ldots,8$; there are $9$ orientation strings.",
+        "Independently choose the four of the eight levels occupied by gold coins, in $\\binom84=70$ ways. The remaining levels are silver.",
+        "Thus the number of distinguishable stacks is $9\\binom84=9\\cdot70=630$."
+      ],
+      "stepsZh": [
+        "从下到上记录朝向：刻面向上记作 $U$，刻面向下记作 $D$。",
+        "相邻两枚人脸相对恰好对应子串 $UD$。因此合法串中所有 $D$ 必须在所有 $U$ 之前，即形如 $D^iU^{8-i}$，其中 $i=0,1,\\ldots,8$，共有 $9$ 种朝向串。",
+        "再独立选择八个位置中的四个放金币，共有 $\\binom84=70$ 种；其余位置放银币。",
+        "所以可区分的堆叠方式共有 $9\\binom84=9\\cdot70=630$ 种。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/5"
+  },
+  "aime-2005i-q6": {
+    "summary": "Let $P$ be the product of the nonreal roots of $x^4-4x^3+6x^2-4x=2005$. Find $\\lfloor P\\rfloor$.",
+    "summaryZh": "设 $P$ 为方程 $x^4-4x^3+6x^2-4x=2005$ 的所有非实根之积。求 $\\lfloor P\\rfloor$。",
+    "answer": "045",
+    "answerZh": "045",
+    "methods": [{
+      "title": "Recognize a shifted fourth power",
+      "titleZh": "识别平移后的四次幂",
+      "topics": [{"en":"Binomial theorem","zh":"二项式定理"},{"en":"Complex conjugates","zh":"共轭复数"}],
+      "steps": [
+        "Add $1$ to both sides: $(x-1)^4=2006$.",
+        "The two nonreal roots are $1+i\\sqrt[4]{2006}$ and $1-i\\sqrt[4]{2006}$.",
+        "Their product is $P=(1+it)(1-it)=1+t^2=1+\\sqrt{2006}$, where $t=\\sqrt[4]{2006}$.",
+        "Because $44^2<2006<45^2$, we have $45<P<46$. Thus $\\lfloor P\\rfloor=45$, recorded as $045$."
+      ],
+      "stepsZh": [
+        "等式两边加 $1$，得到 $(x-1)^4=2006$。",
+        "两个非实根为 $1+i\\sqrt[4]{2006}$ 与 $1-i\\sqrt[4]{2006}$。",
+        "令 $t=\\sqrt[4]{2006}$，它们的积为 $P=(1+it)(1-it)=1+t^2=1+\\sqrt{2006}$。",
+        "因为 $44^2<2006<45^2$，所以 $45<P<46$。故 $\\lfloor P\\rfloor=45$，按 AIME 格式记为 $045$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/6"
+  },
+  "aime-2005i-q7": {
+    "summary": "In quadrilateral $ABCD$, $BC=8$, $CD=12$, $AD=10$, and $\\angle A=\\angle B=60^\\circ$. If $AB=p+\\sqrt q$ for positive integers $p,q$, find $p+q$.",
+    "summaryZh": "四边形 $ABCD$ 中，$BC=8$、$CD=12$、$AD=10$，且 $\\angle A=\\angle B=60^\\circ$。若 $AB=p+\\sqrt q$，其中 $p,q$ 为正整数，求 $p+q$。",
+    "answer": "150",
+    "answerZh": "150",
+    "methods": [{
+      "title": "Complete an equilateral triangle",
+      "titleZh": "补成等边三角形",
+      "topics": [{"en":"Equilateral triangles","zh":"等边三角形"},{"en":"Law of cosines","zh":"余弦定理"}],
+      "steps": [
+        "Extend rays $AD$ and $BC$ to meet at $P$. Since the angles at $A$ and $B$ are both $60^\\circ$, triangle $ABP$ is equilateral.",
+        "Set $x=AB=PA=PB$. Along the two rays, $PD=x-10$ and $PC=x-8$, while $\\angle DPC=60^\\circ$.",
+        "Apply the law of cosines in triangle $PDC$: $12^2=(x-10)^2+(x-8)^2-(x-10)(x-8)$, so $x^2-18x-60=0$.",
+        "The positive root is $x=9+\\sqrt{141}$. Therefore $p+q=9+141=150$."
+      ],
+      "stepsZh": [
+        "延长射线 $AD$ 与 $BC$ 交于 $P$。由于 $A,B$ 处的角均为 $60^\\circ$，三角形 $ABP$ 为等边三角形。",
+        "令 $x=AB=PA=PB$。沿两条射线有 $PD=x-10$、$PC=x-8$，且 $\\angle DPC=60^\\circ$。",
+        "在三角形 $PDC$ 中应用余弦定理：$12^2=(x-10)^2+(x-8)^2-(x-10)(x-8)$，化为 $x^2-18x-60=0$。",
+        "取正根 $x=9+\\sqrt{141}$，所以 $p+q=9+141=150$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/7"
+  },
+  "aime-2005i-q8": {
+    "summary": "The equation $2^{333x-2}+2^{111x+2}=2^{222x+1}+1$ has three real roots. If their sum is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "方程 $2^{333x-2}+2^{111x+2}=2^{222x+1}+1$ 有三个实根。若三根之和为最简分数 $m/n$，求 $m+n$。",
+    "answer": "113",
+    "answerZh": "113",
+    "methods": [{
+      "title": "Substitute and use Vieta's formulas",
+      "titleZh": "换元并使用韦达定理",
+      "topics": [{"en":"Exponential substitution","zh":"指数换元"},{"en":"Vieta's formulas","zh":"韦达定理"},{"en":"Logarithms","zh":"对数"}],
+      "steps": [
+        "Let $y=2^{111x}>0$. Multiplying the resulting equation by $4$ gives $y^3-8y^2+16y-4=0$.",
+        "If the three corresponding positive roots are $y_1,y_2,y_3$, Vieta's formulas give $y_1y_2y_3=4$.",
+        "Since $x_i=\\frac1{111}\\log_2 y_i$, their sum is $\\frac1{111}\\log_2(y_1y_2y_3)=\\frac1{111}\\log_2 4=\\frac2{111}$.",
+        "The fraction is reduced, so $m+n=2+111=113$."
+      ],
+      "stepsZh": [
+        "令 $y=2^{111x}>0$。代入后把等式乘以 $4$，得到 $y^3-8y^2+16y-4=0$。",
+        "设三个实根对应的正根为 $y_1,y_2,y_3$，由韦达定理 $y_1y_2y_3=4$。",
+        "因为 $x_i=\\frac1{111}\\log_2 y_i$，三根之和为 $\\frac1{111}\\log_2(y_1y_2y_3)=\\frac1{111}\\log_2 4=\\frac2{111}$。",
+        "该分数已最简，因此 $m+n=2+111=113$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/8"
+  },
+  "aime-2005i-q9": {
+    "summary": "Each of $27$ unit cubes has four orange faces; its two unpainted faces share an edge. The cubes are independently and uniformly oriented to form a $3\\times3\\times3$ cube. If the probability that the entire outer surface is orange is $p^a/(q^br^c)$, where $p,q,r$ are distinct primes and $a,b,c$ are positive integers, find $a+b+c+p+q+r$.",
+    "summaryZh": "每个单位立方体有四个面涂成橙色，两个未涂色面共用一条棱。把 $27$ 个单位立方体独立、等可能地选择朝向并拼成一个 $3\\times3\\times3$ 大立方体。若大立方体整个外表面为橙色的概率为 $p^a/(q^br^c)$，其中 $p,q,r$ 为互不相同的质数，$a,b,c$ 为正整数，求 $a+b+c+p+q+r$。",
+    "answer": "074",
+    "answerZh": "074",
+    "methods": [{
+      "title": "Count hidden positions for the unpainted edge",
+      "titleZh": "统计未涂色公共棱的隐藏位置",
+      "topics": [{"en":"Geometric probability","zh":"几何概率"},{"en":"Cubes","zh":"立方体"},{"en":"Independent events","zh":"独立事件"}],
+      "steps": [
+        "The two unpainted faces determine one 'bad edge'. The large surface is all orange exactly when each small cube's bad edge is incident only to hidden faces. A random orientation places it uniformly among $12$ edge positions.",
+        "A corner cube has $3$ safe edge positions, an edge-but-not-corner cube has $5$, and a face-center cube has $8$. Their probabilities are $1/4$, $5/12$, and $2/3$; the central cube always succeeds.",
+        "There are respectively $8$, $12$, and $6$ cubes of these three types. Independence gives $(1/4)^8(5/12)^{12}(2/3)^6=5^{12}/(2^{34}3^{18})$.",
+        "Thus $(p,a)=(5,12)$, $(q,b)=(2,34)$, and $(r,c)=(3,18)$ up to swapping denominator primes. The requested sum is $5+12+2+34+3+18=74$, recorded as $074$."
+      ],
+      "stepsZh": [
+        "两个未涂色面确定一条“坏棱”。大立方体外表面全为橙色，当且仅当每个小立方体的坏棱只邻接隐藏面。随机朝向使坏棱等可能处于 $12$ 个棱位置。",
+        "角块有 $3$ 个安全棱位置，棱上非角块有 $5$ 个，面心块有 $8$ 个，对应概率分别为 $1/4$、$5/12$、$2/3$；中心块必然满足。",
+        "三类小立方体数目依次为 $8,12,6$。由独立性，总概率为 $(1/4)^8(5/12)^{12}(2/3)^6=5^{12}/(2^{34}3^{18})$。",
+        "因此可取 $(p,a)=(5,12)$、$(q,b)=(2,34)$、$(r,c)=(3,18)$（分母两质数可互换），所求和为 $5+12+2+34+3+18=74$，记为 $074$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/9"
+  },
+  "aime-2005i-q10": {
+    "summary": "Triangle $ABC$ has area $70$, with $B=(12,19)$, $C=(23,20)$, and $A=(p,q)$. The line containing the median from $A$ to $BC$ has slope $-5$. Find the largest possible value of $p+q$.",
+    "summaryZh": "三角形 $ABC$ 的面积为 $70$，其中 $B=(12,19)$、$C=(23,20)$、$A=(p,q)$。从 $A$ 向边 $BC$ 所作中线所在直线的斜率为 $-5$。求 $p+q$ 的最大可能值。",
+    "answer": "047",
+    "answerZh": "047",
+    "methods": [{
+      "title": "Use a displacement vector and a determinant",
+      "titleZh": "使用位移向量与行列式",
+      "topics": [{"en":"Coordinate geometry","zh":"坐标几何"},{"en":"Determinant area","zh":"行列式面积"}],
+      "steps": [
+        "The midpoint of $BC$ is $M=(35/2,39/2)$. Because the median has slope $-5$, write $\\overrightarrow{MA}=(u,-5u)$.",
+        "Also $\\overrightarrow{BC}=(11,1)$. Since $M$ lies on $BC$, twice the area is $|\\det((11,1),(u,-5u))|=56|u|$.",
+        "The area is $70$, so $56|u|=140$ and $|u|=5/2$.",
+        "Now $p+q=(35/2+u)+(39/2-5u)=37-4u$. This is largest for $u=-5/2$, giving $p+q=47$, recorded as $047$."
+      ],
+      "stepsZh": [
+        "$BC$ 的中点为 $M=(35/2,39/2)$。中线斜率为 $-5$，故可设 $\\overrightarrow{MA}=(u,-5u)$。",
+        "又有 $\\overrightarrow{BC}=(11,1)$。因为 $M$ 在 $BC$ 上，面积的两倍为 $|\\det((11,1),(u,-5u))|=56|u|$。",
+        "三角形面积为 $70$，所以 $56|u|=140$，即 $|u|=5/2$。",
+        "$p+q=(35/2+u)+(39/2-5u)=37-4u$。当 $u=-5/2$ 时最大，得 $p+q=47$，记为 $047$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/10"
+  },
+  "aime-2005i-q11": {
+    "summary": "A semicircle of diameter $d$ is contained in a square of side $8$. If the maximum possible $d$ equals $m-\\sqrt n$ for integers $m,n$, find $m+n$.",
+    "summaryZh": "一个直径为 $d$ 的半圆完全包含在边长为 $8$ 的正方形内。若 $d$ 的最大值可写成 $m-\\sqrt n$，其中 $m,n$ 为整数，求 $m+n$。",
+    "answer": "544",
+    "answerZh": "544",
+    "methods": [{
+      "title": "Minimize the enclosing square by rotation",
+      "titleZh": "通过旋转使外接正方形最小",
+      "topics": [{"en":"Optimization","zh":"最优化"},{"en":"Trigonometry","zh":"三角函数"},{"en":"Support lines","zh":"支撑线"}],
+      "steps": [
+        "First take a semicircle of radius $1$ whose diameter makes angle $\\theta$ with the horizontal, where $0\\le\\theta\\le90^\\circ$.",
+        "Its widths in the two square directions are $1+\\cos\\theta$ and $1+\\sin\\theta$: in each direction one supporting line touches the arc and the opposite one passes through a diameter endpoint.",
+        "The least square side for this orientation is therefore $\\max(1+\\cos\\theta,1+\\sin\\theta)$, minimized when the two quantities are equal, at $\\theta=45^\\circ$. The minimum side per unit radius is $1+\\sqrt2/2$.",
+        "For square side $8$, $r=8/(1+\\sqrt2/2)=8(2-\\sqrt2)$. Hence $d=2r=32-16\\sqrt2=32-\\sqrt{512}$, so $m+n=32+512=544$."
+      ],
+      "stepsZh": [
+        "先考虑半径为 $1$ 的半圆，设其直径与水平方向夹角为 $\\theta$，其中 $0\\le\\theta\\le90^\\circ$。",
+        "半圆在正方形两个边方向上的宽度分别为 $1+\\cos\\theta$ 与 $1+\\sin\\theta$：每个方向上一条支撑线与圆弧相切，另一条经过直径端点。",
+        "该朝向下最小外接正方形边长为 $\\max(1+\\cos\\theta,1+\\sin\\theta)$。两者相等时最大值最小，即 $\\theta=45^\\circ$，单位半径对应的最小边长为 $1+\\sqrt2/2$。",
+        "当正方形边长为 $8$ 时，$r=8/(1+\\sqrt2/2)=8(2-\\sqrt2)$。所以 $d=2r=32-16\\sqrt2=32-\\sqrt{512}$，从而 $m+n=32+512=544$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/11"
+  },
+  "aime-2005i-q12": {
+    "summary": "Let $\\tau(n)$ be the number of positive divisors of $n$ and $S(n)=\\tau(1)+\\cdots+\\tau(n)$. Among $1\\le n\\le2005$, let $a$ count those with odd $S(n)$ and $b$ those with even $S(n)$. Find $|a-b|$.",
+    "summaryZh": "设 $\\tau(n)$ 为 $n$ 的正因数个数，且 $S(n)=\\tau(1)+\\cdots+\\tau(n)$。在 $1\\le n\\le2005$ 中，令 $a$ 为 $S(n)$ 是奇数的 $n$ 的个数，$b$ 为 $S(n)$ 是偶数的 $n$ 的个数。求 $|a-b|$。",
+    "answer": "025",
+    "answerZh": "025",
+    "methods": [{
+      "title": "Track parity between consecutive squares",
+      "titleZh": "按相邻平方数之间的区间追踪奇偶性",
+      "topics": [{"en":"Parity","zh":"奇偶性"},{"en":"Divisor pairing","zh":"因数配对"},{"en":"Perfect squares","zh":"完全平方数"}],
+      "steps": [
+        "Divisors pair as $d$ and $n/d$, so $\\tau(n)$ is odd exactly when $n$ is a perfect square.",
+        "Thus $S(n)$ has the parity of the number of squares not exceeding $n$, namely $\\lfloor\\sqrt n\\rfloor$. It is odd exactly when $\\lfloor\\sqrt n\\rfloor$ is odd.",
+        "For each odd $k=1,3,\\ldots,43$, the full block $k^2\\le n<(k+1)^2$ contains $2k+1$ integers and lies below $2005$. Hence $a=\\sum(2k+1)=2(1+3+\\cdots+43)+22=990$.",
+        "Therefore $b=2005-990=1015$, and $|a-b|=25$, recorded as $025$."
+      ],
+      "stepsZh": [
+        "正因数通常成对出现为 $d$ 与 $n/d$，因此 $\\tau(n)$ 为奇数当且仅当 $n$ 是完全平方数。",
+        "所以 $S(n)$ 的奇偶性等于不超过 $n$ 的平方数个数的奇偶性，即等于 $\\lfloor\\sqrt n\\rfloor$ 的奇偶性。",
+        "对每个奇数 $k=1,3,\\ldots,43$，完整区间 $k^2\\le n<(k+1)^2$ 含 $2k+1$ 个整数且都不超过 $2005$。故 $a=\\sum(2k+1)=2(1+3+\\cdots+43)+22=990$。",
+        "于是 $b=2005-990=1015$，所以 $|a-b|=25$，记为 $025$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/12"
+  },
+  "aime-2005i-q13": {
+    "summary": "A particle moves between lattice points using steps $R:(a,b)\\to(a+1,b)$, $U:(a,b)\\to(a,b+1)$, or $D:(a,b)\\to(a+1,b+1)$. It may never make a right-angle turn: consecutive steps $RU$ and $UR$ are forbidden. How many paths lead from $(0,0)$ to $(5,5)$?",
+    "summaryZh": "一个粒子在格点间移动，每步只能为 $R:(a,b)\\to(a+1,b)$、$U:(a,b)\\to(a,b+1)$ 或 $D:(a,b)\\to(a+1,b+1)$。路径不能出现直角转弯，即相邻步 $RU$ 与 $UR$ 都被禁止。求从 $(0,0)$ 到 $(5,5)$ 的路径数。",
+    "answer": "083",
+    "answerZh": "083",
+    "methods": [
+      {
+        "title": "Classify by the number of diagonal steps",
+        "titleZh": "按对角步数分类",
+        "topics": [{"en":"Lattice paths","zh":"格路"},{"en":"Casework","zh":"分类讨论"}],
+        "steps": [
+          "With $k$ diagonal steps there are $5-k$ steps of each of $R$ and $U$. The diagonal steps create $k+1$ gaps; every nonempty gap may contain only $R$'s or only $U$'s.",
+          "For $k=0$ there is no path. For $k=1$, the two directions occupy the two gaps in either order, giving $2$.",
+          "For $k=2$, using one gap per direction gives $6$, and splitting one direction over two gaps gives $12$, totaling $18$. For $k=3$, the analogous distributions give $12+24+6=42$.",
+          "For $k=4$, place the single $R$ and single $U$ in two distinct among five gaps: $5\\cdot4=20$. For $k=5$ there is one all-diagonal path. Total: $2+18+42+20+1=83$."
+        ],
+        "stepsZh": [
+          "若有 $k$ 个对角步，则 $R,U$ 各有 $5-k$ 个。$k$ 个对角步把路径分成 $k+1$ 个空隙；每个非空空隙只能全放 $R$ 或全放 $U$。",
+          "$k=0$ 时无合法路径；$k=1$ 时两个方向分别占据两个空隙，次序有 $2$ 种。",
+          "$k=2$ 时，两个方向各占一个空隙有 $6$ 种，一个方向拆到两个空隙有 $12$ 种，共 $18$ 种；$k=3$ 时相应分配数为 $12+24+6=42$。",
+          "$k=4$ 时，唯一的 $R$ 与唯一的 $U$ 放入五个空隙中的两个不同位置，有 $5\\cdot4=20$ 种；$k=5$ 时全为对角步，只有 $1$ 种。总数为 $2+18+42+20+1=83$。"
+        ]
+      },
+      {
+        "title": "Use a last-step recurrence",
+        "titleZh": "使用末步递推",
+        "topics": [{"en":"Dynamic programming","zh":"动态规划"},{"en":"State recurrence","zh":"状态递推"}],
+        "steps": [
+          "Let $R_{i,j},U_{i,j},D_{i,j}$ count paths to $(i,j)$ whose last step is respectively $R,U,D$.",
+          "The forbidden turns give $R_{i,j}=R_{i-1,j}+D_{i-1,j}$, $U_{i,j}=U_{i,j-1}+D_{i,j-1}$, and $D_{i,j}=R_{i-1,j-1}+U_{i-1,j-1}+D_{i-1,j-1}$.",
+          "Initialize the origin with one empty path and treat its diagonal continuation in the usual way; on the axes, the only paths are all-$R$ or all-$U$.",
+          "Filling the table through $(5,5)$ gives $(R_{5,5},U_{5,5},D_{5,5})=(28,28,27)$, so the total is $28+28+27=83$."
+        ],
+        "stepsZh": [
+          "设 $R_{i,j},U_{i,j},D_{i,j}$ 分别表示到达 $(i,j)$ 且末步为 $R,U,D$ 的路径数。",
+          "由禁转条件，$R_{i,j}=R_{i-1,j}+D_{i-1,j}$，$U_{i,j}=U_{i,j-1}+D_{i,j-1}$，$D_{i,j}=R_{i-1,j-1}+U_{i-1,j-1}+D_{i-1,j-1}$。",
+          "原点设一条空路径，并按通常方式允许它开始任一合法方向；坐标轴上分别只有全 $R$ 或全 $U$ 的路径。",
+          "逐格计算到 $(5,5)$ 得 $(R_{5,5},U_{5,5},D_{5,5})=(28,28,27)$，总数为 $28+28+27=83$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/13"
+  },
+  "aime-2005i-q14": {
+    "summary": "The points $A(0,12)$, $B(10,9)$, $C(8,0)$, and $D(-4,7)$ lie on four different sides of a unique square. If its area is $K$, find the remainder when $10K$ is divided by $1000$.",
+    "summaryZh": "点 $A(0,12)$、$B(10,9)$、$C(8,0)$、$D(-4,7)$ 分别位于某个唯一正方形的四条不同边上。若该正方形面积为 $K$，求 $10K$ 除以 $1000$ 的余数。",
+    "answer": "936",
+    "answerZh": "936",
+    "methods": [{
+      "title": "Match the distances between opposite sides",
+      "titleZh": "令两组对边距离相等",
+      "topics": [{"en":"Coordinate geometry","zh":"坐标几何"},{"en":"Point-line distance","zh":"点线距离"},{"en":"Square","zh":"正方形"}],
+      "steps": [
+        "Segments $AC$ and $BD$ cross, so $A,C$ must lie on opposite sides, and $B,D$ on the other opposite pair. Let the side through $B$ have slope $m$: $mx-y+9-10m=0$. A perpendicular side through $C$ is $x+my-8=0$.",
+        "The two separations must equal the square's side length. Using point-line distances gives $|2-14m|/\\sqrt{m^2+1}=|12m-8|/\\sqrt{m^2+1}$.",
+        "Thus $m=5/13$ or $m=-3$. The first makes $A$ and $C$ lie on opposite sides of the line through $B$, so that line cannot be a boundary side; hence $m=-3$.",
+        "The side length is $|12(-3)-8|/\\sqrt{10}=44/\\sqrt{10}$. Therefore $K=1936/10$, so $10K=1936$ and the remainder is $936$."
+      ],
+      "stepsZh": [
+        "线段 $AC$ 与 $BD$ 相交，因此 $A,C$ 必在一组对边上，$B,D$ 在另一组对边上。设经过 $B$ 的边斜率为 $m$，其方程为 $mx-y+9-10m=0$；经过 $C$ 的垂直边为 $x+my-8=0$。",
+        "两组对边间距都等于正方形边长。利用点到直线距离公式得 $|2-14m|/\\sqrt{m^2+1}=|12m-8|/\\sqrt{m^2+1}$。",
+        "解得 $m=5/13$ 或 $m=-3$。前者使 $A,C$ 位于经过 $B$ 的直线两侧，该直线不可能是正方形的一条边，故 $m=-3$。",
+        "边长为 $|12(-3)-8|/\\sqrt{10}=44/\\sqrt{10}$。因此 $K=1936/10$，从而 $10K=1936$，所求余数为 $936$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/14"
+  },
+  "aime-2005i-q15": {
+    "summary": "In triangle $ABC$, $AB=20$. The incircle cuts the median from $C$ into three equal segments. If the area is $m\\sqrt n$, where $n$ is squarefree, find $m+n$.",
+    "summaryZh": "在三角形 $ABC$ 中，$AB=20$。内切圆把从 $C$ 出发的中线分成三个等长线段。若三角形面积为 $m\\sqrt n$，其中 $n$ 不含任何质数平方因子，求 $m+n$。",
+    "answer": "038",
+    "answerZh": "038",
+    "methods": [{
+      "title": "Combine power of a point with the median formula",
+      "titleZh": "结合点幂与中线公式",
+      "topics": [{"en":"Power of a point","zh":"点幂"},{"en":"Incircle tangents","zh":"内切圆切线"},{"en":"Median formula","zh":"中线公式"},{"en":"Heron's formula","zh":"海伦公式"}],
+      "steps": [
+        "Let $M$ be the midpoint of $AB$. Relabel $A,B$ if needed so the incircle touches $AB$ at $T$ on $AM$. Let it meet $CM$ at $S,N$ in the order $C,S,N,M$, with $CS=SN=NM=CM/3$, and touch $AC$ at $R$.",
+        "Power of a point gives $MT^2=MN\\cdot MS=2CM^2/9$ and $CR^2=CS\\cdot CN=2CM^2/9$. Thus $MT=CR$. Since tangents from $A$ satisfy $AT=AR$, we get $AC=AR+RC=AT+TM=AM=10$.",
+        "Let $a=BC$ and semiperimeter $s=15+a/2$. Since $AT=s-a=15-a/2$, $MT=10-AT=(a-10)/2$. Apollonius' theorem gives $CM^2=(a^2-100)/2$.",
+        "From $MT^2=2CM^2/9$, $(a-10)^2/4=(a^2-100)/9$. As $a>10$, cancel $a-10$ to obtain $9(a-10)=4(a+10)$, so $a=26$. The sides are $10,20,26$, and Heron's formula gives area $\\sqrt{28\\cdot18\\cdot8\\cdot2}=24\\sqrt{14}$. Hence $m+n=24+14=38$, recorded as $038$."
+      ],
+      "stepsZh": [
+        "设 $M$ 为 $AB$ 中点。必要时交换 $A,B$，使内切圆在 $AB$ 上的切点 $T$ 位于 $AM$。设内切圆与 $CM$ 依次交于 $S,N$，且 $CS=SN=NM=CM/3$；再设它与 $AC$ 相切于 $R$。",
+        "由点幂，$MT^2=MN\\cdot MS=2CM^2/9$，且 $CR^2=CS\\cdot CN=2CM^2/9$，故 $MT=CR$。又因从 $A$ 引出的两条切线满足 $AT=AR$，所以 $AC=AR+RC=AT+TM=AM=10$。",
+        "令 $a=BC$，半周长 $s=15+a/2$。切线长 $AT=s-a=15-a/2$，故 $MT=10-AT=(a-10)/2$。由阿波罗尼斯定理，$CM^2=(a^2-100)/2$。",
+        "代入 $MT^2=2CM^2/9$ 得 $(a-10)^2/4=(a^2-100)/9$。因 $a>10$，约去 $a-10$ 得 $9(a-10)=4(a+10)$，所以 $a=26$。三边为 $10,20,26$，海伦公式给出面积 $\\sqrt{28\\cdot18\\cdot8\\cdot2}=24\\sqrt{14}$，故 $m+n=24+14=38$，记为 $038$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005I/problem/15"
+  }
+}
