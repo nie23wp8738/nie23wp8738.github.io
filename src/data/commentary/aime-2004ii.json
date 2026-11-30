@@ -1,0 +1,416 @@
+{
+  "aime-2004ii-q1": {
+    "summary": "A chord is perpendicular to a radius at that radius's midpoint. The ratio of the larger circular segment to the smaller is $(a\\pi+b\\sqrt c)/(d\\pi-e\\sqrt f)$, where $a$ and $e$ are coprime and $c,f$ are squarefree. Find the remainder of $abcdef$ modulo $1000$.",
+    "summaryZh": "一条弦在某条半径的中点处与该半径垂直。弦把圆分成大小两个区域，其面积比写成 $(a\\pi+b\\sqrt c)/(d\\pi-e\\sqrt f)$，其中 $a,e$ 互质，$c,f$ 均为无平方因子的正整数。求 $abcdef$ 除以 $1000$ 的余数。",
+    "answer": "592",
+    "answerZh": "592",
+    "methods": [{
+      "title": "Subtract a triangle from a sector",
+      "titleZh": "用扇形减三角形",
+      "topics": [{"en":"Circle sectors","zh":"圆与扇形"},{"en":"Area ratios","zh":"面积比"}],
+      "steps": [
+        "Scale the circle to radius $2$. The chord is then distance $1$ from the center, so the radii to its endpoints subtend $120^\\circ$.",
+        "The $120^\\circ$ sector has area $4\\pi/3$, and the triangle between the two radii has area $\\tfrac12(2)(2)\\sin120^\\circ=\\sqrt3$.",
+        "Thus the small segment has area $4\\pi/3-\\sqrt3$, while the rest of the disk has area $8\\pi/3+\\sqrt3$.",
+        "Their ratio is $(8\\pi+3\\sqrt3)/(4\\pi-3\\sqrt3)$. Hence $(a,b,c,d,e,f)=(8,3,3,4,3,3)$, and $abcdef=2592\\equiv592\\pmod{1000}$."
+      ],
+      "stepsZh": [
+        "不妨把圆半径缩放为 $2$。弦到圆心的距离为 $1$，所以连接圆心与两弦端点的半径夹角为 $120^\\circ$。",
+        "$120^\\circ$ 扇形面积为 $4\\pi/3$，两条半径与弦围成的三角形面积为 $\\tfrac12(2)(2)\\sin120^\\circ=\\sqrt3$。",
+        "因此小弓形面积为 $4\\pi/3-\\sqrt3$，大区域面积为 $8\\pi/3+\\sqrt3$。",
+        "面积比为 $(8\\pi+3\\sqrt3)/(4\\pi-3\\sqrt3)$。故 $(a,b,c,d,e,f)=(8,3,3,4,3,3)$，而 $abcdef=2592\\equiv592\\pmod{1000}$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/1"
+  },
+  "aime-2004ii-q2": {
+    "summary": "A jar initially contains $10$ red and $10$ blue candies. Terry draws two at random, and Mary then draws two from the remaining candies. If the probability that their unordered color combinations agree is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "罐中原有 $10$ 颗红糖和 $10$ 颗蓝糖。Terry 随机取两颗，随后 Mary 从剩余糖果中随机取两颗。若两人所得的无序颜色组合相同的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "441",
+    "answerZh": "441",
+    "methods": [
+      {
+        "title": "Separate the three matching color patterns",
+        "titleZh": "按三种相同颜色组合分类",
+        "topics": [{"en":"Hypergeometric probability","zh":"超几何概率"},{"en":"Casework","zh":"分类讨论"}],
+        "steps": [
+          "The two draws can match as red-red, blue-blue, or one of each.",
+          "The two monochromatic cases together have probability $2\\cdot\\frac{\\binom{10}{2}}{\\binom{20}{2}}\\cdot\\frac{\\binom{8}{2}}{\\binom{18}{2}}$.",
+          "The mixed case has probability $\\frac{10\\cdot10}{\\binom{20}{2}}\\cdot\\frac{9\\cdot9}{\\binom{18}{2}}$.",
+          "Adding gives $(2\\cdot45\\cdot28+100\\cdot81)/(190\\cdot153)=10620/29070=118/323$. Therefore $m+n=118+323=441$."
+        ],
+        "stepsZh": [
+          "两人的组合相同有三类：均为红红、均为蓝蓝，或均为一红一蓝。",
+          "两个同色情形的概率之和为 $2\\cdot\\frac{\\binom{10}{2}}{\\binom{20}{2}}\\cdot\\frac{\\binom{8}{2}}{\\binom{18}{2}}$。",
+          "混色情形的概率为 $\\frac{10\\cdot10}{\\binom{20}{2}}\\cdot\\frac{9\\cdot9}{\\binom{18}{2}}$。",
+          "相加得 $(2\\cdot45\\cdot28+100\\cdot81)/(190\\cdot153)=10620/29070=118/323$，所以 $m+n=118+323=441$。"
+        ]
+      },
+      {
+        "title": "Count ordered pairs of two-candy hands",
+        "titleZh": "直接计数两份二糖组合",
+        "topics": [{"en":"Combinatorial probability","zh":"组合概率"},{"en":"Sequential sampling","zh":"连续抽样"}],
+        "steps": [
+          "All ordered pairs of disjoint two-candy hands are equally likely, giving $\\binom{20}{2}\\binom{18}{2}$ outcomes.",
+          "Matching red-red hands contribute $\\binom{10}{2}\\binom{8}{2}$ outcomes, and matching blue-blue hands contribute the same number.",
+          "Matching mixed hands contribute $(10\\cdot10)(9\\cdot9)$ outcomes. Dividing the favorable total by the common denominator again gives $118/323$, hence $441$."
+        ],
+        "stepsZh": [
+          "所有有先后顺序且互不重叠的两份二糖组合等可能，总数为 $\\binom{20}{2}\\binom{18}{2}$。",
+          "两份都是红红的情形有 $\\binom{10}{2}\\binom{8}{2}$ 种，蓝蓝同样多。",
+          "两份都是一红一蓝的情形有 $(10\\cdot10)(9\\cdot9)$ 种。除以总数并约分仍得 $118/323$，答案为 $441$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/2"
+  },
+  "aime-2004ii-q3": {
+    "summary": "A rectangular solid is assembled from $N$ unit cubes. When three mutually adjacent faces are visible, exactly $231$ unit cubes are hidden. Find the least possible $N$.",
+    "summaryZh": "一个长方体由 $N$ 个单位立方体拼成。从一个方向观察时可见三个两两相邻的面，恰有 $231$ 个单位立方体完全看不见。求 $N$ 的最小可能值。",
+    "answer": "384",
+    "answerZh": "384",
+    "methods": [{
+      "title": "Factor the hidden inner block",
+      "titleZh": "分解隐藏内块的尺寸",
+      "topics": [{"en":"Rectangular prisms","zh":"长方体"},{"en":"Integer optimization","zh":"整数优化"}],
+      "steps": [
+        "Let the side lengths in unit cubes be $p,q,r$. The cubes touching none of the three visible faces form a $(p-1)\\times(q-1)\\times(r-1)$ block.",
+        "Therefore $(p-1)(q-1)(r-1)=231=3\\cdot7\\cdot11$.",
+        "Up to order, the three-factor decompositions are $3\\cdot7\\cdot11$, $1\\cdot3\\cdot77$, $1\\cdot7\\cdot33$, $1\\cdot11\\cdot21$, and $1\\cdot1\\cdot231$.",
+        "Adding $1$ to each factor gives volumes $4\\cdot8\\cdot12=384$, $2\\cdot4\\cdot78=624$, $2\\cdot8\\cdot34=544$, $2\\cdot12\\cdot22=528$, and $2\\cdot2\\cdot232=928$. The minimum is $384$."
+      ],
+      "stepsZh": [
+        "设长方体三个方向分别有 $p,q,r$ 个单位立方体。完全不接触三个可见面的立方体组成一个 $(p-1)\\times(q-1)\\times(r-1)$ 内块。",
+        "因此 $(p-1)(q-1)(r-1)=231=3\\cdot7\\cdot11$。",
+        "不计顺序的三因子分解为 $3\\cdot7\\cdot11$、$1\\cdot3\\cdot77$、$1\\cdot7\\cdot33$、$1\\cdot11\\cdot21$、$1\\cdot1\\cdot231$。",
+        "各因子加 $1$ 后，对应体积依次为 $384,624,544,528,928$，故最小值为 $384$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/3"
+  },
+  "aime-2004ii-q4": {
+    "summary": "Count the positive integers below $10{,}000$ whose decimal representations use at most two distinct digits.",
+    "summaryZh": "求所有小于 $10{,}000$ 且十进制表示中至多出现两种不同数码的正整数个数。",
+    "answer": "927",
+    "answerZh": "927",
+    "methods": [
+      {
+        "title": "Count by number of digits",
+        "titleZh": "按位数直接计数",
+        "topics": [{"en":"Digits","zh":"数码"},{"en":"Casework","zh":"分类计数"}],
+        "steps": [
+          "All $99$ one- and two-digit positive integers qualify.",
+          "For three digits, there are $9$ repdigits. Otherwise choose the leading digit $a$ in $9$ ways, a second digit $b\\ne a$ in $9$ ways, and a nonempty subset of the last two positions for $b$: $2^2-1=3$ patterns. This gives $9+3\\cdot81=252$.",
+          "For four digits, the same argument gives $9+(2^3-1)\\cdot81=576$.",
+          "The total is $99+252+576=927$."
+        ],
+        "stepsZh": [
+          "所有一位数和两位正整数都符合，共 $99$ 个。",
+          "三位数中，三位全相同有 $9$ 个。否则首位数码 $a$ 有 $9$ 种，另一数码 $b\\ne a$ 有 $9$ 种，并在后两位的非空位置子集中放置 $b$，共有 $2^2-1=3$ 种模式。因此有 $9+3\\cdot81=252$ 个。",
+          "四位数同理有 $9+(2^3-1)\\cdot81=576$ 个。",
+          "总数为 $99+252+576=927$。"
+        ]
+      },
+      {
+        "title": "Subtract numbers using at least three digits",
+        "titleZh": "用补集计数",
+        "topics": [{"en":"Complementary counting","zh":"补集计数"},{"en":"Digit arrangements","zh":"数码排列"}],
+        "steps": [
+          "Among $1,2,\\ldots,9999$, a bad three-digit number uses three distinct digits: $9\\cdot9\\cdot8$ choices.",
+          "A bad four-digit number either uses exactly three distinct digits or four. The counts are $\\binom42(9\\cdot9\\cdot8)$ and $9\\cdot9\\cdot8\\cdot7$.",
+          "Thus there are $9\\cdot9\\cdot8+6(9\\cdot9\\cdot8)+9\\cdot9\\cdot8\\cdot7=9072$ bad numbers, leaving $9999-9072=927$."
+        ],
+        "stepsZh": [
+          "在 $1,2,\\ldots,9999$ 中，不合格的三位数必须使用三个不同数码，共 $9\\cdot9\\cdot8$ 个。",
+          "不合格的四位数使用恰好三种或四种数码，数量分别为 $\\binom42(9\\cdot9\\cdot8)$ 与 $9\\cdot9\\cdot8\\cdot7$。",
+          "故不合格数共有 $9072$ 个，合格数为 $9999-9072=927$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/4"
+  },
+  "aime-2004ii-q5": {
+    "summary": "A job was scheduled for $1000$ equal-rate workers. They completed the first quarter with all $1000$, the second with $900$, and the third with $800$. After three quarters are complete, find the minimum number of additional workers beyond the remaining $800$ needed to finish no later than the original deadline.",
+    "summaryZh": "某项工程原计划由 $1000$ 名效率相同的工人按期完成。第一季度工作由 $1000$ 人完成，第二季度由 $900$ 人完成，第三季度由 $800$ 人完成。完成四分之三的工程后，为不晚于原定工期完工，除现有 $800$ 人外至少还需增聘多少人？",
+    "answer": "766",
+    "answerZh": "766",
+    "methods": [{
+      "title": "Use worker-time units",
+      "titleZh": "使用工时单位",
+      "topics": [{"en":"Work rates","zh":"工程效率"},{"en":"Inequalities","zh":"不等式"}],
+      "steps": [
+        "Choose one time unit so that $1000$ workers complete one quarter of the job in one unit. The full schedule is then $4$ units.",
+        "The first three quarters take $1$, $1000/900=10/9$, and $1000/800=5/4$ units, totaling $121/36$.",
+        "Only $4-121/36=23/36$ of a unit remains. If the final workforce is $w$, it must satisfy $w(23/36)\\ge1000$.",
+        "Thus $w\\ge36000/23$, so the least integer workforce is $1566$. Since $800$ workers remain, the minimum number added is $1566-800=766$."
+      ],
+      "stepsZh": [
+        "取一个时间单位，使 $1000$ 人恰好在一单位时间内完成四分之一工程，则总工期为 $4$ 单位。",
+        "前三个四分之一分别耗时 $1$、$1000/900=10/9$、$1000/800=5/4$，合计 $121/36$。",
+        "剩余时间仅为 $4-121/36=23/36$。若最后工人数为 $w$，则须有 $w(23/36)\\ge1000$。",
+        "所以 $w\\ge36000/23$，最少需 $1566$ 人。现有 $800$ 人，至少再增聘 $1566-800=766$ 人。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/5"
+  },
+  "aime-2004ii-q6": {
+    "summary": "Three monkeys divide a banana pile. The first takes some bananas, keeps $3/4$, and splits the rest equally between the other two. The second similarly keeps $1/4$ of what it takes; the third takes all bananas left in the pile, keeps $1/12$, and splits the rest. Every split is integral, and the monkeys' final totals are in ratio $3:2:1$. Find the least initial pile size.",
+    "summaryZh": "三只猴子分一堆香蕉。第一只从堆中取出一些，留下其中的 $3/4$，其余平均给另外两只；第二只也取出一些，留下其中的 $1/4$，其余平分；第三只取走堆中剩余全部香蕉，留下其中的 $1/12$，其余平分。每次分配均为整数，最终三只猴子的香蕉数之比为 $3:2:1$。求最少的初始香蕉总数。",
+    "answer": "408",
+    "answerZh": "408",
+    "methods": [{
+      "title": "Encode all divisibility conditions",
+      "titleZh": "参数化所有整除条件",
+      "topics": [{"en":"Diophantine equations","zh":"丢番图方程"},{"en":"Ratios","zh":"比例"}],
+      "steps": [
+        "Let the three monkeys take $8x$, $8y$, and $24z$ bananas. They keep respectively $6x,2y,2z$ and give each other monkey respectively $x,3y,11z$.",
+        "Their final amounts are $6x+3y+11z$, $x+2y+11z$, and $x+3y+2z$.",
+        "The ratio $3:2:1$ gives $3x+5z=6y$ and $x+4y=7z$. Eliminating $x$ yields $9y=13z$.",
+        "Hence $y=13n$, $z=9n$, and $x=11n$. The initial total is $8x+8y+24z=408n$, minimized at $n=1$."
+      ],
+      "stepsZh": [
+        "令三只猴子依次取出 $8x,8y,24z$ 根香蕉。它们分别留下 $6x,2y,2z$，并分别给另外每只猴子 $x,3y,11z$。",
+        "三只猴子的最终数量依次为 $6x+3y+11z$、$x+2y+11z$、$x+3y+2z$。",
+        "由比例 $3:2:1$ 得 $3x+5z=6y$ 及 $x+4y=7z$。消去 $x$ 得 $9y=13z$。",
+        "故 $y=13n,z=9n,x=11n$。初始总数为 $8x+8y+24z=408n$，在 $n=1$ 时最小为 $408$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/6"
+  },
+  "aime-2004ii-q7": {
+    "summary": "Rectangle $ABCD$ is folded so that $B$ lands at $B'$ on $AD$. The crease $EF$ meets $AB$ at $E$ and $CD$ at $F$. Given $AE=8$, $BE=17$, and $CF=3$, the perimeter is $m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "矩形 $ABCD$ 折叠后，顶点 $B$ 落在边 $AD$ 上的点 $B'$。折痕 $EF$ 分别与 $AB,CD$ 交于 $E,F$。已知 $AE=8$、$BE=17$、$CF=3$，矩形周长为最简分数 $m/n$，求 $m+n$。",
+    "answer": "293",
+    "answerZh": "293",
+    "methods": [{
+      "title": "Use equal distances from the crease",
+      "titleZh": "利用折痕上的等距关系",
+      "topics": [{"en":"Paper folding","zh":"折叠几何"},{"en":"Coordinate geometry","zh":"坐标几何"}],
+      "steps": [
+        "Set $A=(0,0)$, $B=(25,0)$, $D=(0,h)$, and $C=(25,h)$. Then $E=(8,0)$ and $F=(22,h)$.",
+        "Write $B'=(0,b)$. Since $E$ lies on the crease, $EB=EB'=17$, so $8^2+b^2=17^2$ and $b=15$.",
+        "Likewise $FB=FB'$. Therefore $3^2+h^2=22^2+(h-15)^2$, which gives $30h=700$ and $h=70/3$.",
+        "The perimeter is $2(25+70/3)=290/3$. Thus $m+n=290+3=293$."
+      ],
+      "stepsZh": [
+        "建立坐标：$A=(0,0)$、$B=(25,0)$、$D=(0,h)$、$C=(25,h)$，于是 $E=(8,0)$、$F=(22,h)$。",
+        "设 $B'=(0,b)$。因 $E$ 在折痕上，$EB=EB'=17$，故 $8^2+b^2=17^2$，得到 $b=15$。",
+        "同理 $FB=FB'$，所以 $3^2+h^2=22^2+(h-15)^2$，即 $30h=700$，从而 $h=70/3$。",
+        "周长为 $2(25+70/3)=290/3$，故 $m+n=290+3=293$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/7"
+  },
+  "aime-2004ii-q8": {
+    "summary": "How many positive divisors $N$ of $2004^{2004}$ have exactly $2004$ positive divisors themselves?",
+    "summaryZh": "在 $2004^{2004}$ 的所有正因数 $N$ 中，有多少个 $N$ 本身恰有 $2004$ 个正因数？",
+    "answer": "054",
+    "answerZh": "054",
+    "methods": [
+      {
+        "title": "Distribute prime exponents",
+        "titleZh": "分配质因数指数",
+        "topics": [{"en":"Divisor function","zh":"约数函数"},{"en":"Stars and bars","zh":"隔板法"}],
+        "steps": [
+          "Since $2004=2^2\\cdot3\\cdot167$, every divisor of $2004^{2004}$ has the form $N=2^i3^j167^k$.",
+          "The condition $\\tau(N)=2004$ becomes $(i+1)(j+1)(k+1)=2^2\\cdot3\\cdot167$.",
+          "Distribute the two identical factors $2$ among the three ordered factors in $\\binom{4}{2}=6$ ways. Independently place the factor $3$ in one of $3$ factors and $167$ in one of $3$ factors.",
+          "This gives $6\\cdot3\\cdot3=54$ ordered triples. All resulting exponents are within the exponent bounds of $2004^{2004}$, so the answer is $054$."
+        ],
+        "stepsZh": [
+          "因为 $2004=2^2\\cdot3\\cdot167$，任一正因数可写为 $N=2^i3^j167^k$。",
+          "$N$ 恰有 $2004$ 个正因数等价于 $(i+1)(j+1)(k+1)=2^2\\cdot3\\cdot167$。",
+          "把两个相同的质因子 $2$ 分配到三个有序因子中，有 $\\binom{4}{2}=6$ 种；质因子 $3$ 与 $167$ 各自可放入三个因子中的任意一个。",
+          "所以有 $6\\cdot3\\cdot3=54$ 个有序三元组，且所有指数均未超过 $2004^{2004}$ 的上界，答案记为 $054$。"
+        ]
+      },
+      {
+        "title": "List factor triples by symmetry",
+        "titleZh": "按对称性列举因子三元组",
+        "topics": [{"en":"Factorization","zh":"因数分解"},{"en":"Permutations","zh":"排列"}],
+        "steps": [
+          "The factors $(i+1,j+1,k+1)$ form an ordered positive triple with product $2004$.",
+          "Eight unordered triples have three distinct entries: $\\{1002,2,1\\}$, $\\{668,3,1\\}$, $\\{501,4,1\\}$, $\\{334,6,1\\}$, $\\{334,3,2\\}$, $\\{167,12,1\\}$, $\\{167,6,2\\}$, and $\\{167,4,3\\}$.",
+          "Two more, $\\{2004,1,1\\}$ and $\\{501,2,2\\}$, have a repeated entry. Therefore the ordered count is $8\\cdot6+2\\cdot3=54$."
+        ],
+        "stepsZh": [
+          "三个因子 $(i+1,j+1,k+1)$ 是乘积为 $2004$ 的有序正整数三元组。",
+          "有八组无序三元组的三项互异：$\\{1002,2,1\\}$、$\\{668,3,1\\}$、$\\{501,4,1\\}$、$\\{334,6,1\\}$、$\\{334,3,2\\}$、$\\{167,12,1\\}$、$\\{167,6,2\\}$、$\\{167,4,3\\}$。",
+          "另有 $\\{2004,1,1\\}$ 与 $\\{501,2,2\\}$ 各含一对相同项。因此有序总数为 $8\\cdot6+2\\cdot3=54$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/8"
+  },
+  "aime-2004ii-q9": {
+    "summary": "A positive-integer sequence has $a_1=1$ and $a_9+a_{10}=646$. For every $n\\ge1$, $(a_{2n-1},a_{2n},a_{2n+1})$ is geometric and $(a_{2n},a_{2n+1},a_{2n+2})$ is arithmetic. If $a_N$ is the greatest term below $1000$, find $N+a_N$.",
+    "summaryZh": "正整数数列满足 $a_1=1$、$a_9+a_{10}=646$。对每个 $n\\ge1$，$(a_{2n-1},a_{2n},a_{2n+1})$ 成等比数列，而 $(a_{2n},a_{2n+1},a_{2n+2})$ 成等差数列。若 $a_N$ 是数列中小于 $1000$ 的最大项，求 $N+a_N$。",
+    "answer": "973",
+    "answerZh": "973",
+    "methods": [{
+      "title": "Derive the alternating closed forms",
+      "titleZh": "推导奇偶项通式",
+      "topics": [{"en":"Arithmetic and geometric sequences","zh":"等差与等比数列"},{"en":"Induction","zh":"归纳法"}],
+      "steps": [
+        "Let $a_2=r$. The first GP and AP conditions give $a_3=r^2$ and $a_4=r(2r-1)$.",
+        "Inductively, $a_{2k+1}=(kr-(k-1))^2$ and $a_{2k+2}=(kr-(k-1))((k+1)r-k)$.",
+        "Thus $a_9+a_{10}=(4r-3)^2+(4r-3)(5r-4)=(4r-3)(9r-7)=646$. Positivity and integrality give $r=5$.",
+        "Then $a_{16}=(4r-3)(5r-4)$ with the appropriate index form, namely $29\\cdot33=957$, while $a_{17}=33^2=1089$. Hence $N=16$ and $N+a_N=16+957=973$."
+      ],
+      "stepsZh": [
+        "设 $a_2=r$。由首个等比与等差条件得 $a_3=r^2$、$a_4=r(2r-1)$。",
+        "归纳可得 $a_{2k+1}=(kr-(k-1))^2$，$a_{2k+2}=(kr-(k-1))((k+1)r-k)$。",
+        "于是 $a_9+a_{10}=(4r-3)^2+(4r-3)(5r-4)=(4r-3)(9r-7)=646$。结合正整数条件得 $r=5$。",
+        "此时 $a_{16}=29\\cdot33=957<1000$，而 $a_{17}=33^2=1089>1000$。故 $N=16$，所求为 $16+957=973$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/9"
+  },
+  "aime-2004ii-q10": {
+    "summary": "Let $\\mathcal S$ be the integers from $1$ to $2^{40}$ whose binary expansions contain exactly two $1$'s. If a uniformly chosen member is divisible by $9$ with probability $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "设 $\\mathcal S$ 为 $1$ 到 $2^{40}$ 之间二进制表示中恰有两个 $1$ 的整数集合。从中等概率选取一个数，其能被 $9$ 整除的概率为最简分数 $p/q$。求 $p+q$。",
+    "answer": "913",
+    "answerZh": "913",
+    "methods": [{
+      "title": "Count exponent gaps modulo six",
+      "titleZh": "按指数差模六计数",
+      "topics": [{"en":"Binary representation","zh":"二进制"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Counting pairs","zh":"数对计数"}],
+      "steps": [
+        "Every member is uniquely $2^a+2^b$ with $0\\le a<b\\le39$, so $|\\mathcal S|=\\binom{40}{2}=780$.",
+        "It is divisible by $9$ exactly when $2^{b-a}\\equiv-1\\pmod9$. Powers of $2$ modulo $9$ have period $6$, and this happens when $b-a\\equiv3\\pmod6$.",
+        "The possible gaps are $3,9,15,21,27,33,39$. A gap $d$ occurs in $40-d$ pairs, so the favorable count is $37+31+25+19+13+7+1=133$.",
+        "The probability is $133/780$, already reduced. Therefore $p+q=133+780=913$."
+      ],
+      "stepsZh": [
+        "每个集合元素唯一写成 $2^a+2^b$，其中 $0\\le a<b\\le39$，故 $|\\mathcal S|=\\binom{40}{2}=780$。",
+        "该数能被 $9$ 整除当且仅当 $2^{b-a}\\equiv-1\\pmod9$。$2$ 的幂模 $9$ 的周期为 $6$，上述同余恰在 $b-a\\equiv3\\pmod6$ 时成立。",
+        "可行指数差为 $3,9,15,21,27,33,39$。差为 $d$ 的数对有 $40-d$ 个，因此有利数为 $37+31+25+19+13+7+1=133$。",
+        "概率为已约分的 $133/780$，所以 $p+q=913$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/10"
+  },
+  "aime-2004ii-q11": {
+    "summary": "A right circular cone has base radius $600$ and height $200\\sqrt7$. A fly starts on the lateral surface at slant distance $125$ from the vertex and crawls to the exactly opposite generator at slant distance $375\\sqrt2$ from the vertex. Find the shortest possible crawl along the surface.",
+    "summaryZh": "一个正圆锥的底面半径为 $600$、高为 $200\\sqrt7$。一只苍蝇从侧面上距顶点的母线距离为 $125$ 的点出发，沿圆锥侧面爬到正对面母线上距顶点 $375\\sqrt2$ 的点。求最短爬行距离。",
+    "answer": "625",
+    "answerZh": "625",
+    "methods": [{
+      "title": "Unroll the cone",
+      "titleZh": "展开圆锥侧面",
+      "topics": [{"en":"Cone nets","zh":"圆锥展开图"},{"en":"Law of cosines","zh":"余弦定理"}],
+      "steps": [
+        "The slant height is $\\sqrt{600^2+(200\\sqrt7)^2}=800$.",
+        "The developed sector has radius $800$ and arc length $2\\pi(600)=1200\\pi$, so its angle is $(1200\\pi)/(800)=3\\pi/2=270^\\circ$.",
+        "Opposite generators are halfway around the cone and therefore separated by $135^\\circ$ in the sector.",
+        "The straight segment in the development is shortest. By the law of cosines, $d^2=125^2+(375\\sqrt2)^2-2(125)(375\\sqrt2)\\cos135^\\circ=390625=625^2$."
+      ],
+      "stepsZh": [
+        "圆锥母线长为 $\\sqrt{600^2+(200\\sqrt7)^2}=800$。",
+        "展开后扇形半径为 $800$、弧长为 $2\\pi(600)=1200\\pi$，所以圆心角为 $1200\\pi/800=3\\pi/2=270^\\circ$。",
+        "正对面的两条母线相隔半个底面圆周，在展开图中的夹角为 $135^\\circ$。",
+        "展开图中两点间直线最短。由余弦定理，$d^2=125^2+(375\\sqrt2)^2-2(125)(375\\sqrt2)\\cos135^\\circ=390625=625^2$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/11"
+  },
+  "aime-2004ii-q12": {
+    "summary": "In isosceles trapezoid $ABCD$, $AB=6$, $CD=4$, and $AD=BC=5$. Circles centered at $A,B$ have radius $3$; those at $C,D$ have radius $2$. A fifth circle inside is tangent to all four. Its radius is $(-k+m\\sqrt n)/p$, where $n$ is squarefree and $\\gcd(k,p)=1$. Find $k+m+n+p$.",
+    "summaryZh": "等腰梯形 $ABCD$ 中，$AB=6$、$CD=4$、$AD=BC=5$。以 $A,B$ 为圆心的圆半径为 $3$，以 $C,D$ 为圆心的圆半径为 $2$。内部第五个圆与四圆均相切，半径为 $(-k+m\\sqrt n)/p$，其中 $n$ 无平方因子且 $\\gcd(k,p)=1$。求 $k+m+n+p$。",
+    "answer": "134",
+    "answerZh": "134",
+    "methods": [{
+      "title": "Resolve the two tangency heights",
+      "titleZh": "分解上下两组相切高度",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Radical equations","zh":"根式方程"},{"en":"Symmetry","zh":"对称性"}],
+      "steps": [
+        "The horizontal offset of each leg is $(6-4)/2=1$, so the trapezoid height is $\\sqrt{5^2-1^2}=\\sqrt{24}$.",
+        "By symmetry the sought circle's center lies on the common perpendicular bisector of the bases. If its radius is $x$, its distance to $A,B$ is $x+3$, and to $C,D$ is $x+2$.",
+        "Its height above $AB$ is $\\sqrt{(x+3)^2-3^2}=\\sqrt{x^2+6x}$; its distance below $CD$ is $\\sqrt{(x+2)^2-2^2}=\\sqrt{x^2+4x}$. Their sum is $\\sqrt{24}$.",
+        "Squaring carefully twice gives $23x^2+120x-144=0$. The positive root is $x=(-60+48\\sqrt3)/23$, so $k+m+n+p=60+48+3+23=134$."
+      ],
+      "stepsZh": [
+        "每条腰的水平投影为 $(6-4)/2=1$，所以梯形高为 $\\sqrt{5^2-1^2}=\\sqrt{24}$。",
+        "由对称性，所求圆心位于两底的公共垂直平分线上。若其半径为 $x$，则圆心到 $A,B$ 的距离为 $x+3$，到 $C,D$ 的距离为 $x+2$。",
+        "圆心高出 $AB$ 的距离为 $\\sqrt{(x+3)^2-3^2}=\\sqrt{x^2+6x}$，低于 $CD$ 的距离为 $\\sqrt{(x+2)^2-2^2}=\\sqrt{x^2+4x}$，两者之和为 $\\sqrt{24}$。",
+        "谨慎移项并平方两次得 $23x^2+120x-144=0$。正根为 $x=(-60+48\\sqrt3)/23$，故 $k+m+n+p=60+48+3+23=134$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/12"
+  },
+  "aime-2004ii-q13": {
+    "summary": "Convex pentagon $ABCDE$ satisfies $AB\\parallel CE$, $BC\\parallel AD$, and $AC\\parallel DE$, with $\\angle ABC=120^\\circ$, $AB=3$, $BC=5$, and $DE=15$. If $[ABC]/[EBD]=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "凸五边形 $ABCDE$ 满足 $AB\\parallel CE$、$BC\\parallel AD$、$AC\\parallel DE$，且 $\\angle ABC=120^\\circ$、$AB=3$、$BC=5$、$DE=15$。若 $[ABC]/[EBD]=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "484",
+    "answerZh": "484",
+    "methods": [{
+      "title": "Complete a parallelogram and compare heights",
+      "titleZh": "补成平行四边形并比较高",
+      "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Area ratios","zh":"面积比"},{"en":"Parallel lines","zh":"平行线"}],
+      "steps": [
+        "By the law of cosines, $AC^2=3^2+5^2-2(3)(5)\\cos120^\\circ=49$, so $AC=7$.",
+        "Let $F=AD\\cap CE$. Because $AF\\parallel BC$ and $CF\\parallel AB$, quadrilateral $ABCF$ is a parallelogram.",
+        "Let the altitude from $B$ to $AC$ be $h$. Then $F$ is on the opposite parallel to $AC$ at distance $h$ from $AC$. Since $DE\\parallel AC$ and triangles $FAC,FDE$ are similar with scale $DE/AC=15/7$, the distance from $F$ to $DE$ is $15h/7$.",
+        "Because $B$ and $F$ lie on opposite sides of $AC$, their perpendicular separation is $2h$. Continuing from $F$ to the parallel line $DE$ adds $15h/7$, so the altitude from $B$ to $DE$ is $2h+15h/7=29h/7$. Therefore $[ABC]=7h/2$ and $[EBD]=15(29h/7)/2$, so the ratio is $49/435$ and $m+n=484$."
+      ],
+      "stepsZh": [
+        "由余弦定理，$AC^2=3^2+5^2-2(3)(5)\\cos120^\\circ=49$，故 $AC=7$。",
+        "令 $F=AD\\cap CE$。因 $AF\\parallel BC$ 且 $CF\\parallel AB$，四边形 $ABCF$ 为平行四边形。",
+        "设 $B$ 到 $AC$ 的高为 $h$。点 $F$ 位于 $AC$ 另一侧的平行线上，到 $AC$ 的距离也为 $h$。又因 $DE\\parallel AC$，且 $\\triangle FAC\\sim\\triangle FDE$，相似比为 $DE/AC=15/7$，所以 $F$ 到 $DE$ 的距离为 $15h/7$。",
+        "按凸五边形的点序，$B$ 与 $F$ 在 $AC$ 两侧，因此 $B$ 到 $DE$ 的总距离为 $h+h+15h/7=29h/7$。于是 $[ABC]=7h/2$，$[EBD]=15(29h/7)/2$，面积比为 $49/435$，故 $m+n=484$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/13"
+  },
+  "aime-2004ii-q14": {
+    "summary": "Start with a string of $n$ digits, all equal to $7$, and insert plus signs between selected adjacent digits. For how many values of $n$ can the resulting sum equal $7000$?",
+    "summaryZh": "从由 $n$ 个数码 $7$ 组成的字符串出发，在若干相邻数码之间插入加号。问有多少个 $n$ 值能使所得算式的和等于 $7000$？",
+    "answer": "108",
+    "answerZh": "108",
+    "methods": [{
+        "title": "Count one-, two-, and three-digit blocks",
+        "titleZh": "统计一位、两位与三位数块",
+        "topics": [{"en":"Linear Diophantine equations","zh":"线性丢番图方程"},{"en":"Intervals","zh":"区间覆盖"}],
+        "steps": [
+          "No block can contain four 7s because $7777>7000$. Let $x,y,z$ be the numbers of blocks $7,77,777$.",
+          "Dividing the target sum by $7$ gives $x+11y+111z=1000$, while the string length is $n=x+2y+3z$.",
+          "Eliminate $x$: $n=1000-9(y+12z)$. Thus distinct $n$ correspond exactly to distinct values $v=y+12z$ for which $11y+111z\\le1000$.",
+          "For fixed $z$, $0\\le y\\le\\lfloor(1000-111z)/11\\rfloor$, so $v$ fills an integer interval beginning at $12z$. For $z=0,1,\\ldots,8$, these intervals overlap and cover $0$ through $106$.",
+          "For $z=9$, only $y=0$ is possible, giving the additional value $v=108$. Hence there are $107+1=108$ possible lengths."
+        ],
+        "stepsZh": [
+          "任何一段都不能含四个 $7$，因为 $7777>7000$。设一位块 $7$、两位块 $77$、三位块 $777$ 的数量分别为 $x,y,z$。",
+          "把目标和除以 $7$ 得 $x+11y+111z=1000$，而字符串长度为 $n=x+2y+3z$。",
+          "消去 $x$ 得 $n=1000-9(y+12z)$。因此不同的 $n$ 与满足 $11y+111z\\le1000$ 的不同 $v=y+12z$ 一一对应。",
+          "固定 $z$ 时，$0\\le y\\le\\lfloor(1000-111z)/11\\rfloor$，所以 $v$ 填满一个从 $12z$ 开始的整数区间。当 $z=0,1,\\ldots,8$ 时，这些区间相互衔接并覆盖 $0$ 到 $106$。",
+          "当 $z=9$ 时只有 $y=0$，另得 $v=108$。故共有 $107+1=108$ 个长度。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/14"
+  },
+  "aime-2004ii-q15": {
+    "summary": "A $1024\\times1$ strip is divided into unit squares. Repeatedly fold the right half over the left half, ten folds in all, until the strip becomes one stack of $1024$ squares. How many squares lie below the square that was originally number $942$ from the left?",
+    "summaryZh": "一条 $1024\\times1$ 的纸带被分成 $1024$ 个单位正方形。每次都把右半部分向左对折，共折十次，最终成为一叠 $1024$ 层。原来从左数第 $942$ 个正方形下方有多少层？",
+    "answer": "593",
+    "answerZh": "593",
+    "methods": [{
+      "title": "Track horizontal and vertical positions",
+      "titleZh": "同步追踪横向与层高位置",
+      "topics": [{"en":"Paper folding","zh":"折纸"},{"en":"Recursion","zh":"递推"},{"en":"State tracking","zh":"状态追踪"}],
+      "steps": [
+        "After $f$ folds, the strip has length $2^{10-f}$ and thickness $2^f$. Track $L$, the position from the left, and $B$, the layer from the bottom.",
+        "If a square is in the left half, both coordinates stay unchanged. If it is in the right half of a strip of length $r$, the new horizontal coordinate is $r+1-L$; folding reverses the layer order, so with new thickness $2c$, the new bottom coordinate is $2c+1-B$.",
+        "Starting from $(L,B)=(942,1)$, the ten states are $(83,2),(83,2),(83,2),(46,15),(19,18),(14,47),(3,82),(3,82),(2,431),(1,594)$.",
+        "The final square is layer $594$ from the bottom, so exactly $594-1=593$ squares lie below it."
+      ],
+      "stepsZh": [
+        "折叠 $f$ 次后，纸带长度为 $2^{10-f}$、厚度为 $2^f$。用 $L$ 表示从左数的位置，用 $B$ 表示从下数的层号。",
+        "若目标方格在左半段，则两个坐标均不变；若在长度为 $r$ 的纸带右半段，新横坐标为 $r+1-L$。折叠会翻转层序，若新厚度为 $2c$，则新底层坐标为 $2c+1-B$。",
+        "从 $(L,B)=(942,1)$ 开始，十次折叠后的状态依次为 $(83,2),(83,2),(83,2),(46,15),(19,18),(14,47),(3,82),(3,82),(2,431),(1,594)$。",
+        "最终该方格从下数第 $594$ 层，因此其下方有 $594-1=593$ 层。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2004II/problem/15"
+  }
+}
