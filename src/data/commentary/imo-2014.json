@@ -1,0 +1,206 @@
+{
+  "imo-2014-q1": {
+    "summary": "Let $a_0<a_1<a_2<\\cdots$ be an infinite strictly increasing sequence of positive integers. Prove that there is exactly one integer $n\\ge1$ for which $$a_n<\\frac{a_0+a_1+\\cdots+a_n}{n}\\le a_{n+1}.$$",
+    "summaryZh": "设 $a_0<a_1<a_2<\\cdots$ 是严格递增的正整数无限序列。证明：恰有一个整数 $n\\ge1$ 满足 $$a_n<\\frac{a_0+a_1+\\cdots+a_n}{n}\\le a_{n+1}$$。",
+    "answer": "There is a unique such index: it is the last $n\\ge1$ for which $d_n=a_0+\\cdots+a_n-na_n$ is positive.",
+    "answerZh": "满足条件的指标唯一；它正是 $d_n=a_0+\\cdots+a_n-na_n$ 最后一次为正时的 $n$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2014/2014_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Track a strictly decreasing integer sequence",
+        "titleZh": "构造严格递减的整数序列",
+        "topics": [
+          { "en": "Sequences", "zh": "数列" },
+          { "en": "Monovariants", "zh": "单调量" },
+          { "en": "Discrete intermediate value principle", "zh": "离散介值思想" }
+        ],
+        "steps": [
+          "For $n\\ge1$, define $$d_n=(a_0+a_1+\\cdots+a_n)-na_n.$$ The first required inequality is exactly $d_n>0$.",
+          "Also, $$na_{n+1}-(a_0+\\cdots+a_n)=-d_{n+1},$$ so the second required inequality is equivalent to $d_{n+1}\\le0$. Thus we seek the unique sign change $d_n>0\\ge d_{n+1}$.",
+          "We have $d_1=a_0>0$, while $$d_{n+1}-d_n=n(a_n-a_{n+1})<0.$$ Hence $(d_n)$ is a strictly decreasing sequence of integers.",
+          "Because the decrease from $d_n$ to $d_{n+1}$ is the positive integer $n(a_{n+1}-a_n)\\ge n$, the sequence cannot remain positive: indeed $d_n\\le d_1-\\sum_{j=1}^{n-1}j$, which eventually becomes negative.",
+          "Consequently there is a last positive term $d_n$. For this and only this index, $d_n>0\\ge d_{n+1}$, proving both existence and uniqueness."
+        ],
+        "stepsZh": [
+          "对 $n\\ge1$ 定义 $$d_n=(a_0+a_1+\\cdots+a_n)-na_n$$。 所求第一个不等式恰好等价于 $d_n>0$。",
+          "另一方面，$$na_{n+1}-(a_0+\\cdots+a_n)=-d_{n+1},$$ 所以第二个不等式等价于 $d_{n+1}\\le0$。因此只需证明恰有一次符号跨越 $d_n>0\\ge d_{n+1}$。",
+          "有 $d_1=a_0>0$，并且 $$d_{n+1}-d_n=n(a_n-a_{n+1})<0$$。因而 $(d_n)$ 是严格递减的整数序列。",
+          "从 $d_n$ 到 $d_{n+1}$ 至少下降正整数 $n(a_{n+1}-a_n)\\ge n$，故它不可能始终为正；事实上 $d_n\\le d_1-\\sum_{j=1}^{n-1}j$，右端最终为负。",
+          "所以 $(d_n)$ 存在最后一个正项。对这个且仅对这个指标，有 $d_n>0\\ge d_{n+1}$，从而存在性与唯一性同时得证。"
+        ]
+      }
+    ]
+  },
+  "imo-2014-q2": {
+    "summary": "Place $n$ nonattacking rooks on an $n\\times n$ board, one in every row and every column. Determine the largest positive integer $k$ such that every such placement contains a consecutive $k\\times k$ block with no rook.",
+    "summaryZh": "在 $n\\times n$ 棋盘上放置 $n$ 个互不攻击的车，使每行、每列恰有一个车。求最大的正整数 $k$，使任意这种布局中都存在一个由连续行列组成、且不含车的 $k\\times k$ 方块。",
+    "answer": "$$k=\\left\\lfloor\\sqrt{n-1}\\right\\rfloor=\\lceil\\sqrt n\\rceil-1.$$",
+    "answerZh": "$$k=\\left\\lfloor\\sqrt{n-1}\\right\\rfloor=\\lceil\\sqrt n\\rceil-1$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2014/2014_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Sharp threshold and a digit-transposition construction",
+        "titleZh": "临界值证明与数位转置构造",
+        "topics": [
+          { "en": "Extremal combinatorics", "zh": "极值组合" },
+          { "en": "Board configurations", "zh": "棋盘构造" },
+          { "en": "Pigeonhole principle", "zh": "抽屉原理" }
+        ],
+        "steps": [
+          "Fix an integer $\\ell\\ge1$. We prove the sharp threshold: every placement has an empty $\\ell\\times\\ell$ block if $n>\\ell^2$, whereas some placement has no such block if $n\\le\\ell^2$.",
+          "Assume $n>\\ell^2$. Choose the row whose rook lies in the leftmost column, and take any $\\ell$ consecutive rows containing it. These rows contain exactly $\\ell$ rooks. Delete their leftmost $n-\\ell^2$ columns; at least the selected rook disappears. The remaining $\\ell\\times\\ell^2$ rectangle splits into $\\ell$ consecutive $\\ell\\times\\ell$ blocks but contains at most $\\ell-1$ rooks. One block is therefore empty.",
+          "For the converse begin with $n=\\ell^2$. Number rows and columns $0,1,\\ldots,\\ell^2-1$. For every $0\\le i,j<\\ell$, place a rook at $$(i\\ell+j,\\ j\\ell+i).$$ Writing an index as a two-digit base-$\\ell$ number shows immediately that every row and column occurs exactly once.",
+          "Consider any $\\ell$ consecutive rows, starting at row $p\\ell+q$. The occupied columns, in increasing order, begin no later than $\\ell-1$, end no earlier than $(\\ell-1)\\ell$, and consecutive occupied columns differ by at most $\\ell$. Hence every interval of $\\ell$ consecutive columns meets this list. Thus every consecutive $\\ell\\times\\ell$ block contains a rook.",
+          "If $n<\\ell^2$, remove the bottom $\\ell^2-n$ rows and the rightmost $\\ell^2-n$ columns from this construction. Removing boundary strips cannot create an empty surviving $\\ell\\times\\ell$ block. The same number of rows and columns are now rook-free; pair them and add one rook at each paired intersection. This restores one rook per row and column without destroying the covering property.",
+          "Therefore $\\ell$ is guaranteed exactly when $\\ell^2<n$. The largest such integer is $\\lfloor\\sqrt{n-1}\\rfloor$."
+        ],
+        "stepsZh": [
+          "固定整数 $\\ell\\ge1$。我们证明精确临界结论：若 $n>\\ell^2$，任意布局都有空的 $\\ell\\times\\ell$ 方块；若 $n\\le\\ell^2$，则存在没有这种空方块的布局。",
+          "先设 $n>\\ell^2$。取车位于最左列的那一行，并取包含它的 $\\ell$ 个连续行。这些行中恰有 $\\ell$ 个车。删去其中最左侧的 $n-\\ell^2$ 列，至少删掉了刚才选定的车。余下的 $\\ell\\times\\ell^2$ 长方形可分成 $\\ell$ 个连续的 $\\ell\\times\\ell$ 方块，但至多还含 $\\ell-1$ 个车，所以至少一个方块为空。",
+          "反向构造先处理 $n=\\ell^2$。把行、列编号为 $0,1,\\ldots,\\ell^2-1$。对每个 $0\\le i,j<\\ell$，在 $$(i\\ell+j,\\ j\\ell+i)$$ 放一个车。把编号看作两位 $\\ell$ 进制数，即可看出每行、每列恰出现一次。",
+          "考察从第 $p\\ell+q$ 行开始的任意 $\\ell$ 个连续行。把其中车所在的列从小到大排列：首项不超过 $\\ell-1$，末项不小于 $(\\ell-1)\\ell$，且相邻两项之差不超过 $\\ell$。所以任意 $\\ell$ 个连续列都与该列号集合相交，即每个连续的 $\\ell\\times\\ell$ 方块都含车。",
+          "若 $n<\\ell^2$，从上述大棋盘删去底部 $\\ell^2-n$ 行和最右侧 $\\ell^2-n$ 列。删边界条带不会让保留下来的 $\\ell\\times\\ell$ 方块变空。此时空行与空列数目相同，把它们一一配对，并在对应交点补车；这样恢复每行每列一个车，同时不破坏覆盖性质。",
+          "因此，$\\ell$ 能被所有布局保证，当且仅当 $\\ell^2<n$。最大的这类整数就是 $\\lfloor\\sqrt{n-1}\\rfloor$。"
+        ]
+      }
+    ]
+  },
+  "imo-2014-q3": {
+    "summary": "In a convex quadrilateral $ABCD$, $\\angle ABC=\\angle CDA=90^\\circ$. Let $H$ be the foot from $A$ to $BD$. Points $S\\in AB$ and $T\\in AD$ are chosen so that $H$ lies inside $\\triangle SCT$ and $$\\angle CHS-\\angle CSB=90^\\circ,\\qquad \\angle THC-\\angle DTC=90^\\circ.$$ Prove that $BD$ is tangent to the circumcircle of $\\triangle SHT$.",
+    "summaryZh": "在凸四边形 $ABCD$ 中，$\\angle ABC=\\angle CDA=90^\\circ$。从 $A$ 向 $BD$ 作垂线，垂足为 $H$。取 $S\\in AB$、$T\\in AD$，使 $H$ 位于 $\\triangle SCT$ 内部，且 $$\\angle CHS-\\angle CSB=90^\\circ,\\qquad \\angle THC-\\angle DTC=90^\\circ$$。 证明：$BD$ 与 $\\triangle SHT$ 的外接圆相切。",
+    "answer": "The circumcentre of $\\triangle SHT$ lies on $AH$; hence its radius through $H$ is perpendicular to $BD$, so $BD$ is tangent at $H$.",
+    "answerZh": "$\\triangle SHT$ 的外心位于 $AH$ 上；因此过 $H$ 的半径垂直于 $BD$，故 $BD$ 在 $H$ 点与该圆相切。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2014/2014_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Locate two auxiliary circumcentres",
+        "titleZh": "利用两个辅助三角形的外心",
+        "topics": [
+          { "en": "Circle geometry", "zh": "圆几何" },
+          { "en": "Angle-bisector theorem", "zh": "角平分线定理" },
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" }
+        ],
+        "steps": [
+          "Through $C$ draw the line perpendicular to $CS$, meeting $AB$ at $Q$. Then $$\\angle SQC=90^\\circ-\\angle CSB=180^\\circ-\\angle CHS,$$ so $C,H,S,Q$ are concyclic. Since $\\angle SCQ=90^\\circ$, $SQ$ is a diameter. Hence the circumcentre $K$ of $\\triangle SHC$ lies on $SQ=AB$.",
+          "The analogous construction on the $T$ side shows that the circumcentre $L$ of $\\triangle CHT$ lies on $AD$. Thus $KH=KS=KC$ and $LH=LT=LC$.",
+          "The perpendicular bisector of $HS$ is the internal angle bisector of $\\angle AKH$, and the perpendicular bisector of $HT$ is the internal angle bisector of $\\angle ALH$. By the angle-bisector theorem, these two bisectors meet $AH$ at the same point once we prove $$\\frac{AK}{KH}=\\frac{AL}{LH}.\\tag{1}$$ Their common intersection will then be the circumcentre of $\\triangle SHT$.",
+          "Let $M=KL\\cap HC$. Because both $K$ and $L$ are equidistant from $H$ and $C$, the line $KL$ is the perpendicular bisector of $HC$, so $M$ is the midpoint of $HC$. Let $O$ be the midpoint of $AC$. Since $\\angle B=\\angle D=90^\\circ$, $O$ is the circumcentre of $ABCD$.",
+          "The segment joining the midpoints $O$ and $M$ in $\\triangle AHC$ is parallel to $AH$, hence perpendicular to $BD$. Since $OB=OD$, the same line is the perpendicular bisector of $BD$, and therefore $BM=DM$.",
+          "Now $B,C,M,K$ are cyclic (both right angles subtend $CK$), and similarly $D,C,M,L$ are cyclic with diameter $CL$. Applying the sine rule in these two circles and in $\\triangle AKL$ gives $$\\frac{AK}{AL}=\\frac{\\sin\\angle ALK}{\\sin\\angle AKL}=\\frac{DM}{CL}\\frac{CK}{BM}=\\frac{CK}{CL}=\\frac{KH}{LH}.$$ This is exactly (1).",
+          "Hence the perpendicular bisectors of $HS$ and $HT$ meet on $AH$. The circumcentre of $\\triangle SHT$ lies on $AH\\perp BD$, so the radius to $H$ is perpendicular to $BD$. Therefore $BD$ is tangent to the circumcircle at $H$."
+        ],
+        "stepsZh": [
+          "过 $C$ 作 $CS$ 的垂线，与 $AB$ 交于 $Q$。于是 $$\\angle SQC=90^\\circ-\\angle CSB=180^\\circ-\\angle CHS,$$ 故 $C,H,S,Q$ 共圆。又因 $\\angle SCQ=90^\\circ$，$SQ$ 是该圆直径，所以 $\\triangle SHC$ 的外心 $K$ 位于 $SQ=AB$ 上。",
+          "在 $T$ 一侧作完全类似的构造，可知 $\\triangle CHT$ 的外心 $L$ 位于 $AD$ 上。因此 $KH=KS=KC$ 且 $LH=LT=LC$。",
+          "$HS$ 的垂直平分线就是 $\\angle AKH$ 的内角平分线；$HT$ 的垂直平分线就是 $\\angle ALH$ 的内角平分线。由角平分线定理，只要证明 $$\\frac{AK}{KH}=\\frac{AL}{LH},\\tag{1}$$ 两条角平分线就会在 $AH$ 上交于同一点；该点即为 $\\triangle SHT$ 的外心。",
+          "令 $M=KL\\cap HC$。由于 $K,L$ 都到 $H,C$ 等距，$KL$ 是 $HC$ 的垂直平分线，所以 $M$ 为 $HC$ 中点。令 $O$ 为 $AC$ 中点。因为 $\\angle B=\\angle D=90^\\circ$，$O$ 是四边形 $ABCD$ 的外心。",
+          "在 $\\triangle AHC$ 中，中点连线 $OM\\parallel AH$，故 $OM\\perp BD$。又 $OB=OD$，所以 $OM$ 也是 $BD$ 的垂直平分线，从而 $BM=DM$。",
+          "四点 $B,C,M,K$ 共圆，因为两个直角都对着 $CK$；同理 $D,C,M,L$ 共圆，且直径为 $CL$。分别在这两个圆和 $\\triangle AKL$ 中应用正弦定理，得到 $$\\frac{AK}{AL}=\\frac{\\sin\\angle ALK}{\\sin\\angle AKL}=\\frac{DM}{CL}\\frac{CK}{BM}=\\frac{CK}{CL}=\\frac{KH}{LH}$$。 这正是式 (1)。",
+          "因此 $HS,HT$ 的垂直平分线交于 $AH$ 上，亦即 $\\triangle SHT$ 的外心位于 $AH\\perp BD$。过 $H$ 的半径垂直于 $BD$，故 $BD$ 在 $H$ 点与外接圆相切。"
+        ]
+      }
+    ]
+  },
+  "imo-2014-q4": {
+    "summary": "In an acute triangle $ABC$, points $P,Q$ lie on $BC$ and satisfy $$\\angle PAB=\\angle BCA,\\qquad \\angle CAQ=\\angle ABC.$$ Points $M$ and $N$ lie on the rays $AP$ and $AQ$, with $P$ and $Q$ the midpoints of $AM$ and $AN$, respectively. Prove that $BM$ and $CN$ meet on the circumcircle of $ABC$.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，点 $P,Q$ 位于边 $BC$ 上，并满足 $$\\angle PAB=\\angle BCA,\\qquad \\angle CAQ=\\angle ABC$$。 点 $M,N$ 分别位于射线 $AP,AQ$ 上，且 $P,Q$ 分别是 $AM,AN$ 的中点。证明：直线 $BM$ 与 $CN$ 的交点位于 $\\triangle ABC$ 的外接圆上。",
+    "answer": "If $S=BM\\cap CN$, then $\\angle BSC=180^\\circ-\\angle BAC$, so $A,B,S,C$ are cyclic.",
+    "answerZh": "若 $S=BM\\cap CN$，则 $\\angle BSC=180^\\circ-\\angle BAC$，所以 $A,B,S,C$ 共圆。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2014/2014_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Two linked similarities",
+        "titleZh": "两组相似三角形",
+        "topics": [
+          { "en": "Triangle similarity", "zh": "三角形相似" },
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" },
+          { "en": "Directed angles", "zh": "有向角" }
+        ],
+        "steps": [
+          "Let $S=BM\\cap CN$, and write $\\beta=\\angle ABC=\\angle QAC$ and $\\gamma=\\angle ACB=\\angle PAB$.",
+          "Triangles $ABP$ and $CAQ$ are similar: they have angles $\\gamma$ at $A$ and $C$, and their angles at $B$ and $A$ both equal $\\beta$. Hence $$\\frac{BP}{PA}=\\frac{AQ}{QC}.$$",
+          "Because $P,Q$ are the midpoints, $PM=PA$ and $QN=AQ$. Therefore $$\\frac{BP}{PM}=\\frac{NQ}{QC}.$$ Also, since $B,P,Q,C$ are collinear and $A,P,M$ and $A,Q,N$ are collinear, $$\\angle BPM=\\beta+\\gamma=\\angle NQC.$$",
+          "Thus $\\triangle BPM\\sim\\triangle NQC$ by side-angle-side. In particular, $\\angle BMP=\\angle NCQ$.",
+          "Since $B,M,S$ and $C,N,S$ are collinear, this angle equality yields $\\triangle BPM\\sim\\triangle BSC$, and hence $$\\angle BSC=\\angle BPM=\\beta+\\gamma=180^\\circ-\\angle BAC.$$",
+          "Opposite angles of $ABSC$ sum to $180^\\circ$, so $A,B,S,C$ are concyclic. Therefore $BM$ and $CN$ intersect on the circumcircle of $ABC$."
+        ],
+        "stepsZh": [
+          "令 $S=BM\\cap CN$，并记 $\\beta=\\angle ABC=\\angle QAC$、$\\gamma=\\angle ACB=\\angle PAB$。",
+          "$\\triangle ABP$ 与 $\\triangle CAQ$ 相似：它们分别在 $A,C$ 处有角 $\\gamma$，在 $B,A$ 处有角 $\\beta$。因此 $$\\frac{BP}{PA}=\\frac{AQ}{QC}$$。",
+          "因为 $P,Q$ 分别为中点，$PM=PA$、$QN=AQ$，从而 $$\\frac{BP}{PM}=\\frac{NQ}{QC}$$。 又因 $B,P,Q,C$ 共线，且 $A,P,M$、$A,Q,N$ 分别共线，故 $$\\angle BPM=\\beta+\\gamma=\\angle NQC$$。",
+          "由边角边，$\\triangle BPM\\sim\\triangle NQC$；特别地，$\\angle BMP=\\angle NCQ$。",
+          "再利用 $B,M,S$ 与 $C,N,S$ 共线，上述角相等可推出 $\\triangle BPM\\sim\\triangle BSC$，所以 $$\\angle BSC=\\angle BPM=\\beta+\\gamma=180^\\circ-\\angle BAC$$。",
+          "四边形 $ABSC$ 的一组对角互补，故 $A,B,S,C$ 共圆。因此 $BM$ 与 $CN$ 的交点位于 $\\triangle ABC$ 的外接圆上。"
+        ]
+      }
+    ]
+  },
+  "imo-2014-q5": {
+    "summary": "For every positive integer $m$ there are coins of value $1/m$. A finite multiset of such coins has total value at most $99\\frac12$. Prove that the coins can be partitioned into at most $100$ groups, each having total value at most $1$.",
+    "summaryZh": "对每个正整数 $m$，都有面值为 $1/m$ 的硬币。现有一个有限硬币多重集，其总价值不超过 $99\\frac12$。证明：可把这些硬币分成不超过 $100$ 组，使每组总价值均不超过 $1$。",
+    "answer": "Such a partition always exists; more generally, total value at most $N-\\tfrac12$ can be packed into $N$ groups of capacity $1$.",
+    "answerZh": "这种分组总能完成；更一般地，总价值不超过 $N-\\tfrac12$ 的此类硬币可装入 $N$ 个容量为 $1$ 的组。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2014/2014_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Merge equal fractions, then pack large and small coins",
+        "titleZh": "先合并同类分数，再分装大小硬币",
+        "topics": [
+          { "en": "Bin packing", "zh": "装箱问题" },
+          { "en": "Egyptian fractions", "zh": "单位分数" },
+          { "en": "Averaging", "zh": "平均值原理" }
+        ],
+        "steps": [
+          "Prove the stronger claim for an arbitrary positive integer $N$: coins of total value at most $N-\\tfrac12$ can be split among $N$ groups of capacity $1$. The problem is $N=100$.",
+          "Repeatedly merge coins whenever their combined value is another unit fraction. In particular, two coins of value $1/(2r)$ may merge to $1/r$, and $r$ coins of value $1/r$ may merge to $1$. Reversing every merge after packing preserves all group totals.",
+          "When no further merge is possible, for each even denominator $2r$ there is at most one coin $1/(2r)$, and for each odd denominator $2r-1>1$ there are at most $2r-2$ coins of value $1/(2r-1)$. Put every coin of value $1$ alone; after removing $d$ such coins, replace $N$ by $N-d$. The remaining total still does not exceed the new $N-\\tfrac12$.",
+          "Create groups $G_1,\\ldots,G_N$. In $G_r$ place all remaining coins whose denominator is $2r-1$ or $2r$. Their total is at most $$\\frac{2r-2}{2r-1}+\\frac1{2r}<1.$$ This packs every coin of value at least $1/(2N)$.",
+          "Now insert each remaining coin one at a time. Every such coin has value $<1/(2N)$. Before an insertion, the total value in the $N$ groups is at most $N-\\tfrac12$, so some group has load at most $$\\frac{N-1/2}{N}=1-\\frac1{2N}.$$ Adding the selected small coin keeps that group below $1$.",
+          "Repeating this operation packs every coin. Undoing the preliminary merges gives the required partition of the original collection into at most $N=100$ groups."
+        ],
+        "stepsZh": [
+          "证明更强的一般命题：对任意正整数 $N$，总价值不超过 $N-\\tfrac12$ 的硬币都可分装进 $N$ 个容量为 $1$ 的组。原题对应 $N=100$。",
+          "只要若干硬币的总价值仍是单位分数，就把它们合并。特别地，两个 $1/(2r)$ 可合并为 $1/r$，而 $r$ 个 $1/r$ 可合并为 $1$。完成分装后再反向拆开，每组总价值不变。",
+          "无法继续合并时，对每个偶分母 $2r$，至多有一枚 $1/(2r)$；对每个大于 $1$ 的奇分母 $2r-1$，至多有 $2r-2$ 枚 $1/(2r-1)$。把每枚价值 $1$ 的硬币单独成组；若共有 $d$ 枚，则同时把 $N$ 换成 $N-d$，余下总价值仍不超过新的 $N-\\tfrac12$。",
+          "建立 $G_1,\\ldots,G_N$。在 $G_r$ 中放入所有分母为 $2r-1$ 或 $2r$ 的剩余硬币，其总价值至多为 $$\\frac{2r-2}{2r-1}+\\frac1{2r}<1$$。 因而所有价值至少为 $1/(2N)$ 的硬币都已装好。",
+          "再逐枚放入余下小硬币；每枚价值都小于 $1/(2N)$。每次放入前，$N$ 组当前总价值不超过 $N-\\tfrac12$，所以至少一组的价值不超过 $$\\frac{N-1/2}{N}=1-\\frac1{2N}$$。 加入当前小硬币后仍小于 $1$。",
+          "重复即可装完全部硬币。最后撤销预处理中的合并，便得到原硬币集合的不超过 $N=100$ 组分法。"
+        ]
+      }
+    ]
+  },
+  "imo-2014-q6": {
+    "summary": "A finite set of plane lines is in general position when no two are parallel and no three are concurrent. Such lines divide the plane into regions, some bounded. Prove that, for all sufficiently large $n$, among any $n$ lines in general position one can colour at least $\\sqrt n$ lines blue so that no bounded region has an entirely blue boundary.",
+    "summaryZh": "若平面内一组直线两两不平行且任意三条不共点，则称其处于一般位置。这些直线把平面分成若干区域，其中一些有界。证明：当 $n$ 充分大时，对任意 $n$ 条一般位置直线，都可以把至少 $\\sqrt n$ 条染成蓝色，使任何有界区域的边界都不全为蓝色。",
+    "answer": "Choose an inclusion-maximal admissible blue set $B$. A sharp association count gives $n\\le |B|^2$, hence $|B|\\ge\\sqrt n$.",
+    "answerZh": "取按包含关系极大的合法蓝线集合 $B$。通过精确的关联计数可得 $n\\le|B|^2$，从而 $|B|\\ge\\sqrt n$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2014/2014_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Maximality and local incidence counting",
+        "titleZh": "极大性与局部关联计数",
+        "topics": [
+          { "en": "Combinatorial geometry", "zh": "组合几何" },
+          { "en": "Extremal principle", "zh": "极值原理" },
+          { "en": "Double counting", "zh": "双计数" }
+        ],
+        "steps": [
+          "Let $B$ be an inclusion-maximal set of lines that may be coloured blue without creating a bounded region with wholly blue boundary, and put $k=|B|$. Colour every other line red. A blue point is an intersection of two blue lines; there are $\\binom{k}{2}$ such points.",
+          "For every red line $\\ell$, maximality says that turning $\\ell$ blue would complete the boundary of some bounded region $A_\\ell$. Thus $A_\\ell$ has exactly one red side, lying on $\\ell$; all its other sides are blue.",
+          "Traverse the boundary of $A_\\ell$ clockwise. Its unique red side has red-blue intersection endpoints $r_1,r$, and the following vertex $b$ is the intersection of two blue lines. Associate $\\ell$ with the ordered pair $(r,b)$. For a fixed pair $(r,b)$, at most one red line is associated: there is at most one region having $r,b$ as consecutive clockwise vertices.",
+          "We claim that a fixed blue point $b$ is used by at most two red lines. Otherwise three associated red points would lie on the four blue rays from $b$; two, say $r_2,r_3$, lie on the same blue line and a third $r_1$ on the other. The region producing the consecutive vertices $r_1,b,r_2$ must be the triangle $r_1br_2$ because it has only one red side. But then two distinct red lines meet at $r_2$, which already lies on a blue line, contradicting the assumption that no three lines are concurrent.",
+          "Hence at most two red lines are associated with each of the $\\binom{k}{2}$ blue points. Therefore $$n-k\\le2\\binom{k}{2}=k(k-1),$$ and so $n\\le k^2$.",
+          "It follows that $k\\ge\\sqrt n$. The maximal set $B$ itself supplies the required blue colouring. In fact the argument works for every $n\\ge3$, which is stronger than the stated sufficiently-large condition."
+        ],
+        "stepsZh": [
+          "取一个按包含关系极大的蓝线集合 $B$，使染蓝这些直线后没有有界区域的边界全蓝；记 $k=|B|$。把其余直线染红。两条蓝线的交点称为蓝点，共有 $\\binom{k}{2}$ 个。",
+          "对任意红线 $\\ell$，由 $B$ 的极大性，若把 $\\ell$ 也染蓝，就会使某个有界区域 $A_\\ell$ 的边界变成全蓝。因此 $A_\\ell$ 恰有一条红边，该红边位于 $\\ell$ 上，其余边均为蓝色。",
+          "沿 $A_\\ell$ 边界顺时针走。唯一红边的两个端点是红蓝交点 $r_1,r$，紧接着 $r$ 的下一个顶点 $b$ 是两条蓝线的交点。把红线 $\\ell$ 与有序对 $(r,b)$ 关联。固定 $(r,b)$ 后，至多有一条红线与之关联，因为至多只有一个区域把 $r,b$ 作为顺时针相邻顶点。",
+          "断言每个蓝点 $b$ 至多被两条红线使用。否则，三个关联红点分布在从 $b$ 发出的四条蓝色射线上；其中两个 $r_2,r_3$ 在同一条蓝线上，第三个 $r_1$ 在另一条蓝线上。产生连续顶点 $r_1,b,r_2$ 的区域只有一条红边，所以它只能是三角形 $r_1br_2$。但这会使两条不同红线在已位于蓝线上的 $r_2$ 相交，形成三线共点，违背一般位置条件。",
+          "所以每个蓝点至多对应两条红线。于是 $$n-k\\le2\\binom{k}{2}=k(k-1),$$ 从而 $n\\le k^2$。",
+          "因此 $k\\ge\\sqrt n$，极大集合 $B$ 本身即给出所需染色。事实上该论证对所有 $n\\ge3$ 都成立，比题目中的“充分大”更强。"
+        ]
+      }
+    ]
+  }
+}
