@@ -1,0 +1,327 @@
+{
+  "step-2017-p3-q1": {
+    "summary": "(i) For positive integers $n,r$, prove $1/\\binom{n+r}{r+1}=\\frac{r+1}{r}(1/\\binom{n+r-1}{r}-1/\\binom{n+r}{r})$. Hence evaluate $\\sum_{n=1}^{\\infty}1/\\binom{n+r}{r+1}$ and deduce $\\sum_{n=2}^{\\infty}1/\\binom{n+2}{3}=1/2$. (ii) For $n\\ge3$, prove $6/n^3<1/\\binom{n+1}{3}$ and $20/\\binom{n+1}{3}-1/\\binom{n+2}{5}<120/n^3$, then show $115/96<\\sum_{n=1}^{\\infty}1/n^3<116/96$.",
+    "summaryZh": "(i) 对正整数 $n,r$，证明 $1/\\binom{n+r}{r+1}=\\frac{r+1}{r}(1/\\binom{n+r-1}{r}-1/\\binom{n+r}{r})$。由此求 $\\sum_{n=1}^{\\infty}1/\\binom{n+r}{r+1}$，并推出 $\\sum_{n=2}^{\\infty}1/\\binom{n+2}{3}=1/2$。(ii) 对 $n\\ge3$ 证明 $6/n^3<1/\\binom{n+1}{3}$ 与 $20/\\binom{n+1}{3}-1/\\binom{n+2}{5}<120/n^3$，再证明 $115/96<\\sum_{n=1}^{\\infty}1/n^3<116/96$。",
+    "answer": "$\\sum_{n=1}^{\\infty}1/\\binom{n+r}{r+1}=(r+1)/r$; the requested bounds are $115/96<\\zeta(3)<116/96$.",
+    "answerZh": "$\\sum_{n=1}^{\\infty}1/\\binom{n+r}{r+1}=(r+1)/r$；所求界为 $115/96<\\zeta(3)<116/96$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q1",
+    "methods": [{
+      "title": "Telescoping reciprocal binomial coefficients", "titleZh": "二项式系数倒数的裂项求和",
+      "topics": [{"en":"Telescoping series","zh":"裂项级数"},{"en":"Binomial coefficients","zh":"二项式系数"},{"en":"Series bounds","zh":"级数估计"}],
+      "steps": [
+        "Write the reciprocal binomial coefficients in factorial form. Their difference is $r\\,r!(n-1)!/(n+r)!$; multiplying by $(r+1)/r$ gives exactly $1/\\binom{n+r}{r+1}$.",
+        "Sum from $n=1$ to $N$. All intermediate terms cancel, leaving $\\frac{r+1}{r}(1-1/\\binom{N+r}{r})$; letting $N\\to\\infty$ gives $(r+1)/r$. Taking $r=2$ and removing the $n=1$ term gives $1/2$.",
+        "Since $\\binom{n+1}{3}=(n^3-n)/6<n^3/6$, the first inequality follows. Direct simplification gives $20/\\binom{n+1}{3}-1/\\binom{n+2}{5}=120(n^2-5)/[n(n^2-1)(n^2-4)]<120/n^3$.",
+        "Let $T=\\sum_{n=3}^{\\infty}n^{-3}$. Summing the first inequality and using $\\sum_{n=3}^{\\infty}1/\\binom{n+1}{3}=1/2$ gives $T<1/12$.",
+        "Summing the second and using $\\sum_{n=3}^{\\infty}1/\\binom{n+2}{5}=5/4$ gives $T>7/96$. Add $1+1/8=108/96$ to obtain the stated strict bounds."
+      ],
+      "stepsZh": [
+        "把二项式系数倒数写成阶乘形式。两项之差为 $r\\,r!(n-1)!/(n+r)!$；再乘 $(r+1)/r$，恰得 $1/\\binom{n+r}{r+1}$。",
+        "从 $n=1$ 加到 $N$，中间项全部抵消，只余 $\\frac{r+1}{r}(1-1/\\binom{N+r}{r})$。令 $N\\to\\infty$ 得 $(r+1)/r$。取 $r=2$ 并减去 $n=1$ 项即得 $1/2$。",
+        "由 $\\binom{n+1}{3}=(n^3-n)/6<n^3/6$ 得第一式。直接通分可得 $20/\\binom{n+1}{3}-1/\\binom{n+2}{5}=120(n^2-5)/[n(n^2-1)(n^2-4)]<120/n^3$。",
+        "令 $T=\\sum_{n=3}^{\\infty}n^{-3}$。对第一式求和并用 $\\sum_{n=3}^{\\infty}1/\\binom{n+1}{3}=1/2$，得到 $T<1/12$。",
+        "对第二式求和并用 $\\sum_{n=3}^{\\infty}1/\\binom{n+2}{5}=5/4$，得到 $T>7/96$。最后加上 $1+1/8=108/96$ 即得所需严格界。"
+      ]
+    }]
+  },
+  "step-2017-p3-q2": {
+    "summary": "Rotations $R,S$ through angles $\\theta,\\phi$ about complex centres $a,b$ act in the complex plane. (i) Show $R(z)=e^{i\\theta}z+a(1-e^{i\\theta})$. (ii) Identify $SR$ and prove $c\\sin((\\theta+\\phi)/2)=ae^{i\\phi/2}\\sin(\\theta/2)+be^{-i\\theta/2}\\sin(\\phi/2)$ when $\\theta+\\phi$ is not a multiple of $2\\pi$; state the case $\\theta+\\phi=2\\pi$. (iii) Determine when $RS=SR$.",
+    "summaryZh": "复平面中的旋转 $R,S$ 分别绕复中心 $a,b$ 逆时针转 $\\theta,\\phi$。(i) 证明 $R(z)=e^{i\\theta}z+a(1-e^{i\\theta})$。(ii) 判定复合 $SR$，并在 $\\theta+\\phi$ 不是 $2\\pi$ 的整数倍时证明 $c\\sin((\\theta+\\phi)/2)=ae^{i\\phi/2}\\sin(\\theta/2)+be^{-i\\theta/2}\\sin(\\phi/2)$；另说明 $\\theta+\\phi=2\\pi$ 的情形。(iii) 求 $RS=SR$ 的条件。",
+    "answer": "$SR$ is rotation through $\\theta+\\phi$ about the stated $c$. If $\\theta+\\phi=2\\pi$, it is translation by $(b-a)(1-e^{-i\\theta})$. The rotations commute iff $a=b$, or one rotation is the identity.",
+    "answerZh": "$SR$ 是绕题设 $c$ 旋转 $\\theta+\\phi$；若 $\\theta+\\phi=2\\pi$，则为平移 $(b-a)(1-e^{-i\\theta})$。两旋转可交换当且仅当 $a=b$，或其中一个旋转为恒等变换。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q2",
+    "methods": [{
+      "title": "Affine form of a complex rotation", "titleZh": "复旋转的仿射表示",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Transformations","zh":"几何变换"},{"en":"Rotations","zh":"旋转"}],
+      "steps": [
+        "Subtract the centre, multiply by $e^{i\\theta}$, and add the centre: $R(z)-a=e^{i\\theta}(z-a)$, proving the formula; similarly for $S$.",
+        "Composition gives $SR(z)=e^{i(\\theta+\\phi)}z+ae^{i\\phi}(1-e^{i\\theta})+b(1-e^{i\\phi})$. Compare this with rotation about $c$: $e^{i(\\theta+\\phi)}z+c(1-e^{i(\\theta+\\phi)})$.",
+        "Use $1-e^{i\\alpha}=-2ie^{i\\alpha/2}\\sin(\\alpha/2)$ and divide by the non-zero factor to obtain the displayed formula for $c$.",
+        "When $\\theta+\\phi=2\\pi$, the linear part is $1$ and the constant part simplifies to $(b-a)(1-e^{-i\\theta})$, so the map is a translation (possibly the identity).",
+        "Compute $SR-RS=(b-a)(1-e^{i\\theta})(1-e^{i\\phi})$. Thus it vanishes exactly when the centres agree or $e^{i\\theta}=1$ or $e^{i\\phi}=1$."
+      ],
+      "stepsZh": [
+        "先减去中心、乘 $e^{i\\theta}$、再加回中心：$R(z)-a=e^{i\\theta}(z-a)$，从而得到公式；$S$ 同理。",
+        "复合得 $SR(z)=e^{i(\\theta+\\phi)}z+ae^{i\\phi}(1-e^{i\\theta})+b(1-e^{i\\phi})$。把它与绕 $c$ 的旋转 $e^{i(\\theta+\\phi)}z+c(1-e^{i(\\theta+\\phi)})$ 比较。",
+        "利用 $1-e^{i\\alpha}=-2ie^{i\\alpha/2}\\sin(\\alpha/2)$，再除以非零公因子，即得题设 $c$ 的公式。",
+        "当 $\\theta+\\phi=2\\pi$ 时，线性部分为 $1$，常数部分化为 $(b-a)(1-e^{-i\\theta})$，故为平移（特殊时为恒等）。",
+        "直接相减得 $SR-RS=(b-a)(1-e^{i\\theta})(1-e^{i\\phi})$。因此它为零恰当两中心相同，或任一旋转为恒等。"
+      ]
+    }]
+  },
+  "step-2017-p3-q3": {
+    "summary": "For roots $\\alpha,\\beta,\\gamma,\\delta$ of $x^4+px^3+qx^2+rx+s=0$, the three pairings $\\alpha\\beta+\\gamma\\delta$, $\\alpha\\gamma+\\beta\\delta$, $\\alpha\\delta+\\beta\\gamma$ satisfy $y^3+Ay^2+(pr-4s)y+(4qs-p^2s-r^2)=0$. Find $A$. Then, for $p=0,q=3,r=-6,s=10$, find the largest pairing, recover the two quadratic factors, and solve the quartic.",
+    "summaryZh": "设 $\\alpha,\\beta,\\gamma,\\delta$ 为 $x^4+px^3+qx^2+rx+s=0$ 的根，三个配对和 $\\alpha\\beta+\\gamma\\delta$、$\\alpha\\gamma+\\beta\\delta$、$\\alpha\\delta+\\beta\\gamma$ 满足 $y^3+Ay^2+(pr-4s)y+(4qs-p^2s-r^2)=0$。求 $A$。再对 $p=0,q=3,r=-6,s=10$ 求最大配对和，恢复两个二次因式并解四次方程。",
+    "answer": "$A=-q$. The largest resolvent root is $7$; the quartic factors as $(x^2+2x+5)(x^2-2x+2)$, so $x=-1\\pm2i,1\\pm i$.",
+    "answerZh": "$A=-q$。预解三次方程的最大根为 $7$；四次式分解为 $(x^2+2x+5)(x^2-2x+2)$，故根为 $x=-1\\pm2i,1\\pm i$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q3",
+    "methods": [{
+      "title": "Vieta relations and the resolvent cubic", "titleZh": "韦达定理与预解三次方程",
+      "topics": [{"en":"Polynomial roots","zh":"多项式根"},{"en":"Vieta's relations","zh":"韦达定理"},{"en":"Complex numbers","zh":"复数"}],
+      "steps": [
+        "The sum of the three roots of the cubic contains each pairwise product of the quartic roots once, so it equals $q$. Hence $A=-q$.",
+        "Substitution gives $y^3-3y^2-40y+84=(y-2)(y-7)(y+6)$, so the largest root is $\\alpha\\beta+\\gamma\\delta=7$.",
+        "Now $(\\alpha+\\beta)(\\gamma+\\delta)=q-7=-4$. Also $\\alpha\\beta$ and $\\gamma\\delta$ have sum $7$ and product $s=10$; since $\\alpha\\beta>\\gamma\\delta$, they are $5$ and $2$.",
+        "Let $u=\\alpha+\\beta$. Since the total root sum is zero, $\\gamma+\\delta=-u$, and $-u^2=-4$. The triple-product relation $5(-u)+2u=-r=6$ selects $u=-2$.",
+        "Thus $\\alpha,\\beta$ solve $x^2+2x+5=0$ and $\\gamma,\\delta$ solve $x^2-2x+2=0$, yielding the four stated roots."
+      ],
+      "stepsZh": [
+        "预解三次方程三个根之和恰好把四次方程根的六个两两乘积各计一次，故其和为 $q$，于是 $A=-q$。",
+        "代入系数得 $y^3-3y^2-40y+84=(y-2)(y-7)(y+6)$，所以最大根为 $\\alpha\\beta+\\gamma\\delta=7$。",
+        "有 $(\\alpha+\\beta)(\\gamma+\\delta)=q-7=-4$。又 $\\alpha\\beta,\\gamma\\delta$ 的和为 $7$、积为 $s=10$；结合大小关系得二者为 $5,2$。",
+        "令 $u=\\alpha+\\beta$。总根和为零，故 $\\gamma+\\delta=-u$，且 $-u^2=-4$。三重乘积关系 $5(-u)+2u=-r=6$ 确定 $u=-2$。",
+        "因此 $\\alpha,\\beta$ 满足 $x^2+2x+5=0$，$\\gamma,\\delta$ 满足 $x^2-2x+2=0$，得到所列四根。"
+      ]
+    }]
+  },
+  "step-2017-p3-q4": {
+    "summary": "For $f(x)>0$, define $F(y)=\\exp(y^{-1}\\int_0^y\\ln f(x)\\,dx)$ for $y>0$. (i) Express $F$ using logarithms to any positive base $a\\ne1$. (ii) Prove that the geometric mean of $h=fg$ is the product of the geometric means of $f,g$. (iii) Find the geometric mean of $b^x$. (iv) Prove that if the geometric mean of $f(x)$ is $\\sqrt{f(y)}$, then $f(x)=b^x$ for some $b>0$.",
+    "summaryZh": "对 $f(x)>0$ 定义 $F(y)=\\exp(y^{-1}\\int_0^y\\ln f(x)\\,dx)$（$y>0$）。(i) 用任意正底数 $a\\ne1$ 的对数表示 $F$。(ii) 证明 $h=fg$ 的几何平均等于 $f,g$ 几何平均之积。(iii) 求 $b^x$ 的几何平均。(iv) 若 $f(x)$ 的几何平均为 $\\sqrt{f(y)}$，证明 $f(x)=b^x$（$b>0$）。",
+    "answer": "$F(y)=a^{y^{-1}\\int_0^y\\log_a f(x)dx}$; products multiply; the mean of $b^x$ is $b^{y/2}$. The converse gives $f(x)=b^x$ for some $b>0$.",
+    "answerZh": "$F(y)=a^{y^{-1}\\int_0^y\\log_a f(x)dx}$；乘积的几何平均相乘；$b^x$ 的几何平均为 $b^{y/2}$。逆命题给出 $f(x)=b^x$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q4",
+    "methods": [{
+      "title": "Logarithms and a differential equation", "titleZh": "对数变换与微分方程",
+      "topics": [{"en":"Definite integrals","zh":"定积分"},{"en":"Logarithms","zh":"对数"},{"en":"Differential equations","zh":"微分方程"}],
+      "steps": [
+        "Use $\\ln f=(\\ln a)\\log_a f$. Exponentiating converts the defining expression into the required power of $a$.",
+        "For $h=fg$, $\\ln h=\\ln f+\\ln g$. Linearity of the integral and exponentiation give $H(y)=F(y)G(y)$.",
+        "For $f(x)=b^x$, $\\ln f=x\\ln b$, so $y^{-1}\\int_0^y x\\ln b\\,dx=(y/2)\\ln b$ and $F(y)=b^{y/2}$.",
+        "For the converse put $u(y)=\\ln f(y)$. The hypothesis is $y^{-1}\\int_0^y u(x)dx=u(y)/2$, or $2\\int_0^y u(x)dx=yu(y)$.",
+        "Differentiate to obtain $2u=u+yu'$, hence $yu'=u$. Therefore $u(y)=cy$, and $f(y)=e^{cy}=b^y$ with $b=e^c>0$."
+      ],
+      "stepsZh": [
+        "利用 $\\ln f=(\\ln a)\\log_a f$。取指数后，定义式即化为题设以 $a$ 为底的幂。",
+        "对 $h=fg$，有 $\\ln h=\\ln f+\\ln g$。由积分线性性和指数运算，得到 $H(y)=F(y)G(y)$。",
+        "若 $f(x)=b^x$，则 $\\ln f=x\\ln b$，所以 $y^{-1}\\int_0^y x\\ln b\\,dx=(y/2)\\ln b$，从而 $F(y)=b^{y/2}$。",
+        "逆命题中令 $u(y)=\\ln f(y)$。条件等价于 $y^{-1}\\int_0^y u(x)dx=u(y)/2$，即 $2\\int_0^y u(x)dx=yu(y)$。",
+        "两边求导得 $2u=u+yu'$，即 $yu'=u$。故 $u(y)=cy$，于是 $f(y)=e^{cy}=b^y$，其中 $b=e^c>0$。"
+      ]
+    }]
+  },
+  "step-2017-p3-q5": {
+    "summary": "For the polar curve $r=f(\\theta)$, derive $dy/dx$ in terms of $f,f'$ and $\\tan\\theta$. Prove that two polar curves $r=f(\\theta)$ and $r=g(\\theta)$ meet orthogonally exactly when $f'g'+fg=0$ at their intersection. A curve $C$, passing through $(r,\\theta)=(4,-\\pi/2)$, meets every cardioid $r=a(1+\\sin\\theta)$ ($a>0$) at right angles. Find $C$ and sketch it together with the cases $a=1,4$.",
+    "summaryZh": "对极坐标曲线 $r=f(\\theta)$，用 $f,f'$ 与 $\\tan\\theta$ 表示 $dy/dx$。证明两曲线 $r=f(\\theta),r=g(\\theta)$ 在交点正交当且仅当 $f'g'+fg=0$。曲线 $C$ 经过 $(r,\\theta)=(4,-\\pi/2)$，并与每条心形线 $r=a(1+\\sin\\theta)$（$a>0$）正交。求 $C$，并与 $a=1,4$ 的两条曲线画在同图中。",
+    "answer": "$dy/dx=(f'\\tan\\theta+f)/(f'-f\\tan\\theta)$ and $f(\\theta)=2(1-\\sin\\theta)$. The latter is a downward cardioid through $(\\pm2,0)$ with lowest point $(0,-4)$.",
+    "answerZh": "$dy/dx=(f'\\tan\\theta+f)/(f'-f\\tan\\theta)$，且 $f(\\theta)=2(1-\\sin\\theta)$。它是向下的心形线，过 $(\\pm2,0)$，最低点为 $(0,-4)$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q5",
+    "methods": [{
+      "title": "Polar tangents and orthogonal trajectories", "titleZh": "极坐标切线与正交轨线",
+      "topics": [{"en":"Polar coordinates","zh":"极坐标"},{"en":"Differential equations","zh":"微分方程"},{"en":"Curve sketching","zh":"曲线作图"}],
+      "steps": [
+        "Parameterise by $x=f\\cos\\theta$, $y=f\\sin\\theta$. Differentiation and division by $\\cos\\theta$ give $dy/dx=(f'\\tan\\theta+f)/(f'-f\\tan\\theta)$.",
+        "The tangent direction vector is $(f'\\cos\\theta-f\\sin\\theta,f'\\sin\\theta+f\\cos\\theta)$. Its scalar product with the corresponding vector for $g$ is $f'g'+fg$, so orthogonality is equivalent to its vanishing, including vertical tangents.",
+        "For $g=a(1+\\sin\\theta)$, the condition becomes $f'\\cos\\theta+f(1+\\sin\\theta)=0$. Multiplication by $1-\\sin\\theta$ shows $d[f/(1-\\sin\\theta)]/d\\theta=0$.",
+        "Hence $f=k(1-\\sin\\theta)$. The given point gives $4=2k$, so $f=2(1-\\sin\\theta)$.",
+        "For the sketch: $r=1+\\sin\\theta$ and $r=4(1+\\sin\\theta)$ open upward, cross the $x$-axis at $(\\pm1,0)$ and $(\\pm4,0)$, and reach $(0,2)$ and $(0,8)$. The answer opens downward, crosses at $(\\pm2,0)$, reaches $(0,-4)$, and all have the origin as cusp."
+      ],
+      "stepsZh": [
+        "以 $\\theta$ 为参数写成 $x=f\\cos\\theta$、$y=f\\sin\\theta$。求导并同除以 $\\cos\\theta$，得 $dy/dx=(f'\\tan\\theta+f)/(f'-f\\tan\\theta)$。",
+        "切向量为 $(f'\\cos\\theta-f\\sin\\theta,f'\\sin\\theta+f\\cos\\theta)$。它与 $g$ 的对应切向量数量积为 $f'g'+fg$，故数量积为零正好等价于正交，也覆盖竖直切线。",
+        "对 $g=a(1+\\sin\\theta)$，条件化为 $f'\\cos\\theta+f(1+\\sin\\theta)=0$。乘以 $1-\\sin\\theta$ 后可识别为 $d[f/(1-\\sin\\theta)]/d\\theta=0$。",
+        "因此 $f=k(1-\\sin\\theta)$。由给定点 $4=2k$，得 $f=2(1-\\sin\\theta)$。",
+        "作图时，两条 $r=1+\\sin\\theta$、$r=4(1+\\sin\\theta)$ 向上，分别过 $(\\pm1,0)$、$(\\pm4,0)$，最高点为 $(0,2)$、$(0,8)$；答案曲线向下，过 $(\\pm2,0)$，最低点 $(0,-4)$，三者均以原点为尖点。"
+      ]
+    }]
+  },
+  "step-2017-p3-q6": {
+    "summary": "Without using trigonometric or inverse-trigonometric facts, define $T(x)=\\int_0^x(1+u^2)^{-1}du$ and $T_\\infty=\\int_0^\\infty(1+u^2)^{-1}du$. (i) Prove $T(x)=T_\\infty-T(x^{-1})$. (ii) With $v=(u+a)/(1-au)$, prove the stated addition and reciprocal formulae, including $T(y)=2T_\\infty-T((y+b)/(by-1))-T(b)$. (iii) Deduce $T(\\sqrt3)=2T_\\infty/3$ and $T(\\sqrt2-1)=T_\\infty/4$.",
+    "summaryZh": "不得使用三角函数或反三角函数性质。定义 $T(x)=\\int_0^x(1+u^2)^{-1}du$ 与 $T_\\infty=\\int_0^\\infty(1+u^2)^{-1}du$。(i) 证明 $T(x)=T_\\infty-T(x^{-1})$。(ii) 令 $v=(u+a)/(1-au)$，证明题给加法与倒数公式，包括 $T(y)=2T_\\infty-T((y+b)/(by-1))-T(b)$。(iii) 推出 $T(\\sqrt3)=2T_\\infty/3$ 及 $T(\\sqrt2-1)=T_\\infty/4$。",
+    "answer": "$T(x)+T(x^{-1})=T_\\infty$; $T(\\sqrt3)=2T_\\infty/3$ and $T(\\sqrt2-1)=T_\\infty/4$.",
+    "answerZh": "$T(x)+T(x^{-1})=T_\\infty$；$T(\\sqrt3)=2T_\\infty/3$，$T(\\sqrt2-1)=T_\\infty/4$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q6",
+    "methods": [{
+      "title": "Integral substitutions only", "titleZh": "仅用积分换元",
+      "topics": [{"en":"Integration by substitution","zh":"积分换元"},{"en":"Improper integrals","zh":"反常积分"},{"en":"Functional identities","zh":"函数恒等式"}],
+      "steps": [
+        "In $T(x)$ put $u=1/t$. Reversing the limits gives $T(x)=\\int_{1/x}^{\\infty}(1+t^2)^{-1}dt=T_\\infty-T(x^{-1})$.",
+        "For $v=(u+a)/(1-au)$, direct differentiation gives $dv/du=(1+a^2)/(1-au)^2=(1+v^2)/(1+u^2)$.",
+        "When $a>0$ and $x<1/a$, the substitution maps $[0,x]$ increasingly to $[a,(x+a)/(1-ax)]$, so $T(x)=T((x+a)/(1-ax))-T(a)$.",
+        "Combine this with part (i) to obtain the reciprocal identity. Then put $x=1/y,a=1/b$ to obtain $T(y)=2T_\\infty-T((y+b)/(by-1))-T(b)$ for $y>1/b$.",
+        "Set $y=b=\\sqrt3$ in the last identity to get $3T(\\sqrt3)=2T_\\infty$. Also $T(1)=T_\\infty/2$; taking $x=a=\\sqrt2-1$ in the addition formula makes $(x+a)/(1-ax)=1$, hence $2T(\\sqrt2-1)=T(1)$."
+      ],
+      "stepsZh": [
+        "在 $T(x)$ 中令 $u=1/t$，换限后得 $T(x)=\\int_{1/x}^{\\infty}(1+t^2)^{-1}dt=T_\\infty-T(x^{-1})$。",
+        "对 $v=(u+a)/(1-au)$ 直接求导，得到 $dv/du=(1+a^2)/(1-au)^2=(1+v^2)/(1+u^2)$。",
+        "当 $a>0,x<1/a$ 时，此换元把 $[0,x]$ 单调映到 $[a,(x+a)/(1-ax)]$，所以 $T(x)=T((x+a)/(1-ax))-T(a)$。",
+        "与 (i) 合并得到倒数公式；再令 $x=1/y,a=1/b$，得到 $T(y)=2T_\\infty-T((y+b)/(by-1))-T(b)$。",
+        "在末式取 $y=b=\\sqrt3$，得 $3T(\\sqrt3)=2T_\\infty$。又 $T(1)=T_\\infty/2$；在加法公式取 $x=a=\\sqrt2-1$，此时 $(x+a)/(1-ax)=1$，故 $2T(\\sqrt2-1)=T(1)$。"
+      ]
+    }]
+  },
+  "step-2017-p3-q7": {
+    "summary": "Show that $T=(a(1-t^2)/(1+t^2),2bt/(1+t^2))$ lies on $x^2/a^2+y^2/b^2=1$. (i) Derive the tangent condition $(a+X)bt^2-2aYt+b(a-X)=0$ for a tangent through $(X,Y)$; use its discriminant to interpret when two tangents exist, including $X^2=a^2$. (ii) For contact parameters $p,q$, find $pq,p+q$. If their tangents meet the $y$-axis at ordinates summing to $2b$, prove their intersection satisfies $X^2/a^2+Y/b=1$.",
+    "summaryZh": "证明 $T=(a(1-t^2)/(1+t^2),2bt/(1+t^2))$ 在椭圆 $x^2/a^2+y^2/b^2=1$ 上。(i) 对过 $(X,Y)$ 的切线推导条件 $(a+X)bt^2-2aYt+b(a-X)=0$；用判别式解释两条切线存在的条件，并处理 $X^2=a^2$。(ii) 对两个切点参数 $p,q$ 求 $pq,p+q$。若两切线与 $y$ 轴交点纵坐标之和为 $2b$，证明切线交点满足 $X^2/a^2+Y/b=1$。",
+    "answer": "$pq=(a-X)/(a+X)$, $p+q=2aY/[b(a+X)]$. Two tangents occur from an exterior point. The final locus is the parabola $X^2/a^2+Y/b=1$.",
+    "answerZh": "$pq=(a-X)/(a+X)$，$p+q=2aY/[b(a+X)]$。椭圆外点可引两条切线；最终轨迹为抛物线 $X^2/a^2+Y/b=1$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q7",
+    "methods": [{
+      "title": "Rational parametrisation and a quadratic in the contact parameter", "titleZh": "有理参数化与切点参数二次方程",
+      "topics": [{"en":"Conic sections","zh":"圆锥曲线"},{"en":"Tangents","zh":"切线"},{"en":"Quadratic discriminants","zh":"二次判别式"}],
+      "steps": [
+        "Substitution verifies the ellipse equation. Its tangent at parameter $t$ is $bx(1-t^2)+2aty=ab(1+t^2)$; inserting $(X,Y)$ gives the stated quadratic.",
+        "Its discriminant is $4[a^2Y^2-(a^2-X^2)b^2]$. Positivity is equivalent to $X^2/a^2+Y^2/b^2>1$, so an exterior point has two distinct tangents. If $X=\\pm a,Y\\ne0$, one is the vertical tangent at the vertex and the other is given by the remaining finite parameter.",
+        "The distinct parameters $p,q$ are the two roots, so Vieta gives $pq=(a-X)/(a+X)$ and $p+q=2aY/[b(a+X)]$.",
+        "The tangent at parameter $t\\ne0$ meets the $y$-axis at $b(1+t^2)/(2t)$. Hence $y_1+y_2=b(p+q)(1+pq)/(2pq)$.",
+        "Insert the sum and product to obtain $y_1+y_2=2a^2Y/(a^2-X^2)$. Setting this equal to $2b$ rearranges to $X^2/a^2+Y/b=1$. The sketch is an ellipse with two tangents from an exterior point; the limiting $X=\\pm a$ case includes a vertical tangent."
+      ],
+      "stepsZh": [
+        "直接代入可验证椭圆方程。参数为 $t$ 处切线为 $bx(1-t^2)+2aty=ab(1+t^2)$；代入 $(X,Y)$ 即得题设二次方程。",
+        "其判别式为 $4[a^2Y^2-(a^2-X^2)b^2]$。判别式为正等价于 $X^2/a^2+Y^2/b^2>1$，故椭圆外点可引两条不同切线。若 $X=\\pm a,Y\\ne0$，一条是顶点处竖直切线，另一条对应有限参数。",
+        "不同参数 $p,q$ 是二次方程两根，故由韦达定理得 $pq=(a-X)/(a+X)$、$p+q=2aY/[b(a+X)]$。",
+        "参数 $t\\ne0$ 的切线与 $y$ 轴交于纵坐标 $b(1+t^2)/(2t)$，所以 $y_1+y_2=b(p+q)(1+pq)/(2pq)$。",
+        "代入根和根积得 $y_1+y_2=2a^2Y/(a^2-X^2)$。令其为 $2b$，整理即得 $X^2/a^2+Y/b=1$。示意图为椭圆外一点的两条切线；$X=\\pm a$ 的极限情形包含竖直切线。"
+      ]
+    }]
+  },
+  "step-2017-p3-q8": {
+    "summary": "Prove the summation-by-parts identity $\\sum_{m=1}^na_m(b_{m+1}-b_m)=a_{n+1}b_{n+1}-a_1b_1-\\sum_{m=1}^nb_{m+1}(a_{m+1}-a_m)$. (i) Put $b_m=\\sin mx$ to evaluate $\\sum_{m=1}^n\\cos((m+1/2)x)$. (ii) Evaluate $\\sum_{m=1}^nm\\sin mx$ in the prescribed form and determine $p,q$.",
+    "summaryZh": "证明分部求和恒等式 $\\sum_{m=1}^na_m(b_{m+1}-b_m)=a_{n+1}b_{n+1}-a_1b_1-\\sum_{m=1}^nb_{m+1}(a_{m+1}-a_m)$。(i) 取 $b_m=\\sin mx$ 求 $\\sum_{m=1}^n\\cos((m+1/2)x)$。(ii) 按题设形式求 $\\sum_{m=1}^nm\\sin mx$ 并确定 $p,q$。",
+    "answer": "$\\sum_{m=1}^n\\cos((m+1/2)x)=\\tfrac12[\\sin((n+1)x)-\\sin x]\\csc(x/2)$. Also $\\sum_{m=1}^nm\\sin mx=[-\\tfrac n4\\sin((n+1)x)+\\tfrac{n+1}{4}\\sin(nx)]\\csc^2(x/2)$, so $p=-n/4,q=(n+1)/4$.",
+    "answerZh": "$\\sum_{m=1}^n\\cos((m+1/2)x)=\\tfrac12[\\sin((n+1)x)-\\sin x]\\csc(x/2)$。又 $\\sum_{m=1}^nm\\sin mx=[-\\tfrac n4\\sin((n+1)x)+\\tfrac{n+1}{4}\\sin(nx)]\\csc^2(x/2)$，故 $p=-n/4,q=(n+1)/4$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q8",
+    "methods": [{
+      "title": "Discrete integration by parts", "titleZh": "离散分部积分",
+      "topics": [{"en":"Summation by parts","zh":"分部求和"},{"en":"Trigonometric sums","zh":"三角和"},{"en":"Sequences","zh":"数列"}],
+      "steps": [
+        "Telescope $a_{n+1}b_{n+1}-a_1b_1=\\sum_{m=1}^n(a_{m+1}b_{m+1}-a_mb_m)$, insert and subtract $a_mb_{m+1}$, and rearrange.",
+        "For part (i), take $a_m=1,b_m=\\sin mx$. Then $b_{m+1}-b_m=2\\cos((m+1/2)x)\\sin(x/2)$; divide the resulting boundary difference by $2\\sin(x/2)$.",
+        "For part (ii), take $a_m=m$ and $b_m=\\cos((m-1/2)x)$. Then $b_{m+1}-b_m=-2\\sin(mx)\\sin(x/2)$.",
+        "Apply the identity and substitute the result from part (i) for the remaining cosine sum. Product-to-sum simplification gives $4\\sin^2(x/2)S=-n\\sin((n+1)x)+(n+1)\\sin(nx)$.",
+        "Divide by $4\\sin^2(x/2)$ (for $\\sin(x/2)\\ne0$), identifying $p=-n/4$ and $q=(n+1)/4$."
+      ],
+      "stepsZh": [
+        "先将 $a_{n+1}b_{n+1}-a_1b_1$ 写成 $\\sum_{m=1}^n(a_{m+1}b_{m+1}-a_mb_m)$，每项加减 $a_mb_{m+1}$ 后整理即得。",
+        "(i) 取 $a_m=1,b_m=\\sin mx$。此时 $b_{m+1}-b_m=2\\cos((m+1/2)x)\\sin(x/2)$；将所得边界差除以 $2\\sin(x/2)$。",
+        "(ii) 取 $a_m=m$、$b_m=\\cos((m-1/2)x)$，则 $b_{m+1}-b_m=-2\\sin(mx)\\sin(x/2)$。",
+        "使用恒等式，并用 (i) 的结果代换余下余弦和。积化和差后得到 $4\\sin^2(x/2)S=-n\\sin((n+1)x)+(n+1)\\sin(nx)$。",
+        "除以 $4\\sin^2(x/2)$（$\\sin(x/2)\\ne0$），即可读出 $p=-n/4$、$q=(n+1)/4$。"
+      ]
+    }]
+  },
+  "step-2017-p3-q9": {
+    "summary": "Particles $A,B$ of masses $m,2m$ are joined by a light spring of natural length $a$ and modulus $\\lambda$ on a smooth table, with $A$ released from the edge. At time $t$, $A$ has fallen $y$ and $B$ has moved $x<a$. Prove $y+2x=gt^2/2$. Given that $B$ reaches the edge at $T=\\sqrt{6a/g}$, use energy without solving differential equations to find its speed.",
+    "summaryZh": "质量为 $m,2m$ 的粒子 $A,B$ 由自然长 $a$、弹性模量 $\\lambda$ 的轻弹簧连接，置于光滑桌面，$A$ 从桌边释放。时刻 $t$，$A$ 下降 $y$，$B$ 移动 $x<a$。证明 $y+2x=gt^2/2$。若 $B$ 在 $T=\\sqrt{6a/g}$ 时到达桌边，不解微分方程而用能量求其速度。",
+    "answer": "At $T$, $x=y=a$ and the spring is unextended. Both particles then have speed $\\sqrt{2ag/3}$, so this is the speed of $B$.",
+    "answerZh": "在 $T$ 时 $x=y=a$，弹簧恢复自然长；两粒子速度均为 $\\sqrt{2ag/3}$，故这就是 $B$ 的速度。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q9",
+    "methods": [{
+      "title": "Cancellation of tension and conservation of energy", "titleZh": "消去张力与机械能守恒",
+      "topics": [{"en":"Newton's laws","zh":"牛顿定律"},{"en":"Conservation of energy","zh":"能量守恒"},{"en":"Connected particles","zh":"连接粒子"}],
+      "steps": [
+        "Let the spring tension be $F$. Taking downward for $A$ and towards the edge for $B$ as positive, $m\\ddot y=mg-F$ and $2m\\ddot x=F$.",
+        "Adding eliminates the internal force: $\\ddot y+2\\ddot x=g$. Since positions and velocities initially vanish, two integrations give $y+2x=gt^2/2$ and $\\dot y+2\\dot x=gt$.",
+        "At $T=\\sqrt{6a/g}$, $x=a$ and $gT^2/2=3a$, so $y=a$. Therefore the spring has zero extension and stores no elastic energy.",
+        "Let the speeds of $A,B$ be $v,u$. Then $v+2u=gT=\\sqrt{6ag}$. Conservation of energy gives $mv^2/2+mu^2=mga$, or $v^2+2u^2=2ag$.",
+        "Substitution produces the perfect square $(\\sqrt3u-\\sqrt{2ag})^2=0$, so $u=\\sqrt{2ag/3}$ (and $v=u$)."
+      ],
+      "stepsZh": [
+        "设弹簧张力为 $F$。以 $A$ 向下、$B$ 向桌边为正方向，有 $m\\ddot y=mg-F$、$2m\\ddot x=F$。",
+        "相加消去内力：$\\ddot y+2\\ddot x=g$。初始位移、速度均为零，积分两次得 $y+2x=gt^2/2$，并有 $\\dot y+2\\dot x=gt$。",
+        "当 $T=\\sqrt{6a/g}$ 时，$x=a$ 且 $gT^2/2=3a$，故 $y=a$。此时弹簧无伸长，不含弹性势能。",
+        "设 $A,B$ 的速度为 $v,u$，则 $v+2u=gT=\\sqrt{6ag}$。由能量守恒，$mv^2/2+mu^2=mga$，即 $v^2+2u^2=2ag$。",
+        "代入后得到完全平方 $(\\sqrt3u-\\sqrt{2ag})^2=0$，故 $u=\\sqrt{2ag/3}$，同时 $v=u$。"
+      ]
+    }]
+  },
+  "step-2017-p3-q10": {
+    "summary": "A uniform rod $PQ$ of mass $m$ and length $3a$ is hinged at $P$, initially horizontal. A particle of mass $m$ rests on it at distance $\\ell<2a$ from $P$; the friction coefficient is $\\mu$. While there is no slip, prove $(3a^2+\\ell^2)\\dot\\theta^2=g(3a+2\\ell)\\sin\\theta$, find $\\ddot\\theta$, show the normal reaction is non-zero for acute $\\theta$, derive the impending-slip formula, and state what happens on release if $\\ell>2a$.",
+    "summaryZh": "质量 $m$、长 $3a$ 的均匀杆 $PQ$ 在 $P$ 点铰接，初始水平；质量 $m$ 的粒子放在距 $P$ 为 $\\ell<2a$ 处，摩擦系数为 $\\mu$。在不滑动时证明 $(3a^2+\\ell^2)\\dot\\theta^2=g(3a+2\\ell)\\sin\\theta$，求 $\\ddot\\theta$，证明锐角时支持力非零，推导临界滑动公式，并说明若 $\\ell>2a$ 释放瞬间会怎样。",
+    "answer": "$\\ddot\\theta=g(3a+2\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$ and $N=3mga(2a-\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$. At slip, $\\tan\\theta=\\mu a(2a-\\ell)/[2(\\ell^2+a\\ell+a^2)]$. If $\\ell>2a$, the rod falls away and the particle immediately loses contact and free-falls.",
+    "answerZh": "$\\ddot\\theta=g(3a+2\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$，$N=3mga(2a-\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$。临界滑动时 $\\tan\\theta=\\mu a(2a-\\ell)/[2(\\ell^2+a\\ell+a^2)]$。若 $\\ell>2a$，杆在释放瞬间下落得更快，粒子立即失去接触并自由落体。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q10",
+    "methods": [{
+      "title": "Rigid-body energy and resolved particle dynamics", "titleZh": "刚体能量与粒子分方向动力学",
+      "topics": [{"en":"Rigid-body rotation","zh":"刚体转动"},{"en":"Friction","zh":"摩擦"},{"en":"Constraint forces","zh":"约束力"}],
+      "steps": [
+        "The rod and particle have total moment of inertia $3ma^2+m\\ell^2$ about $P$. Their loss of gravitational potential energy is $mg(3a/2+\\ell)\\sin\\theta$. Energy conservation gives the required equation.",
+        "Differentiate it to obtain $\\ddot\\theta=g(3a+2\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$.",
+        "For the particle, resolve perpendicular to the rod: $mg\\cos\\theta-N=m\\ell\\ddot\\theta$. Thus $N=3mga(2a-\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]>0$ for acute $\\theta$ and $\\ell<2a$.",
+        "Along the rod towards $P$, $F-mg\\sin\\theta=m\\ell\\dot\\theta^2$. Substitution gives $F=3mg(a^2+a\\ell+\\ell^2)\\sin\\theta/(3a^2+\\ell^2)$. At impending slip $F=\\mu N$, which rearranges to the stated tangent formula.",
+        "If $\\ell>2a$, the no-slip expression would require $N<0$, impossible. The released rod alone has $\\ddot\\theta=g/(2a)$, so its point under the particle accelerates downward at $\\ell g/(2a)>g$; contact is lost immediately and the particle free-falls."
+      ],
+      "stepsZh": [
+        "杆与粒子关于 $P$ 的总转动惯量为 $3ma^2+m\\ell^2$；重力势能减少量为 $mg(3a/2+\\ell)\\sin\\theta$。由能量守恒得到题设方程。",
+        "对该式求时间导数，得到 $\\ddot\\theta=g(3a+2\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$。",
+        "对粒子沿杆的法向列式：$mg\\cos\\theta-N=m\\ell\\ddot\\theta$。故 $N=3mga(2a-\\ell)\\cos\\theta/[2(3a^2+\\ell^2)]$；当 $\\theta$ 为锐角且 $\\ell<2a$ 时确为正。",
+        "沿杆指向 $P$ 列式 $F-mg\\sin\\theta=m\\ell\\dot\\theta^2$。代入得 $F=3mg(a^2+a\\ell+\\ell^2)\\sin\\theta/(3a^2+\\ell^2)$。临界滑动时 $F=\\mu N$，整理即得题式。",
+        "若 $\\ell>2a$，不滑动假设会要求 $N<0$，不可能。单独的杆在释放时有 $\\ddot\\theta=g/(2a)$，粒子下方杆点的向下加速度为 $\\ell g/(2a)>g$，所以立即失去接触，粒子自由落体。"
+      ]
+    }]
+  },
+  "step-2017-p3-q11": {
+    "summary": "A frictionless railway truck carries $n>1$ backward-facing guns, each with a projectile of mass $m$; truck plus guns have mass $M$. A projectile fired when the truck speed is $V$ leaves with ground velocity $V-v$. (i) Fire all guns simultaneously: find truck speed $u$ and gained kinetic energy $K$. (ii) Fire one at a time: prove $u_r-u_{r-1}=mv/[M+(n-r)m]$ and $u_n<u$. (iii) Derive the energy increment and prove $K_n<K$.",
+    "summaryZh": "无摩擦铁路货车装有 $n>1$ 门向后的炮，每发炮弹质量 $m$；车与炮总质量 $M$。若开炮前车速为 $V$，炮弹离膛对地速度为 $V-v$。(i) 同时发射全部炮弹，求车速 $u$ 与系统动能增量 $K$。(ii) 依次发射，证明 $u_r-u_{r-1}=mv/[M+(n-r)m]$ 且 $u_n<u$。(iii) 推导每次动能增量并证明 $K_n<K$。",
+    "answer": "$u=nmv/M$ and $K=\\tfrac12nmv^2(1+nm/M)$. Sequential firing gives $u_n=\\sum_{r=1}^nmv/[M+(n-r)m]<u$ and $K_n=\\tfrac12nmv^2+\\tfrac12mvu_n<K$.",
+    "answerZh": "$u=nmv/M$，$K=\\tfrac12nmv^2(1+nm/M)$。依次发射时 $u_n=\\sum_{r=1}^nmv/[M+(n-r)m]<u$，且 $K_n=\\tfrac12nmv^2+\\tfrac12mvu_n<K$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q11",
+    "methods": [{
+      "title": "Momentum at each firing and telescoping energy", "titleZh": "逐次动量守恒与动能裂项",
+      "topics": [{"en":"Conservation of momentum","zh":"动量守恒"},{"en":"Kinetic energy","zh":"动能"},{"en":"Variable mass systems","zh":"变质量系统"}],
+      "steps": [
+        "For simultaneous firing, horizontal momentum gives $Mu-nmv=0$, hence $u=nmv/M$. Therefore $K=Mu^2/2+nmv^2/2=nmv^2(1+nm/M)/2$.",
+        "At the $r$th sequential firing, momentum before and after gives $[M+(n-r)m](u_r-u_{r-1})=mv$, proving the increment formula.",
+        "Sum the positive increments. Every denominator is at least $M$, and the first is strictly larger because $n>1$, so $u_n< nmv/M=u$.",
+        "Only the loaded truck and newly fired projectile change energy at firing $r$. Expanding their energies and using the increment formula yields $K_r-K_{r-1}=mv^2/2+mv(u_r-u_{r-1})/2$.",
+        "Summing telescopes to $K_n=nmv^2/2+mvu_n/2$. Since $u_n<u<nu$ for $n>1$, $mvu_n/2<nmvu/2$, while $K=nmv^2/2+nmvu/2$; hence $K_n<K$."
+      ],
+      "stepsZh": [
+        "同时发射时，水平方向动量守恒给出 $Mu-nmv=0$，故 $u=nmv/M$；于是 $K=Mu^2/2+nmv^2/2=nmv^2(1+nm/M)/2$。",
+        "依次发射的第 $r$ 次前后列动量守恒，得到 $[M+(n-r)m](u_r-u_{r-1})=mv$，即所需增量式。",
+        "对增量求和。每个分母至少为 $M$，且因 $n>1$ 第一项分母严格大于 $M$，故 $u_n<nmv/M=u$。",
+        "第 $r$ 次发射只有载车与刚发射炮弹的动能发生改变。展开并用速度增量式，得 $K_r-K_{r-1}=mv^2/2+mv(u_r-u_{r-1})/2$。",
+        "求和裂项得 $K_n=nmv^2/2+mvu_n/2$。因 $u_n<u<nu$，有 $mvu_n/2<nmvu/2$；而 $K=nmv^2/2+nmvu/2$，故 $K_n<K$。"
+      ]
+    }]
+  },
+  "step-2017-p3-q12": {
+    "summary": "Discrete variables $X,Y$ take values $1,\\ldots,n$ ($n\\ge2$) with joint distribution $P(X=x,Y=y)=k(x+y)$. (i) Normalise the law, prove $P(X=x)=(n+1+2x)/[2n(n+1)]$, and decide independence. (ii) Show that $\\operatorname{Cov}(X,Y)<0$.",
+    "summaryZh": "离散随机变量 $X,Y$ 取值 $1,\\ldots,n$（$n\\ge2$），联合分布为 $P(X=x,Y=y)=k(x+y)$。(i) 求归一化常数，证明 $P(X=x)=(n+1+2x)/[2n(n+1)]$，并判断独立性。(ii) 证明 $\\operatorname{Cov}(X,Y)<0$。",
+    "answer": "$k=1/[n^2(n+1)]$; $X,Y$ are not independent. $E(X)=E(Y)=(7n+5)/12$, $E(XY)=(n+1)(2n+1)/6$, and $\\operatorname{Cov}(X,Y)=-(n-1)^2/144<0$.",
+    "answerZh": "$k=1/[n^2(n+1)]$；$X,Y$ 不独立。$E(X)=E(Y)=(7n+5)/12$，$E(XY)=(n+1)(2n+1)/6$，且 $\\operatorname{Cov}(X,Y)=-(n-1)^2/144<0$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q12",
+    "methods": [{
+      "title": "Marginals and exact moments", "titleZh": "边缘分布与精确矩",
+      "topics": [{"en":"Joint distributions","zh":"联合分布"},{"en":"Independence","zh":"独立性"},{"en":"Covariance","zh":"协方差"}],
+      "steps": [
+        "Normalisation gives $1=k\\sum_{x,y}(x+y)=kn^2(n+1)$, so $k=1/[n^2(n+1)]$.",
+        "Sum over $y$: $P(X=x)=k[nx+n(n+1)/2]=(n+1+2x)/[2n(n+1)]$. By symmetry $Y$ has the analogous marginal.",
+        "At $(x,y)=(1,1)$, joint probability is $2/[n^2(n+1)]$, whereas the product of marginals is $(n+3)^2/[4n^2(n+1)^2]$; equality would force $(n-1)^2=0$, impossible for $n\\ge2$.",
+        "Using $\\sum x=n(n+1)/2$ and $\\sum x^2=n(n+1)(2n+1)/6$ in the marginal gives $E(X)=E(Y)=(7n+5)/12$.",
+        "Symmetry and factorisation give $E(XY)=2k(\\sum x^2)(\\sum y)=(n+1)(2n+1)/6$. Subtracting the product of means gives $-(n-1)^2/144<0$."
+      ],
+      "stepsZh": [
+        "由归一化 $1=k\\sum_{x,y}(x+y)=kn^2(n+1)$，得 $k=1/[n^2(n+1)]$。",
+        "对 $y$ 求和：$P(X=x)=k[nx+n(n+1)/2]=(n+1+2x)/[2n(n+1)]$；由对称性，$Y$ 有相同形式的边缘分布。",
+        "在 $(x,y)=(1,1)$，联合概率为 $2/[n^2(n+1)]$，边缘概率乘积为 $(n+3)^2/[4n^2(n+1)^2]$；二者相等会迫使 $(n-1)^2=0$，与 $n\\ge2$ 矛盾。",
+        "在边缘分布中使用 $\\sum x=n(n+1)/2$ 与 $\\sum x^2=n(n+1)(2n+1)/6$，得到 $E(X)=E(Y)=(7n+5)/12$。",
+        "由对称性和双重和分解，$E(XY)=2k(\\sum x^2)(\\sum y)=(n+1)(2n+1)/6$。减去均值乘积即得 $-(n-1)^2/144<0$。"
+      ]
+    }]
+  },
+  "step-2017-p3-q13": {
+    "summary": "A random variable $X$ has mean $\\mu$ and variance $\\sigma^2$. For fixed $x$, define $V(x)=E[(X-x)^2]$. Express $V$, and for $Y=V(X)$ prove $E(Y)=2\\sigma^2$. Then take $X\\sim U[0,1]$: find $V(x)$, the density of $Y$, and verify the expectation directly.",
+    "summaryZh": "随机变量 $X$ 的均值为 $\\mu$、方差为 $\\sigma^2$。对固定 $x$ 定义 $V(x)=E[(X-x)^2]$。求 $V$；令 $Y=V(X)$，证明 $E(Y)=2\\sigma^2$。再令 $X\\sim U[0,1]$，求 $V(x)$、$Y$ 的密度，并直接验证期望。",
+    "answer": "$V(x)=\\sigma^2+(x-\\mu)^2$ and $E(Y)=2\\sigma^2$. For $X\\sim U[0,1]$, $V(x)=x^2-x+1/3$, and $f_Y(y)=1/\\sqrt{y-1/12}$ for $1/12<y<1/3$ (zero otherwise); $E(Y)=1/6$.",
+    "answerZh": "$V(x)=\\sigma^2+(x-\\mu)^2$，$E(Y)=2\\sigma^2$。若 $X\\sim U[0,1]$，则 $V(x)=x^2-x+1/3$；在 $1/12<y<1/3$ 上 $f_Y(y)=1/\\sqrt{y-1/12}$，其余处为零；$E(Y)=1/6$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s3-q13",
+    "methods": [{
+      "title": "Bias-variance decomposition and a two-branch transformation", "titleZh": "偏差—方差分解与双分支变量变换",
+      "topics": [{"en":"Expectation and variance","zh":"期望与方差"},{"en":"Transformations of variables","zh":"随机变量变换"},{"en":"Probability densities","zh":"概率密度"}],
+      "steps": [
+        "Expand $X-x=(X-\\mu)+(\\mu-x)$. The cross term has expectation zero, so $V(x)=\\sigma^2+(x-\\mu)^2$.",
+        "Substitute the random input $x=X$: $Y=\\sigma^2+(X-\\mu)^2$. Taking expectation gives $E(Y)=\\sigma^2+\\sigma^2=2\\sigma^2$.",
+        "For $U[0,1]$, $\\mu=1/2$ and $\\sigma^2=1/12$, hence $V(x)=1/12+(x-1/2)^2=x^2-x+1/3$.",
+        "Now $Y=1/12+(X-1/2)^2$ has range $[1/12,1/3]$. For this range, $P(Y\\le y)=P(|X-1/2|\\le\\sqrt{y-1/12})=2\\sqrt{y-1/12}$.",
+        "Differentiate to get $f_Y(y)=1/\\sqrt{y-1/12}$. Integrating $y f_Y(y)$ from $1/12$ to $1/3$, with $t=y-1/12$, gives $1/6=2(1/12)$, verifying the identity."
+      ],
+      "stepsZh": [
+        "展开 $X-x=(X-\\mu)+(\\mu-x)$。交叉项的期望为零，故 $V(x)=\\sigma^2+(x-\\mu)^2$。",
+        "将自变量换为随机变量 $X$：$Y=\\sigma^2+(X-\\mu)^2$。取期望得 $E(Y)=\\sigma^2+\\sigma^2=2\\sigma^2$。",
+        "对 $U[0,1]$，$\\mu=1/2$、$\\sigma^2=1/12$，所以 $V(x)=1/12+(x-1/2)^2=x^2-x+1/3$。",
+        "此时 $Y=1/12+(X-1/2)^2$ 的取值范围为 $[1/12,1/3]$。在该区间内，$P(Y\\le y)=P(|X-1/2|\\le\\sqrt{y-1/12})=2\\sqrt{y-1/12}$。",
+        "求导得 $f_Y(y)=1/\\sqrt{y-1/12}$。在 $[1/12,1/3]$ 上积分 $y f_Y(y)$，令 $t=y-1/12$，得 $1/6=2(1/12)$，验证完毕。"
+      ]
+    }]
+  }
+}
