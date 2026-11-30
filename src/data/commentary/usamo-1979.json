@@ -1,0 +1,185 @@
+{
+  "usamo-1979-q1": {
+    "summary": "Determine all $14$-tuples of nonnegative integers $(n_1,\\ldots,n_{14})$, up to permutation, satisfying $$n_1^4+n_2^4+\\cdots+n_{14}^4=1599.$$",
+    "summaryZh": "求所有满足 $$n_1^4+n_2^4+\\cdots+n_{14}^4=1599$$ 的非负整数 $14$ 元组 $(n_1,\\ldots,n_{14})$；只需区分互不由排列得到的解。",
+    "answer": "There are no solutions.",
+    "answerZh": "无解。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1979_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Reduce fourth powers modulo $16$",
+        "titleZh": "把四次幂模 $16$ 化简",
+        "topics": [
+          { "en": "Modular arithmetic", "zh": "模运算" },
+          { "en": "Fourth-power residues", "zh": "四次幂剩余" },
+          { "en": "Diophantine equations", "zh": "丢番图方程" }
+        ],
+        "steps": [
+          "For every integer $m$, one has $m^4\\equiv0$ or $1\\pmod {16}$. Indeed, an even $m$ has $m^4$ divisible by $16$, while an odd $m$ satisfies $m^2\\equiv1\\pmod8$ and hence $m^4\\equiv1\\pmod{16}$.",
+          "Consequently the residue modulo $16$ of the left-hand side is exactly the number of odd entries among $n_1,\\ldots,n_{14}$.",
+          "That number lies between $0$ and $14$, whereas $$1599\\equiv15\\pmod{16}.$$",
+          "The required congruence is therefore impossible, so no nonnegative integer $14$-tuple satisfies the equation."
+        ],
+        "stepsZh": [
+          "对任意整数 $m$，均有 $m^4\\equiv0$ 或 $1\\pmod {16}$。事实上，偶数的四次幂能被 $16$ 整除；若 $m$ 为奇数，则 $m^2\\equiv1\\pmod8$，进而 $m^4\\equiv1\\pmod{16}$。",
+          "因此，等式左端模 $16$ 的余数恰好等于 $n_1,\\ldots,n_{14}$ 中奇数项的个数。",
+          "这个个数只能是 $0$ 至 $14$，但 $$1599\\equiv15\\pmod{16}.$$",
+          "所需同余不可能成立，所以原方程不存在非负整数解。"
+        ]
+      }
+    ]
+  },
+  "usamo-1979-q2": {
+    "summary": "Let $S$ be a great circle on a sphere and let $N$ be one of its poles. A second great circle through $N$ contains two distinct points $A$ and $B$ at the same spherical distance from $N$. If $C$ lies on $S$, prove that the great-circle arc $CN$ bisects the spherical angle $ACB$.",
+    "summaryZh": "在一个球面上，设 $S$ 为大圆，$N$ 为它的一个极点。另一条经过 $N$ 的大圆上有两个不同点 $A,B$，它们到 $N$ 的球面距离相等。若 $C$ 位于 $S$ 上，证明大圆弧 $CN$ 平分球面角 $ACB$。",
+    "answer": "The half-turn about the polar diameter sends $A$ to $B$ and the antipode of $C$ to $C$, forcing $\\angle ACN=\\angle NCB$.",
+    "answerZh": "绕极轴旋转 $180^\\circ$ 会把 $A$ 送到 $B$，并把 $C$ 的对跖点送到 $C$，从而得到 $\\angle ACN=\\angle NCB$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1979_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Use a half-turn about the polar axis",
+        "titleZh": "利用绕极轴的半周旋转",
+        "topics": [
+          { "en": "Spherical geometry", "zh": "球面几何" },
+          { "en": "Rotational symmetry", "zh": "旋转对称" },
+          { "en": "Antipodal points", "zh": "对跖点" }
+        ],
+        "steps": [
+          "Let $C'$ be the antipode of $C$. Every great circle through $C$ also passes through $C'$. In particular, the great circles $CA$ and $CN$ meet both at $C$ and at $C'$.",
+          "The angle made by two great circles at one intersection equals the corresponding angle at the antipodal intersection: both are the angle between the same two planes through the centre of the sphere. Hence $$\\angle ACN=\\angle AC'N.$$",
+          "Rotate the sphere through $180^\\circ$ about the diameter through $N$. Since $C$ lies on the equator $S$, this half-turn interchanges $C$ and $C'$. The meridian containing $A,B,N$ is preserved, and the two distinct points at the same distance from $N$ are interchanged; thus $A$ is sent to $B$.",
+          "The rotation fixes $N$ and preserves spherical angles, so it sends $\\angle AC'N$ to $\\angle BCN$. Combining this with the previous equality gives $$\\angle ACN=\\angle BCN,$$ which is precisely the required angle-bisector statement."
+        ],
+        "stepsZh": [
+          "设 $C'$ 为 $C$ 的对跖点。每一条经过 $C$ 的大圆也必经过 $C'$；特别地，大圆 $CA$ 与 $CN$ 同时经过 $C,C'$。",
+          "两条大圆在一对对跖交点处形成的对应夹角相等，因为这两个角都由经过球心的同一对平面决定。因此 $$\\angle ACN=\\angle AC'N.$$",
+          "现在绕经过 $N$ 的直径旋转 $180^\\circ$。由于 $C$ 位于赤道大圆 $S$ 上，该半周旋转交换 $C$ 与 $C'$。含有 $A,B,N$ 的经线大圆保持不变，而其上到 $N$ 等距的两个不同点互相交换，所以 $A$ 被送到 $B$。",
+          "旋转固定 $N$ 并保持球面角，故它把 $\\angle AC'N$ 送到 $\\angle BCN$。结合上一步可得 $$\\angle ACN=\\angle BCN,$$ 即 $CN$ 平分球面角 $ACB$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1979-q3": {
+    "summary": "Three identical fair $n$-faced dice have corresponding faces labelled by the same arbitrary integers. They are rolled independently. Prove that the probability that the sum of the three displayed face values is divisible by $3$ is at least $\\tfrac14$.",
+    "summaryZh": "三个完全相同且公平的 $n$ 面骰子，其对应各面标有相同的任意整数。独立掷出三个骰子，证明三个显示数值之和能被 $3$ 整除的概率至少为 $\\tfrac14$。",
+    "answer": "The probability is at least $\\tfrac14$. Equality can occur only when one residue class modulo $3$ is absent and each of the other two occurs on exactly half of the faces.",
+    "answerZh": "该概率至少为 $\\tfrac14$。取等只能发生在：模 $3$ 的某一剩余类完全不出现，而另外两个剩余类各占一半骰面。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1979_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Count residue patterns and bound the complement",
+        "titleZh": "统计剩余模式并估计补事件",
+        "topics": [
+          { "en": "Probability", "zh": "概率" },
+          { "en": "Residue classes", "zh": "剩余类" },
+          { "en": "Symmetric inequalities", "zh": "对称不等式" }
+        ],
+        "steps": [
+          "Let $p,q,r$ be the probabilities that one die shows a number congruent to $0,1,2\\pmod3$, respectively. Then $p,q,r\\ge0$ and $p+q+r=1$.",
+          "A triple of residues has sum $0\\pmod3$ exactly when all three residues are equal or when the three residues are all different. Independence therefore gives $$P=p^3+q^3+r^3+6pqr.$$",
+          "Write $$T=p^2q+pq^2+p^2r+pr^2+q^2r+qr^2.$$ Expanding $(p+q+r)^3=1$ gives $P=1-3T$. Thus it is enough to prove $T\\le\\tfrac14$.",
+          "By symmetry assume $p\\ge q\\ge r$, so $p\\ge\\tfrac13$. Regrouping the six terms yields $$\\begin{aligned}T&=p^2(q+r)+p(q^2+r^2)+qr(q+r)\\\\&=p(1-p)+qr(1-3p).\\end{aligned}$$",
+          "Because $p\\ge\\tfrac13$, the coefficient $1-3p$ is nonpositive. Hence $$T\\le p(1-p)\\le\\frac14,$$ the last inequality following from $(p-\\tfrac12)^2\\ge0$.",
+          "Therefore $P=1-3T\\ge1-3/4=1/4$. Equality requires $p=1/2$ and $qr=0$; after permuting the residue classes, this is exactly the equality case stated above."
+        ],
+        "stepsZh": [
+          "设一次掷骰所得数分别同余于 $0,1,2\\pmod3$ 的概率为 $p,q,r$。则 $p,q,r\\ge0$ 且 $p+q+r=1$。",
+          "三个剩余数之和模 $3$ 为 $0$，当且仅当三者相同，或三者互不相同。由独立性，所求概率为 $$P=p^3+q^3+r^3+6pqr.$$",
+          "记 $$T=p^2q+pq^2+p^2r+pr^2+q^2r+qr^2.$$ 展开 $(p+q+r)^3=1$ 可得 $P=1-3T$，所以只需证明 $T\\le\\tfrac14$。",
+          "由对称性不妨设 $p\\ge q\\ge r$，于是 $p\\ge\\tfrac13$。把六项重新组合：$$\\begin{aligned}T&=p^2(q+r)+p(q^2+r^2)+qr(q+r)\\\\&=p(1-p)+qr(1-3p).\\end{aligned}$$",
+          "由于 $p\\ge\\tfrac13$，系数 $1-3p\\le0$。因此 $$T\\le p(1-p)\\le\\frac14,$$ 最后一步等价于 $(p-\\tfrac12)^2\\ge0$。",
+          "故 $P=1-3T\\ge1-3/4=1/4$。取等要求 $p=1/2$ 且 $qr=0$；交换剩余类后，这正是答案中给出的取等情形。"
+        ]
+      }
+    ]
+  },
+  "usamo-1979-q4": {
+    "summary": "An angle with vertex $A$ and arms $AB,AC$ contains an interior point $P$. A variable chord has endpoints $B_1$ on $AB$ and $C_1$ on $AC$, with $B_1,P,C_1$ collinear and $P$ between the endpoints. Construct the chord that maximizes $$\\frac1{PB_1}+\\frac1{PC_1}.$$ Also identify the admissibility condition implicit in the standard construction.",
+    "summaryZh": "角 $A$ 的两边为射线 $AB,AC$，内部给定一点 $P$。动弦的端点 $B_1,C_1$ 分别位于 $AB,AC$ 上，且 $B_1,P,C_1$ 共线并由 $P$ 位于两端点之间。作出使 $$\\frac1{PB_1}+\\frac1{PC_1}$$ 最大的弦，并说明标准作图中隐含的可行条件。",
+    "answer": "In the intended configuration, draw the line through $P$ perpendicular to $AP$; its intersections with the two arms give the maximizing chord. This requires the perpendicular to meet both rays, equivalently $\\angle BAP<90^\\circ$ and $\\angle PAC<90^\\circ$. If either angle is at least $90^\\circ$, the literal ray version has a supremum but no finite maximizing chord.",
+    "answerZh": "在题目的标准构型中，过 $P$ 作 $AP$ 的垂线，它与角的两边之交点给出最大弦。该作图要求垂线确实与两条射线相交，等价于 $\\angle BAP<90^\\circ$ 且 $\\angle PAC<90^\\circ$。若其中一个角不小于 $90^\\circ$，按射线理解的字面题设只有上确界而不存在有限的最大弦。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1979_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Convert the reciprocal sum to a shortest-distance construction",
+        "titleZh": "把倒数和转化为最短距离作图",
+        "topics": [
+          { "en": "Similar triangles", "zh": "相似三角形" },
+          { "en": "Geometric construction", "zh": "几何作图" },
+          { "en": "Distance from a point to a line", "zh": "点到直线的距离" }
+        ],
+        "steps": [
+          "Through $P$ draw the line parallel to $AB$, meeting $AC$ at the fixed point $D$. For any admissible chord $B_1PC_1$, draw through $D$ the line parallel to the chord and let it meet $AP$ at $E$.",
+          "Since $DE\\parallel PC_1$, triangles $ADE$ and $AC_1P$ are similar, so $$\\frac{DE}{PC_1}=\\frac{AE}{AP}.$$ Also $PD\\parallel AB_1$, $DE\\parallel PB_1$, and $EP\\parallel AP$, so triangles $PDE$ and $AB_1P$ are similar and $$\\frac{DE}{PB_1}=\\frac{EP}{AP}.$$",
+          "For the standard chord configuration $E$ lies on segment $AP$. Adding the two relations gives $$DE\\left(\\frac1{PB_1}+\\frac1{PC_1}\\right)=\\frac{AE+EP}{AP}=1.$$",
+          "Thus maximizing the reciprocal sum is equivalent to minimizing the distance $DE$ from the fixed point $D$ to the line $AP$. The minimum occurs when $DE\\perp AP$.",
+          "Because $DE$ is parallel to the chord, the maximizing chord is therefore the line through $P$ perpendicular to $AP$. Intersect this perpendicular with the two arms to obtain $B_1$ and $C_1$."
+        ],
+        "stepsZh": [
+          "过 $P$ 作 $AB$ 的平行线，与 $AC$ 交于固定点 $D$。对任意可行弦 $B_1PC_1$，过 $D$ 作该弦的平行线，与 $AP$ 交于 $E$。",
+          "由于 $DE\\parallel PC_1$，三角形 $ADE$ 与 $ACP$ 相似，故 $$\\frac{DE}{PC_1}=\\frac{AE}{AP}.$$ 又因 $PD\\parallel AB_1$、$DE\\parallel PB_1$、$EP\\parallel AP$，三角形 $PDE$ 与 $AB_1P$ 相似，从而 $$\\frac{DE}{PB_1}=\\frac{EP}{AP}.$$",
+          "在标准弦构型中，$E$ 位于线段 $AP$ 上。两式相加得到 $$DE\\left(\\frac1{PB_1}+\\frac1{PC_1}\\right)=\\frac{AE+EP}{AP}=1.$$",
+          "所以，最大化倒数和等价于最小化固定点 $D$ 到直线 $AP$ 的距离 $DE$。当且仅当 $DE\\perp AP$ 时取得最小值。",
+          "由于 $DE$ 平行于所求弦，最大弦必为过 $P$ 且垂直于 $AP$ 的直线。作出这条垂线，再取其与角的两边的交点即得 $B_1,C_1$。"
+        ]
+      },
+      {
+        "title": "Trigonometric verification and the boundary case",
+        "titleZh": "三角函数核验与边界情形",
+        "topics": [
+          { "en": "Law of sines", "zh": "正弦定理" },
+          { "en": "Optimization", "zh": "最值" },
+          { "en": "Boundary behavior", "zh": "边界行为" }
+        ],
+        "steps": [
+          "Put $\\alpha=\\angle PAC$ and $\\beta=\\angle BAP$, and let $r=AP$. Measure the direction $\\phi$ of the chord from the ray $AP$ toward $C_1$. A finite chord joining the two rays corresponds to $$\\alpha<\\phi<\\pi-\\beta.$$",
+          "Applying the sine rule in triangles $APC_1$ and $APB_1$ gives $$PC_1=\\frac{r\\sin\\alpha}{\\sin(\\phi-\\alpha)},\\qquad PB_1=\\frac{r\\sin\\beta}{\\sin(\\phi+\\beta)}.$$",
+          "Therefore $$\\frac1{PB_1}+\\frac1{PC_1}=\\frac{\\cot\\alpha+\\cot\\beta}{r}\\sin\\phi.$$ Since $\\alpha+\\beta<\\pi$, the coefficient is positive.",
+          "If $\\alpha,\\beta<\\pi/2$, the admissible interval contains $\\phi=\\pi/2$, where $\\sin\\phi$ is maximal. This again gives the perpendicular chord.",
+          "If $\\alpha\\ge\\pi/2$, the admissible interval lies to the right of $\\pi/2$ and the expression approaches its supremum only as $\\phi\\downarrow\\alpha$, when $C_1$ recedes to infinity. The case $\\beta\\ge\\pi/2$ is symmetric. Thus the unrestricted wording needs the acute-angle admissibility condition for an actual maximum to exist."
+        ],
+        "stepsZh": [
+          "记 $\\alpha=\\angle PAC$、$\\beta=\\angle BAP$，并令 $r=AP$。从射线 $AP$ 起量取弦朝向 $C_1$ 的方向角 $\\phi$。连接两条射线的有限弦恰对应 $$\\alpha<\\phi<\\pi-\\beta.$$",
+          "在三角形 $APC_1$ 与 $APB_1$ 中使用正弦定理，得到 $$PC_1=\\frac{r\\sin\\alpha}{\\sin(\\phi-\\alpha)},\\qquad PB_1=\\frac{r\\sin\\beta}{\\sin(\\phi+\\beta)}.$$",
+          "因此 $$\\frac1{PB_1}+\\frac1{PC_1}=\\frac{\\cot\\alpha+\\cot\\beta}{r}\\sin\\phi.$$ 因为 $\\alpha+\\beta<\\pi$，前面的系数为正。",
+          "若 $\\alpha,\\beta<\\pi/2$，可行区间包含 $\\phi=\\pi/2$，此时 $\\sin\\phi$ 最大，再次得到垂直于 $AP$ 的弦。",
+          "若 $\\alpha\\ge\\pi/2$，可行区间位于 $\\pi/2$ 的右侧；只有当 $\\phi\\downarrow\\alpha$、端点 $C_1$ 趋于无穷远时，表达式才趋近其上确界。$\\beta\\ge\\pi/2$ 的情形对称。因此，要保证实际最大值存在，原题的无条件表述需要补上两个角均为锐角的可行条件。"
+        ]
+      }
+    ]
+  },
+  "usamo-1979-q5": {
+    "summary": "Let $X$ be an $n$-element set, and let $A_1,\\ldots,A_{n+1}$ be distinct three-element subsets of $X$. Prove that two of these subsets have intersection of size exactly $1$.",
+    "summaryZh": "设 $X$ 是一个含 $n$ 个元素的集合，$A_1,\\ldots,A_{n+1}$ 是 $X$ 的互不相同的三元子集。证明其中必有两个子集的交集恰含 $1$ 个元素。",
+    "answer": "Such a pair always exists.",
+    "answerZh": "这样的两个三元子集必然存在。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1979_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Classify the connected components of the intersection graph",
+        "titleZh": "分类交图的连通分量",
+        "topics": [
+          { "en": "Extremal set theory", "zh": "极值集合论" },
+          { "en": "Intersection graphs", "zh": "交图" },
+          { "en": "Component classification", "zh": "连通分量分类" }
+        ],
+        "steps": [
+          "Assume for contradiction that no two selected triples meet in exactly one element. Since the triples are distinct, any two of them are then either disjoint or meet in exactly two elements.",
+          "Form a graph whose vertices are the selected triples, joining two vertices when the corresponding triples meet in two elements. Triples belonging to different connected components are disjoint, so the ground-element sets used by different components are disjoint.",
+          "Consider a nontrivial component and choose adjacent triples, relabelling their union as $$A=\\{1,2,3\\},\\qquad B=\\{1,2,4\\}.$$ Any triple adjacent to $A$ either contains the common pair $\\{1,2\\}$ or, in order not to meet $B$ in exactly one element, is one of $\\{1,3,4\\}$ and $\\{2,3,4\\}$.",
+          "It follows by moving along paths in the component that exactly one of two structures occurs. Either every triple contains the same pair $\\{1,2\\}$, or every triple is a three-subset of the same four-element set $\\{1,2,3,4\\}$. Indeed, a triple $\\{1,2,x\\}$ with $x\\notin\\{3,4\\}$ cannot coexist with either exceptional triple, because their intersection would have size $1$.",
+          "In the common-pair case, a component of $t$ triples uses $t+2$ ground elements: the common pair and one distinct third element for each triple. In the four-element case it has at most $\\binom43=4$ triples and uses four elements. An isolated component has one triple and uses three elements. Thus every component contains no more triples than the number of ground elements it uses.",
+          "The ground-element sets of the components are disjoint. Summing the preceding bound over all components gives at most $n$ selected triples in total, contradicting the assumed $n+1$. Therefore some pair has intersection of size exactly $1$."
+        ],
+        "stepsZh": [
+          "反设任意两个所选三元子集的交集都不恰含一个元素。由于这些三元子集互不相同，任意两个集合要么不交，要么恰有两个公共元素。",
+          "构造一张图：顶点代表所选三元子集，当且仅当两个集合恰有两个公共元素时连边。不同连通分量中的三元子集必互不相交，因此不同分量使用的底层元素集合也互不相交。",
+          "考虑一个非平凡连通分量，任选一对相邻集合并重新编号，使其为 $$A=\\{1,2,3\\},\\qquad B=\\{1,2,4\\}.$$ 与 $A$ 相邻的任一集合，要么包含公共二元组 $\\{1,2\\}$；要么为了避免与 $B$ 恰交于一个元素，只能是 $\\{1,3,4\\}$ 或 $\\{2,3,4\\}$。",
+          "沿分量中的路径逐步应用上述判断，可知分量只可能有两类结构：或者所有三元子集都含同一个二元组 $\\{1,2\\}$；或者所有三元子集都是同一个四元集合 $\\{1,2,3,4\\}$ 的三元子集。事实上，若 $x\\notin\\{3,4\\}$，集合 $\\{1,2,x\\}$ 不可能与上述任一例外集合共存，否则两者交集大小为 $1$。",
+          "在公共二元组情形，若分量含 $t$ 个三元子集，它共使用 $t+2$ 个底层元素：公共的两个元素，以及每个三元子集各自不同的第三个元素。在四元集合情形，分量至多含 $\\binom43=4$ 个集合，并使用四个元素。孤立分量含一个三元子集并使用三个元素。因此每个分量中的集合数都不超过它使用的底层元素数。",
+          "各分量使用的底层元素集合互不相交。对所有分量求和，所选三元子集总数至多为 $n$，这与已有 $n+1$ 个集合矛盾。因此必有一对集合的交集大小恰为 $1$。"
+        ]
+      }
+    ]
+  }
+}
