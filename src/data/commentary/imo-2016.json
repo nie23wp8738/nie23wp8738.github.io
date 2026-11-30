@@ -1,0 +1,208 @@
+{
+  "imo-2016-q1": {
+    "summary": "In a convex pentagon $ABCDE$, a point $F$ lies on $AC$ and $\\angle FBC=90^\\circ$. The three triangles $ABF$, $ACD$, and $ADE$ are isosceles and similar in the sense that $$\\angle FAB=\\angle FBA=\\angle DAC=\\angle DCA=\\angle EAD=\\angle EDA.$$ Let $M$ be the midpoint of $CF$, and choose $X$ so that $AMXE$ is a parallelogram. Prove that $BD$, $EM$, and $FX$ are concurrent.",
+    "summaryZh": "在凸五边形 $ABCDE$ 中，点 $F$ 位于 $AC$ 上，且 $\\angle FBC=90^\\circ$。三个三角形 $ABF$、$ACD$、$ADE$ 均为等腰三角形，并满足 $$\\angle FAB=\\angle FBA=\\angle DAC=\\angle DCA=\\angle EAD=\\angle EDA.$$ 设 $M$ 为 $CF$ 的中点，取点 $X$ 使 $AMXE$ 为平行四边形。证明直线 $BD$、$EM$、$FX$ 共点。",
+    "answer": "The three lines $BD$, $EM$, and $FX$ are concurrent.",
+    "answerZh": "直线 $BD$、$EM$、$FX$ 共点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2016/2016_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Congruent triangles and reflection across $EM$",
+        "titleZh": "全等三角形与关于 $EM$ 的轴对称",
+        "topics": [
+          { "en": "Similar triangles", "zh": "相似三角形" },
+          { "en": "Circle geometry", "zh": "圆几何" },
+          { "en": "Reflection symmetry", "zh": "轴对称" }
+        ],
+        "steps": [
+          "Denote the common angle by $\\theta$. The similarity $\\triangle ABF\\sim\\triangle ACD$ gives $$\\frac{AB}{AC}=\\frac{AF}{AD},$$ so $\\triangle ABC\\sim\\triangle AFD$. Hence $$\\angle AFD=\\angle ABC=90^\\circ+\\theta=180^\\circ-\\frac12\\angle AED.$$ Because $EA=ED$, this angle relation places $F$ on the circle with centre $E$ and radius $EA$. Thus $$EF=EA=ED.\\tag{1}$$",
+          "Since $EA=EF$, $$\\angle EFA=\\angle EAF=2\\theta=\\angle BFC.$$ As $A,F,C$ are collinear, this implies that $B,F,E$ are collinear. Also $\\angle EDA=\\angle MAD=\\theta$, so $ED\\parallel AM$. Since $AM\\parallel EX$ in the parallelogram, $E,D,X$ are collinear.",
+          "The right triangle $BCF$ has hypotenuse $CF$. Since $M$ is the midpoint of $CF$, the midpoint-of-hypotenuse theorem gives $$MF=MB.\\tag{2}$$ The isosceles triangles $EFA$ and $MFB$ have $AF=BF$, $EF=EA$, $MF=MB$, and the included angles $\\angle EFA=\\angle MFB=2\\theta$; hence they are congruent.",
+          "The congruence yields $BM=AE$. In the parallelogram $AMXE$, $AE=MX$ and $AM=EX$. Moreover, using the collinearity $B,F,E$, $$BE=BF+FE=AF+FM=AM=EX.$$ Therefore triangles $EMB$ and $EMX$ are congruent by SSS, and the reflection in $EM$ sends $B$ to $X$.",
+          "Under the same reflection, the ray $EB$ is sent to $EX$. Points $F$ and $D$ lie on these two rays, and (1) gives $EF=ED$, so the reflection sends $F$ to $D$. Consequently it sends line $BD$ to line $XF$.",
+          "Let $P=BD\\cap EM$. Every point on the mirror line $EM$ is fixed by the reflection. Since the reflected image of $BD$ is $XF$, the point $P$ also lies on $XF$. Thus $BD$, $EM$, and $FX$ are concurrent at $P$."
+        ],
+        "stepsZh": [
+          "记题设中的公共角为 $\\theta$。由 $\\triangle ABF\\sim\\triangle ACD$，$$\\frac{AB}{AC}=\\frac{AF}{AD},$$ 因而 $\\triangle ABC\\sim\\triangle AFD$。所以 $$\\angle AFD=\\angle ABC=90^\\circ+\\theta=180^\\circ-\\frac12\\angle AED.$$ 又因 $EA=ED$，该角关系说明 $F$ 位于以 $E$ 为圆心、$EA$ 为半径的圆上，从而 $$EF=EA=ED.\\tag{1}$$",
+          "由 $EA=EF$，$$\\angle EFA=\\angle EAF=2\\theta=\\angle BFC.$$ 由于 $A,F,C$ 共线，可知 $B,F,E$ 共线。又 $\\angle EDA=\\angle MAD=\\theta$，故 $ED\\parallel AM$；而平行四边形中 $AM\\parallel EX$，所以 $E,D,X$ 共线。",
+          "$\\triangle BCF$ 是以 $CF$ 为斜边的直角三角形，$M$ 是 $CF$ 中点，故由斜边中点定理 $$MF=MB.\\tag{2}$$ 等腰三角形 $EFA$ 与 $MFB$ 满足 $AF=BF$、$EF=EA$、$MF=MB$，且夹角 $\\angle EFA=\\angle MFB=2\\theta$，所以二者全等。",
+          "全等关系给出 $BM=AE$。在平行四边形 $AMXE$ 中，$AE=MX$ 且 $AM=EX$。再利用 $B,F,E$ 共线，$$BE=BF+FE=AF+FM=AM=EX.$$ 因而 $\\triangle EMB$ 与 $\\triangle EMX$ 由 SSS 全等，关于直线 $EM$ 的反射把 $B$ 映到 $X$。",
+          "同一反射把射线 $EB$ 映到射线 $EX$。点 $F,D$ 分别位于这两条射线上，且由式 (1) 有 $EF=ED$，所以该反射把 $F$ 映到 $D$。因此直线 $BD$ 的像正是直线 $XF$。",
+          "令 $P=BD\\cap EM$。镜轴 $EM$ 上的每个点在反射下保持不动；而 $BD$ 的像为 $XF$，故 $P$ 也位于 $XF$ 上。因此 $BD$、$EM$、$FX$ 共点于 $P$。"
+        ]
+      }
+    ]
+  },
+  "imo-2016-q2": {
+    "summary": "Determine all positive integers $n$ for which an $n\\times n$ board can be filled with the letters I, M, and O so that: (i) each row contains the three letters equally often; (ii) each column contains them equally often; and (iii) every diagonal in either direction whose number of cells is divisible by $3$ also contains the three letters equally often.",
+    "summaryZh": "求所有正整数 $n$，使得可以用字母 I、M、O 填满一个 $n\\times n$ 方格表，并满足：(i) 每一行中三个字母出现次数相同；(ii) 每一列中三个字母出现次数相同；(iii) 两个方向上任意一个格数能被 $3$ 整除的对角线中，三个字母也出现相同次数。",
+    "answer": "Exactly the positive multiples of $9$.",
+    "answerZh": "恰为所有 $9$ 的正整数倍。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2016/2016_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "A periodic construction and a vital-line double count",
+        "titleZh": "周期构造与关键线双计数",
+        "topics": [
+          { "en": "Combinatorial coloring", "zh": "组合染色" },
+          { "en": "Double counting", "zh": "双计数" },
+          { "en": "Modular arithmetic", "zh": "模运算" }
+        ],
+        "steps": [
+          "First suppose $9\\mid n$. Use the following $9\\times9$ block, where each displayed row is repeated three times down the block: $$\\begin{array}{ccccccccc} I&I&I&M&M&M&O&O&O\\\\ M&M&M&O&O&O&I&I&I\\\\ O&O&O&I&I&I&M&M&M\\\\ I&I&I&M&M&M&O&O&O\\\\ M&M&M&O&O&O&I&I&I\\\\ O&O&O&I&I&I&M&M&M\\\\ I&I&I&M&M&M&O&O&O\\\\ M&M&M&O&O&O&I&I&I\\\\ O&O&O&I&I&I&M&M&M \\end{array}$$ Tile the large board by copies of this block.",
+          "Every nine consecutive cells of a row or column contain three I's, three M's, and three O's. A diagonal of a block whose length is a multiple of $3$ also has equal letter counts; a diagonal of the large tiled board with length divisible by $3$ cuts each block in such a diagonal (possibly of length $0$). Hence the construction satisfies all three requirements.",
+          "Conversely, row balance forces $3\\mid n$; write $n=3k$ and divide the board into $k^2$ blocks of size $3\\times3$. Call the centre cell of each small block vital. A row, column, or diagonal containing at least one vital cell is a vital line. Every vital diagonal has length divisible by $3$, so every vital line is balanced.",
+          "Count pairs $(\\ell,c)$ where $\\ell$ is a vital line and $c$ is a cell on $\\ell$ containing M. There are $k$ vital rows and $k$ vital columns, each with $k$ M's, contributing $2k^2$. In either diagonal direction, the vital diagonals have lengths $$3,6,\\ldots,3k,\\ldots,6,3,$$ so their total number of M's is $1+2+\\cdots+k+\\cdots+2+1=k^2$. The two directions contribute another $2k^2$. Thus $$N=4k^2.\\tag{1}$$",
+          "The whole board contains $n^2/3=3k^2$ M's. A non-vital cell lies on exactly one vital line, whereas a vital cell lies on four. Therefore, relative to counting every M once, the count $N$ adds three extra copies for each vital M. Hence $$N\\equiv3k^2\\pmod3.\\tag{2}$$",
+          "Combining (1) and (2) gives $4k^2\\equiv0\\pmod3$, so $3\\mid k$. Therefore $9\\mid n$. Together with the construction, the admissible values are exactly the positive multiples of $9$."
+        ],
+        "stepsZh": [
+          "先设 $9\\mid n$。使用下面的 $9\\times9$ 基本块，并用它平铺整个大方格：$$\\begin{array}{ccccccccc} I&I&I&M&M&M&O&O&O\\\\ M&M&M&O&O&O&I&I&I\\\\ O&O&O&I&I&I&M&M&M\\\\ I&I&I&M&M&M&O&O&O\\\\ M&M&M&O&O&O&I&I&I\\\\ O&O&O&I&I&I&M&M&M\\\\ I&I&I&M&M&M&O&O&O\\\\ M&M&M&O&O&O&I&I&I\\\\ O&O&O&I&I&I&M&M&M \\end{array}$$",
+          "任一行或列中每连续九格都含三个 I、三个 M、三个 O。基本块内长度为 $3$ 的倍数的对角线也三种字母等数；大方格中长度为 $3$ 的倍数的对角线与每个基本块的交集，都是这种对角线（长度也可能为 $0$）。因此该构造满足全部条件。",
+          "反过来，行内三种字母等数首先迫使 $3\\mid n$。写成 $n=3k$，并把方格划分成 $k^2$ 个 $3\\times3$ 小块。称每个小块的中心格为关键格；含有关键格的行、列或对角线称为关键线。每条关键对角线的格数都能被 $3$ 整除，故每条关键线三种字母等数。",
+          "计数二元组 $(\\ell,c)$：$\\ell$ 为关键线，$c$ 为 $\\ell$ 上填 M 的格子。$k$ 条关键行和 $k$ 条关键列各含 $k$ 个 M，共贡献 $2k^2$。在每一个对角方向上，各关键对角线所含 M 的总数为 $$1+2+\\cdots+k+\\cdots+2+1=k^2.$$ 两个方向再贡献 $2k^2$，所以 $$N=4k^2.\\tag{1}$$",
+          "整个方格共有 $n^2/3=3k^2$ 个 M。非关键格恰位于一条关键线上，而关键格位于四条关键线上。因此与“每个 M 只计一次”相比，$N$ 对每个填 M 的关键格多计了三次，故 $$N\\equiv3k^2\\pmod3.\\tag{2}$$",
+          "由式 (1)、(2)，$4k^2\\equiv0\\pmod3$，所以 $3\\mid k$，进而 $9\\mid n$。结合前面的构造，所有可行的 $n$ 恰为 $9$ 的正整数倍。"
+        ]
+      }
+    ]
+  },
+  "imo-2016-q3": {
+    "summary": "Let $n$ be an odd positive integer. A convex cyclic polygon $A_1A_2\\cdots A_r$ has integer-coordinate vertices and area $S$. The square of every side length is divisible by $n$. Prove that $2S$ is an integer divisible by $n$.",
+    "summaryZh": "设 $n$ 为正奇数。凸圆内接多边形 $A_1A_2\\cdots A_r$ 的所有顶点均为整点，面积为 $S$；每条边长的平方都能被 $n$ 整除。证明 $2S$ 是能被 $n$ 整除的整数。",
+    "answer": "$2S\\in n\\mathbb Z$.",
+    "answerZh": "$2S\\in n\\mathbb Z$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2016/2016_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Induction using Heron's and Ptolemy's theorems",
+        "titleZh": "利用海伦公式与托勒密定理归纳",
+        "topics": [
+          { "en": "Lattice polygons", "zh": "格点多边形" },
+          { "en": "$p$-adic valuation", "zh": "$p$ 进赋值" },
+          { "en": "Ptolemy's theorem", "zh": "托勒密定理" }
+        ],
+        "steps": [
+          "The shoelace formula shows immediately that $2S$ is an integer. It remains to prove divisibility by $n$. It is enough to prove it for every odd prime power $q=p^t$ dividing $n$, so fix such a $q$ and induct on the number $r\\ge3$ of vertices.",
+          "For $r=3$, write the squared side lengths as $qa,qb,qc$. Heron's identity gives $$16S^2=q^2(2ab+2bc+2ca-a^2-b^2-c^2).$$ Thus $q^2\\mid(4S)^2$. Since $q$ is odd and $2S$ is an integer, this implies $q\\mid2S$.",
+          "For $r>3$, if some diagonal has squared length divisible by $q$, it divides the polygon into two smaller cyclic lattice polygons. The induction hypothesis applies to both pieces, and adding their doubled areas proves the claim. We may therefore assume that no diagonal has squared length divisible by $q$.",
+          "Let $v(UV)=\\nu_p(|UV|^2)$. Starting from side $A_1A_2$ and diagonal $A_1A_3$, we have $$v(A_1A_2)\\ge t>v(A_1A_3).$$ We claim inductively that $$v(A_1A_m)>v(A_1A_{m+1})\\qquad(2\\le m\\le r-1).\\tag{1}$$",
+          "Assume the inequality is known up to $m$. Apply Ptolemy to the cyclic quadrilateral $A_1A_{m-1}A_mA_{m+1}$ and square the resulting identity. The three terms on the right have the form $$|A_1A_{m-1}|^2|A_mA_{m+1}|^2,\\quad |A_1A_m|^2|A_{m-1}A_{m+1}|^2,$$ and twice the product of the four corresponding lengths. By the induction inequality, the side valuations $\\ge t$, the diagonal valuations $<t$, and the fact that $p$ is odd, the second displayed term has strictly the smallest $p$-valuation. Hence no cancellation occurs at that valuation.",
+          "Comparing the unique lowest valuations on the two sides gives $$v(A_1A_{m+1})+v(A_{m-1}A_m)=v(A_1A_m)+v(A_{m-1}A_{m+1}).$$ Here the first added term on the left is accompanied by a side valuation at least $t$, whereas the last term is a diagonal valuation below $t$. Therefore $v(A_1A_{m+1})<v(A_1A_m)$, proving (1).",
+          "But (1) ends with $$t>v(A_1A_3)>v(A_1A_4)>\\cdots>v(A_1A_r)\\ge t,$$ because $A_1A_r$ is again a side. This contradiction shows that the earlier splitting diagonal must exist, completing the induction. Thus every prime power dividing the odd number $n$ divides $2S$, and so $n\\mid2S$."
+        ],
+        "stepsZh": [
+          "鞋带公式立即说明 $2S$ 是整数。下面只需证明它能被 $n$ 整除。分别对 $n$ 的每个奇素数幂因子 $q=p^t$ 证明即可；固定这样的 $q$，并对顶点数 $r\\ge3$ 归纳。",
+          "当 $r=3$ 时，把三边长平方写成 $qa,qb,qc$。海伦公式的恒等式给出 $$16S^2=q^2(2ab+2bc+2ca-a^2-b^2-c^2).$$ 因而 $q^2\\mid(4S)^2$。由于 $q$ 为奇数且 $2S$ 是整数，得到 $q\\mid2S$。",
+          "当 $r>3$ 时，若某条对角线的长度平方能被 $q$ 整除，它会把原多边形分成两个较小的圆内接格点多边形。对两部分使用归纳假设，再把倍面积相加即可。故以下可假设每条对角线的长度平方都不能被 $q$ 整除。",
+          "记 $v(UV)=\\nu_p(|UV|^2)$。从边 $A_1A_2$ 与对角线 $A_1A_3$ 开始，有 $$v(A_1A_2)\\ge t>v(A_1A_3).$$ 我们归纳证明 $$v(A_1A_m)>v(A_1A_{m+1})\\qquad(2\\le m\\le r-1).\\tag{1}$$",
+          "假设不等式已证到 $m$。对圆内接四边形 $A_1A_{m-1}A_mA_{m+1}$ 使用托勒密定理并平方。右端三项分别具有 $$|A_1A_{m-1}|^2|A_mA_{m+1}|^2,quad |A_1A_m|^2|A_{m-1}A_{m+1}|^2$$ 的形式，以及相应四条线段长度乘积的两倍。结合归纳不等式、边的赋值至少为 $t$、对角线的赋值小于 $t$，以及 $p$ 为奇素数，可知第二个显示项具有严格最小的 $p$ 进赋值，因此最低次项不会抵消。",
+          "比较等式两边唯一的最低赋值，得到 $$v(A_1A_{m+1})+v(A_{m-1}A_m)=v(A_1A_m)+v(A_{m-1}A_{m+1}).$$ 左边第二项对应边，赋值至少为 $t$；右边第二项对应对角线，赋值小于 $t$。故 $v(A_1A_{m+1})<v(A_1A_m)$，式 (1) 得证。",
+          "然而式 (1) 最终给出 $$t>v(A_1A_3)>v(A_1A_4)>\\cdots>v(A_1A_r)\\ge t,$$ 因为 $A_1A_r$ 又是一条边，产生矛盾。因此前述可用于分割的对角线必定存在，归纳完成。于是 $n$ 的每个素数幂因子都整除 $2S$，故 $n\\mid2S$。"
+        ]
+      }
+    ]
+  },
+  "imo-2016-q4": {
+    "summary": "Define $P(m)=m^2+m+1$. A finite set of at least two positive integers is called fragrant when every member has a common prime factor with at least one other member. Find the least positive integer $b$ for which there is a nonnegative integer $a$ such that $$\\{P(a+1),P(a+2),\\ldots,P(a+b)\\}$$ is fragrant.",
+    "summaryZh": "定义 $P(m)=m^2+m+1$。若一个至少含两个正整数的有限集合中，每个元素都与集合中的另一个元素有公共素因子，则称该集合为“芳香集合”。求最小正整数 $b$，使得存在非负整数 $a$，令 $$\\{P(a+1),P(a+2),\\ldots,P(a+b)\\}$$ 为芳香集合。",
+    "answer": "$b=6$.",
+    "answerZh": "$b=6$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2016/2016_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "GCD restrictions and a Chinese-remainder construction",
+        "titleZh": "最大公因数限制与中国剩余构造",
+        "topics": [
+          { "en": "Polynomial congruences", "zh": "多项式同余" },
+          { "en": "Greatest common divisors", "zh": "最大公因数" },
+          { "en": "Chinese remainder theorem", "zh": "中国剩余定理" }
+        ],
+        "steps": [
+          "We need three short gcd facts. Euclidean-algorithm combinations give $$\\gcd(P(m),P(m+1))=1,\\tag{1}$$ $$\\gcd(P(m),P(m+2))>1\\iff m\\equiv2\\pmod7,\\tag{2}$$ and $$\\gcd(P(m),P(m+3))>1\\iff m\\equiv1\\pmod3.\\tag{3}$$ For (2), the gcd divides $(2m+7)P(m)-(2m-1)P(m+2)=14$ and both values are odd; checking modulo $7$ completes it. For (3), the analogous combination is $(m+5)P(m)-(m-1)P(m+3)=18$, followed by a check modulo $3$.",
+          "No block of two or three consecutive values is fragrant by (1). For four consecutive values, $P(a+1)$ can only be paired with $P(a+3)$, forcing $a+1\\equiv2\\pmod7$ by (2), while $P(a+2)$ can only be paired with $P(a)$, forcing $a\\equiv2\\pmod7$—a contradiction.",
+          "Now consider five consecutive values $P(a),\\ldots,P(a+4)$. The middle value $P(a+2)$ is coprime to its neighbours, so it must pair with an endpoint. By symmetry suppose it pairs with $P(a)$; then (2) gives $a\\equiv2\\pmod7$. Consequently $P(a+1)$ and $P(a+3)$ are coprime.",
+          "To make all five values fragrant, $P(a)$ must then pair with $P(a+3)$ and $P(a+1)$ with $P(a+4)$. By (3), these two pairings would require simultaneously $a\\equiv1\\pmod3$ and $a+1\\equiv1\\pmod3$, impossible. Thus $b\\ge6$.",
+          "For existence, choose $a=196$, so the six indices are $197,198,199,200,201,202$. The congruences are arranged in pairs: $$197\\equiv7,\\ 201\\equiv11\\pmod{19},$$ $$198\\equiv200\\equiv2\\pmod7,$$ and $$199\\equiv202\\equiv1\\pmod3.$$ Since $19\\mid P(7),P(11)$, $7\\mid P(2)$, and $3\\mid P(1)$, the values $P(197),P(201)$ share $19$, $P(198),P(200)$ share $7$, and $P(199),P(202)$ share $3$.",
+          "Every one of the six values therefore has a partner with a common prime factor. Hence a fragrant block of size $6$ exists, and the least possible value is $b=6$."
+        ],
+        "stepsZh": [
+          "先建立三个最大公因数结论。用欧几里得算法作线性组合可得 $$\\gcd(P(m),P(m+1))=1,\\tag{1}$$ $$\\gcd(P(m),P(m+2))>1\\iff m\\equiv2\\pmod7,\\tag{2}$$ 以及 $$\\gcd(P(m),P(m+3))>1\\iff m\\equiv1\\pmod3.\\tag{3}$$ 对式 (2)，公因数整除 $(2m+7)P(m)-(2m-1)P(m+2)=14$，且两个 $P$ 值均为奇数，再模 $7$ 检验即可。式 (3) 同理由 $(m+5)P(m)-(m-1)P(m+3)=18$ 并模 $3$ 检验得到。",
+          "由式 (1)，两个或三个连续值不可能构成芳香集合。对四个连续值，$P(a+1)$ 只能与 $P(a+3)$ 配对，由式 (2) 迫使 $a+1\\equiv2\\pmod7$；而 $P(a+2)$ 只能与 $P(a)$ 配对，又迫使 $a\\equiv2\\pmod7$，矛盾。",
+          "再考虑五个连续值 $P(a),\\ldots,P(a+4)$。中间项 $P(a+2)$ 与两个相邻项互素，所以它必须与某个端点配对。不妨由对称性设它与 $P(a)$ 有公因数，则式 (2) 给出 $a\\equiv2\\pmod7$，从而 $P(a+1)$ 与 $P(a+3)$ 互素。",
+          "要使五个数全部芳香，$P(a)$ 还必须与 $P(a+3)$ 配对，同时 $P(a+1)$ 必须与 $P(a+4)$ 配对。由式 (3)，这两个配对分别要求 $a\\equiv1\\pmod3$ 与 $a+1\\equiv1\\pmod3$，不可能同时成立。因此 $b\\ge6$。",
+          "下面构造六项情形。取 $a=196$，六个指标为 $197,198,199,200,201,202$。它们按如下同余配对：$$197\\equiv7,\\ 201\\equiv11\\pmod{19},$$ $$198\\equiv200\\equiv2\\pmod7,$$ 且 $$199\\equiv202\\equiv1\\pmod3.$$ 因为 $19\\mid P(7),P(11)$、$7\\mid P(2)$、$3\\mid P(1)$，所以 $P(197),P(201)$ 共有因子 $19$，$P(198),P(200)$ 共有因子 $7$，$P(199),P(202)$ 共有因子 $3$。",
+          "六个数中的每一个都有共享素因子的搭档，所以大小为 $6$ 的芳香集合确实存在。故最小值为 $b=6$。"
+        ]
+      }
+    ]
+  },
+  "imo-2016-q5": {
+    "summary": "The identity $$\\prod_{r=1}^{2016}(x-r)=\\prod_{r=1}^{2016}(x-r)$$ is written with two separate copies of every linear factor. Erase some factors, leaving at least one factor on each side, so that the resulting equation has no real solution. What is the least possible number of erased factors?",
+    "summaryZh": "黑板上写有恒等式 $$\\prod_{r=1}^{2016}(x-r)=\\prod_{r=1}^{2016}(x-r),$$ 其中每个一次因子在左右两边各有一份。擦去若干因子，并要求左右两边至少各保留一个因子，使所得方程没有实数解。最少需要擦去多少个因子？",
+    "answer": "$2016$ factors.",
+    "answerZh": "$2016$ 个因子。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2016/2016_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "A residue-class partition and interval inequalities",
+        "titleZh": "按模 $4$ 分组并逐区间比较",
+        "topics": [
+          { "en": "Polynomials", "zh": "多项式" },
+          { "en": "Sign analysis", "zh": "符号分析" },
+          { "en": "Product inequalities", "zh": "乘积不等式" }
+        ],
+        "steps": [
+          "If a factor $x-r$ remains on both sides, then $x=r$ is a real solution. Thus at least one of the two copies of each of the $2016$ factors must be erased, so at least $2016$ erasures are necessary.",
+          "Erase from the left all factors with $r\\equiv2,3\\pmod4$, and from the right all factors with $r\\equiv0,1\\pmod4$. Exactly $2016$ factors are erased, and the remaining equation is $$L(x):=\\prod_{j=0}^{503}(x-4j-1)(x-4j-4)=\\prod_{j=0}^{503}(x-4j-2)(x-4j-3)=:R(x).\\tag{1}$$ We prove that (1) has no real root.",
+          "If $x$ is an integer from $1$ to $2016$, exactly one side vanishes. If $4k+1<x<4k+2$ or $4k+3<x<4k+4$, exactly one factor-pair of $L$ is negative while every pair of $R$ is positive; hence $L<0<R$.",
+          "For $x<1$, $x>2016$, or $4k<x<4k+1$, divide (1) by $R(x)$. It would require $$1=\\prod_{j=0}^{503}\\left(1-\\frac{2}{(x-4j-2)(x-4j-3)}\\right).$$ In these ranges every denominator is greater than $2$, so every factor lies strictly between $0$ and $1$. Their product cannot equal $1$.",
+          "It remains to consider $4k+2<x<4k+3$. Regrouping the same factors would require $$1=\\frac{x-1}{x-2}\\cdot\\frac{x-2016}{x-2015}\\prod_{j=1}^{503}\\left(1+\\frac{2}{(x-4j+1)(x-4j-2)}\\right).$$ Here the first two ratios are both greater than $1$, and every factor in the product is also greater than $1$. The right-hand side is therefore greater than $1$, again impossible.",
+          "The four cases cover all real numbers, so the constructed equation has no real solution. The lower bound and construction agree; the minimum number of erased factors is $2016$."
+        ],
+        "stepsZh": [
+          "若因子 $x-r$ 在左右两边都被保留，则 $x=r$ 一定是实数解。因此对 $2016$ 个不同因子中的每一个，左右两份至少要擦去一份，故至少需要擦去 $2016$ 个因子。",
+          "从左边擦去所有满足 $r\\equiv2,3\\pmod4$ 的因子，从右边擦去所有满足 $r\\equiv0,1\\pmod4$ 的因子。恰好擦去 $2016$ 个，剩余方程为 $$L(x):=\\prod_{j=0}^{503}(x-4j-1)(x-4j-4)=\\prod_{j=0}^{503}(x-4j-2)(x-4j-3)=:R(x).\\tag{1}$$ 下面证明式 (1) 无实根。",
+          "若 $x$ 是 $1$ 到 $2016$ 的整数，则恰有一边为零。若 $4k+1<x<4k+2$ 或 $4k+3<x<4k+4$，则 $L$ 中恰有一对因子的乘积为负，而 $R$ 中每对因子的乘积均为正，故 $L<0<R$。",
+          "若 $x<1$、$x>2016$，或 $4k<x<4k+1$，把式 (1) 除以 $R(x)$，则必须有 $$1=\\prod_{j=0}^{503}\\left(1-\\frac{2}{(x-4j-2)(x-4j-3)}\\right).$$ 在这些区间中，每个分母都大于 $2$，故乘积中的每个因子都严格位于 $0$ 与 $1$ 之间，其乘积不可能等于 $1$。",
+          "最后考虑 $4k+2<x<4k+3$。重新组合相同的因子，式 (1) 将要求 $$1=\\frac{x-1}{x-2}\\cdot\\frac{x-2016}{x-2015}\\prod_{j=1}^{503}\\left(1+\\frac{2}{(x-4j+1)(x-4j-2)}\\right).$$ 此时前两个比值都大于 $1$，乘积中的每个因子也都大于 $1$，所以右端严格大于 $1$，仍然矛盾。",
+          "四种情形覆盖所有实数，因此所构造的方程没有实数解。下界与构造一致，最少需要擦去 $2016$ 个因子。"
+        ]
+      }
+    ]
+  },
+  "imo-2016-q6": {
+    "summary": "There are $n\\ge2$ segments in the plane. Every pair intersects at an interior point, and no three pass through one point. A frog is placed at one endpoint of each segment, facing the other endpoint. At each of $n-1$ claps, every frog jumps to the next intersection point along its segment. (a) Prove that when $n$ is odd, the starting endpoints can be chosen so that no two frogs ever occupy the same intersection simultaneously. (b) Prove that when $n$ is even, a collision is unavoidable for every choice of starting endpoints.",
+    "summaryZh": "平面上有 $n\\ge2$ 条线段，任意两条在线段内部相交，且没有三条共点。在每条线段的一个端点放置一只朝向另一端的青蛙。每次拍手时，每只青蛙沿自己的线段跳到下一个交点，共拍手 $n-1$ 次。(a) 证明当 $n$ 为奇数时，可以选择起点，使任意时刻都没有两只青蛙同时位于同一交点；(b) 证明当 $n$ 为偶数时，无论如何选择起点，都必定发生碰撞。",
+    "answer": "For odd $n$ a collision-free placement always exists; for even $n$ every placement causes a collision.",
+    "answerZh": "奇数 $n$ 时总能无碰撞放置；偶数 $n$ 时任何放置都必然发生碰撞。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2016/2016_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Alternating endpoints on a surrounding circle",
+        "titleZh": "包围圆上的端点交替标记",
+        "topics": [
+          { "en": "Combinatorial geometry", "zh": "组合几何" },
+          { "en": "Parity", "zh": "奇偶性" },
+          { "en": "Arrangements of lines", "zh": "直线排列" }
+        ],
+        "steps": [
+          "Extend the segments to lines and choose a large circle containing all their pairwise intersections. Each line meets the circle at two points. Because every pair of lines meets inside the circle, the endpoints of any two lines alternate around the circle. In particular, for the two endpoints $A_i,B_i$ of one line, exactly $n-1$ of the other $2n-2$ boundary points lie on either open arc $A_iB_i$.",
+          "Assume first that $n$ is odd. Mark the $2n$ boundary points alternately in and out around the circle. Since $n-1$ is even, $A_i$ and $B_i$ receive opposite marks. On each original segment, start the frog at the endpoint lying toward the in end of its extended line.",
+          "Consider two frogs starting toward in-points $A_i,A_j$, and let their lines meet at $P$. The number of boundary points strictly between $A_i$ and $A_j$ on the relevant arc is odd because the marks alternate and both endpoints are in. Each line represented by one of those boundary points crosses exactly one of the two subsegments $A_iP$ and $A_jP$; every other line crosses either both or neither.",
+          "Hence the total number of intersections before $P$ along $A_iP$ and along $A_jP$ is odd. If the two frogs arrived at $P$ on the same clap, those two numbers would be equal, giving an even total. This contradiction proves that no pair collides, establishing part (a).",
+          "Now let $n$ be even and choose arbitrary starting endpoints. Mark the boundary point toward which each frog starts as in and the opposite endpoint as out. Each line contributes one mark of each kind. If no two neighbouring boundary points were both in, the in and out marks would have to alternate all the way around the circle. But the two endpoints of a line have exactly $n-1$ boundary points between them; since $n-1$ is odd, alternating marks would make them equal, contradicting that one is in and one is out. Thus two neighbouring points, say $A_i,A_j$, are both in.",
+          "Let their lines meet at $P$. Because $A_i,A_j$ are neighbouring on the circle, every other line that crosses one of the subsegments $A_iP,A_jP$ must cross the other as well. Thus these two subsegments contain the same number of earlier intersections. The two frogs therefore reach $P$ on the same clap and collide. This proves part (b)."
+        ],
+        "stepsZh": [
+          "把所有线段延长为直线，并取一个足够大的圆，使全部两两交点都位于圆内。每条直线与圆相交于两个点。由于任意两条直线都在圆内相交，任意两条直线的四个圆周端点交替出现。特别地，对同一直线的两个端点 $A_i,B_i$，圆周上两段开弧 $A_iB_i$ 各恰含其余端点中的 $n-1$ 个。",
+          "先设 $n$ 为奇数。沿圆周把 $2n$ 个端点交替标记为 in 与 out。因为 $n-1$ 为偶数，同一直线的 $A_i,B_i$ 获得相反标记。在每条原线段上，把青蛙放在靠近该直线 in 端的那个端点。",
+          "考虑分别朝向 in 端点 $A_i,A_j$ 出发的两只青蛙，设两条直线交于 $P$。由于圆周标记交替且 $A_i,A_j$ 都标为 in，它们之间相应圆弧内的端点数为奇数。每个由这些端点代表的其他直线，恰好穿过子线段 $A_iP$、$A_jP$ 中的一条；其余直线则同时穿过两条或两条都不穿过。",
+          "因此在到达 $P$ 之前，$A_iP$ 与 $A_jP$ 上的交点总数为奇数。若两只青蛙在同一次拍手到达 $P$，两边先经过的交点数必须相等，总数应为偶数，矛盾。故任意一对青蛙都不会碰撞，(a) 得证。",
+          "再设 $n$ 为偶数，并任意选择各青蛙的起点。把每只青蛙出发方向对应的圆周端点标为 in，另一端标为 out；每条直线贡献一个 in 和一个 out。若不存在相邻的两个 in，则圆周标记只能全程交替。但同一直线两端之间恰有 $n-1$ 个端点；此时 $n-1$ 为奇数，交替标记会使这两个端点同号，与一 in 一 out 矛盾。因此必有两个相邻圆周点 $A_i,A_j$ 都标为 in。",
+          "设它们对应的直线交于 $P$。因为 $A_i,A_j$ 在圆周上相邻，任何穿过子线段 $A_iP$、$A_jP$ 之一的其他直线，也必穿过另一条。因此两条子线段在 $P$ 之前含有相同数目的交点，两只青蛙会在同一次拍手到达 $P$ 并碰撞，(b) 得证。"
+        ]
+      }
+    ]
+  }
+}
