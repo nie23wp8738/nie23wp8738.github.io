@@ -1,0 +1,311 @@
+{
+  "step-2017-p1-q1": {
+    "summary": "Evaluate four integrals by choosing substitutions suggested by the repeated denominator structures: (i) $\\int \\frac{x}{x\\tan x+1}\\,dx$ and $\\int \\frac{x}{x\\cot x-1}\\,dx$; (ii) $\\int \\frac{x\\sec^2x\\tan x}{x\\sec^2x-\\tan x}\\,dx$ and $\\int \\frac{x\\sin x\\cos x}{(x-\\sin x\\cos x)^2}\\,dx$.",
+    "summaryZh": "利用分母中反复出现的结构选择换元，计算四个积分：(i) $\\int \\frac{x}{x\\tan x+1}\\,dx$ 与 $\\int \\frac{x}{x\\cot x-1}\\,dx$；(ii) $\\int \\frac{x\\sec^2x\\tan x}{x\\sec^2x-\\tan x}\\,dx$ 与 $\\int \\frac{x\\sin x\\cos x}{(x-\\sin x\\cos x)^2}\\,dx$。",
+    "answer": "The antiderivatives are $\\ln|x\\sin x+\\cos x|$, $-\\ln|x\\cos x-\\sin x|$, $\\tfrac12\\ln|x\\sec^2x-\\tan x|$, and $-\\dfrac{\\cos^2x}{2(x-\\sin x\\cos x)}$, each plus a constant.",
+    "answerZh": "四个原函数依次为 $\\ln|x\\sin x+\\cos x|$、$-\\ln|x\\cos x-\\sin x|$、$\\tfrac12\\ln|x\\sec^2x-\\tan x|$、$-\\dfrac{\\cos^2x}{2(x-\\sin x\\cos x)}$，均另加积分常数。",
+    "sourceUrl": "https://step.maths.org/questions/17-s1-q1",
+    "methods": [{
+      "title": "Logarithmic and reciprocal substitutions", "titleZh": "对数型与倒数型换元",
+      "topics": [{"en":"Integration by substitution","zh":"换元积分"},{"en":"Trigonometric identities","zh":"三角恒等式"}],
+      "steps": [
+        "For the first integral, $x\\tan x+1=(x\\sin x+\\cos x)/\\cos x$. Put $u=x\\sin x+\\cos x$; then $du=x\\cos x\\,dx$, so the integrand is $du/u$.",
+        "For the second, put $v=x\\cos x-\\sin x$. Since $x\\cot x-1=v/\\sin x$ and $dv=-x\\sin x\\,dx$, the integral is $-\\int dv/v$.",
+        "Put $w=x\\sec^2x-\\tan x$. Differentiation gives $dw=2x\\sec^2x\\tan x\\,dx$, immediately producing $\\tfrac12\\ln|w|$.",
+        "For the last integral use the same $w=(x-\\sin x\\cos x)/\\cos^2x$. The integrand becomes $\\tfrac12w^{-2}dw$, hence $-1/(2w)=-\\cos^2x/[2(x-\\sin x\\cos x)]$."
+      ],
+      "stepsZh": [
+        "第一个积分中，$x\\tan x+1=(x\\sin x+\\cos x)/\\cos x$。令 $u=x\\sin x+\\cos x$，则 $du=x\\cos x\\,dx$，积分化为 $\\int du/u$。",
+        "第二个积分令 $v=x\\cos x-\\sin x$。因 $x\\cot x-1=v/\\sin x$ 且 $dv=-x\\sin x\\,dx$，故积分为 $-\\int dv/v$。",
+        "令 $w=x\\sec^2x-\\tan x$，则 $dw=2x\\sec^2x\\tan x\\,dx$，直接得到 $\\tfrac12\\ln|w|$。",
+        "最后一项仍用 $w=(x-\\sin x\\cos x)/\\cos^2x$。被积式化为 $\\tfrac12w^{-2}dw$，所以结果是 $-1/(2w)=-\\cos^2x/[2(x-\\sin x\\cos x)]$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q2": {
+    "summary": "Use integration of elementary inequalities to prove, for $x>0$, $\\ln x\\le x-1$ and $\\ln x\\ge1-1/x$. Then prove for $y>0$, $y\\ne1$, $$\\frac2{y+1}\\le\\frac{\\ln y}{y-1}\\le\\frac{y+1}{2y}. $$",
+    "summaryZh": "通过积分初等不等式证明：对 $x>0$，$\\ln x\\le x-1$ 且 $\\ln x\\ge1-1/x$。再证明对 $y>0$、$y\\ne1$，$$\\frac2{y+1}\\le\\frac{\\ln y}{y-1}\\le\\frac{y+1}{2y}. $$",
+    "answer": "Both logarithmic bounds hold for every $x>0$, and they imply the stated two-sided bound for the logarithmic mean quotient.",
+    "answerZh": "两个对数估计对所有 $x>0$ 成立，并推出题设对数平均商的双边界。",
+    "sourceUrl": "https://step.maths.org/questions/17-s1-q2",
+    "methods": [{
+      "title":"Integrate pointwise inequalities","titleZh":"对逐点不等式积分",
+      "topics":[{"en":"Inequalities","zh":"不等式"},{"en":"Definite integration","zh":"定积分"}],
+      "steps":[
+        "For $x\\ge1$, integrate $1/t\\le1$ from $1$ to $x$ to obtain $\\ln x\\le x-1$. For $0<x\\le1$, reverse the limits and use $1/t\\ge1$ on $[x,1]$; the same conclusion follows.",
+        "For $x\\ge1$, integrate $1/t^2\\le1/t$ from $1$ to $x$: $1-1/x\\le\\ln x$. For $0<x\\le1$, integrate $1/t^2\\ge1/t$ from $x$ to $1$, again giving $1-1/x\\le\\ln x$.",
+        "For $y>1$, integrate $\\ln x\\le x-1$ from $1$ to $y$. Since $\\int_1^y\\ln x\\,dx=y\\ln y-y+1$, this gives $2y\\ln y\\le y^2-1$. For $0<y<1$ the oriented integral reverses this last inequality; division by the negative $y-1$ reverses it back. In both cases, $\\ln y/(y-1)\\le(y+1)/(2y)$.",
+        "Similarly, integrating $\\ln x\\ge1-1/x$ gives $(y+1)\\ln y\\ge2(y-1)$ for $y>1$, with the raw inequality reversed for $0<y<1$. After division by $y-1$, both cases yield $\\ln y/(y-1)\\ge2/(y+1)$, completing the two-sided bound."
+      ],
+      "stepsZh":[
+        "当 $x\\ge1$ 时，在 $[1,x]$ 上积分 $1/t\\le1$，得 $\\ln x\\le x-1$。当 $0<x\\le1$ 时交换积分限，并用 $[x,1]$ 上的 $1/t\\ge1$，结论仍成立。",
+        "当 $x\\ge1$ 时，在 $[1,x]$ 上积分 $1/t^2\\le1/t$，得 $1-1/x\\le\\ln x$。当 $0<x\\le1$ 时在 $[x,1]$ 上使用反向不等式，同样得到该结论。",
+        "当 $y>1$ 时，从 $1$ 到 $y$ 积分 $\\ln x\\le x-1$。利用 $\\int_1^y\\ln x\\,dx=y\\ln y-y+1$，得 $2y\\ln y\\le y^2-1$。当 $0<y<1$ 时，有向积分使该原始不等式反向，而除以负数 $y-1$ 又反向。因此两种情形都得到 $\\ln y/(y-1)\\le(y+1)/(2y)$。",
+        "同理，积分 $\\ln x\\ge1-1/x$ 在 $y>1$ 时给出 $(y+1)\\ln y\\ge2(y-1)$，在 $0<y<1$ 时原始不等式反向。除以 $y-1$ 后，两种情形都得到 $\\ln y/(y-1)\\ge2/(y+1)$，双边界得证。"
+      ]
+    }]
+  },
+  "step-2017-p1-q3": {
+    "summary": "On $y^2=4ax$ ($a>0$), let $P=(ap^2,2ap)$ and $Q=(aq^2,2aq)$ with $p>0>q$. Their tangents meet at $R$ and meet the $y$-axis at $S,T$. Prove that the area of $OPQ$ is twice the area of $RST$.",
+    "summaryZh": "在抛物线 $y^2=4ax$（$a>0$）上取 $P=(ap^2,2ap)$、$Q=(aq^2,2aq)$，其中 $p>0>q$。两点切线交于 $R$，并分别交 $y$ 轴于 $S,T$。证明 $\\triangle OPQ$ 面积是 $\\triangle RST$ 面积的两倍。",
+    "answer": "$[OPQ]=a^2(-pq)(p-q)$ and $[RST]=\\tfrac12a^2(-pq)(p-q)$.",
+    "answerZh": "$[OPQ]=a^2(-pq)(p-q)$，而 $[RST]=\\tfrac12a^2(-pq)(p-q)$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q3",
+    "methods":[{
+      "title":"Tangents and determinant areas","titleZh":"切线方程与行列式面积",
+      "topics":[{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Parabolas","zh":"抛物线"}],
+      "steps":[
+        "Implicit differentiation gives $2y\\,dy/dx=4a$. At $P$, the gradient is $1/p$, so the tangent is $y=x/p+ap$; similarly the tangent at $Q$ is $y=x/q+aq$.",
+        "Solving the two tangent equations gives $R=(-apq,a(p+q))$, while $S=(0,ap)$ and $T=(0,aq)$.",
+        "The base $ST$ has length $a(p-q)$ and the perpendicular distance from $R$ to the $y$-axis is $-apq$. Hence $[RST]=\\tfrac12a^2(-pq)(p-q)$.",
+        "The determinant formula gives $[OPQ]=\\tfrac12|ap^2(2aq)-aq^2(2ap)|=a^2(-pq)(p-q)$. This is twice $[RST]$."
+      ],
+      "stepsZh":[
+        "隐式求导得 $2y\\,dy/dx=4a$。在 $P$ 处斜率为 $1/p$，所以切线为 $y=x/p+ap$；同理，$Q$ 点切线为 $y=x/q+aq$。",
+        "联立两条切线，得 $R=(-apq,a(p+q))$；它们与 $y$ 轴的交点为 $S=(0,ap)$、$T=(0,aq)$。",
+        "$ST$ 长为 $a(p-q)$，$R$ 到 $y$ 轴距离为 $-apq$，故 $[RST]=\\tfrac12a^2(-pq)(p-q)$。",
+        "由行列式面积公式，$[OPQ]=\\tfrac12|ap^2(2aq)-aq^2(2ap)|=a^2(-pq)(p-q)$，恰为前者两倍。"
+      ]
+    }]
+  },
+  "step-2017-p1-q4": {
+    "summary": "Let $|r|<1$. (i) For $S=1+r+r^2+\\cdots$ and $p=1+r+r^2$, determine when $p$ fixes $S$ uniquely and find the quadratic for the two possible values otherwise. (ii) Repeat for $T=1+2r+3r^2+\\cdots$ and $q=1+2r+3r^2$.",
+    "summaryZh": "设 $|r|<1$。(i) 对 $S=1+r+r^2+\\cdots$ 与 $p=1+r+r^2$，判断何时 $p$ 唯一确定 $S$，并在有两个可能值时求相应二次方程。(ii) 对 $T=1+2r+3r^2+\\cdots$ 与 $q=1+2r+3r^2$ 作同样分析。",
+    "answer": "(i) $3/4\\le p<3$; $S$ is unique for $1\\le p<3$ (including $p=1$), while for $3/4<p<1$ its two values satisfy $(3-p)S^2-3S+1=0$. (ii) $2/3\\le q<6$; $T$ is unique for $q=2/3$ or $2\\le q<6$, and has two values for $2/3<q<2$, satisfying $(6-q)^2T^2-(6q+28)T+9=0$.",
+    "answerZh": "(i) $3/4\\le p<3$；当 $1\\le p<3$ 时 $S$ 唯一，而 $3/4<p<1$ 时有两个值，满足 $(3-p)S^2-3S+1=0$。(ii) $2/3\\le q<6$；当 $q=2/3$ 或 $2\\le q<6$ 时 $T$ 唯一，当 $2/3<q<2$ 时有两个值，满足 $(6-q)^2T^2-(6q+28)T+9=0$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q4",
+    "methods":[{
+      "title":"Quadratic ranges and elimination","titleZh":"二次函数值域与消元",
+      "topics":[{"en":"Geometric series","zh":"等比级数"},{"en":"Quadratic functions","zh":"二次函数"}],
+      "steps":[
+        "$p=r^2+r+1=(r+1/2)^2+3/4$, with $-1<r<1$, so $3/4\\le p<3$. The map is one-to-one on the relevant branch for $1\\le p<3$ and two-to-one for $3/4<p<1$.",
+        "Since $S=1/(1-r)$, substitute $r=1-1/S$ into $p=1+r+r^2$. Clearing denominators yields $(3-p)S^2-3S+1=0$.",
+        "$q=3r^2+2r+1=3(r+1/3)^2+2/3$. Its range is $[2/3,6)$. The two roots $r=(-1\\pm\\sqrt{3q-2})/3$ both lie in $(-1,1)$ exactly when $2/3<q<2$; at $q=2/3$ they coincide, and for $2\\le q<6$ only one is admissible.",
+        "$T=(1-r)^{-2}$. With $z=1-r=1/\\sqrt T$, the equation for $q$ is $q=6-8z+3z^2$. Thus $(6-q)T-8\\sqrt T+3=0$; squaring and simplifying gives $(6-q)^2T^2-(6q+28)T+9=0$."
+      ],
+      "stepsZh":[
+        "$p=r^2+r+1=(r+1/2)^2+3/4$，且 $-1<r<1$，故 $3/4\\le p<3$。在 $1\\le p<3$ 的允许分支上为一一对应，而 $3/4<p<1$ 时有两个 $r$。",
+        "由 $S=1/(1-r)$，把 $r=1-1/S$ 代入 $p=1+r+r^2$ 并清分母，得到 $(3-p)S^2-3S+1=0$。",
+        "$q=3r^2+2r+1=3(r+1/3)^2+2/3$，值域为 $[2/3,6)$。两根 $r=(-1\\pm\\sqrt{3q-2})/3$ 同时落在 $(-1,1)$ 中当且仅当 $2/3<q<2$；$q=2/3$ 时重合，$2\\le q<6$ 时只有一根允许。",
+        "$T=(1-r)^{-2}$。令 $z=1-r=1/\\sqrt T$，则 $q=6-8z+3z^2$，即 $(6-q)T-8\\sqrt T+3=0$。平方并化简得到所列二次方程。"
+      ]
+    }]
+  },
+  "step-2017-p1-q5": {
+    "summary": "A rectangle $PQRS$ is inscribed in the minor sector of a circle of radius $a$, bounded by angles $0$ and $\\beta$ with $0<\\beta<\\pi/2$. With $P=(x,0)$ and $S=(s,0)$, find and geometrically locate the maximum area.",
+    "summaryZh": "半径为 $a$ 的圆中，圆心角为 $\\beta$（$0<\\beta<\\pi/2$）的劣扇形内接矩形 $PQRS$。设 $P=(x,0)$、$S=(s,0)$，求最大面积并确定其几何位置。",
+    "answer": "$s=\\sqrt{a^2-x^2\\tan^2\\beta}$. The maximum occurs when $s=x(1+\\sec\\beta)$, equals $\\tfrac12a^2\\tan(\\beta/2)$, and has $\\angle ROS=\\beta/2$.",
+    "answerZh": "$s=\\sqrt{a^2-x^2\\tan^2\\beta}$。最大值在 $s=x(1+\\sec\\beta)$ 时取得，为 $\\tfrac12a^2\\tan(\\beta/2)$，且此时 $\\angle ROS=\\beta/2$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q5",
+    "methods":[{
+      "title":"Coordinate optimisation","titleZh":"坐标法优化",
+      "topics":[{"en":"Optimisation","zh":"最优化"},{"en":"Circle geometry","zh":"圆几何"}],
+      "steps":[
+        "The upper-left vertex is $Q=(x,x\\tan\\beta)$ and the upper-right vertex is $R=(s,x\\tan\\beta)$. Therefore $A=x(s-x)\\tan\\beta$.",
+        "Since $R$ is on the circle, $s^2+x^2\\tan^2\\beta=a^2$. Hence $s=\\sqrt{a^2-x^2\\tan^2\\beta}$ and $ds/dx=-x\\tan^2\\beta/s$.",
+        "Differentiating gives $dA/dx=(s-2x)\\tan\\beta-(x^2/s)\\tan^3\\beta$. The stationary equation reduces to $(s-x)^2=x^2\\sec^2\\beta$, so positivity gives $s=x(1+\\sec\\beta)$.",
+        "Using the circle equation, $x^2=a^2/[2\\sec\\beta(1+\\sec\\beta)]$. Thus $A=x^2\\sec\\beta\\tan\\beta=\\tfrac12a^2\\tan(\\beta/2)$. The endpoints have zero area, so this interior stationary value is the maximum.",
+        "If $\\theta=\\angle ROS$, then $\\tan\\theta=x\\tan\\beta/s=\\tan\\beta/(1+\\sec\\beta)=\\tan(\\beta/2)$. Since both angles are acute, $\\theta=\\beta/2$."
+      ],
+      "stepsZh":[
+        "左上顶点 $Q=(x,x\\tan\\beta)$，右上顶点 $R=(s,x\\tan\\beta)$，所以 $A=x(s-x)\\tan\\beta$。",
+        "因 $R$ 在圆上，$s^2+x^2\\tan^2\\beta=a^2$。故 $s=\\sqrt{a^2-x^2\\tan^2\\beta}$，且 $ds/dx=-x\\tan^2\\beta/s$。",
+        "求导得 $dA/dx=(s-2x)\\tan\\beta-(x^2/s)\\tan^3\\beta$。驻点方程化为 $(s-x)^2=x^2\\sec^2\\beta$；由长度为正，$s=x(1+\\sec\\beta)$。",
+        "代回圆方程，$x^2=a^2/[2\\sec\\beta(1+\\sec\\beta)]$。从而 $A=x^2\\sec\\beta\\tan\\beta=\\tfrac12a^2\\tan(\\beta/2)$。两端面积为零，故该内点为最大值。",
+        "令 $\\theta=\\angle ROS$，则 $\\tan\\theta=x\\tan\\beta/s=\\tan\\beta/(1+\\sec\\beta)=\\tan(\\beta/2)$。两角均为锐角，所以 $\\theta=\\beta/2$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q6": {
+    "summary": "(i) Relate a zero integral of a nonzero continuous function to a change of sign. (ii) If continuous $g$ has moments $1,\\alpha,\\alpha^2$ up to order two on $[0,1]$, prove that $g$ has a zero and construct a linear example. (iii) Apply this to $g=h'$ under the stated endpoint and integral conditions.",
+    "summaryZh": "(i) 由非零连续函数积分为零推出其必变号。(ii) 若连续函数 $g$ 在 $[0,1]$ 上的零至二阶矩依次为 $1,\\alpha,\\alpha^2$，证明 $g$ 有零点并构造线性例子。(iii) 在给定端点与积分条件下，把结论用于 $g=h'$。",
+    "answer": "Each function in the required setting has a zero. One linear example is $g(x)=1+\\sqrt3-2\\sqrt3x$ with $\\alpha=(1-1/\\sqrt3)/2$; its zero is $(1+1/\\sqrt3)/2$.",
+    "answerZh": "各情形下所需函数均有零点。一个线性例子是 $g(x)=1+\\sqrt3-2\\sqrt3x$，其中 $\\alpha=(1-1/\\sqrt3)/2$；其零点为 $(1+1/\\sqrt3)/2$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q6",
+    "methods":[{
+      "title":"Moment cancellation and continuity","titleZh":"矩消去与连续性",
+      "topics":[{"en":"Continuity","zh":"连续性"},{"en":"Moments","zh":"矩"},{"en":"Integration by parts","zh":"分部积分"}],
+      "steps":[
+        "If a continuous, non-identically-zero $f$ with integral zero never changed sign, continuity would make its integral strictly positive or strictly negative. Hence it assumes both signs and therefore has a zero between them.",
+        "For $g$, expand the moments: $\\int_0^1(x-\\alpha)^2g(x)dx=\\alpha^2-2\\alpha^2+\\alpha^2=0$. The integrand cannot be identically zero, because that would contradict $\\int g=1$. Part (i) makes $(x-\\alpha)^2g(x)$ change sign, so $g$ must vanish (possibly already at $x=\\alpha$).",
+        "Writing $g=a+bx$, the first two moment equations give $a=4-6\\alpha$ and $b=12\\alpha-6$. The third becomes $\\alpha^2-\\alpha+1/6=0$. Choosing $\\alpha=(1-1/\\sqrt3)/2$ gives the stated example, whose zero lies in $[0,1]$.",
+        "Set $g=h'$. Then $\\int g=h(1)-h(0)=1$. Integration by parts gives $\\int xg=1-\\beta$, and $\\int x^2g=1-2\\int xh=(1-\\beta)^2$. Thus part (ii), with $\\alpha=1-\\beta$, guarantees $h'(x)=0$ somewhere in $[0,1]$."
+      ],
+      "stepsZh":[
+        "若连续且不恒为零的 $f$ 积分为零却从不变号，则由连续性其积分必严格为正或严格为负，矛盾。因此它取得正、负两种值，并由介值性有零点。",
+        "对 $g$ 展开矩：$\\int_0^1(x-\\alpha)^2g(x)dx=\\alpha^2-2\\alpha^2+\\alpha^2=0$。被积函数不可能恒为零，否则与 $\\int g=1$ 矛盾。由 (i) 它必须变号，故 $g$ 必有零点（也可能零点就是 $x=\\alpha$）。",
+        "令 $g=a+bx$。前两个矩条件给出 $a=4-6\\alpha$、$b=12\\alpha-6$；第三个条件化为 $\\alpha^2-\\alpha+1/6=0$。取 $\\alpha=(1-1/\\sqrt3)/2$，即得所列函数，且其零点属于 $[0,1]$。",
+        "令 $g=h'$。则 $\\int g=h(1)-h(0)=1$。分部积分得 $\\int xg=1-\\beta$，以及 $\\int x^2g=1-2\\int xh=(1-\\beta)^2$。在 (ii) 中取 $\\alpha=1-\\beta$，即知某点满足 $h'(x)=0$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q7": {
+    "summary": "Equilateral triangles are erected externally on the sides of triangle $ABC$. If $L,M,N$ are their centres, prove $LMN$ is equilateral, determine when its area equals that of $ABC$, and show this happens exactly when $ABC$ is equilateral.",
+    "summaryZh": "在三角形 $ABC$ 三边外侧分别作等边三角形，记其中心为 $L,M,N$。证明 $LMN$ 为等边三角形，判断它与 $ABC$ 面积相等的条件，并证明这恰在 $ABC$ 为等边三角形时发生。",
+    "answer": "$6LM^2=a^2+b^2+c^2+4\\sqrt3\\Delta$, cyclically, so $LMN$ is equilateral. Equal areas are equivalent to $a^2+b^2+c^2=4\\sqrt3\\Delta$, which holds exactly when $a=b=c$.",
+    "answerZh": "$6LM^2=a^2+b^2+c^2+4\\sqrt3\\Delta$，循环同理，故 $LMN$ 为等边三角形。两面积相等当且仅当 $a^2+b^2+c^2=4\\sqrt3\\Delta$，又恰当且仅当 $a=b=c$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q7",
+    "methods":[{
+      "title":"Cosine rule around the equilateral centres","titleZh":"围绕等边三角形中心使用余弦定理",
+      "topics":[{"en":"Euclidean geometry","zh":"欧氏几何"},{"en":"Cosine rule","zh":"余弦定理"}],
+      "steps":[
+        "In an equilateral triangle of side $b$, the centre is $b/\\sqrt3$ from each vertex. Thus $CM=b/\\sqrt3$ and, similarly, $CL=a/\\sqrt3$. The external construction gives $\\angle LCM=C+60^\\circ$.",
+        "The cosine rule yields $3LM^2=a^2+b^2-2ab\\cos(C+60^\\circ)$. Using $c^2=a^2+b^2-2ab\\cos C$ and $\\Delta=ab\\sin C/2$ gives $6LM^2=a^2+b^2+c^2+4\\sqrt3\\Delta$.",
+        "The right side is symmetric in $a,b,c$, so the analogous formulas give $LM=MN=NL$. Hence $LMN$ is equilateral.",
+        "Its area is $\\sqrt3LM^2/4$. Equating this to $\\Delta$ and substituting the formula for $LM^2$ simplifies to $a^2+b^2+c^2=4\\sqrt3\\Delta$.",
+        "After substituting the cosine rule and $2\\Delta=ab\\sin C$, this condition is equivalent to $(a-b)^2=-2ab[1-\\cos(C-60^\\circ)]$. The left side is nonnegative and the right side nonpositive, so both vanish: $a=b$ and $C=60^\\circ$. Therefore $ABC$ is equilateral; the converse is immediate."
+      ],
+      "stepsZh":[
+        "边长为 $b$ 的等边三角形中，中心到任一顶点距离为 $b/\\sqrt3$，故 $CM=b/\\sqrt3$；同理 $CL=a/\\sqrt3$。由外作方向，$\\angle LCM=C+60^\\circ$。",
+        "余弦定理给出 $3LM^2=a^2+b^2-2ab\\cos(C+60^\\circ)$。再用 $c^2=a^2+b^2-2ab\\cos C$ 与 $\\Delta=ab\\sin C/2$，得 $6LM^2=a^2+b^2+c^2+4\\sqrt3\\Delta$。",
+        "右端关于 $a,b,c$ 对称，循环使用同一公式得 $LM=MN=NL$，所以 $LMN$ 为等边三角形。",
+        "其面积为 $\\sqrt3LM^2/4$。令其等于 $\\Delta$ 并代入 $LM^2$，化简为 $a^2+b^2+c^2=4\\sqrt3\\Delta$。",
+        "代入余弦定理与 $2\\Delta=ab\\sin C$ 后，该条件等价于 $(a-b)^2=-2ab[1-\\cos(C-60^\\circ)]$。左边非负、右边非正，只能同时为零：$a=b$ 且 $C=60^\\circ$，从而 $ABC$ 为等边三角形；反向显然成立。"
+      ]
+    }]
+  },
+  "step-2017-p1-q8": {
+    "summary": "Sequences begin with $a_1=1,b_1=2$ and satisfy $a_{n+1}=a_n+2b_n$, $b_{n+1}=2a_n+5b_n$. Prove an invariant, use it to show $a_n/b_n\\to\\sqrt2-1$, and obtain the rational bounds $140/99<\\sqrt2<99/70$.",
+    "summaryZh": "数列满足 $a_1=1,b_1=2$，以及 $a_{n+1}=a_n+2b_n$、$b_{n+1}=2a_n+5b_n$。证明一个不变量，用它说明 $a_n/b_n\\to\\sqrt2-1$，并推出 $140/99<\\sqrt2<99/70$。",
+    "answer": "$a_n^2+2a_nb_n-b_n^2=1$, $c_n=a_n/b_n\\to\\sqrt2-1$, and $c_3=29/70$ gives $140/99<\\sqrt2<99/70$.",
+    "answerZh": "$a_n^2+2a_nb_n-b_n^2=1$，$c_n=a_n/b_n\\to\\sqrt2-1$；取 $c_3=29/70$ 得 $140/99<\\sqrt2<99/70$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q8",
+    "methods":[{
+      "title":"Invariant and quadratic approximation","titleZh":"不变量与二次逼近",
+      "topics":[{"en":"Recurrence relations","zh":"递推关系"},{"en":"Mathematical induction","zh":"数学归纳法"}],
+      "steps":[
+        "The identity holds at $n=1$: $1+4-4=1$. Substituting the two recurrences into $a_{n+1}^2+2a_{n+1}b_{n+1}-b_{n+1}^2$ simplifies exactly to $a_n^2+2a_nb_n-b_n^2$, proving the invariant by induction.",
+        "All terms are positive and $b_{n+1}=2a_n+5b_n\\ge5b_n$, so $b_n\\ge2\\cdot5^{n-1}$. Dividing the invariant by $b_n^2$ gives $c_n^2+2c_n-1=1/b_n^2\\to0$. Since $c_n>0$, the only possible limit is $\\sqrt2-1$.",
+        "The invariant also gives $(c_n+1)^2=2+1/b_n^2>2$, hence $c_n+1>\\sqrt2$. Dividing $2<(c_n+1)^2$ by the positive number $c_n+1$ gives $2/(c_n+1)<\\sqrt2$.",
+        "The recurrence gives $(a_2,b_2)=(5,12)$ and $(a_3,b_3)=(29,70)$, so $c_3+1=99/70$ and $2/(c_3+1)=140/99$. Substitution gives the required bounds."
+      ],
+      "stepsZh":[
+        "$n=1$ 时等式为 $1+4-4=1$。把两条递推式代入 $a_{n+1}^2+2a_{n+1}b_{n+1}-b_{n+1}^2$，化简后恰为 $a_n^2+2a_nb_n-b_n^2$，故归纳成立。",
+        "各项为正，且 $b_{n+1}=2a_n+5b_n\\ge5b_n$，所以 $b_n\\ge2\\cdot5^{n-1}$。不变量除以 $b_n^2$ 得 $c_n^2+2c_n-1=1/b_n^2\\to0$。因 $c_n>0$，极限只能是 $\\sqrt2-1$。",
+        "不变量还给出 $(c_n+1)^2=2+1/b_n^2>2$，故 $c_n+1>\\sqrt2$。再由正性可得 $2/(c_n+1)<\\sqrt2$。",
+        "递推得 $(a_2,b_2)=(5,12)$、$(a_3,b_3)=(29,70)$，所以 $c_3+1=99/70$，而 $2/(c_3+1)=140/99$。代入即得结论。"
+      ]
+    }]
+  },
+  "step-2017-p1-q9": {
+    "summary": "A projectile from ground level must pass through $(d,d\\tan\\beta)$, where $d>0$ and $\\beta$ is acute. Choose its projection angle $\\alpha$ to minimise the launch speed $u$, then find its direction at the target point.",
+    "summaryZh": "从地面发射的抛射体必须经过 $(d,d\\tan\\beta)$，其中 $d>0$ 且 $\\beta$ 为锐角。选择发射角 $\\alpha$ 使初速度 $u$ 最小，并求它经过目标点时的运动方向。",
+    "answer": "$2\\alpha=\\beta+90^\\circ$, $u^2=gd\\tan\\alpha$, and at $P$ the particle travels at angle $90^\\circ-\\alpha$ below the horizontal.",
+    "answerZh": "$2\\alpha=\\beta+90^\\circ$，$u^2=gd\\tan\\alpha$；经过 $P$ 时，速度方向在水平线下方 $90^\\circ-\\alpha$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q9",
+    "methods":[{
+      "title":"Maximise the trajectory denominator","titleZh":"最大化轨迹式分母",
+      "topics":[{"en":"Projectile motion","zh":"抛体运动"},{"en":"Optimisation","zh":"最优化"}],
+      "steps":[
+        "Eliminating time from $x=u\\cos\\alpha\\,t$ and $y=u\\sin\\alpha\\,t-gt^2/2$ gives $y=x\\tan\\alpha-gx^2/(2u^2\\cos^2\\alpha)$.",
+        "At $P$, $u^2=gd/[2\\cos^2\\alpha(\\tan\\alpha-\\tan\\beta)]$. Minimising $u$ means maximising $D=\\sin2\\alpha-\\tan\\beta(1+\\cos2\\alpha)$.",
+        "$D'=2\\cos2\\alpha+2\\tan\\beta\\sin2\\alpha=0$. In the physical range $\\alpha>\\beta$, this gives $2\\alpha=\\beta+90^\\circ$. Substitution in the trajectory relation simplifies to $u^2=gd\\tan\\alpha$.",
+        "At $P$, $v_x=u\\cos\\alpha$ and $v_y=u\\sin\\alpha-gd/(u\\cos\\alpha)$. Using $u^2=gd\\tan\\alpha$ gives $v_y/v_x=-\\cot\\alpha$, so the velocity is $90^\\circ-\\alpha$ below the horizontal."
+      ],
+      "stepsZh":[
+        "由 $x=u\\cos\\alpha\\,t$ 与 $y=u\\sin\\alpha\\,t-gt^2/2$ 消去时间，得 $y=x\\tan\\alpha-gx^2/(2u^2\\cos^2\\alpha)$。",
+        "在 $P$ 点代入，$u^2=gd/[2\\cos^2\\alpha(\\tan\\alpha-\\tan\\beta)]$。要使 $u$ 最小，需最大化 $D=\\sin2\\alpha-\\tan\\beta(1+\\cos2\\alpha)$。",
+        "$D'=2\\cos2\\alpha+2\\tan\\beta\\sin2\\alpha=0$。在物理范围 $\\alpha>\\beta$ 内，得到 $2\\alpha=\\beta+90^\\circ$。代回轨迹关系化简为 $u^2=gd\\tan\\alpha$。",
+        "经过 $P$ 时，$v_x=u\\cos\\alpha$，$v_y=u\\sin\\alpha-gd/(u\\cos\\alpha)$。利用最优关系得 $v_y/v_x=-\\cot\\alpha$，所以速度在水平线下方 $90^\\circ-\\alpha$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q10": {
+    "summary": "At $x=n$ lies a stationary particle $P_n$ of mass $\\lambda^nm$. A mass $m$ starts from the origin at speed $u$; all impacts have restitution $e$. Find the speeds after the first and second impacts, analyse $e>\\lambda$, $e=\\lambda$, and $e\\lambda=1$, and determine the limiting energy losses.",
+    "summaryZh": "在 $x=n$ 处有静止质点 $P_n$，质量为 $\\lambda^nm$。质量为 $m$ 的质点从原点以速度 $u$ 出发，所有碰撞的恢复系数均为 $e$。求每个质点第一次、第二次碰撞后的速度，分析 $e>\\lambda$、$e=\\lambda$ 与 $e\\lambda=1$，并求相应能量损失极限。",
+    "answer": "Let $A=(1+e)/(1+\\lambda)$ and $B=(1-e\\lambda)/(1+\\lambda)$. Then $u_n=A^nu$ and $v_n=BA^nu$. If $e>\\lambda$, every $P_n$ has exactly two collisions. If $e=\\lambda$, the lost fraction tends to $e$. If $e\\lambda=1$, the moving particle stops at each collision and eventually all the initial kinetic energy is lost.",
+    "answerZh": "令 $A=(1+e)/(1+\\lambda)$、$B=(1-e\\lambda)/(1+\\lambda)$，则 $u_n=A^nu$、$v_n=BA^nu$。若 $e>\\lambda$，每个 $P_n$ 恰碰撞两次；若 $e=\\lambda$，能量损失比例趋于 $e$；若 $e\\lambda=1$，每次碰撞后原运动质点停止，最终全部初始动能损失。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q10",
+    "methods":[{
+      "title":"Two-body collision recursion","titleZh":"二体碰撞递推",
+      "topics":[{"en":"Collisions","zh":"碰撞"},{"en":"Geometric series","zh":"等比级数"}],
+      "steps":[
+        "For an incoming mass $M$ at speed $U$ hitting a stationary mass $\\lambda M$, momentum and restitution give outgoing speeds $BU$ for the former and $AU$ for the latter, where $A=(1+e)/(1+\\lambda)$ and $B=(1-e\\lambda)/(1+\\lambda)$.",
+        "The first collision wave therefore gives $u_1=Au$ and inductively $u_n=A^nu$. After $P_n$ hits $P_{n+1}$ it has speed $v_n=Bu_n=BA^nu$.",
+        "If $e>\\lambda$, then $A>1$. Thus after adjacent particles have each completed their second collision, $v_{n+1}=Av_n>v_n$; the particle in front is faster and cannot be caught. The collision wave moves successively to the right, so every $P_n$ is hit once from behind and once by $P_{n+1}$, exactly twice.",
+        "If $e=\\lambda$, then $A=1$ and every newly struck particle moves at $u$, while each particle left behind moves at $(1-e)u$. After $k$ collisions the retained kinetic-energy fraction is $(1-e)^2\\sum_{j=0}^{k-1}e^j+e^k=1-e+e^{k+1}$. Hence the lost fraction tends to $e$.",
+        "If $e\\lambda=1$, then $B=0$ and $A=e$. Each incoming particle stops and transfers motion to the next, whose speed is multiplied by $e$. The active kinetic-energy fraction after $n$ transfers is $\\lambda^ne^{2n}=e^n\\to0$, so the eventual loss is $100\\%$."
+      ],
+      "stepsZh":[
+        "质量 $M$、速度 $U$ 的质点撞上静止的质量 $\\lambda M$ 质点。由动量守恒与恢复系数方程，前者碰后速度为 $BU$，后者为 $AU$，其中 $A=(1+e)/(1+\\lambda)$、$B=(1-e\\lambda)/(1+\\lambda)$。",
+        "第一次碰撞形成的波依次传递，故 $u_1=Au$，归纳得 $u_n=A^nu$。$P_n$ 再撞上 $P_{n+1}$ 后，速度为 $v_n=Bu_n=BA^nu$。",
+        "若 $e>\\lambda$，则 $A>1$。相邻质点都完成第二次碰撞后，$v_{n+1}=Av_n>v_n$，前方质点更快，不能再被追上。碰撞波逐个向右传递，所以每个 $P_n$ 先被后方撞一次、再撞前方一次，恰为两次。",
+        "若 $e=\\lambda$，则 $A=1$。每个新被撞质点速度为 $u$，留下的各质点速度为 $(1-e)u$。经过 $k$ 次碰撞，剩余动能比例为 $(1-e)^2\\sum_{j=0}^{k-1}e^j+e^k=1-e+e^{k+1}$，故损失比例趋于 $e$。",
+        "若 $e\\lambda=1$，则 $B=0$、$A=e$。每个入射质点碰后停止，运动传给下一质点且速度乘以 $e$。传递 $n$ 次后，活动质点动能比例为 $\\lambda^ne^{2n}=e^n\\to0$，所以最终损失为 $100\\%$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q11": {
+    "summary": "A uniform rod $AB$ of length $2L$ rests in limiting equilibrium inside a cube fixed to a plane inclined at angle $\\alpha$. Its lower end $A$ is about to slip away from the lowest edge $O$, its upper end $B$ towards $O$, and both coefficients of friction are $\\tan\\gamma$. If the rod makes angle $\\beta$ with the side at $B$ and $\\alpha<\\beta$, prove $\\beta=\\alpha+2\\gamma$. Diagram equivalent: the bottom edge rises at $\\alpha$ from $O$, the side through $O,B$ is perpendicular to it, $A$ lies on the bottom to the right, and $AB$ runs up-left to $B$.",
+    "summaryZh": "长度为 $2L$ 的均匀杆 $AB$ 在固定于倾角为 $\\alpha$ 的斜面上的立方盒内处于极限平衡。下端 $A$ 将沿底面远离最低棱 $O$ 滑动，上端 $B$ 将沿侧面滑向 $O$；两处摩擦系数均为 $\\tan\\gamma$。杆与 $B$ 处侧面的夹角为 $\\beta$，且 $\\alpha<\\beta$，证明 $\\beta=\\alpha+2\\gamma$。等价图形描述：底边从 $O$ 起以 $\\alpha$ 向右上方倾斜，过 $O,B$ 的侧边与底边垂直，$A$ 在右侧底边上，杆从 $A$ 向左上连接至 $B$。",
+    "answer": "$\\boxed{\\beta=\\alpha+2\\gamma}$.",
+    "answerZh": "$\\boxed{\\beta=\\alpha+2\\gamma}$。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q11",
+    "methods":[{
+      "title":"Resultant contact forces and moments","titleZh":"接触合力与力矩",
+      "topics":[{"en":"Limiting friction","zh":"极限摩擦"},{"en":"Moments","zh":"力矩平衡"}],
+      "steps":[
+        "At limiting friction, a normal reaction $R$ and friction $R\\tan\\gamma$ combine into a force tilted by $\\gamma$ from the normal. At $A$, friction acts towards $O$, so the contact resultant has direction $\\alpha+90^\\circ+\\gamma$. At $B$, friction acts away from $O$, so its resultant has direction $\\alpha+\\gamma$.",
+        "Let the magnitudes of these resultants be $F_A,F_B$. Horizontal equilibrium gives $-F_A\\sin(\\alpha+\\gamma)+F_B\\cos(\\alpha+\\gamma)=0$, hence $F_B/F_A=\\tan(\\alpha+\\gamma)$.",
+        "The direction of $AB$ from $A$ to $B$ is $\\alpha+90^\\circ+\\beta$. Take moments about the midpoint of the rod; the weight has zero moment. Resolving each contact force perpendicular to the rod gives $F_A\\sin(\\beta-\\gamma)=F_B\\cos(\\beta-\\gamma)$, so $F_B/F_A=\\tan(\\beta-\\gamma)$.",
+        "Therefore $\\tan(\\alpha+\\gamma)=\\tan(\\beta-\\gamma)$. The given acute geometry and $\\alpha<\\beta$ select equal angles rather than an added multiple of $180^\\circ$, so $\\alpha+\\gamma=\\beta-\\gamma$, proving $\\beta=\\alpha+2\\gamma$."
+      ],
+      "stepsZh":[
+        "极限摩擦时，支持力 $R$ 与摩擦力 $R\\tan\\gamma$ 的合力相对法线偏转 $\\gamma$。在 $A$ 点，摩擦指向 $O$，故接触合力方向为 $\\alpha+90^\\circ+\\gamma$；在 $B$ 点，摩擦背离 $O$，合力方向为 $\\alpha+\\gamma$。",
+        "设两合力大小为 $F_A,F_B$。水平方向平衡给出 $-F_A\\sin(\\alpha+\\gamma)+F_B\\cos(\\alpha+\\gamma)=0$，因此 $F_B/F_A=\\tan(\\alpha+\\gamma)$。",
+        "从 $A$ 指向 $B$ 的杆方向为 $\\alpha+90^\\circ+\\beta$。对杆中点取矩，重力力矩为零；取两接触力垂直杆的分量，得到 $F_A\\sin(\\beta-\\gamma)=F_B\\cos(\\beta-\\gamma)$，故 $F_B/F_A=\\tan(\\beta-\\gamma)$。",
+        "所以 $\\tan(\\alpha+\\gamma)=\\tan(\\beta-\\gamma)$。由题设锐角构形及 $\\alpha<\\beta$，两角应相等而非相差 $180^\\circ$，于是 $\\alpha+\\gamma=\\beta-\\gamma$，即 $\\beta=\\alpha+2\\gamma$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q12": {
+    "summary": "In a lottery, $N$ participants each pay £$c$ and choose one of $N$ numbers; the organiser selects a winning number uniformly and pays a total prize £$J$ only if it was chosen. First analyse uniform choices. Then suppose a fraction $\\gamma$ of numbers each has choice probability $a/N$ and the rest each $b/N$, using $(1-a/N)^N\\approx e^{-a}$.",
+    "summaryZh": "彩票中，$N$ 名参与者各付 £$c$ 并在 $N$ 个号码中选一个；组织者均匀抽取中奖号，且仅当该号有人选择时支付总奖金 £$J$。先分析均匀选择，再设比例为 $\\gamma$ 的热门号码各以 $a/N$ 被选择，其余各以 $b/N$ 被选择，并使用 $(1-a/N)^N\\approx e^{-a}$。",
+    "answer": "Uniformly, expected profit is $Nc-J[1-(1-1/N)^N]$, approximately $Nc-J(1-e^{-1})$, so it is negative when $J=2Nc$. In the nonuniform model, $\\gamma a+(1-\\gamma)b=1$ and expected profit is approximately $J\\gamma e^{-a}+J(1-\\gamma)e^{-b}+Nc-J$. For $\\gamma=1/8,a=9b$, $(a,b)=(9/2,1/2)$ and the profit is positive when $J=2Nc$.",
+    "answerZh": "均匀情形的期望利润为 $Nc-J[1-(1-1/N)^N]$，近似为 $Nc-J(1-e^{-1})$；当 $J=2Nc$ 时为负。非均匀模型满足 $\\gamma a+(1-\\gamma)b=1$，期望利润近似为 $J\\gamma e^{-a}+J(1-\\gamma)e^{-b}+Nc-J$。当 $\\gamma=1/8,a=9b$ 时，$(a,b)=(9/2,1/2)$，且 $J=2Nc$ 时利润为正。",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q12",
+    "methods":[{
+      "title":"Condition on whether the prize is paid","titleZh":"按是否支付奖金分类",
+      "topics":[{"en":"Expected value","zh":"期望"},{"en":"Binomial probability","zh":"二项概率"}],
+      "steps":[
+        "With uniform independent choices, conditional on any winning number, no participant picks it with probability $(1-1/N)^N$. The organiser always receives $Nc$ and pays $J$ with probability $1-(1-1/N)^N$, giving the exact expected profit.",
+        "Using the approximation, profit is $Nc-J(1-e^{-1})$. If $J=2Nc$, this is $Nc(2/e-1)<0$ because $e>2$.",
+        "In the nonuniform model the choice probabilities must sum to one: $\\gamma N(a/N)+(1-\\gamma)N(b/N)=1$, so $\\gamma a+(1-\\gamma)b=1$.",
+        "A popular winning number is unchosen with probability approximately $e^{-a}$ and an unpopular one with probability approximately $e^{-b}$. Averaging over the winning number, expected profit is $J\\gamma e^{-a}+J(1-\\gamma)e^{-b}+Nc-J$. Thus $A=J\\gamma$, $B=J(1-\\gamma)$, $C=Nc-J$.",
+        "For $\\gamma=1/8$ and $a=9b$, normalisation gives $a=9/2,b=1/2$. With $J=2Nc$, profit divided by $J$ is $e^{-9/2}/8+7e^{-1/2}/8-1/2$. Since $e<3$, this exceeds $7/(8\\sqrt3)-1/2>0$ because $49>48$."
+      ],
+      "stepsZh":[
+        "在均匀独立选择下，无论中奖号为何，没人选择它的概率都是 $(1-1/N)^N$。组织者必收 $Nc$，并以概率 $1-(1-1/N)^N$ 支付 $J$，由此得到精确期望利润。",
+        "使用近似后，利润为 $Nc-J(1-e^{-1})$。若 $J=2Nc$，则为 $Nc(2/e-1)<0$，因为 $e>2$。",
+        "非均匀模型的总选择概率为一：$\\gamma N(a/N)+(1-\\gamma)N(b/N)=1$，故 $\\gamma a+(1-\\gamma)b=1$。",
+        "热门中奖号无人选择的概率近似为 $e^{-a}$，冷门号则为 $e^{-b}$。对中奖号类别取平均，期望利润为 $J\\gamma e^{-a}+J(1-\\gamma)e^{-b}+Nc-J$，故 $A=J\\gamma$、$B=J(1-\\gamma)$、$C=Nc-J$。",
+        "当 $\\gamma=1/8$、$a=9b$ 时，归一化给出 $a=9/2,b=1/2$。若 $J=2Nc$，利润除以 $J$ 后为 $e^{-9/2}/8+7e^{-1/2}/8-1/2$。由 $e<3$，它大于 $7/(8\\sqrt3)-1/2>0$，最后一步等价于 $49>48$。"
+      ]
+    }]
+  },
+  "step-2017-p1-q13": {
+    "summary": "A loaf has $n$ slices. Successive snacks use one slice as toast with probability $p$ or two as a sandwich with probability $q$, where $p+q=1$, except that the final single slice must be toast. Let $s_r$ be the probability slice $r$ is the second sandwich slice and $t_r$ the probability it is toast. Derive all $s_r,t_r$, including the final-slice boundary case.",
+    "summaryZh": "一条面包有 $n$ 片。每次以概率 $p$ 用一片做吐司，或以概率 $q$ 用两片做三明治，且 $p+q=1$；只剩最后一片时必须做吐司。设 $s_r$ 为第 $r$ 片是三明治第二片的概率，$t_r$ 为它被做成吐司的概率。求所有 $s_r,t_r$，包括最后一片的边界情形。",
+    "answer": "$s_1=0$. For $1\\le r\\le n-1$, $$s_r=\\frac{q+(-q)^r}{1+q},\\qquad t_r=\\frac{p[1-(-q)^r]}{1+q}.$$ At the final slice, $$s_n=\\frac{q+(-q)^n}{1+q},\\qquad t_n=\\frac{1-(-q)^n}{1+q}. $$",
+    "answerZh": "$s_1=0$。对 $1\\le r\\le n-1$，$$s_r=\\frac{q+(-q)^r}{1+q},\\qquad t_r=\\frac{p[1-(-q)^r]}{1+q}.$$ 最后一片满足 $$s_n=\\frac{q+(-q)^n}{1+q},\\qquad t_n=\\frac{1-(-q)^n}{1+q}. $$",
+    "sourceUrl":"https://step.maths.org/questions/17-s1-q13",
+    "methods":[{
+      "title":"First-order probability recurrence","titleZh":"一阶概率递推",
+      "topics":[{"en":"Probability recurrences","zh":"概率递推"},{"en":"Boundary conditions","zh":"边界条件"}],
+      "steps":[
+        "The first slice cannot be the second slice of a sandwich, so $s_1=0$. For $2\\le r\\le n-1$, slice $r$ is available to start a snack exactly when slice $r-1$ ended the preceding snack; that event has probability $s_{r-1}+t_{r-1}$. Hence $t_r=p(s_{r-1}+t_{r-1})$.",
+        "Slice $r$ is the second sandwich slice precisely when slice $r-1$ did not end a snack. Thus $s_r=1-(s_{r-1}+t_{r-1})$. Eliminating $t_{r-1}$ gives $s_r=q(1-s_{r-1})$ for $2\\le r\\le n-1$.",
+        "The recurrence has fixed point $q/(1+q)$. Therefore $s_r-q/(1+q)=-q[s_{r-1}-q/(1+q)]$. With $s_1=0$, this gives $s_r=[q+(-q)^r]/(1+q)$.",
+        "Since $t_r=p(1-s_r)$ before the boundary, $t_r=p[1-(-q)^r]/(1+q)$ for $1\\le r\\le n-1$.",
+        "The formula for being the second sandwich slice remains valid at $r=n$: $s_n=q(1-s_{n-1})=[q+(-q)^n]/(1+q)$. If the last slice is not such a second slice, it must be toast rather than the first half of a nonexistent sandwich. Hence $t_n=1-s_n=[1-(-q)^n]/(1+q)$, without the factor $p$."
+      ],
+      "stepsZh":[
+        "第一片不可能是三明治的第二片，所以 $s_1=0$。对 $2\\le r\\le n-1$，第 $r$ 片恰在第 $r-1$ 片结束上一份点心时可以开始新点心，该事件概率为 $s_{r-1}+t_{r-1}$，故 $t_r=p(s_{r-1}+t_{r-1})$。",
+        "第 $r$ 片成为三明治第二片，当且仅当第 $r-1$ 片没有结束一份点心。因此 $s_r=1-(s_{r-1}+t_{r-1})$。消去 $t_{r-1}$ 得 $s_r=q(1-s_{r-1})$。",
+        "递推的固定点为 $q/(1+q)$，所以 $s_r-q/(1+q)=-q[s_{r-1}-q/(1+q)]$。结合 $s_1=0$，得到 $s_r=[q+(-q)^r]/(1+q)$。",
+        "在终点之前，$t_r=p(1-s_r)$，故对 $1\\le r\\le n-1$，$t_r=p[1-(-q)^r]/(1+q)$。",
+        "第 $n$ 片成为三明治第二片的公式仍成立：$s_n=q(1-s_{n-1})=[q+(-q)^n]/(1+q)$。若末片不是第二片，它必须做吐司，不可能作为不存在的下一份三明治的第一片。因此 $t_n=1-s_n=[1-(-q)^n]/(1+q)$，这里不再乘 $p$。"
+      ]
+    }]
+  }
+}
