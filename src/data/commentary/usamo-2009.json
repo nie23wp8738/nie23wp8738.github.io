@@ -1,0 +1,206 @@
+{
+  "usamo-2009-q1": {
+    "summary": "Circles $\\omega_1$ and $\\omega_2$ intersect at $X$ and $Y$. A line $\\ell_1$ through the centre $O_1$ of $\\omega_1$ meets $\\omega_2$ at $P,Q$, and a line $\\ell_2$ through the centre $O_2$ of $\\omega_2$ meets $\\omega_1$ at $R,S$. If $P,Q,R,S$ are concyclic, prove that the centre of their circle lies on $XY$.",
+    "summaryZh": "圆 $\\omega_1,\\omega_2$ 交于 $X,Y$。过 $\\omega_1$ 圆心 $O_1$ 的直线 $\\ell_1$ 与 $\\omega_2$ 交于 $P,Q$；过 $\\omega_2$ 圆心 $O_2$ 的直线 $\\ell_2$ 与 $\\omega_1$ 交于 $R,S$。若 $P,Q,R,S$ 共圆，证明该圆的圆心在直线 $XY$ 上。",
+    "answer": "The centre of the circle through $P,Q,R,S$ lies on the radical axis $XY$ of $\\omega_1$ and $\\omega_2$.",
+    "answerZh": "过 $P,Q,R,S$ 的圆的圆心位于 $\\omega_1,\\omega_2$ 的根轴 $XY$ 上。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Compare powers at the three centres",
+        "titleZh": "比较三个圆心的点幂",
+        "topics": [
+          { "en": "Radical axis", "zh": "根轴" },
+          { "en": "Power of a point", "zh": "点幂" },
+          { "en": "Circle centres", "zh": "圆心关系" }
+        ],
+        "steps": [
+          "Let $\\omega_3$ be the circle through $P,Q,R,S$, with centre $O_3$ and radius $r_3$; let $r_1,r_2$ be the radii of $\\omega_1,\\omega_2$. Because $P,Q$ lie on both $\\omega_2$ and $\\omega_3$, their common chord lies on the radical axis of these two circles. Since $O_1,P,Q$ are collinear, $O_1$ lies on that radical axis.",
+          "Hence $\\operatorname{Pow}_{\\omega_2}(O_1)=\\operatorname{Pow}_{\\omega_3}(O_1)$, or $O_1O_2^2-r_2^2=O_1O_3^2-r_3^2$. Similarly, $R,S$ are a common chord of $\\omega_1,\\omega_3$ and $O_2,R,S$ are collinear, so $O_1O_2^2-r_1^2=O_2O_3^2-r_3^2$.",
+          "Subtracting the two equalities gives $r_1^2-r_2^2=O_1O_3^2-O_2O_3^2$. Rearranging, $O_1O_3^2-r_1^2=O_2O_3^2-r_2^2$, so $O_3$ has equal power with respect to $\\omega_1$ and $\\omega_2$.",
+          "Therefore $O_3$ lies on the radical axis of $\\omega_1$ and $\\omega_2$. Since their common points are $X,Y$, this radical axis is precisely $XY$, proving the claim."
+        ],
+        "stepsZh": [
+          "设过 $P,Q,R,S$ 的圆为 $\\omega_3$，圆心、半径分别为 $O_3,r_3$；$\\omega_1,\\omega_2$ 的半径分别为 $r_1,r_2$。由于 $P,Q$ 同时在 $\\omega_2,\\omega_3$ 上，直线 $PQ$ 是两圆根轴；又因 $O_1,P,Q$ 共线，故 $O_1$ 在该根轴上。",
+          "于是 $\\operatorname{Pow}_{\\omega_2}(O_1)=\\operatorname{Pow}_{\\omega_3}(O_1)$，即 $O_1O_2^2-r_2^2=O_1O_3^2-r_3^2$。同理，$R,S$ 是 $\\omega_1,\\omega_3$ 的公共弦且 $O_2,R,S$ 共线，所以 $O_1O_2^2-r_1^2=O_2O_3^2-r_3^2$。",
+          "两式相减得 $r_1^2-r_2^2=O_1O_3^2-O_2O_3^2$。移项后为 $O_1O_3^2-r_1^2=O_2O_3^2-r_2^2$，即 $O_3$ 对 $\\omega_1,\\omega_2$ 的点幂相等。",
+          "因此 $O_3$ 位于 $\\omega_1,\\omega_2$ 的根轴上。两圆公共点为 $X,Y$，故根轴正是直线 $XY$，结论得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-2009-q2": {
+    "summary": "For a positive integer $n$, determine the largest possible size of a subset $A\\subseteq\\{-n,-n+1,\\ldots,n\\}$ containing no three elements $a,b,c$ (not necessarily distinct) with $a+b+c=0$.",
+    "summaryZh": "设 $n$ 为正整数。求集合 $\\{-n,-n+1,\\ldots,n\\}$ 的子集 $A$ 的最大大小，使 $A$ 中不存在三个元素 $a,b,c$（允许相同）满足 $a+b+c=0$。",
+    "answer": "$n$ when $n$ is even, and $n+1$ when $n$ is odd.",
+    "answerZh": "$n$ 为偶数时最大值为 $n$；$n$ 为奇数时最大值为 $n+1$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Odd-number construction and induction on the boundary",
+        "titleZh": "奇数构造与边界归纳",
+        "topics": [
+          { "en": "Extremal subsets", "zh": "极值子集" },
+          { "en": "Induction", "zh": "数学归纳法" },
+          { "en": "Zero-sum triples", "zh": "零和三元组" }
+        ],
+        "steps": [
+          "A construction is immediate: take every odd integer in $[-n,n]$. The sum of three odd integers is odd, hence never $0$. This set has $n$ elements for even $n$ and $n+1$ elements for odd $n$.",
+          "It remains to prove the upper bound for even $n$; use induction in steps of two. The case $n=2$ is checked directly. Assume the claim for $n-2$ and let $A$ be admissible in $[-n,n]$. If at most two of $\\{-n,-n+1,n-1,n\\}$ lie in $A$, the induction hypothesis gives $|A\\cap[-n+2,n-2]|\\le n-2$, hence $|A|\\le n$.",
+          "Suppose instead that both $n$ and $-n$ lie in $A$. Among $1,\\ldots,n-1$, the relation $k+(n-k)+(-n)=0$ permits at most one from each pair $\\{k,n-k\\}$, and $n/2$ is forbidden because $n/2+n/2-n=0$. Thus at most $n/2-1$ positive interior elements occur. Applying the same argument to the negatives gives at most $n/2-1$ negative interior elements; also $0\\notin A$. Therefore $|A|\\le2+(n-2)=n$.",
+          "The only remaining boundary case, after replacing $A$ by $-A$ if needed, is $n,n-1,-n+1\\in A$ and $-n\\notin A$. The positive integers $1,\\ldots,n-2$ are paired as $\\{k,n-1-k\\}$ by the zero sum with $-n+1$, so at most $(n-2)/2$ of them can occur. On the negative side, $-1$ is forbidden by $n+(-n+1)+(-1)=0$, $-n/2$ is forbidden by $n+2(-n/2)=0$, and the other $n-4$ negatives pair under the relation $(-k)+(-(n-k))+n=0$. Hence at most $(n-4)/2$ negative interior elements occur. With the three boundary elements, $|A|\\le3+(n-2)/2+(n-4)/2=n$.",
+          "Thus the even case is proved. If $n$ is odd, regard $A$ as an admissible subset of $[-n-1,n+1]$. The already proved even case for $n+1$ gives $|A|\\le n+1$, matching the odd-number construction."
+        ],
+        "stepsZh": [
+          "先给出构造：取区间 $[-n,n]$ 内的所有奇数。三个奇数之和仍为奇数，不可能等于 $0$。当 $n$ 为偶数时共有 $n$ 个；当 $n$ 为奇数时共有 $n+1$ 个。",
+          "下面只需证明偶数 $n$ 的上界，并按步长 $2$ 归纳。$n=2$ 可直接验证。假设结论对 $n-2$ 成立，令 $A\\subseteq[-n,n]$ 合法。若 $\\{-n,-n+1,n-1,n\\}$ 中至多两个元素属于 $A$，则归纳假设给出 $|A\\cap[-n+2,n-2]|\\le n-2$，故 $|A|\\le n$。",
+          "若 $n,-n$ 都在 $A$ 中，则对 $1,\\ldots,n-1$，由 $k+(n-k)+(-n)=0$，每对 $\\{k,n-k\\}$ 至多取一个；而 $n/2$ 也不能取，因为 $n/2+n/2-n=0$。故内部正数至多有 $n/2-1$ 个。对负数同理，内部负数也至多有 $n/2-1$ 个；并且 $0\\notin A$。因此 $|A|\\le2+(n-2)=n$。",
+          "剩下的边界情形经必要时把 $A$ 换成 $-A$ 后，可设 $n,n-1,-n+1\\in A$ 且 $-n\\notin A$。正数 $1,\\ldots,n-2$ 由与 $-n+1$ 组成零和三元组而配成 $\\{k,n-1-k\\}$，至多取 $(n-2)/2$ 个。负数一侧，$-1$ 因 $n+(-n+1)+(-1)=0$ 被排除，$-n/2$ 因 $n+2(-n/2)=0$ 被排除；其余 $n-4$ 个负数再由 $(-k)+(-(n-k))+n=0$ 两两配对，至多取 $(n-4)/2$ 个。连同三个边界元素，$|A|\\le3+(n-2)/2+(n-4)/2=n$。",
+          "偶数情形得证。若 $n$ 为奇数，把 $A$ 看成更大区间 $[-n-1,n+1]$ 的合法子集；对偶数 $n+1$ 使用刚证的结论，得到 $|A|\\le n+1$，与奇数构造相符。"
+        ]
+      }
+    ]
+  },
+  "usamo-2009-q3": {
+    "summary": "A chessboard polygon is a simply connected union of unit lattice squares whose boundary follows grid lines, with the squares coloured alternately grey and white. A domino is a $1\\times2$ rectangle. The figure shows the two forbidden local patterns: in a $2\\times2$ checkerboard, two parallel dominoes are forbidden in the indicated colour orientation (a vertical pair for one parity and a horizontal pair for the opposite parity). A tiling avoiding both patterns is called tasteful. Prove (a) every tileable chessboard polygon has a tasteful tiling, and (b) that tasteful tiling is unique.",
+    "summaryZh": "棋盘多边形是由单位格组成、边界沿整数网格线且无孔的简单多边形，格子按灰白相间着色；骨牌是 $1\\times2$ 矩形。图中给出两种禁形：在 $2\\times2$ 棋盘块中，按指定颜色方向出现的两块平行骨牌不得出现（一种颜色奇偶对应竖直并排，另一种对应水平叠放）。避开两种禁形的铺法称为“合口味”。证明：(a) 每个可用骨牌铺满的棋盘多边形都存在合口味铺法；(b) 这种铺法唯一。",
+    "answer": "A tasteful tiling exists and is unique whenever the chessboard polygon is domino-tileable.",
+    "answerZh": "只要棋盘多边形可以用骨牌铺满，就存在且仅存在一种合口味铺法。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_3",
+    "figure": {
+      "url": "/commentary-figures/usamo-2009-q3.svg",
+      "alt": "The two forbidden 2 by 2 checkerboard patterns: two vertical dominoes for one colour parity and two horizontal dominoes for the opposite colour parity.",
+      "altZh": "两种被禁止的二乘二棋盘局部铺法：一种颜色奇偶下两块竖直骨牌并排，另一种颜色奇偶下两块水平骨牌叠放。",
+      "printHeightPt": 120
+    },
+    "methods": [
+      {
+        "title": "Stabilise a lower-left square, then compare alternating cycles",
+        "titleZh": "稳定左下格，再比较交错环",
+        "topics": [
+          { "en": "Domino tilings", "zh": "骨牌铺法" },
+          { "en": "Induction", "zh": "数学归纳法" },
+          { "en": "Alternating cycles", "zh": "交错环" },
+          { "en": "Planar lattice", "zh": "平面格点" }
+        ],
+        "steps": [
+          "For existence, induct on the number of squares. Choose a lowest square among the leftmost squares of the polygon and call it $s$; interchange the colour names if necessary so that $s$ is white. If some tiling covers $s$ by a vertical domino, remove that domino. The remaining region is tileable, so by induction it has a tasteful tiling; restoring the exposed vertical domino at this extreme corner creates neither forbidden pattern.",
+          "Otherwise every tiling covers $s$ horizontally. Remove that forced domino and apply induction to the remainder. When it is restored, a forbidden pattern could arise only if the adjacent domino in the same $2\\times2$ block were also horizontal. But then those two horizontal dominoes could be replaced by two vertical ones, producing a tiling in which $s$ was vertical, contrary to the present case. Thus a tasteful tiling exists.",
+          "For uniqueness, suppose two distinct tasteful tilings exist and superimpose them. After deleting the dominoes common to both, the remaining dominoes alternate around disjoint simple even cycles. Choose one cycle $\\gamma$ and orient it counterclockwise. At each edge belonging to one chosen tiling, orient the corresponding domino from its white square to its grey square; along $\\gamma$ these orientations are consistent.",
+          "Take a lowest leftmost square $s=(0,0)$ inside this cycle. The two tilings use different directions at $s$; focus on the tiling in which its domino is vertical. Tastefulness now forces the domino at $(1,0)$ to be horizontal, the one at $(1,1)$ to be vertical, the one at $(2,1)$ to be horizontal, and so on. Hence the staircase $(0,0),(1,0),(1,1),(2,1),(2,2),\\ldots$ is forced for as long as it stays inside the cycle.",
+          "The cycle crosses the line $y=x-1$ at $(1,0)$. Let $a$ be its first later crossing of this line along the forced staircase. At $a$ the forced domino is vertical, with its grey endpoint on the right side of the line. But the counterclockwise cycle also enters the region bounded by the line from the right at this first return. This reverses the required white-to-grey orientation of a cycle domino, a contradiction. Therefore two distinct tasteful tilings cannot exist, completing both parts."
+        ],
+        "stepsZh": [
+          "先证存在性，对格子总数归纳。取多边形最下方各格中最靠左的一格 $s$；必要时交换灰白名称，使 $s$ 为白格。若存在一种铺法使覆盖 $s$ 的骨牌竖直，则删去这块骨牌。余下区域仍可铺满，由归纳假设存在合口味铺法；把极端角落的竖直骨牌放回，不会产生两种禁形。",
+          "否则每一种铺法都必须让覆盖 $s$ 的骨牌水平。删去这块被迫的骨牌，对余下区域使用归纳假设。放回时，只有当同一 $2\\times2$ 块中的相邻骨牌也水平时才可能产生禁形；但此时可把两块水平骨牌翻转为两块竖直骨牌，从而得到一套使 $s$ 竖直的铺法，与本情形假设矛盾。因此合口味铺法必然存在。",
+          "再证唯一性。假设有两种不同的合口味铺法，把它们叠合并删去共同骨牌；剩余骨牌必沿若干互不相交的简单偶环交替出现。任选一条环 $\\gamma$ 并按逆时针定向。对其中选定铺法的骨牌，从白格指向灰格；沿 $\\gamma$ 这些方向必须彼此一致。",
+          "在该环围成的区域内取最下且最靠左的格 $s=(0,0)$。两套铺法在此方向不同，关注其中让 $s$ 的骨牌竖直的那一套。为避开禁形，$(1,0)$ 处骨牌必须水平，$(1,1)$ 处必须竖直，$(2,1)$ 处必须水平，依此类推；只要仍在环内，阶梯 $(0,0),(1,0),(1,1),(2,1),(2,2),\\ldots$ 就被唯一迫定。",
+          "环在 $(1,0)$ 处穿过直线 $y=x-1$。沿强制阶梯继续，设 $a$ 是此后环第一次再次穿过该直线的位置。$a$ 处被迫使用竖直骨牌，其灰色端位于直线右侧；但逆时针环在第一次返回时也必须从右侧进入直线所截区域，这会使环上骨牌所需的白到灰方向相反，矛盾。因此不可能存在两种不同的合口味铺法，存在性与唯一性均得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-2009-q4": {
+    "summary": "Let $n\\ge2$ and let $a_1,\\ldots,a_n$ be positive real numbers satisfying $(a_1+\\cdots+a_n)(1/a_1+\\cdots+1/a_n)\\le(n+1/2)^2$. Prove that $\\max_i a_i\\le4\\min_i a_i$.",
+    "summaryZh": "设 $n\\ge2$，正实数 $a_1,\\ldots,a_n$ 满足 $(a_1+\\cdots+a_n)(1/a_1+\\cdots+1/a_n)\\le(n+1/2)^2$。证明 $\\max_i a_i\\le4\\min_i a_i$。",
+    "answer": "$\\displaystyle \\frac{\\max_i a_i}{\\min_i a_i}\\le4$.",
+    "answerZh": "$\\displaystyle \\frac{\\max_i a_i}{\\min_i a_i}\\le4$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Pair the extreme terms in Cauchy--Schwarz",
+        "titleZh": "在柯西不等式中配对极端项",
+        "topics": [
+          { "en": "Cauchy--Schwarz inequality", "zh": "柯西—施瓦茨不等式" },
+          { "en": "Extremal ratio", "zh": "极值比" },
+          { "en": "Quadratic inequality", "zh": "二次不等式" }
+        ],
+        "steps": [
+          "Relabel so that $a_1=M_0=\\max_i a_i$ and $a_2=m_0=\\min_i a_i$, and put $M=M_0/m_0\\ge1$.",
+          "Apply Cauchy--Schwarz after pairing the numerator order $a_2,a_1,a_3,\\ldots,a_n$ with denominators $a_1,a_2,a_3,\\ldots,a_n$: $(a_1+\\cdots+a_n)(1/a_1+\\cdots+1/a_n)\\ge\\left(\\sqrt{a_2/a_1}+\\sqrt{a_1/a_2}+n-2\\right)^2$.",
+          "Combining with the hypothesis and taking positive square roots gives $\\sqrt M+1/\\sqrt M+n-2\\le n+1/2$, hence $u+1/u\\le5/2$ for $u=\\sqrt M\\ge1$.",
+          "Multiplication by $2u>0$ yields $2u^2-5u+2\\le0$, i.e. $(2u-1)(u-2)\\le0$. Since $u\\ge1$, we obtain $u\\le2$ and therefore $M=u^2\\le4$."
+        ],
+        "stepsZh": [
+          "重新编号，使 $a_1=M_0=\\max_i a_i$、$a_2=m_0=\\min_i a_i$，并令 $M=M_0/m_0\\ge1$。",
+          "把分子中的次序写成 $a_2,a_1,a_3,\\ldots,a_n$，与分母 $a_1,a_2,a_3,\\ldots,a_n$ 配对使用柯西不等式：$(a_1+\\cdots+a_n)(1/a_1+\\cdots+1/a_n)\\ge\\left(\\sqrt{a_2/a_1}+\\sqrt{a_1/a_2}+n-2\\right)^2$。",
+          "与题设结合并取正平方根，得到 $\\sqrt M+1/\\sqrt M+n-2\\le n+1/2$。令 $u=\\sqrt M\\ge1$，则 $u+1/u\\le5/2$。",
+          "乘以 $2u>0$ 得 $2u^2-5u+2\\le0$，即 $(2u-1)(u-2)\\le0$。由于 $u\\ge1$，必有 $u\\le2$，从而 $M=u^2\\le4$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2009-q5": {
+    "summary": "A cyclic trapezoid $ABCD$ satisfies $AB\\parallel CD$, and $G$ lies inside triangle $BCD$. Rays $AG,BG$ meet its circumcircle again at $P,Q$. The line through $G$ parallel to $AB$ meets $BD,BC$ at $R,S$. Prove that $P,Q,R,S$ are concyclic if and only if $BG$ bisects $\\angle CBD$.",
+    "summaryZh": "圆内接梯形 $ABCD$ 满足 $AB\\parallel CD$，点 $G$ 位于三角形 $BCD$ 内。射线 $AG,BG$ 再次与外接圆交于 $P,Q$；过 $G$ 作 $AB$ 的平行线，分别与 $BD,BC$ 交于 $R,S$。证明：$P,Q,R,S$ 共圆当且仅当 $BG$ 平分 $\\angle CBD$。",
+    "answer": "$P,Q,R,S$ are concyclic exactly when $BG$ is the internal bisector of $\\angle CBD$.",
+    "answerZh": "$P,Q,R,S$ 共圆当且仅当 $BG$ 是 $\\angle CBD$ 的内角平分线。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_5",
+    "figure": {
+      "url": "/commentary-figures/usamo-2009-q5.svg",
+      "alt": "A cyclic trapezoid ABCD with G inside triangle BCD, rays AG and BG meeting the circumcircle again at P and Q, and the line through G parallel to AB meeting BD and BC at R and S.",
+      "altZh": "圆内接梯形 ABCD，G 位于三角形 BCD 内；AG、BG 再交外接圆于 P、Q，过 G 的 AB 平行线交 BD、BC 于 R、S。",
+      "printHeightPt": 190
+    },
+    "methods": [
+      {
+        "title": "Invert about $B$ and reduce to an isosceles trapezoid",
+        "titleZh": "以 $B$ 为中心反演，化为等腰梯形",
+        "topics": [
+          { "en": "Inversion", "zh": "反演" },
+          { "en": "Cyclic trapezoids", "zh": "圆内接梯形" },
+          { "en": "Arc midpoint", "zh": "弧中点" },
+          { "en": "Reflection symmetry", "zh": "轴对称" }
+        ],
+        "steps": [
+          "Invert about $B$ with arbitrary radius, and denote images by a star. The original circumcircle becomes the line $A^*C^*D^*$. The circle through $B,G,R,S$ becomes the circle $\\Gamma=(B,G^*,R^*,S^*)$. Because $AB\\parallel CD$ and $RG\\parallel AB$, the standard angle form of inversion shows that $C^*D^*\\parallel R^*S^*$, while $BA^*$ is tangent to $\\Gamma$.",
+          "The image of circle $(A,B,G,P)$ is the line $A^*P^*G^*$, and the image of line $BGQ$ is itself; hence $P^*$ and $Q^*$ lie on the common line $A^*C^*D^*$, with $P^*G^*A^*$ collinear and $B,G^*,Q^*$ collinear. Since this line is parallel to $R^*S^*$, quadrilateral $P^*Q^*S^*R^*$ is a trapezoid. Inversion preserves cyclicity, and a trapezoid is cyclic exactly when it is isosceles, equivalently $P^*R^*=Q^*S^*$.",
+          "Let $X$ be the second intersection of $G^*P^*$ with $\\Gamma$. The tangent--chord theorem at $B$ gives $\\angle Q^*P^*G^*=\\angle A^*BG^*=\\angle BXG^*$. Therefore $BXS^*R^*$ is an isosceles trapezoid; its symmetry axis is the perpendicular bisector of both bases $BX$ and $R^*S^*$.",
+          "Now $BG$ bisects $\\angle CBD$ exactly when the unchanged ray $BG^*$ bisects $\\angle R^*BS^*$, which is equivalent to $G^*$ being the midpoint of arc $R^*S^*$ of $\\Gamma$. In that case reflection in the symmetry axis interchanges $R^*,S^*$ and also $P^*,Q^*$, so $P^*R^*=Q^*S^*$; hence the transformed trapezoid, and therefore $PQRS$, is cyclic.",
+          "Conversely, if $PQRS$ is cyclic, then $P^*Q^*S^*R^*$ is an isosceles trapezoid. Its two bases have the same perpendicular bisector. Together with the isosceles trapezoid $BXS^*R^*$ from Step 3, this reflection interchanges $B,X$, $P^*,Q^*$ and $R^*,S^*$. Since $G^*$ lies on both $BG^*$ and $XP^*$, it is fixed by the reflection and is the midpoint of arc $R^*S^*$. Thus $BG^*$, and hence $BG$, bisects $\\angle CBD$."
+        ],
+        "stepsZh": [
+          "以 $B$ 为中心、任取半径作反演，像点加星号。原外接圆变为直线 $A^*C^*D^*$；过 $B,G,R,S$ 的圆变为 $\\Gamma=(B,G^*,R^*,S^*)$。由 $AB\\parallel CD$ 与 $RG\\parallel AB$，用反演的有向角关系可得 $C^*D^*\\parallel R^*S^*$，并且 $BA^*$ 与 $\\Gamma$ 相切。",
+          "圆 $(A,B,G,P)$ 的像是直线 $A^*P^*G^*$，直线 $BGQ$ 在反演下保持不变；故 $P^*,Q^*$ 都在直线 $A^*C^*D^*$ 上，且 $P^*,G^*,A^*$ 共线、$B,G^*,Q^*$ 共线。由于该直线平行于 $R^*S^*$，四边形 $P^*Q^*S^*R^*$ 是梯形。反演保持共圆性，而梯形共圆当且仅当它是等腰梯形，即 $P^*R^*=Q^*S^*$。",
+          "设直线 $G^*P^*$ 再次与 $\\Gamma$ 交于 $X$。由 $B$ 点的切弦定理，$\\angle Q^*P^*G^*=\\angle A^*BG^*=\\angle BXG^*$。因此 $BXS^*R^*$ 是等腰梯形，其对称轴同时为两条底边 $BX$ 与 $R^*S^*$ 的垂直平分线。",
+          "$BG$ 平分 $\\angle CBD$ 当且仅当保持不变的射线 $BG^*$ 平分 $\\angle R^*BS^*$，也即 $G^*$ 是 $\\Gamma$ 上弧 $R^*S^*$ 的中点。此时关于上述对称轴的反射交换 $R^*,S^*$，也交换 $P^*,Q^*$，所以 $P^*R^*=Q^*S^*$；变换后的梯形共圆，反演回去即得 $PQRS$ 共圆。",
+          "反过来，若 $PQRS$ 共圆，则 $P^*Q^*S^*R^*$ 是等腰梯形，两底具有同一垂直平分线。结合第 3 步的等腰梯形 $BXS^*R^*$，关于该直线的反射同时交换 $B,X$、$P^*,Q^*$ 与 $R^*,S^*$。点 $G^*$ 同时位于 $BG^*$ 与 $XP^*$ 上，因而被反射固定，是弧 $R^*S^*$ 的中点。于是 $BG^*$，从而 $BG$，平分 $\\angle CBD$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2009-q6": {
+    "summary": "Let $(s_i)$ and $(t_i)$ be infinite nonconstant sequences of rational numbers such that $(s_i-s_j)(t_i-t_j)$ is an integer for every $i,j$. Prove that there is a rational $r$ for which $(s_i-s_j)r$ and $(t_i-t_j)/r$ are integers for all $i,j$.",
+    "summaryZh": "设 $(s_i)$ 与 $(t_i)$ 是两个无穷、非常值的有理数列，并且对所有 $i,j$，$(s_i-s_j)(t_i-t_j)$ 都是整数。证明：存在有理数 $r$，使得对所有 $i,j$，$(s_i-s_j)r$ 与 $(t_i-t_j)/r$ 都是整数。",
+    "answer": "Such a rational scaling factor $r$ always exists.",
+    "answerZh": "满足条件的有理缩放因子 $r$ 总是存在。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2009_USAMO_Problems/Problem_6",
+    "methods": [
+      {
+        "title": "Normalise two terms and use prime valuations",
+        "titleZh": "标准化两项并使用素数赋值",
+        "topics": [
+          { "en": "$p$-adic valuation", "zh": "$p$-进赋值" },
+          { "en": "Greatest common divisor", "zh": "最大公因数" },
+          { "en": "Rational scaling", "zh": "有理缩放" }
+        ],
+        "steps": [
+          "First some pair has both differences nonzero. Indeed, choose $s_1\\ne s_2$. If every product were zero, then $t_1=t_2$; choosing $k$ with $t_k\\ne t_1$ would force both $s_k=s_1$ and $s_k=s_2$, impossible.",
+          "Choose such a pair and translate both sequences so its first index has value $0$. If the second differences are $a$ and $b$, then $N=ab$ is a nonzero integer. Replace the sequences by $x_i=(s_i-s_1)/a$ and $y_i=a(t_i-t_1)$. Products of differences are unchanged, while $x_1=y_1=0$, $x_2=1$, and $y_2=N$.",
+          "Taking $j=1$ gives $x_i y_i\\in\\mathbb Z$. Taking $j=2$ and expanding gives $Nx_i+y_i\\in\\mathbb Z$. Put $u=Nx_i$ and $v=y_i$. Then $u+v\\in\\mathbb Z$ and $uv/N=x_i y_i\\in\\mathbb Z$. If either $u$ or $v$ had a prime in its denominator, $u+v\\in\\mathbb Z$ would give both the same negative $p$-adic valuation, making $uv/N$ nonintegral. Hence $y_i\\in\\mathbb Z$ and $Nx_i\\in\\mathbb Z$ for every $i$.",
+          "Let $d>0$ be the gcd of all the integers $y_i$; it is well-defined because the ideal generated by them is generated by finitely many terms, and $y_2=N\\ne0$. We claim $dx_i\\in\\mathbb Z$ for every $i$. Only primes dividing $N$ can occur in the denominator of $x_i$. Fix such a prime $p$, put $e=\\nu_p(d)=\\min_j\\nu_p(y_j)$, and choose $k$ attaining the minimum. Since $x_k y_k\\in\\mathbb Z$, $\\nu_p(x_k)\\ge-e$.",
+          "If some $x_i$ had $\\nu_p(x_i)<-e$, integrality of $x_i y_i$ would give $\\nu_p(y_i)>e$. Expanding the original condition for indices $i,k$ shows $x_i y_k+x_k y_i\\in\\mathbb Z$. But the first term has negative valuation $\\nu_p(x_i)+e<0$, while the second has positive valuation at least $-e+\\nu_p(y_i)>0$; their sum therefore has negative valuation, a contradiction. Thus $\\nu_p(x_i)\\ge-e$ for every relevant prime, proving $dx_i\\in\\mathbb Z$.",
+          "Consequently $d(x_i-x_j)$ and $(y_i-y_j)/d$ are integers for all $i,j$. Returning to the original variables, choose $r=d/a$. Then $(s_i-s_j)r=d(x_i-x_j)$ and $(t_i-t_j)/r=(y_i-y_j)/d$, so this rational $r$ has the required property."
+        ],
+        "stepsZh": [
+          "先说明存在一对指标，使两个差都非零。取 $s_1\\ne s_2$；若所有乘积都为零，则必有 $t_1=t_2$。再取 $t_k\\ne t_1$，就会同时推出 $s_k=s_1$ 与 $s_k=s_2$，矛盾。",
+          "选取这样一对，并分别平移两个数列，使第一项变为 $0$。若第二项的两个差为 $a,b$，则 $N=ab$ 是非零整数。令 $x_i=(s_i-s_1)/a$、$y_i=a(t_i-t_1)$。差的乘积不变，并且 $x_1=y_1=0$、$x_2=1$、$y_2=N$。",
+          "取 $j=1$ 得 $x_i y_i\\in\\mathbb Z$；取 $j=2$ 并展开得 $Nx_i+y_i\\in\\mathbb Z$。令 $u=Nx_i$、$v=y_i$，则 $u+v\\in\\mathbb Z$ 且 $uv/N=x_i y_i\\in\\mathbb Z$。若 $u$ 或 $v$ 的分母含素数 $p$，由 $u+v$ 为整数可知两者具有相同的负 $p$-进赋值，从而 $uv/N$ 不可能为整数。故对每个 $i$，$y_i\\in\\mathbb Z$ 且 $Nx_i\\in\\mathbb Z$。",
+          "令 $d>0$ 为所有整数 $y_i$ 的最大公因数；整数理想可由有限多个元素生成，且 $y_2=N\\ne0$，所以该定义良好。断言对每个 $i$ 都有 $dx_i\\in\\mathbb Z$。$x_i$ 的分母只可能含 $N$ 的素因子。固定这样的素数 $p$，令 $e=\\nu_p(d)=\\min_j\\nu_p(y_j)$，并取达到最小值的 $k$。由 $x_k y_k\\in\\mathbb Z$，有 $\\nu_p(x_k)\\ge-e$。",
+          "若某个 $x_i$ 满足 $\\nu_p(x_i)<-e$，由 $x_i y_i$ 为整数可得 $\\nu_p(y_i)>e$。把原条件用于 $i,k$ 并展开，得到 $x_i y_k+x_k y_i\\in\\mathbb Z$。但第一项的赋值为 $\\nu_p(x_i)+e<0$，第二项的赋值至少为 $-e+\\nu_p(y_i)>0$，两项之和仍具有负赋值，不可能为整数，矛盾。因此 $\\nu_p(x_i)\\ge-e$，从而 $dx_i$ 为整数。",
+          "所以对所有 $i,j$，$d(x_i-x_j)$ 与 $(y_i-y_j)/d$ 都是整数。回到原变量，取 $r=d/a$，则 $(s_i-s_j)r=d(x_i-x_j)$，且 $(t_i-t_j)/r=(y_i-y_j)/d$，这个有理数 $r$ 即满足要求。"
+        ]
+      }
+    ]
+  }
+}
