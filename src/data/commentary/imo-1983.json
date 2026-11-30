@@ -1,0 +1,177 @@
+{
+  "imo-1983-q1": {
+    "summary": "Find every function $f:(0,\\infty)\\to(0,\\infty)$ such that $$f(xf(y))=y f(x)$$ for all positive $x,y$, and such that $f(x)\\to0$ as $x\\to\\infty$.",
+    "summaryZh": "求所有函数 $f:(0,\\infty)\\to(0,\\infty)$，使得对任意正数 $x,y$ 都有 $$f(xf(y))=y f(x),$$ 并且当 $x\\to\\infty$ 时 $f(x)\\to0$。",
+    "answer": "The unique function is $f(x)=1/x$ for every $x>0$.",
+    "answerZh": "唯一的函数是对所有 $x>0$ 均有 $f(x)=1/x$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1983/1983_eng.pdf#page=1",
+    "methods": [{
+      "title": "Classify the fixed points of the functional equation",
+      "titleZh": "先确定函数方程的所有不动点",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Fixed points","zh":"不动点"},{"en":"Limits","zh":"极限"}],
+      "steps": [
+        "Suppose $a>0$ is a fixed point, so $f(a)=a$. Substituting $y=a$ gives $$f(ax)=a f(x)\\qquad(x>0).\\tag{1}$$ Taking $x=1$ in the original equation gives $f(f(a))=a f(1)$; its left side is $f(a)=a$, hence $f(1)=1$.",
+        "Equation (1), together with $f(1)=1$, gives $f(a^n)=a^n$ for every positive integer $n$. Replacing $x$ by $x/a$ in (1) gives $f(x/a)=f(x)/a$, so the same formula holds for every integer $n$, positive or negative.",
+        "If $a>1$, then $a^n\\to\\infty$ while $f(a^n)=a^n$ does not tend to $0$. If $0<a<1$, use $a^{-n}\\to\\infty$ and $f(a^{-n})=a^{-n}$. Both contradict the limit condition. Therefore the only possible fixed point is $a=1$.",
+        "Now set $y=x$ in the functional equation. We obtain $$f(xf(x))=xf(x),$$ so the positive number $xf(x)$ is a fixed point of $f$. The preceding result forces $xf(x)=1$, and therefore $f(x)=1/x$ for every $x>0$.",
+        "Finally, $f(x)=1/x$ indeed works: $$f(xf(y))=f(x/y)=\\frac yx=yf(x),$$ and $1/x\\to0$ as $x\\to\\infty$. Thus no other function is possible."
+      ],
+      "stepsZh": [
+        "设 $a>0$ 是一个不动点，即 $f(a)=a$。在方程中令 $y=a$，得到 $$f(ax)=a f(x)\\qquad(x>0).\\tag{1}$$ 另一方面，在原方程中令 $x=1$，则 $f(f(a))=a f(1)$；左边等于 $f(a)=a$，所以 $f(1)=1$。",
+        "由式 (1) 和 $f(1)=1$ 可得：对每个正整数 $n$，都有 $f(a^n)=a^n$。再把式 (1) 中的 $x$ 换成 $x/a$，可得 $f(x/a)=f(x)/a$，因此同一公式对所有正、负整数 $n$ 都成立。",
+        "若 $a>1$，则 $a^n\\to\\infty$，但 $f(a^n)=a^n$ 不趋于 $0$；若 $0<a<1$，则 $a^{-n}\\to\\infty$，且 $f(a^{-n})=a^{-n}$。两种情形都与极限条件矛盾。因此函数唯一可能的不动点是 $1$。",
+        "现在在函数方程中令 $y=x$，得到 $$f(xf(x))=xf(x),$$ 因而正数 $xf(x)$ 是 $f$ 的不动点。由上一步只能有 $xf(x)=1$，所以对所有 $x>0$，均有 $f(x)=1/x$。",
+        "最后直接验证：若 $f(x)=1/x$，则 $$f(xf(y))=f(x/y)=\\frac yx=yf(x),$$ 且当 $x\\to\\infty$ 时 $1/x\\to0$。故该函数确实成立并且是唯一解。"
+      ]
+    }]
+  },
+  "imo-1983-q2": {
+    "summary": "Two coplanar circles $C_1,C_2$ have different radii, centres $O_1,O_2$, and two distinct intersection points; let $A$ be one intersection. Their two common tangents touch $C_1$ at $P_1,Q_1$ and $C_2$ at the corresponding points $P_2,Q_2$. If $M_1,M_2$ are the midpoints of $P_1Q_1,P_2Q_2$, prove $$\\angle O_1AO_2=\\angle M_1AM_2.$$",
+    "summaryZh": "同一平面内两个半径不等的圆 $C_1,C_2$ 相交于两个不同的点，圆心分别为 $O_1,O_2$，取一个交点为 $A$。两条公切线在 $C_1$ 上的切点为 $P_1,Q_1$，在 $C_2$ 上的对应切点为 $P_2,Q_2$。若 $M_1,M_2$ 分别是 $P_1Q_1,P_2Q_2$ 的中点，证明 $$\\angle O_1AO_2=\\angle M_1AM_2$$。",
+    "answer": "The two angles are equal.",
+    "answerZh": "两个角相等。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1983/1983_eng.pdf#page=1",
+    "methods": [{
+      "title": "Locate the tangent midpoints with unit normals",
+      "titleZh": "用公切线的单位法向量确定两个中点",
+      "topics": [{"en":"Circle geometry","zh":"圆几何"},{"en":"Coordinate vectors","zh":"坐标向量"},{"en":"Cosine rule","zh":"余弦定理"}],
+      "steps": [
+        "Let the radii be $r,s>0$, put $d=O_1O_2$ and $\\delta=r-s$. Two proper intersection points imply $$|\\delta|<d<r+s.$$ Choose coordinates $$O_1=(0,0),\\qquad O_2=(d,0),\\qquad A=(p,q),$$ with $q\\ne0$. From $AO_1=r$ and $AO_2=s$, $$p^2+q^2=r^2,\\qquad (p-d)^2+q^2=s^2,$$ so $$2p=\\frac{d^2+r^2-s^2}{d}.\\tag{1}$$",
+        "For either common tangent, let $\\mathbf n=(n_x,n_y)$ be the unit normal directed from both centres toward the tangent. The two centres are on the same side of an external common tangent, so its tangency points are $O_1+r\\mathbf n$ and $O_2+s\\mathbf n$. Their joining vector lies along the tangent and is perpendicular to $\\mathbf n$. Hence $$0=((d,0)+(s-r)\\mathbf n)\\cdot\\mathbf n=dn_x+s-r,$$ giving $$n_x=\\frac{\\delta}{d},\\qquad n_y=\\pm\\sqrt{1-\\frac{\\delta^2}{d^2}}.$$",
+        "The two signs correspond to the two common tangents. Averaging their two contact points on each circle therefore gives points on the line of centres: $$M_1=(u,0),\\quad M_2=(v,0),\\qquad u=\\frac{r\\delta}{d},\\quad v=d+\\frac{s\\delta}{d}.$$",
+        "A direct simplification gives $$u+v=\\frac{d^2+r^2-s^2}{d}=2p,\\qquad v-u=\\frac{d^2-\\delta^2}{d}>0.$$ Thus $A$ lies on the perpendicular bisector of $M_1M_2$. Write $AM_1=AM_2=\\ell$. Using $2p=u+v$ and $p^2+q^2=r^2$, $$\\ell^2=(p-u)^2+q^2=r^2-uv=\\frac{rs(d^2-\\delta^2)}{d^2}.\\tag{2}$$",
+        "Let $\\theta=\\angle O_1AO_2$ and $\\phi=\\angle M_1AM_2$. Applying the cosine rule first in the isosceles triangle $M_1AM_2$, then in $O_1AO_2$, and using (2), yields $$\\cos\\phi=1-\\frac{(v-u)^2}{2\\ell^2}=1-\\frac{d^2-\\delta^2}{2rs}=\\frac{r^2+s^2-d^2}{2rs}=\\cos\\theta.$$ Both angles lie strictly between $0$ and $\\pi$, so $\\phi=\\theta$."
+      ],
+      "stepsZh": [
+        "设两圆半径为 $r,s>0$，记 $d=O_1O_2$、$\\delta=r-s$。两圆有两个真正的交点，因此 $$|\\delta|<d<r+s$$。取坐标 $$O_1=(0,0),\\qquad O_2=(d,0),\\qquad A=(p,q),$$ 其中 $q\\ne0$。由 $AO_1=r,AO_2=s$ 得 $$p^2+q^2=r^2,\\qquad (p-d)^2+q^2=s^2,$$ 从而 $$2p=\\frac{d^2+r^2-s^2}{d}.\\tag{1}$$",
+        "对任意一条公切线，设 $\\mathbf n=(n_x,n_y)$ 是从两个圆心指向切线的单位法向量。两个圆心位于外公切线的同一侧，故相应切点为 $O_1+r\\mathbf n$ 与 $O_2+s\\mathbf n$。两切点的连线沿切线方向，因而垂直于 $\\mathbf n$。于是 $$0=((d,0)+(s-r)\\mathbf n)\\cdot\\mathbf n=dn_x+s-r,$$ 所以 $$n_x=\\frac{\\delta}{d},\\qquad n_y=\\pm\\sqrt{1-\\frac{\\delta^2}{d^2}}$$。",
+        "两个符号分别对应两条公切线。在每个圆上把两切点坐标取平均，便得到位于连心线上的两个中点：$$M_1=(u,0),\\quad M_2=(v,0),\\qquad u=\\frac{r\\delta}{d},\\quad v=d+\\frac{s\\delta}{d}$$。",
+        "直接化简可得 $$u+v=\\frac{d^2+r^2-s^2}{d}=2p,\\qquad v-u=\\frac{d^2-\\delta^2}{d}>0$$。因此 $A$ 位于 $M_1M_2$ 的垂直平分线上。令 $AM_1=AM_2=\\ell$。利用 $2p=u+v$ 与 $p^2+q^2=r^2$，得到 $$\\ell^2=(p-u)^2+q^2=r^2-uv=\\frac{rs(d^2-\\delta^2)}{d^2}.\\tag{2}$$",
+        "令 $\\theta=\\angle O_1AO_2$、$\\phi=\\angle M_1AM_2$。先在等腰三角形 $M_1AM_2$ 中、再在三角形 $O_1AO_2$ 中使用余弦定理，并代入式 (2)，可得 $$\\cos\\phi=1-\\frac{(v-u)^2}{2\\ell^2}=1-\\frac{d^2-\\delta^2}{2rs}=\\frac{r^2+s^2-d^2}{2rs}=\\cos\\theta$$。两个角都严格位于 $(0,\\pi)$ 内，所以 $\\phi=\\theta$。"
+      ]
+    }]
+  },
+  "imo-1983-q3": {
+    "summary": "Let $a,b,c$ be positive integers that are pairwise coprime. Prove that $$F=2abc-ab-bc-ca$$ is the largest integer that cannot be written as $$xbc+yca+zab$$ with nonnegative integers $x,y,z$.",
+    "summaryZh": "设正整数 $a,b,c$ 两两互素。证明 $$F=2abc-ab-bc-ca$$ 是不能表示成 $$xbc+yca+zab$$（其中 $x,y,z$ 为非负整数）的最大整数。",
+    "answer": "$2abc-ab-bc-ca$ is the required largest nonrepresentable integer.",
+    "answerZh": "$2abc-ab-bc-ca$ 就是所求的最大不可表示整数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1983/1983_eng.pdf#page=1",
+    "methods": [{
+      "title": "Choose bounded residues and use pairwise coprimality",
+      "titleZh": "选取有界剩余并利用两两互素性",
+      "topics": [{"en":"Congruences","zh":"同余"},{"en":"Pairwise coprimality","zh":"两两互素"},{"en":"Diophantine representation","zh":"丢番图表示"}],
+      "steps": [
+        "First show that $F$ itself is impossible. If $$F=xbc+yca+zab$$ with $x,y,z\\ge0$, reduction modulo $a$ gives $(x+1)bc\\equiv0\\pmod a$. Since $\\gcd(a,bc)=1$, we have $a\\mid x+1$, hence $x\\ge a-1$. Cyclically, $y\\ge b-1$ and $z\\ge c-1$.",
+        "Those bounds would imply $$F\\ge(a-1)bc+(b-1)ca+(c-1)ab=3abc-ab-bc-ca=F+abc,$$ a contradiction. Therefore $F$ is not representable.",
+        "Now take any integer $N>F$. Since $bc$ is invertible modulo $a$, choose the unique residue $x$ with $$0\\le x\\le a-1,\\qquad xbc\\equiv N\\pmod a.$$ Similarly choose $$0\\le y\\le b-1,\\qquad yca\\equiv N\\pmod b.$$",
+        "The integer $N-xbc-yca$ is divisible by both $a$ and $b$. Because $\\gcd(a,b)=1$, it is divisible by $ab$. Thus $$z=\\frac{N-xbc-yca}{ab}$$ is an integer.",
+        "Moreover, $$zab=N-xbc-yca\\ge N-(a-1)bc-(b-1)ca>-ab.$$ Hence $z>-1$; as $z$ is integral, $z\\ge0$. We have obtained $N=xbc+yca+zab$ with all coefficients nonnegative. Therefore every integer larger than $F$ is representable, while $F$ is not."
+      ],
+      "stepsZh": [
+        "先证明 $F$ 本身不能表示。若 $$F=xbc+yca+zab$$ 且 $x,y,z\\ge0$，模 $a$ 化简得到 $(x+1)bc\\equiv0\\pmod a$。因为 $\\gcd(a,bc)=1$，所以 $a\\mid x+1$，从而 $x\\ge a-1$。循环地可得 $y\\ge b-1$、$z\\ge c-1$。",
+        "这些下界将推出 $$F\\ge(a-1)bc+(b-1)ca+(c-1)ab=3abc-ab-bc-ca=F+abc,$$ 这是矛盾。因此 $F$ 不可表示。",
+        "现任取整数 $N>F$。由于 $bc$ 在模 $a$ 意义下可逆，可选取唯一剩余 $x$ 使 $$0\\le x\\le a-1,\\qquad xbc\\equiv N\\pmod a$$。同理可选取 $$0\\le y\\le b-1,\\qquad yca\\equiv N\\pmod b$$。",
+        "整数 $N-xbc-yca$ 同时被 $a$ 和 $b$ 整除。又因为 $\\gcd(a,b)=1$，它必被 $ab$ 整除。因此 $$z=\\frac{N-xbc-yca}{ab}$$ 是整数。",
+        "此外，$$zab=N-xbc-yca\\ge N-(a-1)bc-(b-1)ca>-ab$$。所以 $z>-1$；结合 $z$ 为整数，得到 $z\\ge0$。于是 $N=xbc+yca+zab$ 且三个系数均非负。故所有大于 $F$ 的整数均可表示，而 $F$ 不可表示。"
+      ]
+    }]
+  },
+  "imo-1983-q4": {
+    "summary": "Let $ABC$ be equilateral, and let $\\mathcal E$ be the union of the three closed sides $AB,BC,CA$. Whenever $\\mathcal E$ is partitioned into two disjoint subsets, must one subset contain all three vertices of some right triangle? Give a proof of the answer.",
+    "summaryZh": "设 $ABC$ 为等边三角形，$\\mathcal E$ 是三条闭线段 $AB,BC,CA$ 的并集。无论怎样把 $\\mathcal E$ 分成两个互不相交的子集，是否必有一个子集包含某个直角三角形的全部三个顶点？证明你的结论。",
+    "answer": "Yes. Every such two-colouring contains a monochromatic right triangle.",
+    "answerZh": "是。任意这样的二染色都包含一个单色直角三角形。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1983/1983_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use the regular hexagon formed by the trisection points",
+      "titleZh": "利用三等分点组成的正六边形",
+      "topics": [{"en":"Combinatorial colouring","zh":"组合染色"},{"en":"Regular hexagon","zh":"正六边形"},{"en":"Thales' theorem","zh":"泰勒斯定理"}],
+      "steps": [
+        "Regard the two subsets as red and blue. Suppose, toward a contradiction, that no right triangle has all three vertices of one colour.",
+        "Trisect the three sides and name the points in the orders $$A,P,Q,B;\\qquad B,R,S,C;\\qquad C,T,U,A.$$ The six inner points $P,Q,R,S,T,U$ form a regular hexagon: the three corner triangles $AUP,BQR,CST$ are equilateral of side $AB/3$. Its opposite pairs are $(P,S),(Q,T),(R,U)$.",
+        "Every opposite pair must have different colours. Indeed, if one opposite pair were red, then any other red hexagon vertex would make a red right triangle with that diameter by Thales' theorem. Hence the other four hexagon vertices would all be blue. But those four contain another opposite pair and a third vertex, which would make a blue right triangle. This contradiction proves the claim.",
+        "Among $P,R,T$, at least two have the same colour. By cyclically relabelling the large triangle and interchanging the colour names if necessary, assume that $P$ and $R$ are red. Their opposite vertices $S$ and $U$ must then be blue.",
+        "Because the sides were trisected and $BQR$ is equilateral, $$QP=QB=QR.$$ Thus $P,B,R$ lie on the circle with centre $Q$, and $PB$ is a diameter. Therefore $\\angle PRB=90^\\circ$, so $PR\\perp BC$. Central symmetry of the regular hexagon sends $P,R$ to $S,U$, hence $SU\\parallel PR$ and consequently $SU\\perp BC$.",
+        "If $B$ is red, then $BPR$ is a red right triangle, right-angled at $R$. If $B$ is blue, then $BSU$ is a blue right triangle, right-angled at $S$. Either colour gives the forbidden configuration. The assumed colouring cannot exist, so the answer is yes."
+      ],
+      "stepsZh": [
+        "把两个子集分别看作红色与蓝色。反设不存在三个顶点同色的直角三角形。",
+        "把三条边三等分，并按如下顺序命名各点：$$A,P,Q,B;\\qquad B,R,S,C;\\qquad C,T,U,A$$。六个内侧点 $P,Q,R,S,T,U$ 构成正六边形，因为三个角落三角形 $AUP,BQR,CST$ 都是边长为 $AB/3$ 的等边三角形。正六边形的三对对顶点为 $(P,S),(Q,T),(R,U)$。",
+        "每一对对顶点必须异色。否则，若某一对对顶点同为红色，则由泰勒斯定理，任何另一个红色六边形顶点都会与这条直径组成红色直角三角形。因此其余四个顶点只能全为蓝色；但这四点中又含另一对对顶点和第三个顶点，从而形成蓝色直角三角形，仍然矛盾。",
+        "在 $P,R,T$ 三点中至少有两点同色。通过循环重命名大三角形的顶点，并在必要时互换两种颜色，可设 $P,R$ 为红色。它们的对顶点 $S,U$ 便都为蓝色。",
+        "由于各边被三等分且 $BQR$ 为等边三角形，$$QP=QB=QR$$。因此 $P,B,R$ 位于以 $Q$ 为圆心的同一圆上，而且 $PB$ 是直径。由泰勒斯定理，$\\angle PRB=90^\\circ$，即 $PR\\perp BC$。正六边形的中心对称把 $P,R$ 映到 $S,U$，所以 $SU\\parallel PR$，从而 $SU\\perp BC$。",
+        "若 $B$ 为红色，则 $BPR$ 是在 $R$ 处直角的红色直角三角形；若 $B$ 为蓝色，则 $BSU$ 是在 $S$ 处直角的蓝色直角三角形。无论 $B$ 是何种颜色都产生矛盾。因此所假设的染色不存在，答案为肯定。"
+      ]
+    }]
+  },
+  "imo-1983-q5": {
+    "summary": "Can one choose $1983$ distinct positive integers, each at most $10^5$, so that no three chosen numbers are consecutive terms of an arithmetic progression? Justify the answer.",
+    "summaryZh": "能否选出 $1983$ 个互不相同且均不超过 $10^5$ 的正整数，使其中任意三个数都不是某个等差数列的连续三项？说明理由。",
+    "answer": "Yes. Any $1983$ positive integers whose ternary digits are all $0$ or $1$ and use at most $11$ digits will do.",
+    "answerZh": "能。从三进制位只含 $0,1$ 且至多有 $11$ 位的正整数中任取 $1983$ 个即可。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1983/1983_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use ternary numbers with digits only zero and one",
+      "titleZh": "选取三进制数字只含零和一的整数",
+      "topics": [{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Base-three representation","zh":"三进制表示"},{"en":"Carry-free addition","zh":"无进位加法"}],
+      "steps": [
+        "Consider $$S=\\left\\{\\sum_{i=0}^{10}\\varepsilon_i3^i:\\ \\varepsilon_i\\in\\{0,1\\},\\text{ not all }\\varepsilon_i=0\\right\\}.$$ There are $2^{11}-1=2047$ distinct positive integers in $S$.",
+        "Every member satisfies $$n\\le1+3+\\cdots+3^{10}=\\frac{3^{11}-1}{2}=88573<10^5.$$",
+        "Suppose $x,y,z\\in S$ are consecutive terms of an arithmetic progression, so $x+z=2y$. Write their ternary digits as $$x=\\sum a_i3^i,\\qquad y=\\sum b_i3^i,\\qquad z=\\sum c_i3^i,$$ where all $a_i,b_i,c_i$ belong to $\\{0,1\\}$.",
+        "The digits $a_i+c_i$ and $2b_i$ all lie in $\\{0,1,2\\}$, so neither side of $x+z=2y$ involves a carry in base three. Uniqueness of ternary representation gives $$a_i+c_i=2b_i$$ for every $i$. If $b_i=0$, then $a_i=c_i=0$; if $b_i=1$, then $a_i=c_i=1$. Thus $a_i=b_i=c_i$ for all $i$, so $x=y=z$.",
+        "Therefore no three distinct members of $S$ form a three-term arithmetic progression. Since $|S|=2047>1983$, any $1983$ elements of $S$ provide the required choice."
+      ],
+      "stepsZh": [
+        "考虑集合 $$S=\\left\\{\\sum_{i=0}^{10}\\varepsilon_i3^i:\\ \\varepsilon_i\\in\\{0,1\\},\\text{ 且不全为 }0\\right\\}$$。集合 $S$ 中共有 $2^{11}-1=2047$ 个互不相同的正整数。",
+        "每个元素都满足 $$n\\le1+3+\\cdots+3^{10}=\\frac{3^{11}-1}{2}=88573<10^5$$。",
+        "若 $x,y,z\\in S$ 是等差数列的连续三项，则 $x+z=2y$。把它们的三进制表示写成 $$x=\\sum a_i3^i,\\qquad y=\\sum b_i3^i,\\qquad z=\\sum c_i3^i,$$ 其中所有 $a_i,b_i,c_i$ 都属于 $\\{0,1\\}$。",
+        "数位 $a_i+c_i$ 与 $2b_i$ 都在 $\\{0,1,2\\}$ 中，所以等式 $x+z=2y$ 的两边都不会在三进制加法中发生进位。由三进制表示的唯一性，对每个 $i$ 均有 $$a_i+c_i=2b_i$$。若 $b_i=0$，则 $a_i=c_i=0$；若 $b_i=1$，则 $a_i=c_i=1$。所以对所有 $i$ 都有 $a_i=b_i=c_i$，从而 $x=y=z$。",
+        "因此 $S$ 中任意三个互不相同的元素都不构成三项等差数列。由于 $|S|=2047>1983$，从 $S$ 中任取 $1983$ 个元素即可。"
+      ]
+    }]
+  },
+  "imo-1983-q6": {
+    "summary": "For side lengths $a,b,c$ of a triangle, prove $$a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\\ge0,$$ and determine exactly when equality holds.",
+    "summaryZh": "设 $a,b,c$ 是一个三角形的三边长。证明 $$a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\\ge0,$$ 并确定等号成立的充要条件。",
+    "answer": "Equality holds if and only if $a=b=c$, so the triangle is equilateral.",
+    "answerZh": "等号成立当且仅当 $a=b=c$，即三角形为等边三角形。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1983/1983_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Factor after choosing a largest side",
+        "titleZh": "选取最大边后作恒等分解",
+        "topics": [{"en":"Cyclic inequalities","zh":"轮换不等式"},{"en":"Triangle inequalities","zh":"三角形不等式"},{"en":"Factorisation","zh":"恒等分解"}],
+        "steps": [
+          "The expression is unchanged by the cyclic replacement $(a,b,c)\\mapsto(b,c,a)$. Hence choose a largest side and call it $a$. Then $a\\ge b$ and $a\\ge c$.",
+          "Direct expansion verifies the identity $$\\begin{aligned}&a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\\\\&\\quad=a(b+c-a)(b-c)^2+b(a+b-c)(a-b)(a-c).\\end{aligned}\\tag{1}$$",
+          "For a nondegenerate triangle, $b+c-a>0$ and $a+b-c>0$. Also $(a-b)(a-c)\\ge0$ because $a$ is a largest side. Every factor on the right of (1) is therefore nonnegative, proving the inequality.",
+          "If equality holds, the first term in (1) vanishes. Since $a(b+c-a)>0$, this gives $b=c$. The second term then becomes $ab(a-b)^2$, so it can vanish only when $a=b$. Thus $a=b=c$. Conversely, equal sides plainly make the original expression zero."
+        ],
+        "stepsZh": [
+          "原式在轮换替换 $(a,b,c)\\mapsto(b,c,a)$ 下保持不变。因此可把一条最大边记作 $a$，于是 $a\\ge b$ 且 $a\\ge c$。",
+          "直接展开可验证恒等式 $$\\begin{aligned}&a^2b(a-b)+b^2c(b-c)+c^2a(c-a)\\\\&\\quad=a(b+c-a)(b-c)^2+b(a+b-c)(a-b)(a-c).\\end{aligned}\\tag{1}$$",
+          "对非退化三角形，有 $b+c-a>0$、$a+b-c>0$。又因为 $a$ 是最大边，$(a-b)(a-c)\\ge0$。因此式 (1) 右边的两个加项都非负，原不等式成立。",
+          "若等号成立，则式 (1) 的第一项必须为零。由于 $a(b+c-a)>0$，得到 $b=c$。此时第二项化为 $ab(a-b)^2$，只有 $a=b$ 时才能为零。因此 $a=b=c$。反之，三边相等时原式显然为零。"
+        ]
+      },
+      {
+        "title": "Substitute the three positive tangent-length variables",
+        "titleZh": "代入三个正的切线长变量",
+        "topics": [{"en":"Triangle substitution","zh":"三角形代换"},{"en":"Cauchy-Schwarz inequality","zh":"柯西不等式"},{"en":"Equality cases","zh":"等号条件"}],
+        "steps": [
+          "Write $$a=y+z,\\qquad b=z+x,\\qquad c=x+y,$$ where $$x=\\frac{b+c-a}{2},\\quad y=\\frac{c+a-b}{2},\\quad z=\\frac{a+b-c}{2}$$ are positive by the triangle inequalities.",
+          "After substitution and expansion, the left side becomes $$2\\bigl(xy^3+yz^3+zx^3-xyz(x+y+z)\\bigr).$$ Thus it is enough to prove $$xy^3+yz^3+zx^3\\ge xyz(x+y+z).\\tag{2}$$",
+          "Cauchy-Schwarz gives $$\\begin{aligned}(xy^3+yz^3+zx^3)(z+x+y)&\\ge\\left(\\sqrt{(xy^3)z}+\\sqrt{(yz^3)x}+\\sqrt{(zx^3)y}\\right)^2\\\\&=xyz(x+y+z)^2.\\end{aligned}$$ Since $x+y+z>0$, cancelling one factor gives (2).",
+          "Equality in Cauchy-Schwarz requires $$\\frac{xy^3}{z}=\\frac{yz^3}{x}=\\frac{zx^3}{y}.$$ For positive $x,y,z$, these relations give $xy=z^2$, $yz=x^2$, and $zx=y^2$, hence $x=y=z$. Therefore $a=b=c$. The converse is immediate."
+        ],
+        "stepsZh": [
+          "作代换 $$a=y+z,\\qquad b=z+x,\\qquad c=x+y,$$ 其中 $$x=\\frac{b+c-a}{2},\\quad y=\\frac{c+a-b}{2},\\quad z=\\frac{a+b-c}{2}$$ 由三角形不等式均为正数。",
+          "代入并展开后，原式化为 $$2\\bigl(xy^3+yz^3+zx^3-xyz(x+y+z)\\bigr)$$。因此只需证明 $$xy^3+yz^3+zx^3\\ge xyz(x+y+z).\\tag{2}$$",
+          "使用柯西不等式，并把配对写清楚：$$\\sqrt{(xy^3)z}+\\sqrt{(yz^3)x}+\\sqrt{(zx^3)y}=\\sqrt{xyz}(x+y+z)$$。因而 $$ (xy^3+yz^3+zx^3)(z+x+y)\\ge xyz(x+y+z)^2$$。由于 $x+y+z>0$，约去一个因子就得到式 (2)。",
+          "柯西不等式取等要求 $$\\frac{xy^3}{z}=\\frac{yz^3}{x}=\\frac{zx^3}{y}$$。对正数 $x,y,z$，这些关系给出 $xy=z^2$、$yz=x^2$、$zx=y^2$，从而 $x=y=z$。因此 $a=b=c$；反之显然成立。"
+        ]
+      }
+    ]
+  }
+}
