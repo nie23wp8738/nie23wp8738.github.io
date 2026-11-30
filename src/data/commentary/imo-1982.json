@@ -1,0 +1,188 @@
+{
+  "imo-1982-q1": {
+    "summary": "A function $f$ on the positive integers takes nonnegative integer values and satisfies $f(m+n)-f(m)-f(n)\\in\\{0,1\\}$ for all positive integers $m,n$. Given $f(2)=0$, $f(3)>0$, and $f(9999)=3333$, determine $f(1982)$.",
+    "summaryZh": "函数 $f$ 定义在正整数上，取非负整数值，并且对任意正整数 $m,n$ 都满足 $f(m+n)-f(m)-f(n)\\in\\{0,1\\}$。已知 $f(2)=0$、$f(3)>0$、$f(9999)=3333$，求 $f(1982)$。",
+    "answer": "$f(1982)=660$.",
+    "answerZh": "$f(1982)=660$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1982/1982_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Squeeze the value by superadditivity",
+        "titleZh": "利用超可加性夹逼函数值",
+        "topics": [
+          {"en": "Functional inequalities", "zh": "函数不等式"},
+          {"en": "Superadditivity", "zh": "超可加性"},
+          {"en": "Integer bounds", "zh": "整数界"}
+        ],
+        "steps": [
+          "The given difference is never negative, so $f$ is superadditive: $f(a+b)\\ge f(a)+f(b)$. Repeatedly applying this gives $f(ka)\\ge kf(a)$ for positive integers $k,a$.",
+          "Because $f(3)$ is a positive integer, $f(3)\\ge1$. Since $1982=660\\cdot3+2$, $$f(1982)\\ge660f(3)+f(2)\\ge660.$$",
+          "For the opposite direction, use $9999=3\\cdot1982+1351\\cdot3$. Superadditivity gives $$3333=f(9999)\\ge3f(1982)+1351f(3)\\ge3f(1982)+1351.$$",
+          "Thus $3f(1982)\\le1982$, so $f(1982)\\le660$ because it is an integer. Together with the lower bound, $f(1982)=660$."
+        ],
+        "stepsZh": [
+          "题设中的差恒不为负，所以 $f$ 是超可加的：$f(a+b)\\ge f(a)+f(b)$。反复应用可得，对正整数 $k,a$，有 $f(ka)\\ge kf(a)$。",
+          "因为 $f(3)$ 是正整数，所以 $f(3)\\ge1$。又由 $1982=660\\cdot3+2$，$$f(1982)\\ge660f(3)+f(2)\\ge660$$。",
+          "另一方面，利用 $9999=3\\cdot1982+1351\\cdot3$，超可加性给出 $$3333=f(9999)\\ge3f(1982)+1351f(3)\\ge3f(1982)+1351$$。",
+          "因此 $3f(1982)\\le1982$。由于 $f(1982)$ 为整数，故 $f(1982)\\le660$。结合下界即得 $f(1982)=660$。"
+        ]
+      }
+    ]
+  },
+  "imo-1982-q2": {
+    "summary": "Let $A_1A_2A_3$ be a non-isosceles triangle, with $a_i$ the side opposite $A_i$. Let $M_i$ be the midpoint of $a_i$, let the incircle touch $a_i$ at $T_i$, and let $S_i$ be the reflection of $T_i$ in the internal angle bisector at $A_i$. Prove that $M_1S_1$, $M_2S_2$, and $M_3S_3$ are concurrent.",
+    "summaryZh": "设 $A_1A_2A_3$ 是非等腰三角形，$a_i$ 表示顶点 $A_i$ 的对边。令 $M_i$ 为 $a_i$ 的中点，内切圆与 $a_i$ 相切于 $T_i$，并令 $S_i$ 为 $T_i$ 关于 $A_i$ 内角平分线的对称点。证明直线 $M_1S_1,M_2S_2,M_3S_3$ 共点。",
+    "answer": "The three lines are concurrent at the barycentric point $P=(uA+vB+wC)/(u+v+w)$ defined in the proof.",
+    "answerZh": "三条直线共点于证明中构造的重心坐标点 $P=(uA+vB+wC)/(u+v+w)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1982/1982_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Express the reflected contact points in barycentric form",
+        "titleZh": "用重心坐标表示对称切点",
+        "topics": [
+          {"en": "Barycentric coordinates", "zh": "重心坐标"},
+          {"en": "Angle-bisector reflection", "zh": "角平分线对称"},
+          {"en": "Concurrency", "zh": "共点"}
+        ],
+        "steps": [
+          "Write $A=A_1,B=A_2,C=A_3$, $a=BC,b=CA,c=AB$, and $s=(a+b+c)/2$. Put $x=s-a$, $y=s-b$, $z=s-c$; then $a=y+z$, $b=z+x$, and $c=x+y$.",
+          "Equal tangent lengths give $BT_1=y$ and $CT_1=z$. Reflection in the internal bisector at $A$ interchanges the unit directions $(B-A)/c$ and $(C-A)/b$. Hence, in vector form, $$abc\\,S_1=(abc-yb^2-zc^2)A+yb^2B+zc^2C.$$ Since $abc-yb^2-zc^2=x(b-c)^2$, this becomes $$abc\\,S_1=x(b-c)^2A+yb^2B+zc^2C.$$",
+          "Cyclically, $$\\begin{aligned}abc\\,S_2&=xa^2A+y(c-a)^2B+zc^2C,\\\\abc\\,S_3&=xa^2A+yb^2B+z(a-b)^2C.\\end{aligned}$$ Define $$u=x(b-c)^2,\\quad v=y(c-a)^2,\\quad w=z(a-b)^2,\\quad k=4xyz.$$ The triangle is non-isosceles, so $u,v,w>0$.",
+          "The identities $$xa^2-u=yb^2-v=zc^2-w=k$$ transform the three formulas into $$\\begin{aligned}abc\\,S_1&=uA+(v+k)B+(w+k)C,\\\\abc\\,S_2&=(u+k)A+vB+(w+k)C,\\\\abc\\,S_3&=(u+k)A+(v+k)B+wC.\\end{aligned}$$ They also give $abc=u+v+w+2k$.",
+          "Let $D=u+v+w$ and $$P=\\frac{uA+vB+wC}{D}.$$ With $M_1=(B+C)/2$ and cyclically, every formula above becomes $$S_i=\\frac{D}{D+2k}P+\\frac{2k}{D+2k}M_i.$$ Therefore $P,M_i,S_i$ are collinear for each $i$. Hence all three lines $M_iS_i$ pass through $P$."
+        ],
+        "stepsZh": [
+          "记 $A=A_1,B=A_2,C=A_3$，$a=BC,b=CA,c=AB$，并令 $s=(a+b+c)/2$。设 $x=s-a$、$y=s-b$、$z=s-c$，则 $a=y+z$、$b=z+x$、$c=x+y$。",
+          "由同一点引圆的两条切线等长，$BT_1=y$、$CT_1=z$。关于 $A$ 的内角平分线对称会交换单位方向 $(B-A)/c$ 与 $(C-A)/b$。因此向量形式为 $$abc\\,S_1=(abc-yb^2-zc^2)A+yb^2B+zc^2C$$。又因 $abc-yb^2-zc^2=x(b-c)^2$，可写成 $$abc\\,S_1=x(b-c)^2A+yb^2B+zc^2C$$。",
+          "循环置换得到 $$\\begin{aligned}abc\\,S_2&=xa^2A+y(c-a)^2B+zc^2C,\\\\abc\\,S_3&=xa^2A+yb^2B+z(a-b)^2C.\\end{aligned}$$ 定义 $$u=x(b-c)^2,\\quad v=y(c-a)^2,\\quad w=z(a-b)^2,\\quad k=4xyz.$$ 因三角形非等腰，三个边长两两不同，故 $u,v,w>0$。",
+          "恒等式 $$xa^2-u=yb^2-v=zc^2-w=k$$ 把上述三式化为 $$\\begin{aligned}abc\\,S_1&=uA+(v+k)B+(w+k)C,\\\\abc\\,S_2&=(u+k)A+vB+(w+k)C,\\\\abc\\,S_3&=(u+k)A+(v+k)B+wC.\\end{aligned}$$ 同时还有 $abc=u+v+w+2k$。",
+          "令 $D=u+v+w$ 以及 $$P=\\frac{uA+vB+wC}{D}$$。注意 $M_1=(B+C)/2$，其余两个中点循环类似。于是上面每个式子都可改写为 $$S_i=\\frac{D}{D+2k}P+\\frac{2k}{D+2k}M_i$$。因此对每个 $i$，点 $P,M_i,S_i$ 共线，三条直线 $M_iS_i$ 都经过 $P$。"
+        ]
+      }
+    ]
+  },
+  "imo-1982-q3": {
+    "summary": "Let $(x_n)_{n\\ge0}$ be a nonincreasing sequence of positive real numbers with $x_0=1$. (a) Prove that some $n\\ge1$ satisfies $$\\sum_{i=0}^{n-1}\\frac{x_i^2}{x_{i+1}}\\ge3.999.$$ (b) Construct such a sequence for which every indicated partial sum is less than $4$.",
+    "summaryZh": "设 $(x_n)_{n\\ge0}$ 是正实数组成的非增无穷数列，且 $x_0=1$。(a) 证明存在 $n\\ge1$，使 $$\\sum_{i=0}^{n-1}\\frac{x_i^2}{x_{i+1}}\\ge3.999$$；(b) 构造一个满足条件的数列，使任意上述部分和都小于 $4$。",
+    "answer": "Part (a) always holds. For part (b), one may take $x_n=2^{-n}$; then the partial sum is $4(1-2^{-n})<4$.",
+    "answerZh": "(a) 对任意这类数列均成立；(b) 可取 $x_n=2^{-n}$，此时部分和为 $4(1-2^{-n})<4$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1982/1982_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Telescope a sharp one-step inequality",
+        "titleZh": "累加一个精确的单步不等式",
+        "topics": [
+          {"en": "Telescoping sums", "zh": "裂项求和"},
+          {"en": "Inequalities", "zh": "不等式"},
+          {"en": "Geometric sequences", "zh": "等比数列"}
+        ],
+        "steps": [
+          "For positive $a,b$, $$\\frac{a^2}{b}-4(a-b)=\\frac{(a-2b)^2}{b}\\ge0.$$ Applying this to $a=x_i$, $b=x_{i+1}$ and summing gives $$S_n:=\\sum_{i=0}^{n-1}\\frac{x_i^2}{x_{i+1}}\\ge4\\sum_{i=0}^{n-1}(x_i-x_{i+1})=4(1-x_n).$$",
+          "If some $x_n\\le1/4000$, the last inequality immediately yields $S_n\\ge4(1-1/4000)=3.999$.",
+          "Otherwise $x_i>1/4000$ for every $i$. Since the sequence is nonincreasing, $x_i^2/x_{i+1}\\ge x_i>1/4000$. Therefore $$S_{15996}>\\frac{15996}{4000}=3.999.$$ This proves part (a) in the remaining case.",
+          "For part (b), take $x_n=2^{-n}$. It is positive, nonincreasing, and starts at $1$. Moreover, $$S_n=\\sum_{i=0}^{n-1}\\frac{2^{-2i}}{2^{-(i+1)}}=\\sum_{i=0}^{n-1}2^{1-i}=4(1-2^{-n})<4.$$"
+        ],
+        "stepsZh": [
+          "对正数 $a,b$，有 $$\\frac{a^2}{b}-4(a-b)=\\frac{(a-2b)^2}{b}\\ge0$$。令 $a=x_i,b=x_{i+1}$ 并求和，得到 $$S_n:=\\sum_{i=0}^{n-1}\\frac{x_i^2}{x_{i+1}}\\ge4\\sum_{i=0}^{n-1}(x_i-x_{i+1})=4(1-x_n)$$。",
+          "若某个 $x_n\\le1/4000$，则立刻有 $S_n\\ge4(1-1/4000)=3.999$。",
+          "否则对每个 $i$ 都有 $x_i>1/4000$。由于数列非增，$x_i^2/x_{i+1}\\ge x_i>1/4000$。所以 $$S_{15996}>\\frac{15996}{4000}=3.999$$，这就完成了另一种情形。",
+          "对 (b)，取 $x_n=2^{-n}$。该数列为正、非增且从 $1$ 开始，并且 $$S_n=\\sum_{i=0}^{n-1}\\frac{2^{-2i}}{2^{-(i+1)}}=\\sum_{i=0}^{n-1}2^{1-i}=4(1-2^{-n})<4$$。"
+        ]
+      }
+    ]
+  },
+  "imo-1982-q4": {
+    "summary": "Let $F(x,y)=x^3-3xy^2+y^3$. Prove that if $F(x,y)=n$ has one integer solution for a positive integer $n$, then it has at least three integer solutions. Also prove that $F(x,y)=2891$ has no integer solutions.",
+    "summaryZh": "令 $F(x,y)=x^3-3xy^2+y^3$。证明：若正整数 $n$ 使方程 $F(x,y)=n$ 有一组整数解，则它至少有三组整数解；并证明方程 $F(x,y)=2891$ 没有整数解。",
+    "answer": "Every positive represented value has an orbit of three distinct solutions under $(x,y)\\mapsto(-y,x-y)$. The value $2891=7^2\\cdot59$ is not represented.",
+    "answerZh": "变换 $(x,y)\\mapsto(-y,x-y)$ 会使每个正的可表示数产生三组不同的整数解；$2891=7^2\\cdot59$ 不能被该三次型表示。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1982/1982_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Use a three-cycle and a descent modulo 7",
+        "titleZh": "利用三周期变换与模 7 递降",
+        "topics": [
+          {"en": "Invariant transformations", "zh": "不变量变换"},
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Infinite descent", "zh": "无限递降"}
+        ],
+        "steps": [
+          "Direct expansion shows $$F(-y,x-y)=F(x,y).$$ Thus $T(x,y)=(-y,x-y)$ preserves the equation. Moreover, $$T^2(x,y)=(y-x,-x),\\qquad T^3(x,y)=(x,y).$$ Hence one solution produces the three solutions $(x,y)$, $(-y,x-y)$, and $(y-x,-x)$.",
+          "These three pairs are distinct when $n>0$. Indeed, any equality among two points of this three-cycle forces $T(x,y)=(x,y)$, whence $x=-y$ and $y=x-y$. Thus $x=y=0$, which would give $n=0$.",
+          "We next prove that $7\\mid F(x,y)$ forces $7\\mid x$ and $7\\mid y$. If $7\\nmid y$, set $t\\equiv xy^{-1}\\pmod7$. Dividing by $y^3$ gives $$t^3-3t+1\\equiv0\\pmod7.$$ For $t=0,1,\\ldots,6$, the residues are respectively $1,6,3,5,4,6,3$, so this is impossible. Hence $7\\mid y$, and then $x^3\\equiv0\\pmod7$ gives $7\\mid x$.",
+          "Suppose $F(x,y)=2891=7^2\\cdot59$. Since the right-hand side is divisible by $7$, write $x=7a,y=7b$. Homogeneity gives $$2891=F(7a,7b)=7^3F(a,b),$$ contradicting the fact that $2891$ is not divisible by $7^3$. Therefore no integer solution exists."
+        ],
+        "stepsZh": [
+          "直接展开可得 $$F(-y,x-y)=F(x,y)$$。因此变换 $T(x,y)=(-y,x-y)$ 保持方程不变；并且 $$T^2(x,y)=(y-x,-x),\\qquad T^3(x,y)=(x,y)$$。所以一组解会产生三组解 $(x,y)$、$(-y,x-y)$、$(y-x,-x)$。",
+          "当 $n>0$ 时这三组解两两不同。事实上，三周期中的任意两点相等都会推出 $T(x,y)=(x,y)$，于是 $x=-y$ 且 $y=x-y$，只能有 $x=y=0$；但这会给出 $n=0$，矛盾。",
+          "再证明 $7\\mid F(x,y)$ 必推出 $7\\mid x$ 且 $7\\mid y$。若 $7\\nmid y$，令 $t\\equiv xy^{-1}\\pmod7$。除以 $y^3$ 后得到 $$t^3-3t+1\\equiv0\\pmod7$$。当 $t=0,1,\\ldots,6$ 时，其余数依次为 $1,6,3,5,4,6,3$，没有零，矛盾。因此 $7\\mid y$，再由 $x^3\\equiv0\\pmod7$ 得 $7\\mid x$。",
+          "若 $F(x,y)=2891=7^2\\cdot59$，则右端被 $7$ 整除，所以可写 $x=7a,y=7b$。由三次齐次性，$$2891=F(7a,7b)=7^3F(a,b)$$，这要求 $7^3\\mid2891$，与 $2891=7^2\\cdot59$ 矛盾。因此不存在整数解。"
+        ]
+      }
+    ]
+  },
+  "imo-1982-q5": {
+    "summary": "In a regular hexagon $ABCDEF$, interior points $M\\in AC$ and $N\\in CE$ satisfy $$\\frac{AM}{AC}=\\frac{CN}{CE}=r.$$ Determine $r$ if $B,M,N$ are collinear.",
+    "summaryZh": "在正六边形 $ABCDEF$ 中，内点 $M\\in AC$、$N\\in CE$ 满足 $$\\frac{AM}{AC}=\\frac{CN}{CE}=r$$。若 $B,M,N$ 共线，求 $r$。",
+    "answer": "$\\displaystyle r=\\frac1{\\sqrt3}$.",
+    "answerZh": "$\\displaystyle r=\\frac1{\\sqrt3}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1982/1982_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Place the hexagon on the unit circle",
+        "titleZh": "把正六边形置于单位圆上",
+        "topics": [
+          {"en": "Coordinate geometry", "zh": "坐标几何"},
+          {"en": "Section formula", "zh": "定比分点公式"},
+          {"en": "Collinearity determinant", "zh": "共线行列式"}
+        ],
+        "steps": [
+          "Scale and rotate the regular hexagon so that $$A=(1,0),\\quad B=\\left(\\frac12,\\frac{\\sqrt3}{2}\\right),\\quad C=\\left(-\\frac12,\\frac{\\sqrt3}{2}\\right),\\quad E=\\left(-\\frac12,-\\frac{\\sqrt3}{2}\\right).$$ Put $h=\\sqrt3/2$.",
+          "Since $M,N$ are interior division points, $0<r<1$. The section formula gives $$M=(1-r)A+rC=\\left(1-\\frac{3r}{2},hr\\right),$$ $$N=(1-r)C+rE=\\left(-\\frac12,h(1-2r)\\right).$$",
+          "Therefore $$\\overrightarrow{BM}=\\left(\\frac12-\\frac{3r}{2},h(r-1)\\right),\\qquad \\overrightarrow{BN}=(-1,-2hr).$$ Collinearity is equivalent to the determinant of these vectors being zero.",
+          "That determinant is $$\\left(\\frac12-\\frac{3r}{2}\\right)(-2hr)-h(r-1)(-1)=h(3r^2-1).$$ Thus $3r^2=1$. The condition $0<r<1$ selects $r=1/\\sqrt3$, and this value indeed makes the determinant vanish."
+        ],
+        "stepsZh": [
+          "对正六边形作相似变换，使 $$A=(1,0),\\quad B=\\left(\\frac12,\\frac{\\sqrt3}{2}\\right),\\quad C=\\left(-\\frac12,\\frac{\\sqrt3}{2}\\right),\\quad E=\\left(-\\frac12,-\\frac{\\sqrt3}{2}\\right)$$。记 $h=\\sqrt3/2$。",
+          "因为 $M,N$ 都是线段内部的分点，所以 $0<r<1$。由定比分点公式，$$M=(1-r)A+rC=\\left(1-\\frac{3r}{2},hr\\right),$$ $$N=(1-r)C+rE=\\left(-\\frac12,h(1-2r)\\right)$$。",
+          "于是 $$\\overrightarrow{BM}=\\left(\\frac12-\\frac{3r}{2},h(r-1)\\right),\\qquad \\overrightarrow{BN}=(-1,-2hr)$$。三点共线当且仅当这两个向量的行列式为零。",
+          "该行列式为 $$\\left(\\frac12-\\frac{3r}{2}\\right)(-2hr)-h(r-1)(-1)=h(3r^2-1)$$。所以 $3r^2=1$。结合 $0<r<1$，得到 $r=1/\\sqrt3$；代回也确实使行列式为零。"
+        ]
+      }
+    ]
+  },
+  "imo-1982-q6": {
+    "summary": "Inside a square $S$ of side $100$, a non-self-intersecting polygonal path $L$ with distinct endpoints comes within distance $1/2$ of every boundary point of $S$. Prove that two points $X,Y\\in L$ are at distance at most $1$, while the portion of $L$ between them has length at least $198$.",
+    "summaryZh": "在边长为 $100$ 的正方形 $S$ 内，有一条端点不同且不自交的折线路径 $L$。正方形边界上的每一点到 $L$ 的距离都不超过 $1/2$。证明存在 $X,Y\\in L$，使 $XY\\le1$，但路径 $L$ 在 $X,Y$ 之间的那一段长度至少为 $198$。",
+    "answer": "Such points $X,Y$ must exist; the proof finds two visits to the same radius-$1/2$ boundary disk separated by a visit to the opposite disk.",
+    "answerZh": "这样的点 $X,Y$ 必然存在；证明找到路径对同一个边界半径 $1/2$ 圆盘的两次访问，而两次访问之间经过其对面圆盘。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1982/1982_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Use connectedness to force alternating visits",
+        "titleZh": "利用连通性迫使路径交替访问对边",
+        "topics": [
+          {"en": "Connectedness", "zh": "连通性"},
+          {"en": "Compactness", "zh": "紧致性"},
+          {"en": "Arc length", "zh": "弧长"}
+        ],
+        "steps": [
+          "Let $O$ be the square's centre and, for a boundary point $P$, let $P^*=2O-P$ be the opposite boundary point. Then $|P-P^*|\\ge100$. Let $D(P)$ be the closed disk of radius $1/2$ centered at $P$; the two disks $D(P)$ and $D(P^*)$ are disjoint.",
+          "Parametrize $L$ in its path order by arclength, $\\gamma:[0,\\ell]\\to S$. Let $E$ consist of boundary points $P$ for which the path visits $D(P)$ no later than it visits $D(P^*)$. Let $F$ consist of those $P$ for which it visits $D(P^*)$ no later than $D(P)$. Since both disks are visited by hypothesis, $E\\cup F=\\partial S$.",
+          "The sets $E$ and $F$ are closed. For example, if $P_j\\in E$ tends to $P$, choose witnessing parameters $s_j\\le t_j$. Compactness of $[0,\\ell]^2$ provides a convergent subsequence, and continuity preserves the two disk-membership inequalities. The same holds for $F$.",
+          "The map $P\\mapsto P^*$ interchanges $E$ and $F$, so both are nonempty. Since the square boundary is connected and is covered by these two nonempty closed sets, they intersect. Choose $P\\in E\\cap F$ and put $Q=P^*$.",
+          "The two opposite visit orders imply that, after possibly interchanging $P,Q$, there are points $X,Z,Y$ appearing in this order along $L$ with $X,Y\\in D(P)$ and $Z\\in D(Q)$. Hence $$|X-Y|\\le1.$$ Also $$|X-Z|\\ge|P-Q|-|P-X|-|Q-Z|\\ge99,$$ and similarly $|Z-Y|\\ge99$.",
+          "The portion of $L$ from $X$ to $Y$ passes through $Z$, so its length is at least $|X-Z|+|Z-Y|\\ge198$, as required."
+        ],
+        "stepsZh": [
+          "设 $O$ 为正方形中心。对边界点 $P$，令 $P^*=2O-P$ 为其中心对称点，则 $|P-P^*|\\ge100$。记 $D(P)$ 为以 $P$ 为中心、半径 $1/2$ 的闭圆盘；$D(P)$ 与 $D(P^*)$ 互不相交。",
+          "按路径顺序用弧长参数化 $L$：$\\gamma:[0,\\ell]\\to S$。令 $E$ 为所有满足“路径先访问 $D(P)$、后访问 $D(P^*)$”的边界点 $P$；令 $F$ 为所有满足相反访问顺序的 $P$。由题设，路径对每个 $P$ 都会访问这两个圆盘，因此 $E\\cup F=\\partial S$。",
+          "$E,F$ 都是闭集。例如若 $P_j\\in E$ 且 $P_j\\to P$，取相应参数 $s_j\\le t_j$。由 $[0,\\ell]^2$ 的紧致性，可取收敛子列；再由连续性，极限参数仍满足两个圆盘的距离条件，所以 $P\\in E$。对 $F$ 同理。",
+          "映射 $P\\mapsto P^*$ 会交换 $E$ 与 $F$，所以二者均非空。正方形边界是连通的，而它被两个非空闭集覆盖，故 $E\\cap F\\ne\\varnothing$。取 $P\\in E\\cap F$，并记 $Q=P^*$。",
+          "两种相反的访问顺序保证：必要时交换 $P,Q$ 后，路径上依次出现点 $X,Z,Y$，其中 $X,Y\\in D(P)$、$Z\\in D(Q)$。因此 $$|X-Y|\\le1$$。同时 $$|X-Z|\\ge|P-Q|-|P-X|-|Q-Z|\\ge99$$，同理 $|Z-Y|\\ge99$。",
+          "从 $X$ 到 $Y$ 的路径段经过 $Z$，所以其长度至少为 $|X-Z|+|Z-Y|\\ge198$，证毕。"
+        ]
+      }
+    ]
+  }
+}
