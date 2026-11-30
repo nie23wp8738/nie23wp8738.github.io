@@ -1,0 +1,331 @@
+{
+  "step-2017-p2-q1": {
+    "summary": "Let $I_n=\\int_0^1x^n\\arctan x\\,dx$ for $n=0,1,2,\\ldots$. (i) Prove $(n+1)I_n=\\pi/4-\\int_0^1x^{n+1}/(1+x^2)\\,dx$ and evaluate $I_0$. (ii) Find $(n+3)I_{n+2}+(n+1)I_n$ and hence $I_4$. (iii) Prove by induction that $(4n+1)I_{4n}=A-\\tfrac12\\sum_{r=1}^{2n}(-1)^r/r$, determining $A$.",
+    "summaryZh": "令 $I_n=\\int_0^1x^n\\arctan x\\,dx$。(i) 证明 $(n+1)I_n=\\pi/4-\\int_0^1x^{n+1}/(1+x^2)\\,dx$ 并求 $I_0$。(ii) 求 $(n+3)I_{n+2}+(n+1)I_n$，进而求 $I_4$。(iii) 用归纳法证明 $(4n+1)I_{4n}=A-\\tfrac12\\sum_{r=1}^{2n}(-1)^r/r$，并确定 $A$。",
+    "answer": "$I_0=\\pi/4-\\tfrac12\\ln2$, $(n+3)I_{n+2}+(n+1)I_n=\\pi/2-1/(n+2)$, $I_4=\\pi/20-\\ln2/10+1/20$, and $A=\\pi/4-\\tfrac12\\ln2$.",
+    "answerZh": "$I_0=\\pi/4-\\tfrac12\\ln2$，$(n+3)I_{n+2}+(n+1)I_n=\\pi/2-1/(n+2)$，$I_4=\\pi/20-\\ln2/10+1/20$，且 $A=\\pi/4-\\tfrac12\\ln2$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q1",
+    "methods": [{
+      "title": "Integration by parts and recurrence", "titleZh": "分部积分与递推",
+      "topics": [{"en":"Integration by parts","zh":"分部积分"},{"en":"Recurrence relations","zh":"递推关系"},{"en":"Mathematical induction","zh":"数学归纳法"}],
+      "steps": [
+        "Integrating by parts with $u=\\arctan x$ and $dv=x^n dx$ gives the required identity. At $n=0$, $I_0=\\pi/4-\\tfrac12\\ln(1+x^2)|_0^1=\\pi/4-\\tfrac12\\ln2$.",
+        "Add the identities for $I_{n+2}$ and $I_n$. The remaining integrals combine to $\\int_0^1x^{n+1}dx=1/(n+2)$, giving $(n+3)I_{n+2}+(n+1)I_n=\\pi/2-1/(n+2)$.",
+        "At $n=0,2$, the recurrence gives $3I_2+I_0=\\pi/2-1/2$ and $5I_4+3I_2=\\pi/2-1/4$. Hence $5I_4=I_0+1/4$, which gives the stated $I_4$.",
+        "Use the recurrence successively at indices $4k$ and $4k+2$ to eliminate $I_{4k+2}$: $(4k+5)I_{4k+4}=(4k+1)I_{4k}+\\tfrac12(1/(2k+1)-1/(2k+2))$.",
+        "The case $n=1$ gives $A=\\pi/4-\\tfrac12\\ln2$. The last recurrence adds exactly the next two terms of the alternating sum, completing the induction."
+      ],
+      "stepsZh": [
+        "取 $u=\\arctan x$、$dv=x^n dx$ 作分部积分，即得题设恒等式。令 $n=0$，有 $I_0=\\pi/4-\\tfrac12\\ln(1+x^2)|_0^1=\\pi/4-\\tfrac12\\ln2$。",
+        "把 $I_{n+2}$ 与 $I_n$ 的两个恒等式相加，余下积分合并为 $\\int_0^1x^{n+1}dx=1/(n+2)$，故得到所需递推式。",
+        "分别令 $n=0,2$，得 $3I_2+I_0=\\pi/2-1/2$、$5I_4+3I_2=\\pi/2-1/4$。于是 $5I_4=I_0+1/4$，代入即可。",
+        "在递推式中依次取指标 $4k$ 与 $4k+2$，消去 $I_{4k+2}$，得到 $(4k+5)I_{4k+4}=(4k+1)I_{4k}+\\tfrac12(1/(2k+1)-1/(2k+2))$。",
+        "$n=1$ 时得到 $A=\\pi/4-\\tfrac12\\ln2$。最后的递推增量恰是交错和中新增加的两项，归纳完成。"
+      ]
+    }]
+  },
+  "step-2017-p2-q5": {
+    "summary": "The parabola $C$ has $x=at^2,y=2at$ with $a>0$. The normal at $P$ (parameter $p\\ne0$) meets $C$ again at $N$ (parameter $n$). Prove $n=-(p+2/p)$, prove $|PN|^2=16a^2(p^2+1)^3/p^4$ and minimize it. A circle with diameter $PN$ meets $C$ again at $Q$ (parameter $q$); prove $2=p^2-q^2+2q/p$ and interpret the minimum geometrically.",
+    "summaryZh": "抛物线 $C$ 为 $x=at^2,y=2at$（$a>0$）。参数为 $p\\ne0$ 的点 $P$ 处法线再次交 $C$ 于参数为 $n$ 的点 $N$。证明 $n=-(p+2/p)$，证明 $|PN|^2=16a^2(p^2+1)^3/p^4$ 并求最小值。以 $PN$ 为直径的圆再次交 $C$ 于参数为 $q$ 的点 $Q$；证明 $2=p^2-q^2+2q/p$，并解释最小情形。",
+    "answer": "$n=-(p+2/p)$. The minimum is $|PN|^2=108a^2$ at $p^2=2$; then $q=0$, so $Q$ is the origin.",
+    "answerZh": "$n=-(p+2/p)$。当 $p^2=2$ 时取得最小值 $|PN|^2=108a^2$；此时 $q=0$，故 $Q$ 为原点。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q5",
+    "methods": [{
+      "title": "Parametric gradients and Thales' theorem", "titleZh": "参数斜率与泰勒斯定理",
+      "topics": [{"en":"Parametric curves","zh":"参数曲线"},{"en":"Optimisation","zh":"最优化"},{"en":"Circle geometry","zh":"圆几何"}],
+      "steps": [
+        "Since $dy/dx=1/t$, the normal at $p$ is $y-2ap=-p(x-ap^2)$. Substitution of $(an^2,2an)$ and removal of the known root $n=p$ gives $p(n+p)=-2$, hence $n=-(p+2/p)$.",
+        "For parameters $p,n$, $|PN|^2=a^2(p-n)^2((p+n)^2+4)$. Here $p+n=-2/p$ and $p-n=2(p^2+1)/p$, giving the stated formula.",
+        "Put $u=p^2>0$. The logarithmic derivative of $(u+1)^3/u^2$ is $3/(u+1)-2/u$, so the minimum occurs at $u=2$ and equals $108a^2$.",
+        "A chord joining parameters $r,s$ has gradient $2/(r+s)$. Thales' theorem gives $QP\\perp QN$, so $[2/(q+p)][2/(q+n)]=-1$. Substituting $n$ simplifies this to $2=p^2-q^2+2q/p$.",
+        "At $p^2=2$, the third intersection has $q=0$, so $Q=(0,0)$. Conversely $q=0$ forces $p^2=2$."
+      ],
+      "stepsZh": [
+        "因 $dy/dx=1/t$，参数为 $p$ 处法线为 $y-2ap=-p(x-ap^2)$。代入 $(an^2,2an)$ 并除去已知根 $n=p$，得 $p(n+p)=-2$，即 $n=-(p+2/p)$。",
+        "参数为 $p,n$ 的两点满足 $|PN|^2=a^2(p-n)^2((p+n)^2+4)$。这里 $p+n=-2/p$、$p-n=2(p^2+1)/p$，代入得题设公式。",
+        "令 $u=p^2>0$。$(u+1)^3/u^2$ 的对数导数为 $3/(u+1)-2/u$，故在 $u=2$ 处取最小值 $108a^2$。",
+        "参数为 $r,s$ 的两点连线斜率为 $2/(r+s)$。由泰勒斯定理 $QP\\perp QN$，所以 $[2/(q+p)][2/(q+n)]=-1$。代入 $n$ 后化为 $2=p^2-q^2+2q/p$。",
+        "当 $p^2=2$ 时，第三交点参数为 $q=0$，故 $Q=(0,0)$；反之 $q=0$ 也推出 $p^2=2$。"
+      ]
+    }]
+  },
+  "step-2017-p2-q6": {
+    "summary": "For $S_n=\\sum_{r=1}^n1/\\sqrt r$, prove $S_n\\le2\\sqrt n-1$. Prove $(4k+1)\\sqrt{k+1}>(4k+3)\\sqrt k$ for $k\\ge0$, then determine the smallest $C$ such that $S_n\\ge2\\sqrt n+1/(2\\sqrt n)-C$ for all positive integers $n$.",
+    "summaryZh": "设 $S_n=\\sum_{r=1}^n1/\\sqrt r$。证明 $S_n\\le2\\sqrt n-1$；证明 $(4k+1)\\sqrt{k+1}>(4k+3)\\sqrt k$；再求使所有正整数 $n$ 均满足 $S_n\\ge2\\sqrt n+1/(2\\sqrt n)-C$ 的最小常数 $C$。",
+    "answer": "The sharp constant is $C=3/2$.",
+    "answerZh": "最小常数为 $C=3/2$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q6",
+    "methods": [{
+      "title": "Matched induction bounds", "titleZh": "配对构造的归纳上下界",
+      "topics": [{"en":"Series estimates","zh":"级数估计"},{"en":"Mathematical induction","zh":"数学归纳法"},{"en":"Inequalities","zh":"不等式"}],
+      "steps": [
+        "The upper bound holds at $n=1$. If it holds at $k$, then $S_{k+1}\\le2\\sqrt k-1+1/\\sqrt{k+1}\\le2\\sqrt{k+1}-1$, because $1/\\sqrt{k+1}\\le2/(\\sqrt{k+1}+\\sqrt k)$.",
+        "Both sides of the auxiliary inequality are non-negative. Squaring and subtracting gives $(4k+1)^2(k+1)-(4k+3)^2k=1>0$.",
+        "At $n=1$, the desired lower bound requires $1\\ge5/2-C$, so $C\\ge3/2$.",
+        "For $C=3/2$, the base case is equality. Assuming the lower bound at $k$, add $1/\\sqrt{k+1}$ and compare with the target at $k+1$.",
+        "After rationalising, the induction step is exactly $(4k+1)\\sqrt{k+1}\\ge(4k+3)\\sqrt k$, already proved. Hence $C=3/2$ works and is minimal."
+      ],
+      "stepsZh": [
+        "上界在 $n=1$ 时成立。若在 $k$ 时成立，则 $S_{k+1}\\le2\\sqrt k-1+1/\\sqrt{k+1}\\le2\\sqrt{k+1}-1$，因为 $1/\\sqrt{k+1}\\le2/(\\sqrt{k+1}+\\sqrt k)$。",
+        "辅助不等式两边非负。平方作差得 $(4k+1)^2(k+1)-(4k+3)^2k=1>0$。",
+        "在 $n=1$ 时，下界要求 $1\\ge5/2-C$，所以 $C\\ge3/2$。",
+        "取 $C=3/2$，基例为等号。假设在 $k$ 时成立，加上 $1/\\sqrt{k+1}$ 并与 $k+1$ 时目标比较。",
+        "有理化后，归纳步恰化为 $(4k+1)\\sqrt{k+1}\\ge(4k+3)\\sqrt k$，这已证明。因此 $C=3/2$ 可行且最小。"
+      ]
+    }]
+  },
+  "step-2017-p2-q7": {
+    "summary": "For $x>0$, define $f(x)=x^x$ and $g(x)=x^{f(x)}$. Order $x,g,f$ on $0<x<1$ and $x>1$; find the stationary point of $f$ and the limits of $f,g$ at $0^+$. Prove $x^{-1}+\\ln x\\ge1$, use it to prove $g'(x)>0$, and sketch the three graphs.",
+    "summaryZh": "对 $x>0$ 定义 $f(x)=x^x$、$g(x)=x^{f(x)}$。分别在 $0<x<1$ 与 $x>1$ 时比较 $x,g,f$；求 $f$ 的驻点及 $f,g$ 在 $0^+$ 的极限。证明 $x^{-1}+\\ln x\\ge1$，用它证明 $g'(x)>0$，并画出三条曲线。",
+    "answer": "For $0<x<1$, $x<g<f<1$; for $x>1$, $1<x<f<g$. The minimum of $f$ is $e^{-1/e}$ at $x=e^{-1}$. As $x\\to0^+$, $f\\to1$ and $g\\to0$. The function $g$ is strictly increasing.",
+    "answerZh": "当 $0<x<1$ 时，$x<g<f<1$；当 $x>1$ 时，$1<x<f<g$。$f$ 在 $x=e^{-1}$ 处取最小值 $e^{-1/e}$。当 $x\\to0^+$ 时，$f\\to1$、$g\\to0$，且 $g$ 严格递增。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q7",
+    "methods": [{
+      "title": "Logarithmic comparison and differentiation", "titleZh": "取对数比较与求导",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Differentiation","zh":"微分"},{"en":"Limits and graphs","zh":"极限与图像"}],
+      "steps": [
+        "For $0<x<1$, $0>x\\ln x>\\ln x$, so $1>f>x$. Multiplying $x<f<1$ by negative $\\ln x$ and exponentiating gives $x<g<f$. For $x>1$, the order is $x<f<g$.",
+        "Since $f=e^{x\\ln x}$, $f'=f(\\ln x+1)$. Thus $f$ has its unique minimum $e^{-1/e}$ at $x=e^{-1}$.",
+        "As $x\\to0^+$, $x\\ln x\\to0$, so $f\\to1$. Also $\\ln g=f\\ln x\\to-\\infty$, so $g\\to0$.",
+        "For $h=x^{-1}+\\ln x$, $h'=(x-1)/x^2$, so its global minimum is $h(1)=1$.",
+        "Logarithmic differentiation gives $g'/g=f[(\\ln x)^2+\\ln x+1/x]$. The bracket is at least $(\\ln x)^2+1>0$, hence $g'>0$.",
+        "The graph has $f\\to1$ at the left boundary, dipping to its minimum, while $g$ rises from $0$. All three meet at $(1,1)$, with the orderings already proved on either side."
+      ],
+      "stepsZh": [
+        "当 $0<x<1$ 时，$0>x\\ln x>\\ln x$，故 $1>f>x$。再把 $x<f<1$ 乘以负数 $\\ln x$ 并取指数，得 $x<g<f$。当 $x>1$ 时，次序为 $x<f<g$。",
+        "由 $f=e^{x\\ln x}$，得 $f'=f(\\ln x+1)$，故 $f$ 在 $x=e^{-1}$ 处唯一取最小值 $e^{-1/e}$。",
+        "当 $x\\to0^+$ 时，$x\\ln x\\to0$，故 $f\\to1$；又 $\\ln g=f\\ln x\\to-\\infty$，故 $g\\to0$。",
+        "令 $h=x^{-1}+\\ln x$，则 $h'=(x-1)/x^2$，所以全局最小值为 $h(1)=1$。",
+        "对数求导得 $g'/g=f[(\\ln x)^2+\\ln x+1/x]$。方括号不小于 $(\\ln x)^2+1>0$，故 $g'>0$。",
+        "图像中 $f$ 在左端趋于 $1$ 后下降至最小值，$g$ 从 $0$ 严格上升。三条曲线在 $(1,1)$ 相交，两侧的相对位置如前所证。"
+      ]
+    }]
+  },
+  "step-2017-p2-q8": {
+    "summary": "In a non-right-angled triangle $ABC$, the vertices have position vectors $\\mathbf a,\\mathbf b,\\mathbf c$. Non-zero vectors $\\mathbf u,\\mathbf v$ are perpendicular to $BC,CA$. Write the altitude through $A$. If the altitudes through $A,B$ meet at $P$, find $\\mathbf p$ in terms of $\\mathbf a,\\mathbf b,\\mathbf c,\\mathbf u$ and prove $CP\\perp AB$.",
+    "summaryZh": "在非直角三角形 $ABC$ 中，顶点位置向量为 $\\mathbf a,\\mathbf b,\\mathbf c$；非零向量 $\\mathbf u,\\mathbf v$ 分别垂直于 $BC,CA$。写出过 $A$ 的高。若过 $A,B$ 的高交于 $P$，用 $\\mathbf a,\\mathbf b,\\mathbf c,\\mathbf u$ 表示 $\\mathbf p$，并证明 $CP\\perp AB$。",
+    "answer": "The altitude through $A$ is $\\mathbf r=\\mathbf a+\\lambda\\mathbf u$, and $\\mathbf p=\\mathbf a-\\frac{(\\mathbf a-\\mathbf b)\\cdot(\\mathbf a-\\mathbf c)}{\\mathbf u\\cdot(\\mathbf a-\\mathbf c)}\\mathbf u$. This point also lies on the altitude through $C$.",
+    "answerZh": "过 $A$ 的高为 $\\mathbf r=\\mathbf a+\\lambda\\mathbf u$，且 $\\mathbf p=\\mathbf a-\\frac{(\\mathbf a-\\mathbf b)\\cdot(\\mathbf a-\\mathbf c)}{\\mathbf u\\cdot(\\mathbf a-\\mathbf c)}\\mathbf u$。该点也在过 $C$ 的高上。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q8",
+    "methods": [{
+      "title": "Vector lines and scalar products", "titleZh": "向量直线与数量积",
+      "topics": [{"en":"Vector geometry","zh":"向量几何"},{"en":"Scalar products","zh":"数量积"},{"en":"Orthocentre","zh":"垂心"}],
+      "steps": [
+        "Since $\\mathbf u\\perp BC$, the altitude through $A$ is $\\mathbf r=\\mathbf a+\\lambda\\mathbf u$.",
+        "At $P$, the vector $\\mathbf p-\\mathbf b=\\mathbf a-\\mathbf b+\\lambda\\mathbf u$ is perpendicular to $CA$. Hence $(\\mathbf a-\\mathbf b+\\lambda\\mathbf u)\\cdot(\\mathbf a-\\mathbf c)=0$, which gives the stated $\\mathbf p$.",
+        "Let $\\mathbf A=\\mathbf a-\\mathbf c$ and $\\mathbf B=\\mathbf b-\\mathbf a$. Since $\\mathbf u\\perp BC$ and $\\overrightarrow{BC}=\\mathbf A+\\mathbf B$, $\\mathbf u\\cdot\\mathbf B=-\\mathbf u\\cdot\\mathbf A$.",
+        "Now $\\overrightarrow{CP}=\\mathbf A+[(\\mathbf A\\cdot\\mathbf B)/(\\mathbf u\\cdot\\mathbf A)]\\mathbf u$. Its dot product with $\\overrightarrow{AB}=\\mathbf B$ is zero, proving $CP\\perp AB$."
+      ],
+      "stepsZh": [
+        "因 $\\mathbf u\\perp BC$，过 $A$ 的高为 $\\mathbf r=\\mathbf a+\\lambda\\mathbf u$。",
+        "在 $P$ 点，$\\mathbf p-\\mathbf b=\\mathbf a-\\mathbf b+\\lambda\\mathbf u$ 垂直于 $CA$。故 $(\\mathbf a-\\mathbf b+\\lambda\\mathbf u)\\cdot(\\mathbf a-\\mathbf c)=0$，解得题列 $\\mathbf p$。",
+        "令 $\\mathbf A=\\mathbf a-\\mathbf c$、$\\mathbf B=\\mathbf b-\\mathbf a$。因 $\\mathbf u\\perp BC$ 且 $\\overrightarrow{BC}=\\mathbf A+\\mathbf B$，有 $\\mathbf u\\cdot\\mathbf B=-\\mathbf u\\cdot\\mathbf A$。",
+        "此时 $\\overrightarrow{CP}=\\mathbf A+[(\\mathbf A\\cdot\\mathbf B)/(\\mathbf u\\cdot\\mathbf A)]\\mathbf u$。它与 $\\overrightarrow{AB}=\\mathbf B$ 的数量积为零，故 $CP\\perp AB$。"
+      ]
+    }]
+  },
+  "step-2017-p2-q2": {
+    "summary": "A sequence satisfies $x_{n+1}=(ax_n-1)/(x_n+b)$, with all denominators non-zero. Express $x_{n+2}$ in terms of $x_n$. Show that $a+b=0$ is necessary for exact period $2$, and find necessary and sufficient conditions for exact period $4$.",
+    "summaryZh": "数列满足 $x_{n+1}=(ax_n-1)/(x_n+b)$，且所有分母非零。用 $x_n$ 表示 $x_{n+2}$；证明最小周期为 $2$ 的必要条件是 $a+b=0$，并求最小周期为 $4$ 的充要条件。",
+    "answer": "$x_{n+2}=((a^2-1)x_n-(a+b))/((a+b)x_n+b^2-1)$. Exact period $4$ occurs exactly when $a^2+b^2=2$ and $a+b\\ne0$.",
+    "answerZh": "$x_{n+2}=((a^2-1)x_n-(a+b))/((a+b)x_n+b^2-1)$。最小周期为 $4$ 当且仅当 $a^2+b^2=2$ 且 $a+b\\ne0$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q2",
+    "methods": [{
+      "title": "Composition of a fractional-linear map", "titleZh": "分式线性映射的复合",
+      "topics": [{"en":"Sequences","zh":"数列"},{"en":"Fractional-linear transformations","zh":"分式线性变换"},{"en":"Periodicity","zh":"周期性"}],
+      "steps": [
+        "Let $T(x)=(ax-1)/(x+b)$. Direct composition gives $T^2(x)=((a^2-1)x-(a+b))/((a+b)x+b^2-1)$.",
+        "The equation $T^2(x)=x$ factorises as $(a+b)\\{x^2-(a-b)x+1\\}=0$. The quadratic factor is exactly the fixed-point equation $T(x)=x$, so a two-cycle with distinct values requires $a+b=0$.",
+        "Represent $T$ by $M=\\begin{pmatrix}a&-1\\\\1&b\\end{pmatrix}$. Projective order four means $M^4$ is scalar but $M^2$ is not, equivalently the eigenvalue ratio is $\\pm i$.",
+        "Using $\\operatorname{tr}M=a+b$ and $\\det M=ab+1$, this is $(a+b)^2=2(ab+1)$, or $a^2+b^2=2$, while excluding order two gives $a+b\\ne0$.",
+        "Conversely these conditions give projective order four. The fixed-point discriminant is then $(a-b)^2-4=-2(ab+1)<0$, so every admissible real orbit has exact period four."
+      ],
+      "stepsZh": [
+        "令 $T(x)=(ax-1)/(x+b)$。直接复合得 $T^2(x)=((a^2-1)x-(a+b))/((a+b)x+b^2-1)$。",
+        "$T^2(x)=x$ 可分解为 $(a+b)\\{x^2-(a-b)x+1\\}=0$。其中二次因子正是不动点方程 $T(x)=x$，所以两个不同值组成的二周期必须有 $a+b=0$。",
+        "用矩阵 $M=\\begin{pmatrix}a&-1\\\\1&b\\end{pmatrix}$ 表示 $T$。射影阶为四等价于 $M^4$ 为数量矩阵而 $M^2$ 不是，即特征值之比为 $\\pm i$。",
+        "由 $\\operatorname{tr}M=a+b$、$\\det M=ab+1$，条件化为 $(a+b)^2=2(ab+1)$，即 $a^2+b^2=2$；排除二阶情形还需 $a+b\\ne0$。",
+        "反过来，这两个条件使射影阶恰为四。不动点判别式为 $(a-b)^2-4=-2(ab+1)<0$，故每条满足分母条件的实轨道最小周期都是四。"
+      ]
+    }]
+  },
+  "step-2017-p2-q3": {
+    "summary": "(i) In $-\\pi\\le x,y\\le\\pi$, sketch $\\sin y=\\sin x$ and label every line. (ii) For $\\sin y=\\tfrac12\\sin x$ in the first quadrant, find $y'$ and prove $y''=-3\\sin x/(4-\\sin^2x)^{3/2}$; use this and symmetry to sketch the complete locus. (iii) Without further calculation, sketch $\\cos y=\\tfrac12\\sin x$.",
+    "summaryZh": "(i) 在 $-\\pi\\le x,y\\le\\pi$ 内作出 $\\sin y=\\sin x$ 的轨迹并标明直线方程。(ii) 对第一象限内的 $\\sin y=\\tfrac12\\sin x$ 求 $y'$，证明 $y''=-3\\sin x/(4-\\sin^2x)^{3/2}$，再利用对称性画出完整轨迹。(iii) 不作进一步计算，画出 $\\cos y=\\tfrac12\\sin x$。",
+    "answer": "For (i): $y=x$, $y=\\pi-x$ on $0\\le x\\le\\pi$, and $y=-\\pi-x$ on $-\\pi\\le x\\le0$, plus isolated opposite corners. In (ii), the lower first-quadrant branch passes through $(0,0),(\\pi/2,\\pi/6),(\\pi,0)$ and has $y'=\\cos x/\\sqrt{4-\\sin^2x}$. In (iii), $y=\\pm\\arccos(\\tfrac12\\sin x)$.",
+    "answerZh": "(i) 为 $y=x$、$0\\le x\\le\\pi$ 上的 $y=\\pi-x$、$-\\pi\\le x\\le0$ 上的 $y=-\\pi-x$，另有两个对角孤立点。(ii) 第一象限较低分支经过 $(0,0),(\\pi/2,\\pi/6),(\\pi,0)$，且 $y'=\\cos x/\\sqrt{4-\\sin^2x}$。(iii) 为 $y=\\pm\\arccos(\\tfrac12\\sin x)$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q3",
+    "methods": [{
+      "title": "Inverse-trigonometric branches and symmetry", "titleZh": "反三角分支与对称性",
+      "topics": [{"en":"Trigonometric equations","zh":"三角方程"},{"en":"Implicit differentiation","zh":"隐式求导"},{"en":"Curve sketching","zh":"曲线作图"}],
+      "steps": [
+        "Use $\\sin y=\\sin x\\iff y=k\\pi+(-1)^kx$. In the square this gives the three stated line segments and isolated points $(-\\pi,\\pi),(\\pi,-\\pi)$.",
+        "On the lower first-quadrant branch, $y=\\arcsin(\\tfrac12\\sin x)$. Differentiation gives $y'=\\cos x/\\sqrt{4-\\sin^2x}$ and then $y''=-3\\sin x/(4-\\sin^2x)^{3/2}$.",
+        "Thus this branch is concave down, starts at $(0,0)$ with slope $1/2$, reaches $(\\pi/2,\\pi/6)$ with a horizontal tangent, and returns to $(\\pi,0)$. The other positive branch is $y=\\pi-y_0$.",
+        "Rotate the two positive branches through $180^\\circ$ about the origin for negative $x$. Equivalently, use reflection in $x=\\pi/2$, the origin, and $y=\\pm\\pi/2$.",
+        "Since $\\cos y=\\sin(\\pi/2-y)$, the last locus is $y=\\pm\\arccos(\\tfrac12\\sin x)$. It passes through $y=\\pm\\pi/2$ at $x=-\\pi,0,\\pi$, $y=\\pm\\pi/3$ at $x=\\pi/2$, and $y=\\pm2\\pi/3$ at $x=-\\pi/2$."
+      ],
+      "stepsZh": [
+        "利用 $\\sin y=\\sin x\\iff y=k\\pi+(-1)^kx$。在正方形内得到题列三条线段，以及孤立点 $(-\\pi,\\pi),(\\pi,-\\pi)$。",
+        "第一象限较低分支为 $y=\\arcsin(\\tfrac12\\sin x)$。求导得 $y'=\\cos x/\\sqrt{4-\\sin^2x}$，再求导即得题设 $y''$。",
+        "故该分支向下凹，从 $(0,0)$ 以斜率 $1/2$ 出发，在 $(\\pi/2,\\pi/6)$ 处取得水平切线，再回到 $(\\pi,0)$。另一条正分支为 $y=\\pi-y_0$。",
+        "把两条正分支绕原点旋转 $180^\\circ$ 得到负半轴分支；等价地使用关于 $x=\\pi/2$、原点和 $y=\\pm\\pi/2$ 的对称。",
+        "因 $\\cos y=\\sin(\\pi/2-y)$，最后轨迹为 $y=\\pm\\arccos(\\tfrac12\\sin x)$。在 $x=-\\pi,0,\\pi$ 时经过 $y=\\pm\\pi/2$，在 $x=\\pi/2$ 时经过 $y=\\pm\\pi/3$，在 $x=-\\pi/2$ 时经过 $y=\\pm2\\pi/3$。"
+      ]
+    }]
+  },
+  "step-2017-p2-q4": {
+    "summary": "Use $(\\int_a^bfg)^2\\le(\\int_a^bf^2)(\\int_a^bg^2)$. (i) Prove $(e^t-1)/(e^t+1)\\le t/2$. (ii) Prove $\\int_0^1e^{-x^2/2}dx\\ge12(1-e^{-1/4})^2$. (iii) Prove $64/(25\\pi)\\le\\int_0^{\\pi/2}\\sqrt{\\sin x}dx\\le\\sqrt{\\pi/2}$.",
+    "summaryZh": "使用积分 Schwarz 不等式 $(\\int_a^bfg)^2\\le(\\int_a^bf^2)(\\int_a^bg^2)$。(i) 证明 $(e^t-1)/(e^t+1)\\le t/2$。(ii) 证明 $\\int_0^1e^{-x^2/2}dx\\ge12(1-e^{-1/4})^2$。(iii) 证明 $64/(25\\pi)\\le\\int_0^{\\pi/2}\\sqrt{\\sin x}dx\\le\\sqrt{\\pi/2}$。",
+    "answer": "Use $(f,g)=(1,e^x)$ on $[0,t]$, $(x,e^{-x^2/4})$ on $[0,1]$, and first $(1,\\sqrt{\\sin x})$, then $(\\cos x,(\\sin x)^{1/4})$ on $[0,\\pi/2]$.",
+    "answerZh": "依次在相应区间取 $(f,g)=(1,e^x)$、$(x,e^{-x^2/4})$，以及先取 $(1,\\sqrt{\\sin x})$、再取 $(\\cos x,(\\sin x)^{1/4})$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q4",
+    "methods": [{
+      "title": "Purpose-built Schwarz substitutions", "titleZh": "针对目标构造 Schwarz 取值",
+      "topics": [{"en":"Cauchy–Schwarz inequality","zh":"柯西—施瓦茨不等式"},{"en":"Definite integration","zh":"定积分"},{"en":"Inequalities","zh":"不等式"}],
+      "steps": [
+        "On $[0,t]$, take $f=1,g=e^x$. Schwarz gives $(e^t-1)^2\\le t(e^{2t}-1)/2$; division by the positive $(e^t-1)(e^t+1)$ gives part (i).",
+        "On $[0,1]$, take $f=x,g=e^{-x^2/4}$. Since $\\int x^2dx=1/3$ and $\\int xe^{-x^2/4}dx=2(1-e^{-1/4})$, Schwarz gives part (ii).",
+        "Let $I=\\int_0^{\\pi/2}\\sqrt{\\sin x}dx$. Taking $f=1,g=\\sqrt{\\sin x}$ gives $I^2\\le(\\pi/2)\\int_0^{\\pi/2}\\sin xdx=\\pi/2$.",
+        "For the lower bound take $f=\\cos x,g=(\\sin x)^{1/4}$. Then $\\int fg=4/5$, $\\int f^2=\\pi/4$, and $\\int g^2=I$. Thus $16/25\\le(\\pi/4)I$, or $I\\ge64/(25\\pi)$."
+      ],
+      "stepsZh": [
+        "在 $[0,t]$ 上取 $f=1,g=e^x$。Schwarz 给出 $(e^t-1)^2\\le t(e^{2t}-1)/2$；除以正数 $(e^t-1)(e^t+1)$ 即得第一问。",
+        "在 $[0,1]$ 上取 $f=x,g=e^{-x^2/4}$。因 $\\int x^2dx=1/3$、$\\int xe^{-x^2/4}dx=2(1-e^{-1/4})$，Schwarz 即给出第二问。",
+        "记 $I=\\int_0^{\\pi/2}\\sqrt{\\sin x}dx$。取 $f=1,g=\\sqrt{\\sin x}$，得 $I^2\\le(\\pi/2)\\int_0^{\\pi/2}\\sin xdx=\\pi/2$。",
+        "求下界时取 $f=\\cos x,g=(\\sin x)^{1/4}$。此时 $\\int fg=4/5$、$\\int f^2=\\pi/4$、$\\int g^2=I$，故 $16/25\\le(\\pi/4)I$，即所需下界。"
+      ]
+    }]
+  },
+  "step-2017-p2-q9": {
+    "summary": "Two identical rough cylinders (radius $r$, weight $W$) rest a negligible distance apart on a rough horizontal floor. A horizontal rough plank (width $2a<2r$, weight $kW$) rests symmetrically across them. The coefficient of friction at all four contacts is $1/2$. In a vertical cross-section let $\\theta$ be the acute angle between the plank and the cylinder tangent at contact; for one cylinder let $F$ be floor friction, $R$ the plank normal reaction, and $N$ the floor normal reaction. Establish the force relations and prove $r\\le5a$.",
+    "summaryZh": "两个相同粗糙圆柱（半径 $r$、重 $W$）在粗糙水平地面上相隔可忽略的小距离静止。横截面宽 $2a<2r$、重 $kW$ 的水平粗糙薄木板对称放在两圆柱上，四个接触处摩擦系数均为 $1/2$。在竖直截面中，令 $\\theta$ 为木板与接触点切线的锐角；对一个圆柱，地面摩擦为 $F$，木板法向反力为 $R$，地面法向反力为 $N$。建立受力关系并证明 $r\\le5a$。",
+    "answer": "$R\\sin\\theta=F(1+\\cos\\theta)$, $2\\sin\\theta\\le1+\\cos\\theta$, and $N=(1+2/k)(1+\\cos\\theta)F/\\sin\\theta$. Floor no-slip adds no restriction. Finally $\\sin\\theta\\le4/5$ and $r\\le5a$.",
+    "answerZh": "$R\\sin\\theta=F(1+\\cos\\theta)$，$2\\sin\\theta\\le1+\\cos\\theta$，且 $N=(1+2/k)(1+\\cos\\theta)F/\\sin\\theta$。地面不滑动不产生额外限制。最终 $\\sin\\theta\\le4/5$，从而 $r\\le5a$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q9",
+    "methods": [{
+      "title": "Force resolution and moments", "titleZh": "力的分解与力矩平衡",
+      "topics": [{"en":"Statics","zh":"静力学"},{"en":"Friction","zh":"摩擦"},{"en":"Moments","zh":"力矩"}],
+      "steps": [
+        "Let $F_1$ be friction at the upper contact. Moments about the cylinder centre give $F_1=F$. Horizontal equilibrium then gives $F+F_1\\cos\\theta=R\\sin\\theta$, proving the first relation.",
+        "The limiting-friction condition $F_1\\le R/2$, combined with the first relation, gives $2\\sin\\theta\\le1+\\cos\\theta$.",
+        "Vertical equilibrium of one cylinder gives $N=W+R\\cos\\theta+F\\sin\\theta$. For the plank, $kW=2R\\cos\\theta+2F\\sin\\theta$. Elimination gives $N=(1+2/k)(1+\\cos\\theta)F/\\sin\\theta$.",
+        "No slip on the floor requires $F\\le N/2$, or $2k\\sin\\theta\\le(k+2)(1+\\cos\\theta)$. This follows from the earlier inequality and adds no restriction.",
+        "Squaring the non-negative sides of $2\\sin\\theta\\le1+\\cos\\theta$ gives $(5\\cos\\theta-3)(1+\\cos\\theta)\\ge0$. Thus $\\cos\\theta\\ge3/5$ and $\\sin\\theta\\le4/5$.",
+        "The cross-sectional right triangle gives $\\sin\\theta=(r-a)/r$. Therefore $(r-a)/r\\le4/5$, so $r\\le5a$."
+      ],
+      "stepsZh": [
+        "设上接触处摩擦为 $F_1$。对圆柱中心取矩得 $F_1=F$；水平方向平衡给出 $F+F_1\\cos\\theta=R\\sin\\theta$，从而得到第一式。",
+        "由极限摩擦条件 $F_1\\le R/2$ 和第一式，得到 $2\\sin\\theta\\le1+\\cos\\theta$。",
+        "单个圆柱竖直平衡给出 $N=W+R\\cos\\theta+F\\sin\\theta$；木板平衡给出 $kW=2R\\cos\\theta+2F\\sin\\theta$。消元得 $N=(1+2/k)(1+\\cos\\theta)F/\\sin\\theta$。",
+        "地面不滑动要求 $F\\le N/2$，即 $2k\\sin\\theta\\le(k+2)(1+\\cos\\theta)$。它由前述不等式直接推出，故无额外限制。",
+        "对 $2\\sin\\theta\\le1+\\cos\\theta$ 的非负两边平方，得 $(5\\cos\\theta-3)(1+\\cos\\theta)\\ge0$，故 $\\cos\\theta\\ge3/5$、$\\sin\\theta\\le4/5$。",
+        "截面直角三角形给出 $\\sin\\theta=(r-a)/r$。因此 $(r-a)/r\\le4/5$，即 $r\\le5a$。"
+      ]
+    }]
+  },
+  "step-2017-p2-q10": {
+    "summary": "A car of mass $m$ travels distance $2d$ against resistance $Av^2+R$. It accelerates at $a$ from rest over the first $d$, reaching $w=\\sqrt{2ad}$, then accelerates at $-a$ over the second $d$. Derive the work integral. Find total engine work (i) when $R>ma$, and (ii) when $ma-2Aad<R<ma$, accounting for the point where required driving force becomes zero.",
+    "summaryZh": "质量 $m$ 的汽车行驶 $2d$，阻力为 $Av^2+R$。前半程从静止以加速度 $a$ 行驶 $d$，达到 $w=\\sqrt{2ad}$；后半程加速度为 $-a$。推导功积分，并分别求 (i) $R>ma$；(ii) $ma-2Aad<R<ma$ 时的发动机总功，第二种情形需考虑所需驱动力降至零。",
+    "answer": "For $R>ma$, $W=2Aad^2+2Rd$. For $ma-2Aad<R<ma$, $W=2Aad^2+2Rd+(ma-R)^2/(4Aa)$.",
+    "answerZh": "当 $R>ma$ 时，$W=2Aad^2+2Rd$；当 $ma-2Aad<R<ma$ 时，$W=2Aad^2+2Rd+(ma-R)^2/(4Aa)$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q10",
+    "methods": [{
+      "title": "Work integration in speed", "titleZh": "以速度为变量积分做功",
+      "topics": [{"en":"Work and energy","zh":"功与能"},{"en":"Newton's second law","zh":"牛顿第二定律"},{"en":"Variable resistance","zh":"变阻力"}],
+      "steps": [
+        "On the first half, the engine force is $ma+R+Av^2$, so $W_1=\\int_0^d(ma+R+Av^2)dx$. Since $dx=v\\,dv/a$, this becomes $\\int_0^w(ma+R+Av^2)v/a\\,dv$.",
+        "On the second half the required engine force is $R+Av^2-ma$. If $R>ma$ it stays positive, and $W_2=\\int_0^w(R+Av^2-ma)v/a\\,dv$.",
+        "Adding and using $w^2=2ad$ gives $W=Rw^2/a+Aw^4/(2a)=2Rd+2Aad^2$.",
+        "If $R<ma$, the second-half force vanishes at $v_0=\\sqrt{(ma-R)/A}$. The given lower bound on $R$ is exactly $v_0<w$. Below $v_0$ the engine does no work and braking maintains the acceleration.",
+        "Thus $W=W_1+\\int_{v_0}^w(R+Av^2-ma)v/a\\,dv$. Substituting $v_0^2=(ma-R)/A$ and $w^2=2ad$ gives the stated second result."
+      ],
+      "stepsZh": [
+        "前半程发动机力为 $ma+R+Av^2$，故 $W_1=\\int_0^d(ma+R+Av^2)dx$。由 $dx=v\\,dv/a$，化为 $\\int_0^w(ma+R+Av^2)v/a\\,dv$。",
+        "后半程所需发动机力为 $R+Av^2-ma$。若 $R>ma$，它始终为正，且 $W_2=\\int_0^w(R+Av^2-ma)v/a\\,dv$。",
+        "两式相加并用 $w^2=2ad$，得 $W=Rw^2/a+Aw^4/(2a)=2Rd+2Aad^2$。",
+        "若 $R<ma$，后半程驱动力在 $v_0=\\sqrt{(ma-R)/A}$ 时为零。题设下界恰保证 $v_0<w$；低于该速度后发动机不做功，由制动维持加速度。",
+        "因此 $W=W_1+\\int_{v_0}^w(R+Av^2-ma)v/a\\,dv$。代入 $v_0^2=(ma-R)/A$、$w^2=2ad$ 即得第二个结果。"
+      ]
+    }]
+  },
+  "step-2017-p2-q11": {
+    "summary": "Two vertical walls of height $2a$ stand $a$ apart. A projectile launched from ground point $A$ with speed $\\sqrt{5ag}$ just clears both walls. Find its speed and trajectory angle over the first wall, and the distance from $A$ to that wall. A second projectile with the same launch speed passes $h>0$ above the first wall; prove it cannot clear the second.",
+    "summaryZh": "两堵高 $2a$ 的竖直墙相距 $a$。从地面点 $A$ 以速度 $\\sqrt{5ag}$ 发射一粒子，它恰好越过两墙。求越过第一墙时的速度、轨迹倾角及 $A$ 到第一墙的距离。第二粒子以同样速度发射，越过第一墙时高出墙顶 $h>0$；证明它不能越过第二墙。",
+    "answer": "Over the first wall the speed is $\\sqrt{ag}$ and the trajectory angle is $45^\\circ$. Point $A$ is distance $a$ from the first wall. In part (ii), the maximum possible height at the second wall is below its top.",
+    "answerZh": "越过第一墙时速度为 $\\sqrt{ag}$，轨迹角为 $45^\\circ$；点 $A$ 到第一墙距离为 $a$。第二问中，到第二墙处的最大可能高度仍低于墙顶。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q11",
+    "methods": [{
+      "title": "Energy and local trajectory equations", "titleZh": "能量与局部轨迹方程",
+      "topics": [{"en":"Projectile motion","zh":"抛体运动"},{"en":"Conservation of energy","zh":"机械能守恒"},{"en":"Optimisation","zh":"最优化"}],
+      "steps": [
+        "At height $2a$, energy gives $v^2=5ag-4ag=ag$, so the speed over the first wall is $u=\\sqrt{ag}$.",
+        "From the first wall top, horizontal displacement $a$ and zero vertical displacement give $0=a\\tan\\phi-ga^2/(2u^2\\cos^2\\phi)$. With $u^2=ag$, this is $\\sin2\\phi=1$, hence $\\phi=45^\\circ$.",
+        "Constant horizontal velocity gives the launch components $u_x=\\sqrt{ag/2}$ and $u_y=3\\sqrt{ag/2}$. Thus the trajectory from $A$ is $y=3x-x^2/a$.",
+        "Setting $y=2a$ gives $x=a$ or $2a$. The first wall is crossed while rising with slope $1$, so it is at $x=a$; the second root is the second wall.",
+        "For part (ii), energy at height $2a+h$ gives local speed squared $g(a-2h)$. Put $s=(a-2h)/a$ and $T=\\tan\\phi$. After horizontal distance $a$, relative height is $a[T-(1+T^2)/(2s)]$.",
+        "This is maximized at $T=s$, with value $-a(1-s^2)/(2s)$. Since $h=a(1-s)/2$ and $(1-s^2)/s>1-s$, the displacement is less than $-h$, so the second wall is not cleared."
+      ],
+      "stepsZh": [
+        "在高度 $2a$ 处由能量守恒，$v^2=5ag-4ag=ag$，故越过第一墙时速度为 $u=\\sqrt{ag}$。",
+        "以第一墙顶为原点，水平位移为 $a$ 且竖直位移为零，故 $0=a\\tan\\phi-ga^2/(2u^2\\cos^2\\phi)$。代入 $u^2=ag$，得 $\\sin2\\phi=1$，所以 $\\phi=45^\\circ$。",
+        "水平速度不变，发射速度分量为 $u_x=\\sqrt{ag/2}$、$u_y=3\\sqrt{ag/2}$。故从 $A$ 起的轨迹为 $y=3x-x^2/a$。",
+        "令 $y=2a$，得 $x=a$ 或 $2a$。第一墙处粒子上升且斜率为 $1$，所以第一墙在 $x=a$，另一根对应第二墙。",
+        "第二问中，在高度 $2a+h$ 处由能量得局部速度平方为 $g(a-2h)$。令 $s=(a-2h)/a$、$T=\\tan\\phi$，再水平移动 $a$ 后的相对高度为 $a[T-(1+T^2)/(2s)]$。",
+        "该式在 $T=s$ 时最大，最大值为 $-a(1-s^2)/(2s)$。因 $h=a(1-s)/2$ 且 $(1-s^2)/s>1-s$，竖直位移小于 $-h$，所以不能越过第二墙。"
+      ]
+    }]
+  },
+  "step-2017-p2-q12": {
+    "summary": "Adam and Eve independently catch fish according to Poisson processes of rates $\\lambda$ and $\\mu$. Find the distribution of the total in time $T$; conditional on total $k$, find Adam's distribution; find the probability Adam catches the first fish; and find the expected time until each has caught at least one.",
+    "summaryZh": "Adam 与 Eve 独立按速率 $\\lambda$、$\\mu$ 的 Poisson 过程捕鱼。求时间 $T$ 内总数的分布；给定总数 $k$ 后 Adam 数量的分布；第一条鱼由 Adam 捕获的概率；以及两人都至少捕到一条鱼所需时间的期望。",
+    "answer": "The total is $\\operatorname{Poisson}((\\lambda+\\mu)T)$. Given total $k$, Adam's count is $\\operatorname{Bin}(k,\\lambda/(\\lambda+\\mu))$. Adam is first with probability $\\lambda/(\\lambda+\\mu)$. The final expectation is $1/\\lambda+1/\\mu-1/(\\lambda+\\mu)$.",
+    "answerZh": "总数服从 $\\operatorname{Poisson}((\\lambda+\\mu)T)$。给定总数 $k$ 后，Adam 的数量服从 $\\operatorname{Bin}(k,\\lambda/(\\lambda+\\mu))$。Adam 先捕到的概率为 $\\lambda/(\\lambda+\\mu)$。最后期望为 $1/\\lambda+1/\\mu-1/(\\lambda+\\mu)$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q12",
+    "methods": [{
+      "title": "Poisson convolution and waiting times", "titleZh": "Poisson 卷积与等待时间",
+      "topics": [{"en":"Poisson distributions","zh":"Poisson 分布"},{"en":"Conditional probability","zh":"条件概率"},{"en":"Exponential waiting times","zh":"指数等待时间"}],
+      "steps": [
+        "Sum $P(X=j,Y=r-j)$ over $j=0,\\ldots,r$. The binomial theorem gives $P(X+Y=r)=e^{-(\\lambda+\\mu)T}((\\lambda+\\mu)T)^r/r!$.",
+        "Conditional probability gives $P(X=j\\mid X+Y=k)=\\binom kj(\\lambda/(\\lambda+\\mu))^j(\\mu/(\\lambda+\\mu))^{k-j}$.",
+        "At the first catch the combined total is one, so the $k=1$ case gives $P(\\text{Adam first})=\\lambda/(\\lambda+\\mu)$.",
+        "Let $T_A,T_E$ be independent first-catch times. Their means are $1/\\lambda,1/\\mu$, while $\\min(T_A,T_E)$ has mean $1/(\\lambda+\\mu)$.",
+        "The required time is $\\max(T_A,T_E)=T_A+T_E-\\min(T_A,T_E)$. Taking expectations gives the result."
+      ],
+      "stepsZh": [
+        "对 $j=0,\\ldots,r$ 求和 $P(X=j,Y=r-j)$。由二项式定理得 $P(X+Y=r)=e^{-(\\lambda+\\mu)T}((\\lambda+\\mu)T)^r/r!$。",
+        "条件概率给出 $P(X=j\\mid X+Y=k)=\\binom kj(\\lambda/(\\lambda+\\mu))^j(\\mu/(\\lambda+\\mu))^{k-j}$。",
+        "第一条鱼出现时总数为一，所以取 $k=1$ 得 $P(\\text{Adam 先捕到})=\\lambda/(\\lambda+\\mu)$。",
+        "令 $T_A,T_E$ 为独立首次捕获时间，均值为 $1/\\lambda,1/\\mu$；而 $\\min(T_A,T_E)$ 的均值为 $1/(\\lambda+\\mu)$。",
+        "所求时间为 $\\max(T_A,T_E)=T_A+T_E-\\min(T_A,T_E)$。取期望即得结论。"
+      ]
+    }]
+  },
+  "step-2017-p2-q13": {
+    "summary": "A bag initially contains $n\\ge2$ keys, one correct. Version 1 replaces failed keys; version 2 sets them aside; version 3 replaces a failed key and adds another incorrect key. Find the expected attempts in versions 1 and 2. In version 3, prove $P(K=k)=(n-1)/((n+k-1)(n+k-2))$ and prove $E[K]=\\infty$.",
+    "summaryZh": "袋中初有 $n\\ge2$ 把钥匙，其中一把正确。版本 1 放回失败钥匙；版本 2 把它放到一旁；版本 3 放回失败钥匙并再加入一把错误钥匙。求版本 1、2 的期望尝试次数；在版本 3 中证明 $P(K=k)=(n-1)/((n+k-1)(n+k-2))$，并证明 $E[K]=\\infty$。",
+    "answer": "The expectations are $n$ in version 1, $(n+1)/2$ in version 2, and $+\\infty$ in version 3.",
+    "answerZh": "三个版本的期望依次为 $n$、$(n+1)/2$、$+\\infty$。",
+    "sourceUrl": "https://step.maths.org/questions/17-s2-q13",
+    "methods": [{
+      "title": "Geometric, random-order, and telescoping laws", "titleZh": "几何分布、随机顺序与连乘消去",
+      "topics": [{"en":"Expectation","zh":"期望"},{"en":"Geometric distribution","zh":"几何分布"},{"en":"Telescoping products","zh":"连乘消去"},{"en":"Divergent series","zh":"发散级数"}],
+      "steps": [
+        "In version 1, each attempt succeeds independently with probability $1/n$, so the geometric expectation is $n$.",
+        "In version 2, the correct key is equally likely to occupy any position $1,\\ldots,n$ in the random order, so the expectation is $(n+1)/2$.",
+        "In version 3, failure probabilities for the first $k-1$ attempts telescope: $\\prod_{j=1}^{k-1}(n+j-2)/(n+j-1)=(n-1)/(n+k-2)$.",
+        "Multiplying by the success probability $1/(n+k-1)$ gives the required $P(K=k)$.",
+        "Now $E[K]=(n-1)\\sum_{k\\ge1}k/((n+k-2)(n+k-1))$, and $k/((n+k-2)(n+k-1))=(n-1)/(n+k-1)-(n-2)/(n+k-2)$.",
+        "The partial sums retain a positive harmonic term; equivalently the summand is asymptotic to $1/k$. Therefore the expectation diverges to infinity."
+      ],
+      "stepsZh": [
+        "版本 1 中每次独立成功概率为 $1/n$，故几何分布期望为 $n$。",
+        "版本 2 中正确钥匙在随机顺序的 $1,\\ldots,n$ 个位置上等可能出现，故期望为 $(n+1)/2$。",
+        "版本 3 中前 $k-1$ 次失败的概率连乘消去为 $\\prod_{j=1}^{k-1}(n+j-2)/(n+j-1)=(n-1)/(n+k-2)$。",
+        "再乘第 $k$ 次成功概率 $1/(n+k-1)$，即得题设 $P(K=k)$。",
+        "于是 $E[K]=(n-1)\\sum_{k\\ge1}k/((n+k-2)(n+k-1))$，且 $k/((n+k-2)(n+k-1))=(n-1)/(n+k-1)-(n-2)/(n+k-2)$。",
+        "部分和中保留正的调和项；等价地，被加项渐近于 $1/k$。所以期望发散至无穷大。"
+      ]
+    }]
+  }
+}
