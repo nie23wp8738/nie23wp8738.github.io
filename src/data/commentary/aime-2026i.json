@@ -1,0 +1,444 @@
+{
+  "aime-2026i-q1": {
+    "summary": "Patrick walks from school to a park at constant speed. Tanya starts one hour later and runs $2$ mph faster than Patrick. Jose starts one further hour later and bicycles $7$ mph faster than Tanya. All three arrive together. If the distance is $m/n$ miles in lowest terms, find $m+n$.",
+    "summaryZh": "Patrick 以恒速从学校步行到公园。Tanya 晚一小时出发，速度比 Patrick 快 $2$ 英里/小时；Jose 再晚一小时出发，骑车速度比 Tanya 快 $7$ 英里/小时。三人同时到达。若路程为最简分数 $m/n$ 英里，求 $m+n$。",
+    "answer": "277",
+    "answerZh": "277",
+    "methods": [
+      {
+        "title": "Use a common arrival time",
+        "titleZh": "利用共同到达时刻列方程",
+        "topics": [
+          {"en": "Distance, rate, and time", "zh": "路程、速度与时间"},
+          {"en": "Systems of equations", "zh": "方程组"}
+        ],
+        "steps": [
+          "Let Patrick's speed be $s$ mph and his travel time be $t$ hours. The other travel times are $t-1$ and $t-2$, while their speeds are $s+2$ and $s+9$. Equality of the three distances gives $st=(s+2)(t-1)=(s+9)(t-2)$.",
+          "Comparing the first two expressions gives $s=2t-2$. Comparing the first and third gives $2s=9t-18$. Hence $t=14/5$ and $s=18/5$.",
+          "The distance is $st=(18/5)(14/5)=252/25$. The fraction is reduced, so the requested sum is $252+25=277$."
+        ],
+        "stepsZh": [
+          "设 Patrick 的速度为 $s$ 英里/小时，行程时间为 $t$ 小时。另两人的行程时间分别为 $t-1,t-2$，速度分别为 $s+2,s+9$。三人的路程相同，因此 $st=(s+2)(t-1)=(s+9)(t-2)$。",
+          "比较前两式得 $s=2t-2$；比较第一式与第三式得 $2s=9t-18$。解得 $t=14/5$、$s=18/5$。",
+          "路程为 $st=(18/5)(14/5)=252/25$。该分数已最简，所以所求为 $252+25=277$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=2"
+  },
+  "aime-2026i-q2": {
+    "summary": "Count the positive base-$10$ palindromes that have no zero digit and whose digit sum is $13$.",
+    "summaryZh": "求十进制正整数回文数的个数，要求各位数字均非零且数字和为 $13$。",
+    "answer": "062",
+    "answerZh": "062",
+    "methods": [
+      {
+        "title": "Convert the left half into a composition",
+        "titleZh": "把回文数左半部分转化为有序拆分",
+        "topics": [
+          {"en": "Compositions", "zh": "有序拆分"},
+          {"en": "Palindromes", "zh": "回文数"},
+          {"en": "Parity", "zh": "奇偶性"}
+        ],
+        "steps": [
+          "An even-length palindrome has even digit sum, so the length is odd. If the middle digit is $c$, then $c$ is one of $1,3,5,7,9$, and the digits before the center have sum $s=(13-c)/2$, respectively $6,5,4,3,2$.",
+          "For $2\\le s\\le6$, every ordered composition of $s$ has positive parts at most $9$, so it is exactly a possible left half. The number of compositions of $s$ is $2^{s-1}$; reflecting the left half and inserting $c$ determines the palindrome.",
+          "Therefore the count is $2^5+2^4+2^3+2^2+2^1=62$, written as the AIME answer $062$."
+        ],
+        "stepsZh": [
+          "偶数位回文数的数字和必为偶数，所以位数必须为奇数。若中间数字为 $c$，则 $c\\in\\{1,3,5,7,9\\}$，中间位置之前的数字和 $s=(13-c)/2$ 依次为 $6,5,4,3,2$。",
+          "当 $2\\le s\\le6$ 时，$s$ 的每个正整数有序拆分的各部分都不超过 $9$，恰好对应一种左半部分。这样的拆分有 $2^{s-1}$ 种；再镜像并插入中间数字即可唯一确定回文数。",
+          "故总数为 $2^5+2^4+2^3+2^2+2^1=62$，AIME 格式答案为 $062$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=2"
+  },
+  "aime-2026i-q3": {
+    "summary": "A hemisphere of radius $200$ stands on its horizontal base disk. A sphere of radius $42$ is placed above the disk, tangent to it at $P$, and must remain inside the hemisphere. Let $T$ be the set of possible points $P$. If $\\operatorname{area}(T)$ divided by the base-disk area is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "半径为 $200$ 的半球置于其水平底面圆盘上。半径为 $42$ 的小球在点 $P$ 处与圆盘相切，并须完全位于半球内部。设所有可行切点 $P$ 组成区域 $T$。若 $T$ 的面积与底面圆盘面积之比为最简分数 $p/q$，求 $p+q$。",
+    "answer": "079",
+    "answerZh": "079",
+    "methods": [
+      {
+        "title": "Use the limiting internal tangency",
+        "titleZh": "利用临界内切位置",
+        "topics": [
+          {"en": "Spheres", "zh": "球体"},
+          {"en": "Pythagorean theorem", "zh": "勾股定理"},
+          {"en": "Area ratios", "zh": "面积比"}
+        ],
+        "steps": [
+          "Let $H$ be the hemisphere center, $O$ the small-sphere center, and $P$ its tangency point on the base. Then $OP=42$. At the boundary of the feasible region the two spheres are internally tangent, so $HO=200-42=158$.",
+          "Triangle $HPO$ is right at $P$. Thus the maximum horizontal displacement is $HP=\\sqrt{158^2-42^2}=\\sqrt{200^2-2\\cdot200\\cdot42}$. Hence $T$ is a centered disk of squared radius $200^2-2\\cdot200\\cdot42$.",
+          "The area ratio is $(200^2-2\\cdot200\\cdot42)/200^2=(200-84)/200=29/50$. Therefore $p+q=79$."
+        ],
+        "stepsZh": [
+          "设半球球心为 $H$，小球球心为 $O$，小球与底面的切点为 $P$，则 $OP=42$。在可行区域边界上，两球内切，所以 $HO=200-42=158$。",
+          "$\\triangle HPO$ 在 $P$ 处为直角，因此切点的最大水平距离为 $HP=\\sqrt{158^2-42^2}=\\sqrt{200^2-2\\cdot200\\cdot42}$。所以 $T$ 是以 $H$ 的底面投影为圆心、半径平方为 $200^2-2\\cdot200\\cdot42$ 的圆盘。",
+          "面积比为 $(200^2-2\\cdot200\\cdot42)/200^2=(200-84)/200=29/50$，故 $p+q=79$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=3"
+  },
+  "aime-2026i-q4": {
+    "summary": "How many integers $n\\le100$ can be written as $a+b+ab$ for distinct positive integers $a,b$?",
+    "summaryZh": "有多少个不超过 $100$ 的整数 $n$ 能写成 $a+b+ab$，其中 $a,b$ 为互不相等的正整数？",
+    "answer": "070",
+    "answerZh": "070",
+    "methods": [
+      {
+        "title": "Factor after adding one",
+        "titleZh": "加一后因式分解",
+        "topics": [
+          {"en": "Factoring", "zh": "因式分解"},
+          {"en": "Prime counting", "zh": "素数计数"},
+          {"en": "Complementary counting", "zh": "补集计数"}
+        ],
+        "steps": [
+          "Since $a+b+ab=(a+1)(b+1)-1$, the number $n$ works exactly when $n+1$ is a product of two distinct integers at least $2$. The smallest such product is $2\\cdot3=6$, so consider the $96$ integers from $6$ through $101$.",
+          "A number in this interval fails precisely when it is prime or the square of a prime: a composite that is not a prime square has a factor pair with unequal factors at least $2$. There are $23$ primes in $[6,101]$ and the three prime squares $9,25,49$.",
+          "Thus the requested count is $96-23-3=70$."
+        ],
+        "stepsZh": [
+          "由 $a+b+ab=(a+1)(b+1)-1$，$n$ 符合条件当且仅当 $n+1$ 能分解为两个不相等且都至少为 $2$ 的整数之积。最小乘积为 $2\\cdot3=6$，因此考察从 $6$ 到 $101$ 的 $96$ 个整数。",
+          "区间内一个数不能这样分解，当且仅当它是素数或素数的平方；其他合数都有一对不相等且至少为 $2$ 的因数。该区间有 $23$ 个素数，并有三个素数平方 $9,25,49$。",
+          "所以所求个数为 $96-23-3=70$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=3"
+  },
+  "aime-2026i-q5": {
+    "summary": "Points $A,B$ satisfy $AB=1$. Rotate $A$ counterclockwise through an acute angle $\\theta$ about $B$ to $A'$, then rotate $B$ clockwise through $\\theta$ about $A'$ to $B'$. Given $AB'=4/3$ and $\\cos\\theta=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "点 $A,B$ 满足 $AB=1$。先把 $A$ 绕 $B$ 逆时针旋转锐角 $\\theta$ 得到 $A'$，再把 $B$ 绕 $A'$ 顺时针旋转 $\\theta$ 得到 $B'$。已知 $AB'=4/3$，且 $\\cos\\theta=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "065",
+    "answerZh": "065",
+    "methods": [
+      {
+        "title": "Track the rotations with coordinates",
+        "titleZh": "用坐标追踪两次旋转",
+        "topics": [
+          {"en": "Rotations", "zh": "旋转"},
+          {"en": "Coordinate geometry", "zh": "坐标几何"},
+          {"en": "Trigonometric identities", "zh": "三角恒等式"}
+        ],
+        "steps": [
+          "Set $B=(0,0)$ and $A=(1,0)$. The first rotation gives $A'=(\\cos\\theta,\\sin\\theta)$. The second rotated unit segment $A'B'$ is parallel to $BA$, so $B'=(\\cos\\theta-1,\\sin\\theta)$.",
+          "Therefore $AB'^2=(\\cos\\theta-2)^2+\\sin^2\\theta=5-4\\cos\\theta$. Using $AB'=4/3$ gives $16/9=5-4\\cos\\theta$.",
+          "Hence $\\cos\\theta=29/36$, so $m+n=29+36=65$."
+        ],
+        "stepsZh": [
+          "取 $B=(0,0)$、$A=(1,0)$。第一次旋转后 $A'=(\\cos\\theta,\\sin\\theta)$。第二次旋转所得单位线段 $A'B'$ 与 $BA$ 平行，因此 $B'=(\\cos\\theta-1,\\sin\\theta)$。",
+          "于是 $AB'^2=(\\cos\\theta-2)^2+\\sin^2\\theta=5-4\\cos\\theta$。代入 $AB'=4/3$ 得 $16/9=5-4\\cos\\theta$。",
+          "故 $\\cos\\theta=29/36$，从而 $m+n=29+36=65$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=4"
+  },
+  "aime-2026i-q6": {
+    "summary": "Let $P$ be the product of all positive real solutions of $\\sqrt[20]{x^{\\log_{2026}x}}=26x$. It is known that $P$ is an integer. Find the number of positive divisors of $P$.",
+    "summaryZh": "设方程 $\\sqrt[20]{x^{\\log_{2026}x}}=26x$ 的所有正实数解之积为整数 $P$。求 $P$ 的正因数个数。",
+    "answer": "441",
+    "answerZh": "441",
+    "methods": [
+      {
+        "title": "Turn the equation into a quadratic logarithm",
+        "titleZh": "把方程化为对数的二次方程",
+        "topics": [
+          {"en": "Logarithms", "zh": "对数"},
+          {"en": "Vieta's formulas", "zh": "韦达定理"},
+          {"en": "Divisor counting", "zh": "因数个数"}
+        ],
+        "steps": [
+          "Raise both sides to the twentieth power and let $y=\\log_{2026}x$. Taking the base-$2026$ logarithm gives $y^2=20y+20\\log_{2026}26$.",
+          "If the two roots are $u,v$, then $u+v=20$ by Vieta. The corresponding positive solutions are $2026^u$ and $2026^v$, so their product is $P=2026^{u+v}=2026^{20}$.",
+          "Since $2026=2\\cdot1013$ and $1013$ is prime, $P=2^{20}1013^{20}$ has $(20+1)^2=441$ positive divisors."
+        ],
+        "stepsZh": [
+          "两边取二十次方，并令 $y=\\log_{2026}x$。再取以 $2026$ 为底的对数，得到 $y^2=20y+20\\log_{2026}26$。",
+          "设二次方程两根为 $u,v$，由韦达定理 $u+v=20$。相应的正实数解为 $2026^u,2026^v$，所以乘积 $P=2026^{u+v}=2026^{20}$。",
+          "因为 $2026=2\\cdot1013$ 且 $1013$ 为素数，所以 $P=2^{20}1013^{20}$ 的正因数个数为 $(20+1)^2=441$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=4"
+  },
+  "aime-2026i-q7": {
+    "summary": "Count the onto functions $\\pi$ from $A=\\{1,2,3,4,5,6\\}$ to itself satisfying $\\pi^6(a)=a$ for every $a\\in A$.",
+    "summaryZh": "求满射 $\\pi:A\\to A$ 的个数，其中 $A=\\{1,2,3,4,5,6\\}$，并且对每个 $a\\in A$ 都有 $\\pi^6(a)=a$。",
+    "answer": "396",
+    "answerZh": "396",
+    "methods": [
+      {
+        "title": "Exclude forbidden cycle lengths",
+        "titleZh": "排除不允许的循环长度",
+        "topics": [
+          {"en": "Permutations", "zh": "排列"},
+          {"en": "Cycle decomposition", "zh": "循环分解"},
+          {"en": "Complementary counting", "zh": "补集计数"}
+        ],
+        "steps": [
+          "Because $A$ is finite, an onto self-map is a permutation. The condition $\\pi^6=\\mathrm{id}$ means every cycle length divides $6$. Among lengths at most $6$, only $4$ and $5$ are forbidden.",
+          "There are $6!=720$ permutations. A permutation with a $5$-cycle is chosen in $\\binom65 4!=144$ ways. A permutation with a $4$-cycle is chosen in $\\binom64 3!\\cdot2=180$ ways, because the remaining two elements are either fixed separately or transposed.",
+          "The two forbidden cases are disjoint, so the answer is $720-144-180=396$."
+        ],
+        "stepsZh": [
+          "有限集合上的满射自映射必为排列。条件 $\\pi^6=\\mathrm{id}$ 表示每个循环长度都整除 $6$；在不超过 $6$ 的长度中，只有 $4,5$ 不允许。",
+          "全部排列有 $6!=720$ 个。含一个 $5$-循环的排列有 $\\binom65 4!=144$ 个。含一个 $4$-循环的排列有 $\\binom64 3!\\cdot2=180$ 个，因为剩余两点可分别固定或构成一个换位。",
+          "两类情形互斥，因此答案为 $720-144-180=396$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=5"
+  },
+  "aime-2026i-q8": {
+    "summary": "Let $N$ be the number of positive divisors of $17017^{17}$ that are congruent to $5\\pmod{12}$. Find $N\\bmod1000$.",
+    "summaryZh": "设 $N$ 为 $17017^{17}$ 的正因数中模 $12$ 余 $5$ 的个数。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "244",
+    "answerZh": "244",
+    "methods": [
+      {
+        "title": "Count exponent parities",
+        "titleZh": "按指数奇偶性计数",
+        "topics": [
+          {"en": "Prime factorization", "zh": "质因数分解"},
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Parity counting", "zh": "奇偶计数"}
+        ],
+        "steps": [
+          "Factor $17017=7\\cdot11\\cdot13\\cdot17$. Every divisor is $7^a11^b13^c17^d$ with $0\\le a,b,c,d\\le17$. Modulo $12$ this becomes $(-1)^{a+b}5^{a+d}$.",
+          "The residue is $5$ exactly when $a+d$ is odd and $a+b$ is even. Choose $a$ in $18$ ways; then $b$ must have the same parity as $a$ and $d$ the opposite parity, giving $9$ choices each. The exponent $c$ is unrestricted, giving $18$ choices.",
+          "Thus $N=18^2\\cdot9^2=26244$, whose remainder modulo $1000$ is $244$."
+        ],
+        "stepsZh": [
+          "分解 $17017=7\\cdot11\\cdot13\\cdot17$。每个正因数可写成 $7^a11^b13^c17^d$，其中 $0\\le a,b,c,d\\le17$。模 $12$ 化简为 $(-1)^{a+b}5^{a+d}$。",
+          "余数为 $5$ 当且仅当 $a+d$ 为奇数且 $a+b$ 为偶数。$a$ 有 $18$ 种选择；随后 $b$ 与 $a$ 同奇偶、$d$ 与 $a$ 异奇偶，各有 $9$ 种。$c$ 不受限制，有 $18$ 种。",
+          "所以 $N=18^2\\cdot9^2=26244$，除以 $1000$ 的余数为 $244$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=5"
+  },
+  "aime-2026i-q9": {
+    "summary": "A fair blank six-sided die is rolled six times. After roll $i$, sticker $i$ is placed on the top face, covering any earlier sticker there. Given that stickers $2,4,6$ are all visible at the end, find the conditional probability that exactly one face remains blank. If it is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "一枚公平的空白六面骰连续掷六次。第 $i$ 次掷出后，把编号 $i$ 的贴纸贴在顶面，若该面已有贴纸则覆盖。已知最后贴纸 $2,4,6$ 均可见，求恰有一个面仍为空白的条件概率。若概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "029",
+    "answerZh": "029",
+    "methods": [
+      {
+        "title": "Count admissible face sequences",
+        "titleZh": "计算符合条件的顶面序列",
+        "topics": [
+          {"en": "Conditional probability", "zh": "条件概率"},
+          {"en": "Counting sequences", "zh": "序列计数"},
+          {"en": "Casework", "zh": "分类讨论"}
+        ],
+        "steps": [
+          "To keep every even sticker visible, sticker $3$ cannot cover $2$, sticker $5$ cannot cover $2$ or $4$, and later even stickers must also avoid earlier even stickers. The six top faces therefore have $6\\cdot6\\cdot5\\cdot5\\cdot4\\cdot4=14400$ equally likely admissible assignments.",
+          "Exactly one blank face means exactly five distinct faces were used, so exactly one sticker was covered. It must be odd. If the covered sticker is $1,3,$ or $5$, it may be covered by respectively $5,3,$ or $1$ later stickers. For each choice of the repeated pair, the five visible stickers occupy five distinct faces in $6\\cdot5\\cdot4\\cdot3\\cdot2=720$ ways.",
+          "The favorable count is $(5+3+1)720=6480$. Hence the probability is $6480/14400=9/20$, and $m+n=29$."
+        ],
+        "stepsZh": [
+          "要使所有偶数贴纸最后可见，贴纸 $3$ 不能覆盖 $2$，贴纸 $5$ 不能覆盖 $2$ 或 $4$，后贴的偶数贴纸也不能覆盖先前的偶数贴纸。因此六次顶面选择共有 $6\\cdot6\\cdot5\\cdot5\\cdot4\\cdot4=14400$ 个等可能的合格序列。",
+          "恰有一个空白面等价于恰好使用五个不同面，即恰好一张贴纸被覆盖；被覆盖者只能是奇数贴纸。若被覆盖的是 $1,3,5$，可覆盖它的后续贴纸数分别为 $5,3,1$。固定重复的一对后，其余五张可见贴纸占据五个不同面，共有 $6\\cdot5\\cdot4\\cdot3\\cdot2=720$ 种。",
+          "有利情形为 $(5+3+1)720=6480$，故条件概率为 $6480/14400=9/20$，从而 $m+n=29$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=6"
+  },
+  "aime-2026i-q10": {
+    "summary": "Triangle $ABC$ has side lengths $AB=13$, $BC=14$, $CA=15$. Rotate it about its circumcenter to $A'B'C'$ so that $A'C'\\perp BC$, choosing the orientation in which $A'$ and $B$ lie on opposite sides of $B'C'$. Find the integer nearest the area of hexagon $AA'CC'BB'$.",
+    "summaryZh": "三角形 $ABC$ 的边长为 $AB=13$、$BC=14$、$CA=15$。绕其外心旋转得到 $A'B'C'$，使 $A'C'\\perp BC$，并取 $A'$ 与 $B$ 位于直线 $B'C'$ 两侧的方向。求六边形 $AA'CC'BB'$ 面积的最接近整数。",
+    "answer": "156",
+    "answerZh": "156",
+    "methods": [
+      {
+        "title": "Split the hexagon by its diagonal pairs",
+        "titleZh": "按两组对角线分割六边形",
+        "topics": [
+          {"en": "Quadrilateral area", "zh": "四边形面积"},
+          {"en": "Law of cosines", "zh": "余弦定理"},
+          {"en": "Rotations", "zh": "旋转"}
+        ],
+        "steps": [
+          "Let $\\theta$ be the rotation angle. The selected orientation gives $\\theta=90^\\circ-\\angle BCA$. The hexagon splits into quadrilaterals $A'CC'B$ and $AA'BB'$; for a quadrilateral with diagonals $d_1,d_2$ meeting at angle $\\phi$, its area is $\\tfrac12d_1d_2\\sin\\phi$.",
+          "The first quadrilateral has perpendicular diagonals $A'C'=15$ and $BC=14$, so its area is $105$. Also $\\cos\\angle BCA=(14^2+15^2-13^2)/(2\\cdot14\\cdot15)=3/5$, hence $\\sin\\theta=3/5$.",
+          "The second quadrilateral has diagonals $AB=A'B'=13$ meeting at angle $\\theta$, so its area is $\\tfrac12\\cdot13^2\\cdot3/5=507/10$. The total is $105+507/10=155.7$, whose nearest integer is $156$."
+        ],
+        "stepsZh": [
+          "设旋转角为 $\\theta$。由题目指定的方向，$\\theta=90^\\circ-\\angle BCA$。六边形可分成四边形 $A'CC'B$ 与 $AA'BB'$；对角线长为 $d_1,d_2$、夹角为 $\\phi$ 的四边形面积为 $\\tfrac12d_1d_2\\sin\\phi$。",
+          "第一个四边形的两条对角线 $A'C'=15$、$BC=14$ 互相垂直，面积为 $105$。又由余弦定理，$\\cos\\angle BCA=(14^2+15^2-13^2)/(2\\cdot14\\cdot15)=3/5$，所以 $\\sin\\theta=3/5$。",
+          "第二个四边形的两条对角线 $AB=A'B'=13$，夹角为 $\\theta$，面积为 $\\tfrac12\\cdot13^2\\cdot3/5=507/10$。总面积 $105+507/10=155.7$，最接近整数为 $156$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=7"
+  },
+  "aime-2026i-q11": {
+    "summary": "Place $1,2,\\ldots,64$ into an $8\\times8$ grid. Let $M$ be the sum of $|x-y|$ over every horizontally or vertically adjacent pair of cells. Find the remainder modulo $1000$ of the largest possible $M$.",
+    "summaryZh": "把整数 $1,2,\\ldots,64$ 各放入 $8\\times8$ 方格的一格。对每一对水平或竖直相邻格中的数 $x,y$，累加 $|x-y|$ 得到 $M$。求 $M$ 最大值除以 $1000$ 的余数。",
+    "answer": "896",
+    "answerZh": "896",
+    "methods": [
+      {
+        "title": "Path bound and checkerboard extremizer",
+        "titleZh": "路径上界与棋盘染色极值构造",
+        "topics": [
+          {"en": "Extremal principle", "zh": "极值原理"},
+          {"en": "Rearrangement inequality", "zh": "重排不等式"},
+          {"en": "Checkerboard coloring", "zh": "棋盘染色"}
+        ],
+        "steps": [
+          "For eight values $a>b>c>d>e>f>g>h$ on a path, the sum of the seven adjacent absolute differences is at most $2(a+b+c)+d-e-2(f+g+h)$; an alternating order such as $e,a,f,b,g,c,h,d$ attains it. Apply this lemma to every row and every column.",
+          "After summing the sixteen path bounds, rearrangement places the largest $18$ numbers in interior cells with coefficient $+4$, the next $12$ in edge cells with coefficient $+3$, and the next $2$ in corners with coefficient $+2$. Symmetrically the smallest $18,12,2$ receive coefficients $-4,-3,-2$. Thus $M\\le4\\sum_{47}^{64}j+3\\sum_{35}^{46}j+2(33+34)-2(31+32)-3\\sum_{19}^{30}j-4\\sum_{1}^{18}j=3896$.",
+          "This bound is attainable. Color the board as a checkerboard with $(1,1)$ black. Put $33,34$ on the two black corners and $31,32$ on the white corners; put $35$ through $46$ on black noncorner boundary cells and $19$ through $30$ on white ones; put $47$ through $64$ on black interior cells and $1$ through $18$ on white interior cells. Every edge joins a larger black entry to a smaller white entry, so the displayed coefficient sum is exactly the adjacent-difference sum.",
+          "Therefore the maximum is $3896$, whose remainder modulo $1000$ is $896$."
+        ],
+        "stepsZh": [
+          "对路径上的八个数 $a>b>c>d>e>f>g>h$，七个相邻差的绝对值之和至多为 $2(a+b+c)+d-e-2(f+g+h)$；交替排列 $e,a,f,b,g,c,h,d$ 可取到等号。对每一行和每一列应用此引理。",
+          "把十六个路径上界相加后，由重排不等式，最大的 $18$ 个数应放在系数 $+4$ 的内部格，随后 $12$ 个放在系数 $+3$ 的边界非角格，再后 $2$ 个放在系数 $+2$ 的角格；最小的 $18,12,2$ 个数分别对应系数 $-4,-3,-2$。因此 $M\\le4\\sum_{47}^{64}j+3\\sum_{35}^{46}j+2(33+34)-2(31+32)-3\\sum_{19}^{30}j-4\\sum_{1}^{18}j=3896$。",
+          "该上界可以达到。把棋盘染成黑白相间并令 $(1,1)$ 为黑格：两个黑角放 $33,34$，两个白角放 $31,32$；黑色边界非角格放 $35$ 到 $46$，白色对应格放 $19$ 到 $30$；黑色内部格放 $47$ 到 $64$，白色内部格放 $1$ 到 $18$。每条边都连接一个较大的黑格数和较小的白格数，因此相邻差之和恰为上述系数和。",
+          "故最大值为 $3896$，除以 $1000$ 的余数为 $896$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=8"
+  },
+  "aime-2026i-q12": {
+    "summary": "In plane $P$, right triangle $ABC$ has $AB=6$, $AC=4$, and right angle at $A$. Reflect its centroid across $BC$ to $D$. Spheres of radii $1,2,3,r$, tangent to $P$ at $A,B,C,D$, lie on one side of $P$ and are also tangent on the same side to a second plane $T$. If $r=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "平面 $P$ 内的直角三角形 $ABC$ 满足 $AB=6$、$AC=4$，直角在 $A$。把重心关于 $BC$ 反射得到 $D$。半径分别为 $1,2,3,r$ 的四个球在 $A,B,C,D$ 处与 $P$ 相切，均位于 $P$ 同侧，并且也在同一侧与另一平面 $T$ 相切。若 $r=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "161",
+    "answerZh": "161",
+    "methods": [
+      {
+        "title": "Use the affine radius function on the base plane",
+        "titleZh": "利用底面上的仿射半径函数",
+        "topics": [
+          {"en": "Coordinate geometry", "zh": "坐标几何"},
+          {"en": "Reflections", "zh": "反射"},
+          {"en": "Affine functions", "zh": "仿射函数"}
+        ],
+        "steps": [
+          "Set $A=(0,0)$, $B=(6,0)$, and $C=(0,4)$. The centroid is $G=(2,4/3)$. Since $BC$ is $2x+3y=12$, reflecting $G$ across this line gives $D=(42/13,124/39)$.",
+          "For spheres tangent to the two fixed planes on the prescribed sides, the radius is an affine function of the tangency point $(x,y)$ in $P$. Write it as $\\rho(x,y)=\\alpha x+\\beta y+\\gamma$. The given radii at $A,B,C$ yield $\\gamma=1$, $6\\alpha+1=2$, and $4\\beta+1=3$, so $\\rho=1+x/6+y/2$.",
+          "Therefore $r=1+(42/13)/6+(124/39)/2=122/39$. The fraction is reduced, and $122+39=161$."
+        ],
+        "stepsZh": [
+          "取 $A=(0,0)$、$B=(6,0)$、$C=(0,4)$。重心为 $G=(2,4/3)$。直线 $BC$ 的方程是 $2x+3y=12$，把 $G$ 关于该直线反射得到 $D=(42/13,124/39)$。",
+          "对同时与两个固定平面按指定侧相切的球，其半径是底面切点 $(x,y)$ 的仿射函数。写成 $\\rho(x,y)=\\alpha x+\\beta y+\\gamma$。由 $A,B,C$ 处半径分别为 $1,2,3$，得 $\\gamma=1$、$6\\alpha+1=2$、$4\\beta+1=3$，所以 $\\rho=1+x/6+y/2$。",
+          "于是 $r=1+(42/13)/6+(124/39)/2=122/39$。该分数已最简，故 $122+39=161$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=10"
+  },
+  "aime-2026i-q13": {
+    "summary": "For $0\\le r<502$, let $S_r=\\sum_{m\\ge0}\\binom{10000}{502m+r}$, with out-of-range binomial coefficients taken as $0$. How many of $S_0,S_1,\\ldots,S_{501}$ are divisible by the prime $503$?",
+    "summaryZh": "对 $0\\le r<502$，定义 $S_r=\\sum_{m\\ge0}\\binom{10000}{502m+r}$，下标超过范围时二项式系数视为 $0$。在 $S_0,S_1,\\ldots,S_{501}$ 中，有多少个能被素数 $503$ 整除？",
+    "answer": "039",
+    "answerZh": "039",
+    "methods": [
+      {
+        "title": "Reduce the binomial polynomial over the finite field",
+        "titleZh": "在有限域中约化二项式多项式",
+        "topics": [
+          {"en": "Finite fields", "zh": "有限域"},
+          {"en": "Fermat's little theorem", "zh": "费马小定理"},
+          {"en": "Polynomial roots", "zh": "多项式根"}
+        ],
+        "steps": [
+          "Work modulo $503$. For each residue $b$, Fermat gives $b^{503}=b$, so positive exponents may be reduced modulo $502$. Aggregating the coefficients of $(1+x)^{10000}$ by their exponents modulo $502$ gives a polynomial $F(x)=1+\\sum_{r=1}^{501}S_rx^r+(S_0-1)x^{502}$ satisfying $F(b)=(1+b)^{10000}$ for every $b\\in\\mathbb F_{503}$.",
+          "Because $10000=19\\cdot503+443$, Fermat also gives $(1+b)^{10000}=(1+b)^{19+443}=(1+b)^{462}$. Both $F(x)$ and $(1+x)^{462}$ have degree below $503$ and agree at all $503$ field elements, hence they are the same polynomial modulo $503$.",
+          "Comparing coefficients yields $S_0\\equiv1$, $S_r\\equiv\\binom{462}{r}$ for $1\\le r\\le462$, and $S_r\\equiv0$ for $463\\le r\\le501$. Since $462<503$, none of $\\binom{462}{r}$ is divisible by $503$.",
+          "Thus precisely $501-462=39$ of the listed sums are multiples of $503$, giving the AIME answer $039$."
+        ],
+        "stepsZh": [
+          "在模 $503$ 下计算。对每个剩余类 $b$，费马小定理给出 $b^{503}=b$，所以正指数可按模 $502$ 约化。把 $(1+x)^{10000}$ 的系数按指数模 $502$ 汇总，得到 $F(x)=1+\\sum_{r=1}^{501}S_rx^r+(S_0-1)x^{502}$，并且对每个 $b\\in\\mathbb F_{503}$ 都有 $F(b)=(1+b)^{10000}$。",
+          "由于 $10000=19\\cdot503+443$，再次利用费马小定理得 $(1+b)^{10000}=(1+b)^{19+443}=(1+b)^{462}$。$F(x)$ 与 $(1+x)^{462}$ 的次数都小于 $503$，却在域中全部 $503$ 个点取值相同，因此它们模 $503$ 为同一多项式。",
+          "比较系数得到 $S_0\\equiv1$；当 $1\\le r\\le462$ 时，$S_r\\equiv\\binom{462}{r}$；当 $463\\le r\\le501$ 时，$S_r\\equiv0$。因为 $462<503$，这些二项式系数均不被 $503$ 整除。",
+          "所以恰有 $501-462=39$ 个和是 $503$ 的倍数，AIME 格式答案为 $039$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=11"
+  },
+  "aime-2026i-q14": {
+    "summary": "An equiangular pentagon has sum of squared side lengths $308$ and sum of squared diagonal lengths $800$. Its perimeter squared is $m\\sqrt n$, where $n$ is squarefree. Find $m+n$.",
+    "summaryZh": "一个等角五边形的五条边长平方和为 $308$，五条对角线长平方和为 $800$。其周长平方为 $m\\sqrt n$，其中 $n$ 不含任何素数平方因子。求 $m+n$。",
+    "answer": "681",
+    "answerZh": "681",
+    "methods": [
+      {
+        "title": "Encode the five directions by fifth roots of unity",
+        "titleZh": "用五次单位根表示五个边方向",
+        "topics": [
+          {"en": "Complex numbers", "zh": "复数"},
+          {"en": "Roots of unity", "zh": "单位根"},
+          {"en": "Cyclic sums", "zh": "循环和"}
+        ],
+        "steps": [
+          "Let the consecutive side lengths be $a_0,\\ldots,a_4$ and $\\omega=e^{2\\pi i/5}$. Closure of the equiangular pentagon is $\\sum a_k\\omega^k=0$. Put $A=\\sum a_k^2$, $B=\\sum a_ka_{k+1}$, and $C=\\sum a_ka_{k+2}$, with indices modulo $5$.",
+          "Let $u=\\omega+\\omega^{-1}=(\\sqrt5-1)/2$ and $v=\\omega^2+\\omega^{-2}=-(\\sqrt5+1)/2$. Squaring the closure equation in modulus gives $A+uB+vC=0$. The diagonal-square sum is $\\sum|a_k+a_{k+1}\\omega|^2=2A+uB=800$.",
+          "Since $A=308$, we obtain $uB=184$, hence $B=92(1+\\sqrt5)$. The closure relation then gives $vC=-492$, so $C=-246(1-\\sqrt5)$.",
+          "The perimeter square is $(\\sum a_k)^2=A+2B+2C=676\\sqrt5$. Thus $m=676$, $n=5$, and $m+n=681$."
+        ],
+        "stepsZh": [
+          "设依次的五条边长为 $a_0,\\ldots,a_4$，并令 $\\omega=e^{2\\pi i/5}$。等角五边形闭合等价于 $\\sum a_k\\omega^k=0$。定义 $A=\\sum a_k^2$、$B=\\sum a_ka_{k+1}$、$C=\\sum a_ka_{k+2}$，指标均按模 $5$ 计算。",
+          "令 $u=\\omega+\\omega^{-1}=(\\sqrt5-1)/2$，$v=\\omega^2+\\omega^{-2}=-(\\sqrt5+1)/2$。对闭合式取模平方得 $A+uB+vC=0$。五条对角线平方和为 $\\sum|a_k+a_{k+1}\\omega|^2=2A+uB=800$。",
+          "由 $A=308$ 得 $uB=184$，因此 $B=92(1+\\sqrt5)$。代回闭合关系得 $vC=-492$，从而 $C=-246(1-\\sqrt5)$。",
+          "周长平方为 $(\\sum a_k)^2=A+2B+2C=676\\sqrt5$。故 $m=676$、$n=5$，答案为 $681$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=12"
+  },
+  "aime-2026i-q15": {
+    "summary": "In a $2n\\times2n$ cell grid, an $a\\times b$ cell loop is the boundary layer of $2a+2b-4$ cells surrounding an $(a-2)\\times(b-2)$ rectangle, which may be empty. Count the partitions of a $10\\times10$ grid into exactly five such rectangular cell loops, with every cell used once.",
+    "summaryZh": "在 $2n\\times2n$ 方格中，一个 $a\\times b$ 格环是包围某个 $(a-2)\\times(b-2)$ 长方形（允许为空）的边界层，共含 $2a+2b-4$ 个格。求把 $10\\times10$ 方格恰好分成五个这样的长方形格环、且每格恰用一次的分法数。",
+    "answer": "083",
+    "answerZh": "083",
+    "methods": [
+      {
+        "title": "Encode loop edges by Catalan words",
+        "titleZh": "用 Catalan 括号序列编码格环边界",
+        "topics": [
+          {"en": "Catalan numbers", "zh": "Catalan 数"},
+          {"en": "Bijections", "zh": "双射"},
+          {"en": "Inclusion-exclusion", "zh": "容斥原理"}
+        ],
+        "steps": [
+          "For a partition of a $2n\\times2n$ grid into $n$ loops, each loop contributes two vertical boundary segments and two horizontal ones. Either every column contains a vertical loop edge or every row contains a horizontal loop edge: otherwise a column with no vertical edge and a row with no horizontal edge would meet in an uncovered cell.",
+          "Suppose every column has a vertical edge. Label a column $L$ if it contains a left edge and $R$ if it contains a right edge. There are $n$ of each, and every prefix has at least as many $L$'s as $R$'s. Conversely, matching each $R$ with its corresponding unmatched $L$ uniquely reconstructs the nested or disjoint loops. Hence these partitions are counted by the Catalan number $C_n$.",
+          "By symmetry, $C_n$ partitions have a horizontal edge in every row. Exactly one partition belongs to both classes: the $n$ concentric square loops. Therefore the total is $2C_n-1$.",
+          "For the $10\\times10$ grid, $n=5$ and $C_5=\\frac1{6}\\binom{10}{5}=42$. The answer is $2\\cdot42-1=83$, written $083$."
+        ],
+        "stepsZh": [
+          "把 $2n\\times2n$ 方格分成 $n$ 个格环时，每个格环有两条竖直边界和两条水平边界。要么每一列都含某个格环的竖直边，要么每一行都含某个格环的水平边；否则，一条没有竖边的列与一条没有横边的行交出的格子将不属于任何格环。",
+          "设每列都有竖直边。若该列含格环左边界则记为 $L$，含右边界则记为 $R$。两者各有 $n$ 个，而且每个前缀中的 $L$ 不少于 $R$。反过来，把每个 $R$ 与此前尚未匹配的对应 $L$ 配对，可唯一恢复互相嵌套或分离的格环。因此这类分法由 Catalan 数 $C_n$ 计数。",
+          "对称地，每行都有水平边的分法也有 $C_n$ 种。两类中恰有一种重复，即 $n$ 个同心正方形格环。因此总数为 $2C_n-1$。",
+          "对 $10\\times10$ 方格，$n=5$ 且 $C_5=\\frac1{6}\\binom{10}{5}=42$。故答案为 $2\\cdot42-1=83$，写作 $083$。"
+        ],
+        "credit": "MAA AIME Editorial Board; rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://www.ptsd.k12.pa.us/Downloads/2026%20AIME%20I%20Solutions.pdf#page=13"
+  }
+}
