@@ -1,0 +1,203 @@
+{
+  "usajmo-2026-q1": {
+    "summary": "Let $a,b,c$ be distinct positive integers satisfying $ab+c=c^2$. Prove that $(a-b)^2\\ge 4c$.",
+    "summaryZh": "设 $a,b,c$ 是互不相同的正整数，且满足 $ab+c=c^2$。证明 $(a-b)^2\\ge 4c$。",
+    "answer": "The inequality always holds; equivalently, $a+b\\ge 2c$.",
+    "answerZh": "该不等式恒成立；等价地，$a+b\\ge 2c$。",
+    "methods": [
+      {
+        "title": "Convert the target and compare the two factors",
+        "titleZh": "转化目标并比较两个因数",
+        "topics": [
+          {"en": "Diophantine equations", "zh": "丢番图方程"},
+          {"en": "Monotonicity", "zh": "单调性"},
+          {"en": "Inequalities", "zh": "不等式"}
+        ],
+        "steps": [
+          "From $ab=c(c-1)$, the desired inequality is equivalent to a simpler sum bound: $$ (a-b)^2\\ge4c \\iff (a+b)^2\\ge4ab+4c=4c^2 \\iff a+b\\ge2c. $$ All quantities are positive, so taking square roots is legitimate.",
+          "Interchange $a,b$ if necessary and assume $a>b$. We claim $a>c$ and $b<c-1$. Indeed, if $a\\le c-1$, then $b=c(c-1)/a\\ge c>a$, a contradiction. Also $a\\ne c$ by distinctness, so $a>c$, and then $b=c(c-1)/a<c-1$.",
+          "For $x>\\sqrt{c(c-1)}$, define $$f(x)=x+\\frac{c(c-1)}x.$$ Its derivative is $f'(x)=1-c(c-1)/x^2>0$, so $f$ is strictly increasing on this interval. Since $a>c>\\sqrt{c(c-1)}$, $$a+b=f(a)>f(c)=c+(c-1)=2c-1.$$",
+          "Because $a+b$ is an integer, $a+b>2c-1$ implies $a+b\\ge2c$. The equivalent form from the first step now gives $(a-b)^2\\ge4c$."
+        ],
+        "stepsZh": [
+          "由 $ab=c(c-1)$，原不等式可化为更简单的和式下界：$$ (a-b)^2\\ge4c \\iff (a+b)^2\\ge4ab+4c=4c^2 \\iff a+b\\ge2c. $$ 所有量均为正，因此开平方不会改变等价性。",
+          "必要时交换 $a,b$，设 $a>b$。下面说明 $a>c$ 且 $b<c-1$。若 $a\\le c-1$，则 $b=c(c-1)/a\\ge c>a$，矛盾。又因三数互不相同，$a\\ne c$，所以 $a>c$；继而 $b=c(c-1)/a<c-1$。",
+          "在 $x>\\sqrt{c(c-1)}$ 上定义 $$f(x)=x+\\frac{c(c-1)}x.$$ 因为 $f'(x)=1-c(c-1)/x^2>0$，故 $f$ 在该区间严格递增。由 $a>c>\\sqrt{c(c-1)}$，$$a+b=f(a)>f(c)=c+(c-1)=2c-1.$$",
+          "$a+b$ 是整数，所以 $a+b>2c-1$ 推出 $a+b\\ge2c$。再利用第一步的等价变形，即得 $(a-b)^2\\ge4c$。"
+        ],
+        "credit": "Evan Chen, JMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2026-notes.pdf#page=3"
+  },
+  "usajmo-2026-q2": {
+    "summary": "There are $m$ distinguishable foxes and $n$ distinguishable bunnies in labeled seats around a circular table. An adjacent fox and bunny may swap. From any fixed starting configuration, determine the number of reachable configurations; rotations and reflections count as different.",
+    "summaryZh": "圆桌周围有 $m$ 只可区分的狐狸和 $n$ 只可区分的兔子，座位均有固定编号。相邻的一只狐狸与一只兔子可以交换位置。求从任意给定初始状态出发可到达的状态数；旋转或翻转后的状态仍视为不同。",
+    "answer": "If $m,n\\ge1$, the number is $\\displaystyle \\binom{m+n}{n}\\operatorname{lcm}(m,n)$. If $m=0$ or $n=0$, it is $1$.",
+    "answerZh": "若 $m,n\\ge1$，答案为 $\\displaystyle \\binom{m+n}{n}\\operatorname{lcm}(m,n)$；若 $m=0$ 或 $n=0$，答案为 $1$。",
+    "methods": [
+      {
+        "title": "Separate color patterns from cyclic label orders",
+        "titleZh": "分离颜色排列与标签循环顺序",
+        "topics": [
+          {"en": "Invariants", "zh": "不变量"},
+          {"en": "Cyclic permutations", "zh": "循环排列"},
+          {"en": "Bijections", "zh": "双射"},
+          {"en": "Least common multiple", "zh": "最小公倍数"}
+        ],
+        "steps": [
+          "Assume $m,n\\ge1$ and label the seats $1,2,\\ldots,m+n$ cyclically. Ignoring animal labels, adjacent unlike colors can be swapped until any binary word with $m$ fox positions and $n$ bunny positions is obtained. Thus all $\\binom{m+n}{n}$ color patterns are reachable. A fixed swap sequence between two color patterns is reversible, so every color pattern supports the same number of reachable label arrangements.",
+          "Swaps never change the cyclic order of the foxes among themselves or of the bunnies among themselves. Relabel cyclically so the initial orders are $F_1,F_2,\\ldots,F_m$ and $B_1,B_2,\\ldots,B_n$. A possible pair of cyclic orders is then described by $[i,j]$, meaning that the fox list begins with $F_i$ and the bunny list begins with $B_j$.",
+          "The pair $[i,j]$ changes only when a swap crosses the cut between seats $m+n$ and $1$. Such a swap changes it to $[i+1,j-1]$ or $[i-1,j+1]$, with indices read modulo $m$ and $n$. Hence $i+j$ modulo $g=\\gcd(m,n)$ is invariant. Among the $mn$ pairs, exactly $mn/g=\\operatorname{lcm}(m,n)$ have the required invariant value, so this is an upper bound.",
+          "The bound is attained. Start with the canonical color pattern $F_1\\cdots F_mB_1\\cdots B_n$. Slide $B_n$ across the circular cut and through the fox block, and then slide $F_1$ through the bunny block. The color pattern returns to the canonical one while $[i,j]$ becomes $[i+1,j-1]$. Repeating this operation has orbit length $\\operatorname{lcm}(m,n)$, so all admissible cyclic-order pairs occur.",
+          "Multiplying the $\\binom{m+n}{n}$ color patterns by the $\\operatorname{lcm}(m,n)$ label-order pairs gives the formula. If one species is absent, no swap is possible and only the starting configuration is reachable."
+        ],
+        "stepsZh": [
+          "先设 $m,n\\ge1$，并将座位依次编号为 $1,2,\\ldots,m+n$。暂时忽略动物标签，相邻异色位置可以交换，因此任意含 $m$ 个狐狸位和 $n$ 个兔子位的二元排列都可到达，共有 $\\binom{m+n}{n}$ 种颜色排列。连接两种颜色排列的固定交换序列可逆，所以每种颜色排列所对应的可达标签排列数相同。",
+          "任何交换都不会改变狐狸彼此之间的循环顺序，也不会改变兔子彼此之间的循环顺序。循环重编号后，可设初始顺序分别为 $F_1,F_2,\\ldots,F_m$ 与 $B_1,B_2,\\ldots,B_n$。用 $[i,j]$ 表示狐狸循环序列从 $F_i$ 开始、兔子循环序列从 $B_j$ 开始。",
+          "只有交换第 $m+n$ 号与第 $1$ 号座位上的动物时，$[i,j]$ 才会改变；此时它变为 $[i+1,j-1]$ 或 $[i-1,j+1]$，下标分别模 $m,n$ 计算。因此若 $g=\\gcd(m,n)$，则 $i+j\\pmod g$ 保持不变。在全部 $mn$ 个二元组中，恰有 $mn/g=\\operatorname{lcm}(m,n)$ 个具有初始不变量值，所以这是上界。",
+          "该上界可以达到。从标准颜色排列 $F_1\\cdots F_mB_1\\cdots B_n$ 出发，先让 $B_n$ 跨过圆周编号的切口并穿过狐狸块，再让 $F_1$ 穿过兔子块。最终颜色排列恢复，而 $[i,j]$ 变为 $[i+1,j-1]$。重复此操作，其轨道长度正是 $\\operatorname{lcm}(m,n)$，所以全部允许的循环顺序都能出现。",
+          "将 $\\binom{m+n}{n}$ 种颜色排列与每种颜色排列下的 $\\operatorname{lcm}(m,n)$ 种标签循环顺序相乘，即得答案。若某一物种数量为零，则无法交换，只有初始状态一种。"
+        ],
+        "credit": "Evan Chen, JMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2026-notes.pdf#page=4"
+  },
+  "usajmo-2026-q3": {
+    "summary": "Let $ABC$ be an acute scalene triangle with no angle $60^\\circ$, and let $\\Omega$ be its circumcircle. For each of $B,C$, take the equilateral triangle inscribed in $\\Omega$ having that point as one vertex, and let $\\ell_B,\\ell_C$ join its other two vertices. Put $Y=AC\\cap\\ell_B$ and $Z=AB\\cap\\ell_C$. The circumcircle of $AYZ$ meets $\\Omega$ again at $P$; set $D=BC\\cap YZ$ and $E=PA\\cap YZ$. Prove $PE=PD$.",
+    "summaryZh": "设锐角不等边三角形 $ABC$ 的三个角均不等于 $60^\\circ$，其外接圆为 $\\Omega$。分别在 $\\Omega$ 上取以 $B$、$C$ 为一个顶点的内接等边三角形，并用 $\\ell_B,\\ell_C$ 表示各自另两个顶点的连线。令 $Y=AC\\cap\\ell_B$、$Z=AB\\cap\\ell_C$。圆 $AYZ$ 与 $\\Omega$ 的另一交点为 $P$，再令 $D=BC\\cap YZ$、$E=PA\\cap YZ$。证明 $PE=PD$。",
+    "answer": "$\\triangle PDE$ is isosceles with $PE=PD$.",
+    "answerZh": "$\\triangle PDE$ 为等腰三角形，且 $PE=PD$。",
+    "methods": [
+      {
+        "title": "Miquel reduction and a unit-circle computation",
+        "titleZh": "米克尔点化简与单位圆复数计算",
+        "topics": [
+          {"en": "Complex geometry", "zh": "复数几何"},
+          {"en": "Miquel point", "zh": "米克尔点"},
+          {"en": "Directed angles", "zh": "有向角"},
+          {"en": "Equilateral triangles", "zh": "等边三角形"}
+        ],
+        "steps": [
+          "The four lines $AB,AC,BC,YZ$ form a complete quadrilateral. Since $P$ lies on both $(ABC)$ and $(AYZ)$, Miquel's theorem gives $P\\in(BDZ)$. Hence, using directed angles, $$\\angle PDE=\\angle PDZ=\\angle PBZ=\\angle PBA,$$ while $$\\angle DEP=\\angle(YZ,AP).$$ Thus it is enough to prove $$\\angle PBA=\\angle(YZ,AP).\\tag{1}$$ Equal base angles in $\\triangle PDE$ will then give $PE=PD$.",
+          "Use complex coordinates with $\\Omega$ as the unit circle, and denote the coordinates of $A,B,C,P,Y,Z$ by $a,b,c,p,y,z$. Put $\\rho=e^{2\\pi i/3}$. The line $\\ell_B$ joins $\\rho b$ and $\\rho^2b$, and $\\ell_C$ is analogous. Solving the two line intersections with $AC$ and $AB$ gives $$y=\\frac{b(ab+bc+ca)}{b^2-ac},\\qquad z=\\frac{c(ab+bc+ca)}{c^2-ab}.\\tag{2}$$ The excluded $60^\\circ$ cases are exactly the degeneracies that would make these constructions collapse.",
+          "The second common point of $(ABC)$ and $(AYZ)$ satisfies the standard Miquel cross-ratio relation $$\\frac{p-z}{p-y}=\\frac{p-b}{p-c}.$$ Solving it and substituting (2) yields $$p=\\frac{ab+bc+ca}{a+b+c}.\\tag{3}$$ This expression also has modulus $1$, as required for $P\\in\\Omega$.",
+          "Subtracting the two expressions in (2), then using (3), gives $$y-z=-\\frac{(ab+bc+ca)^2(b-c)}{(b^2-ac)(c^2-ab)},$$ and therefore $$\\frac{p}{y-z}=\\frac{(b^2-ac)(c^2-ab)}{(b-c)(a+b+c)(ab+bc+ca)}.\\tag{4}$$ Because $|a|=|b|=|c|=1$, conjugating the right side of (4) replaces it by its negative. Consequently $p/(y-z)$ is purely imaginary.",
+          "For points on the unit circle, $(p-a)/(p+a)$ is also purely imaginary. The directed-angle identity (1) is equivalently encoded by $$\\frac{p-a}{p+a}\\cdot\\frac{p}{y-z}\\in\\mathbb R.$$ Both factors are purely imaginary, so their product is real. This proves (1), hence $\\angle PDE=\\angle DEP$ and finally $PE=PD$."
+        ],
+        "stepsZh": [
+          "直线 $AB,AC,BC,YZ$ 构成完全四边形。因 $P$ 同时位于圆 $(ABC)$ 与圆 $(AYZ)$ 上，由米克尔定理可知 $P\\in(BDZ)$。使用有向角，$$\\angle PDE=\\angle PDZ=\\angle PBZ=\\angle PBA,$$ 而 $$\\angle DEP=\\angle(YZ,AP).$$ 因此只需证明 $$\\angle PBA=\\angle(YZ,AP).\\tag{1}$$ 届时三角形 $PDE$ 的两个底角相等，从而 $PE=PD$。",
+          "以 $\\Omega$ 为单位圆建立复平面，分别用 $a,b,c,p,y,z$ 表示 $A,B,C,P,Y,Z$ 的复坐标，并令 $\\rho=e^{2\\pi i/3}$。直线 $\\ell_B$ 连接 $\\rho b$ 与 $\\rho^2b$，$\\ell_C$ 同理。分别求它们与 $AC,AB$ 的交点，可得 $$y=\\frac{b(ab+bc+ca)}{b^2-ac},\\qquad z=\\frac{c(ab+bc+ca)}{c^2-ab}.\\tag{2}$$ 题设排除 $60^\\circ$，正是为了避免这些构造退化。",
+          "圆 $(ABC)$ 与圆 $(AYZ)$ 的第二交点满足标准的米克尔交比关系 $$\\frac{p-z}{p-y}=\\frac{p-b}{p-c}.$$ 解出 $p$ 并代入 (2)，得到 $$p=\\frac{ab+bc+ca}{a+b+c}.\\tag{3}$$ 该表达式的模为 $1$，与 $P\\in\\Omega$ 一致。",
+          "将 (2) 中两式相减，再利用 (3)，得到 $$y-z=-\\frac{(ab+bc+ca)^2(b-c)}{(b^2-ac)(c^2-ab)},$$ 因而 $$\\frac{p}{y-z}=\\frac{(b^2-ac)(c^2-ab)}{(b-c)(a+b+c)(ab+bc+ca)}.\\tag{4}$$ 由于 $|a|=|b|=|c|=1$，对 (4) 右端取共轭后恰好得到其相反数。因此 $p/(y-z)$ 为纯虚数。",
+          "对单位圆上的点，$(p-a)/(p+a)$ 也是纯虚数。有向角等式 (1) 等价于 $$\\frac{p-a}{p+a}\\cdot\\frac{p}{y-z}\\in\\mathbb R.$$ 两个因子均为纯虚数，其乘积为实数，所以 (1) 成立。于是 $\\angle PDE=\\angle DEP$，最终得到 $PE=PD$。"
+        ],
+        "credit": "Evan Chen, JMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2026-notes.pdf#page=6"
+  },
+  "usajmo-2026-q4": {
+    "summary": "Triangle $ABC$ has circumcircle $\\Omega$ and circumcenter $O$, and $AO$ meets $BC$ at $D$. Let $X$ be the excenter opposite $A$ of $\\triangle ABD$, and $Y$ the excenter opposite $A$ of $\\triangle ACD$. Prove that $X\\in\\Omega$ implies $Y\\in\\Omega$.",
+    "summaryZh": "三角形 $ABC$ 的外接圆为 $\\Omega$，外心为 $O$，直线 $AO$ 与 $BC$ 交于 $D$。设 $X$、$Y$ 分别为三角形 $ABD$、$ACD$ 中与顶点 $A$ 相对的旁心。证明：若 $X\\in\\Omega$，则 $Y\\in\\Omega$。",
+    "answer": "The hypothesis forces $\\angle A=90^\\circ$; in that configuration the $A$-excenter $Y$ of $\\triangle ACD$ is the midpoint of the minor arc $CE$, where $E$ is the antipode of $A$, so $Y\\in\\Omega$.",
+    "answerZh": "题设先迫使 $\\angle A=90^\\circ$；在此构型中，若 $E$ 是 $A$ 的对径点，则三角形 $ACD$ 的 $A$-旁心 $Y$ 恰为劣弧 $CE$ 的中点，因此 $Y\\in\\Omega$。",
+    "methods": [
+      {
+        "title": "Turn the excenter condition into a right angle",
+        "titleZh": "把旁心条件转化为直角",
+        "topics": [
+          {"en": "Excenters", "zh": "旁心"},
+          {"en": "Angle bisectors", "zh": "角平分线"},
+          {"en": "Unit-circle geometry", "zh": "单位圆几何"},
+          {"en": "Arc midpoints", "zh": "弧中点"}
+        ],
+        "steps": [
+          "Let $E$ be the antipode of $A$ on $\\Omega$. Work on the unit circle and write lowercase letters for complex coordinates. Because $A,O,D,E$ are collinear, line $AX$ is a bisector of the angle between $AB$ and $AE$. For a point $X$ on the unit circle, this angle-bisector condition is equivalent to $$x^2=be.\\tag{1}$$ The statement is independent of whether the relevant bisector is internal or external.",
+          "Since $B,D,C$ are collinear, line $BX$ is also a bisector of the angle between $BA$ and $BC$. The same unit-circle chord-bisector relation gives $$x^2=ac.\\tag{2}$$ From (1), (2), and $e=-a$, we obtain $ac=be=-ab$, hence $c=-b$.",
+          "Thus $BC$ is a diameter of $\\Omega$, so $\\angle BAC=90^\\circ$. In particular $O$ lies on $BC$, and since $D=AO\\cap BC$, we have $D=O$. Also $E$ is the point opposite $A$, so $ABEC$ is a rectangle.",
+          "Let $Y'$ be the midpoint of the minor arc $CE$. Then $AY'$ bisects $\\angle EAC=\\angle DAC$. Moreover $DY'\\parallel AC$. Because $D=O$, triangle $ADC$ is isosceles with $AD=DC$; the line through $D$ parallel to $AC$ is the external angle bisector at $D$. Therefore $Y'$ lies on the internal bisector at $A$ and the external bisector at $D$ of $\\triangle ACD$, so $Y'$ is precisely its $A$-excenter $Y$.",
+          "By construction $Y'$ lies on $\\Omega$. Hence $Y=Y'\\in\\Omega$, as required."
+        ],
+        "stepsZh": [
+          "设 $E$ 为 $A$ 在 $\\Omega$ 上的对径点。以 $\\Omega$ 为单位圆，并用相应小写字母表示复坐标。由于 $A,O,D,E$ 共线，直线 $AX$ 平分直线 $AB$ 与 $AE$ 所成的角。对单位圆上的点 $X$，这一角平分条件等价于 $$x^2=be.\\tag{1}$$ 无论这里取内角平分线还是外角平分线，该关系都成立。",
+          "又因 $B,D,C$ 共线，直线 $BX$ 平分直线 $BA$ 与 $BC$ 所成的角。同一单位圆弦端点关系给出 $$x^2=ac.\\tag{2}$$ 结合 (1)、(2) 以及 $e=-a$，得到 $ac=be=-ab$，故 $c=-b$。",
+          "所以 $BC$ 是 $\\Omega$ 的直径，从而 $\\angle BAC=90^\\circ$。此时 $O\\in BC$，又 $D=AO\\cap BC$，因此 $D=O$。同时 $E$ 为 $A$ 的对径点，故 $ABEC$ 构成矩形。",
+          "设 $Y'$ 为劣弧 $CE$ 的中点，则 $AY'$ 平分 $\\angle EAC=\\angle DAC$。此外 $DY'\\parallel AC$。因为 $D=O$，三角形 $ADC$ 满足 $AD=DC$；过 $D$ 且平行于 $AC$ 的直线正是顶点 $D$ 的外角平分线。因此 $Y'$ 同时位于三角形 $ACD$ 的 $A$ 内角平分线与 $D$ 外角平分线上，故 $Y'$ 正是其 $A$-旁心 $Y$。",
+          "按定义 $Y'$ 位于 $\\Omega$ 上，所以 $Y=Y'\\in\\Omega$，结论成立。"
+        ],
+        "credit": "Evan Chen, JMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2026-notes.pdf#page=8"
+  },
+  "usajmo-2026-q5": {
+    "summary": "Call a positive integer $n$ solitary if, for every pair of nonnegative integers $a,b$ with $a+b=n$, at least one of $a,b$ contains the decimal digit $1$. Determine the number of solitary integers less than $10^{2026}$.",
+    "summaryZh": "若正整数 $n$ 满足：对任意非负整数 $a,b$，只要 $a+b=n$，则 $a,b$ 中至少一个的十进制表示含数字 $1$，就称 $n$ 为孤独数。求小于 $10^{2026}$ 的孤独数个数。",
+    "answer": "$\\displaystyle 2^{2026}-1$. The solitary numbers are exactly those with one digit $1$, only $0$ or $2$ to its left, and only $9$ to its right (leading zeros allowed).",
+    "answerZh": "$\\displaystyle 2^{2026}-1$。孤独数恰为：十进制表示中只有一个数字 $1$，其左侧各位只能是 $0$ 或 $2$，右侧各位全为 $9$（允许补前导零）。",
+    "methods": [
+      {
+        "title": "Characterize the digits by carry states",
+        "titleZh": "用逐位进位状态刻画十进制数字",
+        "topics": [
+          {"en": "Decimal digits", "zh": "十进制数位"},
+          {"en": "Carrying", "zh": "进位"},
+          {"en": "Constructive proof", "zh": "构造性证明"},
+          {"en": "Geometric series", "zh": "等比数列"}
+        ],
+        "steps": [
+          "Call a nonnegative integer clean if none of its digits is $1$. We first prove that a solitary number has exactly one digit $1$. It must have at least one, by taking $a=n,b=0$. If it has at least two, scan from right to left: below the rightmost $1$, split each digit $d$ as $0+d$ with carry $0$; at that $1$, use $2+9=11$ to create carry $1$; keep that carry through every intervening digit $d$ by choosing two non-$1$ digits with sum $d+9$; at the leftmost $1$, use $0+0+1=1$ to end the carry. Above it, again use $0+d$. The sums $9,10,\\ldots,18$ can respectively be written as $0+9,2+8,2+9,3+9,\\ldots,9+9$, so both constructed summands are clean—a contradiction.",
+          "Now suppose $n$ has exactly one digit $1$. If some digit $d$ to its right is not $9$, then $0\\le d\\le8$. At that position choose clean digits summing to $d+10$, which starts carry $1$ while producing output digit $d$. Keep the carry through the intervening positions as above, and terminate it at the unique $1$ with $0+0+1=1$. This writes $n$ as a sum of two clean numbers, so a solitary $n$ must have only $9$'s to the right of its $1$.",
+          "If a digit $d$ to the left of the unique $1$ is neither $0$ nor $2$, then $3\\le d\\le9$. At the $1$ create carry $1$ via $2+9=11$, keep it through the intervening positions, and at the chosen digit end it using $0+(d-1)+1=d$. Since $d-1\\in\\{2,3,\\ldots,8\\}$, both summands remain clean. Therefore every digit to the left must be $0$ or $2$.",
+          "Conversely, let $n$ have the form described. Suppose $a+b=n$ and neither summand contains $1$. Reading from the units place, every terminal $9$ forces the two digits to sum to $9$ and produces no carry. At the unique $1$, avoiding a digit $1$ forces the two digits to sum to $11$, creating carry $1$.",
+          "While that carry persists, an output digit $0$ requires digit sum $9$, and an output digit $2$ can avoid a digit $1$ only by using digit sum $11$; either way the carry remains $1$. It therefore survives past the most significant digit, impossible because the sum has no additional leading digit. Hence at least one summand contains $1$, and every number of the stated form is solitary.",
+          "Write every $n<10^{2026}$ with exactly $2026$ digits by adding leading zeros. If the unique $1$ is in position $i$ from the left, the $i-1$ preceding digits may independently be $0$ or $2$, while all following digits are forced to be $9$. Thus the count is $$\\sum_{i=1}^{2026}2^{i-1}=2^{2026}-1.$$"
+        ],
+        "stepsZh": [
+          "称十进制表示不含数字 $1$ 的非负整数为干净数。先证明孤独数恰含一个数字 $1$。取 $a=n,b=0$ 可知它至少含一个 $1$。若至少含两个，就从低位向高位构造：在最右侧 $1$ 以下各位，把数字 $d$ 写成 $0+d$，不产生进位；在最右侧 $1$ 处用 $2+9=11$ 产生进位 $1$；对中间任意数字 $d$，选两个不含 $1$ 的数位使和为 $d+9$，从而保持进位；到最左侧 $1$ 时用 $0+0+1=1$ 消去进位；更高位再用 $0+d$。事实上 $9,10,\\ldots,18$ 可依次写成 $0+9,2+8,2+9,3+9,\\ldots,9+9$，故两个加数都干净，产生矛盾。",
+          "现设 $n$ 恰含一个数字 $1$。若其右侧某位 $d$ 不是 $9$，则 $0\\le d\\le8$。在该位选两个干净数位，使其和为 $d+10$，这样输出仍为 $d$，同时向左产生进位 $1$。按上一步的方法保持进位，直到唯一的 $1$ 处用 $0+0+1=1$ 消去。于是 $n$ 可写成两个干净数之和，所以孤独数的 $1$ 右侧只能全是 $9$。",
+          "若唯一的 $1$ 左侧有一位 $d$ 既不是 $0$ 也不是 $2$，则 $3\\le d\\le9$。在 $1$ 处用 $2+9=11$ 产生进位，中间保持该进位，到所选位置用 $0+(d-1)+1=d$ 消去。因 $d-1\\in\\{2,3,\\ldots,8\\}$，两个加数仍然干净。因此 $1$ 左侧每一位只能是 $0$ 或 $2$。",
+          "反过来，设 $n$ 具有上述数位形式，并设 $a+b=n$ 且两个加数都不含 $1$。从个位开始，末尾每个 $9$ 都迫使对应两数位之和为 $9$，且不产生进位。到唯一的 $1$ 处，为避免某个加数出现数字 $1$，两数位之和只能是 $11$，于是向左产生进位 $1$。",
+          "在进位为 $1$ 时，若目标数位为 $0$，两数位之和必须为 $9$；若目标数位为 $2$，为了避免数字 $1$，两数位之和只能为 $11$。两种情况都会继续保留进位 $1$，所以该进位最终越过最高位，这与 $n$ 没有额外首位矛盾。因此至少一个加数含 $1$，上述形式的数全是孤独数。",
+          "把每个 $n<10^{2026}$ 补前导零写成恰好 $2026$ 位。若唯一的 $1$ 位于从左数第 $i$ 位，则其前 $i-1$ 位可各自独立取 $0$ 或 $2$，其后各位均被迫为 $9$。故总数为 $$\\sum_{i=1}^{2026}2^{i-1}=2^{2026}-1.$$"
+        ],
+        "credit": "Evan Chen, JMO 2026 Solution Notes; rewritten and expanded with a complete carry-state construction for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2026-notes.pdf#page=10"
+  },
+  "usajmo-2026-q6": {
+    "summary": "Emily draws $2026$ circles on a red sheet, colors the interior of one chosen circle black, and cuts along every circumference. The separated pieces include at least two black pieces. Can all black pieces be congruent?",
+    "summaryZh": "Emily 在一张红纸上画 $2026$ 个圆（大小可不同），把其中一个圆的内部涂黑，再沿所有圆周剪开。分离后至少得到两块黑色纸片以及若干红色纸片。是否可能所有黑色纸片都全等？",
+    "answer": "No. It is impossible for all black pieces to be congruent.",
+    "answerZh": "不可能。所有黑色纸片不能彼此全等。",
+    "methods": [
+      {
+        "title": "Choose a region of maximum circle depth",
+        "titleZh": "选取圆覆盖深度最大的区域",
+        "topics": [
+          {"en": "Extremal principle", "zh": "极值原理"},
+          {"en": "Circle arrangements", "zh": "圆排列"},
+          {"en": "Curvature", "zh": "曲率"},
+          {"en": "Congruence invariants", "zh": "全等不变量"}
+        ],
+        "steps": [
+          "Let $\\Gamma$ be the circle whose interior was colored black. For a point not on any circumference, define its depth to be the number of the $2026$ circle interiors containing it. Among the black regions inside $\\Gamma$, choose a region $R$ of maximum depth and an interior point of $R$.",
+          "Consider any circular arc on the boundary of $R$, supported by a circle $C$. Crossing that arc from $R$ into the side that is inside $C$ would increase the depth by $1$. Maximality forbids this, so $R$ must lie on the inside side of every supporting circle along its boundary. Equivalently, for each boundary arc, the center of curvature lies on the same side of its tangent as the region $R$. Call this the outward-boundary property.",
+          "This property is preserved by rigid motions, hence by congruence. Because the black disk is cut into at least two black pieces, $R$ has an internal boundary arc shared with another black region $S$; an arc lying only on $\\Gamma$ would border red paper instead. Along the shared arc, the two regions lie on opposite sides of the same tangent.",
+          "The supporting circle's center lies on the $R$ side, so it does not lie on the $S$ side. Thus $S$ fails the outward-boundary property on this shared arc, whereas $R$ has the property on every arc. Therefore $S$ cannot be congruent to $R$. This already covers the case of exactly two black pieces as well as any larger number, so all black pieces cannot be congruent."
+        ],
+        "stepsZh": [
+          "设 $\\Gamma$ 为被涂黑的圆。对不位于任何圆周上的点，定义其深度为包含该点的 $2026$ 个圆的内部数量。在 $\\Gamma$ 内的所有黑色区域中，取一个深度最大的区域 $R$，并在其内部取一点。",
+          "考察 $R$ 边界上任意一段圆弧，设其支撑圆为 $C$。若从 $R$ 跨过该弧进入 $C$ 的内部一侧，深度就会增加 $1$，这与 $R$ 的最大性矛盾。因此沿每段边界弧，$R$ 必位于相应支撑圆的内部一侧。等价地，圆弧的曲率中心与区域 $R$ 位于该弧切线的同一侧。称其为向外边界性质。",
+          "刚性运动会保持这一性质，所以全等图形也必须同时具有该性质。由于黑色圆盘被切成至少两块，$R$ 必有一段内部边界弧与另一黑色区域 $S$ 相邻；若边界弧只属于 $\\Gamma$，其另一侧将是红纸。沿这段公共圆弧，$R,S$ 位于同一切线的两侧。",
+          "支撑圆的圆心位于 $R$ 一侧，因而不在 $S$ 一侧。所以 $S$ 在这段公共弧上不具有向外边界性质，而 $R$ 的每段边界都具有该性质，故 $S$ 不可能与 $R$ 全等。该论证同时覆盖恰有两块黑色纸片与更多黑色纸片的情形，因此所有黑色纸片不可能全等。"
+        ],
+        "credit": "Evan Chen, JMO 2026 Solution Notes; rewritten and expanded to cover all allowed numbers of black pieces for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2026-notes.pdf#page=12"
+  }
+}
