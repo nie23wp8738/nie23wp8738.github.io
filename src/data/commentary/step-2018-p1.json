@@ -1,0 +1,327 @@
+{
+  "step-2018-p1-q1": {
+    "summary": "Let $0<a<b$. The line $y=a^2x$ and the cubic $y=x(b-x)^2$ meet at the origin and at $P,Q$, with $x_P<x_Q$. Find $P,Q$ and describe a common sketch. Prove that the tangent at $P$ is $y=a(3a-2b)x+2a(b-a)^2$. If it meets the $y$-axis at $R$, the area between the cubic and $OP$ is $S$, and the area of $\\triangle OPR$ is $T$, show that $S=\\frac1{12}(b-a)^3(3a+b)$ and $S>\\frac13T$.",
+    "summaryZh": "设 $0<a<b$。直线 $y=a^2x$ 与三次曲线 $y=x(b-x)^2$ 交于原点以及 $P,Q$ 两点，且 $x_P<x_Q$。求 $P,Q$ 并描述两图的相对位置；证明 $P$ 点切线为 $y=a(3a-2b)x+2a(b-a)^2$。若切线交 $y$ 轴于 $R$，曲线与线段 $OP$ 围成面积 $S$，$\\triangle OPR$ 面积为 $T$，证明 $S=\\frac1{12}(b-a)^3(3a+b)$ 且 $S>\\frac13T$。",
+    "answer": "$P=(b-a,a^2(b-a))$, $Q=(b+a,a^2(b+a))$; $R=(0,2a(b-a)^2)$. The cubic touches the $x$-axis at $x=b$, while the line passes through the origin and cuts it at $P,Q$. Also $S=\\frac1{12}(b-a)^3(3a+b)$ and $T=a(b-a)^3$, so $S-\\frac13T=\\frac1{12}(b-a)^4>0$.",
+    "answerZh": "$P=(b-a,a^2(b-a))$，$Q=(b+a,a^2(b+a))$，$R=(0,2a(b-a)^2)$。三次曲线在 $x=b$ 处与 $x$ 轴相切，直线过原点并在 $P,Q$ 处穿过曲线。另有 $S=\\frac1{12}(b-a)^3(3a+b)$、$T=a(b-a)^3$，故 $S-\\frac13T=\\frac1{12}(b-a)^4>0$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q1",
+    "methods": [{
+      "title": "Factor the intersections, then integrate the signed gap",
+      "titleZh": "先分解交点方程，再积分两图之差",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Cubic curves","zh":"三次曲线"},{"en":"Tangents","zh":"切线"},{"en":"Area by integration","zh":"积分求面积"}],
+      "steps": [
+        "At an intersection, $x[(b-x)^2-a^2]=0$. Besides $O$, the roots are $x=b-a,b+a$, which gives $P,Q$. For the sketch, $x(b-x)^2$ has a simple zero at $0$, a double zero at $b$, and stationary points $b/3,b$; this fixes all crossings and the tangency to the axis.",
+        "Differentiate: $y'=(b-x)(b-3x)$. At $x=b-a$ the slope is $a(3a-2b)$. Substituting $P$ into $y=mx+c$ gives $c=2a(b-a)^2$, hence the stated tangent and $R$.",
+        "Put $c=b-a>0$. On $0<x<c$ the cubic is above the line. Thus $S=\\int_0^c x[(b-x)^2-a^2]dx=\\int_0^c[(b^2-a^2)x-2bx^2+x^3]dx=c^3(c+4a)/12$.",
+        "Since $c+4a=b+3a$, this is the required expression. Taking $OR$ as base gives $T=\\frac12[2ac^2]c=ac^3$. Therefore $S-T/3=c^3(c+4a)/12-ac^3/3=c^4/12>0$."
+      ],
+      "stepsZh": [
+        "交点满足 $x[(b-x)^2-a^2]=0$。除原点外，另外两根为 $x=b-a,b+a$，从而得到 $P,Q$。作图时注意 $x(b-x)^2$ 在 $0$ 处为单根、在 $b$ 处为二重根，驻点为 $b/3,b$；这些信息确定全部交点及与横轴的相切关系。",
+        "求导得 $y'=(b-x)(b-3x)$。在 $x=b-a$ 处斜率为 $a(3a-2b)$；把 $P$ 代入 $y=mx+c$ 得 $c=2a(b-a)^2$，因此切线及 $R$ 如上。",
+        "令 $c=b-a>0$。在 $0<x<c$ 上三次曲线位于直线上方，故 $S=\\int_0^c x[(b-x)^2-a^2]dx=\\int_0^c[(b^2-a^2)x-2bx^2+x^3]dx=c^3(c+4a)/12$。",
+        "由 $c+4a=b+3a$ 得到所求 $S$。以 $OR$ 为底，$T=\\frac12[2ac^2]c=ac^3$。因此 $S-T/3=c^4/12>0$。"
+      ]
+    }]
+  },
+  "step-2018-p1-q2": {
+    "summary": "From $x=\\log_b c$, express $c$ in terms of $b,x$ and prove the change-of-base formula $\\log_a c/\\log_a b=\\log_b c$. Then prove: (i) from $\\pi^2<10$, $1/\\log_2\\pi+1/\\log_5\\pi>2$; (ii) from $\\log_2(\\pi/e)>1/5$ and $e^2<8$, $\\ln\\pi>17/15$; (iii) from $e^3>20$, $\\pi^2<10$, and $\\log_{10}2>3/10$, $\\ln\\pi<15/13$.",
+    "summaryZh": "由 $x=\\log_b c$ 用 $b,x$ 表示 $c$，并证明换底公式 $\\log_a c/\\log_a b=\\log_b c$。随后证明：(i) 由 $\\pi^2<10$ 推出 $1/\\log_2\\pi+1/\\log_5\\pi>2$；(ii) 由 $\\log_2(\\pi/e)>1/5$ 与 $e^2<8$ 推出 $\\ln\\pi>17/15$；(iii) 由 $e^3>20$、$\\pi^2<10$、$\\log_{10}2>3/10$ 推出 $\\ln\\pi<15/13$。",
+    "answer": "$c=b^x$ and the change-of-base identity holds. The three requested bounds follow, trapping $\\ln\\pi$ between $17/15$ and $15/13$.",
+    "answerZh": "$c=b^x$，且换底公式成立；三个不等式均成立，从而 $17/15<\\ln\\pi<15/13$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q2",
+    "methods": [{
+      "title": "Translate every statement into one logarithmic base",
+      "titleZh": "把全部条件化为同一底数的对数",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Inequalities","zh":"不等式"}],
+      "steps": [
+        "$x=\\log_b c$ means $c=b^x$. Taking base-$a$ logarithms gives $\\log_a c=x\\log_a b$, so division by $\\log_a b\\ne0$ proves the formula.",
+        "Reciprocity gives $1/\\log_2\\pi=\\log_\\pi2$ and $1/\\log_5\\pi=\\log_\\pi5$. Their sum is $\\log_\\pi10>\\log_\\pi\\pi^2=2$ because $\\pi>1$ and $10>\\pi^2$.",
+        "$\\log_2(\\pi/e)>1/5$ gives $\\ln\\pi>1+(\\ln2)/5$. From $e^2<8$, $2<3\\ln2$, so $\\ln2>2/3$ and hence $\\ln\\pi>1+2/15=17/15$.",
+        "$e^3>20$ gives $\\ln2<3-\\ln10$, while $\\log_{10}2>3/10$ gives $\\ln10<(10/3)\\ln2$. Combining yields $\\ln10<30/13$. Since $2\\ln\\pi<\\ln10$, $\\ln\\pi<15/13$."
+      ],
+      "stepsZh": [
+        "$x=\\log_b c$ 意味着 $c=b^x$。两边取以 $a$ 为底的对数，得 $\\log_a c=x\\log_a b$；因 $\\log_a b\\ne0$，相除即得换底公式。",
+        "倒数关系给出 $1/\\log_2\\pi=\\log_\\pi2$、$1/\\log_5\\pi=\\log_\\pi5$。两者之和为 $\\log_\\pi10>\\log_\\pi\\pi^2=2$。",
+        "$\\log_2(\\pi/e)>1/5$ 给出 $\\ln\\pi>1+(\\ln2)/5$。又由 $e^2<8$ 得 $2<3\\ln2$，所以 $\\ln2>2/3$，从而 $\\ln\\pi>17/15$。",
+        "$e^3>20$ 给出 $\\ln2<3-\\ln10$，而 $\\log_{10}2>3/10$ 给出 $\\ln10<(10/3)\\ln2$。联立得 $\\ln10<30/13$；再由 $2\\ln\\pi<\\ln10$ 得 $\\ln\\pi<15/13$。"
+      ]
+    }]
+  },
+  "step-2018-p1-q3": {
+    "summary": "Let $R=(-a,0)$ and $S=(2a,0)$, where $a>0$. A point $P=(x,y)$ has $y>0,x<2a$; put $\\alpha=\\angle PRS$ and $\\beta=\\angle PSR$. (i) Prove that $\\beta=2\\alpha$ implies $P$ lies on $y^2=3(x^2-a^2)$. (ii) If $P$ lies on that curve and $0<\\alpha<\\pi$, find every possible relationship between $\\alpha$ and $\\beta$.",
+    "summaryZh": "设 $R=(-a,0)$、$S=(2a,0)$，其中 $a>0$。点 $P=(x,y)$ 满足 $y>0,x<2a$，并记 $\\alpha=\\angle PRS$、$\\beta=\\angle PSR$。(i) 证明 $\\beta=2\\alpha$ 时 $P$ 位于 $y^2=3(x^2-a^2)$ 上；(ii) 若 $P$ 位于该曲线上且 $0<\\alpha<\\pi$，求 $\\alpha,\\beta$ 的全部可能关系。",
+    "answer": "If $a<x<2a$, then $\\beta=2\\alpha$; if $x<-a$, then $\\beta=2\\alpha-\\pi$. These are the only two branches allowed by the hypotheses.",
+    "answerZh": "当 $a<x<2a$ 时，$\\beta=2\\alpha$；当 $x<-a$ 时，$\\beta=2\\alpha-\\pi$。题设只允许这两个分支。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q3",
+    "methods": [{
+      "title": "Convert the angle condition into tangent identities",
+      "titleZh": "把角度条件化为正切恒等式",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Double-angle formula","zh":"二倍角公式"},{"en":"Hyperbolas","zh":"双曲线"}],
+      "steps": [
+        "The slopes give $\\tan\\alpha=y/(x+a)$ and $\\tan\\beta=y/(2a-x)$; the first formula remains signed when $\\alpha$ is obtuse, while $0<\\beta<\\pi/2$.",
+        "If $\\beta=2\\alpha$, use $\\tan2\\alpha=2t/(1-t^2)$ with $t=y/(x+a)$. Cancelling $y>0$ and clearing denominators gives $(x+a)^2-y^2=2(x+a)(2a-x)$, hence $y^2=3(x^2-a^2)$.",
+        "Conversely the curve implies $|x|>a$, and reversing the algebra yields $\\tan\\beta=\\tan2\\alpha$. If $a<x<2a$, then $0<2\\alpha<\\pi$ and its positive tangent forces $2\\alpha\\in(0,\\pi/2)$, so $\\beta=2\\alpha$.",
+        "If $x<-a$, then $\\pi/2<\\alpha<\\pi$ and positive $\\tan2\\alpha$ forces $2\\alpha\\in(\\pi,3\\pi/2)$. Therefore the acute angle with the same tangent is $\\beta=2\\alpha-\\pi$."
+      ],
+      "stepsZh": [
+        "由斜率得 $\\tan\\alpha=y/(x+a)$、$\\tan\\beta=y/(2a-x)$；当 $\\alpha$ 为钝角时前式仍保留正确符号，而 $0<\\beta<\\pi/2$。",
+        "若 $\\beta=2\\alpha$，令 $t=y/(x+a)$，使用 $\\tan2\\alpha=2t/(1-t^2)$。约去 $y>0$ 并整理得 $(x+a)^2-y^2=2(x+a)(2a-x)$，即 $y^2=3(x^2-a^2)$。",
+        "反之，曲线方程推出 $|x|>a$，逆推上式可得 $\\tan\\beta=\\tan2\\alpha$。若 $a<x<2a$，则 $0<2\\alpha<\\pi$，其正切为正迫使 $2\\alpha\\in(0,\\pi/2)$，故 $\\beta=2\\alpha$。",
+        "若 $x<-a$，则 $\\pi/2<\\alpha<\\pi$，且正的 $\\tan2\\alpha$ 迫使 $2\\alpha\\in(\\pi,3\\pi/2)$，所以同正切的锐角为 $\\beta=2\\alpha-\\pi$。"
+      ]
+    }]
+  },
+  "step-2018-p1-q4": {
+    "summary": "For $x>0,x\\ne1$, define $f(x)=\\frac1{x\\ln x}[1-(\\ln x)^2]^2$. Verify that $f=f'=0$ when $(\\ln x)^2=1$. Define $F(x)=\\int_{1/e}^x f(t)dt$ for $0<x<1$ and $F(x)=\\int_e^x f(t)dt$ for $x>1$. (i) Find $F$ explicitly and prove $F(x^{-1})=F(x)$. (ii) Give a fully labelled sketch, including asymptotes, zeros, stationary behaviour and end limits.",
+    "summaryZh": "对 $x>0,x\\ne1$，定义 $f(x)=\\frac1{x\\ln x}[1-(\\ln x)^2]^2$。验证 $(\\ln x)^2=1$ 时 $f=f'=0$。再定义：$0<x<1$ 时 $F(x)=\\int_{1/e}^x f(t)dt$，$x>1$ 时 $F(x)=\\int_e^x f(t)dt$。(i) 求 $F$ 的显式表达式并证明 $F(x^{-1})=F(x)$；(ii) 给出标明渐近线、零点、驻点性质及端点极限的完整图像。",
+    "answer": "$F(x)=\\ln|\\ln x|-(\\ln x)^2+\\frac14(\\ln x)^4+\\frac34$. It is invariant under $x\\mapsto1/x$, has a vertical asymptote $x=1$, tends to $+\\infty$ as $x\\to0^+$ or $x\\to\\infty$, and has stationary inflections at $(e^{-1},0)$ and $(e,0)$.",
+    "answerZh": "$F(x)=\\ln|\\ln x|-(\\ln x)^2+\\frac14(\\ln x)^4+\\frac34$。它在 $x\\mapsto1/x$ 下不变；$x=1$ 为竖直渐近线；当 $x\\to0^+$ 或 $x\\to\\infty$ 时均趋于 $+\\infty$；$(e^{-1},0)$ 与 $(e,0)$ 为驻点拐点。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q4",
+    "methods": [{
+      "title": "Use the logarithm as the integration variable",
+      "titleZh": "以对数作为积分变量",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Substitution","zh":"换元积分"},{"en":"Curve sketching","zh":"曲线描绘"},{"en":"Symmetry","zh":"对称性"}],
+      "steps": [
+        "Let $u=\\ln x$ and $g(u)=(1-u^2)^2/u$. Then $f(x)=g(u)/x$. At $u=\\pm1$, both $g$ and $g'$ vanish because $(1-u^2)^2$ has double zeros, so $f=f'=0$.",
+        "With $u=\\ln t$, $dt/t=du$ and $\\int f(t)dt=\\int(u^{-1}-2u+u^3)du=\\ln|u|-u^2+u^4/4+C$. Both base points correspond to $u=\\pm1$, where the primitive is $-3/4$, giving the displayed $F$.",
+        "Replacing $x$ by $1/x$ changes $u$ to $-u$; every term in $F$ is even in $u$, proving the symmetry. Since $F'=f$ and the squared factor is non-negative, $F$ decreases on $(0,1)$ and increases on $(1,\\infty)$.",
+        "$F\\to-\\infty$ on both sides of $x=1$ and $F\\to+\\infty$ at $0^+$ and $\\infty$. The zeros $e^{-1},e$ have zero gradient without a sign change, so they are stationary inflections. This information gives the two symmetric branches of the required sketch."
+      ],
+      "stepsZh": [
+        "令 $u=\\ln x$，$g(u)=(1-u^2)^2/u$，则 $f(x)=g(u)/x$。在 $u=\\pm1$ 处，因 $(1-u^2)^2$ 有二重零点，$g,g'$ 均为零，所以 $f=f'=0$。",
+        "令 $u=\\ln t$，则 $dt/t=du$，且 $\\int f(t)dt=\\int(u^{-1}-2u+u^3)du=\\ln|u|-u^2+u^4/4+C$。两个基点对应 $u=\\pm1$，原函数值均为 $-3/4$，从而得到所列 $F$。",
+        "把 $x$ 换为 $1/x$ 就把 $u$ 换为 $-u$；$F$ 中每项均为 $u$ 的偶函数，故对称性成立。又 $F'=f$，平方因子非负，所以 $F$ 在 $(0,1)$ 上递减、在 $(1,\\infty)$ 上递增。",
+        "$x\\to1^\\pm$ 时 $F\\to-\\infty$，而 $x\\to0^+$ 或 $\\infty$ 时 $F\\to+\\infty$。零点 $e^{-1},e$ 处斜率为零但单调性不变，因此是驻点拐点；这些信息确定所需两支图像。"
+      ]
+    }]
+  },
+  "step-2018-p1-q5": {
+    "summary": "(i) Find the general quartic leaving remainder $1$ on division by each of $x-1,x-2,x-3,x-4$. (ii) If a degree-$N$ polynomial satisfies $P(1)=\\cdots=P(N)=1$, prove $P(N+1)\\ne1$; given $P(N+1)=2$, find $P(N+r)$ for positive integer $r$ and find an $r$ independent of $N$ for which $P(N+r)=N+r$. (iii) A monic integer quartic satisfies $S(a)=S(b)=S(c)=S(d)=2001$ for distinct integers $a,b,c,d$: prove no integer $e$ has $S(e)=2018$, then count the choices $a<b<c<d$ when $S(0)=2017$.",
+    "summaryZh": "(i) 求分别除以 $x-1,x-2,x-3,x-4$ 都余 $1$ 的一般四次多项式。(ii) 若 $N$ 次多项式满足 $P(1)=\\cdots=P(N)=1$，证明 $P(N+1)\\ne1$；再在 $P(N+1)=2$ 时求正整数 $r$ 对应的 $P(N+r)$，并找出与 $N$ 无关且使 $P(N+r)=N+r$ 的 $r$。(iii) 首项系数为 $1$ 的整系数四次多项式满足 $S(a)=S(b)=S(c)=S(d)=2001$，其中 $a,b,c,d$ 为不同整数；证明不存在整数 $e$ 使 $S(e)=2018$，并在 $S(0)=2017$ 时计数 $a<b<c<d$ 的选择。",
+    "answer": "(i) $1+k(x-1)(x-2)(x-3)(x-4)$, $k\\ne0$. (ii) $P(N+r)=1+\\binom{N+r-1}{N}$ and $r=2$. (iii)(a) no such $e$ exists; (b) there are $5$ choices.",
+    "answerZh": "(i) $1+k(x-1)(x-2)(x-3)(x-4)$，$k\\ne0$；(ii) $P(N+r)=1+\\binom{N+r-1}{N}$，且 $r=2$；(iii)(a) 不存在这样的 $e$；(b) 共有 $5$ 种。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q5",
+    "methods": [{
+      "title": "Subtract the repeated value and apply the factor theorem",
+      "titleZh": "减去公共函数值并使用因式定理",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Factor theorem","zh":"因式定理"},{"en":"Polynomial interpolation","zh":"多项式插值"},{"en":"Integer factorisation","zh":"整数分解"}],
+      "steps": [
+        "In (i), $1,2,3,4$ are roots of $P(x)-1$. Degree four therefore gives $P(x)=1+k\\prod_{j=1}^4(x-j)$, and $k\\ne0$ ensures exact degree four.",
+        "Similarly, $P(x)-1=k\\prod_{j=1}^N(x-j)$ with $k\\ne0$, so $P(N+1)-1=kN!\\ne0$. If $P(N+1)=2$, then $k=1/N!$ and $P(N+r)=1+(N+r-1)!/[(r-1)!N!]=1+\\binom{N+r-1}{N}$. Setting $r=2$ gives $N+2$.",
+        "For (iii), monicity gives $S(x)=2001+(x-a)(x-b)(x-c)(x-d)$. If $S(e)=2018$, four distinct non-zero integers $e-a,\\ldots,e-d$ would multiply to prime $17$. At most two can have absolute value $1$, leaving two factors of absolute value at least $2$, an impossibility.",
+        "$S(0)=2017$ is equivalent to $abcd=16$. The possible multisets of absolute values are $\\{1,1,2,8\\}$, $\\{1,1,4,4\\}$ and $\\{1,2,2,4\\}$. Enforcing distinct signed integers and positive product gives five sets: $\\{-8,-1,1,2\\}$, $\\{-2,-1,1,8\\}$, $\\{-4,-1,1,4\\}$, $\\{-4,-2,1,2\\}$, $\\{-2,-1,2,4\\}$."
+      ],
+      "stepsZh": [
+        "(i) 中 $1,2,3,4$ 是 $P(x)-1$ 的根。由次数为四，$P(x)=1+k\\prod_{j=1}^4(x-j)$；$k\\ne0$ 保证次数恰为四。",
+        "同理，$P(x)-1=k\\prod_{j=1}^N(x-j)$ 且 $k\\ne0$，所以 $P(N+1)-1=kN!\\ne0$。若 $P(N+1)=2$，则 $k=1/N!$，进而 $P(N+r)=1+(N+r-1)!/[(r-1)!N!]=1+\\binom{N+r-1}{N}$；取 $r=2$ 即得 $N+2$。",
+        "(iii) 中由首项系数为 $1$，$S(x)=2001+(x-a)(x-b)(x-c)(x-d)$。若 $S(e)=2018$，则四个互不相同的非零整数 $e-a,\\ldots,e-d$ 乘积为质数 $17$。其中至多两个绝对值为 $1$，必有两个绝对值至少为 $2$，矛盾。",
+        "$S(0)=2017$ 等价于 $abcd=16$。绝对值多重集只能是 $\\{1,1,2,8\\}$、$\\{1,1,4,4\\}$、$\\{1,2,2,4\\}$。再要求带符号整数互异且乘积为正，得到五组：$\\{-8,-1,1,2\\}$、$\\{-2,-1,1,8\\}$、$\\{-4,-1,1,4\\}$、$\\{-4,-2,1,2\\}$、$\\{-2,-1,2,4\\}$。"
+      ]
+    }]
+  },
+  "step-2018-p1-q6": {
+    "summary": "Use $2\\sin P\\sin Q=\\cos(Q-P)-\\cos(Q+P)$ to prove $2\\sin\\theta\\sum_{k=1}^n\\sin((2k-1)\\theta)=1-\\cos(2n\\theta)$. For the area under $y=\\sin x$ on $[0,\\pi]$, let $A_n$ be the midpoint-rectangle approximation and $B_n$ the trapezium approximation, both with $n$ equal strips. Prove $A_n\\sin(\\pi/2n)=\\pi/n$, $B_n\\sin(\\pi/2n)=(\\pi/n)\\cos(\\pi/2n)$, and then $\\frac12(A_n+B_n)=B_{2n}$ and $A_nB_{2n}=A_{2n}^2$.",
+    "summaryZh": "利用 $2\\sin P\\sin Q=\\cos(Q-P)-\\cos(Q+P)$ 证明 $2\\sin\\theta\\sum_{k=1}^n\\sin((2k-1)\\theta)=1-\\cos(2n\\theta)$。对 $[0,\\pi]$ 上 $y=\\sin x$ 的面积，记 $A_n$ 为 $n$ 个等宽中点矩形的近似，$B_n$ 为 $n$ 等分梯形公式的近似。证明 $A_n\\sin(\\pi/2n)=\\pi/n$、$B_n\\sin(\\pi/2n)=(\\pi/n)\\cos(\\pi/2n)$，再证明 $\\frac12(A_n+B_n)=B_{2n}$ 与 $A_nB_{2n}=A_{2n}^2$。",
+    "answer": "Writing $h=\\pi/n$ and $\\theta=\\pi/(2n)$ gives $A_n=h/\\sin\\theta$ and $B_n=h\\cos\\theta/\\sin\\theta$. These formulas imply both refinement identities.",
+    "answerZh": "令 $h=\\pi/n$、$\\theta=\\pi/(2n)$，则 $A_n=h/\\sin\\theta$、$B_n=h\\cos\\theta/\\sin\\theta$；由此立即推出两条加倍分割恒等式。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q6",
+    "methods": [{
+      "title": "Turn the quadrature sums into telescoping trigonometric sums",
+      "titleZh": "把数值积分和化为三角裂项相消和",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Trigonometric sums","zh":"三角函数求和"},{"en":"Numerical integration","zh":"数值积分"},{"en":"Half-angle identities","zh":"半角公式"}],
+      "steps": [
+        "Set $P=\\theta,Q=(2k-1)\\theta$ and sum. Consecutive cosine terms cancel, leaving $1-\\cos2n\\theta$.",
+        "With $h=\\pi/n$ and $\\theta=h/2$, the midpoint rule is $A_n=h\\sum_{k=1}^n\\sin((2k-1)\\theta)$. Since $2n\\theta=\\pi$, the telescoping identity gives $A_n\\sin\\theta=h$.",
+        "The trapezium endpoints vanish, so $B_n=h\\sum_{k=1}^{n-1}\\sin(2k\\theta)$. Applying product-to-sum and summing leaves $2\\cos\\theta$, hence $B_n\\sin\\theta=h\\cos\\theta$.",
+        "For $2n$, replace $h,\\theta$ by $h/2,\\theta/2$. Then use $1+\\cos\\theta=2\\cos^2(\\theta/2)$ and $\\sin\\theta=2\\sin(\\theta/2)\\cos(\\theta/2)$ to obtain both stated identities."
+      ],
+      "stepsZh": [
+        "令 $P=\\theta,Q=(2k-1)\\theta$ 后求和，相邻余弦项依次抵消，仅剩 $1-\\cos2n\\theta$。",
+        "令 $h=\\pi/n$、$\\theta=h/2$。中点公式为 $A_n=h\\sum_{k=1}^n\\sin((2k-1)\\theta)$；因 $2n\\theta=\\pi$，裂项恒等式给出 $A_n\\sin\\theta=h$。",
+        "梯形公式两端纵坐标为零，所以 $B_n=h\\sum_{k=1}^{n-1}\\sin(2k\\theta)$。再次使用积化和差并求和，右端只剩 $2\\cos\\theta$，故 $B_n\\sin\\theta=h\\cos\\theta$。",
+        "把 $n$ 换为 $2n$，即把 $h,\\theta$ 换为 $h/2,\\theta/2$。再用 $1+\\cos\\theta=2\\cos^2(\\theta/2)$ 与 $\\sin\\theta=2\\sin(\\theta/2)\\cos(\\theta/2)$，即可得到两条恒等式。"
+      ]
+    }]
+  },
+  "step-2018-p1-q7": {
+    "summary": "(i) In $x^3-3pqx+pq(p+q)=0$, with distinct real $p,q$, substitute $x=(pz+q)/(z+1)$ and reduce it to $az^3+b=0$. (ii) Show $x^3-3cx+d=0$ with non-zero real $c,d$ has this form for distinct real $p,q$ when $d^2>4c^3$. (iii) Find the real root of $x^3+6x-2=0$. (iv) Factor $x^3-3p^2x+2p^3$, and use it to solve the boundary case $d^2=4c^3$.",
+    "summaryZh": "(i) 对实数 $p\\ne q$，在 $x^3-3pqx+pq(p+q)=0$ 中作换元 $x=(pz+q)/(z+1)$，把方程化为 $az^3+b=0$。(ii) 证明当非零实数 $c,d$ 满足 $d^2>4c^3$ 时，$x^3-3cx+d=0$ 可写成上述形式且 $p,q$ 为不同实数。(iii) 求 $x^3+6x-2=0$ 的实根。(iv) 分解 $x^3-3p^2x+2p^3$，并据此求解临界情形 $d^2=4c^3$。",
+    "answer": "(i) $a=p(p-q)^2$, $b=q(p-q)^2$, so $pz^3+q=0$. (iii) The real root is $\\sqrt[3]4-\\sqrt[3]2$. (iv) $(x-p)^2(x+2p)$; for $d^2=4c^3$, the roots are $d/(2c)$ twice and $-d/c$ once.",
+    "answerZh": "(i) $a=p(p-q)^2$、$b=q(p-q)^2$，即 $pz^3+q=0$；(iii) 实根为 $\\sqrt[3]4-\\sqrt[3]2$；(iv) 分解为 $(x-p)^2(x+2p)$，当 $d^2=4c^3$ 时二重根为 $d/(2c)$，另一根为 $-d/c$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q7",
+    "methods": [{
+      "title": "Use a fractional linear substitution as a cubic resolvent",
+      "titleZh": "用分式线性换元构造三次方程的预解式",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Cubic equations","zh":"三次方程"},{"en":"Discriminants","zh":"判别式"},{"en":"Algebraic substitution","zh":"代数换元"}],
+      "steps": [
+        "Multiply by $(z+1)^3$ after substituting. The $z^2,z$ coefficients cancel; the remaining coefficients are $p(p-q)^2$ and $q(p-q)^2$. Since $p\\ne q$, the equation is $pz^3+q=0$.",
+        "Matching $x^3-3cx+d$ requires $pq=c$ and $p+q=d/c$. Thus $p,q$ are roots of $t^2-(d/c)t+c=0$, whose discriminant is positive exactly when $d^2>4c^3$.",
+        "For $x^3+6x-2$, take $p=2,q=-1$. Then $2z^3-1=0$. With $u=\\sqrt[3]2$ and $z=1/u$, $x=(2-u)/(1+u)=u^2-u=\\sqrt[3]4-\\sqrt[3]2$.",
+        "$x^3-3p^2x+2p^3=(x-p)^2(x+2p)$. When $d^2=4c^3$, put $p=d/(2c)$; then $p^2=c,2p^3=d$, so the roots are $p,p,-2p$, as stated."
+      ],
+      "stepsZh": [
+        "代入后乘以 $(z+1)^3$。$z^2,z$ 的系数完全抵消，剩余系数为 $p(p-q)^2$ 与 $q(p-q)^2$；因 $p\\ne q$，方程化为 $pz^3+q=0$。",
+        "与 $x^3-3cx+d$ 比较需有 $pq=c$、$p+q=d/c$。因此 $p,q$ 是 $t^2-(d/c)t+c=0$ 的根；其判别式为正恰等价于 $d^2>4c^3$。",
+        "对 $x^3+6x-2$，取 $p=2,q=-1$，得 $2z^3-1=0$。令 $u=\\sqrt[3]2$、$z=1/u$，则 $x=(2-u)/(1+u)=u^2-u=\\sqrt[3]4-\\sqrt[3]2$。",
+        "$x^3-3p^2x+2p^3=(x-p)^2(x+2p)$。当 $d^2=4c^3$ 时令 $p=d/(2c)$，则 $p^2=c,2p^3=d$，故根为 $p,p,-2p$。"
+      ]
+    }]
+  },
+  "step-2018-p1-q8": {
+    "summary": "Functions $s,c$ satisfy $s(0)=0,c(0)=1$, $s'=c^2$, $c'=-s^2$. (i) Prove $s^3+c^3=1$. (ii) Find $(sc)'$ and simplify $(s/c)'$. (iii) Integrate $s^2$ and $s^5$. (iv) Assuming $s$ is invertible, use $u=s(x)$ to show $\\int(1-u^3)^{-2/3}du=s^{-1}(u)+C$. (v) Evaluate $\\int(1-u^3)^{-4/3}du$ and $\\int(1-u^3)^{1/3}du$ in terms of $u$ and $s^{-1}$.",
+    "summaryZh": "函数 $s,c$ 满足 $s(0)=0,c(0)=1$、$s'=c^2$、$c'=-s^2$。(i) 证明 $s^3+c^3=1$；(ii) 求 $(sc)'$ 并化简 $(s/c)'$；(iii) 求 $s^2$ 与 $s^5$ 的原函数；(iv) 假设 $s$ 可逆，用 $u=s(x)$ 证明 $\\int(1-u^3)^{-2/3}du=s^{-1}(u)+C$；(v) 用 $u$ 与 $s^{-1}$ 表示 $\\int(1-u^3)^{-4/3}du$ 和 $\\int(1-u^3)^{1/3}du$。",
+    "answer": "$(sc)'=2c^3-1$, $(s/c)'=1/c^2$; $\\int s^2dx=-c+C$, $\\int s^5dx=-c+c^4/4+C$; $\\int\\frac{du}{(1-u^3)^{4/3}}=\\frac{u}{(1-u^3)^{1/3}}+C$ and $\\int(1-u^3)^{1/3}du=\\frac12[s^{-1}(u)+u(1-u^3)^{1/3}]+C$.",
+    "answerZh": "$(sc)'=2c^3-1$，$(s/c)'=1/c^2$；$\\int s^2dx=-c+C$，$\\int s^5dx=-c+c^4/4+C$；$\\int\\frac{du}{(1-u^3)^{4/3}}=\\frac{u}{(1-u^3)^{1/3}}+C$，$\\int(1-u^3)^{1/3}du=\\frac12[s^{-1}(u)+u(1-u^3)^{1/3}]+C$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q8",
+    "methods": [{
+      "title": "Exploit the derivatives built into the coupled system",
+      "titleZh": "利用耦合系统内置的导数结构",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Differential equations","zh":"微分方程"},{"en":"Reverse chain rule","zh":"逆向链式法则"},{"en":"Inverse functions","zh":"反函数"}],
+      "steps": [
+        "Differentiate $s^3+c^3$: $3s^2c^2-3c^2s^2=0$. The initial values make the constant $1$.",
+        "The product rule gives $(sc)'=c^3-s^3=2c^3-1$. The quotient rule gives $(s/c)'=(c^3+s^3)/c^2=1/c^2$.",
+        "Since $c'=-s^2$, $\\int s^2dx=-c+C$. Also $s^5=s^2s^3=s^2(1-c^3)=-(1-c^3)c'$, giving $-c+c^4/4+C$.",
+        "Under $u=s(x)$, $du=c^2dx$ and $(1-u^3)^{1/3}=c$. This proves part (iv). It also turns the first integral in (v) into $\\int dx/c^2=s/c$, and the second into $\\int c^3dx=\\frac12[x+sc]$. Replacing $x,s,c$ by $s^{-1}(u),u,(1-u^3)^{1/3}$ gives the answers."
+      ],
+      "stepsZh": [
+        "求导 $s^3+c^3$，得 $3s^2c^2-3c^2s^2=0$；由初值可知常数为 $1$。",
+        "乘积法则给出 $(sc)'=c^3-s^3=2c^3-1$；商法则给出 $(s/c)'=(c^3+s^3)/c^2=1/c^2$。",
+        "因 $c'=-s^2$，$\\int s^2dx=-c+C$。又 $s^5=s^2s^3=s^2(1-c^3)=-(1-c^3)c'$，故原函数为 $-c+c^4/4+C$。",
+        "在 $u=s(x)$ 下，$du=c^2dx$ 且 $(1-u^3)^{1/3}=c$，这证明 (iv)。同一换元把 (v) 第一积分化为 $\\int dx/c^2=s/c$，第二积分化为 $\\int c^3dx=\\frac12[x+sc]$；最后用 $s^{-1}(u),u,(1-u^3)^{1/3}$ 代回。"
+      ]
+    }]
+  },
+  "step-2018-p1-q9": {
+    "summary": "A resistance-free go-kart starts from rest a distance $x$ up a straight road sloping down at angle $\\alpha$ to traffic lights, then travels distance $d$ up a second section at angle $\\beta$ to a house. Prove the reachability condition $x\\sin\\alpha\\ge d\\sin\\beta$. With $k=\\sin\\alpha/\\sin\\beta$, prove $\\sqrt{g\\sin\\alpha/2}\\,T=(1+k)\\sqrt{x}-\\sqrt{k^2x-kd}$ for the first arrival time $T$, and find the $x$ that minimises $T$.",
+    "summaryZh": "无阻力的卡丁车从第一段斜路上距交通灯 $x$ 处由静止出发；该段以 $\\alpha$ 角向下倾斜，过灯后第二段以 $\\beta$ 角向上倾斜，并在距离 $d$ 处到达住宅。证明能够到达的条件为 $x\\sin\\alpha\\ge d\\sin\\beta$。令 $k=\\sin\\alpha/\\sin\\beta$，证明首次到达时间 $T$ 满足 $\\sqrt{g\\sin\\alpha/2}\\,T=(1+k)\\sqrt{x}-\\sqrt{k^2x-kd}$，并求使 $T$ 最小的 $x$。",
+    "answer": "The reachability condition is $x\\ge d/k$. The minimum occurs at $x=\\frac{(1+k)^2}{k(1+2k)}d$.",
+    "answerZh": "可达条件为 $x\\ge d/k$；最短时间对应 $x=\\frac{(1+k)^2}{k(1+2k)}d$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q9",
+    "methods": [{
+      "title": "Join two constant-acceleration motions at the traffic lights",
+      "titleZh": "在交通灯处衔接两段匀加速运动",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Constant acceleration","zh":"匀加速运动"},{"en":"Energy","zh":"机械能"},{"en":"Optimisation","zh":"最优化"}],
+      "steps": [
+        "At the lights the speed satisfies $V^2=2gx\\sin\\alpha$. Climbing the second slope gives $v^2=V^2-2gd\\sin\\beta$, so reaching the house requires $x\\sin\\alpha\\ge d\\sin\\beta$.",
+        "Put $c=\\sqrt{g\\sin\\alpha/2}$. The downhill time is $t_1=\\sqrt{x}/c$ and $V=2c\\sqrt{x}$. On the second part, $d=Vt_2-(c^2/k)t_2^2$.",
+        "Choose the smaller quadratic root, because it is the first arrival before the kart would stop and return: $t_2=[k\\sqrt{x}-\\sqrt{k^2x-kd}]/c$. Adding $t_1$ proves the formula.",
+        "Differentiate $(1+k)\\sqrt{x}-\\sqrt{k^2x-kd}$ on $x\\ge d/k$. The stationary equation, safely squared because both sides are positive, gives $(1+k)^2(k^2x-kd)=k^4x$, hence $x=(1+k)^2d/[k(1+2k)]$."
+      ],
+      "stepsZh": [
+        "到达交通灯时 $V^2=2gx\\sin\\alpha$。沿第二段上坡后 $v^2=V^2-2gd\\sin\\beta$，所以到达住宅必须且只需 $x\\sin\\alpha\\ge d\\sin\\beta$。",
+        "令 $c=\\sqrt{g\\sin\\alpha/2}$。下坡时间为 $t_1=\\sqrt{x}/c$，灯处速度为 $V=2c\\sqrt{x}$；第二段满足 $d=Vt_2-(c^2/k)t_2^2$。",
+        "取二次方程较小的根，因为它对应停车并返回之前的首次到达：$t_2=[k\\sqrt{x}-\\sqrt{k^2x-kd}]/c$。与 $t_1$ 相加即得题设公式。",
+        "在 $x\\ge d/k$ 上对 $(1+k)\\sqrt{x}-\\sqrt{k^2x-kd}$ 求导。驻点方程两边均为正，可安全平方，得 $(1+k)^2(k^2x-kd)=k^4x$，所以 $x=(1+k)^2d/[k(1+2k)]$。"
+      ]
+    }]
+  },
+  "step-2018-p1-q10": {
+    "summary": "A horizontal train has two engines of mass $M$ and $n$ carriages of mass $m$. The second engine lies between carriages $k$ and $k+1$. Each carriage has resistance $R$ and each engine driving force $D$, with $2D>nR$. If $T$ is the coupling tension behind the front engine: (i) prove $T=n(mD+MR)/(nm+2M)$; (ii) prove $T$ exceeds every other coupling tension when $k>n/2$; (iii) prove that under this condition at least one coupling is in compression.",
+    "summaryZh": "一列水平行驶的火车含两个质量为 $M$ 的机车与 $n$ 个质量为 $m$ 的车厢；第二机车位于第 $k$ 与第 $k+1$ 节车厢之间。每节车厢阻力为 $R$，每台机车牵引力为 $D$，且 $2D>nR$。设前机车后的连接处张力为 $T$：(i) 证明 $T=n(mD+MR)/(nm+2M)$；(ii) 证明当 $k>n/2$ 时，$T$ 大于其他所有连接力；(iii) 证明此时至少一个连接处受压。",
+    "answer": "$a=(2D-nR)/(nm+2M)$ and $T=\\frac12n(R+ma)=n(mD+MR)/(nm+2M)$. If $k>n/2$, the coupling immediately before the second engine has force $(n/2-k)(R+ma)<0$.",
+    "answerZh": "$a=(2D-nR)/(nm+2M)$，且 $T=\\frac12n(R+ma)=n(mD+MR)/(nm+2M)$。当 $k>n/2$ 时，第二机车前一连接处的力为 $(n/2-k)(R+ma)<0$，即受压。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q10",
+    "methods": [{
+      "title": "Cut the train at each coupling and apply Newton's second law",
+      "titleZh": "在各连接处切开系统并应用牛顿第二定律",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Connected particles","zh":"连接质点"},{"en":"Newton's second law","zh":"牛顿第二定律"},{"en":"Internal forces","zh":"内力"}],
+      "steps": [
+        "For the whole train, $(nm+2M)a=2D-nR$, so $a>0$. For the front engine, $D-T=Ma$, giving the stated formula after substitution.",
+        "Equivalently, compare the front engine with all vehicles behind it to obtain $2T=n(R+ma)$; note $R+ma>0$.",
+        "For the coupling just behind front-side carriage $j$, $T_j=T-j(R+ma)<T$. For a rear coupling just before carriage $j$, the vehicles behind give $S_j=(n-j+1)(R+ma)$; the largest rear value is $S_{k+1}=(n-k)(R+ma)$.",
+        "Thus $S_{k+1}<T$ exactly when $n-k<n/2$, i.e. $k>n/2$, and all other couplings are smaller too. The coupling between carriage $k$ and the second engine has $T_k=T-k(R+ma)=(n/2-k)(R+ma)<0$, proving compression."
+      ],
+      "stepsZh": [
+        "对整列火车应用牛顿第二定律：$(nm+2M)a=2D-nR$，所以 $a>0$。对前机车有 $D-T=Ma$，代入 $a$ 即得题设 $T$。",
+        "也可比较前机车与其后全部车辆，得到更简洁的 $2T=n(R+ma)$；并且 $R+ma>0$。",
+        "对第二机车前、第 $j$ 节车厢后的连接处，$T_j=T-j(R+ma)<T$。对第二机车后的连接处，考察其后车辆可得 $S_j=(n-j+1)(R+ma)$；最大者为 $S_{k+1}=(n-k)(R+ma)$。",
+        "$S_{k+1}<T$ 恰等价于 $n-k<n/2$，即 $k>n/2$，其他连接力也更小。第 $k$ 节车厢与第二机车之间有 $T_k=T-k(R+ma)=(n/2-k)(R+ma)<0$，所以该处受压。"
+      ]
+    }]
+  },
+  "step-2018-p1-q11": {
+    "summary": "On a rough plane inclined at $\\alpha<45^\\circ$, $A$ is distance $d$ uphill from $O$ and $B$ is horizontally level with $A$, with $OB=d$. A particle $P$ of mass $m$ lies between $O,A$ and is joined over a smooth pulley at $B$ to a hanging mass $\\lambda m$. (i) Prove the acute angle $\\theta$ between string and slope satisfies $\\alpha\\le\\theta\\le2\\alpha$. (ii) If equilibrium is possible at every position of $P$, prove $2\\lambda\\sin\\alpha\\le1$. (iii) With coefficient $\\mu=\\tan\\beta$, derive the necessary condition $\\lambda\\le\\sin(\\beta-\\alpha)/\\cos(\\beta-2\\alpha)$ when $\\beta\\ge2\\alpha$, and the corresponding result when $\\alpha\\le\\beta\\le2\\alpha$.",
+    "summaryZh": "粗糙斜面倾角为 $\\alpha<45^\\circ$。$A$ 位于 $O$ 上坡方向且 $OA=d$；$B$ 与 $A$ 等高且 $OB=d$。质量为 $m$ 的质点 $P$ 位于 $O,A$ 之间，通过 $B$ 处光滑滑轮与悬挂质量 $\\lambda m$ 相连。(i) 证明绳与斜面的锐角 $\\theta$ 满足 $\\alpha\\le\\theta\\le2\\alpha$；(ii) 若 $P$ 在每个位置都能平衡，证明 $2\\lambda\\sin\\alpha\\le1$；(iii) 若摩擦系数 $\\mu=\\tan\\beta$，当 $\\beta\\ge2\\alpha$ 时推出必要条件 $\\lambda\\le\\sin(\\beta-\\alpha)/\\cos(\\beta-2\\alpha)$，并求 $\\alpha\\le\\beta\\le2\\alpha$ 时的对应条件。",
+    "answer": "For $\\beta\\ge2\\alpha$, $\\lambda\\le\\sin(\\beta-\\alpha)/\\cos(\\beta-2\\alpha)$. For $\\alpha\\le\\beta\\le2\\alpha$, the corresponding condition is $\\lambda\\le\\sin(\\beta-\\alpha)$.",
+    "answerZh": "当 $\\beta\\ge2\\alpha$ 时，$\\lambda\\le\\sin(\\beta-\\alpha)/\\cos(\\beta-2\\alpha)$；当 $\\alpha\\le\\beta\\le2\\alpha$ 时，对应条件为 $\\lambda\\le\\sin(\\beta-\\alpha)$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q11",
+    "methods": [{
+      "title": "Combine the isosceles geometry with limiting friction",
+      "titleZh": "结合等腰几何与极限摩擦",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Statics","zh":"静力学"},{"en":"Friction","zh":"摩擦力"},{"en":"Worst-case optimisation","zh":"最不利位置优化"}],
+      "steps": [
+        "An equivalent diagram is obtained from $O=(0,0)$, $A=(d\\cos\\alpha,d\\sin\\alpha)$ and $B=(-d\\cos\\alpha,d\\sin\\alpha)$. Thus $OA=OB$, the base angles at $A,B$ are $\\alpha$, and as $P$ runs from $A$ to $O$, $\\theta=\\alpha+\\angle PBA$ runs from $\\alpha$ to $2\\alpha$.",
+        "The hanging particle gives tension $T=\\lambda mg$. Perpendicular balance on $P$ gives $R=mg(\\cos\\alpha-\\lambda\\sin\\theta)$. Contact for every position requires the worst case $\\theta=2\\alpha$ to satisfy $R\\ge0$, hence $2\\lambda\\sin\\alpha\\le1$.",
+        "Gravity and tension both pull down the slope, so $F=mg(\\sin\\alpha+\\lambda\\cos\\theta)$. The condition $F\\le\\mu R$ with $\\mu=\\tan\\beta$ simplifies to $\\lambda\\cos(\\beta-\\theta)\\le\\sin(\\beta-\\alpha)$.",
+        "This must hold for all $\\theta\\in[\\alpha,2\\alpha]$. If $\\beta\\ge2\\alpha$, the largest cosine occurs at $\\theta=2\\alpha$; if $\\alpha\\le\\beta\\le2\\alpha$, it occurs at $\\theta=\\beta$ and equals $1$. These give the two stated bounds."
+      ],
+      "stepsZh": [
+        "可用等价坐标图描述：$O=(0,0)$、$A=(d\\cos\\alpha,d\\sin\\alpha)$、$B=(-d\\cos\\alpha,d\\sin\\alpha)$。于是 $OA=OB$，$A,B$ 处底角均为 $\\alpha$；当 $P$ 从 $A$ 移到 $O$ 时，$\\theta=\\alpha+\\angle PBA$ 从 $\\alpha$ 变到 $2\\alpha$。",
+        "悬挂质点平衡给出张力 $T=\\lambda mg$。对 $P$ 垂直斜面分解，$R=mg(\\cos\\alpha-\\lambda\\sin\\theta)$。每个位置都保持接触要求最不利的 $\\theta=2\\alpha$ 仍有 $R\\ge0$，故 $2\\lambda\\sin\\alpha\\le1$。",
+        "重力与张力都沿斜面向下，故 $F=mg(\\sin\\alpha+\\lambda\\cos\\theta)$。把 $F\\le\\mu R$ 与 $\\mu=\\tan\\beta$ 化简，得到 $\\lambda\\cos(\\beta-\\theta)\\le\\sin(\\beta-\\alpha)$。",
+        "该式须对所有 $\\theta\\in[\\alpha,2\\alpha]$ 成立。若 $\\beta\\ge2\\alpha$，最大余弦出现在 $\\theta=2\\alpha$；若 $\\alpha\\le\\beta\\le2\\alpha$，最大值在 $\\theta=\\beta$ 处等于 $1$，分别得到两条结论。"
+      ]
+    }]
+  },
+  "step-2018-p1-q12": {
+    "summary": "A bag holds three coins with head probabilities $p_1,p_2,p_3$. (i) Choose one uniformly and toss it: find the head probability. (ii) Choose, toss, replace, then repeat; for the number $N_1$ of heads, find $E(N_1)$ in terms of $p=(p_1+p_2+p_3)/3$ and prove $\\operatorname{Var}(N_1)=2p(1-p)$. (iii) Choose two distinct coins uniformly and toss them; find $E(N_2)$ and $\\operatorname{Var}(N_2)$. (iv) Prove $\\operatorname{Var}(N_2)\\le\\operatorname{Var}(N_1)$, with equality exactly when $p_1=p_2=p_3$.",
+    "summaryZh": "袋中有三枚硬币，正面概率分别为 $p_1,p_2,p_3$。(i) 等概率取一枚并投掷，求正面概率；(ii) 取出、投掷、放回，再重复一次，记正面数为 $N_1$，用 $p=(p_1+p_2+p_3)/3$ 表示 $E(N_1)$，并证明 $\\operatorname{Var}(N_1)=2p(1-p)$；(iii) 等概率取两枚不同硬币并投掷，求 $E(N_2)$ 与 $\\operatorname{Var}(N_2)$；(iv) 证明 $\\operatorname{Var}(N_2)\\le\\operatorname{Var}(N_1)$，且等号当且仅当 $p_1=p_2=p_3$。",
+    "answer": "$P(H)=p$, $E(N_1)=E(N_2)=2p$. Writing $q=p_1p_2+p_2p_3+p_3p_1$, $\\operatorname{Var}(N_2)=2p+\\frac23q-4p^2$. Moreover $\\operatorname{Var}(N_1)-\\operatorname{Var}(N_2)=\\frac19[(p_1-p_2)^2+(p_2-p_3)^2+(p_3-p_1)^2]$.",
+    "answerZh": "$P(H)=p$，且 $E(N_1)=E(N_2)=2p$。记 $q=p_1p_2+p_2p_3+p_3p_1$，则 $\\operatorname{Var}(N_2)=2p+\\frac23q-4p^2$；并且 $\\operatorname{Var}(N_1)-\\operatorname{Var}(N_2)=\\frac19[(p_1-p_2)^2+(p_2-p_3)^2+(p_3-p_1)^2]$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q12",
+    "methods": [{
+      "title": "Represent each head count as a sum of indicators",
+      "titleZh": "把正面个数写成示性变量之和",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Indicator variables","zh":"示性变量"},{"en":"Sampling without replacement","zh":"不放回抽样"},{"en":"Variance","zh":"方差"}],
+      "steps": [
+        "Total probability gives $P(H)=(p_1+p_2+p_3)/3=p$. With replacement, the two selections are independent, so $N_1$ is binomial $B(2,p)$ and has mean $2p$ and variance $2p(1-p)$.",
+        "Without replacement, write $N_2=Y_1+Y_2$. Each selected position still has head probability $p$, so $E(N_2)=2p$. Among the six ordered pairs of distinct coins, the probability of two heads is $q/3$.",
+        "Since $Y_i^2=Y_i$, $E(N_2^2)=2p+2q/3$, hence $\\operatorname{Var}(N_2)=2p+2q/3-4p^2$.",
+        "Subtract the variances and use $9p^2=p_1^2+p_2^2+p_3^2+2q$. The result is one ninth of the sum of the three squared pairwise differences, which is non-negative and vanishes exactly when all three probabilities are equal."
+      ],
+      "stepsZh": [
+        "由全概率公式，$P(H)=(p_1+p_2+p_3)/3=p$。放回抽样时两次选择独立，所以 $N_1\\sim B(2,p)$，均值为 $2p$，方差为 $2p(1-p)$。",
+        "不放回时写 $N_2=Y_1+Y_2$。每个位置的正面概率仍为 $p$，故 $E(N_2)=2p$。六个有序的不同硬币对中，两次均为正面的概率为 $q/3$。",
+        "因 $Y_i^2=Y_i$，$E(N_2^2)=2p+2q/3$，所以 $\\operatorname{Var}(N_2)=2p+2q/3-4p^2$。",
+        "两方差相减，并用 $9p^2=p_1^2+p_2^2+p_3^2+2q$，可得结果为三个两两差平方和的九分之一。它非负，且恰在三个概率相等时为零。"
+      ]
+    }]
+  },
+  "step-2018-p1-q13": {
+    "summary": "A five-question multiple-choice test has $n\\ge2$ options per question. A correct attempt scores $2$, an incorrect attempt scores $-1$, a blank scores $0$, and the pass mark is $5$; all attempted answers are independent random guesses. (i) Candidate A preselects exactly $k\\in\\{0,\\ldots,5\\}$ attempts: prove the best choice is $k=4$. (ii) Candidate B chooses $k$ uniformly from the six values: given that he passes, find $P(k=4)$ in terms of $n$. (iii) Candidate C independently attempts each question with probability $n/(n+1)$: find her pass probability.",
+    "summaryZh": "一份五题选择题每题有 $n\\ge2$ 个选项。答对得 $2$ 分，答错扣 $1$ 分，不答得 $0$ 分，及格线为 $5$；所有作答均独立随机猜测。(i) A 预先决定恰答 $k\\in\\{0,\\ldots,5\\}$ 题，证明最佳选择为 $k=4$；(ii) B 在六种 $k$ 中等概率选择，已知他及格，求 $P(k=4)$；(iii) C 对每题以 $n/(n+1)$ 的概率独立决定作答，求其及格概率。",
+    "answer": "(i) $k=4$. (ii) $P(k=4\\mid\\text{pass})=\\frac{n(4n-3)}{5n^2+2n-4}$. (iii) $P(\\text{pass})=\\frac{25n-9}{(n+1)^5}$.",
+    "answerZh": "(i) $k=4$；(ii) $P(k=4\\mid\\text{及格})=\\frac{n(4n-3)}{5n^2+2n-4}$；(iii) $P(\\text{及格})=\\frac{25n-9}{(n+1)^5}$。",
+    "sourceUrl": "https://step.maths.org/questions/18-s1-q13",
+    "methods": [{
+      "title": "Count the correct answers required for each attempt total",
+      "titleZh": "按总作答数计算最低正确题数",
+      "credit": "Independently adapted from Keith McNulty, Beyond STEP (CC0 1.0)",
+      "topics": [{"en":"Binomial distribution","zh":"二项分布"},{"en":"Bayes' theorem","zh":"贝叶斯定理"},{"en":"Multinomial counting","zh":"多项分布计数"}],
+      "steps": [
+        "Put $p=1/n$. If $j$ of $k$ attempts are correct, the score is $3j-k$. Thus $P_0=P_1=P_2=0$, $P_3=p^3$, $P_4=p^3(4-3p)$, and $P_5=p^4(5-4p)$.",
+        "$P_4>P_3$, and $P_4-P_5=4p^3(1-p)^2>0$, proving that four attempts are uniquely optimal.",
+        "For B, Bayes' theorem cancels the common factor $1/6$: $P(K=4\\mid\\text{pass})=P_4/(P_3+P_4+P_5)=(4-3p)/(5+2p-4p^2)$. Substituting $p=1/n$ gives the stated fraction.",
+        "For C, each question is correct, wrong, or blank with probabilities $1/(n+1),(n-1)/(n+1),1/(n+1)$. Passing cases $(c,w)$ are $(3,0),(3,1),(4,0),(4,1),(5,0)$, with multinomial counts $10,20,5,5,1$. Their total numerator is $10+20(n-1)+5+5(n-1)+1=25n-9$."
+      ],
+      "stepsZh": [
+        "令 $p=1/n$。若 $k$ 次作答中有 $j$ 次正确，总分为 $3j-k$。因此 $P_0=P_1=P_2=0$，$P_3=p^3$，$P_4=p^3(4-3p)$，$P_5=p^4(5-4p)$。",
+        "$P_4>P_3$，且 $P_4-P_5=4p^3(1-p)^2>0$，所以恰答四题是唯一最优策略。",
+        "对 B 应用贝叶斯公式，公共因子 $1/6$ 抵消：$P(K=4\\mid\\text{及格})=P_4/(P_3+P_4+P_5)=(4-3p)/(5+2p-4p^2)$。代入 $p=1/n$ 即得答案。",
+        "对 C，每题答对、答错、不答的概率分别为 $1/(n+1),(n-1)/(n+1),1/(n+1)$。及格的 $(c,w)$ 为 $(3,0),(3,1),(4,0),(4,1),(5,0)$，多项式计数依次为 $10,20,5,5,1$；合并分子得 $25n-9$。"
+      ]
+    }]
+  }
+}
