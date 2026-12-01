@@ -1,0 +1,447 @@
+{
+  "aime-2016ii-q1": {
+    "summary": "Alex, Betty, and Charlie initially have $444$ peanuts in strictly increasing order, and their three amounts form a geometric progression. After they eat $5$, $9$, and $25$ peanuts respectively, the remaining amounts form an arithmetic progression. Find Alex's initial amount.",
+    "summaryZh": "Alex、Betty、Charlie 起初共有 $444$ 颗花生，三人的数量严格递增并构成等比数列。他们分别吃掉 $5,9,25$ 颗后，剩余数量构成等差数列。求 Alex 起初的花生数。",
+    "answer": "108",
+    "answerZh": "108",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/1",
+    "methods": [
+      {
+        "title": "Determine the middle term first",
+        "titleZh": "先确定中项",
+        "topics": [{"en":"Geometric progression","zh":"等比数列"},{"en":"Arithmetic progression","zh":"等差数列"}],
+        "steps": [
+          "After the three people eat, the total is $444-5-9-25=405$.",
+          "The middle term of a three-term arithmetic progression equals one third of its sum, so Betty has $405/3=135$ left and initially had $144$.",
+          "Write the initial geometric progression as $144/r,144,144r$, where $r>1$. The total gives $144/r+144+144r=444$.",
+          "Thus $12r^2-25r+12=0$, whose roots are $4/3$ and $3/4$. Hence $r=4/3$.",
+          "Alex initially had $144/(4/3)=108$ peanuts."
+        ],
+        "stepsZh": [
+          "三人吃完后共剩 $444-5-9-25=405$ 颗。",
+          "三项等差数列的中项等于总和的三分之一，所以 Betty 剩下 $405/3=135$ 颗，起初有 $144$ 颗。",
+          "将起初的等比数列写成 $144/r,144,144r$，其中 $r>1$。由总数得到 $144/r+144+144r=444$。",
+          "化简得 $12r^2-25r+12=0$，两根为 $4/3,3/4$，故 $r=4/3$。",
+          "Alex 起初有 $144/(4/3)=108$ 颗。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q2": {
+    "summary": "The chance of rain is $40\\%$ on Saturday and $30\\%$ on Sunday. Sunday rain is twice as likely after a rainy Saturday as after a dry Saturday. If the probability of rain on at least one day is $a/b$ in lowest terms, find $a+b$.",
+    "summaryZh": "周六下雨的概率为 $40\\%$，周日为 $30\\%$。在周六下雨的条件下，周日下雨的概率是周六不下雨时的两倍。若周末至少一天下雨的概率为最简分数 $a/b$，求 $a+b$。",
+    "answer": "107",
+    "answerZh": "107",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/2",
+    "methods": [
+      {
+        "title": "Use conditional probability",
+        "titleZh": "使用条件概率",
+        "topics": [{"en":"Conditional probability","zh":"条件概率"},{"en":"Complementary probability","zh":"对立事件概率"}],
+        "steps": [
+          "Let $p$ be the probability of Sunday rain given a dry Saturday. Given Saturday rain, the probability is $2p$.",
+          "Using the unconditional Sunday probability, $0.6p+0.4(2p)=0.3$, so $p=3/14$.",
+          "A completely dry weekend has probability $(3/5)(1-3/14)=33/70$.",
+          "Therefore the required probability is $1-33/70=37/70$, and $a+b=37+70=107$."
+        ],
+        "stepsZh": [
+          "设周六不下雨时周日下雨的概率为 $p$，则周六下雨时该概率为 $2p$。",
+          "由周日的全概率，$0.6p+0.4(2p)=0.3$，故 $p=3/14$。",
+          "周末两天都不下雨的概率为 $(3/5)(1-3/14)=33/70$。",
+          "所以所求概率为 $1-33/70=37/70$，从而 $a+b=37+70=107$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q3": {
+    "summary": "Real numbers $x,y,z$ satisfy $\\log_2(xyz-3+\\log_5x)=5$, $\\log_3(xyz-3+\\log_5y)=4$, and $\\log_4(xyz-3+\\log_5z)=4$. Find $|\\log_5x|+|\\log_5y|+|\\log_5z|$.",
+    "summaryZh": "实数 $x,y,z$ 满足 $\\log_2(xyz-3+\\log_5x)=5$、$\\log_3(xyz-3+\\log_5y)=4$、$\\log_4(xyz-3+\\log_5z)=4$。求 $|\\log_5x|+|\\log_5y|+|\\log_5z|$。",
+    "answer": "265",
+    "answerZh": "265",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/3",
+    "methods": [
+      {
+        "title": "Linearize with logarithmic variables",
+        "titleZh": "以对数变量线性化",
+        "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Monotonicity","zh":"单调性"}],
+        "steps": [
+          "Let $a=\\log_5x$, $b=\\log_5y$, $c=\\log_5z$, and $s=a+b+c$. Then $xyz=5^s$.",
+          "Removing the outer logarithms gives $5^s+a=35$, $5^s+b=84$, and $5^s+c=259$.",
+          "Adding yields $3\\cdot5^s+s=378$. The left side is strictly increasing, and $s=3$ satisfies the equation, so $s=3$ and $5^s=125$.",
+          "Consequently $(a,b,c)=(-90,-41,134)$.",
+          "The requested sum is $90+41+134=265$."
+        ],
+        "stepsZh": [
+          "令 $a=\\log_5x,b=\\log_5y,c=\\log_5z$，并设 $s=a+b+c$，则 $xyz=5^s$。",
+          "去掉外层对数后得到 $5^s+a=35$、$5^s+b=84$、$5^s+c=259$。",
+          "三式相加得 $3\\cdot5^s+s=378$。左端严格递增，而 $s=3$ 满足方程，故 $s=3,5^s=125$。",
+          "于是 $(a,b,c)=(-90,-41,134)$。",
+          "所求为 $90+41+134=265$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q4": {
+    "summary": "An $a\\times b\\times c$ box is tiled by unit cubes colored red, green, or yellow. Every $1\\times b\\times c$ layer contains $9$ red and $12$ green cubes. Every $a\\times1\\times c$ layer contains $20$ green and $25$ yellow cubes. Find the smallest possible volume.",
+    "summaryZh": "一个 $a\\times b\\times c$ 长方体由红、绿、黄三色单位立方体组成。每个 $1\\times b\\times c$ 层含 $9$ 个红色和 $12$ 个绿色立方体；每个 $a\\times1\\times c$ 层含 $20$ 个绿色和 $25$ 个黄色立方体。求最小可能体积。",
+    "answer": "180",
+    "answerZh": "180",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/4",
+    "methods": [
+      {
+        "title": "Double-count each color",
+        "titleZh": "对每种颜色双重计数",
+        "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Divisibility","zh":"整除性"}],
+        "steps": [
+          "Counting green cubes in the two layer directions gives $12a=20b$, hence $3a=5b$.",
+          "A $1\\times b\\times c$ layer has $bc-21$ yellow cubes. Thus $a(bc-21)=25b=15a$, so $bc=36$.",
+          "An $a\\times1\\times c$ layer has $ac-45$ red cubes. Thus $b(ac-45)=9a=15b$, so $ac=60$.",
+          "Therefore $a=60/c$, $b=36/c$, and $abc=2160/c$. Since $c$ divides both $60$ and $36$, its largest possible value is $12$, giving volume $180$.",
+          "This is attainable with $(a,b,c)=(5,3,12)$: in each $1\\times3\\times12$ layer use three identical rows containing $3$ red, $4$ green, and $5$ yellow cubes."
+        ],
+        "stepsZh": [
+          "沿两个方向统计绿色立方体，得 $12a=20b$，即 $3a=5b$。",
+          "每个 $1\\times b\\times c$ 层有 $bc-21$ 个黄色立方体。因此 $a(bc-21)=25b=15a$，故 $bc=36$。",
+          "每个 $a\\times1\\times c$ 层有 $ac-45$ 个红色立方体。因此 $b(ac-45)=9a=15b$，故 $ac=60$。",
+          "于是 $a=60/c,b=36/c$，且 $abc=2160/c$。由于 $c$ 同时整除 $60,36$，最大为 $12$，从而最小体积为 $180$。",
+          "该值可以实现：取 $(a,b,c)=(5,3,12)$，每个 $1\\times3\\times12$ 层放置三行相同的排列，每行含 $3$ 红、$4$ 绿、$5$ 黄。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q5": {
+    "summary": "Right triangle $ABC_0$ has pairwise coprime integer side lengths and perimeter $p$. Let $C_1$ be the foot from $C_0$ to $AB$. Repeatedly, $C_n$ is the foot from $C_{n-1}$ to $C_{n-2}B$. If $\\sum_{n\\ge1}C_{n-1}C_n=6p$, find $p$.",
+    "summaryZh": "直角三角形 $ABC_0$ 的三边为两两互质的正整数，周长为 $p$。令 $C_1$ 为 $C_0$ 到 $AB$ 的垂足；此后令 $C_n$ 为 $C_{n-1}$ 到 $C_{n-2}B$ 的垂足。若 $\\sum_{n\\ge1}C_{n-1}C_n=6p$，求 $p$。",
+    "answer": "182",
+    "answerZh": "182",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/5",
+    "methods": [
+      {
+        "title": "Sum the similarity-generated series",
+        "titleZh": "求相似结构产生的级数",
+        "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Pythagorean triples","zh":"勾股数组"}],
+        "steps": [
+          "Let $BC_0=a$, $AC_0=b$, and $AB=c$. The first altitude has length $ab/c$.",
+          "Each successive small right triangle is similar to the preceding one with scale factor $a/c$. Hence the sum is $\\frac{ab/c}{1-a/c}=\\frac{ab}{c-a}$.",
+          "The condition becomes $ab/(c-a)=6(a+b+c)$. Since $b^2=(c-a)(c+a)$, multiplying by $c-a$ and simplifying gives $7a=6b+6c$.",
+          "Squaring $6c=7a-6b$ and using $c^2=a^2+b^2$ yields $13a=84b$.",
+          "Pairwise coprimality forces $a=84,b=13$, and then $c=85$. Therefore $p=84+13+85=182$."
+        ],
+        "stepsZh": [
+          "令 $BC_0=a,AC_0=b,AB=c$。第一条高的长度为 $ab/c$。",
+          "以后每个小直角三角形都与前一个相似，缩放比为 $a/c$，故总和为 $\\frac{ab/c}{1-a/c}=\\frac{ab}{c-a}$。",
+          "条件化为 $ab/(c-a)=6(a+b+c)$。利用 $b^2=(c-a)(c+a)$，乘以 $c-a$ 并化简得到 $7a=6b+6c$。",
+          "将 $6c=7a-6b$ 平方并代入 $c^2=a^2+b^2$，得到 $13a=84b$。",
+          "三边两两互质迫使 $a=84,b=13$，继而 $c=85$。因此 $p=84+13+85=182$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q6": {
+    "summary": "Let $P(x)=1-x/3+x^2/6$ and $Q(x)=P(x)P(x^3)P(x^5)P(x^7)P(x^9)=\\sum_{i=0}^{50}a_ix^i$. If $\\sum_{i=0}^{50}|a_i|=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "令 $P(x)=1-x/3+x^2/6$，$Q(x)=P(x)P(x^3)P(x^5)P(x^7)P(x^9)=\\sum_{i=0}^{50}a_ix^i$。若 $\\sum_{i=0}^{50}|a_i|=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "275",
+    "answerZh": "275",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/6",
+    "methods": [
+      {
+        "title": "Encode absolute values by substituting $-1$",
+        "titleZh": "用代入 $-1$ 编码绝对值",
+        "topics": [{"en":"Polynomial coefficients","zh":"多项式系数"},{"en":"Substitution","zh":"代入法"}],
+        "steps": [
+          "All substituted exponents $1,3,5,7,9$ are odd, so $Q(-x)$ is the product of $P(-x^k)$ over these five exponents.",
+          "$P(-x)=1+x/3+x^2/6$ has nonnegative coefficients. Therefore every coefficient of $Q(-x)$ is nonnegative.",
+          "The coefficient of $x^i$ in $Q(-x)$ is $(-1)^ia_i$, so $|a_i|=(-1)^ia_i$.",
+          "Thus $\\sum|a_i|=Q(-1)=P(-1)^5=(3/2)^5=243/32$.",
+          "Hence $m+n=243+32=275$."
+        ],
+        "stepsZh": [
+          "代入的指数 $1,3,5,7,9$ 均为奇数，所以 $Q(-x)$ 是五个 $P(-x^k)$ 的乘积。",
+          "$P(-x)=1+x/3+x^2/6$ 的系数均非负，因此 $Q(-x)$ 的所有系数也非负。",
+          "$Q(-x)$ 中 $x^i$ 的系数为 $(-1)^ia_i$，故 $|a_i|=(-1)^ia_i$。",
+          "于是 $\\sum|a_i|=Q(-1)=P(-1)^5=(3/2)^5=243/32$。",
+          "所以 $m+n=243+32=275$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q7": {
+    "summary": "Concentric squares $ABCD$ and $EFGH$ have parallel corresponding sides. The area of $ABCD$ is $2016$ and that of $EFGH$ is a smaller positive integer. A square $IJKL$ has its vertices on the sides of $ABCD$, while the vertices of $EFGH$ lie on the sides of $IJKL$. Find the difference between the largest and smallest possible integer areas of $IJKL$.",
+    "summaryZh": "同心正方形 $ABCD,EFGH$ 的对应边平行。$ABCD$ 面积为 $2016$，$EFGH$ 面积为较小的正整数。正方形 $IJKL$ 的四个顶点分别位于 $ABCD$ 的四边上，而 $EFGH$ 的四个顶点分别位于 $IJKL$ 的四边上。求 $IJKL$ 可能的最大整数面积与最小整数面积之差。",
+    "answer": "840",
+    "answerZh": "840",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/7",
+    "methods": [
+      {
+        "title": "Relate the three squares by one rotation factor",
+        "titleZh": "用同一旋转因子联系三个正方形",
+        "topics": [{"en":"Rotated squares","zh":"旋转正方形"},{"en":"Divisibility","zh":"整除性"}],
+        "steps": [
+          "If a square of side $t$ is rotated by $\\theta$ inside a concentric square of side $s$ with one vertex on each side, then $s=t(\\cos\\theta+\\sin\\theta)$.",
+          "The same angle relates $IJKL$ to $EFGH$. If $T$ is the area of $IJKL$, the three areas form a geometric progression, so the inner area is $T^2/2016$.",
+          "Because $(\\cos\\theta+\\sin\\theta)^2\\in(1,2]$, we have $1008\\le T<2016$.",
+          "For $T^2/2016$ to be an integer, $2016=2^5\\cdot3^2\\cdot7$ must divide $T^2$, which is equivalent to $168=2^3\\cdot3\\cdot7$ dividing $T$.",
+          "The extreme multiples of $168$ in $[1008,2016)$ are $1008$ and $1848$, and every intermediate factor is realized by a rotation. Their difference is $1848-1008=840$."
+        ],
+        "stepsZh": [
+          "若边长为 $t$ 的正方形旋转 $\\theta$ 后内接于同心、边长为 $s$ 的正方形，且每边各有一个顶点，则 $s=t(\\cos\\theta+\\sin\\theta)$。",
+          "同一个角度也联系 $IJKL$ 与 $EFGH$。设 $IJKL$ 面积为 $T$，则三个面积构成等比数列，内层面积为 $T^2/2016$。",
+          "由于 $(\\cos\\theta+\\sin\\theta)^2\\in(1,2]$，有 $1008\\le T<2016$。",
+          "要使 $T^2/2016$ 为整数，必须有 $2016=2^5\\cdot3^2\\cdot7\\mid T^2$，等价于 $168=2^3\\cdot3\\cdot7\\mid T$。",
+          "区间 $[1008,2016)$ 中最小和最大的 $168$ 的倍数为 $1008,1848$，且相应旋转角均存在。因此差为 $1848-1008=840$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q8": {
+    "summary": "How many unordered sets $\\{a,b,c\\}$ of three distinct positive integers satisfy $abc=11\\cdot21\\cdot31\\cdot41\\cdot51\\cdot61$?",
+    "summaryZh": "有多少个由三个互不相同正整数组成的无序集合 $\\{a,b,c\\}$ 满足 $abc=11\\cdot21\\cdot31\\cdot41\\cdot51\\cdot61$？",
+    "answer": "728",
+    "answerZh": "728",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/8",
+    "methods": [
+      {
+        "title": "Count ordered factorizations and remove repetitions",
+        "titleZh": "先计有序分解再排除重复",
+        "topics": [{"en":"Prime factorization","zh":"质因数分解"},{"en":"Multiplication principle","zh":"乘法原理"}],
+        "steps": [
+          "The product is $N=3^2\\cdot7\\cdot11\\cdot17\\cdot31\\cdot41\\cdot61$.",
+          "For an ordered triple, each of the six primes with exponent $1$ may be assigned to any of three entries, giving $3^6$ choices. Distributing the two copies of $3$ among three entries gives $\\binom42=6$ choices.",
+          "Thus there are $6\\cdot3^6=4374$ ordered triples before requiring distinctness.",
+          "If two entries are equal to $v$, then $v^2\\mid N$, so $v=1$ or $3$. The multisets $\\{1,1,N\\}$ and $\\{3,3,N/9\\}$ contribute $3+3=6$ ordered triples.",
+          "The remaining $4368$ ordered triples have distinct entries, and each unordered set appears $3!=6$ times. The answer is $4368/6=728$."
+        ],
+        "stepsZh": [
+          "右端乘积为 $N=3^2\\cdot7\\cdot11\\cdot17\\cdot31\\cdot41\\cdot61$。",
+          "对有序三元组，指数为 $1$ 的六个质因数各可分配给三个数中的任意一个，共 $3^6$ 种；两个因子 $3$ 在三处的分配数为 $\\binom42=6$。",
+          "暂不要求互异时共有 $6\\cdot3^6=4374$ 个有序三元组。",
+          "若两个数都等于 $v$，则 $v^2\\mid N$，所以 $v$ 只能为 $1$ 或 $3$。多重集合 $\\{1,1,N\\}$ 与 $\\{3,3,N/9\\}$ 共对应 $3+3=6$ 个有序三元组。",
+          "剩余 $4368$ 个有序三元组的三项互异，每个无序集合被计数 $3!=6$ 次，故答案为 $4368/6=728$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q9": {
+    "summary": "Increasing positive-integer sequences $(a_n)$ and $(b_n)$ are arithmetic and geometric respectively, with $a_1=b_1=1$. Let $c_n=a_n+b_n$. For some integer $k$, $c_{k-1}=100$ and $c_{k+1}=1000$. Find $c_k$.",
+    "summaryZh": "递增正整数数列 $(a_n)$ 与 $(b_n)$ 分别为等差数列和等比数列，且 $a_1=b_1=1$。令 $c_n=a_n+b_n$。已知对某个整数 $k$，有 $c_{k-1}=100,c_{k+1}=1000$，求 $c_k$。",
+    "answer": "262",
+    "answerZh": "262",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/9",
+    "methods": [
+      {
+        "title": "Constrain the common difference and ratio",
+        "titleZh": "限制公差与公比",
+        "topics": [{"en":"Arithmetic and geometric sequences","zh":"等差与等比数列"},{"en":"Modular arithmetic","zh":"模运算"}],
+        "steps": [
+          "Write $a_n=1+(n-1)d$ and $b_n=r^{n-1}$ with integers $d\\ge1,r\\ge2$. Since $c_1=2$, we have $k\\ge3$.",
+          "The data give $(k-2)d+r^{k-2}=99$ and $kd+r^k=999$.",
+          "Subtracting gives $2d+r^{k-3}(r-1)r(r+1)=900$. The product of three consecutive integers is divisible by $3$, so $3\\mid d$, and the first equation then gives $3\\mid r$.",
+          "The bounds $r^{k-2}\\le98$ and $r^k\\le998$ leave $(r,k)=(3,3),(3,4),(3,5),(3,6),(6,3),(9,3)$.",
+          "Substitution in both equations leaves only $(r,k,d)=(9,3,90)$. Hence $c_k=c_3=1+2\\cdot90+9^2=262$."
+        ],
+        "stepsZh": [
+          "写成 $a_n=1+(n-1)d,b_n=r^{n-1}$，其中整数 $d\\ge1,r\\ge2$。因 $c_1=2$，故 $k\\ge3$。",
+          "已知条件给出 $(k-2)d+r^{k-2}=99$ 与 $kd+r^k=999$。",
+          "相减得 $2d+r^{k-3}(r-1)r(r+1)=900$。三个连续整数之积被 $3$ 整除，故 $3\\mid d$；再由第一式得 $3\\mid r$。",
+          "由 $r^{k-2}\\le98,r^k\\le998$，只剩 $(r,k)=(3,3),(3,4),(3,5),(3,6),(6,3),(9,3)$。",
+          "代回两式，唯一可行的是 $(r,k,d)=(9,3,90)$。因此 $c_k=c_3=1+2\\cdot90+9^2=262$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q10": {
+    "summary": "Triangle $ABC$ is inscribed in circle $\\omega$. Points $P,Q$ lie on $AB$ in the order $A,P,Q,B$, and rays $CP,CQ$ meet $\\omega$ again at $S,T$. Given $AP=4,PQ=3,QB=6,BT=5,AS=7$, write $ST=m/n$ in lowest terms and find $m+n$.",
+    "summaryZh": "三角形 $ABC$ 内接于圆 $\\omega$。点 $P,Q$ 在线段 $AB$ 上，次序为 $A,P,Q,B$；射线 $CP,CQ$ 再次交圆于 $S,T$。已知 $AP=4,PQ=3,QB=6,BT=5,AS=7$。若 $ST=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "043",
+    "answerZh": "043",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/10",
+    "methods": [
+      {
+        "title": "Create a second circle and use similarity",
+        "titleZh": "构造第二个圆并利用相似",
+        "topics": [{"en":"Power of a point","zh":"点幂"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Similarity","zh":"相似"}],
+        "steps": [
+          "Power of point $Q$ in $\\omega$ gives $QC\\cdot QT=QA\\cdot QB=7\\cdot6=42$.",
+          "Extend $AB$ beyond $B$ to $R$ with $BR=8$. Then $QR=14$ and $QP\\cdot QR=3\\cdot14=42=QC\\cdot QT$, so $C,P,T,R$ are concyclic.",
+          "Angle chasing in the two circles gives $\\angle SAT=\\angle BRT$. Also, because $A,S,T,B$ are cyclic and $BR$ is the extension of $BA$, $\\angle AST=\\angle RBT$.",
+          "Thus $\\triangle AST\\sim\\triangle RBT$, with $AS$ corresponding to $RB$ and $ST$ to $BT$.",
+          "Therefore $ST/BT=AS/RB=7/8$, so $ST=35/8$ and $m+n=35+8=43$, recorded as $043$."
+        ],
+        "stepsZh": [
+          "在圆 $\\omega$ 中对点 $Q$ 使用点幂，得 $QC\\cdot QT=QA\\cdot QB=7\\cdot6=42$。",
+          "将 $AB$ 过 $B$ 延长至 $R$，使 $BR=8$。则 $QR=14$，且 $QP\\cdot QR=3\\cdot14=42=QC\\cdot QT$，故 $C,P,T,R$ 共圆。",
+          "在两个圆中追角可得 $\\angle SAT=\\angle BRT$。又因 $A,S,T,B$ 共圆且 $BR$ 是 $BA$ 的反向延长线，有 $\\angle AST=\\angle RBT$。",
+          "因此 $\\triangle AST\\sim\\triangle RBT$，其中 $AS$ 对应 $RB$，$ST$ 对应 $BT$。",
+          "故 $ST/BT=AS/RB=7/8$，从而 $ST=35/8$，$m+n=35+8=43$，记作 $043$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q11": {
+    "summary": "Call a positive integer $N$ $k$-nice if some positive integer $a$ has the property that $a^k$ has exactly $N$ positive divisors. How many positive integers below $1000$ are neither $7$-nice nor $8$-nice?",
+    "summaryZh": "若存在正整数 $a$，使 $a^k$ 恰有 $N$ 个正因数，则称正整数 $N$ 为 $k$-nice。求小于 $1000$ 且既不是 $7$-nice 也不是 $8$-nice 的正整数个数。",
+    "answer": "749",
+    "answerZh": "749",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/11",
+    "methods": [
+      {
+        "title": "Characterize $k$-nice numbers by a congruence",
+        "titleZh": "用同余刻画 $k$-nice 数",
+        "topics": [{"en":"Divisor function","zh":"因数个数函数"},{"en":"Inclusion-exclusion","zh":"容斥原理"}],
+        "steps": [
+          "If $a=\\prod p_i^{m_i}$, then $a^k$ has $\\prod(km_i+1)$ divisors, which is congruent to $1\\pmod{k}$.",
+          "Conversely, if $N=km+1$, choosing $a=p^m$ makes $a^k=p^{km}$ have exactly $N$ divisors. Hence $N$ is $k$-nice exactly when $N\\equiv1\\pmod{k}$.",
+          "Among $1,\\ldots,999$, there are $143$ numbers congruent to $1\\pmod7$ and $125$ congruent to $1\\pmod8$.",
+          "Their intersection consists of the $18$ numbers congruent to $1\\pmod{56}$.",
+          "Thus $143+125-18=250$ numbers are $7$-nice or $8$-nice, leaving $999-250=749$."
+        ],
+        "stepsZh": [
+          "若 $a=\\prod p_i^{m_i}$，则 $a^k$ 的正因数个数为 $\\prod(km_i+1)$，其模 $k$ 余 $1$。",
+          "反之，若 $N=km+1$，取 $a=p^m$，则 $a^k=p^{km}$ 恰有 $N$ 个因数。因此 $N$ 为 $k$-nice 当且仅当 $N\\equiv1\\pmod{k}$。",
+          "在 $1,\\ldots,999$ 中，模 $7$ 余 $1$ 的数有 $143$ 个，模 $8$ 余 $1$ 的数有 $125$ 个。",
+          "二者交集为模 $56$ 余 $1$ 的 $18$ 个数。",
+          "所以 $7$-nice 或 $8$-nice 的数有 $143+125-18=250$ 个，余下 $999-250=749$ 个。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q12": {
+    "summary": "Six wall sections form a ring: each section is adjacent to exactly its two cyclic neighbors. Each section is painted one of four colors, and adjacent sections must have different colors. How many paintings are possible?",
+    "summaryZh": "六个墙面区域首尾相接组成一个环：每个区域恰与环上的前后两个区域相邻。每个区域涂四种颜色之一，且相邻区域颜色不同。共有多少种涂色方案？这是原图的完整等价描述。",
+    "answer": "732",
+    "answerZh": "732",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/12",
+    "methods": [
+      {
+        "title": "Use a recurrence for cycle colorings",
+        "titleZh": "用环涂色递推",
+        "topics": [{"en":"Graph coloring","zh":"图染色"},{"en":"Recurrence","zh":"递推"}],
+        "steps": [
+          "Let $P_n$ be the number of valid colorings of a cycle of $n$ sections.",
+          "A row of $n$ sections with adjacent colors different has $4\\cdot3^{n-1}$ colorings. Those whose two end colors agree correspond to valid colorings of a cycle of $n-1$ sections.",
+          "Therefore $P_n+P_{n-1}=4\\cdot3^{n-1}$.",
+          "$P_3=4\\cdot3\\cdot2=24$, so $P_4=108-24=84$, $P_5=324-84=240$, and $P_6=972-240=732$."
+        ],
+        "stepsZh": [
+          "设 $P_n$ 为 $n$ 个区域组成的环的合法涂色数。",
+          "$n$ 个排成一列的区域若只要求相邻异色，共有 $4\\cdot3^{n-1}$ 种。若首尾同色，合并首尾后恰对应一个 $n-1$ 环的合法涂色。",
+          "因此 $P_n+P_{n-1}=4\\cdot3^{n-1}$。",
+          "$P_3=4\\cdot3\\cdot2=24$，继而 $P_4=108-24=84$，$P_5=324-84=240$，$P_6=972-240=732$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      },
+      {
+        "title": "Apply the chromatic polynomial of a cycle",
+        "titleZh": "使用环图的色多项式",
+        "topics": [{"en":"Chromatic polynomial","zh":"色多项式"}],
+        "steps": [
+          "For a cycle $C_n$ colored with $q$ colors, the number of proper colorings is $(q-1)^n+(-1)^n(q-1)$.",
+          "Taking $q=4$ and $n=6$ gives $3^6+3=729+3=732$."
+        ],
+        "stepsZh": [
+          "用 $q$ 种颜色给环图 $C_n$ 合法染色的方案数为 $(q-1)^n+(-1)^n(q-1)$。",
+          "代入 $q=4,n=6$，得到 $3^6+3=729+3=732$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q13": {
+    "summary": "Place six nonattacking rooks on a $6\\times6$ board whose rows and columns are numbered $1$ to $6$. A square's value is its row number plus its column number, and a placement's score is the least occupied-square value. If the average score over all placements is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "在行列均编号 $1$ 至 $6$ 的 $6\\times6$ 棋盘上放置六个互不攻击的车。格子的数值等于行号加列号，一种摆法的得分为所有被占格子数值的最小值。若所有摆法的平均得分为最简分数 $p/q$，求 $p+q$。",
+    "answer": "371",
+    "answerZh": "371",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/13",
+    "methods": [
+      {
+        "title": "Use tail counts for the expected score",
+        "titleZh": "用尾部计数求平均得分",
+        "topics": [{"en":"Expected value","zh":"期望"},{"en":"Restricted permutations","zh":"受限排列"}],
+        "steps": [
+          "There are $6!=720$ placements. Let $b_n$ count placements whose score is at least $n$. Since every score lies from $2$ to $7$, the total score is $2\\cdot720+b_3+b_4+b_5+b_6+b_7$.",
+          "Score at least $n$ forbids squares with row plus column below $n$. Assign the first $n-2$ rows in order. Row $r$ may use columns $n-r,\\ldots,6$; after the earlier choices, exactly $8-n$ options remain at every one of these rows. The other $8-n$ rows can then be matched to the remaining columns in $(8-n)!$ ways.",
+          "Hence $b_n=(8-n)^{n-2}(8-n)!$: specifically $b_3=5\\cdot5!=600$, $b_4=4^2\\cdot4!=384$, $b_5=3^3\\cdot3!=162$, $b_6=2^4\\cdot2!=32$, and $b_7=1$.",
+          "The total score is $1440+600+384+162+32+1=2619$.",
+          "The average is $2619/720=291/80$, so $p+q=291+80=371$."
+        ],
+        "stepsZh": [
+          "共有 $6!=720$ 种摆法。令 $b_n$ 表示得分至少为 $n$ 的摆法数。所有得分在 $2$ 到 $7$ 之间，因此总得分为 $2\\cdot720+b_3+b_4+b_5+b_6+b_7$。",
+          "得分至少为 $n$ 等价于禁止行号与列号之和小于 $n$ 的格子。按顺序安排前 $n-2$ 行：第 $r$ 行可用列为 $n-r,\\ldots,6$；扣除此前已占的列后，这些行中的每一行恰有 $8-n$ 种选择。剩余 $8-n$ 行再与剩余列任意匹配，共有 $(8-n)!$ 种。",
+          "因此 $b_n=(8-n)^{n-2}(8-n)!$。具体为 $b_3=5\\cdot5!=600$，$b_4=4^2\\cdot4!=384$，$b_5=3^3\\cdot3!=162$，$b_6=2^4\\cdot2!=32$，$b_7=1$。",
+          "总得分为 $1440+600+384+162+32+1=2619$。",
+          "平均值为 $2619/720=291/80$，所以 $p+q=291+80=371$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q14": {
+    "summary": "Equilateral triangle $ABC$ has side $600$. Points $P,Q$ lie on opposite sides of its plane, with each of $P,Q$ equidistant from $A,B,C$. The planes $PAB$ and $QAB$ form a $120^\\circ$ dihedral angle. A point $O$ is at the same distance $d$ from $A,B,C,P,Q$. Find $d$.",
+    "summaryZh": "等边三角形 $ABC$ 边长为 $600$。点 $P,Q$ 位于其平面两侧，且 $P,Q$ 各自到 $A,B,C$ 等距。平面 $PAB$ 与 $QAB$ 的二面角为 $120^\\circ$。点 $O$ 到 $A,B,C,P,Q$ 的距离均为 $d$，求 $d$。",
+    "answer": "450",
+    "answerZh": "450",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/14",
+    "methods": [
+      {
+        "title": "Reduce the spatial geometry to one cross-section",
+        "titleZh": "化空间问题为一个截面",
+        "topics": [{"en":"Dihedral angle","zh":"二面角"},{"en":"Right-triangle altitude theorem","zh":"直角三角形高定理"},{"en":"Tangent addition","zh":"正切和角公式"}],
+        "steps": [
+          "Let $H$ be the center of $ABC$ and $D$ the midpoint of $AB$. Points $P,Q,O$ lie on the line through $H$ perpendicular to plane $ABC$. Because $OP=OQ=d$, $O$ is the midpoint of $PQ$, so $PQ=2d$.",
+          "With $a=600$, $DH=a\\sqrt3/6$ and $CH=a\\sqrt3/3$. In the cross-section perpendicular to $AB$, let $x=\\angle PDH$ and $y=\\angle QDH$. The dihedral angle gives $x+y=120^\\circ$.",
+          "Because $OC=OP=OQ=d$ and $PQ$ is a diameter of their circle, $\\angle PCQ=90^\\circ$. The altitude theorem then gives $CH^2=PH\\cdot QH$, so $\\tan x\\tan y=CH^2/DH^2=4$.",
+          "The tangent addition formula gives $-\\sqrt3=\\tan120^\\circ=(\\tan x+\\tan y)/(1-4)$, hence $\\tan x+\\tan y=3\\sqrt3$.",
+          "$2d=PQ=PH+QH=DH(\\tan x+\\tan y)=(a\\sqrt3/6)(3\\sqrt3)=3a/2$. Therefore $d=3a/4=450$."
+        ],
+        "stepsZh": [
+          "令 $H$ 为 $ABC$ 的中心，$D$ 为 $AB$ 中点。点 $P,Q,O$ 均在过 $H$ 且垂直于平面 $ABC$ 的直线上。因 $OP=OQ=d$，$O$ 是 $PQ$ 中点，故 $PQ=2d$。",
+          "设 $a=600$，则 $DH=a\\sqrt3/6,CH=a\\sqrt3/3$。在垂直于 $AB$ 的截面中，令 $x=\\angle PDH,y=\\angle QDH$，二面角给出 $x+y=120^\\circ$。",
+          "由 $OC=OP=OQ=d$ 且 $PQ$ 为相应圆的直径，得 $\\angle PCQ=90^\\circ$。直角三角形高定理给出 $CH^2=PH\\cdot QH$，所以 $\\tan x\\tan y=CH^2/DH^2=4$。",
+          "正切和角公式给出 $-\\sqrt3=\\tan120^\\circ=(\\tan x+\\tan y)/(1-4)$，故 $\\tan x+\\tan y=3\\sqrt3$。",
+          "$2d=PQ=PH+QH=DH(\\tan x+\\tan y)=(a\\sqrt3/6)(3\\sqrt3)=3a/2$，因此 $d=3a/4=450$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  },
+  "aime-2016ii-q15": {
+    "summary": "For $1\\le i\\le215$, let $a_i=2^{-i}$ and let $a_{216}=2^{-215}$. Positive reals $x_1,\\ldots,x_{216}$ satisfy $\\sum x_i=1$ and $\\sum_{i<j}x_ix_j=107/215+\\sum_i a_ix_i^2/[2(1-a_i)]$. If the maximum possible $x_2$ is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "对 $1\\le i\\le215$，令 $a_i=2^{-i}$，并令 $a_{216}=2^{-215}$。正实数 $x_1,\\ldots,x_{216}$ 满足 $\\sum x_i=1$ 以及 $\\sum_{i<j}x_ix_j=107/215+\\sum_i a_ix_i^2/[2(1-a_i)]$。若 $x_2$ 的最大可能值为最简分数 $m/n$，求 $m+n$。",
+    "answer": "863",
+    "answerZh": "863",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016II/problem/15",
+    "methods": [
+      {
+        "title": "Force equality in Cauchy-Schwarz",
+        "titleZh": "迫使柯西不等式取等",
+        "topics": [{"en":"Cauchy-Schwarz inequality","zh":"柯西不等式"},{"en":"Equality conditions","zh":"取等条件"}],
+        "steps": [
+          "Since $\\sum x_i=1$, we have $2\\sum_{i<j}x_ix_j=1-\\sum x_i^2$. Doubling and rearranging the given equation yields $\\sum_{i=1}^{216}x_i^2/(1-a_i)=1/215$.",
+          "The definition of the $a_i$ gives $\\sum a_i=(1/2+\\cdots+2^{-215})+2^{-215}=1$, so $\\sum(1-a_i)=215$.",
+          "Cauchy-Schwarz gives $1=(\\sum x_i)^2\\le(\\sum x_i^2/(1-a_i))(\\sum(1-a_i))=(1/215)\\cdot215=1$.",
+          "Equality is forced, so $x_i$ is proportional to $1-a_i$. The condition $\\sum x_i=1$ gives $x_i=(1-a_i)/215$.",
+          "Thus $x_2=(1-1/4)/215=3/860$. This value is uniquely forced and hence is the maximum; $m+n=3+860=863$."
+        ],
+        "stepsZh": [
+          "由 $\\sum x_i=1$，有 $2\\sum_{i<j}x_ix_j=1-\\sum x_i^2$。将已知等式乘 $2$ 并整理得到 $\\sum_{i=1}^{216}x_i^2/(1-a_i)=1/215$。",
+          "由 $a_i$ 的定义，$\\sum a_i=(1/2+\\cdots+2^{-215})+2^{-215}=1$，故 $\\sum(1-a_i)=215$。",
+          "柯西不等式给出 $1=(\\sum x_i)^2\\le(\\sum x_i^2/(1-a_i))(\\sum(1-a_i))=(1/215)\\cdot215=1$。",
+          "等号被迫成立，所以 $x_i$ 与 $1-a_i$ 成正比。结合 $\\sum x_i=1$，得到 $x_i=(1-a_i)/215$。",
+          "因此 $x_2=(1-1/4)/215=3/860$。该值事实上唯一，故也是最大值；$m+n=3+860=863$。"
+        ],
+        "credit": "Po-Shen Loh (LIVE)"
+      }
+    ]
+  }
+}
