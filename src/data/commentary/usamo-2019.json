@@ -1,0 +1,225 @@
+{
+  "usamo-2019-q1": {
+    "summary": "For a map $f:\\mathbb N\\to\\mathbb N$, write $f^r$ for $r$ repeated applications of $f$. Suppose $$f^{f(n)}(n)=\\frac{n^2}{f^2(n)}$$ for every positive integer $n$. Determine the possible values of $f(1000)$.",
+    "summaryZh": "对映射 $f:\\mathbb N\\to\\mathbb N$，用 $f^r$ 表示连续复合 $r$ 次。已知对每个正整数 $n$ 都有 $$f^{f(n)}(n)=\\frac{n^2}{f^2(n)}$$，求 $f(1000)$ 的所有可能值。",
+    "answer": "$f(1000)$ may be any positive even integer. In fact, all solutions fix every odd integer and act as an involution on the even integers.",
+    "answerZh": "$f(1000)$ 可以是任意正偶数。更完整地说，所有解都固定每个奇数，并在正偶数集合上构成一个对合。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2019-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Injectivity, odd induction, and involutions",
+        "titleZh": "单射性、奇数归纳与对合",
+        "credit": "Evan Chen, USAMO 2019 Solution Notes; classification proof rewritten and expanded for this site.",
+        "topics": [
+          { "en": "Functional equations", "zh": "函数方程" },
+          { "en": "Iteration", "zh": "函数迭代" },
+          { "en": "Injective maps", "zh": "单射" },
+          { "en": "Involutions", "zh": "对合" }
+        ],
+        "steps": [
+          "Multiplying the equation by $f^2(n)$ gives $$f^{f(n)}(n)f^2(n)=n^2.\\tag{1}$$ If $f(a)=f(b)$, then applying (1) to $a,b$ makes their two left-hand sides identical, so $a^2=b^2$ and hence $a=b$. Thus $f$ is injective.",
+          "We prove by induction over the odd positive integers that $f(n)=n$. Assume all smaller positive odd integers are fixed. Neither factor on the left of (1) can be a smaller odd integer: once an iterate of $n$ reached such a fixed point, injectivity would force every preceding iterate, and finally $n$, to equal it.",
+          "Both factors in (1) divide the odd number $n^2$. If one were less than $n$, it would be a smaller positive odd integer, which the preceding step excludes. Thus both factors are at least $n$ and their product is $n^2$; consequently $$f^{f(n)}(n)=f^2(n)=n.$$",
+          "Put $y=f(n)$, so $f(y)=n$. Applying (1) to $y$ gives $$y^2=f^{f(y)}(y)f^2(y)=f^n(y)f(n)=f^{n+1}(n)y.$$ Since $f^2(n)=n$ and $n+1$ is even, $f^{n+1}(n)=n$. Therefore $y^2=ny$, so $f(n)=y=n$. The induction is complete.",
+          "An even integer cannot map to an odd integer: if $f(e)=o$ with $o$ odd, then $f(e)=o=f(o)$ contradicts injectivity. Hence $f(1000)$ must be even.",
+          "For completeness, set $g=f^2$. Since $f$ preserves the even integers and $f(n)$ is even there, equation (1) becomes $$g^{f(n)/2}(n)\\,g(n)=n^2\\qquad(n\\text{ even}).\\tag{2}$$ The map $g$ is injective and already fixes every odd integer.",
+          "Induct on even $n$. Assume $g$ fixes every positive integer smaller than $n$. Neither factor in (2) can be smaller than $n$: if an iterate of $n$ under $g$ reached a smaller fixed point, injectivity of $g$ would force $n$ to equal that point. Thus both factors are at least $n$ and have product $n^2$, so both equal $n$. In particular $g(n)=n$. Hence $f^2$ is the identity everywhere.",
+          "Conversely, fix any positive even integer $v$. On the even integers choose an involution sending $1000$ to $v$ (swap them if $v\\ne1000$, and fix $1000$ if $v=1000$); fix every odd integer. Then $f^2(n)=n$, and $f(n)$ has the same parity as $n$. Therefore $f^{f(n)}(n)=n=n^2/f^2(n)$ for every $n$. Every positive even $v$ is attainable."
+        ],
+        "stepsZh": [
+          "把原式乘以 $f^2(n)$，得到 $$f^{f(n)}(n)f^2(n)=n^2.\\tag{1}$$ 若 $f(a)=f(b)$，则把 $a,b$ 代入式 (1) 后，两式左边完全相同，所以 $a^2=b^2$，从而 $a=b$。因此 $f$ 是单射。",
+          "下面对正奇数归纳证明 $f(n)=n$。假设所有比 $n$ 小的正奇数均为不动点。式 (1) 左边的两个因子都不可能是较小的奇数：若 $n$ 的某次迭代到达这样的不动点，单射性会逐步迫使前一次迭代也等于该点，最终推出 $n$ 就是该点，矛盾。",
+          "式 (1) 左边两个因子都是奇数 $n^2$ 的正因子。若其中一个小于 $n$，它就是已被排除的较小正奇数。因此两个因子都至少为 $n$；它们的乘积又恰为 $n^2$，故 $$f^{f(n)}(n)=f^2(n)=n.$$",
+          "令 $y=f(n)$，则 $f(y)=n$。把 $y$ 代入式 (1),$$y^2=f^{f(y)}(y)f^2(y)=f^n(y)f(n)=f^{n+1}(n)y.$$ 因为 $f^2(n)=n$ 且 $n+1$ 为偶数，所以 $f^{n+1}(n)=n$。于是 $y^2=ny$，即 $f(n)=y=n$，归纳完成。",
+          "偶数不可能被映到奇数：若 $f(e)=o$ 且 $o$ 为奇数，则 $f(e)=o=f(o)$ 与单射性矛盾。因此 $f(1000)$ 必为偶数。",
+          "为完整刻画所有解，令 $g=f^2$。因为 $f$ 保持偶数集合，且偶数 $n$ 的 $f(n)$ 仍为偶数，式 (1) 可写成 $$g^{f(n)/2}(n)\\,g(n)=n^2\\qquad(n\\text{ even}).\\tag{2}$$ 映射 $g$ 也是单射，并且已经固定所有奇数。",
+          "对偶数 $n$ 归纳。假设 $g$ 固定所有小于 $n$ 的正整数。式 (2) 的两个因子都不可能小于 $n$：若 $n$ 在 $g$ 的迭代中到达一个较小不动点，$g$ 的单射性会反向迫使 $n$ 就等于该点。故两个因子都至少为 $n$，而乘积是 $n^2$，所以二者都等于 $n$。特别地 $g(n)=n$。因此 $f^2$ 在所有正整数上都是恒等映射。",
+          "反过来，任取正偶数 $v$。在正偶数集合上选一个把 $1000$ 映到 $v$ 的对合（若 $v\\ne1000$ 就交换二者，若 $v=1000$ 就固定它），并固定所有奇数。此时 $f^2(n)=n$，且 $f(n)$ 与 $n$ 同奇偶，所以 $f^{f(n)}(n)=n=n^2/f^2(n)$。故每个正偶数 $v$ 都能取到。"
+        ]
+      }
+    ]
+  },
+  "usamo-2019-q2": {
+    "summary": "A cyclic quadrilateral $ABCD$ satisfies $AD^2+BC^2=AB^2$, and its diagonals meet at $E$. A point $P$ on segment $AB$ obeys $\\angle APD=\\angle BPC$. Prove that $PE$ passes through the midpoint of $CD$.",
+    "summaryZh": "圆内接四边形 $ABCD$ 满足 $AD^2+BC^2=AB^2$，两条对角线交于 $E$。线段 $AB$ 上一点 $P$ 满足 $\\angle APD=\\angle BPC$。证明直线 $PE$ 经过 $CD$ 的中点。",
+    "answer": "The angle condition forces $$\\frac{AP}{PB}=\\frac{AD^2}{BC^2}=\\frac{AE^2}{BE^2};$$ this symmedian ratio makes $PE$ meet $CD$ at its midpoint.",
+    "answerZh": "角度条件迫使 $$\\frac{AP}{PB}=\\frac{AD^2}{BC^2}=\\frac{AE^2}{BE^2};$$ 这个对称中线比例使 $PE$ 与 $CD$ 的交点恰为其中点。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2019-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "Construct the unique point and use the symmedian ratio",
+        "titleZh": "构造唯一点并使用对称中线比例",
+        "credit": "USAMO 2019 solution archive compiled by Evan Chen; proof independently reorganized and expanded for this site.",
+        "topics": [
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" },
+          { "en": "Similarity", "zh": "相似三角形" },
+          { "en": "Symmedians", "zh": "对称中线" },
+          { "en": "Intersecting chords", "zh": "相交弦定理" }
+        ],
+        "steps": [
+          "The side condition gives a point $P_0\\in AB$ defined by $$AP_0=\\frac{AD^2}{AB},\\qquad P_0B=\\frac{BC^2}{AB},$$ because these two positive lengths add to $AB$. Thus $$\\frac{AP_0}{P_0B}=\\frac{AD^2}{BC^2}.\\tag{1}$$",
+          "The ratios $AP_0/AD=AD/AB$ and the common angle at $A$ give $\\triangle AP_0D\\sim\\triangle ADB$. Similarly, $P_0B/BC=BC/BA$ gives $\\triangle BP_0C\\sim\\triangle BCA$. Hence $$\\angle AP_0D=\\angle ADB=\\angle ACB=\\angle BP_0C,$$ where the middle equality uses cyclicity. So $P_0$ satisfies the required angle condition.",
+          "This point is unique on $AB$. To see it directly, put $AB$ on the horizontal axis, write $D=(u,h)$, $C=(v,k)$ with $h,k>0$, and let $P=(t,0)$. Then $$\\cot\\angle APD=\\frac{t-u}{h},\\qquad \\cot\\angle BPC=\\frac{v-t}{k}.$$ Equality of the angles is therefore one linear equation in $t$. Consequently the given point $P$ equals $P_0$, and (1) holds for $P$.",
+          "Write $AE=a$, $BE=b$, $CE=c$, $DE=d$. The intersecting-chords theorem gives $ac=bd$. Also $\\triangle ADE\\sim\\triangle BCE$, so $$\\frac{AD}{BC}=\\frac{AE}{BE}=\\frac ab.$$ Thus (1) becomes $$\\frac{AP}{PB}=\\left(\\frac ab\\right)^2.\\tag{2}$$",
+          "Let $M=PE\\cap CD$. Choose direction vectors along $EA$ and $EB$, so $A=a\\mathbf u$, $C=-c\\mathbf u$, $B=b\\mathbf v$, and $D=-d\\mathbf v$. Comparing the two coefficients of a point on the same line through $E$ gives $$\\frac{AP}{PB}=\\frac{ad}{bc}\\frac{CM}{MD}.\\tag{3}$$",
+          "Since $ac=bd$, we have $d/c=a/b$, so $ad/(bc)=(a/b)^2$. Comparing (2) and (3) yields $CM/MD=1$. Therefore $M$ is the midpoint of $CD$, exactly as required."
+        ],
+        "stepsZh": [
+          "由边长条件可在线段 $AB$ 上定义一点 $P_0$，使 $$AP_0=\\frac{AD^2}{AB},\\qquad P_0B=\\frac{BC^2}{AB};$$ 两个正长度之和恰为 $AB$。因此 $$\\frac{AP_0}{P_0B}=\\frac{AD^2}{BC^2}.\\tag{1}$$",
+          "由 $AP_0/AD=AD/AB$ 及 $A$ 处公共角，得 $\\triangle AP_0D\\sim\\triangle ADB$。同理，由 $P_0B/BC=BC/BA$ 得 $\\triangle BP_0C\\sim\\triangle BCA$。于是 $$\\angle AP_0D=\\angle ADB=\\angle ACB=\\angle BP_0C,$$ 其中中间等式来自圆内接角。因此 $P_0$ 满足题设角度条件。",
+          "满足条件的点在 $AB$ 上唯一。把 $AB$ 放在水平轴上，设 $D=(u,h)$、$C=(v,k)$，其中 $h,k>0$，并写 $P=(t,0)$，则 $$\\cot\\angle APD=\\frac{t-u}{h},\\qquad \\cot\\angle BPC=\\frac{v-t}{k}.$$ 两角相等就是关于 $t$ 的一个一次方程。因此题设的 $P$ 必为 $P_0$，式 (1) 对 $P$ 成立。",
+          "记 $AE=a$、$BE=b$、$CE=c$、$DE=d$。相交弦定理给出 $ac=bd$。又因 $\\triangle ADE\\sim\\triangle BCE$,$$\\frac{AD}{BC}=\\frac{AE}{BE}=\\frac ab.$$ 故式 (1) 化为 $$\\frac{AP}{PB}=\\left(\\frac ab\\right)^2.\\tag{2}$$",
+          "令 $M=PE\\cap CD$。取沿 $EA,EB$ 的方向向量，使 $A=a\\mathbf u$、$C=-c\\mathbf u$、$B=b\\mathbf v$、$D=-d\\mathbf v$。比较同一条过 $E$ 直线上的两个向量系数，可得 $$\\frac{AP}{PB}=\\frac{ad}{bc}\\frac{CM}{MD}.\\tag{3}$$",
+          "由 $ac=bd$ 得 $d/c=a/b$，所以 $ad/(bc)=(a/b)^2$。比较式 (2)、(3)，得到 $CM/MD=1$。因此 $M$ 正是 $CD$ 的中点，结论得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-2019-q3": {
+    "summary": "Let $K$ consist of the positive integers whose decimal expansions contain no digit $7$. Classify the polynomials with nonnegative integer coefficients that send every $x\\in K$ to another member of $K$.",
+    "summaryZh": "令 $K$ 为十进制表示中不含数字 $7$ 的全体正整数。求所有具有非负整数系数、且把每个 $x\\in K$ 都映到 $K$ 中的多项式。",
+    "answer": "The solutions are the constants $f(x)=k$ with $k\\in K$, and $$f(x)=10^e x+k,$$ where $e\\ge0$ is an integer and either $k=0$ or $k\\in K$ with $0<k<10^e$.",
+    "answerZh": "全部解为常值多项式 $f(x)=k$（$k\\in K$），以及 $$f(x)=10^e x+k,$$ 其中 $e\\ge0$ 为整数，而 $k=0$，或 $k\\in K$ 且 $0<k<10^e$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2019-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Separate decimal blocks and classify each monomial",
+        "titleZh": "分离十进制数块并逐项分类",
+        "credit": "Evan Chen, USAMO 2019 Solution Notes and the official integer-coefficient statement; digit proof rewritten and expanded for this site.",
+        "topics": [
+          { "en": "Decimal representation", "zh": "十进制表示" },
+          { "en": "Polynomial classification", "zh": "多项式分类" },
+          { "en": "Density of fractional parts", "zh": "小数部分稠密性" },
+          { "en": "Digit constructions", "zh": "数位构造" }
+        ],
+        "steps": [
+          "Call a polynomial stable if it maps $K$ into $K$. Suppose $f(x)=\\sum_{i=0}^d a_ix^i$ is stable. Fix $x\\in K$ and substitute $10^N x$ for sufficiently large $N$. The nonzero integers $a_i x^i$ then occupy disjoint decimal blocks in $$f(10^Nx)=a_0+a_1x10^N+\\cdots+a_dx^d10^{dN}.$$ Since the full expansion has no $7$, every nonzero monomial $a_ix^i$ also has no $7$. Thus each nonzero term $a_i x^i$ is itself stable; in particular every nonzero $a_i$ is a positive integer.",
+          "We first classify stable linear monomials $cx$. Stability gives $c,c^2,c^3,\\ldots\\in K$. If $c$ is not a power of $10$, then $\\log_{10}c$ is irrational: a rational value would make an integral power of $c$ a power of $10$, which forces $c$ itself to be a power of $10$.",
+          "For irrational $\\alpha$, the fractional parts $\\{r\\alpha\\}$ are dense in $[0,1]$. Apply this to $\\alpha=\\log_{10}c$ and choose $r$ with $$\\{r\\alpha\\}\\in[\\log_{10}7,\\log_{10}8).$$ Then the leading decimal digit of $c^r$ is $7$, contradicting $c^r\\in K$. Hence a stable $cx$ has $c=10^e$ for some integer $e\\ge0$; these coefficients plainly work.",
+          "No stable monomial $cx^d$ can have $d>1$. Indeed, $10x+3\\in K$ whenever $x\\in K$, so $c(10x+3)^d$ is stable. Its nonzero linear term is $$10cd3^{d-1}x.$$ By the first step this term is stable, so its coefficient must be a power of $10$. But $d>1$ makes the coefficient contain the prime factor $3$, an impossibility.",
+          "Therefore every nonconstant stable polynomial has the form $10^e x+k$ with $e\\ge0$ and $k\\ge0$. Necessarily $k=0$ or $k\\in K$. We next show $k<10^e$ whenever $k>0$.",
+          "Use the digit lemma: for every positive integer $q$, some $x\\in K$ has $x+q\\notin K$. Construct $x$ from right to left while adding $q$. Put zeros below the first nonzero digit of $q$. At that digit choose $8$ or $9$ so that a carry is created and the chosen digit of $x$ is not $7$. At every remaining digit of $q$, choose $9$; the carry persists. Just beyond the leading digit of $q$, choose $6$, so the incoming carry produces an output digit $7$. Thus all digits of $x$ avoid $7$, while $x+q$ contains it.",
+          "If $k\\ge10^e$, write $k=q10^e+r$ with $q\\ge1$ and $0\\le r<10^e$. Choose $x$ from the lemma. Then $$10^e x+k=10^e(x+q)+r$$ contains a $7$ in its upper decimal block, a contradiction. Thus $0<k<10^e$.",
+          "Finally, every listed polynomial works. A constant $k\\in K$ is immediate. If $0\\le k<10^e$, then $10^e x+k$ is obtained by appending to the decimal expansion of $x$ the $e$-digit, zero-padded block for $k$; neither block contains $7$. This proves both necessity and sufficiency."
+        ],
+        "stepsZh": [
+          "若多项式把 $K$ 映入 $K$，称它为稳定多项式。设稳定的 $f(x)=\\sum_{i=0}^d a_ix^i$。固定 $x\\in K$，并取充分大的 $N$，代入 $10^Nx$。在 $$f(10^Nx)=a_0+a_1x10^N+\\cdots+a_dx^d10^{dN}$$ 中，各个非零整数 $a_ix^i$ 占据互不重叠的十进制数块。整体不含 $7$，所以每个非零单项式 $a_ix^i$ 也不含 $7$。故每个非零项本身都稳定；特别地，每个非零 $a_i$ 都是正整数。",
+          "先分类稳定的一次单项式 $cx$。稳定性给出 $c,c^2,c^3,\\ldots\\in K$。若 $c$ 不是 $10$ 的幂，则 $\\log_{10}c$ 为无理数；否则某个 $c$ 的整数次幂是 $10$ 的幂，而素因数指数比较会迫使 $c$ 本身就是 $10$ 的幂。",
+          "若 $\\alpha$ 无理，则小数部分 $\\{r\\alpha\\}$ 在 $[0,1]$ 中稠密。令 $\\alpha=\\log_{10}c$，可选 $r$ 使 $$\\{r\\alpha\\}\\in[\\log_{10}7,\\log_{10}8).$$ 这意味着 $c^r$ 的首位数字为 $7$，与 $c^r\\in K$ 矛盾。因此稳定的 $cx$ 必有 $c=10^e$（整数 $e\\ge0$）；这些系数显然都可行。",
+          "次数 $d>1$ 的单项式 $cx^d$ 不可能稳定。因为对 $x\\in K$，总有 $10x+3\\in K$，所以 $c(10x+3)^d$ 也稳定。它的非零一次项为 $$10cd3^{d-1}x.$$ 由第一步，此项稳定，故其系数必须是 $10$ 的幂；但 $d>1$ 时系数含有素因子 $3$，矛盾。",
+          "所以每个非常值稳定多项式只能写成 $10^e x+k$，其中 $e\\ge0$、$k\\ge0$。必有 $k=0$ 或 $k\\in K$。下面证明 $k>0$ 时必须满足 $k<10^e$。",
+          "使用数位引理：对每个正整数 $q$，都存在 $x\\in K$ 使 $x+q\\notin K$。从个位向高位构造 $x$：在 $q$ 的第一个非零数位以下都填 $0$；在该数位选 $8$ 或 $9$，使相加产生进位且所选的 $x$ 数位不为 $7$；此后在 $q$ 的每个剩余数位都填 $9$，让进位持续。越过 $q$ 的最高位后填 $6$，与传来的进位 $1$ 相加便输出 $7$。这样 $x$ 的所有数位都避开 $7$，而 $x+q$ 含有 $7$。",
+          "若 $k\\ge10^e$，写成 $k=q10^e+r$，其中 $q\\ge1$、$0\\le r<10^e$。按引理选取 $x$，则 $$10^e x+k=10^e(x+q)+r$$ 的高位数块含有 $7$，矛盾。因此 $0<k<10^e$。",
+          "最后验证所列多项式均可行。常值 $k\\in K$ 显然成立；若 $0\\le k<10^e$，则 $10^e x+k$ 正是把 $k$ 写成补足前导零的 $e$ 位数块并接在 $x$ 后面，两个数块都不含 $7$。必要性与充分性均得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-2019-q4": {
+    "summary": "For a nonnegative integer $n$, assign a subset $S_{ij}\\subseteq\\{1,2,\\ldots,2n\\}$ to every pair $0\\le i,j\\le n$. Require $|S_{ij}|=i+j$ and $S_{ij}\\subseteq S_{kl}$ whenever $i\\le k$ and $j\\le l$. Count all such assignments.",
+    "summaryZh": "给定非负整数 $n$，对每组 $0\\le i,j\\le n$ 选取子集 $S_{ij}\\subseteq\\{1,2,\\ldots,2n\\}$。要求 $|S_{ij}|=i+j$，并且当 $i\\le k$、$j\\le l$ 时有 $S_{ij}\\subseteq S_{kl}$。求所有这类选法的数量。",
+    "answer": "$$(2n)!\\,2^{n^2}.$$",
+    "answerZh": "$$(2n)!\\,2^{n^2}.$$",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2019-notes.pdf#page=10",
+    "methods": [
+      {
+        "title": "Fix a boundary chain and fill each grid cell in two ways",
+        "titleZh": "固定边界链并以二选一方式填充网格",
+        "credit": "Evan Chen, USAMO 2019 Solution Notes; counting argument rewritten and expanded for this site.",
+        "topics": [
+          { "en": "Enumerative combinatorics", "zh": "枚举组合" },
+          { "en": "Partially ordered sets", "zh": "偏序集" },
+          { "en": "Induction", "zh": "归纳法" },
+          { "en": "Young diagrams", "zh": "杨图" }
+        ],
+        "steps": [
+          "Along the boundary path $$(0,0),(0,1),\\ldots,(0,n),(1,n),\\ldots,(n,n),$$ the set size increases by one at every step, from $0$ to $2n$. Hence this chain records an ordering of the $2n$ ground elements. There are $(2n)!$ possible boundary chains.",
+          "After relabelling according to that order, fix the boundary as $$S_{0j}=\\{1,\\ldots,j\\},\\qquad S_{in}=\\{1,\\ldots,n+i\\}.$$ It remains to fill the $n^2$ interior cells with $1\\le i\\le n$ and $0\\le j<n$.",
+          "Consider a new cell in a corner whose three already known neighbouring sets have the form $$A,\\qquad B=A\\cup\\{x\\},\\qquad C=A\\cup\\{x,y\\}.$$ The required set $S$ must contain $A$, lie inside $C$, and have $|A|+1$ elements. Therefore exactly two choices are possible: $$S=A\\cup\\{x\\}=B\\quad\\text{or}\\quad S=A\\cup\\{y\\}.$$ Both satisfy every inclusion relation with the already filled cells.",
+          "Fill cells in any order for which the filled region is closed upward and to the left; equivalently, grow a Young diagram one corner at a time. The preceding local argument shows inductively that each added cell contributes an independent factor of $2$.",
+          "There are $n^2$ interior cells, so each fixed boundary chain has $2^{n^2}$ completions. Multiplying by the $(2n)!$ choices of boundary ordering gives $(2n)!2^{n^2}$. For $n=0$ this also gives the single empty assignment."
+        ],
+        "stepsZh": [
+          "沿边界路径 $$(0,0),(0,1),\\ldots,(0,n),(1,n),\\ldots,(n,n),$$ 集合大小每一步增加 $1$，从 $0$ 增至 $2n$。因此这条链给出了底层 $2n$ 个元素的一个排列，共有 $(2n)!$ 种边界链。",
+          "按该排列重新标号后，可固定边界为 $$S_{0j}=\\{1,\\ldots,j\\},\\qquad S_{in}=\\{1,\\ldots,n+i\\}.$$ 余下需要填入的是 $n^2$ 个内部格子，即 $1\\le i\\le n$、$0\\le j<n$。",
+          "考虑一个待填角格，其周围三个已知集合可写成 $$A,\\qquad B=A\\cup\\{x\\},\\qquad C=A\\cup\\{x,y\\}.$$ 所求集合 $S$ 必须包含 $A$、包含于 $C$，且大小为 $|A|+1$。所以恰有两个选择:$$S=A\\cup\\{x\\}=B\\quad\\text{or}\\quad S=A\\cup\\{y\\}.$$ 两种选择都满足与已填格子的全部包含关系。",
+          "按“已填区域向上、向左封闭”的次序填格；等价地，每次给一个杨图加入一个角格。由上面的局部结论归纳可知，每加入一格都独立贡献因子 $2$。",
+          "内部共有 $n^2$ 格，所以每条固定边界链有 $2^{n^2}$ 种补全。再乘以边界排列数 $(2n)!$，得到 $(2n)!2^{n^2}$。当 $n=0$ 时，该公式也给出唯一的空选法。"
+        ]
+      }
+    ]
+  },
+  "usamo-2019-q5": {
+    "summary": "Let $m,n$ be coprime positive integers. Starting with $m/n$ and $n/m$ on a board, one may repeatedly add either the arithmetic mean $(x+y)/2$ or the harmonic mean $2xy/(x+y)$ of two existing entries. Determine exactly when the number $1$ can eventually be produced.",
+    "summaryZh": "设 $m,n$ 为互素正整数。黑板上初始写有 $m/n$ 与 $n/m$；每一步可从已有两数 $x,y$ 写下其算术平均数 $(x+y)/2$ 或调和平均数 $2xy/(x+y)$。求何时能在有限步后写出 $1$。",
+    "answer": "Exactly when $m+n$ is a power of $2$.",
+    "answerZh": "当且仅当 $m+n$ 是 $2$ 的幂。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2019-notes.pdf#page=11",
+    "methods": [
+      {
+        "title": "An odd-prime invariant and a dyadic construction",
+        "titleZh": "奇素数不变量与二进权重构造",
+        "credit": "Evan Chen, USAMO 2019 Solution Notes; invariant and construction rewritten and expanded for this site.",
+        "topics": [
+          { "en": "Modular invariants", "zh": "模不变量" },
+          { "en": "Arithmetic and harmonic means", "zh": "算术平均与调和平均" },
+          { "en": "Dyadic rationals", "zh": "二进有理数" }
+        ],
+        "steps": [
+          "Suppose an odd prime $p$ divides $m+n$. Coprimality gives $p\\nmid mn$, and modulo $p$ the two initial rational numbers satisfy $$\\frac mn\\equiv\\frac nm\\equiv-1\\pmod p.$$ Here fractions are interpreted using inverses modulo $p$.",
+          "If $x\\equiv y\\equiv-1\\pmod p$, then $$\\frac{x+y}{2}\\equiv-1\\pmod p,\\qquad \\frac{2xy}{x+y}\\equiv-1\\pmod p.$$ The denominators $2$ and $x+y\\equiv-2$ are nonzero because $p$ is odd. Thus every number ever written remains congruent to $-1$ modulo $p$.",
+          "Since $1\\not\\equiv-1\\pmod p$, producing $1$ is impossible whenever $m+n$ has an odd prime divisor. Therefore a necessary condition is $m+n=2^r$ for some $r\\ge1$.",
+          "Now assume $m+n=2^r$ and set $q=m/n$. Observe that $$\\frac{n}{m+n}q+\\frac{m}{m+n}q^{-1}=\\frac{m}{m+n}+\\frac{n}{m+n}=1.\\tag{1}$$ Both coefficients in (1) are dyadic fractions with denominator $2^r$.",
+          "Starting from $q$ and $q^{-1}$, repeated arithmetic means produce every convex combination $$\\frac{k}{2^r}q+\\left(1-\\frac{k}{2^r}\\right)q^{-1}$$ with $0\\le k\\le2^r$: build a depth-$r$ binary averaging tree with $k$ leaves labelled $q$ and the other leaves labelled $q^{-1}$. Taking $k=n$ gives exactly (1).",
+          "Hence $1$ can be produced using arithmetic means alone when $m+n$ is a power of $2$. Together with the invariant, this proves the equivalence."
+        ],
+        "stepsZh": [
+          "设奇素数 $p$ 整除 $m+n$。由 $m,n$ 互素知 $p\\nmid mn$，而模 $p$ 意义下两个初始有理数满足 $$\\frac mn\\equiv\\frac nm\\equiv-1\\pmod p,$$ 其中分数用模逆元解释。",
+          "若 $x\\equiv y\\equiv-1\\pmod p$，则 $$\\frac{x+y}{2}\\equiv-1\\pmod p,\\qquad \\frac{2xy}{x+y}\\equiv-1\\pmod p.$$ 因 $p$ 为奇素数，分母 $2$ 与 $x+y\\equiv-2$ 都非零。因此以后写出的每个数始终模 $p$ 余 $-1$。",
+          "由于 $1\\not\\equiv-1\\pmod p$，只要 $m+n$ 含有奇素因子，就不可能得到 $1$。所以必要条件是 $m+n=2^r$，其中 $r\\ge1$。",
+          "以下设 $m+n=2^r$，并令 $q=m/n$。注意 $$\\frac{n}{m+n}q+\\frac{m}{m+n}q^{-1}=\\frac{m}{m+n}+\\frac{n}{m+n}=1.\\tag{1}$$ 式 (1) 的两个系数都是分母为 $2^r$ 的二进分数。",
+          "从 $q,q^{-1}$ 出发，反复取算术平均可得到每个组合 $$\\frac{k}{2^r}q+\\left(1-\\frac{k}{2^r}\\right)q^{-1},\\qquad0\\le k\\le2^r:$$ 构造深度为 $r$ 的二叉平均树，其中 $k$ 个叶子标记为 $q$，其余叶子标记为 $q^{-1}$。取 $k=n$ 就得到式 (1)。",
+          "所以当 $m+n$ 为 $2$ 的幂时，仅用算术平均就能写出 $1$。结合模不变量，充要性得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-2019-q6": {
+    "summary": "Classify the real polynomials $P$ satisfying $$\\frac{P(x)}{yz}+\\frac{P(y)}{zx}+\\frac{P(z)}{xy}=P(x-y)+P(y-z)+P(z-x)$$ whenever $x,y,z$ are nonzero real numbers with $2xyz=x+y+z$.",
+    "summaryZh": "求所有实系数多项式 $P$，使任意非零实数 $x,y,z$ 满足 $2xyz=x+y+z$ 时，都有 $$\\frac{P(x)}{yz}+\\frac{P(y)}{zx}+\\frac{P(z)}{xy}=P(x-y)+P(y-z)+P(z-x).$$",
+    "answer": "$$P(x)=c(x^2+3)$$ for an arbitrary real constant $c$.",
+    "answerZh": "$$P(x)=c(x^2+3),$$ 其中 $c$ 为任意实常数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2019-notes.pdf#page=12",
+    "methods": [
+      {
+        "title": "Extend the identity and use a second finite difference",
+        "titleZh": "延拓恒等式并使用二阶有限差分",
+        "credit": "Evan Chen, USAMO 2019 Solution Notes; finite-difference proof independently developed and algebraically checked for this site.",
+        "topics": [
+          { "en": "Polynomial identities", "zh": "多项式恒等式" },
+          { "en": "Finite differences", "zh": "有限差分" },
+          { "en": "Complex substitution", "zh": "复数代换" },
+          { "en": "Symmetric polynomials", "zh": "对称多项式" }
+        ],
+        "steps": [
+          "After multiplying by $xyz$, define $$Q(x,y,z)=xP(x)+yP(y)+zP(z)-xyz\\bigl(P(x-y)+P(y-z)+P(z-x)\\bigr).$$ The hypothesis says $Q=0$ on the real surface $2xyz=x+y+z$ wherever $xyz\\ne0$.",
+          "Put $z=(x+y)/(2xy-1)$. On a nonempty open set of real pairs $(x,y)$, the resulting rational function $Q(x,y,z)$ vanishes. Its numerator is therefore the zero polynomial. Hence $Q=0$ for every real or complex triple satisfying $2xyz=x+y+z$, including limiting triples with a zero coordinate.",
+          "Substitute $(x,y,z)=(t,-t,0)$. Then $$tP(t)-tP(-t)=0$$ for every $t$, so $P$ is even.",
+          "Now work over $\\mathbb C$ and set $$y=\\frac{i}{\\sqrt2},\\qquad z=-\\frac{i}{\\sqrt2}.$$ This triple satisfies the surface equation for every complex $x$. Since $P$ is even, the identity $Q=0$ reduces, after dividing by $x$, to $$2P(x)=P\\left(x-\\frac{i}{\\sqrt2}\\right)+P\\left(x+\\frac{i}{\\sqrt2}\\right)+P(i\\sqrt2).$$",
+          "Therefore the second finite difference $$P\\left(x+\\frac{i}{\\sqrt2}\\right)+P\\left(x-\\frac{i}{\\sqrt2}\\right)-2P(x)$$ is constant. For a polynomial of degree $d>2$, this difference has degree $d-2>0$, impossible. Thus $\\deg P\\le2$; evenness gives $P(x)=cx^2+d$.",
+          "Let $s=x+y+z$, $u=xy+yz+zx$, and $v=xyz=s/2$. We have $$x^3+y^3+z^3=s^3-3su+3v$$ and $$\\sum_{cyc}(x-y)^2=2(s^2-3u).$$ Substituting $P(t)=ct^2+d$ into $Q$ and using $v=s/2$ gives $$Q=\\frac{s}{2}(3c-d).$$",
+          "The surface contains triples with $s\\ne0$, so $Q$ vanishes identically only when $d=3c$. Conversely, direct substitution of $P(x)=c(x^2+3)$ makes $Q=0$ under $2xyz=x+y+z$. Hence these and only these polynomials work."
+        ],
+        "stepsZh": [
+          "把原式乘以 $xyz$，定义 $$Q(x,y,z)=xP(x)+yP(y)+zP(z)-xyz\\bigl(P(x-y)+P(y-z)+P(z-x)\\bigr).$$ 题设说明，在实曲面 $2xyz=x+y+z$ 上且 $xyz\\ne0$ 时，总有 $Q=0$。",
+          "令 $z=(x+y)/(2xy-1)$。在一个非空实开集上，所得有理函数 $Q(x,y,z)$ 恒为零，所以它的分子是零多项式。因此对所有满足 $2xyz=x+y+z$ 的实数或复数三元组，甚至含有零坐标的极限情形，都有 $Q=0$。",
+          "代入 $(x,y,z)=(t,-t,0)$，得到 $$tP(t)-tP(-t)=0,$$ 所以 $P$ 是偶多项式。",
+          "转到复数域，令 $$y=\\frac{i}{\\sqrt2},\\qquad z=-\\frac{i}{\\sqrt2}.$$ 对任意复数 $x$，该三元组都满足曲面方程。利用 $P$ 为偶函数，$Q=0$ 在除以 $x$ 后化为 $$2P(x)=P\\left(x-\\frac{i}{\\sqrt2}\\right)+P\\left(x+\\frac{i}{\\sqrt2}\\right)+P(i\\sqrt2).$$",
+          "因此二阶有限差分 $$P\\left(x+\\frac{i}{\\sqrt2}\\right)+P\\left(x-\\frac{i}{\\sqrt2}\\right)-2P(x)$$ 是常数。若 $P$ 的次数 $d>2$，该差分次数为 $d-2>0$，矛盾。故 $\\deg P\\le2$；再由偶性，$P(x)=cx^2+d$。",
+          "记 $s=x+y+z$、$u=xy+yz+zx$、$v=xyz=s/2$。利用 $$x^3+y^3+z^3=s^3-3su+3v$$ 和 $$\\sum_{cyc}(x-y)^2=2(s^2-3u),$$ 把 $P(t)=ct^2+d$ 代入 $Q$，并用 $v=s/2$，得到 $$Q=\\frac{s}{2}(3c-d).$$",
+          "该曲面上存在 $s\\ne0$ 的三元组，所以 $Q$ 恒为零当且仅当 $d=3c$。反过来，直接代入 $P(x)=c(x^2+3)$ 可验证在 $2xyz=x+y+z$ 下 $Q=0$。故这正是全部解。"
+        ]
+      }
+    ]
+  }
+}
