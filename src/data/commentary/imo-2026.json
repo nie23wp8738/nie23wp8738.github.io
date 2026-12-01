@@ -1,0 +1,238 @@
+{
+  "imo-2026-q1": {
+    "summary": "A blackboard initially contains 2026 integers greater than 1. In one move, two entries $m,n>1$ are replaced by $\\gcd(m,n)$ and $\\operatorname{lcm}(m,n)/\\gcd(m,n)$. Prove that every sequence of moves ends with exactly one entry $M>1$, and that $M$ is independent of all choices.",
+    "summaryZh": "黑板上最初写有 2026 个大于 1 的整数。每次选取两个位置上的数 $m,n>1$，把它们替换为 $\\gcd(m,n)$ 与 $\\operatorname{lcm}(m,n)/\\gcd(m,n)$。证明：无论怎样选择，操作都在有限步后终止，且此时恰有一个数 $M>1$；并证明 $M$ 与操作选择无关。",
+    "answer": "If the initial entries are $a_1,\\ldots,a_{2026}$, then $\\displaystyle M=\\prod_p p^{\\gcd(v_p(a_1),\\ldots,v_p(a_{2026}))}$.",
+    "answerZh": "若初始各数为 $a_1,\\ldots,a_{2026}$，则 $\\displaystyle M=\\prod_p p^{\\gcd(v_p(a_1),\\ldots,v_p(a_{2026}))}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "A decreasing potential and the Euclidean algorithm on valuations",
+        "titleZh": "递减势函数与赋值上的欧几里得算法",
+        "topics": [
+          {"en": "Greatest common divisor", "zh": "最大公因数"},
+          {"en": "Prime valuations", "zh": "素数赋值"},
+          {"en": "Invariants", "zh": "不变量"},
+          {"en": "Termination", "zh": "有限终止"}
+        ],
+        "steps": [
+          "Let $P$ be the product of all entries and let $r$ be the number of entries greater than $1$. If the chosen numbers have gcd $d$, then the product of the two replacement entries is $\\operatorname{lcm}(m,n)=mn/d$. Thus $P$ decreases strictly when $d>1$. When $d=1$, the total product is unchanged but one of the new entries is $1$, so $r$ decreases strictly.",
+          "Order states lexicographically by $(P,r)$. Every move strictly decreases this pair in the positive integers, so an infinite play is impossible. At termination there cannot be two entries greater than $1$, since they would form a legal choice. There is always at least one such entry: replacing two numbers greater than $1$ leaves $\\gcd(m,n)$ or $\\operatorname{lcm}(m,n)/\\gcd(m,n)$ greater than $1$. Hence exactly one entry $M>1$ remains.",
+          "Fix a prime $p$ and write the $p$-adic valuations of the current entries as $e_1,\\ldots,e_{2026}$. If the two selected valuations are $x\\le y$, the replacement valuations are $x$ and $y-x$, because $v_p(\\gcd(m,n))=x$ and $v_p(\\operatorname{lcm}(m,n)/\\gcd(m,n))=y-x$.",
+          "The gcd of all valuation entries is invariant, since $\\gcd(x,y-x)=\\gcd(x,y)$. At the terminal state all entries except $M$ are $1$, so their valuations are $0$ and the invariant equals $v_p(M)$.",
+          "Consequently $v_p(M)=\\gcd(v_p(a_1),\\ldots,v_p(a_{2026}))$ for every prime $p$. These exponents determine $M$ uniquely, proving both choice-independence and the displayed formula."
+        ],
+        "stepsZh": [
+          "设黑板上所有数的乘积为 $P$，大于 $1$ 的数的个数为 $r$。若所选两数的最大公因数为 $d$，则替换后的两数乘积为 $\\operatorname{lcm}(m,n)=mn/d$。因此当 $d>1$ 时，$P$ 严格减小；当 $d=1$ 时，总乘积不变，但新数中出现一个 $1$，故 $r$ 严格减小。",
+          "按字典序考察正整数对 $(P,r)$，每步都使它严格减小，所以操作不可能无限进行。终止时不能有两个大于 $1$ 的数，否则仍可操作。另一方面，每次把两个大于 $1$ 的数替换后，$\\gcd(m,n)$ 与 $\\operatorname{lcm}(m,n)/\\gcd(m,n)$ 中至少一个仍大于 $1$，故最终恰有一个数 $M>1$。",
+          "固定素数 $p$，把当前各数的 $p$-进赋值记为 $e_1,\\ldots,e_{2026}$。若所选两数的赋值为 $x\\le y$，则替换后对应的赋值为 $x$ 与 $y-x$，因为 $v_p(\\gcd(m,n))=x$，而 $v_p(\\operatorname{lcm}(m,n)/\\gcd(m,n))=y-x$。",
+          "所有赋值的最大公因数保持不变，因为 $\\gcd(x,y-x)=\\gcd(x,y)$。终止时除 $M$ 外其余数全为 $1$，其赋值均为 $0$，所以该不变量正好等于 $v_p(M)$。",
+          "于是对每个素数 $p$，都有 $v_p(M)=\\gcd(v_p(a_1),\\ldots,v_p(a_{2026}))$。这些指数唯一确定 $M$，从而证明了 $M$ 与选择无关，并得到所示公式。"
+        ],
+        "credit": "Official IMO 2026 problem statement; Evan Chen, IMO 2026 Solution Notes; proof independently checked, rewritten, and expanded for this site."
+      }
+    ]
+  },
+  "imo-2026-q2": {
+    "summary": "In triangle $ABC$, let $M,N$ be the midpoints of $AB,AC$. Points $K$ and $L$ lie strictly inside triangles $BMC$ and $BNC$, respectively; moreover $K$ is inside $ABL$ and $L$ is inside $AKC$. Given $\\angle KBA=\\angle ACL$, $\\angle LBK=\\angle LNC$, and $\\angle LCK=\\angle BMK$, prove that the circumcentre $O$ of $AKL$ satisfies $OM=ON$.",
+    "summaryZh": "在三角形 $ABC$ 中，$M,N$ 分别是 $AB,AC$ 的中点。点 $K,L$ 分别严格位于三角形 $BMC,BNC$ 内，且 $K$ 位于三角形 $ABL$ 内、$L$ 位于三角形 $AKC$ 内。已知 $\\angle KBA=\\angle ACL$、$\\angle LBK=\\angle LNC$、$\\angle LCK=\\angle BMK$。证明：三角形 $AKL$ 的外心 $O$ 满足 $OM=ON$。",
+    "answer": "$\\boxed{OM=ON}$.",
+    "answerZh": "$\\boxed{OM=ON}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Convert the angle data into equal powers",
+        "titleZh": "把角条件转化为等幂关系",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Midpoint geometry", "zh": "中点几何"},
+          {"en": "Circumcentres", "zh": "外心"}
+        ],
+        "steps": [
+          "Define $X=BK\\cap AC$ and $Y=CL\\cap AB$. The first angle equality says that $B,Y,X,C$ are concyclic. Since $MN\\parallel BC$, it also follows that $M,Y,X,N$ are concyclic. The other two angle equalities give the cyclic quadrilaterals $X,N,L,B$ and $Y,M,K,C$; call their circles $\\omega_B$ and $\\omega_C$.",
+          "Let line $XK$ meet $\\omega_C$ again at $K'$, and let line $XC$ meet it again at $C'$. Define $L'$ and $B'$ analogously on $\\omega_B$. Power of $A$ gives $$AC'\\cdot AC=AY\\cdot AM=AX\\cdot AN=AX\\cdot\\frac{AC}{2},$$ hence $AC'=AX/2$. Similarly $AB'=AY/2$.",
+          "Let $E$ and $F$ be the midpoints of $BY$ and $CX$, respectively. From the power relations on $\\omega_C$, $$XK\\cdot XK'=XC'\\cdot XC=XA\\cdot XF,$$ so $A,K,F,K'$ are concyclic. Also $$BK\\cdot BK'=BM\\cdot BY=BE\\cdot BA,$$ so $A,E,K,K'$ are concyclic. Therefore $A,E,F,K,K'$ lie on one circle. The analogous argument adds $L,L'$ to the same circle.",
+          "This common circle is precisely the circumcircle of $AKL$; denote its centre by $O$ and radius by $R$. It remains to compare the powers of $M$ and $N$ with respect to it.",
+          "Because $E$ is the midpoint of $BY$ and $M$ is the midpoint of $BA$, directed lengths give $ME=AY/2$. Similarly $NF=AX/2$. Since $AM=AB/2$ and $AN=AC/2$, while the cyclic quadrilateral $M,Y,X,N$ gives $AM\\cdot AY=AN\\cdot AX$, we obtain $$MA\\cdot ME=\\frac12 MA\\cdot AY=\\frac12 NA\\cdot AX=NA\\cdot NF.$$",
+          "Thus the powers of $M$ and $N$ to the circumcircle of $AKL$ are equal: $OM^2-R^2=ON^2-R^2$. Hence $OM=ON$, as required."
+        ],
+        "stepsZh": [
+          "令 $X=BK\\cap AC$、$Y=CL\\cap AB$。第一组角相等说明 $B,Y,X,C$ 共圆；又因 $MN\\parallel BC$，可得 $M,Y,X,N$ 共圆。另两组角条件分别给出 $X,N,L,B$ 共圆与 $Y,M,K,C$ 共圆，把这两个圆记为 $\\omega_B,\\omega_C$。",
+          "令直线 $XK$ 再次交 $\\omega_C$ 于 $K'$，直线 $XC$ 再次交该圆于 $C'$；在 $\\omega_B$ 上类似定义 $L',B'$。由点 $A$ 的幂，$$AC'\\cdot AC=AY\\cdot AM=AX\\cdot AN=AX\\cdot\\frac{AC}{2},$$ 因此 $AC'=AX/2$。同理 $AB'=AY/2$。",
+          "设 $E,F$ 分别为 $BY,CX$ 的中点。利用 $\\omega_C$ 上的点幂关系，$$XK\\cdot XK'=XC'\\cdot XC=XA\\cdot XF,$$ 故 $A,K,F,K'$ 共圆；又有 $$BK\\cdot BK'=BM\\cdot BY=BE\\cdot BA,$$ 故 $A,E,K,K'$ 共圆。于是 $A,E,F,K,K'$ 共圆。完全类似地，$L,L'$ 也在该圆上。",
+          "这个公共圆就是三角形 $AKL$ 的外接圆，设其圆心为 $O$、半径为 $R$。因此只需比较 $M,N$ 关于该圆的点幂。",
+          "因 $E$ 是 $BY$ 的中点、$M$ 是 $BA$ 的中点，用有向线段可得 $ME=AY/2$；同理 $NF=AX/2$。又 $AM=AB/2$、$AN=AC/2$，而圆内接四边形 $M,Y,X,N$ 给出 $AM\\cdot AY=AN\\cdot AX$，所以 $$MA\\cdot ME=\\frac12 MA\\cdot AY=\\frac12 NA\\cdot AX=NA\\cdot NF.$$",
+          "故 $M,N$ 关于三角形 $AKL$ 外接圆的点幂相等，即 $OM^2-R^2=ON^2-R^2$。从而 $OM=ON$。"
+        ],
+        "credit": "Official IMO 2026 problem statement; Andrew Gu and Kevin Sun's power-of-a-point solution as presented in Evan Chen, IMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2026-q3": {
+    "summary": "Liu first marks at most $n$ points on a unit stick, then Xiang marks at most $n$ additional distinct points. After cutting at every mark, the players alternately claim one remaining piece, Liu first, and each maximises their total length. For each positive integer $n$, determine Liu's largest guaranteed total length.",
+    "summaryZh": "刘邦先在一根长度为 $1$ 的木棍上至多标记 $n$ 个点，项羽随后至多标记 $n$ 个其余不同点。沿所有标记切开后，二人轮流取走一段，刘邦先取，双方都使自己的总长度最大。对每个正整数 $n$，求刘邦能够保证取得的最大总长度。",
+    "answer": "$\\displaystyle \\boxed{c_n=\\frac{2^n}{2^{n+1}-1}}$.",
+    "answerZh": "$\\displaystyle \\boxed{c_n=\\frac{2^n}{2^{n+1}-1}}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Subset-sum defence and a powers-of-two construction",
+        "titleZh": "子集和防守与二的幂构造",
+        "topics": [
+          {"en": "Combinatorial games", "zh": "组合博弈"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Greedy drafting", "zh": "贪心取段"},
+          {"en": "Extremal construction", "zh": "极值构造"}
+        ],
+        "steps": [
+          "After all cuts, list the $2n+1$ piece lengths in nonincreasing order as $x_1\\ge\\cdots\\ge x_{2n+1}\\ge0$; allowing coincident marks only adds zero pieces and changes nothing. Optimal play takes the largest available piece each turn. Thus Liu receives $x_1+x_3+\\cdots+x_{2n+1}$. If $$G=x_1-x_2+x_3-x_4+\\cdots+x_{2n+1},$$ then Liu's total is $(1+G)/2$.",
+          "Suppose Liu's marks initially make segments of lengths $a_1,\\ldots,a_{n+1}$. Their $2^{n+1}$ subset sums lie in $[0,1]$, so two distinct subset sums differ by at most $1/(2^{n+1}-1)$. Removing common terms gives disjoint subsets $S,T$ with $$|\\Sigma(S)-\\Sigma(T)|\\le\\frac1{2^{n+1}-1}.$$",
+          "Xiang aligns the total lengths of $S$ and $T$ from one endpoint and places mirrored cuts. This pairs all resulting pieces of the overlap with equal pieces; he bisects every segment outside $S\\cup T$ and any unpaired overhang segment. At most $n$ marks are needed. Equal pairs cancel in the alternating sum, leaving only a piece contained in the overhang, so $$G\\le |\\Sigma(S)-\\Sigma(T)|\\le\\frac1{2^{n+1}-1}.$$ Therefore Liu can never guarantee more than $2^n/(2^{n+1}-1)$.",
+          "For the matching strategy, Liu cuts the stick into $n+1$ segments proportional to $$1,2,4,\\ldots,2^n,$$ whose unnormalised total is $2^{n+1}-1$. We prove that Xiang's total is at most $1+2+\\cdots+2^{n-1}=2^n-1$.",
+          "For $1\\le k\\le n$, claim that $$x_2+x_4+\\cdots+x_{2k}\\le2^{n-1}+2^{n-2}+\\cdots+2^{n-k}.$$ If the first failure occurred at $k$, the preceding case would force $x_{2k}>2^{n-k}$. Hence all of the first $2k$ final pieces came from the $k$ largest original segments. Pairwise $x_{2i-1}\\ge x_{2i}$ then gives $$x_2+\\cdots+x_{2k}\\le\\frac{x_1+\\cdots+x_{2k}}2\\le\\frac{2^{n-k+1}+\\cdots+2^n}{2},$$ exactly the claimed bound, a contradiction.",
+          "Taking $k=n$, Xiang gets at most $2^n-1$, so Liu gets at least $2^n$ of the total $2^{n+1}-1$. After normalisation, Liu guarantees $2^n/(2^{n+1}-1)$, matching the upper bound."
+        ],
+        "stepsZh": [
+          "把所有切割后的 $2n+1$ 段按长度递减排列为 $x_1\\ge\\cdots\\ge x_{2n+1}\\ge0$；允许重合标记只会增加零长度段，不影响结果。最优取法始终取当前最长段，所以刘邦得到 $x_1+x_3+\\cdots+x_{2n+1}$。记 $$G=x_1-x_2+x_3-x_4+\\cdots+x_{2n+1},$$ 则刘邦所得总长为 $(1+G)/2$。",
+          "设刘邦最初把木棍分成长度为 $a_1,\\ldots,a_{n+1}$ 的各段。它们的 $2^{n+1}$ 个子集和都位于 $[0,1]$，故有两个不同子集和之差不超过 $1/(2^{n+1}-1)$。删去两个子集的公共项，可得互不相交的 $S,T$，满足 $$|\\Sigma(S)-\\Sigma(T)|\\le\\frac1{2^{n+1}-1}.$$",
+          "项羽把 $S,T$ 中各段首尾对齐，并作镜像标记，使重叠部分被切成等长配对；对 $S\\cup T$ 外的每段以及未配对的悬出部分作二等分。所需标记不超过 $n$ 个。等长对在交错和中相消，只留下悬出部分内的一段，因此 $$G\\le |\\Sigma(S)-\\Sigma(T)|\\le\\frac1{2^{n+1}-1}.$$ 所以刘邦不可能保证超过 $2^n/(2^{n+1}-1)$。",
+          "为达到该上界，刘邦把木棍分成比例为 $$1,2,4,\\ldots,2^n$$ 的 $n+1$ 段，未归一化总长为 $2^{n+1}-1$。下面证明项羽所得至多为 $1+2+\\cdots+2^{n-1}=2^n-1$。",
+          "对 $1\\le k\\le n$，断言 $$x_2+x_4+\\cdots+x_{2k}\\le2^{n-1}+2^{n-2}+\\cdots+2^{n-k}.$$ 若 $k$ 是首次不成立的位置，则前一情形迫使 $x_{2k}>2^{n-k}$。于是前 $2k$ 个最终小段只能来自最大的 $k$ 个原始段。又因每对中 $x_{2i-1}\\ge x_{2i}$，$$x_2+\\cdots+x_{2k}\\le\\frac{x_1+\\cdots+x_{2k}}2\\le\\frac{2^{n-k+1}+\\cdots+2^n}{2},$$ 右端正是断言中的界，矛盾。",
+          "取 $k=n$，项羽至多得到 $2^n-1$，故刘邦至少得到总长 $2^{n+1}-1$ 中的 $2^n$。归一化后，刘邦恰能保证 $2^n/(2^{n+1}-1)$，与上界一致。"
+        ],
+        "credit": "Official IMO 2026 problem statement; official-community ideas compiled in Evan Chen, IMO 2026 Solution Notes; argument independently checked and rewritten for this site."
+      }
+    ]
+  },
+  "imo-2026-q4": {
+    "summary": "A fixed angle $0^\\circ<\\theta<180^\\circ$ is announced. Shan-Yu chooses an initial triangle. If the current triangle has an angle $\\theta$, Mulan wins; otherwise she cuts from a nonvertex boundary point to the opposite vertex, and Shan-Yu chooses which of the two new triangles to retain. Determine all $\\theta$ for which Mulan can force a win after finitely many cuts.",
+    "summaryZh": "给定角 $0^\\circ<\\theta<180^\\circ$。山雨先任意制作一个三角形。若当前三角形有一个角等于 $\\theta$，木兰获胜；否则木兰从边界上一个非顶点连到对面顶点作直线切割，山雨选择保留两个新三角形中的一个。求木兰能在有限步内必胜的所有 $\\theta$。",
+    "answer": "$\\displaystyle \\boxed{\\theta=\\frac{180^\\circ}{n}\\quad(n=2,3,4,\\ldots)}$.",
+    "answerZh": "$\\displaystyle \\boxed{\\theta=\\frac{180^\\circ}{n}\\quad(n=2,3,4,\\ldots)}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Multiples of the target angle and a safe-angle invariant",
+        "titleZh": "目标角的整数倍与安全角不变量",
+        "topics": [
+          {"en": "Strategy games", "zh": "策略博弈"},
+          {"en": "Angle chasing", "zh": "角度追踪"},
+          {"en": "Induction", "zh": "归纳法"},
+          {"en": "Invariants", "zh": "不变量"}
+        ],
+        "steps": [
+          "First observe that if the current triangle has an angle $k\\theta$ for a positive integer $k$, Mulan can force a win. This is induction on $k$: split that angle into $\\theta$ and $(k-1)\\theta$. If Shan-Yu keeps the first child, Mulan wins immediately; if he keeps the second, apply the induction hypothesis.",
+          "Now suppose $\\theta=180^\\circ/n$. Mulan's first cut is an altitude, so whichever child is kept is a right triangle. If $n=2$, its right angle already equals $\\theta$. For $n\\ge3$, label the right triangle so that $\\angle A=90^\\circ$ and $\\angle B\\le45^\\circ$. Choose an integer $k$ with $45^\\circ<k\\theta\\le90^\\circ$.",
+          "Choose $D$ inside $BC$ so that $\\angle BAD=k\\theta-\\angle B$. In triangle $ABD$, $$\\angle ADB=180^\\circ-k\\theta=(n-k)\\theta,$$ while its supplementary angle in the other child is $\\angle ADC=k\\theta$. Thus both possible retained triangles contain a positive integer multiple of $\\theta$, and the first observation finishes the winning strategy.",
+          "For the converse, assume $\\theta$ is not $180^\\circ/n$ for any integer $n\\ge2$. Call an angle safe if it is not an integer multiple of $\\theta$. Shan-Yu can choose an initial triangle whose three angles are safe.",
+          "We show that a safe triangle cannot be cut into two triangles that are both unsafe. Suppose $D$ lies inside $BC$ and triangle $ABD$ has a multiple of $\\theta$. Since the inherited angle $B$ is safe, either $\\angle BAD$ or $\\angle ADB$ is a multiple. If $\\angle BAD$ is a multiple, then $\\angle DAC=\\angle A-\\angle BAD$ and $\\angle CDA=\\angle B+\\angle BAD$ are safe, or else $A$ or $B$ would be a multiple. If $\\angle ADB$ is a multiple, then $\\angle DAC=\\angle ADB-\\angle C$ is safe, and $\\angle CDA=180^\\circ-\\angle ADB$ is safe because otherwise $180^\\circ$ itself would be an integer multiple of $\\theta$.",
+          "Hence at least one child is always safe. Shan-Yu keeps a safe child after every cut, so the target angle never appears. Therefore no other value of $\\theta$ allows Mulan to force a win."
+        ],
+        "stepsZh": [
+          "先证明：若当前三角形中有一个角为 $k\\theta$（$k$ 为正整数），木兰即可必胜。对 $k$ 归纳：把该角切成 $\\theta$ 与 $(k-1)\\theta$。若山雨保留前者，立即获胜；若保留后者，则使用归纳假设。",
+          "现设 $\\theta=180^\\circ/n$。木兰第一步作一条高，因此无论保留哪一块，所得都是直角三角形。若 $n=2$，直角已经等于 $\\theta$。若 $n\\ge3$，记该直角三角形满足 $\\angle A=90^\\circ$、$\\angle B\\le45^\\circ$，并选整数 $k$ 使 $45^\\circ<k\\theta\\le90^\\circ$。",
+          "在 $BC$ 内取点 $D$，使 $\\angle BAD=k\\theta-\\angle B$。在三角形 $ABD$ 中，$$\\angle ADB=180^\\circ-k\\theta=(n-k)\\theta,$$ 而另一块中的补角 $\\angle ADC=k\\theta$。因此无论山雨保留哪一块，其中都有 $\\theta$ 的正整数倍；由第一步观察，木兰必胜。",
+          "反之，设 $\\theta$ 不是任何 $180^\\circ/n$。称不是 $\\theta$ 整数倍的角为安全角。山雨可以选择一个三个角都安全的初始三角形。",
+          "证明安全三角形不可能被切成两个都不安全的三角形。设 $D$ 位于 $BC$ 内，且三角形 $ABD$ 中出现了 $\\theta$ 的整数倍。因原角 $B$ 安全，只可能是 $\\angle BAD$ 或 $\\angle ADB$ 为整数倍。若 $\\angle BAD$ 为整数倍，则 $\\angle DAC=\\angle A-\\angle BAD$ 与 $\\angle CDA=\\angle B+\\angle BAD$ 都安全，否则 $A$ 或 $B$ 会成为整数倍。若 $\\angle ADB$ 为整数倍，则 $\\angle DAC=\\angle ADB-\\angle C$ 安全；而 $\\angle CDA=180^\\circ-\\angle ADB$ 也安全，否则 $180^\\circ$ 将是 $\\theta$ 的整数倍。",
+          "所以每次切割后至少有一个子三角形仍然安全。山雨始终保留安全的一块，目标角便永远不会出现。因此除此以外没有其他可使木兰必胜的 $\\theta$。"
+        ],
+        "credit": "Official IMO 2026 problem statement; Evan Chen, IMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2026-q5": {
+    "summary": "Determine all functions $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$ such that, for every $x,y>0$, $$\\sqrt{\\frac{x^2+f(y)^2}{2}}\\ge\\frac{f(x)+y}{2}\\ge\\sqrt{x f(y)}.$$",
+    "summaryZh": "求所有函数 $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$，使得对任意 $x,y>0$ 都有 $$\\sqrt{\\frac{x^2+f(y)^2}{2}}\\ge\\frac{f(x)+y}{2}\\ge\\sqrt{x f(y)}.$$",
+    "answer": "$\\boxed{f(x)=x+c}$ for an arbitrary constant $c\\ge0$.",
+    "answerZh": "$\\boxed{f(x)=x+c}$，其中常数 $c\\ge0$ 任意。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Iterate the function and synchronize the increments",
+        "titleZh": "迭代函数并统一增量",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Inequalities", "zh": "不等式"},
+          {"en": "Iteration", "zh": "函数迭代"},
+          {"en": "Arithmetic progressions", "zh": "等差数列"}
+        ],
+        "steps": [
+          "Substitute $(x,y)=(f(t),t)$. The outer expressions both become $f(t)$, so equality is forced: $$f(f(t))+t=2f(t).\\tag{1}$$ Iterating (1) shows $$f^m(t)=t+m d_t,\\qquad d_t=f(t)-t.$$ Since every iterate is positive, $d_t\\ge0$.",
+          "Suppose $d_x=A>0$ and $d_y=B>0$. Applying the right-hand inequality to $f^m(x)$ and $f^n(y)$ and using the arithmetic-progressions formula yields, with $U=x+mA$ and $V=y+(n+1)B$, $$\\frac{U+V+A-B}{2}\\ge\\sqrt{UV},$$ hence $$(\\sqrt U-\\sqrt V)^2\\ge B-A.\\tag{2}$$",
+          "If $A<B$, choose for each large $m$ an integer $n$ so that $V=y+(n+1)B$ is closest to $U=x+mA$. Then $|U-V|$ is bounded while $U,V\\to\\infty$, so $|\\sqrt U-\\sqrt V|\\to0$, contradicting (2). Interchanging $x,y$ gives $B\\not<A$ as well. Thus all positive increments $d_t$ have one common value $D$.",
+          "If every increment is zero, $f$ is the identity. Otherwise fix $x$ with $f(x)=x+D$, $D>0$. Any fixed point $y$ would have to satisfy $|x-y|>D$: for $x>y$, the left inequality gives $(x+y+D)/2\\le\\sqrt{(x^2+y^2)/2}<x$, so $x>y+D$; for $x<y$, the right inequality with arguments $(y,x)$ gives $\\sqrt{y(x+D)}\\le(x+y)/2<y$, so $x<y-D$.",
+          "The contrapositive says every $t$ with $|t-x|\\le D$ also has increment $D$. Repeating this propagation through overlapping intervals covers all positive reals. Hence $f(t)=t+D$ everywhere.",
+          "Finally, every $f(x)=x+c$ with $c\\ge0$ works, because the required chain is exactly the quadratic-mean, arithmetic-mean, geometric-mean inequality applied to the two positive numbers $x$ and $y+c$."
+        ],
+        "stepsZh": [
+          "代入 $(x,y)=(f(t),t)$，不等式链的两端都等于 $f(t)$，故中间必须取等号：$$f(f(t))+t=2f(t).\\tag{1}$$ 迭代 (1) 得 $$f^m(t)=t+m d_t,\\qquad d_t=f(t)-t.$$ 因所有迭代值均为正，故 $d_t\\ge0$。",
+          "设 $d_x=A>0$、$d_y=B>0$。把右侧不等式用于 $f^m(x),f^n(y)$，再代入上述等差数列公式。记 $U=x+mA$、$V=y+(n+1)B$，得到 $$\\frac{U+V+A-B}{2}\\ge\\sqrt{UV},$$ 即 $$(\\sqrt U-\\sqrt V)^2\\ge B-A.\\tag{2}$$",
+          "若 $A<B$，对每个充分大的 $m$，选整数 $n$ 使 $V=y+(n+1)B$ 最接近 $U=x+mA$。此时 $|U-V|$ 有界而 $U,V\\to\\infty$，所以 $|\\sqrt U-\\sqrt V|\\to0$，与 (2) 矛盾。交换 $x,y$ 同理排除 $B<A$。因此所有正增量 $d_t$ 都等于同一个常数 $D$。",
+          "若所有增量均为零，则 $f$ 是恒等函数。否则固定 $x$ 使 $f(x)=x+D$，其中 $D>0$。若 $y$ 是不动点，则必有 $|x-y|>D$：当 $x>y$ 时，左侧不等式给出 $(x+y+D)/2\\le\\sqrt{(x^2+y^2)/2}<x$，故 $x>y+D$；当 $x<y$ 时，对参数 $(y,x)$ 使用右侧不等式，得 $\\sqrt{y(x+D)}\\le(x+y)/2<y$，故 $x<y-D$。",
+          "其逆否命题说明，凡满足 $|t-x|\\le D$ 的 $t$ 都有增量 $D$。不断利用相互重叠的长度 $2D$ 区间传播，即可覆盖全部正实数。因此处处有 $f(t)=t+D$。",
+          "最后，对任意 $c\\ge0$，函数 $f(x)=x+c$ 都成立，因为题中不等式正是对两个正数 $x$ 与 $y+c$ 使用均方根—算术平均—几何平均不等式。"
+        ],
+        "credit": "Official IMO 2026 problem statement; iterated solution from Evan Chen, IMO 2026 Solution Notes; rewritten and fully detailed for this site."
+      },
+      {
+        "title": "Local quadratic bounds force derivative one",
+        "titleZh": "局部二次界迫使导数恒为一",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Local estimates", "zh": "局部估计"},
+          {"en": "Differentiability", "zh": "可微性"}
+        ],
+        "steps": [
+          "As above, substituting $(f(x),x)$ first gives $f(f(x))=2f(x)-x$.",
+          "Apply the original inequalities with first argument $f(x)$ and second argument $y$, then replace $f(f(x))$. Directly solving the two inequalities for $f(y)$ gives $$\\sqrt{f(x)^2+2(y-x)f(x)+\\frac{(y-x)^2}{2}}\\le f(y)\\le f(x)+(y-x)+\\frac{(y-x)^2}{4f(x)}.$$",
+          "For fixed $x$, expanding the square root at $y=x$ shows that the lower bound is $f(x)+(y-x)+O((y-x)^2)$; the upper bound has the same first-order part. Hence $$f(y)=f(x)+(y-x)+O((y-x)^2)$$ as $y\\to x$.",
+          "Therefore $f$ is differentiable at every positive $x$ and $f'(x)=1$. It follows that $f(x)=x+c$ on the connected interval $(0,\\infty)$. Positivity and the nonnegative increments obtained from the iterate identity force $c\\ge0$, and QM-AM-GM verifies every such function."
+        ],
+        "stepsZh": [
+          "同前，先代入 $(f(x),x)$ 得 $f(f(x))=2f(x)-x$。",
+          "把原不等式用于第一参数 $f(x)$、第二参数 $y$，再代入 $f(f(x))$。直接分别解出 $f(y)$，得到 $$\\sqrt{f(x)^2+2(y-x)f(x)+\\frac{(y-x)^2}{2}}\\le f(y)\\le f(x)+(y-x)+\\frac{(y-x)^2}{4f(x)}.$$",
+          "固定 $x$，在 $y=x$ 附近展开左端平方根，其值为 $f(x)+(y-x)+O((y-x)^2)$；右端也有相同的一阶部分。因此当 $y\\to x$ 时，$$f(y)=f(x)+(y-x)+O((y-x)^2).$$",
+          "所以 $f$ 在每个正数处可微且 $f'(x)=1$。由于 $(0,\\infty)$ 连通，必有 $f(x)=x+c$。由迭代恒等式所得的非负增量可知 $c\\ge0$；均方根—算术平均—几何平均不等式验证所有这些函数均成立。"
+        ],
+        "credit": "Calculus alternative from Evan Chen, IMO 2026 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2026-q6": {
+    "summary": "Let $a_1,a_2,\\ldots$ be integers greater than $1$. For each $n$, define $a_{n+1}$ as the least integer greater than $a_n$ having gcd greater than $1$ with every one of $a_1,\\ldots,a_n$. Prove that the sequence is eventually periodic up to translation in the strong form: there are positive integers $T,L$ such that $a_{n+T}=a_n+L$ for every $n\\ge1$.",
+    "summaryZh": "设 $a_1,a_2,\\ldots$ 是均大于 $1$ 的正整数数列。对每个 $n$，$a_{n+1}$ 是所有大于 $a_n$ 且与 $a_1,\\ldots,a_n$ 中每一项的最大公因数都大于 $1$ 的整数中的最小者。证明存在正整数 $T,L$，使对每个 $n\\ge1$ 都有 $a_{n+T}=a_n+L$。",
+    "answer": "Such $T,L$ always exist; one may take $L$ to be the product of all primes at most $a_1^2$, and $T$ to be the number of admissible residue classes modulo $L$.",
+    "answerZh": "这样的 $T,L$ 总是存在；可取 $L$ 为所有不超过 $a_1^2$ 的素数之积，$T$ 为模 $L$ 的可行剩余类个数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Only finitely many prime divisors can be essential",
+        "titleZh": "只有有限多个素因数可能是本质的",
+        "topics": [
+          {"en": "Prime divisors", "zh": "素因数"},
+          {"en": "Radicals", "zh": "根基"},
+          {"en": "Partial orders", "zh": "偏序"},
+          {"en": "Periodicity modulo an integer", "zh": "模整数周期性"}
+        ],
+        "steps": [
+          "Write $\\operatorname{rad}(m)$ for the product of the distinct prime divisors of $m$. For sequence terms define $$a_i\\prec a_j\\quad\\Longleftrightarrow\\quad i<j\\text{ and }\\operatorname{rad}(a_i)\\mid\\operatorname{rad}(a_j).$$ If $a_i\\prec a_j$, then the condition of sharing a prime with $a_j$ is redundant once the condition for $a_i$ is imposed. Thus it suffices to test gcd conditions against the $\\prec$-minimal terms.",
+          "We also use the membership criterion: an integer $x\\ge a_1$ occurs in the sequence exactly when it has gcd greater than $1$ with every earlier sequence term (equivalently, with every minimal term below $x$). This follows immediately from the rule that always chooses the least eligible next integer.",
+          "Call a prime large if it exceeds $a_1^2$. We prove by induction that any term divisible by a large prime is not $\\prec$-minimal. Let $a_n=pc$ with large $p$, and choose a prime $q$ dividing $\\gcd(a_1,a_n)$. Among $$c,qc,q^2c,\\ldots$$ choose the first number $b=q^kc$ at least $a_1$. Then $b<a_n$: if $c<a_1$, minimality gives $b<qa_1\\le a_1^2<p\\le pc$, while if $c\\ge a_1$ this is immediate with $b=c$.",
+          "For every earlier minimal term $a_i$, the induction hypothesis gives $p\\nmid a_i$. Since $a_n$ shares a prime with $a_i$, that common prime divides $c$, so $\\gcd(b,a_i)>1$. The membership criterion therefore puts $b$ in the sequence. Moreover $b<a_n$ and $\\operatorname{rad}(b)\\mid\\operatorname{rad}(a_n)$ because $q\\mid a_n$. Hence $b\\prec a_n$, proving the claim.",
+          "Let $P$ be the finite set of primes at most $a_1^2$, and define $S(m)=\\{p\\in P:p\\mid m\\}$. Let $\\mathcal F=\\{S(a_n):n\\ge1\\}$. The sequence consists exactly of the integers $m\\ge a_1$ for which $S(m)\\in\\mathcal F$. Indeed, only minimal terms matter, all their prime divisors lie in $P$, and any $m$ having the same set $S$ as a sequence term meets precisely the same essential gcd tests.",
+          "Put $L=\\prod_{p\\in P}p$. The set $S(m)$, hence membership in the sequence, depends only on $m\\pmod L$. Let $T$ be the number of admissible residue classes. In every interval $(a_n,a_n+L]$ each admissible residue occurs exactly once, so it contains exactly $T$ sequence terms and ends at the translated term $a_n+L$. Therefore $$a_{n+T}=a_n+L$$ for every $n$, completing the proof."
+        ],
+        "stepsZh": [
+          "记 $\\operatorname{rad}(m)$ 为 $m$ 的所有不同素因数之积。对数列项定义 $$a_i\\prec a_j\\quad\\Longleftrightarrow\\quad i<j\\text{ and }\\operatorname{rad}(a_i)\\mid\\operatorname{rad}(a_j).$$ 若 $a_i\\prec a_j$，则一旦要求某数与 $a_i$ 有公共素因数，与 $a_j$ 的相应条件就是冗余的。因此只需检验所有关于 $\\prec$ 的极小项。",
+          "还需使用如下成员判据：整数 $x\\ge a_1$ 出现在数列中，当且仅当它与所有比它小的已有数列项的最大公因数都大于 $1$；等价地，只需对所有小于 $x$ 的极小项检验。这个结论直接来自“每次选取最小可行整数”的递推规则。",
+          "把大于 $a_1^2$ 的素数称为大素数。用归纳法证明：任何含大素因数的数列项都不是极小项。设 $a_n=pc$，其中 $p>a_1^2$，并取素数 $q\\mid\\gcd(a_1,a_n)$。在 $$c,qc,q^2c,\\ldots$$ 中选第一个不小于 $a_1$ 的数 $b=q^kc$。若 $c<a_1$，由最小性 $b<qa_1\\le a_1^2<p\\le pc$；若 $c\\ge a_1$，取 $b=c$ 也显然有 $b<a_n$。",
+          "对每个更早的极小项 $a_i$，归纳假设保证 $p\\nmid a_i$。由于 $a_n$ 与 $a_i$ 有公共素因数，该公共素因数必整除 $c$，故 $\\gcd(b,a_i)>1$。由成员判据，$b$ 出现在数列中。又 $b<a_n$，并且因 $q\\mid a_n$ 有 $\\operatorname{rad}(b)\\mid\\operatorname{rad}(a_n)$，所以 $b\\prec a_n$，断言得证。",
+          "令 $P$ 为所有不超过 $a_1^2$ 的素数组成的有限集合，并定义 $S(m)=\\{p\\in P:p\\mid m\\}$、$\\mathcal F=\\{S(a_n):n\\ge1\\}$。数列恰由所有满足 $m\\ge a_1$ 且 $S(m)\\in\\mathcal F$ 的整数构成。因为只需考虑极小项，而所有极小项的素因数都在 $P$ 中；与某个数列项有相同 $S$ 的整数，会通过完全相同的本质最大公因数检验。",
+          "取 $L=\\prod_{p\\in P}p$。集合 $S(m)$ 只由 $m\\pmod L$ 决定，所以一个整数是否属于数列也只由其模 $L$ 的剩余类决定。设可行剩余类共有 $T$ 个，则每个区间 $(a_n,a_n+L]$ 中每个可行类恰出现一次，共有 $T$ 个数列项，最后一个就是 $a_n+L$。因此对所有 $n$，$$a_{n+T}=a_n+L,$$ 命题得证。"
+        ],
+        "credit": "Official IMO 2026 problem statement; Evan Chen, IMO 2026 Solution Notes; proof independently checked, rewritten, and expanded for this site."
+      }
+    ]
+  }
+}
