@@ -1,0 +1,390 @@
+{
+  "aime-2016i-q1": {
+    "summary": "For $-1<r<1$, let $S(r)=12+12r+12r^2+\\cdots$. A number $a\\in(-1,1)$ satisfies $S(a)S(-a)=2016$. Find $S(a)+S(-a)$.",
+    "summaryZh": "对 $-1<r<1$，定义 $S(r)=12+12r+12r^2+\\cdots$。已知 $a\\in(-1,1)$ 且 $S(a)S(-a)=2016$，求 $S(a)+S(-a)$。",
+    "answer": "336",
+    "answerZh": "336",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/1",
+    "methods": [{
+      "title": "Sum the geometric series",
+      "titleZh": "求等比级数之和",
+      "topics": [{"en":"Infinite geometric series","zh":"无穷等比级数"},{"en":"Algebraic manipulation","zh":"代数变形"}],
+      "steps": [
+        "Because $|r|<1$, $S(r)=12/(1-r)$.",
+        "Thus $S(a)S(-a)=144/((1-a)(1+a))=144/(1-a^2)=2016$, so $1/(1-a^2)=14$.",
+        "Also $S(a)+S(-a)=12/(1-a)+12/(1+a)=24/(1-a^2)$.",
+        "Therefore $S(a)+S(-a)=24\\cdot14=336$."
+      ],
+      "stepsZh": [
+        "由于 $|r|<1$，有 $S(r)=12/(1-r)$。",
+        "因此 $S(a)S(-a)=144/((1-a)(1+a))=144/(1-a^2)=2016$，从而 $1/(1-a^2)=14$。",
+        "另一方面，$S(a)+S(-a)=12/(1-a)+12/(1+a)=24/(1-a^2)$。",
+        "故 $S(a)+S(-a)=24\\cdot14=336$。"
+      ]
+    }]
+  },
+  "aime-2016i-q2": {
+    "summary": "Two independent dice are numbered $1$ through $6$, but on either die the probability of rolling $k$ is proportional to $k$. If the probability that their sum is $7$ is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "两枚相互独立的骰子均标有 $1$ 到 $6$，但每枚骰子掷出 $k$ 的概率与 $k$ 成正比。若两枚骰子点数和为 $7$ 的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "071",
+    "answerZh": "071",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/2",
+    "methods": [{
+      "title": "Normalize the weights and convolve",
+      "titleZh": "归一化权重并卷积",
+      "topics": [{"en":"Weighted probability","zh":"加权概率"},{"en":"Independent events","zh":"独立事件"}],
+      "steps": [
+        "The total weight on one die is $1+2+\\cdots+6=21$, so $\\Pr(k)=k/21$.",
+        "A total of $7$ occurs for ordered pairs $(k,7-k)$, $k=1,\\ldots,6$.",
+        "Hence the probability is $\\sum_{k=1}^6 k(7-k)/21^2=(6+10+12+12+10+6)/441=56/441=8/63$.",
+        "Thus $m+n=8+63=71$, written as the AIME answer $071$."
+      ],
+      "stepsZh": [
+        "一枚骰子的总权重为 $1+2+\\cdots+6=21$，故 $\\Pr(k)=k/21$。",
+        "点数和为 $7$ 的有序组合为 $(k,7-k)$，其中 $k=1,\\ldots,6$。",
+        "所以概率为 $\\sum_{k=1}^6 k(7-k)/21^2=(6+10+12+12+10+6)/441=56/441=8/63$。",
+        "因此 $m+n=8+63=71$，按 AIME 三位数格式写为 $071$。"
+      ]
+    }]
+  },
+  "aime-2016i-q3": {
+    "summary": "A regular icosahedron has a top vertex $T$, a bottom vertex $B$, an upper horizontal pentagon $U_0\\ldots U_4$, and a lower horizontal pentagon $L_0\\ldots L_4$. Each $U_i$ joins $T$, its two upper-pentagon neighbors, and two lower vertices; symmetrically each $L_i$ joins $B$, its two lower neighbors, and two upper vertices. Count paths from $T$ to $B$ that use only horizontal or downward edges and repeat no vertex.",
+    "summaryZh": "一个正二十面体有顶点 $T$、底点 $B$、上层水平五边形 $U_0\\ldots U_4$ 和下层水平五边形 $L_0\\ldots L_4$。每个 $U_i$ 与 $T$、上层相邻两点及下层两个点相连；下层结构对称。求从 $T$ 到 $B$、只沿水平或向下的棱且不重复顶点的路径数。上述邻接关系是原图的完整等价描述。",
+    "answer": "810",
+    "answerZh": "810",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/3",
+    "methods": [{
+      "title": "Decompose the path by levels",
+      "titleZh": "按层分解路径",
+      "topics": [{"en":"Graph paths","zh":"图上的路径"},{"en":"Multiplication principle","zh":"乘法原理"}],
+      "steps": [
+        "There are $5$ choices for the first edge from $T$ to the upper pentagon.",
+        "Starting at a fixed pentagon vertex, a nonrepeating horizontal segment may use $0$ edges, or $1,2,3,4$ edges in either direction. This gives $1+2\\cdot4=9$ possibilities.",
+        "From the final upper vertex there are $2$ downward edges to the lower pentagon.",
+        "The lower horizontal segment again has $9$ possibilities, after which the edge to $B$ is forced.",
+        "Therefore the number of paths is $5\\cdot9\\cdot2\\cdot9=810$."
+      ],
+      "stepsZh": [
+        "从 $T$ 到上层五边形的第一条棱有 $5$ 种选择。",
+        "固定起点后，不重复的水平段可以走 $0$ 条棱，或沿任一方向走 $1,2,3,4$ 条棱，共 $1+2\\cdot4=9$ 种。",
+        "从上层终点向下到下层五边形有 $2$ 条棱可选。",
+        "下层水平段同样有 $9$ 种，随后到 $B$ 的最后一步唯一。",
+        "故路径总数为 $5\\cdot9\\cdot2\\cdot9=810$。"
+      ]
+    }]
+  },
+  "aime-2016i-q4": {
+    "summary": "A right prism has regular-hexagon bases of side $12$ and height $h$. At a base vertex $A$, let $B,C$ be its two adjacent base vertices and $D$ the vertex directly above $A$. The tetrahedron $ABCD$ has dihedral angle $60^\\circ$ between faces $ABC$ and $BCD$, along edge $BC$. Find $h^2$.",
+    "summaryZh": "一个直棱柱的底面为边长 $12$ 的正六边形，高为 $h$。在底面顶点 $A$ 处，令 $B,C$ 为底面上与 $A$ 相邻的两点，$D$ 为 $A$ 正上方的顶点。四面体 $ABCD$ 的面 $ABC$ 与面 $BCD$ 沿 $BC$ 的二面角为 $60^\\circ$，求 $h^2$。这是原立体图的等价描述。",
+    "answer": "108",
+    "answerZh": "108",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/4",
+    "methods": [{
+      "title": "Take a perpendicular cross-section",
+      "titleZh": "作垂直截面",
+      "topics": [{"en":"Dihedral angle","zh":"二面角"},{"en":"Regular hexagon","zh":"正六边形"}],
+      "steps": [
+        "Let $E$ be the midpoint of $BC$. Since $AB=AC=12$ and $\\angle BAC=120^\\circ$, $AE\\perp BC$ and $AE=12\\cos60^\\circ=6$.",
+        "Because $AD$ is perpendicular to the base, $DE\\perp BC$ as well. Thus the dihedral angle is $\\angle DEA=60^\\circ$.",
+        "Triangle $DAE$ is right at $A$, so $h=AD=AE\\tan60^\\circ=6\\sqrt3$.",
+        "Therefore $h^2=108$."
+      ],
+      "stepsZh": [
+        "令 $E$ 为 $BC$ 中点。由 $AB=AC=12$ 且 $\\angle BAC=120^\\circ$，得 $AE\\perp BC$，并且 $AE=12\\cos60^\\circ=6$。",
+        "由于 $AD$ 垂直于底面，$DE$ 也垂直于 $BC$，故二面角就是 $\\angle DEA=60^\\circ$。",
+        "直角三角形 $DAE$ 中，$h=AD=AE\\tan60^\\circ=6\\sqrt3$。",
+        "所以 $h^2=108$。"
+      ]
+    }]
+  },
+  "aime-2016i-q5": {
+    "summary": "Anh reads a $374$-page book over at least two days. On day $1$ she reads $n$ pages in $t$ minutes; on day $2$ she reads $n+1$ pages in $t+1$ minutes, and each day thereafter both quantities increase by $1$ until the book is finished. The total reading time is $319$ minutes. For positive integers $n,t$, find $n+t$.",
+    "summaryZh": "Anh 用至少两天读完一本 $374$ 页的书。第一天她用 $t$ 分钟读 $n$ 页；第二天用 $t+1$ 分钟读 $n+1$ 页，此后每天的页数和分钟数都各增加 $1$，直至读完。总用时为 $319$ 分钟。已知 $n,t$ 为正整数，求 $n+t$。",
+    "answer": "053",
+    "answerZh": "053",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/5",
+    "methods": [{
+      "title": "Compare two arithmetic sums",
+      "titleZh": "比较两个等差数列之和",
+      "topics": [{"en":"Arithmetic series","zh":"等差数列求和"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "Suppose she reads for $k$ days. Then $k(2n+k-1)=748$ and $k(2t+k-1)=638$.",
+        "Subtracting gives $2k(n-t)=110$, so $k(n-t)=55$. Also $k$ divides $\\gcd(748,638)=22$.",
+        "Thus $k$ divides $\\gcd(55,22)=11$. More than one day is required, hence $k=11$.",
+        "$2n+10=748/11=68$ gives $n=29$, and $2t+10=638/11=58$ gives $t=24$.",
+        "Therefore $n+t=53$, recorded as $053$."
+      ],
+      "stepsZh": [
+        "设共阅读 $k$ 天。页数与分钟数求和分别给出 $k(2n+k-1)=748$ 和 $k(2t+k-1)=638$。",
+        "两式相减得 $2k(n-t)=110$，即 $k(n-t)=55$；同时 $k$ 整除 $\\gcd(748,638)=22$。",
+        "故 $k$ 整除 $\\gcd(55,22)=11$。题意不可能一天读完，所以 $k=11$。",
+        "$2n+10=748/11=68$ 得 $n=29$；$2t+10=638/11=58$ 得 $t=24$。",
+        "所以 $n+t=53$，记作 $053$。"
+      ]
+    }]
+  },
+  "aime-2016i-q6": {
+    "summary": "In triangle $ABC$, $I$ is the incenter. The bisector of $\\angle ACB$ meets $AB$ at $L$ and the circumcircle again at $D\\ne C$. If the collinear order is $C,I,L,D$, with $LI=2$ and $LD=3$, and $IC=p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "在三角形 $ABC$ 中，$I$ 为内心，$\\angle ACB$ 的角平分线交 $AB$ 于 $L$，并再次交外接圆于 $D\\ne C$。点的共线次序为 $C,I,L,D$。已知 $LI=2,LD=3$，若最简分数 $IC=p/q$，求 $p+q$。",
+    "answer": "013",
+    "answerZh": "013",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/6",
+    "methods": [{
+      "title": "Angle chase and similar triangles",
+      "titleZh": "角追与相似三角形",
+      "topics": [{"en":"Incenter","zh":"内心"},{"en":"Cyclic angles","zh":"圆周角"},{"en":"Similarity","zh":"相似"}],
+      "steps": [
+        "In triangle $ACI$, the exterior-angle relation at $I$ gives $\\angle DIA=\\angle IAC+\\angle ICA$.",
+        "Because $AI$ and $CI$ bisect angles $A$ and $C$, and $A,B,C,D$ are cyclic, $\\angle DAI=\\angle DAB+\\angle BAI=\\angle ICA+\\angle IAC=\\angle DIA$.",
+        "Hence $DA=DI=DL+LI=5$.",
+        "Triangles $DAL$ and $DCA$ are similar: they share angle $D$, and $\\angle DAL=\\angle DCA$. Therefore $DA/DC=DL/DA$, so $DC=25/3$.",
+        "Finally $IC=DC-DI=25/3-5=10/3$, and $p+q=10+3=13$, written $013$."
+      ],
+      "stepsZh": [
+        "在三角形 $ACI$ 中，$I$ 处的外角关系给出 $\\angle DIA=\\angle IAC+\\angle ICA$。",
+        "利用 $AI,CI$ 分别平分角 $A,C$，以及 $A,B,C,D$ 共圆，可得 $\\angle DAI=\\angle DAB+\\angle BAI=\\angle ICA+\\angle IAC=\\angle DIA$。",
+        "所以 $DA=DI=DL+LI=5$。",
+        "三角形 $DAL$ 与 $DCA$ 有公共角 $D$，且 $\\angle DAL=\\angle DCA$，故二者相似。因此 $DA/DC=DL/DA$，得到 $DC=25/3$。",
+        "最后 $IC=DC-DI=25/3-5=10/3$，所以 $p+q=13$，记作 $013$。"
+      ]
+    }]
+  },
+  "aime-2016i-q7": {
+    "summary": "For integers $a,b$, consider $\\displaystyle z=\\frac{\\sqrt{ab+2016}}{ab+100}-\\frac{\\sqrt{|a+b|}}{ab+100}i$, using the principal complex square root and requiring $ab+100\\ne0$. How many ordered pairs $(a,b)$ make $z$ real?",
+    "summaryZh": "对整数 $a,b$，考虑 $\\displaystyle z=\\frac{\\sqrt{ab+2016}}{ab+100}-\\frac{\\sqrt{|a+b|}}{ab+100}i$，其中平方根取复数主值，并要求 $ab+100\\ne0$。有多少个有序整数对 $(a,b)$ 使 $z$ 为实数？",
+    "answer": "103",
+    "answerZh": "103",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/7",
+    "methods": [{
+      "title": "Separate the two radicand cases",
+      "titleZh": "按根号内正负分类",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Factorization","zh":"因式分解"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "If $ab+2016\\ge0$, the first term is real, so the imaginary part vanishes exactly when $a+b=0$. Then $2016-a^2\\ge0$ gives $|a|\\le44$, while $100-a^2\\ne0$ excludes $a=\\pm10$. This gives $89-2=87$ pairs.",
+        "If $ab+2016<0$, both displayed terms are imaginary. They cancel exactly when $-ab-2016=|a+b|$.",
+        "For $a+b>0$ this becomes $(a+1)(b+1)=-2015$; for $a+b<0$ it becomes $(a-1)(b-1)=-2015$.",
+        "Since $2015=5\\cdot13\\cdot31$ has $8$ positive divisors, the opposite-sign factor pairs give $8$ valid ordered solutions in each sign-of-sum case. The denominator is nonzero for all of them.",
+        "Thus the total is $87+8+8=103$."
+      ],
+      "stepsZh": [
+        "若 $ab+2016\\ge0$，第一项为实数，虚部为零当且仅当 $a+b=0$。此时 $2016-a^2\\ge0$ 给出 $|a|\\le44$，而 $100-a^2\\ne0$ 排除 $a=\\pm10$，共 $89-2=87$ 对。",
+        "若 $ab+2016<0$，两项均为纯虚数；它们恰好抵消的条件是 $-ab-2016=|a+b|$。",
+        "当 $a+b>0$ 时化为 $(a+1)(b+1)=-2015$；当 $a+b<0$ 时化为 $(a-1)(b-1)=-2015$。",
+        "因为 $2015=5\\cdot13\\cdot31$ 有 $8$ 个正因数，异号因子配对在两类中各产生 $8$ 个有效有序解，且分母均不为零。",
+        "总数为 $87+8+8=103$。"
+      ]
+    }]
+  },
+  "aime-2016i-q8": {
+    "summary": "Let $p=(a_1,\\ldots,a_9)$ be a permutation of digits $1,\\ldots,9$, and let $s(p)$ be the sum of the three three-digit numbers $a_1a_2a_3$, $a_4a_5a_6$, and $a_7a_8a_9$. Let $m$ be the least possible $s(p)$ whose units digit is $0$, and let $n$ be the number of permutations attaining $m$. Find $|m-n|$.",
+    "summaryZh": "设 $p=(a_1,\\ldots,a_9)$ 是数字 $1,\\ldots,9$ 的一个排列，$s(p)$ 为三个三位数 $a_1a_2a_3,a_4a_5a_6,a_7a_8a_9$ 之和。令 $m$ 为个位数为 $0$ 时 $s(p)$ 的最小值，$n$ 为达到该最小值的排列数。求 $|m-n|$。",
+    "answer": "162",
+    "answerZh": "162",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/8",
+    "methods": [{
+      "title": "Optimize by place value, then count",
+      "titleZh": "按位值优化后计数",
+      "topics": [{"en":"Place value","zh":"位值"},{"en":"Permutations","zh":"排列"}],
+      "steps": [
+        "Write $X=a_1+a_4+a_7$ for the hundreds-column sum. The three column sums together use digits totaling $45$.",
+        "The units-column sum must be $10$ or $20$. If it is $10$, then $s=90X+360\\ge900$. If it is $20$, then $s=90X+270\\ge810$.",
+        "The minimum $810$ requires the hundreds digits to be $\\{1,2,3\\}$ and the units digits, chosen from $\\{4,5,6,7,8,9\\}$, to sum to $20$.",
+        "The possible units sets are $\\{4,7,9\\}$, $\\{5,6,9\\}$, and $\\{5,7,8\\}$. For each set, the hundreds, tens, and units columns can each be permuted in $3!$ ways, so $n=3(3!)^3=648$.",
+        "Hence $|m-n|=|810-648|=162$."
+      ],
+      "stepsZh": [
+        "记百位列之和为 $X=a_1+a_4+a_7$。三列使用的九个数字总和为 $45$。",
+        "个位列之和必须为 $10$ 或 $20$。若为 $10$，则 $s=90X+360\\ge900$；若为 $20$，则 $s=90X+270\\ge810$。",
+        "要取得最小值 $810$，百位必须为 $\\{1,2,3\\}$，而从 $\\{4,5,6,7,8,9\\}$ 中选择的个位数字之和须为 $20$。",
+        "个位集合共有 $\\{4,7,9\\},\\{5,6,9\\},\\{5,7,8\\}$ 三种。每种情况下百位、十位、个位三列都可各自作 $3!$ 种排列，所以 $n=3(3!)^3=648$。",
+        "故 $|m-n|=|810-648|=162$。"
+      ]
+    }]
+  },
+  "aime-2016i-q9": {
+    "summary": "Triangle $ABC$ has $AB=40$, $AC=31$, and $\\sin A=1/5$. It is placed inside rectangle $AQRS$ so that $B$ lies on $QR$ and $C$ lies on $RS$, where $AQ\\perp AS$. Find the maximum possible area of the rectangle.",
+    "summaryZh": "三角形 $ABC$ 满足 $AB=40,AC=31,\\sin A=1/5$。它被放入矩形 $AQRS$ 中，其中 $B$ 在边 $QR$ 上，$C$ 在边 $RS$ 上，且 $AQ\\perp AS$。求该矩形面积的最大值。",
+    "answer": "744",
+    "answerZh": "744",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/9",
+    "methods": [{
+      "title": "Product-to-sum optimization",
+      "titleZh": "积化和差优化",
+      "topics": [{"en":"Trigonometric identities","zh":"三角恒等式"},{"en":"Optimization","zh":"最值"}],
+      "steps": [
+        "Let $\\beta=\\angle BAQ$ and $\\gamma=\\angle CAS$. Since $AQ\\perp AS$, $\\beta+\\gamma=90^\\circ-A$.",
+        "The rectangle sides are the projections $AQ=40\\cos\\beta$ and $AS=31\\cos\\gamma$.",
+        "Its area is $1240\\cos\\beta\\cos\\gamma=620(\\cos(\\beta-\\gamma)+\\cos(\\beta+\\gamma))$.",
+        "Because $\\cos(\\beta+\\gamma)=\\sin A=1/5$, the area is $620(\\cos(\\beta-\\gamma)+1/5)$, maximized when $\\beta=\\gamma$.",
+        "The maximum is $620(1+1/5)=744$."
+      ],
+      "stepsZh": [
+        "令 $\\beta=\\angle BAQ$，$\\gamma=\\angle CAS$。由于 $AQ\\perp AS$，有 $\\beta+\\gamma=90^\\circ-A$。",
+        "矩形两边是投影长度 $AQ=40\\cos\\beta$ 与 $AS=31\\cos\\gamma$。",
+        "面积为 $1240\\cos\\beta\\cos\\gamma=620(\\cos(\\beta-\\gamma)+\\cos(\\beta+\\gamma))$。",
+        "又因 $\\cos(\\beta+\\gamma)=\\sin A=1/5$，面积等于 $620(\\cos(\\beta-\\gamma)+1/5)$，在 $\\beta=\\gamma$ 时最大。",
+        "最大面积为 $620(1+1/5)=744$。"
+      ]
+    }]
+  },
+  "aime-2016i-q10": {
+    "summary": "A strictly increasing sequence of positive integers $(a_j)$ has the property that for every $k\\ge1$, $(a_{2k-1},a_{2k},a_{2k+1})$ is geometric and $(a_{2k},a_{2k+1},a_{2k+2})$ is arithmetic. If $a_{13}=2016$, find $a_1$.",
+    "summaryZh": "严格递增的正整数数列 $(a_j)$ 满足：对每个 $k\\ge1$，$(a_{2k-1},a_{2k},a_{2k+1})$ 成等比数列，而 $(a_{2k},a_{2k+1},a_{2k+2})$ 成等差数列。若 $a_{13}=2016$，求 $a_1$。",
+    "answer": "504",
+    "answerZh": "504",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/10",
+    "methods": [{
+      "title": "Parametrize the alternating pattern",
+      "titleZh": "参数化交替结构",
+      "topics": [{"en":"Geometric and arithmetic sequences","zh":"等比与等差数列"},{"en":"Induction","zh":"归纳"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "Write the first geometric ratio as $b/a$ in lowest terms, with $b>a\\ge1$. Integrality forces $a_1=ca^2$, so $a_2=cab$ and $a_3=cb^2$ for some positive integer $c$.",
+        "Set $d_k=kb-(k-1)a$. Induction gives $a_{2k+1}=cd_k^2$ and $a_{2k+2}=cd_kd_{k+1}$: the geometric condition sends these to $a_{2k+3}=cd_{k+1}^2$, and the arithmetic condition then gives $a_{2k+4}=cd_{k+1}(2d_{k+1}-d_k)=cd_{k+1}d_{k+2}$.",
+        "Thus $2016=a_{13}=c(6b-5a)^2$. Put $N=6b-5a=a+6(b-a)$. Then $N\\ge a+6\\ge7$, and $N^2$ divides $2016=2^5\\cdot3^2\\cdot7$.",
+        "The only possible $N\\ge7$ is $N=12$, so $c=2016/144=14$.",
+        "$6(b-a)=12-a$ forces $a=6$ and $b=7$. Therefore $a_1=ca^2=14\\cdot36=504$."
+      ],
+      "stepsZh": [
+        "把第一组三项等比数列的公比写成最简分数 $b/a$，其中 $b>a\\ge1$。整数性迫使 $a_1=ca^2$，从而 $a_2=cab,a_3=cb^2$。",
+        "令 $d_k=kb-(k-1)a$。归纳可得 $a_{2k+1}=cd_k^2$、$a_{2k+2}=cd_kd_{k+1}$：等比条件推出 $a_{2k+3}=cd_{k+1}^2$，再由等差条件得到 $a_{2k+4}=cd_{k+1}(2d_{k+1}-d_k)=cd_{k+1}d_{k+2}$。",
+        "因此 $2016=a_{13}=c(6b-5a)^2$。令 $N=6b-5a=a+6(b-a)$，则 $N\\ge a+6\\ge7$，且 $N^2$ 整除 $2016=2^5\\cdot3^2\\cdot7$。",
+        "满足条件的唯一 $N\\ge7$ 是 $N=12$，故 $c=2016/144=14$。",
+        "$6(b-a)=12-a$ 迫使 $a=6,b=7$。所以 $a_1=ca^2=14\\cdot36=504$。"
+      ]
+    }]
+  },
+  "aime-2016i-q11": {
+    "summary": "A nonzero polynomial $P$ satisfies $(x-1)P(x+1)=(x+2)P(x)$ for every real $x$, and $(P(2))^2=P(3)$. If $P(7/2)=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "非零多项式 $P$ 对所有实数 $x$ 满足 $(x-1)P(x+1)=(x+2)P(x)$，且 $(P(2))^2=P(3)$。若最简分数 $P(7/2)=m/n$，求 $m+n$。",
+    "answer": "109",
+    "answerZh": "109",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/11",
+    "methods": [{
+      "title": "Extract forced roots and periodic factor",
+      "titleZh": "提取必然零点与周期因子",
+      "topics": [{"en":"Polynomial functional equation","zh":"多项式函数方程"},{"en":"Roots and factors","zh":"零点与因式"}],
+      "steps": [
+        "Substituting $x=1,0,-2$ successively gives $P(1)=P(0)=P(-1)=0$.",
+        "Hence $P(x)=x(x-1)(x+1)L(x)$ for a polynomial $L$.",
+        "Substitution into the identity cancels the common factors and yields $L(x+1)=L(x)$ for all real $x$. A periodic polynomial is constant, so $L(x)=c$.",
+        "Now $P(2)=6c$ and $P(3)=24c$. Since $P$ is nonzero, $(6c)^2=24c$ gives $c=2/3$.",
+        "$P(7/2)=(2/3)(7/2)(5/2)(9/2)=105/4$, so $m+n=109$."
+      ],
+      "stepsZh": [
+        "依次代入 $x=1,0,-2$，得到 $P(1)=P(0)=P(-1)=0$。",
+        "故可写成 $P(x)=x(x-1)(x+1)L(x)$，其中 $L$ 为多项式。",
+        "代回原恒等式并约去公共因子，得对所有实数 $x$ 都有 $L(x+1)=L(x)$。周期多项式只能是常数，所以 $L(x)=c$。",
+        "此时 $P(2)=6c,P(3)=24c$。由于 $P$ 非零，$(6c)^2=24c$ 给出 $c=2/3$。",
+        "$P(7/2)=(2/3)(7/2)(5/2)(9/2)=105/4$，所以 $m+n=109$。"
+      ]
+    }]
+  },
+  "aime-2016i-q12": {
+    "summary": "Find the least positive integer $m$ for which $m^2-m+11$ is a product of at least four primes, where repetitions are allowed.",
+    "summaryZh": "求最小正整数 $m$，使得 $m^2-m+11$ 可以写成至少四个质数的乘积，允许质因数重复。",
+    "answer": "132",
+    "answerZh": "132",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/12",
+    "methods": [{
+      "title": "Exclude small prime factors and bound",
+      "titleZh": "排除小质因数并作界",
+      "topics": [{"en":"Prime factorization","zh":"质因数分解"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Bounding","zh":"界估计"}],
+      "steps": [
+        "Let $E(m)=m^2-m+11$. Since $m(m-1)$ is even, $E(m)$ is odd. Checking residues modulo $3,5,7$ shows $E(m)$ is never divisible by any of them.",
+        "Thus every prime factor is at least $11$. A number with at least four prime factors must be at least $11^4=14641$; the next possible product is $11^3\\cdot13=17303$.",
+        "$E(121)=121^2-110<11^4<E(122)=121^2+132$, so $E(m)$ never equals $11^4$.",
+        "For $m<132$, monotonicity gives $E(m)<E(132)=132\\cdot131+11=17303$, leaving no possible four-prime product.",
+        "Finally $E(132)=17303=11^3\\cdot13$, so the least $m$ is $132$."
+      ],
+      "stepsZh": [
+        "令 $E(m)=m^2-m+11$。由于 $m(m-1)$ 为偶数，$E(m)$ 为奇数；检查模 $3,5,7$ 的余数可知 $E(m)$ 也不被这些质数整除。",
+        "因此每个质因数至少为 $11$。含至少四个质因数的数不小于 $11^4=14641$；下一个可能值为 $11^3\\cdot13=17303$。",
+        "$E(121)=121^2-110<11^4<E(122)=121^2+132$，所以 $E(m)$ 不可能等于 $11^4$。",
+        "当 $m<132$ 时，由单调性有 $E(m)<E(132)=132\\cdot131+11=17303$，区间内没有其他可能的四质因数乘积。",
+        "而 $E(132)=17303=11^3\\cdot13$，故最小的 $m$ 为 $132$。"
+      ]
+    }]
+  },
+  "aime-2016i-q13": {
+    "summary": "Freddy starts at $(0,21)$ and wants to reach the river $y=24$. Away from the fence $y=0$, each jump independently chooses one of the four coordinate directions with equal probability and has length $1$. At $y=0$, the forbidden downward move is removed, so the two horizontal moves and the upward move are equally likely. Find the expected number of jumps until Freddy first reaches $y=24$.",
+    "summaryZh": "Freddy 从 $(0,21)$ 出发寻找直线 $y=24$ 上的河流。离开栅栏 $y=0$ 时，每次等概率选择四个坐标轴方向之一并跳一单位；在 $y=0$ 时不能向下，故向上及两个水平方向等概率。求首次到达 $y=24$ 的期望跳跃次数。",
+    "answer": "273",
+    "answerZh": "273",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/13",
+    "methods": [{
+      "title": "Solve the expected-time recurrence",
+      "titleZh": "求解期望时间递推",
+      "topics": [{"en":"Expected value","zh":"期望"},{"en":"Random walk","zh":"随机游走"},{"en":"Difference equation","zh":"差分方程"}],
+      "steps": [
+        "Only the height matters. Let $T(y)$ be the expected remaining jumps from height $y$. Then $T(24)=0$.",
+        "For $1\\le y\\le23$, conditioning on the next jump gives $T(y)=1+\\tfrac14T(y+1)+\\tfrac14T(y-1)+\\tfrac12T(y)$, hence $2T(y)=4+T(y-1)+T(y+1)$.",
+        "At the fence, $T(0)=1+\\tfrac23T(0)+\\tfrac13T(1)$, so $T(0)=3+T(1)$.",
+        "Summing the interior recurrence for $y=1,\\ldots,23$ telescopes to $T(1)+T(23)=92+T(0)+T(24)$, and therefore $T(23)=95$.",
+        "Use $T(y-1)=2T(y)-T(y+1)-4$: $T(22)=186$ and $T(21)=273$."
+      ],
+      "stepsZh": [
+        "只有纵坐标影响到达时间。令 $T(y)$ 为从高度 $y$ 出发的剩余期望步数，则 $T(24)=0$。",
+        "对 $1\\le y\\le23$，按下一步分类得 $T(y)=1+\\tfrac14T(y+1)+\\tfrac14T(y-1)+\\tfrac12T(y)$，即 $2T(y)=4+T(y-1)+T(y+1)$。",
+        "在栅栏处，$T(0)=1+\\tfrac23T(0)+\\tfrac13T(1)$，所以 $T(0)=3+T(1)$。",
+        "把内部递推式对 $y=1,\\ldots,23$ 求和并望远相消，得 $T(1)+T(23)=92+T(0)+T(24)$，从而 $T(23)=95$。",
+        "再用 $T(y-1)=2T(y)-T(y+1)-4$，得到 $T(22)=186,T(21)=273$。"
+      ]
+    }]
+  },
+  "aime-2016i-q14": {
+    "summary": "At every lattice point in the plane place both a circle of radius $1/10$ centered there and an axis-parallel square of side $1/5$ centered there. The segment from $(0,0)$ to $(1001,429)$ intersects $m$ squares and $n$ circles. Count a tangency or a single corner contact as an intersection. Find $m+n$.",
+    "summaryZh": "在平面每个格点处，以该点为中心放置半径 $1/10$ 的圆和边长 $1/5$、边平行于坐标轴的正方形。线段从 $(0,0)$ 连到 $(1001,429)$，分别与 $m$ 个正方形和 $n$ 个圆相交；相切或仅接触顶点也算相交。求 $m+n$。",
+    "answer": "574",
+    "answerZh": "574",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/14",
+    "methods": [{
+      "title": "Reduce to one primitive lattice segment",
+      "titleZh": "化为一段本原格点线段",
+      "topics": [{"en":"Lattice geometry","zh":"格点几何"},{"en":"Distance to a line","zh":"点到直线距离"},{"en":"Greatest common divisor","zh":"最大公因数"}],
+      "steps": [
+        "$\\gcd(1001,429)=143$, so the segment consists of $143$ translates of the primitive segment from $(0,0)$ to $(7,3)$ on the line $y=3x/7$.",
+        "For a lattice center $(u,v)$, the line meets its square exactly when $|3u-7v|\\le1$. Within one primitive strip the centers are $(0,0),(2,1),(5,2),(7,3)$.",
+        "The endpoint centers have distance $0$ from the line and their circles are met. The other two have distance $1/\\sqrt{58}>1/10$, so only their square corners are met.",
+        "Thus each primitive segment meets $4$ squares and $2$ circles. The $142$ internal lattice endpoints are double-counted between neighboring segments.",
+        "Therefore $m=4\\cdot143-142=430$, $n=2\\cdot143-142=144$, and $m+n=574$."
+      ],
+      "stepsZh": [
+        "$\\gcd(1001,429)=143$，故原线段由 $143$ 个从 $(0,0)$ 到 $(7,3)$ 的本原线段平移组成，其直线方程为 $y=3x/7$。",
+        "对格点中心 $(u,v)$，直线与其正方形相交当且仅当 $|3u-7v|\\le1$。在一个本原区间中，中心为 $(0,0),(2,1),(5,2),(7,3)$。",
+        "两个端点中心到直线距离为 $0$，相应圆也被穿过；另外两点到直线距离为 $1/\\sqrt{58}>1/10$，所以只接触正方形顶点而不碰圆。",
+        "因此每个本原线段与 $4$ 个正方形、$2$ 个圆相交。相邻线段共享的 $142$ 个内部格点端点被重复计算。",
+        "故 $m=4\\cdot143-142=430$，$n=2\\cdot143-142=144$，从而 $m+n=574$。"
+      ]
+    }]
+  },
+  "aime-2016i-q15": {
+    "summary": "Circles $\\omega_1,\\omega_2$ meet at $X,Y$ and share a common tangent line at $A\\in\\omega_1$ and $B\\in\\omega_2$, with $AB$ closer to $X$ than to $Y$. A third circle through $A,B$ meets $\\omega_1$ again at $D$ and $\\omega_2$ again at $C$. Points $C,Y,D$ are collinear, and $XC=67$, $XY=47$, $XD=37$. Find $AB^2$. These incidences, tangencies, and the stated ordering are the complete diagram specification.",
+    "summaryZh": "圆 $\\omega_1,\\omega_2$ 交于 $X,Y$，并有公共切线，切点分别为 $A\\in\\omega_1$、$B\\in\\omega_2$，且直线 $AB$ 更靠近 $X$。第三个过 $A,B$ 的圆再次交 $\\omega_1$ 于 $D$、交 $\\omega_2$ 于 $C$。点 $C,Y,D$ 共线，且 $XC=67,XY=47,XD=37$。求 $AB^2$。上述相交、相切与共线关系构成原图的完整等价描述。",
+    "answer": "270",
+    "answerZh": "270",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2016I/problem/15",
+    "methods": [{
+      "title": "Radical center and power identities",
+      "titleZh": "根轴中心与点幂恒等式",
+      "topics": [{"en":"Radical axis","zh":"根轴"},{"en":"Power of a point","zh":"点幂"},{"en":"Cyclic geometry","zh":"圆几何"}],
+      "steps": [
+        "Let $Z=AD\\cap BC\\cap XY$, the radical center of the three circles, and let $M=XY\\cap AB$.",
+        "The powers of $M$ to $\\omega_1$ and $\\omega_2$ give $MA^2=MX\\cdot MY=MB^2$. Thus $M$ is the midpoint of $AB$.",
+        "Because $ADYX$ and $BCYX$ are cyclic, $\\angle XAZ=\\angle XYD$ and $\\angle XBZ=\\angle XYC$. Since $C,Y,D$ are collinear, these two angles are supplementary, so $ZAXB$ is cyclic.",
+        "The tangent-chord theorem at $B$ now gives $\\angle XYB=\\angle ABX=\\angle AZX$, hence $BY\\parallel ZA$; the symmetric argument gives $AY\\parallel ZB$. Thus $AYBZ$ is a parallelogram. Therefore $M$ is also the midpoint of $ZY$, and $XZ=MX+MY$.",
+        "Moreover $\\angle XCZ=\\angle XYB=\\angle XZD$, while $\\angle XZC=\\angle XAB=\\angle XYA=\\angle XDZ$. Hence triangles $XZC$ and $XDZ$ are similar, giving $XZ^2=XC\\cdot XD$.",
+        "Since $MY-MX=XY$, $AB^2=4MA^2=4MX\\cdot MY=(MX+MY)^2-(MY-MX)^2=XZ^2-XY^2$.",
+        "Therefore $AB^2=XC\\cdot XD-XY^2=67\\cdot37-47^2=2479-2209=270$."
+      ],
+      "stepsZh": [
+        "令 $Z=AD\\cap BC\\cap XY$，它是三个圆的根轴中心；再令 $M=XY\\cap AB$。",
+        "$M$ 对 $\\omega_1,\\omega_2$ 的点幂给出 $MA^2=MX\\cdot MY=MB^2$，所以 $M$ 是 $AB$ 中点。",
+        "由于 $ADYX$ 与 $BCYX$ 都是圆内接四边形，$\\angle XAZ=\\angle XYD$，$\\angle XBZ=\\angle XYC$。又因 $C,Y,D$ 共线，这两角互补，所以 $ZAXB$ 也共圆。",
+        "在 $B$ 点使用切弦定理，得 $\\angle XYB=\\angle ABX=\\angle AZX$，故 $BY\\parallel ZA$；对称地有 $AY\\parallel ZB$。于是 $AYBZ$ 为平行四边形，$M$ 也是 $ZY$ 中点，且 $XZ=MX+MY$。",
+        "此外，$\\angle XCZ=\\angle XYB=\\angle XZD$，而 $\\angle XZC=\\angle XAB=\\angle XYA=\\angle XDZ$。故三角形 $XZC$ 与 $XDZ$ 相似，从而 $XZ^2=XC\\cdot XD$。",
+        "又因 $MY-MX=XY$，所以 $AB^2=4MA^2=4MX\\cdot MY=(MX+MY)^2-(MY-MX)^2=XZ^2-XY^2$。",
+        "故 $AB^2=XC\\cdot XD-XY^2=67\\cdot37-47^2=2479-2209=270$。"
+      ]
+    }]
+  }
+}
