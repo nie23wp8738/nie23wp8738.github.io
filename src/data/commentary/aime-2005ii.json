@@ -1,0 +1,386 @@
+{
+  "aime-2005ii-q1": {
+    "summary": "A deck contains $n\\ge6$ distinct cards. The number of six-card subsets is six times the number of three-card subsets. Find $n$.",
+    "summaryZh": "一副牌含有 $n\\ge6$ 张互不相同的牌。六张牌子集的数量是三张牌子集数量的 $6$ 倍。求 $n$。",
+    "answer": "013",
+    "answerZh": "013",
+    "methods": [{
+      "title": "Cancel the two binomial coefficients",
+      "titleZh": "约去两个组合数的公共因子",
+      "topics": [{"en":"Combinations","zh":"组合数"},{"en":"Factorials","zh":"阶乘"}],
+      "steps": [
+        "The condition is $\\binom n6=6\\binom n3$.",
+        "After writing both sides with factorials and cancelling $n!$, we get $(n-3)(n-4)(n-5)=6!=720$.",
+        "Since $720=10\\cdot9\\cdot8$, $n-3=10$ gives $n=13$.",
+        "For $n\\ge6$, the product $(n-3)(n-4)(n-5)$ is strictly increasing, so this solution is unique. The AIME answer is $013$."
+      ],
+      "stepsZh": [
+        "题设等价于 $\\binom n6=6\\binom n3$。",
+        "把两边写成阶乘形式并约去 $n!$，得到 $(n-3)(n-4)(n-5)=6!=720$。",
+        "由于 $720=10\\cdot9\\cdot8$，令 $n-3=10$，得到 $n=13$。",
+        "当 $n\\ge6$ 时，乘积 $(n-3)(n-4)(n-5)$ 严格递增，故解唯一。按 AIME 格式记为 $013$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/1"
+  },
+  "aime-2005ii-q2": {
+    "summary": "Three labeled breakfast bags are filled randomly with three rolls each. Among the nine wrapped, indistinguishable-looking rolls there are three nut, three cheese, and three fruit rolls. If the probability that every bag receives one of each type is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "九个外观无法区分的包装面包中，坚果、奶酪、水果口味各三个，随机分装进三个有标号的早餐袋，每袋三个。若每袋恰好各得一种口味的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "079",
+    "answerZh": "079",
+    "methods": [{
+      "title": "Fill the bags sequentially",
+      "titleZh": "依次装满三个袋子",
+      "topics": [{"en":"Conditional probability","zh":"条件概率"},{"en":"Sampling without replacement","zh":"不放回抽样"}],
+      "steps": [
+        "For the first bag, after an arbitrary first roll, the second must have a different type and the third the remaining type. Its success probability is $(9/9)(6/8)(3/7)=9/28$.",
+        "Conditioned on that success, two rolls of each type remain. The second bag succeeds with probability $(6/6)(4/5)(2/4)=2/5$.",
+        "If the first two bags each contain one of every type, the final three rolls automatically give the third bag one of every type.",
+        "Thus the probability is $(9/28)(2/5)=9/70$, and $m+n=9+70=79$, recorded as $079$."
+      ],
+      "stepsZh": [
+        "装第一袋时，第一只面包任意；第二只必须是不同口味，第三只必须是剩余口味，成功概率为 $(9/9)(6/8)(3/7)=9/28$。",
+        "在第一袋成功的条件下，每种口味各剩两个。第二袋成功的条件概率为 $(6/6)(4/5)(2/4)=2/5$。",
+        "若前两袋均各含一种口味，最后三只面包必然也各为一种口味。",
+        "所以概率为 $(9/28)(2/5)=9/70$，$m+n=79$，按 AIME 格式记为 $079$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/2"
+  },
+  "aime-2005ii-q3": {
+    "summary": "An infinite geometric series sums to $2005$. Squaring every term produces a new series whose sum is ten times the original sum. If the original common ratio is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "一个无穷等比级数的和为 $2005$。把每一项平方后所得新级数的和是原级数和的 $10$ 倍。若原级数公比为最简分数 $m/n$，求 $m+n$。",
+    "answer": "802",
+    "answerZh": "802",
+    "methods": [{
+      "title": "Relate the two infinite sums",
+      "titleZh": "联立两个无穷级数的和",
+      "topics": [{"en":"Geometric series","zh":"等比级数"},{"en":"Algebraic equations","zh":"代数方程"}],
+      "steps": [
+        "Let the first term be $a$, the common ratio be $r$, and $S=2005$. Then $a/(1-r)=S$.",
+        "The squared-term series has sum $a^2/(1-r^2)=10S$.",
+        "But $a^2/(1-r^2)=[a/(1-r)][a/(1+r)]=S\\,a/(1+r)$, so $a/(1+r)=10$.",
+        "Using $a=S(1-r)$ gives $S(1-r)=10(1+r)$ and hence $r=(S-10)/(S+10)=1995/2015=399/403$.",
+        "Therefore $m+n=399+403=802$."
+      ],
+      "stepsZh": [
+        "设首项为 $a$、公比为 $r$，并记 $S=2005$，则 $a/(1-r)=S$。",
+        "各项平方后的级数和为 $a^2/(1-r^2)=10S$。",
+        "又 $a^2/(1-r^2)=[a/(1-r)][a/(1+r)]=S\\,a/(1+r)$，故 $a/(1+r)=10$。",
+        "代入 $a=S(1-r)$ 得 $S(1-r)=10(1+r)$，于是 $r=(S-10)/(S+10)=1995/2015=399/403$。",
+        "所以 $m+n=399+403=802$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/3"
+  },
+  "aime-2005ii-q4": {
+    "summary": "Count the positive integers that divide at least one of $10^{10}$, $15^7$, and $18^{11}$.",
+    "summaryZh": "求至少是 $10^{10}$、$15^7$、$18^{11}$ 中一个数的正因数的正整数个数。",
+    "answer": "435",
+    "answerZh": "435",
+    "methods": [{
+      "title": "Apply inclusion–exclusion to divisor sets",
+      "titleZh": "对因数集合使用容斥原理",
+      "topics": [{"en":"Divisor counting","zh":"因数计数"},{"en":"Inclusion–exclusion","zh":"容斥原理"}],
+      "steps": [
+        "$10^{10}=2^{10}5^{10}$ has $11\\cdot11=121$ divisors; $15^7=3^75^7$ has $8\\cdot8=64$; and $18^{11}=2^{11}3^{22}$ has $12\\cdot23=276$.",
+        "The pairwise common-divisor counts are $\\tau(5^7)=8$, $\\tau(2^{10})=11$, and $\\tau(3^7)=8$.",
+        "The three numbers have greatest common divisor $1$, so exactly one positive integer divides all three.",
+        "Inclusion–exclusion gives $121+64+276-8-11-8+1=435$."
+      ],
+      "stepsZh": [
+        "$10^{10}=2^{10}5^{10}$ 有 $11\\cdot11=121$ 个因数；$15^7=3^75^7$ 有 $8\\cdot8=64$ 个；$18^{11}=2^{11}3^{22}$ 有 $12\\cdot23=276$ 个。",
+        "两两公共因数的数量分别为 $\\tau(5^7)=8$、$\\tau(2^{10})=11$、$\\tau(3^7)=8$。",
+        "三个数的最大公因数为 $1$，故同时整除三者的正整数只有 $1$。",
+        "由容斥原理，总数为 $121+64+276-8-11-8+1=435$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/4"
+  },
+  "aime-2005ii-q5": {
+    "summary": "Count ordered integer pairs $(a,b)$ satisfying $2\\le a,b\\le2005$ and $\\log_a b+6\\log_b a=5$.",
+    "summaryZh": "求满足 $2\\le a,b\\le2005$ 且 $\\log_a b+6\\log_b a=5$ 的有序整数对 $(a,b)$ 的数量。",
+    "answer": "054",
+    "answerZh": "054",
+    "methods": [{
+      "title": "Solve first for the logarithmic exponent",
+      "titleZh": "先求对数指数",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Integer counting","zh":"整数计数"}],
+      "steps": [
+        "Set $x=\\log_a b$. Since $\\log_b a=1/x$, the equation becomes $x+6/x=5$.",
+        "Thus $x^2-5x+6=0$, so $x=2$ or $x=3$.",
+        "For $x=2$, $b=a^2\\le2005$, so $a=2,\\ldots,44$ gives $43$ pairs. For $x=3$, $b=a^3\\le2005$, so $a=2,\\ldots,12$ gives $11$ pairs.",
+        "The two families do not overlap for $a\\ge2$. Hence the total is $43+11=54$, recorded as $054$."
+      ],
+      "stepsZh": [
+        "令 $x=\\log_a b$。因为 $\\log_b a=1/x$，原方程化为 $x+6/x=5$。",
+        "所以 $x^2-5x+6=0$，即 $x=2$ 或 $x=3$。",
+        "当 $x=2$ 时，$b=a^2\\le2005$，故 $a=2,\\ldots,44$，有 $43$ 对；当 $x=3$ 时，$a=2,\\ldots,12$，有 $11$ 对。",
+        "两类在 $a\\ge2$ 时不重合，总数为 $43+11=54$，按 AIME 格式记为 $054$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/5"
+  },
+  "aime-2005ii-q6": {
+    "summary": "A stack of $2n$ cards is numbered $1$ through $2n$ from top to bottom. Split off the top $n$ cards as pile $A$, leave pile $B$, then rebuild by alternately taking the top card of $B$ and the top card of $A$, placing each new card above the preceding one. Find the number of cards in the magical stack for which card $131$ keeps its original position and at least one card from each pile is fixed.",
+    "summaryZh": "一叠 $2n$ 张牌从上到下编号 $1$ 至 $2n$。取走上半叠作为 $A$，下半叠作为 $B$，再依次交替取 $B$、$A$ 的顶牌，并把后取的牌放在先取牌之上重叠。若牌 $131$ 保持原位置，且两堆中都至少有一张牌保持位置，则称该牌叠为魔法牌叠。求牌的总数。",
+    "answer": "392",
+    "answerZh": "392",
+    "methods": [{
+      "title": "Track the new position of each half",
+      "titleZh": "分别追踪两半牌的新位置",
+      "topics": [{"en":"Position mapping","zh":"位置映射"},{"en":"Linear equations","zh":"一次方程"}],
+      "steps": [
+        "Cards from $A$ occupy odd positions in reverse order. An original position $i\\le n$ moves to $2(n-i)+1$.",
+        "Cards from $B$ occupy even positions in reverse order. An original position $i>n$ moves to $2(2n-i)+2$.",
+        "For card $131$ to be fixed it must lie in $A$, and $131=2(n-131)+1$. Hence $2n=392$.",
+        "This stack is indeed magical: with $n=196$, card $262$ lies in $B$ and moves to $2(392-262)+2=262$. Thus a card from each pile is fixed.",
+        "The required total number of cards is $392$."
+      ],
+      "stepsZh": [
+        "$A$ 中的牌以逆序占据奇数位置。原位置 $i\\le n$ 会移到 $2(n-i)+1$。",
+        "$B$ 中的牌以逆序占据偶数位置。原位置 $i>n$ 会移到 $2(2n-i)+2$。",
+        "牌 $131$ 要保持位置，必须属于 $A$，且满足 $131=2(n-131)+1$，从而 $2n=392$。",
+        "该牌叠确为魔法牌叠：当 $n=196$ 时，$B$ 中的牌 $262$ 移到 $2(392-262)+2=262$，所以两堆都存在不动牌。",
+        "所求牌数为 $392$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/6"
+  },
+  "aime-2005ii-q7": {
+    "summary": "Let $x=4/[(\\sqrt5+1)(\\sqrt[4]5+1)(\\sqrt[8]5+1)(\\sqrt[16]5+1)]$. Find $(x+1)^{48}$.",
+    "summaryZh": "设 $x=4/[(\\sqrt5+1)(\\sqrt[4]5+1)(\\sqrt[8]5+1)(\\sqrt[16]5+1)]$，求 $(x+1)^{48}$。",
+    "answer": "125",
+    "answerZh": "125",
+    "methods": [{
+      "title": "Use repeated difference-of-squares factors",
+      "titleZh": "连续使用平方差因式",
+      "topics": [{"en":"Radicals","zh":"根式"},{"en":"Difference of squares","zh":"平方差"}],
+      "steps": [
+        "Put $y=\\sqrt[16]5$. The denominator is $(y^8+1)(y^4+1)(y^2+1)(y+1)$.",
+        "Repeatedly using $(u-1)(u+1)=u^2-1$ gives $(y-1)(y+1)(y^2+1)(y^4+1)(y^8+1)=y^{16}-1=4$.",
+        "Therefore the denominator equals $4/(y-1)$ and $x=y-1$.",
+        "Hence $(x+1)^{48}=y^{48}=(y^{16})^3=5^3=125$."
+      ],
+      "stepsZh": [
+        "令 $y=\\sqrt[16]5$，则分母为 $(y^8+1)(y^4+1)(y^2+1)(y+1)$。",
+        "连续使用 $(u-1)(u+1)=u^2-1$，得 $(y-1)(y+1)(y^2+1)(y^4+1)(y^8+1)=y^{16}-1=4$。",
+        "因此原分母等于 $4/(y-1)$，从而 $x=y-1$。",
+        "所以 $(x+1)^{48}=y^{48}=(y^{16})^3=5^3=125$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/7"
+  },
+  "aime-2005ii-q8": {
+    "summary": "Circles $C_1,C_2$ of radii $4,10$ are externally tangent, both internally tangent to a circle $C_3$, and their three centers are collinear. A chord of $C_3$ is a common external tangent of $C_1,C_2$. If its length is $m\\sqrt n/p$ in the required reduced squarefree form, find $m+n+p$.",
+    "summaryZh": "半径分别为 $4,10$ 的圆 $C_1,C_2$ 外切，并都内切于圆 $C_3$，三个圆心共线。$C_3$ 的一条弦同时是 $C_1,C_2$ 的公外切线。若弦长写成符合题设最简无平方因子形式的 $m\\sqrt n/p$，求 $m+n+p$。",
+    "answer": "405",
+    "answerZh": "405",
+    "methods": [{
+      "title": "Find the big circle's distance to the tangent",
+      "titleZh": "求大圆圆心到公切线的距离",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Chord length","zh":"弦长"}],
+      "steps": [
+        "Let the radius of $C_3$ be $R$. Its center lies between the two small centers, so $(R-4)+(R-10)=4+10$, giving $R=14$.",
+        "Measure signed perpendicular distance to the common tangent along the line joining the small centers. It changes linearly from $4$ at the radius-$4$ center to $10$ at the radius-$10$ center.",
+        "The big center is $R-4=10$ units from the first center along the $14$-unit center segment. Its distance from the tangent is therefore $h=4+(10/14)(10-4)=58/7$.",
+        "A chord at distance $h$ from the center of a radius-$14$ circle has length $2\\sqrt{14^2-h^2}=2\\sqrt{196-(58/7)^2}=8\\sqrt{390}/7$.",
+        "Thus $(m,n,p)=(8,390,7)$ and $m+n+p=405$."
+      ],
+      "stepsZh": [
+        "设 $C_3$ 半径为 $R$。其圆心位于两个小圆圆心之间，所以 $(R-4)+(R-10)=4+10$，得到 $R=14$。",
+        "沿两个小圆圆心的连线考察到公切线的有向垂距，该距离从半径 $4$ 的圆心处的 $4$ 线性变化到另一圆心处的 $10$。",
+        "大圆圆心距第一个圆心 $R-4=10$，而两小圆圆心相距 $14$，故大圆圆心到切线的距离为 $h=4+(10/14)(10-4)=58/7$。",
+        "半径 $14$ 的圆中，距圆心 $h$ 的弦长为 $2\\sqrt{14^2-h^2}=2\\sqrt{196-(58/7)^2}=8\\sqrt{390}/7$。",
+        "所以 $(m,n,p)=(8,390,7)$，答案为 $405$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/8"
+  },
+  "aime-2005ii-q9": {
+    "summary": "For how many positive integers $n\\le1000$ does $(\\sin t+i\\cos t)^n=\\sin(nt)+i\\cos(nt)$ hold for every real $t$?",
+    "summaryZh": "有多少个不超过 $1000$ 的正整数 $n$，使 $(\\sin t+i\\cos t)^n=\\sin(nt)+i\\cos(nt)$ 对所有实数 $t$ 恒成立？",
+    "answer": "250",
+    "answerZh": "250",
+    "methods": [{
+      "title": "Separate a fixed power of $i$",
+      "titleZh": "分离固定的 $i$ 的幂",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"De Moivre's theorem","zh":"棣莫弗定理"}],
+      "steps": [
+        "Since $\\sin t+i\\cos t=i(\\cos t-i\\sin t)$, De Moivre's theorem gives $(\\sin t+i\\cos t)^n=i^n(\\cos nt-i\\sin nt)$.",
+        "Also $\\sin nt+i\\cos nt=i(\\cos nt-i\\sin nt)$.",
+        "The factor $\\cos nt-i\\sin nt$ is never zero, so the identity for all $t$ is equivalent to $i^n=i$.",
+        "Hence $n\\equiv1\\pmod4$. The values are $1,5,\\ldots,997$, a total of $(997-1)/4+1=250$."
+      ],
+      "stepsZh": [
+        "因为 $\\sin t+i\\cos t=i(\\cos t-i\\sin t)$，由棣莫弗定理，$(\\sin t+i\\cos t)^n=i^n(\\cos nt-i\\sin nt)$。",
+        "另一方面，$\\sin nt+i\\cos nt=i(\\cos nt-i\\sin nt)$。",
+        "因子 $\\cos nt-i\\sin nt$ 永不为零，故恒等式对所有 $t$ 成立当且仅当 $i^n=i$。",
+        "因此 $n\\equiv1\\pmod4$。可取 $1,5,\\ldots,997$，共有 $(997-1)/4+1=250$ 个。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/9"
+  },
+  "aime-2005ii-q10": {
+    "summary": "Let $O$ be a regular octahedron, and let $C$ be the cube whose eight vertices are the centers of the eight faces of $O$. If $V(O)/V(C)=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "设 $O$ 为正八面体，$C$ 为以 $O$ 的八个面心作为八个顶点的立方体。若 $V(O)/V(C)=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "011",
+    "answerZh": "011",
+    "methods": [{
+      "title": "Use symmetric coordinates",
+      "titleZh": "使用对称坐标",
+      "topics": [{"en":"Coordinate geometry in space","zh":"空间坐标几何"},{"en":"Polyhedron volume","zh":"多面体体积"}],
+      "steps": [
+        "Scale $O$ so its vertices are $(\\pm1,0,0),(0,\\pm1,0),(0,0,\\pm1)$.",
+        "The equatorial square has diagonals $2,2$, hence area $2$. The octahedron is two pyramids of height $1$, so $V(O)=2\\cdot(1/3)\\cdot2\\cdot1=4/3$.",
+        "Every triangular face center has coordinates $(\\pm1/3,\\pm1/3,\\pm1/3)$, with all eight sign choices. These are the vertices of a cube of side $2/3$.",
+        "Thus $V(C)=(2/3)^3=8/27$, and $V(O)/V(C)=(4/3)/(8/27)=9/2$.",
+        "Therefore $m+n=9+2=11$, recorded as $011$."
+      ],
+      "stepsZh": [
+        "适当缩放，使 $O$ 的六个顶点为 $(\\pm1,0,0),(0,\\pm1,0),(0,0,\\pm1)$。",
+        "赤道正方形的两条对角线均为 $2$，面积为 $2$。八面体由两个高为 $1$ 的四棱锥组成，故 $V(O)=2\\cdot(1/3)\\cdot2\\cdot1=4/3$。",
+        "每个三角形面的面心坐标为 $(\\pm1/3,\\pm1/3,\\pm1/3)$，八种符号组合恰为一个边长 $2/3$ 的立方体的顶点。",
+        "于是 $V(C)=(2/3)^3=8/27$，且 $V(O)/V(C)=(4/3)/(8/27)=9/2$。",
+        "所以 $m+n=11$，按 AIME 格式记为 $011$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/10"
+  },
+  "aime-2005ii-q11": {
+    "summary": "A real sequence satisfies $a_0=37$, $a_1=72$, $a_m=0$, and $a_{k+1}=a_{k-1}-3/a_k$ for $1\\le k\\le m-1$, where $m$ is positive. Find $m$.",
+    "summaryZh": "实数数列满足 $a_0=37$、$a_1=72$、$a_m=0$，并且对 $1\\le k\\le m-1$ 有 $a_{k+1}=a_{k-1}-3/a_k$。其中 $m$ 为正整数，求 $m$。",
+    "answer": "889",
+    "answerZh": "889",
+    "methods": [{
+      "title": "Linearize products of consecutive terms",
+      "titleZh": "把相邻项乘积线性化",
+      "topics": [{"en":"Recurrence relations","zh":"递推关系"},{"en":"Invariant substitution","zh":"不变量代换"}],
+      "steps": [
+        "Multiplying the recurrence by $a_k$ gives $a_{k+1}a_k=a_ka_{k-1}-3$.",
+        "Define $b_k=a_ka_{k-1}$. Then $b_{k+1}=b_k-3$ and $b_1=72\\cdot37=2664=3\\cdot888$.",
+        "Hence $b_k=3(889-k)$. It is positive for $1\\le k\\le888$ and $b_{889}=0$.",
+        "The recurrence requires $a_k\\ne0$ before the terminal index. Since $b_{888}=a_{888}a_{887}=3$, both factors are nonzero, and $b_{889}=a_{889}a_{888}=0$ forces $a_{889}=0$.",
+        "Thus the first allowable terminal index is $m=889$."
+      ],
+      "stepsZh": [
+        "把递推式乘以 $a_k$，得到 $a_{k+1}a_k=a_ka_{k-1}-3$。",
+        "令 $b_k=a_ka_{k-1}$，则 $b_{k+1}=b_k-3$，且 $b_1=72\\cdot37=2664=3\\cdot888$。",
+        "所以 $b_k=3(889-k)$。当 $1\\le k\\le888$ 时它为正，而 $b_{889}=0$。",
+        "递推式要求终止下标之前的 $a_k$ 均非零。又 $b_{888}=a_{888}a_{887}=3$，故 $a_{888}\\ne0$；由 $b_{889}=a_{889}a_{888}=0$ 得 $a_{889}=0$。",
+        "因此 $m=889$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/11"
+  },
+  "aime-2005ii-q12": {
+    "summary": "In square $ABCD$ with center $O$ and side $AB=900$, points $A,E,F,B$ occur in that order on $AB$, $EF=400$, $AE<BF$, and $\\angle EOF=45^\\circ$. If $BF=p+q\\sqrt r$ in the required positive squarefree form, find $p+q+r$.",
+    "summaryZh": "正方形 $ABCD$ 的中心为 $O$，边长 $AB=900$。点 $A,E,F,B$ 依次位于 $AB$ 上，$EF=400$、$AE<BF$，且 $\\angle EOF=45^\\circ$。若 $BF=p+q\\sqrt r$，其中各参数满足题设正整数与无平方因子条件，求 $p+q+r$。",
+    "answer": "307",
+    "answerZh": "307",
+    "methods": [{
+      "title": "Use the similar triangles created by the $45^\\circ$ angle",
+      "titleZh": "利用 $45^\\circ$ 条件产生的相似三角形",
+      "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": [
+        "Let $BF=x$. Then $AF=900-x$ and $BE=400+x$. Also $AO=BO=450\\sqrt2$.",
+        "An angle chase using $\\angle OAB=\\angle EOF=45^\\circ$ gives $\\triangle AFO\\sim\\triangle BOE$.",
+        "Therefore $AO/AF=BE/BO$, so $(450\\sqrt2)^2=(900-x)(400+x)$.",
+        "This simplifies to $x^2-500x+45000=0$, whose roots are $x=250\\pm50\\sqrt7$.",
+        "Since $AE=500-x$ and $AE<BF=x$, we need $x>250$. Hence $BF=250+50\\sqrt7$.",
+        "Thus $(p,q,r)=(250,50,7)$ and $p+q+r=307$."
+      ],
+      "stepsZh": [
+        "令 $BF=x$，则 $AF=900-x$、$BE=400+x$，并且 $AO=BO=450\\sqrt2$。",
+        "利用 $\\angle OAB=\\angle EOF=45^\\circ$ 作角度追踪，可得 $\\triangle AFO\\sim\\triangle BOE$。",
+        "因此 $AO/AF=BE/BO$，即 $(450\\sqrt2)^2=(900-x)(400+x)$。",
+        "化简得 $x^2-500x+45000=0$，其根为 $x=250\\pm50\\sqrt7$。",
+        "又 $AE=500-x$ 且 $AE<BF=x$，所以必须有 $x>250$。故 $BF=250+50\\sqrt7$。",
+        "于是 $(p,q,r)=(250,50,7)$，答案为 $307$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/12"
+  },
+  "aime-2005ii-q13": {
+    "summary": "An integer-coefficient polynomial satisfies $P(17)=10$ and $P(24)=17$. The equation $P(n)=n+3$ has two distinct integer solutions $n_1,n_2$. Find $n_1n_2$.",
+    "summaryZh": "一个整系数多项式满足 $P(17)=10$、$P(24)=17$。方程 $P(n)=n+3$ 有两个不同整数解 $n_1,n_2$。求 $n_1n_2$。",
+    "answer": "418",
+    "answerZh": "418",
+    "methods": [{
+      "title": "Exploit divisibility at two interpolation points",
+      "titleZh": "利用两个插值点的整除性",
+      "topics": [{"en":"Integer polynomials","zh":"整系数多项式"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "Define $S(x)=P(x)-x-3$. Then $S(17)=S(24)=-10$.",
+        "Because $S(x)+10$ is an integer-coefficient polynomial vanishing at both $17$ and $24$, there is an integer-coefficient polynomial $Q$ with $S(x)=-10+(x-17)(x-24)Q(x)$.",
+        "If an integer $n$ solves $P(n)=n+3$, then $(n-17)(n-24)Q(n)=10$.",
+        "The integers $n-17$ and $n-24$ differ by $7$ and both divide $10$. The only possible ordered pairs are $(2,-5)$ and $(5,-2)$.",
+        "Thus the two roots are $19$ and $22$, and $n_1n_2=19\\cdot22=418$."
+      ],
+      "stepsZh": [
+        "令 $S(x)=P(x)-x-3$，则 $S(17)=S(24)=-10$。",
+        "整系数多项式 $S(x)+10$ 在 $17,24$ 处均为零，故存在整系数多项式 $Q$，使 $S(x)=-10+(x-17)(x-24)Q(x)$。",
+        "若整数 $n$ 满足 $P(n)=n+3$，则 $(n-17)(n-24)Q(n)=10$。",
+        "整数 $n-17$ 与 $n-24$ 相差 $7$，且二者都必须是 $10$ 的因数。仅有的可能有序对为 $(2,-5)$ 与 $(5,-2)$。",
+        "所以两个整数根为 $19,22$，其积为 $19\\cdot22=418$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/13"
+  },
+  "aime-2005ii-q14": {
+    "summary": "Triangle $ABC$ has sides $AB=13$, $BC=15$, $CA=14$. Point $D$ lies on $BC$ with $CD=6$, and point $E$ lies on $BC$ so that $\\angle BAE=\\angle CAD$. If $BE=p/q$ in lowest terms, find $q$.",
+    "summaryZh": "三角形 $ABC$ 满足 $AB=13$、$BC=15$、$CA=14$。点 $D$ 位于 $BC$ 上且 $CD=6$；点 $E$ 位于 $BC$ 上并满足 $\\angle BAE=\\angle CAD$。若 $BE=p/q$ 为最简分数，求 $q$。",
+    "answer": "463",
+    "answerZh": "463",
+    "methods": [{
+      "title": "Compare two area ratios through the equal angles",
+      "titleZh": "通过相等角比较两组面积比",
+      "topics": [{"en":"Area ratios","zh":"面积比"},{"en":"Trigonometric form of cevian ratios","zh":"三角形式的劈线比"}],
+      "steps": [
+        "Let $\\alpha=\\angle BAE=\\angle CAD$ and $\\beta=\\angle EAD$. Since $BD=15-6=9$, area ratios give $BD/DC=(AB/AC)\\sin(\\alpha+\\beta)/\\sin\\alpha$.",
+        "Applying the same formula to cevian $AE$ gives $BE/EC=(AB/AC)\\sin\\alpha/\\sin(\\alpha+\\beta)$.",
+        "Multiplying the two relations eliminates the sines and yields $BE/EC=(AB/AC)^2(DC/BD)$.",
+        "Therefore $BE/EC=(13^2\\cdot6)/(14^2\\cdot9)=169/294$.",
+        "Since $BE+EC=15$, $BE=15\\cdot169/(169+294)=2535/463$.",
+        "The numerator is not divisible by $463$, so the fraction is reduced and $q=463$."
+      ],
+      "stepsZh": [
+        "令 $\\alpha=\\angle BAE=\\angle CAD$、$\\beta=\\angle EAD$。因为 $BD=15-6=9$，由面积比可得 $BD/DC=(AB/AC)\\sin(\\alpha+\\beta)/\\sin\\alpha$。",
+        "对劈线 $AE$ 使用同一公式，得 $BE/EC=(AB/AC)\\sin\\alpha/\\sin(\\alpha+\\beta)$。",
+        "两式相乘消去正弦项，得到 $BE/EC=(AB/AC)^2(DC/BD)$。",
+        "于是 $BE/EC=(13^2\\cdot6)/(14^2\\cdot9)=169/294$。",
+        "又 $BE+EC=15$，所以 $BE=15\\cdot169/(169+294)=2535/463$。",
+        "分子不被 $463$ 整除，分数已最简，故 $q=463$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/14"
+  },
+  "aime-2005ii-q15": {
+    "summary": "The circles $\\omega_1,\\omega_2$ have equations $x^2+y^2+10x-24y-87=0$ and $x^2+y^2-10x-24y+153=0$. Let $m$ be the least positive slope $a$ for which the line $y=ax$ contains the center of a circle internally tangent to $\\omega_1$ and externally tangent to $\\omega_2$. If $m^2=p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "圆 $\\omega_1,\\omega_2$ 的方程分别为 $x^2+y^2+10x-24y-87=0$ 与 $x^2+y^2-10x-24y+153=0$。设 $m$ 是使直线 $y=ax$ 上存在某圆圆心的最小正斜率；该圆内切于 $\\omega_1$ 且外切于 $\\omega_2$。若 $m^2=p/q$ 为最简分数，求 $p+q$。",
+    "answer": "169",
+    "answerZh": "169",
+    "methods": [{
+      "title": "Convert the tangency conditions into an ellipse",
+      "titleZh": "把相切条件转化为椭圆",
+      "topics": [{"en":"Circle tangency","zh":"圆的相切"},{"en":"Ellipse tangency","zh":"椭圆切线"}],
+      "steps": [
+        "Completing squares shows that $\\omega_1$ has center $F_1=(-5,12)$ and radius $16$, while $\\omega_2$ has center $F_2=(5,12)$ and radius $4$.",
+        "If the third circle has center $P$ and radius $r$, the tangencies give $PF_1=16-r$ and $PF_2=4+r$. Hence $PF_1+PF_2=20$.",
+        "Thus $P$ lies on the ellipse with foci $F_1,F_2$, semimajor axis $10$, and semiminor-square $10^2-5^2=75$: $x^2/100+(y-12)^2/75=1$.",
+        "Substitute $y=ax$. After multiplying by $300$, the intersection equation is $(3+4a^2)x^2-96ax+276=0$.",
+        "A real intersection exists exactly when its discriminant is nonnegative: $(96a)^2-4(3+4a^2)276\\ge0$, which simplifies to $a^2\\ge69/100$.",
+        "The least positive slope occurs at tangency, so $m^2=69/100$ and $p+q=69+100=169$."
+      ],
+      "stepsZh": [
+        "配方可知，$\\omega_1$ 的圆心为 $F_1=(-5,12)$、半径为 $16$；$\\omega_2$ 的圆心为 $F_2=(5,12)$、半径为 $4$。",
+        "若第三个圆的圆心为 $P$、半径为 $r$，相切条件给出 $PF_1=16-r$、$PF_2=4+r$，所以 $PF_1+PF_2=20$。",
+        "故 $P$ 位于以 $F_1,F_2$ 为焦点、长半轴 $10$、短半轴平方 $10^2-5^2=75$ 的椭圆上：$x^2/100+(y-12)^2/75=1$。",
+        "代入 $y=ax$ 并乘以 $300$，得到交点方程 $(3+4a^2)x^2-96ax+276=0$。",
+        "存在实交点当且仅当判别式非负：$(96a)^2-4(3+4a^2)276\\ge0$，化简得 $a^2\\ge69/100$。",
+        "最小正斜率在直线与椭圆相切时取得，故 $m^2=69/100$，答案为 $69+100=169$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2005II/problem/15"
+  }
+}
