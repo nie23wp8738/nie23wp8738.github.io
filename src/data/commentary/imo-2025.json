@@ -1,0 +1,215 @@
+{
+  "imo-2025-q1": {
+    "summary": "A line is called sunny if it is not parallel to any of the lines $x=0$, $y=0$, or $x+y=0$. Fix an integer $n\\ge3$. Suppose that $n$ distinct lines cover every lattice point $(a,b)$ with $a,b$ positive integers and $a+b\\le n+1$. Determine all possible numbers of sunny lines among the $n$ lines.",
+    "summaryZh": "若一条直线不平行于 $x=0$、$y=0$ 或 $x+y=0$ 中的任何一条，则称其为阳光直线。固定整数 $n\\ge3$。设 $n$ 条互不相同的直线覆盖了所有满足 $a,b$ 为正整数且 $a+b\\le n+1$ 的格点 $(a,b)$。求这 $n$ 条直线中阳光直线条数的所有可能值。",
+    "answer": "$\\boxed{0,1,3}$.",
+    "answerZh": "$\\boxed{0,1,3}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2025/2025_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Peel off boundary lines and reduce to $n=3$",
+        "titleZh": "逐层剥去边界直线并约化到 $n=3$",
+        "topics": [
+          {"en": "Combinatorial geometry", "zh": "组合几何"},
+          {"en": "Extremal counting", "zh": "极值计数"},
+          {"en": "Induction", "zh": "归纳法"}
+        ],
+        "steps": [
+          "Call the three sides of the triangular grid $x=1$, $y=1$, and $x+y=n+1$ its long boundary lines. Each contains $n$ covered lattice points and none is sunny. The outer boundary contains $3(n-1)$ distinct lattice points.",
+          "Any line other than these three long lines meets the outer boundary in at most two points. Hence, if no long line were among the covering lines, the $n$ lines could cover at most $2n$ boundary points. For $n\\ge4$, this contradicts $2n<3(n-1)$. Therefore at least one long line occurs.",
+          "Delete such a long line and the $n$ points on it. After translating the remaining triangular array if necessary, the uncovered task is exactly the same problem with parameter $n-1$ and $n-1$ lines. Because the deleted line is not sunny, the number of sunny lines is unchanged. Repeating reduces every configuration to the six-point case $n=3$.",
+          "For $n=3$, if a long line is used, the three remaining points are covered by two lines. One of those two must cover two points and is parallel to a side of the triangular grid; the other may or may not be sunny. Thus the sunny count is $0$ or $1$.",
+          "If no long line is used when $n=3$, each of the three lines must cover exactly two of the six points. The incidence pattern is then forced: the three lines join opposite pairs in the triangular six-point array, and all three have directions different from the three boundary directions. Thus the count is $3$.",
+          "Conversely, each of the three $n=3$ patterns can be extended to every larger $n$ by repeatedly adjoining a new long boundary line. Therefore all and only $0,1,3$ occur."
+        ],
+        "stepsZh": [
+          "把三角形格点阵的三条边界直线 $x=1$、$y=1$、$x+y=n+1$ 称为长边界线。每条都含 $n$ 个待覆盖格点，且都不是阳光直线。外边界一共有 $3(n-1)$ 个不同格点。",
+          "除这三条长边界线外，任一直线与外边界至多相交于两个格点。因此，若覆盖直线中没有长边界线，$n$ 条直线至多覆盖 $2n$ 个边界格点。对 $n\\ge4$，这与 $2n<3(n-1)$ 矛盾，所以至少使用了一条长边界线。",
+          "删去这条长边界线及其上的 $n$ 个点；必要时平移剩余格点阵，余下问题恰为参数 $n-1$、使用 $n-1$ 条直线的同一问题。被删直线不是阳光直线，所以阳光直线数不变。反复操作即可把任意构型约化到 $n=3$ 的六点情形。",
+          "当 $n=3$ 且使用了一条长边界线时，剩余三点由两条直线覆盖。其中一条必须经过两个点，因而平行于三角格点阵的一条边；另一条可以是阳光直线，也可以不是。因此阳光直线数为 $0$ 或 $1$。",
+          "当 $n=3$ 且没有使用长边界线时，三条直线都必须恰好各覆盖两个点。此时关联结构被唯一确定：三条直线连接六点阵中的三组相对点，其方向均不同于三种边界方向。因此三条全是阳光直线。",
+          "反过来，$n=3$ 的这三类构型都可通过逐次加入新的长边界线扩展到任意更大的 $n$。所以可能值恰为 $0,1,3$。"
+        ],
+        "credit": "Official IMO 2025 problem statement; Evan Chen, IMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2025-q2": {
+    "summary": "Circles $\\Omega$ and $\\Gamma$, with centres $M$ and $N$ and with the radius of $\\Omega$ smaller, meet at $A,B$. Line $MN$ meets $\\Omega$ at $C$ and $\\Gamma$ at $D$, in the order $C,M,N,D$. Let $P$ be the circumcentre of $\\triangle ACD$. Line $AP$ meets $\\Omega$ again at $E$ and $\\Gamma$ again at $F$. If $H$ is the orthocentre of $\\triangle PMN$, prove that the line through $H$ parallel to $AP$ is tangent to the circumcircle of $\\triangle BEF$.",
+    "summaryZh": "圆 $\\Omega,\\Gamma$ 的圆心分别为 $M,N$，且 $\\Omega$ 的半径较小；两圆交于 $A,B$。直线 $MN$ 分别再与 $\\Omega,\\Gamma$ 交于 $C,D$，且点的顺序为 $C,M,N,D$。设 $P$ 为 $\\triangle ACD$ 的外心；直线 $AP$ 再与 $\\Omega$ 交于 $E$，再与 $\\Gamma$ 交于 $F$。若 $H$ 是 $\\triangle PMN$ 的垂心，证明：过 $H$ 且平行于 $AP$ 的直线与 $\\triangle BEF$ 的外接圆相切。",
+    "answer": "The required line is tangent at the arc midpoint $T$ of $EF$ on the circumcircle of $BEF$.",
+    "answerZh": "所求直线在 $\\triangle BEF$ 外接圆上弧 $EF$ 的中点 $T$ 处相切。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2025/2025_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Construct the tangency point and identify an incenter",
+        "titleZh": "构造切点并识别内心",
+        "topics": [
+          {"en": "Circle geometry", "zh": "圆几何"},
+          {"en": "Homothety", "zh": "位似"},
+          {"en": "Orthocentres and incentres", "zh": "垂心与内心"},
+          {"en": "Tangent-chord theorem", "zh": "切线弦定理"}
+        ],
+        "steps": [
+          "Put $\\alpha=\\angle DCA=\\angle BCD$ and $\\beta=\\angle ADC=\\angle CDB$. Cyclic-angle relations in $\\Omega$ and $\\Gamma$ give $\\angle PAD=\\angle CAB=90^\\circ-\\alpha$ and $\\angle CAP=\\angle BAD=90^\\circ-\\beta$. They also give $CE\\parallel AD$ and $DF\\parallel AC$.",
+          "Let $A'=CE\\cap DF$. Then $ACA'D$ is a parallelogram and $BA'\\parallel CD$. Let $T$ be the circumcentre of $\\triangle A'EF$. The angles of this triangle are $$\\angle FEA'=90^\\circ-\\alpha,\\quad \\angle A'FE=90^\\circ-\\beta,\\quad \\angle EA'F=\\alpha+\\beta.$$ Hence $\\angle EA'T=\\beta=\\angle CA'B$, so $B,A',T$ are collinear.",
+          "Moreover, $$\\angle ETF=2(\\alpha+\\beta)=\\angle EBF.$$ Thus $B,E,T,F$ are concyclic. Since $TE=TF$, point $T$ is the midpoint of arc $EF$ of the circumcircle of $BEF$.",
+          "The homothety centred at $F$ that sends $\\triangle FEA'$ to $\\triangle FAD$ sends their circumcentres $T$ and $N$ to one another; hence $F,T,N$ are collinear. Similarly $E,T,M$ are collinear.",
+          "Because $H$ is the orthocentre of $\\triangle PMN$, $MH\\perp PN$ and $NH\\perp PM$. The lines $PN$ and $PM$ are the perpendicular bisectors of $AD$ and $AC$, respectively, so $$MH\\parallel AD,\\qquad NH\\parallel AC.$$ These directions show that $MH$ and $NH$ bisect $\\angle NMT$ and $\\angle MNT$. Therefore $H$ is the incenter of $\\triangle TMN$ and $$\\angle NTH=\\angle HTM=90^\\circ-(\\alpha+\\beta).$$",
+          "Finally, $\\angle NFA=90^\\circ-\\angle ADF=90^\\circ-(\\alpha+\\beta)=\\angle NTH$, so $HT\\parallel AP$. The preceding angle computation for the arc midpoint $T$, together with $TE=TF$, gives the tangent-chord equality $\\angle(HT,TE)=\\angle TFE$. Hence $HT$ is tangent to $(BEF)$ at $T$. Since $HT$ is the line through $H$ parallel to $AP$, the claim follows."
+        ],
+        "stepsZh": [
+          "记 $\\alpha=\\angle DCA=\\angle BCD$、$\\beta=\\angle ADC=\\angle CDB$。在圆 $\\Omega,\\Gamma$ 中利用圆周角关系可得 $\\angle PAD=\\angle CAB=90^\\circ-\\alpha$、$\\angle CAP=\\angle BAD=90^\\circ-\\beta$，并可推出 $CE\\parallel AD$、$DF\\parallel AC$。",
+          "令 $A'=CE\\cap DF$，则 $ACA'D$ 是平行四边形，且 $BA'\\parallel CD$。设 $T$ 为 $\\triangle A'EF$ 的外心。该三角形的三个角为 $$\\angle FEA'=90^\\circ-\\alpha,\\quad \\angle A'FE=90^\\circ-\\beta,\\quad \\angle EA'F=\\alpha+\\beta.$$ 因而 $\\angle EA'T=\\beta=\\angle CA'B$，所以 $B,A',T$ 共线。",
+          "又有 $$\\angle ETF=2(\\alpha+\\beta)=\\angle EBF,$$ 故 $B,E,T,F$ 共圆。由于 $TE=TF$，点 $T$ 是 $\\triangle BEF$ 外接圆上弧 $EF$ 的中点。",
+          "以 $F$ 为中心、把 $\\triangle FEA'$ 映到 $\\triangle FAD$ 的位似会把两三角形的外心 $T,N$ 相互对应，因此 $F,T,N$ 共线。同理可得 $E,T,M$ 共线。",
+          "因 $H$ 是 $\\triangle PMN$ 的垂心，$MH\\perp PN$、$NH\\perp PM$。而 $PN,PM$ 分别是 $AD,AC$ 的垂直平分线，所以 $$MH\\parallel AD,\\qquad NH\\parallel AC.$$ 由这些方向关系可知，$MH,NH$ 分别平分 $\\angle NMT,\\angle MNT$。故 $H$ 是 $\\triangle TMN$ 的内心，且 $$\\angle NTH=\\angle HTM=90^\\circ-(\\alpha+\\beta)$$。",
+          "最后，$\\angle NFA=90^\\circ-\\angle ADF=90^\\circ-(\\alpha+\\beta)=\\angle NTH$，从而 $HT\\parallel AP$。结合前面对弧中点 $T$ 的角度计算以及 $TE=TF$，得到切线弦关系 $\\angle(HT,TE)=\\angle TFE$。所以 $HT$ 在 $T$ 点与圆 $(BEF)$ 相切。又 $HT$ 正是过 $H$ 且平行于 $AP$ 的直线，命题得证。"
+        ],
+        "credit": "Official IMO 2025 problem statement; Evan Chen, IMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2025-q3": {
+    "summary": "A function $f:\\mathbb N\\to\\mathbb N$ is bonza if $$f(a)\\mid b^a-f(b)^{f(a)}$$ for all positive integers $a,b$. Determine the smallest real constant $c$ such that $f(n)\\le cn$ for every bonza function and every positive integer $n$.",
+    "summaryZh": "若函数 $f:\\mathbb N\\to\\mathbb N$ 对任意正整数 $a,b$ 都满足 $$f(a)\\mid b^a-f(b)^{f(a)},$$ 则称 $f$ 为 bonza 函数。求最小实常数 $c$，使任意 bonza 函数及任意正整数 $n$ 都满足 $f(n)\\le cn$。",
+    "answer": "$\\boxed{c=4}$.",
+    "answerZh": "$\\boxed{c=4}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2025/2025_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Force powers of two and use LTE",
+        "titleZh": "迫使函数值为二的幂并使用 LTE",
+        "topics": [
+          {"en": "Divisibility", "zh": "整除"},
+          {"en": "Prime powers", "zh": "素数幂"},
+          {"en": "Fermat's little theorem", "zh": "费马小定理"},
+          {"en": "Lifting the exponent", "zh": "指数提升引理"}
+        ],
+        "steps": [
+          "Write $P(a,b)$ for the defining divisibility. From $P(n,n)$, $$f(n)\\mid n^n.\\tag{1}$$ If $f$ is the identity then the desired bound is automatic, so suppose it is not.",
+          "If a prime $q$ satisfies $f(q)>1$, then (1) makes $f(q)$ a positive power of $q$. From $P(q,n)$ and Fermat's little theorem, $q\\mid n-f(n)$ for every $n$. Because $f$ is not the identity, only finitely many primes $q$ can have $f(q)>1$.",
+          "Let $p$ be any odd prime. Choose a sufficiently large prime $q$ with $f(q)=1$ and $q\\not\\equiv1\\pmod p$; Dirichlet's theorem supplies such a prime. Then $P(p,q)$ gives $f(p)\\mid q^p-1$. Since $f(p)$ is a power of $p$ by (1), while $q^p-1\\equiv q-1\\not\\equiv0\\pmod p$, we get $f(p)=1$.",
+          "Every $f(n)$ is therefore a power of $2$. Indeed, if an odd prime $p$ divided $f(n)$, then $P(n,p)$ and $f(p)=1$ would give $p\\mid p^n-1$, impossible.",
+          "Use $P(n,5)$ and $f(5)=1$: $$f(n)\\mid5^n-1.$$ By LTE, $v_2(5^n-1)=v_2(n)+2$. Hence $$f(n)\\le2^{v_2(n)+2}\\le4n,$$ proving $c\\le4$.",
+          "Sharpness is supplied by $$f(n)=\\begin{cases}1,&n\\text{ odd},\\\\16,&n=4,\\\\2,&n\\text{ even and }n\\ne4.\\end{cases}$$ If $a$ is odd the divisibility is trivial. If $a$ is even and $a\\ne4$, both terms have the same parity. If $a=4$, then for odd $b$ we have $b^4\\equiv1\\pmod{16}$ and for even $b$ both terms are divisible by $16$. Thus this $f$ is bonza and $f(4)/4=4$, so $c\\ge4$."
+        ],
+        "stepsZh": [
+          "把题设整除关系记为 $P(a,b)$。由 $P(n,n)$ 得 $$f(n)\\mid n^n.\\tag{1}$$ 若 $f$ 是恒等函数，所需界显然成立；以下设 $f$ 不是恒等函数。",
+          "若素数 $q$ 满足 $f(q)>1$，则由 (1)，$f(q)$ 是 $q$ 的正整数次幂。再由 $P(q,n)$ 与费马小定理，对每个 $n$ 都有 $q\\mid n-f(n)$。因为 $f$ 不是恒等函数，所以仅有有限多个素数 $q$ 能满足 $f(q)>1$。",
+          "任取奇素数 $p$。选取充分大的素数 $q$，使 $f(q)=1$ 且 $q\\not\\equiv1\\pmod p$；狄利克雷定理保证这样的素数存在。由 $P(p,q)$，$f(p)\\mid q^p-1$。由 (1)，$f(p)$ 是 $p$ 的幂；但 $q^p-1\\equiv q-1\\not\\equiv0\\pmod p$，故只能有 $f(p)=1$。",
+          "所以每个 $f(n)$ 都是 $2$ 的幂。否则若奇素数 $p\\mid f(n)$，则由 $P(n,p)$ 与 $f(p)=1$ 得 $p\\mid p^n-1$，矛盾。",
+          "在 $P(n,5)$ 中利用 $f(5)=1$，得到 $$f(n)\\mid5^n-1$$。 由指数提升引理，$v_2(5^n-1)=v_2(n)+2$。因此 $$f(n)\\le2^{v_2(n)+2}\\le4n,$$ 从而 $c\\le4$。",
+          "下列函数说明界可达到：$$f(n)=\\begin{cases}1,&n\\text{ 为奇数},\\\\16,&n=4,\\\\2,&n\\text{ 为偶数且 }n\\ne4\\end{cases}$$。 当 $a$ 为奇数时整除显然；当 $a$ 为非 $4$ 的偶数时，两项奇偶性相同；当 $a=4$ 时，若 $b$ 为奇数则 $b^4\\equiv1\\pmod{16}$，若 $b$ 为偶数则两项都被 $16$ 整除。因此该函数确为 bonza，且 $f(4)/4=4$，故 $c\\ge4$。"
+        ],
+        "credit": "Official IMO 2025 problem statement; Evan Chen, IMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2025-q4": {
+    "summary": "A positive integer has at least three proper divisors. Its three largest proper divisors are added to obtain the next term of a sequence. Determine all possible first terms of an infinite sequence of positive integers generated by this rule, when every term has at least three proper divisors.",
+    "summaryZh": "一个正整数至少有三个真因数。把它最大的三个真因数相加，得到数列的下一项。若数列无限延续且每一项都至少有三个真因数，求所有可能的首项。",
+    "answer": "$\\boxed{a_1=12^e\\cdot6\\ell}$, where $e\\ge0$, $\\ell\\ge1$, and $\\gcd(\\ell,10)=1$.",
+    "answerZh": "$\\boxed{a_1=12^e\\cdot6\\ell}$，其中 $e\\ge0$、$\\ell\\ge1$ 且 $\\gcd(\\ell,10)=1$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2025/2025_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Classify the divisor transition",
+        "titleZh": "分类研究真因数转移",
+        "topics": [
+          {"en": "Divisors", "zh": "因数"},
+          {"en": "Infinite descent", "zh": "无限递降"},
+          {"en": "Valuations", "zh": "赋值"}
+        ],
+        "steps": [
+          "Let $\\psi(x)$ be the sum of the three largest proper divisors of $x$. First, if $2\\mid\\psi(x)$ then $2\\mid x$, since for odd $x$ all three divisors are odd. A slightly stronger fact is: if $6\\mid\\psi(x)$, then $6\\mid x$. To prove the contrapositive, take even $x$ with $3\\nmid x$. If $4\\mid x$, writing $d$ for the third-largest proper divisor gives $\\psi(x)=3x/4+d\\equiv d\\not\\equiv0\\pmod3$. If $4\\nmid x$, let $p>3$ be the least odd prime divisor of $x$. The third-smallest nontrivial divisor is either $2p$ or an odd prime $q$: in the first case $\\psi(x)=x/2+x/p+x/(2p)\\equiv x/2\\not\\equiv0\\pmod3$; in the second, $x/2$ is odd while $x/p,x/q$ are even, so $\\psi(x)$ is odd.",
+          "Every term of an infinite legal sequence is divisible by $6$. Otherwise, if a term is odd, all later terms stay odd and $$\\psi(x)\\le x\\left(\\frac13+\\frac15+\\frac17\\right)<x.$$ If it is even but not divisible by $3$, the previous divisibility observation keeps all later terms outside multiples of $3$, while $$\\psi(x)\\le x\\left(\\frac12+\\frac14+\\frac15\\right)<x.$$ Either case creates an impossible infinite strictly decreasing sequence of positive integers.",
+          "Now suppose $6\\mid x$. Reading the three smallest nontrivial divisors gives $$\\psi(x)=\\begin{cases}\\dfrac{13x}{12},&4\\mid x,\\\\[2mm]\\dfrac{31x}{30},&4\\nmid x,\\ 5\\mid x,\\\\[2mm]x,&4\\nmid x,\\ 5\\nmid x.\\end{cases}$$ The middle case makes $\\psi(x)$ odd, contradicting the fact that every later term must be divisible by $6$.",
+          "Thus every non-fixed transition is multiplication by $13/12$. This cannot continue forever because the $2$-adic valuation drops by $2$ each time. Eventually the sequence reaches a fixed point $6\\ell$ with $4\\nmid6\\ell$, $5\\nmid6\\ell$, equivalently $\\gcd(\\ell,10)=1$.",
+          "If there are $e$ non-fixed transitions before that point, reversing them shows that the first term is $12^e\\cdot6\\ell$. Conversely, start with any such number. While $e>0$, the transition $13x/12$ replaces one factor $12$ by $13$; after $e$ steps the sequence reaches $13^e6\\ell$, which is fixed because its cofactor is still coprime to $10$. Hence every displayed first term works."
+        ],
+        "stepsZh": [
+          "设 $\\psi(x)$ 为 $x$ 的三个最大真因数之和。先注意：若 $2\\mid\\psi(x)$，则 $2\\mid x$，因为奇数的三个因数之和仍为奇数。更强地，若 $6\\mid\\psi(x)$，则 $6\\mid x$。用逆否命题证明：设 $x$ 为不被 $3$ 整除的偶数。若 $4\\mid x$，记第三大真因数为 $d$，则 $\\psi(x)=3x/4+d\\equiv d\\not\\equiv0\\pmod3$。若 $4\\nmid x$，令 $p>3$ 为 $x$ 的最小奇素因数；第三小的非平凡因数或为 $2p$，或为奇素数 $q$。前一种情形有 $\\psi(x)=x/2+x/p+x/(2p)\\equiv x/2\\not\\equiv0\\pmod3$；后一种情形中 $x/2$ 为奇数，而 $x/p,x/q$ 为偶数，所以 $\\psi(x)$ 为奇数。",
+          "无限合法数列的每一项都必须被 $6$ 整除。否则，若某项为奇数，后续各项仍为奇数，且 $$\\psi(x)\\le x\\left(\\frac13+\\frac15+\\frac17\\right)<x$$。 若某项为偶数但不被 $3$ 整除，上述整除性质保证后续项仍不是 $3$ 的倍数，同时 $$\\psi(x)\\le x\\left(\\frac12+\\frac14+\\frac15\\right)<x$$。 两种情形都会产生不可能的正整数无限严格递减链。",
+          "现设 $6\\mid x$。由三个最小非平凡因数可得 $$\\psi(x)=\\begin{cases}\\dfrac{13x}{12},&4\\mid x,\\\\[2mm]\\dfrac{31x}{30},&4\\nmid x,\\ 5\\mid x,\\\\[2mm]x,&4\\nmid x,\\ 5\\nmid x\\end{cases}$$。 中间一种会使 $\\psi(x)$ 为奇数，与后续每项均被 $6$ 整除矛盾。",
+          "所以每次非固定转移都等于乘以 $13/12$。这种转移不可能无限进行，因为每次都使 $2$-进赋值减少 $2$。数列最终到达不动点 $6\\ell$，其中 $4\\nmid6\\ell$、$5\\nmid6\\ell$，等价于 $\\gcd(\\ell,10)=1$。",
+          "若到达不动点前共有 $e$ 次非固定转移，反向还原可知首项为 $12^e\\cdot6\\ell$。反之，从任意这样的数开始，在 $e>0$ 时，转移 $13x/12$ 每次把一个因子 $12$ 换成 $13$；经过 $e$ 步到达 $13^e6\\ell$，其余因子仍与 $10$ 互素，故此后固定。因此所列首项全部可行。"
+        ],
+        "credit": "Official IMO 2025 problem statement; Evan Chen, IMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2025-q5": {
+    "summary": "Alice and Bazza play a game depending on $\\lambda>0$. On odd turn $n$, Alice chooses $x_n\\ge0$ subject to $$x_1+\\cdots+x_n\\le\\lambda n.$$ On even turn $n$, Bazza chooses $x_n\\ge0$ subject to $$x_1^2+\\cdots+x_n^2\\le n.$$ A player unable to move loses. Determine the values of $\\lambda$ for which Alice or Bazza has a winning strategy.",
+    "summaryZh": "Alice 与 Bazza 玩一个依赖参数 $\\lambda>0$ 的游戏。在奇数回合 $n$，Alice 选择 $x_n\\ge0$，并须满足 $$x_1+\\cdots+x_n\\le\\lambda n.$$ 在偶数回合 $n$，Bazza 选择 $x_n\\ge0$，并须满足 $$x_1^2+\\cdots+x_n^2\\le n.$$ 无法合法落子者输。求 Alice 或 Bazza 各自有必胜策略时的 $\\lambda$ 取值。",
+    "answer": "Alice wins for $\\lambda>1/\\sqrt2$; Bazza wins for $\\lambda<1/\\sqrt2$; at $\\lambda=1/\\sqrt2$, neither player has a winning strategy and each can force infinite play.",
+    "answerZh": "当 $\\lambda>1/\\sqrt2$ 时 Alice 必胜；当 $\\lambda<1/\\sqrt2$ 时 Bazza 必胜；当 $\\lambda=1/\\sqrt2$ 时双方都无必胜策略，且各自都能保证游戏无限进行。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2025/2025_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Dual strategies at the Cauchy threshold",
+        "titleZh": "柯西临界值两侧的对偶策略",
+        "topics": [
+          {"en": "Game strategy", "zh": "博弈策略"},
+          {"en": "Cauchy-Schwarz inequality", "zh": "柯西—施瓦茨不等式"},
+          {"en": "Sharp thresholds", "zh": "临界值"}
+        ],
+        "steps": [
+          "For $\\lambda\\ge1/\\sqrt2$, Alice writes $0$ on every odd turn. After Bazza has made $k$ moves, his latest square-sum condition and Cauchy-Schwarz give $$x_2+x_4+\\cdots+x_{2k}\\le\\sqrt{k(x_2^2+\\cdots+x_{2k}^2)}\\le\\sqrt2\\,k.$$ Therefore Alice's next zero satisfies her linear-sum condition because $\\sqrt2k\\le\\lambda(2k+1)$.",
+          "If $\\lambda>1/\\sqrt2$, choose $k$ so large that $$\\lambda(2k+1)-\\sqrt2k>\\sqrt{2k+2}.$$ On Alice's $(2k+1)$st move she may write a number larger than $\\sqrt{2k+2}$ while satisfying her linear-sum condition. On the next turn the square sum already exceeds $2k+2$, even if Bazza writes $0$, so Bazza has no legal move. Thus Alice wins above the threshold.",
+          "For $\\lambda\\le1/\\sqrt2$, Bazza pairs Alice's number $t=x_{2i+1}$ with $$x_{2i+2}=\\sqrt{2-t^2}.$$ We show this is always defined and legal. Each completed pair has square sum $2$, and for $0\\le t\\le\\sqrt2$, $$t+\\sqrt{2-t^2}\\ge\\sqrt2.$$",
+          "Before Alice's $(2k+1)$st move, the first $k$ pairs therefore have ordinary sum at least $k\\sqrt2$. Alice's linear constraint gives $$x_{2k+1}\\le\\lambda(2k+1)-k\\sqrt2\\le\\frac1{\\sqrt2}<\\sqrt2.$$ Thus Bazza's response is real and makes the total square sum exactly $2k+2$, so it is a legal even move.",
+          "If $\\lambda<1/\\sqrt2$, the upper bound $\\lambda(2k+1)-k\\sqrt2$ eventually becomes negative, so Alice eventually has no legal move and Bazza wins. At equality, Alice's zero strategy prevents her loss forever, while Bazza's complementary-square strategy prevents his loss forever. Hence neither player can force a win at the critical value."
+        ],
+        "stepsZh": [
+          "当 $\\lambda\\ge1/\\sqrt2$ 时，Alice 在每个奇数回合写 $0$。Bazza 已走 $k$ 次后，由他最近一次落子的平方和限制与柯西不等式，$$x_2+x_4+\\cdots+x_{2k}\\le\\sqrt{k(x_2^2+\\cdots+x_{2k}^2)}\\le\\sqrt2\\,k$$。 因 $\\sqrt2k\\le\\lambda(2k+1)$，Alice 下一次写 $0$ 满足她的一次和限制。",
+          "若 $\\lambda>1/\\sqrt2$，取充分大的 $k$，使 $$\\lambda(2k+1)-\\sqrt2k>\\sqrt{2k+2}$$。 在第 $2k+1$ 步，Alice 可写入一个大于 $\\sqrt{2k+2}$ 的数，同时不破坏一次和限制。此时即使 Bazza 下一步写 $0$，平方和也已超过第 $2k+2$ 步允许值，所以 Bazza 输。因此临界值以上 Alice 必胜。",
+          "当 $\\lambda\\le1/\\sqrt2$ 时，Bazza 对 Alice 写下的 $t=x_{2i+1}$ 回应 $$x_{2i+2}=\\sqrt{2-t^2}$$。 下面证明该数始终有定义且落子合法。每个完成的数对平方和恰为 $2$；并且对 $0\\le t\\le\\sqrt2$，$$t+\\sqrt{2-t^2}\\ge\\sqrt2$$。",
+          "在 Alice 第 $2k+1$ 步之前，前 $k$ 对数的一次和至少为 $k\\sqrt2$。由 Alice 的一次和限制，$$x_{2k+1}\\le\\lambda(2k+1)-k\\sqrt2\\le\\frac1{\\sqrt2}<\\sqrt2$$。 因而 Bazza 的回应为实数，并使总平方和恰好达到 $2k+2$，所以这是合法的偶数回合落子。",
+          "若 $\\lambda<1/\\sqrt2$，上界 $\\lambda(2k+1)-k\\sqrt2$ 最终变为负数，所以 Alice 终将无法落子，Bazza 必胜。临界值处，Alice 的全零策略保证自己永不输，Bazza 的平方互补策略也保证自己永不输。因此在临界值处双方都不能强迫获胜。"
+        ],
+        "credit": "Official IMO 2025 problem statement; Evan Chen, IMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2025-q6": {
+    "summary": "On a $2025\\times2025$ grid of unit squares, place nonoverlapping rectangular tiles whose sides lie on grid lines. Determine the minimum number of tiles required so that every row and every column contains exactly one uncovered unit square.",
+    "summaryZh": "在一个 $2025\\times2025$ 的单位方格中放置互不重叠的长方形瓷砖，且每条边都位于网格线上。若要求每一行和每一列都恰有一个未覆盖的单位方格，求所需瓷砖的最少数量。",
+    "answer": "$\\boxed{2112}$.",
+    "answerZh": "$\\boxed{2112}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2025/2025_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Boundary bridges for the lower bound and a modular tiling",
+        "titleZh": "用边界桥证明下界并作模格铺砌",
+        "topics": [
+          {"en": "Extremal combinatorics", "zh": "极值组合"},
+          {"en": "Rectangular tilings", "zh": "矩形铺砌"},
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"},
+          {"en": "Modular constructions", "zh": "模构造"}
+        ],
+        "steps": [
+          "Call the $n$ uncovered cells holes and temporarily regard them as $1\\times1$ rectangles, so a configuration with $t$ tiles becomes a partition into $t+n$ rectangles. Let $s$ be the number of maximal straight internal boundary segments and $x$ the number of interior four-way junctions. Counting segment endpoints and then rectangle corners gives $$t+n=1+s+x.\\tag{1}$$",
+          "The holes form a permutation: the hole in row $r$ lies in a unique column $p(r)$. Between every two consecutive rows draw the horizontal bridge joining the appropriate sides of their holes, and define vertical bridges analogously between consecutive columns. Retain a bridge only when it lies entirely on partition boundaries. If a bridge is not retained, its grid line contributes at least one extra maximal boundary segment. Thus at most $s-2(n-1)$ bridges are initially omitted.",
+          "Whenever a retained horizontal and vertical bridge cross, their crossing is a four-way junction. Delete one of the two bridges at every such crossing. At most $x$ more bridges are deleted. By (1), the total number omitted is at most $$s-2(n-1)+x=t-n+1.\\tag{2}$$",
+          "The retained horizontal bridges split the rows into $h$ consecutive blocks; the retained vertical bridges split the columns into $v$ blocks. The omitted count is $(h-1)+(v-1)$, so (2) gives $h+v\\le t-n+3$. A row block and a column block contain at most one common hole: joining their holes by the retained bridges gives two non-self-crossing monotone paths, and two common holes would force a retained horizontal bridge to cross a retained vertical one. Hence $n\\le hv$.",
+          "Therefore $$t-n+3\\ge h+v\\ge2\\sqrt{hv}\\ge2\\sqrt n.$$ For $n=2025=45^2$, $$t\\ge2025+2\\cdot45-3=2112.\\tag{3}$$",
+          "We now attain the bound. Put $m=45$, $n=m^2$, and $N=m^2+1=2026$. On the infinite grid, for every integer pair $(a,b)$ with $b\\equiv ma\\pmod N$, take the $m\\times m$ square consisting of rows $a+1,\\ldots,a+m$ and columns $b,\\ldots,b+m-1$. A cell $(r,c)$ in that square has $r=a+u$, $c=b+w$ with $1\\le u\\le m$, $0\\le w<m$, so $$mr-c\\equiv mu-w\\pmod N.$$ The $m^2$ values $mu-w$ are exactly $1,2,\\ldots,m^2$; consequently these squares cover each cell with $c\\not\\equiv mr\\pmod N$ exactly once and leave precisely the cells with $c\\equiv mr\\pmod N$ uncovered.",
+          "Intersect the squares with the $n\\times n$ board. The intersections are disjoint rectangular tiles. Since multiplication by $m$ permutes the nonzero residues modulo $N$, the uncovered cells $c\\equiv mr\\pmod N$ give exactly one hole in every row and column.",
+          "Finally count the nonempty intersections. The square $(a,b)$ meets the board exactly for $1-m\\le a\\le n-1$ and $2-m\\le b\\le n$. Among pairs satisfying $b\\equiv ma\\pmod N$, there are $n-1$ with $a,b\\ge1$, $m-1$ with $a<0$, and $m-1$ with $b\\le0$. Thus the construction uses $$(n-1)+2(m-1)=n+2m-3=2112$$ tiles, matching (3)."
+        ],
+        "stepsZh": [
+          "把 $n$ 个未覆盖单位格称为洞，并暂时把每个洞视为一块 $1\\times1$ 矩形。这样，使用 $t$ 块瓷砖的构型就成为含 $t+n$ 个矩形的分割。设 $s$ 为所有极大内部直边界段的数目，$x$ 为内部四路交点数。先数线段端点，再数各矩形的角，可得 $$t+n=1+s+x.\\tag{1}$$",
+          "这些洞构成一个排列：第 $r$ 行的洞位于唯一一列 $p(r)$。在每对相邻行之间，画一条水平桥，连接两洞在公共行边界上的相应边；相邻列之间类似画竖直桥。仅保留完全位于矩形分割边界上的桥。若某桥未被保留，其所在网格线至少额外贡献一条极大边界段，因此初始至多漏掉 $s-2(n-1)$ 条桥。",
+          "每当一条保留的水平桥与竖直桥相交，交点必是四路交点；在每个这样的交点删除其中一条桥，至多再删 $x$ 条。由 (1)，总共漏掉的桥数至多为 $$s-2(n-1)+x=t-n+1.\\tag{2}$$",
+          "保留的水平桥把行分成 $h$ 个连续块，保留的竖直桥把列分成 $v$ 个连续块。漏桥数为 $(h-1)+(v-1)$，所以由 (2) 得 $h+v\\le t-n+3$。任一行块与列块至多含一个共同洞：沿保留桥连接各自洞会形成两条无自交单调路径；若有两个共同洞，就会迫使一条保留水平桥与一条保留竖直桥相交。故 $n\\le hv$。",
+          "于是 $$t-n+3\\ge h+v\\ge2\\sqrt{hv}\\ge2\\sqrt n$$。 对 $n=2025=45^2$，有 $$t\\ge2025+2\\cdot45-3=2112.\\tag{3}$$",
+          "下面构造达到下界的铺法。令 $m=45$、$n=m^2$、$N=m^2+1=2026$。在无限网格上，对每个满足 $b\\equiv ma\\pmod N$ 的整数对 $(a,b)$，取由第 $a+1,\\ldots,a+m$ 行和第 $b,\\ldots,b+m-1$ 列组成的 $m\\times m$ 方块。若格子 $(r,c)$ 位于该方块中，则 $r=a+u$、$c=b+w$，其中 $1\\le u\\le m$、$0\\le w<m$，所以 $$mr-c\\equiv mu-w\\pmod N$$。 当 $(u,w)$ 遍历这些范围时，$mu-w$ 恰好把 $1,2,\\ldots,m^2$ 各取一次。因此这些方块把所有 $c\\not\\equiv mr\\pmod N$ 的格子恰覆盖一次，而恰好留下 $c\\equiv mr\\pmod N$ 的格子。",
+          "把这些方块与原 $n\\times n$ 棋盘取交；所得非空交集均为互不重叠的长方形瓷砖。由于乘以 $m$ 会置换模 $N$ 的非零剩余类，满足 $c\\equiv mr\\pmod N$ 的洞在每行、每列中都恰有一个。",
+          "最后计数非空交集。方块 $(a,b)$ 与棋盘相交当且仅当 $1-m\\le a\\le n-1$ 且 $2-m\\le b\\le n$。在满足 $b\\equiv ma\\pmod N$ 的整数对中，$a,b\\ge1$ 的有 $n-1$ 个，$a<0$ 的有 $m-1$ 个，$b\\le0$ 的另有 $m-1$ 个。因此总瓷砖数为 $$(n-1)+2(m-1)=n+2m-3=2112,$$ 与下界 (3) 相等。"
+        ],
+        "credit": "Official IMO 2025 problem statement; Evan Chen, IMO 2025 Solution Notes; the modular construction is independently checked and rewritten for this site."
+      }
+    ]
+  }
+}
