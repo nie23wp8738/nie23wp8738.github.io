@@ -1,0 +1,204 @@
+{
+  "imo-2003-q1": {
+    "summary": "Let $S=\\{1,2,\\ldots,10^6\\}$ and let $A\\subset S$ have $101$ elements. Prove that one can choose $100$ distinct shifts $x_1,\\ldots,x_{100}\\in S$ such that the translates $A+x_i=\\{a+x_i:a\\in A\\}$ are pairwise disjoint.",
+    "summaryZh": "设 $S=\\{1,2,\\ldots,10^6\\}$，且 $A\\subset S$ 含有 $101$ 个元素。证明：可以选出 $100$ 个互不相同的平移量 $x_1,\\ldots,x_{100}\\in S$，使平移集合 $A+x_i=\\{a+x_i:a\\in A\\}$ 两两不交。",
+    "answer": "Such $100$ shifts always exist. A greedy construction succeeds because, after $99$ choices, at most $99(101\\cdot100+1)=999999$ of the $10^6$ candidates are forbidden.",
+    "answerZh": "这样的 $100$ 个平移量总能选出。贪心选取到第 $100$ 个时，至多有 $99(101\\cdot100+1)=999999$ 个候选值被禁用，少于 $10^6$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2003/2003_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Greedy selection through the difference set",
+        "titleZh": "利用差集进行贪心选取",
+        "credit": "Original exposition by DR.WANG; checked against the official IMO paper and Evan Chen's IMO 2003 solution notes",
+        "topics": [
+          { "en": "Extremal combinatorics", "zh": "极值组合" },
+          { "en": "Difference sets", "zh": "差集" },
+          { "en": "Greedy algorithms", "zh": "贪心算法" }
+        ],
+        "steps": [
+          "Form the difference set $D=\\{a-b:a,b\\in A\\}$. It contains $0$ and at most $101\\cdot100$ nonzero ordered differences, so $|D|\\le10101$.",
+          "Two translates $A+x$ and $A+y$ intersect exactly when $a+x=b+y$ for some $a,b\\in A$, equivalently when $x-y\\in D$.",
+          "Suppose $r<100$ shifts $x_1,\\ldots,x_r$ have already been chosen with disjoint translates. A new value $x$ is forbidden by $x_i$ only if $x\\in x_i+D$, so the $r$ earlier shifts forbid at most $r|D|$ elements of $S$.",
+          "Even in the last step, $r=99$ and $r|D|\\le99\\cdot10101=999999<10^6=|S|$. Hence at least one allowed $x\\in S$ remains. Since $0\\in D$, this $x$ is also distinct from all previous shifts.",
+          "Choose such an $x$ at each step. The construction reaches $100$ shifts, and the intersection criterion proves that all corresponding translates are pairwise disjoint."
+        ],
+        "stepsZh": [
+          "构造差集 $D=\\{a-b:a,b\\in A\\}$。它包含 $0$，非零有序差至多有 $101\\cdot100$ 个，所以 $|D|\\le10101$。",
+          "平移集合 $A+x$ 与 $A+y$ 相交，当且仅当存在 $a,b\\in A$ 使 $a+x=b+y$，也就是 $x-y\\in D$。",
+          "假设已选出 $r<100$ 个平移量 $x_1,\\ldots,x_r$，且对应集合两两不交。对固定的 $x_i$，新值 $x$ 只有在 $x\\in x_i+D$ 时才被禁用，因此全部旧平移量至多禁用 $r|D|$ 个候选值。",
+          "最后一步也只有 $r=99$，此时 $r|D|\\le99\\cdot10101=999999<10^6=|S|$，所以 $S$ 中至少还剩一个可选值。又因 $0\\in D$，该值自动不同于先前各值。",
+          "逐步选取这样的 $x$，即可得到 $100$ 个平移量；由相交判据，所得 $100$ 个平移集合两两不交。"
+        ]
+      }
+    ]
+  },
+  "imo-2003-q2": {
+    "summary": "Determine all pairs $(m,n)$ of positive integers for which $$\\frac{m^2}{2mn^2-n^3+1}$$ is a positive integer.",
+    "summaryZh": "求所有正整数对 $(m,n)$，使 $$\\frac{m^2}{2mn^2-n^3+1}$$ 为正整数。",
+    "answer": "For every positive integer $t$, the solutions are $$(m,n)=(2t,1),\\qquad(t,2t),\\qquad(8t^4-t,2t).$$",
+    "answerZh": "对任意正整数 $t$，全部解为 $$(m,n)=(2t,1),\\qquad(t,2t),\\qquad(8t^4-t,2t)$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2003/2003_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Vieta jumping with the positivity constraint",
+        "titleZh": "结合正性条件的韦达跳跃",
+        "credit": "Original exposition by DR.WANG; checked against the official IMO paper and Evan Chen's IMO 2003 solution notes",
+        "topics": [
+          { "en": "Diophantine equations", "zh": "丢番图方程" },
+          { "en": "Vieta jumping", "zh": "韦达跳跃" },
+          { "en": "Divisibility", "zh": "整除性" }
+        ],
+        "steps": [
+          "Write the quotient as a positive integer $k$. If $n=1$, then the denominator is $2m$, so $m/2\\in\\mathbb Z_{>0}$ and $(m,n)=(2t,1)$.",
+          "Now let $n>1$. Positivity of $n^2(2m-n)+1$ forces $2m\\ge n$. If $2m=n$, the denominator is $1$, giving $(m,n)=(t,2t)$.",
+          "Assume $2m>n$. Since $k\\ge1$, $$m^2\\ge n^2(2m-n)+1>n^2,$$ so $m>n$. The equation $$m^2-2kn^2m+k(n^3-1)=0$$ has the second positive integral root $$m'=2kn^2-m=\\frac{k(n^3-1)}m$$.",
+          "If neither $2m=n$ nor $2m'=n$, the same argument gives $m,m'>n$. Taking $m\\ge m'$, Vieta's formula gives $m\\ge kn^2$; equality would force $m=m'$ and an impossible equation, so $m>kn^2$. Hence $$mm'>kn^2\\cdot n=kn^3,$$ contradicting $mm'=k(n^3-1)$. Thus one root must equal $n/2$.",
+          "Put $n=2t$ and take $m'=t$. From $$m+m'=2kn^2,\\qquad mm'=k(n^3-1)$$ eliminate $k$ to obtain $m=8t^4-t$ and then $k=t^2$.",
+          "Direct substitution verifies all three displayed families: their quotients are respectively $t$, $t^2$, and $t^2$. Therefore the list is complete."
+        ],
+        "stepsZh": [
+          "把所给商记为正整数 $k$。若 $n=1$，分母为 $2m$，故 $m/2\\in\\mathbb Z_{>0}$，得到 $(m,n)=(2t,1)$。",
+          "以下设 $n>1$。分母 $n^2(2m-n)+1$ 为正，迫使 $2m\\ge n$。若 $2m=n$，分母等于 $1$，得到 $(m,n)=(t,2t)$。",
+          "设 $2m>n$。因为 $k\\ge1$，有 $$m^2\\ge n^2(2m-n)+1>n^2,$$ 所以 $m>n$。方程 $$m^2-2kn^2m+k(n^3-1)=0$$ 的另一个根为 $$m'=2kn^2-m=\\frac{k(n^3-1)}m,$$ 它也是正整数。",
+          "若 $2m\\ne n$ 且 $2m'\\ne n$，同样可得 $m,m'>n$。不妨设 $m\\ge m'$；由韦达定理 $m\\ge kn^2$，等号会推出 $m=m'$ 并产生不可能的方程，故 $m>kn^2$。于是 $$mm'>kn^2\\cdot n=kn^3,$$ 与 $mm'=k(n^3-1)$ 矛盾。因此两个根中必有一个等于 $n/2$。",
+          "令 $n=2t$ 且 $m'=t$。由 $$m+m'=2kn^2,\\qquad mm'=k(n^3-1)$$ 消去 $k$，得到 $m=8t^4-t$，并有 $k=t^2$。",
+          "把三个参数族直接代回，其商分别为 $t,t^2,t^2$，均为正整数。因此上述列表完整。"
+        ]
+      }
+    ]
+  },
+  "imo-2003-q3": {
+    "summary": "In a convex hexagon $ABCDEF$, for each pair of opposite sides the distance between their midpoints equals $\\sqrt3/2$ times the sum of those two side lengths. Prove that the hexagon is equiangular.",
+    "summaryZh": "在凸六边形 $ABCDEF$ 中，每一对对边的中点距离都等于这两条边长度之和的 $\\sqrt3/2$ 倍。证明该六边形等角。",
+    "answer": "All six interior angles are $120^\\circ$.",
+    "answerZh": "六个内角全部等于 $120^\\circ$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2003/2003_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Force equality in three vector triangle inequalities",
+        "titleZh": "由三个向量三角不等式的等号情形锁定方向",
+        "credit": "Original exposition by DR.WANG; checked against the official IMO paper and Evan Chen's IMO 2003 solution notes",
+        "topics": [
+          { "en": "Vector geometry", "zh": "向量几何" },
+          { "en": "Equality cases", "zh": "等号条件" },
+          { "en": "Convex polygons", "zh": "凸多边形" }
+        ],
+        "steps": [
+          "Let the consecutive side vectors be $\\mathbf a,\\mathbf b,\\mathbf c,\\mathbf d,\\mathbf e,\\mathbf f$, so their sum is $0$. Define $$\\mathbf x=\\mathbf a-\\mathbf d,\\qquad \\mathbf y=\\mathbf c-\\mathbf f,\\qquad \\mathbf z=\\mathbf e-\\mathbf b$$.",
+          "Twice the vector joining the midpoints of $AB$ and $DE$ is $\\mathbf y-\\mathbf z$. The given condition and the triangle inequality therefore give $$|\\mathbf y-\\mathbf z|=\\sqrt3(|\\mathbf a|+|\\mathbf d|)\\ge\\sqrt3|\\mathbf x|.$$ Cyclically, $$|\\mathbf z-\\mathbf x|\\ge\\sqrt3|\\mathbf y|,\\qquad |\\mathbf x-\\mathbf y|\\ge\\sqrt3|\\mathbf z|$$.",
+          "Square and add. The identity $$|\\mathbf y-\\mathbf z|^2+|\\mathbf z-\\mathbf x|^2+|\\mathbf x-\\mathbf y|^2=3(|\\mathbf x|^2+|\\mathbf y|^2+|\\mathbf z|^2)-|\\mathbf x+\\mathbf y+\\mathbf z|^2$$ shows that $-|\\mathbf x+\\mathbf y+\\mathbf z|^2\\ge0$. Thus $\\mathbf x+\\mathbf y+\\mathbf z=0$, and every preceding inequality is an equality.",
+          "Equality in $|\\mathbf a-\\mathbf d|\\le|\\mathbf a|+|\\mathbf d|$ means that $\\mathbf a$ and $\\mathbf d$ point in opposite directions. Likewise, each pair of opposite sides is parallel with opposite orientation.",
+          "Using $\\mathbf x+\\mathbf y+\\mathbf z=0$ in the three equalities gives $$|\\mathbf y|^2+|\\mathbf z|^2=2|\\mathbf x|^2$$ and its cyclic companions. Hence $|\\mathbf x|=|\\mathbf y|=|\\mathbf z|$, and three equal nonzero vectors summing to $0$ are separated by $120^\\circ$.",
+          "The vectors $\\mathbf x,\\mathbf y,\\mathbf z$ point respectively along sides $AB,CD,EF$. Convexity fixes their cyclic order; the intervening opposite-side directions then make the six side directions differ successively by $60^\\circ$. Every exterior angle is $60^\\circ$, so every interior angle is $120^\\circ$."
+        ],
+        "stepsZh": [
+          "记六条连续边的向量为 $\\mathbf a,\\mathbf b,\\mathbf c,\\mathbf d,\\mathbf e,\\mathbf f$，它们的和为 $0$。定义 $$\\mathbf x=\\mathbf a-\\mathbf d,\\qquad \\mathbf y=\\mathbf c-\\mathbf f,\\qquad \\mathbf z=\\mathbf e-\\mathbf b$$。",
+          "$AB,DE$ 两边中点连线向量的两倍为 $\\mathbf y-\\mathbf z$。由题设和三角不等式，$$|\\mathbf y-\\mathbf z|=\\sqrt3(|\\mathbf a|+|\\mathbf d|)\\ge\\sqrt3|\\mathbf x|$$。轮换字母还得到 $$|\\mathbf z-\\mathbf x|\\ge\\sqrt3|\\mathbf y|,\\qquad |\\mathbf x-\\mathbf y|\\ge\\sqrt3|\\mathbf z|$$。",
+          "三式平方后相加。利用恒等式 $$|\\mathbf y-\\mathbf z|^2+|\\mathbf z-\\mathbf x|^2+|\\mathbf x-\\mathbf y|^2=3(|\\mathbf x|^2+|\\mathbf y|^2+|\\mathbf z|^2)-|\\mathbf x+\\mathbf y+\\mathbf z|^2,$$ 得 $-|\\mathbf x+\\mathbf y+\\mathbf z|^2\\ge0$。故 $\\mathbf x+\\mathbf y+\\mathbf z=0$，且此前每个不等式都取等号。",
+          "$|\\mathbf a-\\mathbf d|\\le|\\mathbf a|+|\\mathbf d|$ 取等号，说明 $\\mathbf a,\\mathbf d$ 方向相反。同理，三对对边都平行且取向相反。",
+          "把 $\\mathbf x+\\mathbf y+\\mathbf z=0$ 代入三组等式，可得 $$|\\mathbf y|^2+|\\mathbf z|^2=2|\\mathbf x|^2$$ 及其轮换式，所以 $|\\mathbf x|=|\\mathbf y|=|\\mathbf z|$。三个等长非零向量之和为 $0$，故其方向两两相差 $120^\\circ$。",
+          "$\\mathbf x,\\mathbf y,\\mathbf z$ 分别沿 $AB,CD,EF$ 的方向；凸性确定这些方向的循环次序，再结合对边反向平行，可知六条边的方向依次相差 $60^\\circ$。所以每个外角为 $60^\\circ$，每个内角均为 $120^\\circ$。"
+        ]
+      }
+    ]
+  },
+  "imo-2003-q4": {
+    "summary": "Let $ABCD$ be cyclic. The perpendicular feet from $D$ to the lines $AB,BC,CA$ are $P,Q,R$, respectively. Prove that the internal angle bisectors of $\\angle ABC$ and $\\angle CDA$ meet at the same point on $AC$ if and only if $RP=RQ$.",
+    "summaryZh": "设 $ABCD$ 为圆内接四边形。从 $D$ 向直线 $AB,BC,CA$ 作垂线，垂足依次为 $P,Q,R$。证明：$\\angle ABC$ 与 $\\angle CDA$ 的内角平分线在 $AC$ 上交于同一点，当且仅当 $RP=RQ$。",
+    "answer": "Both conditions are equivalent to $$\\frac{AB}{BC}=\\frac{AD}{DC}.$$",
+    "answerZh": "两个条件都等价于 $$\\frac{AB}{BC}=\\frac{AD}{DC}$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2003/2003_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reduce both statements to the same side ratio",
+        "titleZh": "把两个条件化为同一个边长比",
+        "credit": "Original exposition by DR.WANG; checked against the official IMO paper and published olympiad solution archives",
+        "topics": [
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" },
+          { "en": "Angle-bisector theorem", "zh": "角平分线定理" },
+          { "en": "Extended sine rule", "zh": "扩展正弦定理" }
+        ],
+        "steps": [
+          "Because $DP\\perp AB$ and $DR\\perp AC$, the points $A,P,D,R$ lie on the circle with diameter $AD$. The chord $PR$ subtends at $A$ the angle between $AB$ and $AC$, so $$PR=AD\\sin\\angle BAC$$.",
+          "Similarly, $C,Q,D,R$ lie on the circle with diameter $CD$, and $$QR=CD\\sin\\angle BCA.$$ These formulas remain valid if a foot lies on an extension, because supplementary angles have the same sine.",
+          "The sine rule in $\\triangle ABC$ gives $$\\frac{\\sin\\angle BAC}{\\sin\\angle BCA}=\\frac{BC}{AB}.$$ Hence $$PR=QR\\iff AD\\sin A=CD\\sin C\\iff\\frac{AD}{CD}=\\frac{AB}{BC}.\\tag{1}$$",
+          "Let the internal bisector at $B$ meet $AC$ at $X$, and the internal bisector at $D$ meet $AC$ at $Y$. By the angle-bisector theorem, $$\\frac{AX}{XC}=\\frac{AB}{BC},\\qquad\\frac{AY}{YC}=\\frac{AD}{DC}$$.",
+          "A point of segment $AC$ is uniquely determined by its positive ratio to the endpoints. Therefore $X=Y$ exactly when the two displayed ratios agree, which by (1) is exactly when $PR=QR$."
+        ],
+        "stepsZh": [
+          "由于 $DP\\perp AB$ 且 $DR\\perp AC$，四点 $A,P,D,R$ 位于以 $AD$ 为直径的圆上。弦 $PR$ 在 $A$ 点所对的角就是直线 $AB,AC$ 的夹角，因此 $$PR=AD\\sin\\angle BAC$$。",
+          "同理，$C,Q,D,R$ 位于以 $CD$ 为直径的圆上，且 $$QR=CD\\sin\\angle BCA$$。即使垂足落在边的延长线上，补角的正弦相同，所以公式仍成立。",
+          "在 $\\triangle ABC$ 中用正弦定理，$$\\frac{\\sin\\angle BAC}{\\sin\\angle BCA}=\\frac{BC}{AB}$$。因此 $$PR=QR\\iff AD\\sin A=CD\\sin C\\iff\\frac{AD}{CD}=\\frac{AB}{BC}.\\tag{1}$$",
+          "设 $B$ 点内角平分线交 $AC$ 于 $X$，$D$ 点内角平分线交 $AC$ 于 $Y$。由角平分线定理，$$\\frac{AX}{XC}=\\frac{AB}{BC},\\qquad\\frac{AY}{YC}=\\frac{AD}{DC}$$。",
+          "线段 $AC$ 上的点由它分割两端所得的正比唯一确定。因此 $X=Y$ 当且仅当上述两个比相等；由式 (1)，这又恰好等价于 $PR=QR$。"
+        ]
+      }
+    ]
+  },
+  "imo-2003-q5": {
+    "summary": "Let $n>2$ and $x_1\\le x_2\\le\\cdots\\le x_n$ be real. Prove $$\\left(\\sum_{i=1}^n\\sum_{j=1}^n|x_i-x_j|\\right)^2\\le\\frac{2(n^2-1)}3\\sum_{i=1}^n\\sum_{j=1}^n(x_i-x_j)^2,$$ and determine the equality case.",
+    "summaryZh": "设 $n>2$，实数 $x_1\\le x_2\\le\\cdots\\le x_n$。证明 $$\\left(\\sum_{i=1}^n\\sum_{j=1}^n|x_i-x_j|\\right)^2\\le\\frac{2(n^2-1)}3\\sum_{i=1}^n\\sum_{j=1}^n(x_i-x_j)^2,$$ 并确定等号情形。",
+    "answer": "The inequality always holds. Equality occurs exactly when $x_1,\\ldots,x_n$ is an arithmetic progression, including the constant progression.",
+    "answerZh": "不等式恒成立；等号当且仅当 $x_1,\\ldots,x_n$ 构成等差数列，其中包括公差为零的常数列。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2003/2003_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Centre the data and apply one sharp Cauchy inequality",
+        "titleZh": "中心化后应用一次取等精确的柯西不等式",
+        "credit": "Original exposition by DR.WANG; checked against the official IMO paper and independent solution references",
+        "topics": [
+          { "en": "Cauchy-Schwarz inequality", "zh": "柯西—施瓦茨不等式" },
+          { "en": "Ordered sums", "zh": "有序和式" },
+          { "en": "Equality cases", "zh": "等号条件" }
+        ],
+        "steps": [
+          "Set $\\bar x=(x_1+\\cdots+x_n)/n$ and $y_i=x_i-\\bar x$. Since the sequence is ordered, $$L:=\\sum_{i,j}|x_i-x_j|=2\\sum_{i<j}(x_j-x_i)=2\\sum_{i=1}^n(2i-n-1)y_i$$.",
+          "The quadratic sum also centres cleanly: $$Q:=\\sum_{i,j}(x_i-x_j)^2=2n\\sum_{i=1}^ny_i^2$$.",
+          "Let $c_i=2i-n-1$. A direct sum gives $$\\sum_{i=1}^n c_i^2=\\frac{n(n^2-1)}3.$$ Cauchy-Schwarz now yields $$L^2=4\\left(\\sum_i c_i y_i\\right)^2\\le4\\frac{n(n^2-1)}3\\sum_i y_i^2=\\frac{2(n^2-1)}3Q$$.",
+          "Equality in Cauchy-Schwarz holds exactly when $y_i=\\lambda c_i$ for every $i$. Hence $$x_i=\\bar x+\\lambda(2i-n-1),$$ an arithmetic progression. The assumed ordering forces $\\lambda\\ge0$.",
+          "Conversely every arithmetic progression has this form, so equality holds. This includes $\\lambda=0$, when all $x_i$ are equal and both sides vanish."
+        ],
+        "stepsZh": [
+          "令 $\\bar x=(x_1+\\cdots+x_n)/n$、$y_i=x_i-\\bar x$。利用数列已有序，$$L:=\\sum_{i,j}|x_i-x_j|=2\\sum_{i<j}(x_j-x_i)=2\\sum_{i=1}^n(2i-n-1)y_i$$。",
+          "平方差之和也可中心化：$$Q:=\\sum_{i,j}(x_i-x_j)^2=2n\\sum_{i=1}^ny_i^2$$。",
+          "记 $c_i=2i-n-1$。直接求和得 $$\\sum_{i=1}^n c_i^2=\\frac{n(n^2-1)}3$$。由柯西—施瓦茨不等式，$$L^2=4\\left(\\sum_i c_i y_i\\right)^2\\le4\\frac{n(n^2-1)}3\\sum_i y_i^2=\\frac{2(n^2-1)}3Q$$。",
+          "柯西不等式取等当且仅当对所有 $i$ 都有 $y_i=\\lambda c_i$，即 $$x_i=\\bar x+\\lambda(2i-n-1)$$，这正是等差数列；原有序条件还给出 $\\lambda\\ge0$。",
+          "反过来，每个等差数列都具有上述形式，因此必取等。$\\lambda=0$ 时为常数列，两边都等于零，也包含在内。"
+        ]
+      }
+    ]
+  },
+  "imo-2003-q6": {
+    "summary": "For every prime $p$, prove that there is a prime $q$ such that $q\\nmid n^p-p$ for every positive integer $n$.",
+    "summaryZh": "对每个素数 $p$，证明存在素数 $q$，使对任意正整数 $n$ 都有 $q\\nmid n^p-p$。",
+    "answer": "A suitable $q$ is a prime divisor of $\\Phi_p(p)=1+p+\\cdots+p^{p-1}$ that is not congruent to $1$ modulo $p^2$; at least one such divisor exists.",
+    "answerZh": "可取 $\\Phi_p(p)=1+p+\\cdots+p^{p-1}$ 的一个不满足 $q\\equiv1\\pmod{p^2}$ 的素因子 $q$；这样的素因子必定存在。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2003/2003_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Choose a cyclotomic prime factor with the right order",
+        "titleZh": "选取具有合适阶的分圆多项式素因子",
+        "credit": "Original exposition by DR.WANG; checked against the official IMO paper and Evan Chen's IMO 2003 solution notes",
+        "topics": [
+          { "en": "Multiplicative order", "zh": "乘法阶" },
+          { "en": "Cyclotomic polynomials", "zh": "分圆多项式" },
+          { "en": "Fermat's little theorem", "zh": "费马小定理" }
+        ],
+        "steps": [
+          "Let $$N=\\Phi_p(p)=1+p+p^2+\\cdots+p^{p-1}.$$ Since $N\\equiv1+p\\pmod{p^2}$, not every prime divisor of $N$ can be $1$ modulo $p^2$; otherwise their product with multiplicities would give $N\\equiv1\\pmod{p^2}$. Choose a prime divisor $q$ with $q\\not\\equiv1\\pmod{p^2}$.",
+          "Also $N\\equiv1\\pmod p$, so $q\\ne p$. Because $q\\mid\\Phi_p(p)$, we have $p^p\\equiv1\\pmod q$. The order of $p$ modulo $q$ divides the prime $p$. It cannot be $1$, for then $p\\equiv1\\pmod q$ would imply $q\\mid\\Phi_p(1)=p$, contradicting $q\\ne p$. Thus $\\operatorname{ord}_q(p)=p$.",
+          "Consequently $p\\mid q-1$; write $q-1=pk$. The choice $q\\not\\equiv1\\pmod{p^2}$ says $p\\nmid k$.",
+          "Suppose for contradiction that $n^p\\equiv p\\pmod q$ for some positive integer $n$. Then $q\\nmid n$, and raising to the $k$th power gives $$1\\equiv n^{pk}=n^{q-1}\\equiv p^k\\pmod q$$ by Fermat's little theorem.",
+          "But $\\operatorname{ord}_q(p)=p$, so $p^k\\equiv1\\pmod q$ would force $p\\mid k$, a contradiction. Hence this $q$ divides none of the integers $n^p-p$."
+        ],
+        "stepsZh": [
+          "令 $$N=\\Phi_p(p)=1+p+p^2+\\cdots+p^{p-1}$$。因为 $N\\equiv1+p\\pmod{p^2}$，$N$ 的素因子不可能全部满足 $q\\equiv1\\pmod{p^2}$；否则按重数相乘会得到 $N\\equiv1\\pmod{p^2}$。故可选素因子 $q$，使 $q\\not\\equiv1\\pmod{p^2}$。",
+          "又有 $N\\equiv1\\pmod p$，所以 $q\\ne p$。由 $q\\mid\\Phi_p(p)$ 得 $p^p\\equiv1\\pmod q$，故 $p$ 模 $q$ 的乘法阶整除素数 $p$。该阶不能为 $1$；否则 $p\\equiv1\\pmod q$ 会推出 $q\\mid\\Phi_p(1)=p$，与 $q\\ne p$ 矛盾。因此 $\\operatorname{ord}_q(p)=p$。",
+          "于是 $p\\mid q-1$，可写成 $q-1=pk$。由 $q\\not\\equiv1\\pmod{p^2}$ 又知 $p\\nmid k$。",
+          "反设某个正整数 $n$ 满足 $n^p\\equiv p\\pmod q$。此时 $q\\nmid n$；两边取 $k$ 次方，并用费马小定理，得到 $$1\\equiv n^{pk}=n^{q-1}\\equiv p^k\\pmod q$$。",
+          "但 $\\operatorname{ord}_q(p)=p$，所以 $p^k\\equiv1\\pmod q$ 必推出 $p\\mid k$，矛盾。因此该素数 $q$ 不整除任何 $n^p-p$。"
+        ]
+      }
+    ]
+  }
+}
