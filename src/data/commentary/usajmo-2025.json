@@ -1,0 +1,197 @@
+{
+  "usajmo-2025-q1": {
+    "summary": "Let $f:\\mathbb Z\\to\\mathbb Z$ be arbitrary. Prove that infinitely many integers $c$ make the map $x\\mapsto f(x)+cx$ fail to be a bijection of $\\mathbb Z$.",
+    "summaryZh": "设 $f:\\mathbb Z\\to\\mathbb Z$ 为任意函数。证明：存在无穷多个整数 $c$，使映射 $x\\mapsto f(x)+cx$ 不是 $\\mathbb Z$ 上的双射。",
+    "answer": "Infinitely many such integers $c$ must exist.",
+    "answerZh": "满足条件的整数 $c$ 必有无穷多个。",
+    "methods": [
+      {
+        "title": "Force collisions, then force skipped values",
+        "titleZh": "先制造碰撞，再制造遗漏值",
+        "topics": [
+          {"en": "Bijections", "zh": "双射"},
+          {"en": "Contradiction", "zh": "反证法"},
+          {"en": "Finite differences", "zh": "有限差分"}
+        ],
+        "steps": [
+          "Call an integer $c$ bad if $g_c(x)=f(x)+cx$ is not bijective. For every integer $r$, put $c_r=f(r)-f(r+1)$. Then $$g_{c_r}(r)=f(r)+c_rr=f(r+1)+c_r(r+1)=g_{c_r}(r+1),$$ so $c_r$ is bad because $g_{c_r}$ is not injective.",
+          "Suppose, for contradiction, that only finitely many integers are bad. Then all consecutive differences $f(r)-f(r+1)$ lie in a finite set, so there is an integer $M$ with $$|f(r+1)-f(r)|\\le M\\qquad\\text{for every }r\\in\\mathbb Z.$$",
+          "Choose an integer $C>M+1$ that is not bad; this is possible because the bad set is finite. For every $r$, $$g_C(r+1)-g_C(r)=f(r+1)-f(r)+C\\ge C-M\\ge2.$$",
+          "Thus $g_C$ is strictly increasing, and between the consecutive values $g_C(r)$ and $g_C(r+1)$ there is at least one integer not attained by $g_C$. Hence $g_C$ is not surjective, contradicting that $C$ was not bad. Therefore the bad set is infinite."
+        ],
+        "stepsZh": [
+          "若 $g_c(x)=f(x)+cx$ 不是双射，就称整数 $c$ 为坏参数。对任意整数 $r$，令 $c_r=f(r)-f(r+1)$，则 $$g_{c_r}(r)=f(r)+c_rr=f(r+1)+c_r(r+1)=g_{c_r}(r+1).$$ 因而 $g_{c_r}$ 不是单射，$c_r$ 一定是坏参数。",
+          "反设坏参数只有有限多个。于是所有相邻差 $f(r)-f(r+1)$ 都落在某个有限集合中，故存在整数 $M$，使得对所有 $r\\in\\mathbb Z$ 均有 $$|f(r+1)-f(r)|\\le M.$$",
+          "取一个不属于坏参数集合且满足 $C>M+1$ 的整数 $C$。对任意 $r$，有 $$g_C(r+1)-g_C(r)=f(r+1)-f(r)+C\\ge C-M\\ge2.$$",
+          "所以 $g_C$ 严格递增，而且相邻两个函数值之间至少漏掉一个整数，故 $g_C$ 不可能满射。这与 $C$ 不是坏参数矛盾，因此坏参数必有无穷多个。"
+        ],
+        "credit": "Evan Chen, JMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=3"
+  },
+  "usajmo-2025-q2": {
+    "summary": "Fix positive integers $k$ and $d$. Prove that, for every sufficiently large odd positive integer $n$, every digit in the base-$2n$ expansion of $n^k$ is greater than $d$.",
+    "summaryZh": "固定正整数 $k,d$。证明：当奇正整数 $n$ 充分大时，$n^k$ 的 $2n$ 进制表示中的每一位数字都大于 $d$。",
+    "answer": "It is enough to take odd $n\\ge(d+1)2^{k-1}$.",
+    "answerZh": "只要取奇数 $n\\ge(d+1)2^{k-1}$ 即可。",
+    "methods": [
+      {
+        "title": "Control every terminal block by congruences",
+        "titleZh": "用同余同时控制每个末尾数位块",
+        "topics": [
+          {"en": "Base representation", "zh": "进位制表示"},
+          {"en": "Congruences", "zh": "同余"},
+          {"en": "Chinese remainder theorem", "zh": "中国剩余定理"}
+        ],
+        "steps": [
+          "Write $B=2n$ and assume that $n$ is odd. For $1\\le\\ell\\le k$, let $R_\\ell$ be the least nonnegative residue of $n^k$ modulo $B^\\ell=2^\\ell n^\\ell$. Because $n^\\ell$ divides both $n^k$ and the modulus, $$R_\\ell=c_\\ell n^\\ell$$ for some $0\\le c_\\ell<2^\\ell$.",
+          "Dividing the congruence $R_\\ell\\equiv n^k\\pmod{2^\\ell n^\\ell}$ by $n^\\ell$ gives $$c_\\ell\\equiv n^{k-\\ell}\\pmod{2^\\ell}.$$ The right side is odd, so $c_\\ell$ is a nonzero odd integer. In particular, $c_\\ell\\ge1$.",
+          "Take odd $n\\ge(d+1)2^{k-1}$. Since $n\\ge2^{k-1}$, $$B^{k-1}=(2n)^{k-1}\\le n^k<B^k,$$ so the base-$B$ expansion of $n^k$ has exactly $k$ digits.",
+          "The $\\ell$th digit from the right is $\\lfloor R_\\ell/B^{\\ell-1}\\rfloor$. Moreover, $$R_\\ell=c_\\ell n^\\ell\\ge n^\\ell\\ge(d+1)2^{\\ell-1}n^{\\ell-1}=(d+1)B^{\\ell-1},$$ because $\\ell\\le k$. Hence that digit is at least $d+1$. This holds for every $1\\le\\ell\\le k$, proving the claim."
+        ],
+        "stepsZh": [
+          "记 $B=2n$，并设 $n$ 为奇数。对 $1\\le\\ell\\le k$，令 $R_\\ell$ 为 $n^k$ 除以 $B^\\ell=2^\\ell n^\\ell$ 的最小非负余数。由于 $n^\\ell$ 同时整除 $n^k$ 与模数，存在 $0\\le c_\\ell<2^\\ell$，使 $$R_\\ell=c_\\ell n^\\ell.$$",
+          "将同余式 $R_\\ell\\equiv n^k\\pmod{2^\\ell n^\\ell}$ 除以 $n^\\ell$，得到 $$c_\\ell\\equiv n^{k-\\ell}\\pmod{2^\\ell}.$$ 右端为奇数，所以 $c_\\ell$ 是非零奇数，特别地 $c_\\ell\\ge1$。",
+          "取奇数 $n\\ge(d+1)2^{k-1}$。因 $n\\ge2^{k-1}$，有 $$B^{k-1}=(2n)^{k-1}\\le n^k<B^k,$$ 故 $n^k$ 的 $B$ 进制表示恰有 $k$ 位。",
+          "从右数第 $\\ell$ 位数字等于 $\\lfloor R_\\ell/B^{\\ell-1}\\rfloor$。又因 $\\ell\\le k$，$$R_\\ell=c_\\ell n^\\ell\\ge n^\\ell\\ge(d+1)2^{\\ell-1}n^{\\ell-1}=(d+1)B^{\\ell-1}.$$ 所以该位至少为 $d+1$。对每个 $1\\le\\ell\\le k$ 都成立，结论得证。"
+        ],
+        "credit": "Evan Chen, JMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=4"
+  },
+  "usajmo-2025-q3": {
+    "summary": "A $2m\\times2n$ rectangle of unit squares is cut by an up-right lattice path from its lower-left corner to its upper-right corner. Determine, in terms of $m,n$, how many such paths leave two regions (either may be empty) that are both tileable by $1\\times2$ dominoes.",
+    "summaryZh": "在一个 $2m\\times2n$ 的单位方格矩形中，从左下角到右上角画一条只向上或向右的格边路径。求使路径两侧区域（允许为空）都能用 $1\\times2$ 多米诺骨牌铺满的路径数。",
+    "answer": "$\\displaystyle \\binom{m+n}{m}^{2}$.",
+    "answerZh": "$\\displaystyle \\binom{m+n}{m}^{2}$。",
+    "methods": [
+      {
+        "title": "Checkerboard balance and a parity-preserving bijection",
+        "titleZh": "黑白格平衡与保持奇偶性的双射",
+        "topics": [
+          {"en": "Domino tilings", "zh": "多米诺铺砌"},
+          {"en": "Checkerboard coloring", "zh": "棋盘染色"},
+          {"en": "Bijections", "zh": "双射"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"}
+        ],
+        "steps": [
+          "Color the rectangle like a checkerboard. For a region below an up-right path (a staircase), equality of its black and white cell counts is necessary for a domino tiling, because every domino covers one cell of each color. For staircases it is also sufficient.",
+          "To prove sufficiency, induct on the number of cells. If two adjacent boundary columns have the same height, tile those two columns horizontally and remove them. If a height jump is at least $2$, remove a two-cell-high strip from the corresponding suffix of columns, using vertical dominoes. The two reflected row operations cover the remaining cases. If none applies, the nonzero boundary is the strict staircase of heights $1,2,\\ldots,r$, whose two color counts are unequal. Thus a nonempty balanced staircase always admits one of the reductions, and induction completes a tiling.",
+          "Let $h_i$ be the number of cells below the path in column $i$, where $$0\\le h_1\\le h_2\\le\\cdots\\le h_{2n}\\le2m.$$ Color the bottom-left cell black. An odd $h_i$ contributes one extra black cell when $i$ is odd and one extra white cell when $i$ is even; an even $h_i$ contributes no imbalance. Hence the lower region is balanced exactly when the number of odd $h_i$ at odd indices equals the number at even indices. The upper region is then balanced as well because the whole rectangle is balanced.",
+          "Set $t_i=h_i+i$. This is a bijection from paths to strictly increasing sequences $$1\\le t_1<t_2<\\cdots<t_{2n}\\le2m+2n.$$ If $A$ is the number of even indices with odd $h_i$ and $B$ the number of odd indices with odd $h_i$, then the number of odd $t_i$ is $A+(n-B)$. Thus the balance condition $A=B$ is equivalent to having exactly $n$ odd and $n$ even values among the $t_i$.",
+          "The set $\\{1,2,\\ldots,2m+2n\\}$ contains $m+n$ odd and $m+n$ even integers. We may choose the $n$ odd and $n$ even members of $\\{t_1,\\ldots,t_{2n}\\}$ independently. Therefore the number of desired paths is $$\\binom{m+n}{n}\\binom{m+n}{n}=\\binom{m+n}{m}^{2}.$$"
+        ],
+        "stepsZh": [
+          "把整个矩形按棋盘方式染成黑白两色。路径下方形成阶梯形区域。若它能被多米诺骨牌铺满，则黑格数与白格数必须相等，因为每块骨牌恰覆盖一黑一白两格。对于阶梯形区域，这一条件也充分。",
+          "充分性可对格子数归纳证明：若相邻两条边界列等高，就用横放骨牌铺满并删去这两列；若某处列高跃升至少 $2$，就在相应后缀各列删去两格高的条带，并用竖放骨牌铺满。再加入关于行的两个镜像操作即可覆盖其余情况。若四种操作均不能进行，则非空边界只能是列高依次为 $1,2,\\ldots,r$ 的严格阶梯，但它的黑白格数不相等。因此任一非空平衡阶梯总能缩小，归纳即给出铺法。",
+          "设第 $i$ 列位于路径下方的格子数为 $h_i$，则 $$0\\le h_1\\le h_2\\le\\cdots\\le h_{2n}\\le2m.$$ 将左下格染黑。当 $h_i$ 为奇数时，奇数列多一个黑格，偶数列多一个白格；当 $h_i$ 为偶数时，该列黑白格数相等。所以，下方区域平衡当且仅当奇数列中奇数 $h_i$ 的个数等于偶数列中的相应个数。整个矩形本身平衡，故上方区域也同时平衡。",
+          "令 $t_i=h_i+i$，便得到从路径到严格递增序列的双射：$$1\\le t_1<t_2<\\cdots<t_{2n}\\le2m+2n.$$ 设偶数下标中奇数 $h_i$ 的个数为 $A$，奇数下标中的个数为 $B$，则奇数 $t_i$ 的个数为 $A+(n-B)$。因此平衡条件 $A=B$ 等价于 $t_i$ 中恰有 $n$ 个奇数和 $n$ 个偶数。",
+          "集合 $\\{1,2,\\ldots,2m+2n\\}$ 中分别有 $m+n$ 个奇数与偶数。独立选取 $n$ 个奇数和 $n$ 个偶数作为 $t_i$，所求路径数为 $$\\binom{m+n}{n}\\binom{m+n}{n}=\\binom{m+n}{m}^{2}.$$"
+        ],
+        "credit": "Evan Chen, JMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=5"
+  },
+  "usajmo-2025-q4": {
+    "summary": "Let $n$ be positive and let $a_0\\ge a_1\\ge\\cdots\\ge a_n\\ge0$ be integers. Prove $$\\sum_{i=0}^{n}i\\binom{a_i}{2}\\le\\frac12\\binom{a_0+a_1+\\cdots+a_n}{2}.$$",
+    "summaryZh": "设 $n$ 为正整数，且整数 $a_0\\ge a_1\\ge\\cdots\\ge a_n\\ge0$。证明 $$\\sum_{i=0}^{n}i\\binom{a_i}{2}\\le\\frac12\\binom{a_0+a_1+\\cdots+a_n}{2}.$$",
+    "answer": "The stated inequality holds for every permitted sequence.",
+    "answerZh": "对所有满足条件的序列，不等式均成立。",
+    "methods": [
+      {
+        "title": "Induct after isolating the last term",
+        "titleZh": "分离末项后归纳",
+        "topics": [
+          {"en": "Inequalities", "zh": "不等式"},
+          {"en": "Induction", "zh": "数学归纳法"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"}
+        ],
+        "steps": [
+          "We prove the result by induction on $n$. The case $n=0$ is immediate. Assume the result through $n-1$, and put $$A=a_0+a_1+\\cdots+a_{n-1},\\qquad b=a_n.$$",
+          "By the induction hypothesis, it is enough to show $$n\\binom b2\\le\\frac12\\left[\\binom{A+b}{2}-\\binom A2\\right].\\tag{1}$$ Since $a_0,\\ldots,a_{n-1}\\ge b$, we have $A\\ge nb$.",
+          "Twice the right side of (1), minus twice the left side, is $$\\binom{A+b}{2}-\\binom A2-2n\\binom b2=Ab+\\binom b2-nb(b-1).$$ Using $A\\ge nb$, this is at least $$nb^2+\\frac{b(b-1)}2-nb(b-1)=nb+\\frac{b(b-1)}2\\ge0.$$",
+          "Thus (1) holds. Adding it to the induction hypothesis yields the required inequality for $n$, completing the induction."
+        ],
+        "stepsZh": [
+          "对 $n$ 作归纳。$n=0$ 时结论显然成立。假设结论对 $n-1$ 成立，并记 $$A=a_0+a_1+\\cdots+a_{n-1},\\qquad b=a_n.$$",
+          "由归纳假设，只需证明 $$n\\binom b2\\le\\frac12\\left[\\binom{A+b}{2}-\\binom A2\\right].\\tag{1}$$ 又因为 $a_0,\\ldots,a_{n-1}\\ge b$，所以 $A\\ge nb$。",
+          "将 (1) 右端的两倍减去左端的两倍，得到 $$\\binom{A+b}{2}-\\binom A2-2n\\binom b2=Ab+\\binom b2-nb(b-1).$$ 利用 $A\\ge nb$，上式至少为 $$nb^2+\\frac{b(b-1)}2-nb(b-1)=nb+\\frac{b(b-1)}2\\ge0.$$",
+          "因此 (1) 成立。把它与归纳假设相加，就得到 $n$ 时的目标不等式，归纳完成。"
+        ],
+        "credit": "Evan Chen, JMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=8"
+  },
+  "usajmo-2025-q5": {
+    "summary": "In acute triangle $ABC$, let $H$ be the orthocenter and $F$ the foot from $C$ to $AB$. Reflect $H$ across $BC$ to $P$. If the circumcircle of $AFP$ meets line $BC$ at distinct points $X,Y$, prove $CX=CY$.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，$H$ 为垂心，$F$ 为 $C$ 到 $AB$ 的垂足。把 $H$ 关于 $BC$ 反射到 $P$。若三角形 $AFP$ 的外接圆与直线 $BC$ 交于不同两点 $X,Y$，证明 $CX=CY$。",
+    "answer": "$C$ is the midpoint of chord $XY$, so $CX=CY$.",
+    "answerZh": "$C$ 是弦 $XY$ 的中点，因此 $CX=CY$。",
+    "methods": [
+      {
+        "title": "Identify the circumcenter of $AFP$",
+        "titleZh": "确定三角形 $AFP$ 的外心",
+        "topics": [
+          {"en": "Orthocenter", "zh": "垂心"},
+          {"en": "Reflections", "zh": "轴对称"},
+          {"en": "Isosceles trapezoids", "zh": "等腰梯形"},
+          {"en": "Chord bisectors", "zh": "弦的垂直平分线"}
+        ],
+        "steps": [
+          "Let $Q$ be the antipode of $B$ on the circumcircle of $ABC$. Since $BQ$ is a diameter, $AQ\\perp AB$ and $CQ\\perp BC$. Also $CH\\perp AB$ and $AH\\perp BC$. Hence $$AQ\\parallel CH,\\qquad CQ\\parallel AH,$$ so $A,H,C,Q$ form a parallelogram in that order.",
+          "Because $P$ is the reflection of $H$ across $BC$, we have $PC=HC=AQ$. Moreover, $A,H,P$ lie on the line perpendicular to $BC$, so $AP\\parallel CQ$. Thus $APCQ$ is an isosceles trapezoid with parallel bases $AP,CQ$.",
+          "Let $M$ be the midpoint of $CQ$. The symmetry axis of the isosceles trapezoid passes through the midpoints of its bases, so $MA=MP$. Let $N$ be the midpoint of $AF$. From the parallelogram relation $A+C=H+Q$, $$2(M-N)=Q+C-A-F=2C-H-F.$$ Points $C,H,F$ are collinear, so $MN\\parallel CF\\perp AF$. Therefore $M$ lies on the perpendicular bisector of $AF$, and $MA=MF$.",
+          "We now have $MA=MF=MP$, so $M$ is the circumcenter of triangle $AFP$. Since $M,C,Q$ are collinear and $CQ\\perp BC$, the line from the circle center $M$ to the chord $XY\\subset BC$ meets that chord at $C$ perpendicularly. A perpendicular from a circle center bisects a chord; hence $CX=CY$."
+        ],
+        "stepsZh": [
+          "设 $Q$ 为点 $B$ 在三角形 $ABC$ 外接圆上的对径点。因为 $BQ$ 是直径，所以 $AQ\\perp AB$、$CQ\\perp BC$；又有 $CH\\perp AB$、$AH\\perp BC$。因此 $$AQ\\parallel CH,\\qquad CQ\\parallel AH,$$ 从而 $A,H,C,Q$ 依次构成平行四边形。",
+          "由于 $P$ 是 $H$ 关于 $BC$ 的对称点，$PC=HC=AQ$。同时 $A,H,P$ 都在垂直于 $BC$ 的直线上，所以 $AP\\parallel CQ$。故 $APCQ$ 是以 $AP,CQ$ 为底的等腰梯形。",
+          "设 $M$ 为 $CQ$ 的中点。等腰梯形的对称轴经过两底中点，故 $MA=MP$。再设 $N$ 为 $AF$ 的中点。由平行四边形关系 $A+C=H+Q$，$$2(M-N)=Q+C-A-F=2C-H-F.$$ 点 $C,H,F$ 共线，因此 $MN\\parallel CF\\perp AF$。所以 $M$ 位于 $AF$ 的垂直平分线上，进而 $MA=MF$。",
+          "于是 $MA=MF=MP$，故 $M$ 是三角形 $AFP$ 的外心。又因 $M,C,Q$ 共线且 $CQ\\perp BC$，从圆心 $M$ 到弦 $XY\\subset BC$ 的垂线交弦于 $C$。圆心到弦的垂线平分弦，所以 $CX=CY$。"
+        ],
+        "credit": "Evan Chen, JMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=9"
+  },
+  "usajmo-2025-q6": {
+    "summary": "A set $S$ of positive integers contains $1,2,\\ldots,2025$. It is closed under multiplying coprime members, and whenever $s\\in S$ with $s+1$ composite, every positive divisor of $s+1$ also lies in $S$. Prove that $S$ contains every positive integer.",
+    "summaryZh": "正整数集合 $S$ 包含 $1,2,\\ldots,2025$。若 $a,b\\in S$ 且 $\\gcd(a,b)=1$，则 $ab\\in S$；若 $s\\in S$ 且 $s+1$ 为合数，则 $s+1$ 的每个正因数也属于 $S$。证明 $S$ 包含所有正整数。",
+    "answer": "$S=\\mathbb Z_{>0}$.",
+    "answerZh": "$S=\\mathbb Z_{>0}$。",
+    "methods": [
+      {
+        "title": "Strong induction with controlled prime powers",
+        "titleZh": "控制素数幂因子的强归纳法",
+        "topics": [
+          {"en": "Strong induction", "zh": "强归纳法"},
+          {"en": "Prime powers", "zh": "素数幂"},
+          {"en": "Coprime factorization", "zh": "互素分解"},
+          {"en": "Fermat and Mersenne forms", "zh": "费马型与梅森型"}
+        ],
+        "steps": [
+          "Use strong induction. Assume that every positive integer below $N$ lies in $S$, where $N>2025$. If $N$ is composite, then $N-1\\in S$ and the third condition, applied to $s=N-1$, puts every divisor of $N$—in particular $N$ itself—into $S$. It remains to treat $N=p$, an odd prime.",
+          "Call an integer $p$-good if every prime-power component in its prime factorization is smaller than $p$. Every $p$-good integer lies in $S$: its prime-power components are in $S$ by induction and are pairwise coprime, so the second condition multiplies them together.",
+          "First suppose neither $p-1$ nor $p+1$ is a power of $2$. Set $s=p^2-1=(p-1)(p+1)$. Every odd prime-power component of $s$ divides exactly one of $p-1,p+1$ and is smaller than $p$. One of $p-1,p+1$ has $2$-adic valuation $1$; the other has an odd factor at least $3$, so the full power of $2$ dividing $s$ is also smaller than $p$. Thus $s$ is $p$-good and belongs to $S$. Since $s+1=p^2$ is composite, the third condition gives $p\\in S$.",
+          "Next suppose $p+1=2^q$. Primality of $p=2^q-1$ forces $q$ to be an odd prime, and $p>2025$ gives $q\\ge11$. Put $$u=2^{q+1}-1=(2^{(q+1)/2}-1)(2^{(q+1)/2}+1).$$ The two displayed factors are coprime and both smaller than $p$, so $u\\in S$. Hence the third condition gives $2^{q+1}=u+1\\in S$. Now the prime-power components of $p^2-1$ consist of this $2^{q+1}$ and odd prime powers smaller than $p$; they are pairwise coprime, so $p^2-1\\in S$. Applying the third condition again yields $p\\in S$.",
+          "Finally suppose $p-1$ is a power of $2$. Primality forces $p=2^{2^e}+1$; because $p>2025$, we have $e\\ge4$. Let $s=2p-1=2^{2^e+1}+1$. It is divisible by $3$. It cannot be a power $3^r$: modulo $8$ forces $r$ even, and then $3^r-1=(3^{r/2}-1)(3^{r/2}+1)$ is a power of $2$. The only two powers of $2$ differing by $2$ are $2$ and $4$, which would give $r=2$ and $s=9$, impossible here.",
+          "Therefore $s$ is not a prime power. Since $s<2p$, each prime-power component of $s$ is strictly smaller than $p$; otherwise it would have to equal all of $s$. Thus $s$ is $p$-good and lies in $S$. Because $s+1=2p$ is composite, the third condition places its divisor $p$ in $S$. All cases are complete, so strong induction proves that $S$ contains every positive integer."
+        ],
+        "stepsZh": [
+          "使用强归纳法。设 $N>2025$，并假设所有小于 $N$ 的正整数都属于 $S$。若 $N$ 为合数，则 $N-1\\in S$，对 $s=N-1$ 使用第三条条件，可知 $N$ 的所有正因数——特别是 $N$ 本身——都属于 $S$。因此只需处理 $N=p$ 为奇素数的情形。",
+          "若一个整数的素因数分解中每个素数幂因子都小于 $p$，就称它为 $p$-良好数。每个 $p$-良好数都属于 $S$：各素数幂因子由归纳假设属于 $S$，而且两两互素，反复使用第二条即可把它们相乘。",
+          "先设 $p-1,p+1$ 都不是 $2$ 的幂。令 $s=p^2-1=(p-1)(p+1)$。$s$ 的每个奇素数幂因子只整除 $p-1,p+1$ 之一，并且小于 $p$。两数之一的 $2$-进赋值恰为 $1$；另一个还含至少为 $3$ 的奇因子，因此整除 $s$ 的最大 $2$ 的幂也小于 $p$。所以 $s$ 是 $p$-良好数，$s\\in S$。由于 $s+1=p^2$ 为合数，第三条给出 $p\\in S$。",
+          "再设 $p+1=2^q$。$p=2^q-1$ 为素数迫使 $q$ 为奇素数，而 $p>2025$ 给出 $q\\ge11$。令 $$u=2^{q+1}-1=(2^{(q+1)/2}-1)(2^{(q+1)/2}+1).$$ 右侧两因子互素且都小于 $p$，故 $u\\in S$，进而第三条给出 $2^{q+1}=u+1\\in S$。现在 $p^2-1$ 的素数幂因子包括已知属于 $S$ 的 $2^{q+1}$，以及所有小于 $p$ 的奇素数幂；它们两两互素，所以 $p^2-1\\in S$。再次使用第三条得到 $p\\in S$。",
+          "最后设 $p-1$ 为 $2$ 的幂。由 $p$ 为素数可知 $p=2^{2^e}+1$；因 $p>2025$，有 $e\\ge4$。令 $s=2p-1=2^{2^e+1}+1$，则 $3\\mid s$。它不可能是 $3^r$：模 $8$ 可知 $r$ 必为偶数，此时 $3^r-1=(3^{r/2}-1)(3^{r/2}+1)$ 是 $2$ 的幂。相差 $2$ 的两个 $2$ 的幂只能是 $2,4$，这只会得到 $r=2,s=9$，与当前情形矛盾。",
+          "所以 $s$ 不是素数幂。又因 $s<2p$，$s$ 的每个素数幂因子都严格小于 $p$；否则该因子只能等于整个 $s$。因此 $s$ 为 $p$-良好数并属于 $S$。由于 $s+1=2p$ 为合数，第三条把它的因数 $p$ 放入 $S$。所有情形均已完成，强归纳说明 $S$ 包含全部正整数。"
+        ],
+        "credit": "Evan Chen, JMO 2025 Solution Notes; rewritten and expanded with an elementary final case for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=10"
+  }
+}
