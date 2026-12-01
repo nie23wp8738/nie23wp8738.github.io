@@ -1,0 +1,539 @@
+{
+  "aime-2013i-q1": {
+    "summary": "The AIME Triathlon consists of a $\\tfrac12$-mile swim, a $30$-mile bicycle ride, and an $8$-mile run. Tom moves at constant rates, runs five times as fast as he swims, bicycles twice as fast as he runs, and finishes in $4\\tfrac14$ hours. How many minutes does he bicycle?",
+    "summaryZh": "AIME 铁人三项包括 $\\tfrac12$ 英里游泳、$30$ 英里骑行和 $8$ 英里跑步。Tom 在各项目中匀速运动；跑步速度是游泳的 $5$ 倍，骑行速度又是跑步的 $2$ 倍，总用时为 $4\\tfrac14$ 小时。求骑行用时（分钟）。",
+    "answer": "150",
+    "answerZh": "150",
+    "methods": [
+      {
+        "title": "Use one base speed",
+        "titleZh": "统一用游泳速度表示",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Let the swimming speed be $s$ mph. Then the running and cycling speeds are $5s$ and $10s$.",
+          "The total time equation is $\\frac{0.5}{s}+\\frac{30}{10s}+\\frac{8}{5s}=\\frac{5.1}{s}=4.25$, so $s=1.2$.",
+          "The cycling speed is $12$ mph, hence the cycling time is $30/12=2.5$ hours, or $150$ minutes."
+        ],
+        "stepsZh": [
+          "设游泳速度为 $s$ 英里/小时，则跑步、骑行速度分别为 $5s,10s$。",
+          "总时间满足 $\\frac{0.5}{s}+\\frac{30}{10s}+\\frac{8}{5s}=\\frac{5.1}{s}=4.25$，解得 $s=1.2$。",
+          "骑行速度为 $12$ 英里/小时，因此骑行用时 $30/12=2.5$ 小时，即 $150$ 分钟。"
+        ],
+        "topics": [
+          {
+            "en": "Distance, rate, and time",
+            "zh": "路程、速度与时间"
+          },
+          {
+            "en": "Proportions",
+            "zh": "比例"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/1"
+  },
+  "aime-2013i-q2": {
+    "summary": "How many five-digit positive integers $n$ are divisible by $5$, have equal first and last digits, and have digit sum divisible by $5$?",
+    "summaryZh": "有多少个五位正整数 $n$ 同时满足：$n$ 能被 $5$ 整除；首位与末位数字相同；各位数字和能被 $5$ 整除？",
+    "answer": "200",
+    "answerZh": "200",
+    "methods": [
+      {
+        "title": "Count the middle digits modulo 5",
+        "titleZh": "按模 $5$ 统计中间数字",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Divisibility by $5$ makes the last digit $0$ or $5$. Since the first digit is equal and cannot be $0$, both outer digits are $5$.",
+          "The outer digits contribute $10$, so the three middle digits must sum to $0$ modulo $5$. Choose the first two middle digits freely: $10^2$ choices.",
+          "For each choice, the last middle digit must lie in one prescribed residue class modulo $5$; among $0,\\ldots,9$ there are exactly two such digits. The count is $100\\cdot2=200$."
+        ],
+        "stepsZh": [
+          "$n$ 能被 $5$ 整除，所以末位是 $0$ 或 $5$。首位与末位相同且首位不能为 $0$，故首尾均为 $5$。",
+          "首尾数字和为 $10$，因此中间三位之和须模 $5$ 为 $0$。先任取前两个中间数字，共 $10^2$ 种。",
+          "最后一个中间数字须落在指定的模 $5$ 剩余类；$0,\\ldots,9$ 中每个剩余类恰有两个数字。因此总数为 $100\\cdot2=200$。"
+        ],
+        "topics": [
+          {
+            "en": "Digits",
+            "zh": "数位"
+          },
+          {
+            "en": "Modular counting",
+            "zh": "模计数"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/2"
+  },
+  "aime-2013i-q3": {
+    "summary": "In square $ABCD$, points $E$ on $AB$ and $F$ on $BC$ determine, through lines parallel to the sides, two smaller squares and two nonsquare rectangles. The two smaller squares have total area $\\tfrac9{10}$ of the area of $ABCD$. Find $\\frac{AE}{EB}+\\frac{EB}{AE}$.",
+    "summaryZh": "在正方形 $ABCD$ 中，点 $E$ 在 $AB$ 上、点 $F$ 在 $BC$ 上；过两点作与正方形边平行的直线，把大正方形分成两个小正方形和两个非正方形矩形。两个小正方形的面积和为大正方形面积的 $\\tfrac9{10}$。求 $\\frac{AE}{EB}+\\frac{EB}{AE}$。",
+    "answer": "018",
+    "answerZh": "018",
+    "methods": [
+      {
+        "title": "Translate the area ratio into an identity",
+        "titleZh": "把面积比化为恒等式",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Set $AE=x$ and $EB=y$. The two small squares have sides $x,y$, while $ABCD$ has side $x+y$.",
+          "Thus $x^2+y^2=\\frac9{10}(x+y)^2$. Expanding gives $10x^2+10y^2=9x^2+18xy+9y^2$, so $x^2+y^2=18xy$.",
+          "Therefore $\\frac{x}{y}+\\frac{y}{x}=\\frac{x^2+y^2}{xy}=18$, recorded as $018$."
+        ],
+        "stepsZh": [
+          "令 $AE=x,EB=y$。两个小正方形边长分别为 $x,y$，而大正方形边长为 $x+y$。",
+          "于是 $x^2+y^2=\\frac9{10}(x+y)^2$。展开得 $10x^2+10y^2=9x^2+18xy+9y^2$，所以 $x^2+y^2=18xy$。",
+          "故 $\\frac{x}{y}+\\frac{y}{x}=\\frac{x^2+y^2}{xy}=18$，按 AIME 格式记为 $018$。"
+        ],
+        "topics": [
+          {
+            "en": "Area ratios",
+            "zh": "面积比"
+          },
+          {
+            "en": "Algebraic manipulation",
+            "zh": "代数变形"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/3"
+  },
+  "aime-2013i-q4": {
+    "summary": "An array of $13$ unit squares consists of one central square and four congruent L-shaped arms of three squares, cyclically arranged around it. Eight squares are colored red and five blue, uniformly among all such colorings. If the probability that the array is unchanged by a $90^\\circ$ rotation about the center is $1/n$, find $n$.",
+    "summaryZh": "一个由 $13$ 个单位方格组成的图形含一个中心方格，以及绕中心循环排列的四个全等三格 L 形臂。现从所有“$8$ 红、$5$ 蓝”的染色中等概率选一种。若绕中心旋转 $90^\\circ$ 后图形不变的概率为 $1/n$，求 $n$。",
+    "answer": "429",
+    "answerZh": "429",
+    "methods": [
+      {
+        "title": "Use the four rotational orbits",
+        "titleZh": "利用旋转形成的四元轨道",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "A rotation cycles the four arms, so a symmetric coloring must color all four arms identically. Hence the number of red outer squares is a multiple of $4$.",
+          "With exactly $8$ red squares, the center is blue and each three-square arm has exactly two red squares and one blue square. The blue position in an arm has $3$ choices, determining the entire coloring.",
+          "There are $\\binom{13}{5}=1287$ colorings in total and $3$ symmetric ones. Thus the probability is $3/1287=1/429$, so $n=429$."
+        ],
+        "stepsZh": [
+          "$90^\\circ$ 旋转循环置换四个臂，因此对称染色中四个臂必须完全同色配置；外圈红格数必为 $4$ 的倍数。",
+          "总共恰有 $8$ 个红格，所以中心格为蓝色，每个三格臂恰有两红一蓝。一个臂中蓝格位置有 $3$ 种，随后整个染色唯一确定。",
+          "所有染色共有 $\\binom{13}{5}=1287$ 种，对称染色有 $3$ 种。故概率为 $3/1287=1/429$，所以 $n=429$。"
+        ],
+        "topics": [
+          {
+            "en": "Rotational symmetry",
+            "zh": "旋转对称"
+          },
+          {
+            "en": "Combinations",
+            "zh": "组合数"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/4"
+  },
+  "aime-2013i-q5": {
+    "summary": "The real root of $8x^3-3x^2-3x-1=0$ is $\\frac{\\sqrt[3]{a}+\\sqrt[3]{b}+1}{c}$ for positive integers $a,b,c$. Find $a+b+c$.",
+    "summaryZh": "方程 $8x^3-3x^2-3x-1=0$ 的实根可写成 $\\frac{\\sqrt[3]{a}+\\sqrt[3]{b}+1}{c}$，其中 $a,b,c$ 为正整数。求 $a+b+c$。",
+    "answer": "098",
+    "answerZh": "098",
+    "methods": [
+      {
+        "title": "Recognize a difference of cubes",
+        "titleZh": "识别立方结构",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Rearrange as $9x^3=x^3+3x^2+3x+1=(x+1)^3$. Taking real cube roots gives $\\sqrt[3]{9}\\,x=x+1$.",
+          "Thus $x=1/(\\sqrt[3]{9}-1)$. Multiply by $\\sqrt[3]{81}+\\sqrt[3]{9}+1$; the denominator becomes $9-1=8$.",
+          "So $x=(\\sqrt[3]{81}+\\sqrt[3]{9}+1)/8$ and $a+b+c=81+9+8=98$, recorded as $098$."
+        ],
+        "stepsZh": [
+          "移项得 $9x^3=x^3+3x^2+3x+1=(x+1)^3$。取实立方根，得到 $\\sqrt[3]{9}\\,x=x+1$。",
+          "所以 $x=1/(\\sqrt[3]{9}-1)$。分子分母同乘 $\\sqrt[3]{81}+\\sqrt[3]{9}+1$，分母化为 $9-1=8$。",
+          "因此 $x=(\\sqrt[3]{81}+\\sqrt[3]{9}+1)/8$，$a+b+c=81+9+8=98$，记为 $098$。"
+        ],
+        "topics": [
+          {
+            "en": "Cubic equations",
+            "zh": "三次方程"
+          },
+          {
+            "en": "Difference of cubes",
+            "zh": "立方差"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/5"
+  },
+  "aime-2013i-q6": {
+    "summary": "Twelve distinct textbooks, three of them mathematics books, are randomly packed into boxes holding $3$, $4$, and $5$ books. If the probability that all three mathematics books are in one box is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "十二本不同的课本中有三本数学书，随机装入容量分别为 $3,4,5$ 本的三个盒子。若三本数学书落在同一盒中的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "047",
+    "answerZh": "047",
+    "methods": [
+      {
+        "title": "Add the three disjoint box events",
+        "titleZh": "相加三个互斥事件",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "For a box holding $k$ books, its contents are a uniform $k$-subset, so the probability it contains all three math books is $\\binom{9}{k-3}/\\binom{12}{k}$.",
+          "For $k=3,4,5$ these probabilities are $1/220$, $1/55$, and $1/22$. The events are disjoint.",
+          "Their sum is $(1+4+10)/220=3/44$. Hence $m+n=3+44=47$, recorded as $047$."
+        ],
+        "stepsZh": [
+          "容量为 $k$ 的盒子得到十二本书的一个等概率 $k$ 元子集，因此它包含全部三本数学书的概率为 $\\binom{9}{k-3}/\\binom{12}{k}$。",
+          "当 $k=3,4,5$ 时，概率依次为 $1/220,1/55,1/22$，且三个事件互斥。",
+          "总概率为 $(1+4+10)/220=3/44$。所以 $m+n=3+44=47$，记为 $047$。"
+        ],
+        "topics": [
+          {
+            "en": "Hypergeometric probability",
+            "zh": "超几何概率"
+          },
+          {
+            "en": "Combinations",
+            "zh": "组合数"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/6"
+  },
+  "aime-2013i-q7": {
+    "summary": "A rectangular box has width $12$, length $16$, and height $m/n$, where $m,n$ are coprime positive integers. The centers of the three faces meeting at one corner form a triangle of area $30$. Find $m+n$.",
+    "summaryZh": "一个长方体的宽为 $12$、长为 $16$、高为最简分数 $m/n$。在同一顶点相交的三个面的中心构成面积为 $30$ 的三角形。求 $m+n$。",
+    "answer": "041",
+    "answerZh": "041",
+    "methods": [
+      {
+        "title": "Use coordinates and a cross product",
+        "titleZh": "用坐标与叉积求面积",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Let the height be $h$ and place the corner at the origin. The three face centers are $P=(6,8,0)$, $Q=(0,8,h/2)$, and $R=(6,0,h/2)$.",
+          "$\\overrightarrow{PQ}=(-6,0,h/2)$ and $\\overrightarrow{PR}=(0,-8,h/2)$ have cross product $(4h,3h,48)$. Thus the triangle area is $\\frac12\\sqrt{25h^2+2304}$.",
+          "Setting this equal to $30$ gives $25h^2=1296$, so $h=36/5$ and $m+n=41$, recorded as $041$."
+        ],
+        "stepsZh": [
+          "设高为 $h$，并把该顶点置于原点。三个面中心为 $P=(6,8,0)$、$Q=(0,8,h/2)$、$R=(6,0,h/2)$。",
+          "$\\overrightarrow{PQ}=(-6,0,h/2)$、$\\overrightarrow{PR}=(0,-8,h/2)$ 的叉积为 $(4h,3h,48)$，故三角形面积为 $\\frac12\\sqrt{25h^2+2304}$。",
+          "令其等于 $30$，得 $25h^2=1296$，所以 $h=36/5$，$m+n=41$，记为 $041$。"
+        ],
+        "topics": [
+          {
+            "en": "Three-dimensional coordinates",
+            "zh": "空间坐标"
+          },
+          {
+            "en": "Cross product",
+            "zh": "叉积"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/7"
+  },
+  "aime-2013i-q8": {
+    "summary": "For positive integers $m,n$ with $m>1$, the domain of $f(x)=\\arcsin(\\log_m(nx))$ is a closed interval of length $1/2013$. Find the remainder modulo $1000$ of the smallest possible $m+n$.",
+    "summaryZh": "正整数 $m,n$ 满足 $m>1$。函数 $f(x)=\\arcsin(\\log_m(nx))$ 的定义域是长度为 $1/2013$ 的闭区间。求 $m+n$ 的最小可能值除以 $1000$ 的余数。",
+    "answer": "371",
+    "answerZh": "371",
+    "methods": [
+      {
+        "title": "Determine the domain, then minimize",
+        "titleZh": "先求定义域再求最小值",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "$-1\\le\\log_m(nx)\\le1$ gives $x\\in[1/(mn),m/n]$, whose length is $(m^2-1)/(mn)=1/2013$.",
+          "Hence $n=2013(m^2-1)/m$. Since $\\gcd(m,m^2-1)=1$, the integer $m$ must divide $2013=3\\cdot11\\cdot61$.",
+          "Now $m+n=2014m-2013/m$, which increases for $m>0$. The least admissible divisor is $m=3$, giving $n=5368$ and $m+n=5371$. The requested remainder is $371$."
+        ],
+        "stepsZh": [
+          "$-1\\le\\log_m(nx)\\le1$ 给出 $x\\in[1/(mn),m/n]$，区间长度为 $(m^2-1)/(mn)=1/2013$。",
+          "因此 $n=2013(m^2-1)/m$。由于 $\\gcd(m,m^2-1)=1$，整数 $m$ 必须整除 $2013=3\\cdot11\\cdot61$。",
+          "$m+n=2014m-2013/m$ 在 $m>0$ 时递增。最小可用因数为 $m=3$，此时 $n=5368$、$m+n=5371$，所求余数为 $371$。"
+        ],
+        "topics": [
+          {
+            "en": "Function domains",
+            "zh": "函数定义域"
+          },
+          {
+            "en": "Divisibility",
+            "zh": "整除性"
+          },
+          {
+            "en": "Optimization",
+            "zh": "最值"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/8"
+  },
+  "aime-2013i-q9": {
+    "summary": "An equilateral paper triangle $ABC$ has side $12$. It is folded so that $A$ lands at $A'$ on $BC$ with $BA'=9$. The crease length is $m\\sqrt p/n$, where $m,n$ are coprime and $p$ is squarefree. Find $m+n+p$.",
+    "summaryZh": "边长为 $12$ 的等边纸三角形 $ABC$ 被折叠，使顶点 $A$ 落在边 $BC$ 上的点 $A'$，且 $BA'=9$。折痕长度为 $m\\sqrt p/n$，其中 $m,n$ 互质，$p$ 无平方因子。求 $m+n+p$。",
+    "answer": "113",
+    "answerZh": "113",
+    "methods": [
+      {
+        "title": "Locate the crease endpoints by equal distances",
+        "titleZh": "利用折叠等距确定折痕端点",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Let the crease meet $AB,AC$ at $P,Q$. Put $PA=PA'=x$ and $QA=QA'=y$. Then $PB=12-x$, $QC=12-y$, $BA'=9$, and $CA'=3$.",
+          "The cosine rule in $\\triangle PBA'$ at the $60^\\circ$ angle gives $x^2=(12-x)^2+9^2-9(12-x)$, so $x=39/5$. Similarly, $y^2=(12-y)^2+3^2-3(12-y)$ gives $y=39/7$.",
+          "In $\\triangle APQ$, $\\angle A=60^\\circ$, so $PQ^2=x^2+y^2-xy=39^3/1225$. Hence $PQ=39\\sqrt{39}/35$ and $m+n+p=39+35+39=113$."
+        ],
+        "stepsZh": [
+          "设折痕与 $AB,AC$ 交于 $P,Q$。令 $PA=PA'=x$、$QA=QA'=y$。于是 $PB=12-x$、$QC=12-y$、$BA'=9$、$CA'=3$。",
+          "在 $\\triangle PBA'$ 中对 $60^\\circ$ 角用余弦定理：$x^2=(12-x)^2+9^2-9(12-x)$，得 $x=39/5$。同理，$y^2=(12-y)^2+3^2-3(12-y)$，得 $y=39/7$。",
+          "在 $\\triangle APQ$ 中，$\\angle A=60^\\circ$，所以 $PQ^2=x^2+y^2-xy=39^3/1225$。故 $PQ=39\\sqrt{39}/35$，$m+n+p=39+35+39=113$。"
+        ],
+        "topics": [
+          {
+            "en": "Paper folding",
+            "zh": "折纸几何"
+          },
+          {
+            "en": "Law of cosines",
+            "zh": "余弦定理"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/9"
+  },
+  "aime-2013i-q10": {
+    "summary": "Nonzero integers $a,b,r,s$ satisfy that $r+si$ is a zero of $P(x)=x^3-ax^2+bx-65$. For each possible pair $(a,b)$ let $p_{a,b}$ be the sum of the zeros of $P$. Find the sum of all distinct $p_{a,b}$.",
+    "summaryZh": "非零整数 $a,b,r,s$ 满足复数 $r+si$ 是多项式 $P(x)=x^3-ax^2+bx-65$ 的零点。对每个可能的有序对 $(a,b)$，令 $p_{a,b}$ 为 $P$ 的三个零点之和。求所有这些 $p_{a,b}$ 之和。",
+    "answer": "080",
+    "answerZh": "080",
+    "methods": [
+      {
+        "title": "Classify sums of two squares dividing 65",
+        "titleZh": "分类讨论 $65$ 的平方和因子",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Real coefficients make $r-si$ another zero; let the third zero be $q$. Vieta gives $q(r^2+s^2)=65$ and $p_{a,b}=q+2r$. Here $q$ is a nonzero integer.",
+          "With $r,s\\ne0$, the possible representations are $5=1^2+2^2$ with $q=13$, $13=2^2+3^2$ with $q=5$, and $65=1^2+8^2=4^2+7^2$ with $q=1$.",
+          "For each unordered representation $\\{u,v\\}$, the four choices $r=\\pm u,\\pm v$ give distinct polynomials; the $2r$ terms cancel and contribute $4q$. Thus the total is $4(13)+4(5)+4(1)+4(1)=80$, recorded as $080$."
+        ],
+        "stepsZh": [
+          "实系数保证 $r-si$ 也是零点；设第三个零点为 $q$。韦达定理给出 $q(r^2+s^2)=65$，且 $p_{a,b}=q+2r$。这里 $q$ 是非零整数。",
+          "在 $r,s\\ne0$ 下，可能的表示为：$5=1^2+2^2$，此时 $q=13$；$13=2^2+3^2$，此时 $q=5$；$65=1^2+8^2=4^2+7^2$，此时 $q=1$。",
+          "对每个无序表示 $\\{u,v\\}$，$r=\\pm u,\\pm v$ 产生四个不同多项式；$2r$ 项相消，贡献 $4q$。总和为 $4(13)+4(5)+4(1)+4(1)=80$，记为 $080$。"
+        ],
+        "topics": [
+          {
+            "en": "Complex roots",
+            "zh": "复根"
+          },
+          {
+            "en": "Vieta formulas",
+            "zh": "韦达定理"
+          },
+          {
+            "en": "Sums of two squares",
+            "zh": "平方和"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/10"
+  },
+  "aime-2013i-q11": {
+    "summary": "A positive integer $N$ is divisible by $14,15,16$. There are three integers $0<x<y<z<14$ such that dividing $N$ by each of $x,y,z$ leaves remainder $3$. For the least possible $N$, find the sum of its distinct prime divisors.",
+    "summaryZh": "正整数 $N$ 能被 $14,15,16$ 整除。存在三个整数 $0<x<y<z<14$，使 $N$ 分别除以 $x,y,z$ 时余数均为 $3$。对最小可能的 $N$，求其不同质因数之和。",
+    "answer": "148",
+    "answerZh": "148",
+    "methods": [
+      {
+        "title": "Reduce to three congruences",
+        "titleZh": "化为三个同余式",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "$N=1680m$ because $\\operatorname{lcm}(14,15,16)=1680$. Every positive integer below $14$ except $9,11,13$ divides $1680$, so only $x,y,z=9,11,13$ can leave remainder $3$.",
+          "The congruences are $1680m\\equiv3\\pmod9,\\pmod{11},\\pmod{13}$, which reduce to $m\\equiv2\\pmod3$, $m\\equiv10\\pmod{11}$, and $m\\equiv1\\pmod{13}$.",
+          "The Chinese remainder theorem gives $m\\equiv131\\pmod{429}$, so the least is $m=131$. Then $N=2^4\\cdot3\\cdot5\\cdot7\\cdot131$, and the distinct-prime sum is $2+3+5+7+131=148$."
+        ],
+        "stepsZh": [
+          "因为 $\\operatorname{lcm}(14,15,16)=1680$，可写 $N=1680m$。小于 $14$ 的正整数中，除 $9,11,13$ 外均整除 $1680$，所以只有 $x,y,z=9,11,13$ 可能产生余数 $3$。",
+          "同余条件为 $1680m\\equiv3\\pmod9,\\pmod{11},\\pmod{13}$，分别化为 $m\\equiv2\\pmod3$、$m\\equiv10\\pmod{11}$、$m\\equiv1\\pmod{13}$。",
+          "由中国剩余定理，$m\\equiv131\\pmod{429}$，最小值为 $131$。于是 $N=2^4\\cdot3\\cdot5\\cdot7\\cdot131$，不同质因数之和为 $2+3+5+7+131=148$。"
+        ],
+        "topics": [
+          {
+            "en": "Least common multiple",
+            "zh": "最小公倍数"
+          },
+          {
+            "en": "Chinese remainder theorem",
+            "zh": "中国剩余定理"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/11"
+  },
+  "aime-2013i-q12": {
+    "summary": "Triangle $PQR$ has $\\angle P=75^\\circ$ and $\\angle Q=60^\\circ$. A regular hexagon $ABCDEF$ of side $1$ lies inside it with $AB$ on $PQ$, $CD$ on $QR$, and one remaining vertex on $RP$. If $[PQR]=(a+b\\sqrt c)/d$ in the stated reduced squarefree form, find $a+b+c+d$.",
+    "summaryZh": "三角形 $PQR$ 满足 $\\angle P=75^\\circ$、$\\angle Q=60^\\circ$。边长为 $1$ 的正六边形 $ABCDEF$ 位于其内部，$AB$ 在 $PQ$ 上、$CD$ 在 $QR$ 上，剩余顶点之一在 $RP$ 上。若 $[PQR]=(a+b\\sqrt c)/d$ 为题设的最简无平方因子形式，求 $a+b+c+d$。",
+    "answer": "021",
+    "answerZh": "021",
+    "methods": [
+      {
+        "title": "Set coordinates from the hexagon",
+        "titleZh": "由正六边形建立坐标",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "$\\angle R=45^\\circ$. The $120^\\circ$ hexagon angles make $\\triangle BQC$ equilateral, so $QB=QC=1$. Put $Q=(0,0)$ and $QR$ on the positive $x$-axis.",
+          "The hexagon coordinates include $C=(1,0)$, $D=(2,0)$, $A=(1,\\sqrt3)$, and $F=(2,\\sqrt3)$. The side $RP$ has slope $-1$ and must pass through $F$, so its equation is $x+y=2+\\sqrt3$.",
+          "Thus $R=(2+\\sqrt3,0)$. Line $QP$ is $y=\\sqrt3x$; intersecting gives the altitude of $P$ as $(3+\\sqrt3)/2$.",
+          "Therefore $[PQR]=\\frac12(2+\\sqrt3)\\frac{3+\\sqrt3}{2}=(9+5\\sqrt3)/4$, so $a+b+c+d=9+5+3+4=21$, recorded as $021$."
+        ],
+        "stepsZh": [
+          "$\\angle R=45^\\circ$。正六边形内角为 $120^\\circ$，使 $\\triangle BQC$ 为等边三角形，故 $QB=QC=1$。取 $Q=(0,0)$，令 $QR$ 为正 $x$ 轴。",
+          "六边形顶点包括 $C=(1,0)$、$D=(2,0)$、$A=(1,\\sqrt3)$、$F=(2,\\sqrt3)$。边 $RP$ 的斜率为 $-1$，且必须经过 $F$，故方程为 $x+y=2+\\sqrt3$。",
+          "于是 $R=(2+\\sqrt3,0)$。直线 $QP$ 为 $y=\\sqrt3x$，与 $RP$ 相交后得到 $P$ 的高为 $(3+\\sqrt3)/2$。",
+          "所以 $[PQR]=\\frac12(2+\\sqrt3)\\frac{3+\\sqrt3}{2}=(9+5\\sqrt3)/4$，从而 $a+b+c+d=9+5+3+4=21$，记为 $021$。"
+        ],
+        "topics": [
+          {
+            "en": "Coordinate geometry",
+            "zh": "解析几何"
+          },
+          {
+            "en": "Regular hexagons",
+            "zh": "正六边形"
+          },
+          {
+            "en": "Triangle area",
+            "zh": "三角形面积"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/12"
+  },
+  "aime-2013i-q13": {
+    "summary": "Triangle $AB_0C_0$ has sides $AB_0=12$, $B_0C_0=17$, $C_0A=25$. For each $n\\ge1$, points $B_n\\in AB_{n-1}$ and $C_n\\in AC_{n-1}$ make $\\triangle AB_nC_n\\sim\\triangle B_{n-1}C_nC_{n-1}\\sim\\triangle AB_{n-1}C_{n-1}$. The union of triangles $B_{n-1}C_nB_n$ has area $p/q$ in lowest terms. Find $q$.",
+    "summaryZh": "三角形 $AB_0C_0$ 的三边为 $AB_0=12$、$B_0C_0=17$、$C_0A=25$。对每个 $n\\ge1$，取 $B_n\\in AB_{n-1}$、$C_n\\in AC_{n-1}$，使 $\\triangle AB_nC_n\\sim\\triangle B_{n-1}C_nC_{n-1}\\sim\\triangle AB_{n-1}C_{n-1}$。所有三角形 $B_{n-1}C_nB_n$ 的并集面积为最简分数 $p/q$。求 $q$。",
+    "answer": "961",
+    "answerZh": "961",
+    "methods": [
+      {
+        "title": "Sum the recursively scaled areas",
+        "titleZh": "求递归缩放面积的级数",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Heron gives $[AB_0C_0]=\\sqrt{27\\cdot15\\cdot10\\cdot2}=90$. The similarity ratio of $\\triangle B_0C_1C_0$ to the original is $r=17/25$.",
+          "The ratio of $\\triangle AB_1C_1$ to the original is $1-r^2$. Hence the first selected triangle has area $90[(1-r^2)-(1-r^2)^2]=90r^2(1-r^2)$.",
+          "Each stage scales area by $(1-r^2)^2$. The disjoint union has area $\\frac{90r^2(1-r^2)}{1-(1-r^2)^2}=\\frac{90(1-r^2)}{2-r^2}=\\frac{90\\cdot336}{961}$.",
+          "$961=31^2$ is coprime to $90\\cdot336$, so the reduced denominator is $961$."
+        ],
+        "stepsZh": [
+          "由海伦公式，$[AB_0C_0]=\\sqrt{27\\cdot15\\cdot10\\cdot2}=90$。$\\triangle B_0C_1C_0$ 与原三角形的相似比为 $r=17/25$。",
+          "$\\triangle AB_1C_1$ 与原三角形的相似比为 $1-r^2$。因此第一个所选三角形面积为 $90[(1-r^2)-(1-r^2)^2]=90r^2(1-r^2)$。",
+          "每一层面积再乘 $(1-r^2)^2$。互不重叠的并集面积为 $\\frac{90r^2(1-r^2)}{1-(1-r^2)^2}=\\frac{90(1-r^2)}{2-r^2}=\\frac{90\\cdot336}{961}$。",
+          "$961=31^2$ 与 $90\\cdot336$ 互质，故最简分母为 $961$。"
+        ],
+        "topics": [
+          {
+            "en": "Similarity",
+            "zh": "相似"
+          },
+          {
+            "en": "Geometric series",
+            "zh": "等比级数"
+          },
+          {
+            "en": "Heron formula",
+            "zh": "海伦公式"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/13"
+  },
+  "aime-2013i-q14": {
+    "summary": "For $\\pi\\le\\theta<2\\pi$, define real numbers $P,Q$ by the convergent series $Q+iP=\\sum_{k=0}^{\\infty}(ie^{i\\theta}/2)^k$. Given $P/Q=2\\sqrt2/7$ and $\\sin\\theta=-m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "对 $\\pi\\le\\theta<2\\pi$，用收敛级数 $Q+iP=\\sum_{k=0}^{\\infty}(ie^{i\\theta}/2)^k$ 定义实数 $P,Q$。已知 $P/Q=2\\sqrt2/7$，且最简分数形式 $\\sin\\theta=-m/n$。求 $m+n$。",
+    "answer": "036",
+    "answerZh": "036",
+    "methods": [
+      {
+        "title": "Sum the complex geometric series",
+        "titleZh": "求复几何级数之和",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "$Q+iP=1/(1-ie^{i\\theta}/2)=2/(2-ie^{i\\theta})$. Since $2-ie^{i\\theta}=(2+\\sin\\theta)-i\\cos\\theta$, rationalizing gives $P/Q=\\cos\\theta/(2+\\sin\\theta)$.",
+          "Set this equal to $2\\sqrt2/7$ and square: $49(1-\\sin^2\\theta)=8(2+\\sin\\theta)^2$. This factors as $(3\\sin\\theta-1)(19\\sin\\theta+17)=0$.",
+          "On $[\\pi,2\\pi)$, $\\sin\\theta\\le0$, so $\\sin\\theta=-17/19$. It is consistent with the positive unsquared ratio because $\\cos\\theta=6\\sqrt2/19>0$. Thus $m+n=36$, recorded as $036$."
+        ],
+        "stepsZh": [
+          "$Q+iP=1/(1-ie^{i\\theta}/2)=2/(2-ie^{i\\theta})$。又因 $2-ie^{i\\theta}=(2+\\sin\\theta)-i\\cos\\theta$，有理化后得到 $P/Q=\\cos\\theta/(2+\\sin\\theta)$。",
+          "令其等于 $2\\sqrt2/7$ 并平方：$49(1-\\sin^2\\theta)=8(2+\\sin\\theta)^2$。因式分解得 $(3\\sin\\theta-1)(19\\sin\\theta+17)=0$。",
+          "在 $[\\pi,2\\pi)$ 上，$\\sin\\theta\\le0$，故 $\\sin\\theta=-17/19$。且 $\\cos\\theta=6\\sqrt2/19>0$，与未平方的正比值一致。因此 $m+n=36$，记为 $036$。"
+        ],
+        "topics": [
+          {
+            "en": "Complex geometric series",
+            "zh": "复几何级数"
+          },
+          {
+            "en": "Trigonometric equations",
+            "zh": "三角方程"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/14"
+  },
+  "aime-2013i-q15": {
+    "summary": "Let $N$ be the number of integer arithmetic progressions $(A,B,C)$ with $0\\le A<B<C\\le99$ for which there exist integers $0\\le b<a<c<p$, with prime $p$, such that $(b,a,c)$ is also an arithmetic progression and $p$ divides $A-a$, $B-b$, and $C-c$. Find $N$.",
+    "summaryZh": "设 $N$ 为满足下列条件的整数等差数列 $(A,B,C)$ 的个数：$0\\le A<B<C\\le99$；存在整数 $0\\le b<a<c<p$ 和质数 $p$，使 $(b,a,c)$ 也成等差数列，且 $p$ 分别整除 $A-a$、$B-b$、$C-c$。求 $N$。",
+    "answer": "272",
+    "answerZh": "272",
+    "methods": [
+      {
+        "title": "Force the prime, then count pairs",
+        "titleZh": "先确定质数，再统计参数对",
+        "credit": "Problem and answer verified against LIVE by Po-Shen Loh; solution independently written for DR.WANG Mathematics.",
+        "steps": [
+          "Let $d=a-b=c-a>0$ and $D=B-A=C-B>0$. Modulo $p$, $D\\equiv b-a=-d$ and also $D\\equiv c-b=2d$, so $p\\mid3d$.",
+          "Because $0<2d<p$, the prime cannot divide $d$; hence $p=3$, $d=1$, and $(b,a,c)=(0,1,2)$. Thus $A\\equiv1$, $B\\equiv0$, $C\\equiv2\\pmod3$.",
+          "Write $A=1+3j$ and $D=2+3k$ for $j,k\\ge0$. Then $C=A+2D=5+3j+6k\\le99$, or $j+2k\\le31$.",
+          "For $k=0,\\ldots,15$, there are $32-2k$ choices for $j$. Therefore $N=\\sum_{k=0}^{15}(32-2k)=512-240=272$."
+        ],
+        "stepsZh": [
+          "令 $d=a-b=c-a>0$，$D=B-A=C-B>0$。模 $p$ 考察，$D\\equiv b-a=-d$，同时 $D\\equiv c-b=2d$，故 $p\\mid3d$。",
+          "因为 $0<2d<p$，质数 $p$ 不可能整除 $d$，所以 $p=3$、$d=1$，且 $(b,a,c)=(0,1,2)$。于是 $A\\equiv1$、$B\\equiv0$、$C\\equiv2\\pmod3$。",
+          "写 $A=1+3j$、$D=2+3k$，其中 $j,k\\ge0$。则 $C=A+2D=5+3j+6k\\le99$，即 $j+2k\\le31$。",
+          "对 $k=0,\\ldots,15$，$j$ 有 $32-2k$ 种选择。因此 $N=\\sum_{k=0}^{15}(32-2k)=512-240=272$。"
+        ],
+        "topics": [
+          {
+            "en": "Arithmetic progressions",
+            "zh": "等差数列"
+          },
+          {
+            "en": "Modular arithmetic",
+            "zh": "模运算"
+          },
+          {
+            "en": "Counting integer pairs",
+            "zh": "整数对计数"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013I/problem/15"
+  }
+}
+
