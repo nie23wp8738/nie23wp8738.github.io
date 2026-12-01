@@ -1,0 +1,201 @@
+{
+  "usamo-2025-q1": {
+    "summary": "Fix positive integers $k$ and $d$. Prove that, for every sufficiently large odd positive integer $n$, every digit in the base-$2n$ expansion of $n^k$ is greater than $d$.",
+    "summaryZh": "固定正整数 $k,d$。证明：当奇正整数 $n$ 充分大时，$n^k$ 的 $2n$ 进制表示中的每一位数字都大于 $d$。",
+    "answer": "It is enough to take odd $n\\ge(d+1)2^{k-1}$.",
+    "answerZh": "只要取奇数 $n\\ge(d+1)2^{k-1}$ 即可。",
+    "methods": [
+      {
+        "title": "Control every terminal block by congruences",
+        "titleZh": "用同余同时控制每个末尾数位块",
+        "topics": [
+          {"en": "Base representation", "zh": "进位制表示"},
+          {"en": "Congruences", "zh": "同余"},
+          {"en": "Chinese remainder theorem", "zh": "中国剩余定理"}
+        ],
+        "steps": [
+          "Write $B=2n$ and assume that $n$ is odd. For $1\\le\\ell\\le k$, let $R_\\ell$ be the least nonnegative residue of $n^k$ modulo $B^\\ell=2^\\ell n^\\ell$. Because $n^\\ell$ divides both $n^k$ and the modulus, $$R_\\ell=c_\\ell n^\\ell$$ for some $0\\le c_\\ell<2^\\ell$.",
+          "Dividing $R_\\ell\\equiv n^k\\pmod{2^\\ell n^\\ell}$ by $n^\\ell$ gives $$c_\\ell\\equiv n^{k-\\ell}\\pmod{2^\\ell}.$$ The right side is odd, so $c_\\ell$ is a nonzero odd integer; in particular, $c_\\ell\\ge1$.",
+          "Take odd $n\\ge(d+1)2^{k-1}$. Since $n\\ge2^{k-1}$, $$B^{k-1}=(2n)^{k-1}\\le n^k<B^k,$$ so the base-$B$ expansion of $n^k$ has exactly $k$ digits.",
+          "The $\\ell$th digit from the right is $\\lfloor R_\\ell/B^{\\ell-1}\\rfloor$. Moreover, because $\\ell\\le k$, $$R_\\ell=c_\\ell n^\\ell\\ge n^\\ell\\ge(d+1)2^{\\ell-1}n^{\\ell-1}=(d+1)B^{\\ell-1}.$$ Hence that digit is at least $d+1$. This holds for every $1\\le\\ell\\le k$."
+        ],
+        "stepsZh": [
+          "记 $B=2n$，并设 $n$ 为奇数。对 $1\\le\\ell\\le k$，令 $R_\\ell$ 为 $n^k$ 除以 $B^\\ell=2^\\ell n^\\ell$ 的最小非负余数。由于 $n^\\ell$ 同时整除 $n^k$ 与模数，存在 $0\\le c_\\ell<2^\\ell$，使 $$R_\\ell=c_\\ell n^\\ell.$$",
+          "将同余式 $R_\\ell\\equiv n^k\\pmod{2^\\ell n^\\ell}$ 除以 $n^\\ell$，得到 $$c_\\ell\\equiv n^{k-\\ell}\\pmod{2^\\ell}.$$ 右端为奇数，所以 $c_\\ell$ 是非零奇数，特别地 $c_\\ell\\ge1$。",
+          "取奇数 $n\\ge(d+1)2^{k-1}$。因 $n\\ge2^{k-1}$，有 $$B^{k-1}=(2n)^{k-1}\\le n^k<B^k,$$ 故 $n^k$ 的 $B$ 进制表示恰有 $k$ 位。",
+          "从右数第 $\\ell$ 位数字等于 $\\lfloor R_\\ell/B^{\\ell-1}\\rfloor$。又因 $\\ell\\le k$，$$R_\\ell=c_\\ell n^\\ell\\ge n^\\ell\\ge(d+1)2^{\\ell-1}n^{\\ell-1}=(d+1)B^{\\ell-1}.$$ 所以该位至少为 $d+1$；这对每个 $1\\le\\ell\\le k$ 均成立。"
+        ],
+        "credit": "Evan Chen, USAMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2025-notes.pdf#page=3"
+  },
+  "usamo-2025-q2": {
+    "summary": "Let $n>k\\ge1$. A degree-$n$ polynomial $P\\in\\mathbb R[x]$ has no repeated roots and $P(0)\\ne0$. Every degree-$k$ divisor $a_kx^k+\\cdots+a_0$ of $P$ has $a_0a_1\\cdots a_k=0$. Prove that $P$ has a nonreal root.",
+    "summaryZh": "设整数 $n>k\\ge1$。实系数 $n$ 次多项式 $P$ 无重根且 $P(0)\\ne0$。若它的任一 $k$ 次因式 $a_kx^k+\\cdots+a_0$ 的系数乘积 $a_0a_1\\cdots a_k$ 均为零，证明 $P$ 有非实根。",
+    "answer": "$P$ must have at least one nonreal root.",
+    "answerZh": "$P$ 必有至少一个非实根。",
+    "methods": [
+      {
+        "title": "Pigeonhole principle and Rolle's theorem",
+        "titleZh": "抽屉原理与罗尔定理",
+        "topics": [
+          {"en": "Polynomial roots", "zh": "多项式根"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Rolle's theorem", "zh": "罗尔定理"},
+          {"en": "Coefficients", "zh": "系数"}
+        ],
+        "steps": [
+          "If $k=1$ and $P$ had a real root $-r$, then the divisor $x+r$ would have two nonzero coefficients (because $P(0)\\ne0$), immediately contradicting the hypothesis. Hence assume $k\\ge2$. Suppose, for contradiction, that all roots of $P$ are real. They are distinct and nonzero. Select any $k+1$ of them and write the corresponding monic factor as $$F(x)=\\prod_{i=1}^{k+1}(x+r_i).$$ For each $i$, the polynomial $F_i(x)=F(x)/(x+r_i)$ is a degree-$k$ divisor of $P$.",
+          "The leading and constant coefficients of every $F_i$ are nonzero. By the hypothesis, each $F_i$ therefore has a zero among its $k-1$ internal coefficients. There are $k+1$ polynomials but only $k-1$ possible positions, so two of them, say $F_1$ and $F_2$, have zero coefficient at the same power $x^t$, where $1\\le t\\le k-1$.",
+          "Put $$Q(x)=\\prod_{i=3}^{k+1}(x+r_i)=\\sum_j b_jx^j.$$ Since $F_1=(x+r_2)Q$ and $F_2=(x+r_1)Q$, their $x^t$ coefficients give $$b_{t-1}+r_2b_t=0,\\qquad b_{t-1}+r_1b_t=0.$$ As $r_1\\ne r_2$, it follows that $b_t=b_{t-1}=0$.",
+          "We use the following lemma: a real polynomial with distinct real roots cannot have two consecutive zero coefficients. Indeed, if the coefficients of $x^{t-1}$ and $x^t$ vanish, then $Q^{(t-1)}$ has both constant and linear coefficients zero, so $0$ is a multiple root of $Q^{(t-1)}$. But repeated applications of Rolle's theorem show that every derivative of a polynomial with distinct real roots again has distinct real roots. This is a contradiction.",
+          "Thus the assumption that all roots of $P$ are real is impossible, and $P$ has a nonreal root."
+        ],
+        "stepsZh": [
+          "若 $k=1$ 且 $P$ 有实根 $-r$，则因 $P(0)\\ne0$，一次因式 $x+r$ 的两个系数都非零，立即与题设矛盾。以下设 $k\\ge2$。反设 $P$ 的所有根均为实数；这些根两两不同且均非零。任取其中 $k+1$ 个，写成首一因式 $$F(x)=\\prod_{i=1}^{k+1}(x+r_i).$$ 对每个 $i$，$F_i(x)=F(x)/(x+r_i)$ 都是 $P$ 的 $k$ 次因式。",
+          "每个 $F_i$ 的首项系数和常数项都非零。由题设，$F_i$ 的 $k-1$ 个中间系数中至少有一个为零。共有 $k+1$ 个多项式而零系数位置至多 $k-1$ 个，故由抽屉原理，存在两个多项式（不妨为 $F_1,F_2$）在同一幂次 $x^t$ 处系数为零，其中 $1\\le t\\le k-1$。",
+          "令 $$Q(x)=\\prod_{i=3}^{k+1}(x+r_i)=\\sum_j b_jx^j.$$ 因 $F_1=(x+r_2)Q$、$F_2=(x+r_1)Q$，比较 $x^t$ 的系数得到 $$b_{t-1}+r_2b_t=0,\\qquad b_{t-1}+r_1b_t=0.$$ 由于 $r_1\\ne r_2$，可得 $b_t=b_{t-1}=0$。",
+          "使用引理：具有互异实根的实多项式不可能有两个相邻系数同时为零。事实上，若 $x^{t-1}$ 与 $x^t$ 的系数均为零，则 $Q^{(t-1)}$ 的常数项和一次项均为零，因此 $0$ 是它的重根；但反复应用罗尔定理可知，具有互异实根的多项式的每阶导数仍只有互异实根，矛盾。",
+          "因此 $P$ 的根不可能全为实数，故 $P$ 至少有一个非实根。"
+        ],
+        "credit": "Evan Chen, USAMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2025-notes.pdf#page=4"
+  },
+  "usamo-2025-q3": {
+    "summary": "Alice chooses points $P,Q$ and a set $S$ in the plane. Bob then places infinitely many cities, with pairwise distances greater than $1$ and no three collinear. A road joins cities $A,B$ exactly when, for every other city $C$, some $R\\in S$ makes $\\triangle PQR$ directly similar to $\\triangle ABC$ or $\\triangle BAC$. Alice wins if the road graph is connected and its roads do not cross. Determine the player with a winning strategy.",
+    "summaryZh": "Alice 先在平面内选定点 $P,Q$ 与集合 $S$。Bob 随后放置无穷多个城市，任意两城距离大于 $1$，且任意三城不共线。城市 $A,B$ 之间恰在如下条件成立时修路：对每个其他城市 $C$，存在 $R\\in S$，使 $\\triangle PQR$ 与 $\\triangle ABC$ 或 $\\triangle BAC$ 直接相似。若道路图连通且道路互不相交，则 Alice 获胜。判断谁有必胜策略。",
+    "answer": "Alice has a winning strategy: choose $S$ to be the exterior of the closed disk with diameter $PQ$.",
+    "answerZh": "Alice 有必胜策略：取 $S$ 为以 $PQ$ 为直径的闭圆盘之外的点集。",
+    "methods": [
+      {
+        "title": "Use the Gabriel graph",
+        "titleZh": "构造 Gabriel 图",
+        "topics": [
+          {"en": "Graph connectivity", "zh": "图的连通性"},
+          {"en": "Planar graphs", "zh": "平面图"},
+          {"en": "Thales' theorem", "zh": "泰勒斯定理"},
+          {"en": "Infinite descent", "zh": "无限递降"}
+        ],
+        "steps": [
+          "Alice fixes distinct $P,Q$ and lets $S$ be the set of points outside the closed disk with diameter $PQ$. A direct similarity carries the diameter disk of $PQ$ onto the diameter disk of $AB$. Therefore the road condition says precisely that $AB$ is an edge when the closed disk with diameter $AB$ contains no other city. This is the Gabriel graph of Bob's cities.",
+          "We first prove connectivity. Suppose cities $p,q$ lie in different connected components. Then $pq$ is not an edge, so its diameter disk contains another city $r$. The identity behind Thales' theorem gives $$pr^2+qr^2\\le pq^2.$$ The city $r$ lies in a different component from at least one of $p,q$; suppose it differs from $p$. Set $\\delta_1=pq$ and $\\delta_2=pr$.",
+          "Repeat the argument with the two cities at distance $\\delta_2$. At each step the new city is more than $1$ from the endpoint not retained, because Bob's distinct cities have pairwise distance greater than $1$. Hence $$0<\\delta_{j+1}^2\\le\\delta_j^2-1.$$ Iterating gives $0<\\delta_j^2\\le\\delta_1^2-(j-1)$, impossible for sufficiently large $j$. Thus the graph is connected; the argument also shows every pair is joined by a finite road path.",
+          "It remains to prove that roads do not cross. Suppose two edges $AC$ and $BD$ cross in their interiors. Then $A,B,C,D$ form a convex quadrilateral. One of its four interior angles is at least $90^\\circ$. If, for example, $\\angle BAD\\ge90^\\circ$, then by the converse of Thales' theorem, $A$ lies in the closed disk with diameter $BD$, contradicting that $BD$ is an edge. The other three possible large angles similarly contradict either $AC$ or $BD$ being an edge.",
+          "The resulting road graph is connected and planar for every legal placement by Bob. Hence Alice's stated choice of $S$ is a winning strategy."
+        ],
+        "stepsZh": [
+          "Alice 取不同点 $P,Q$，并令 $S$ 为以 $PQ$ 为直径的闭圆盘之外的点集。直接相似变换会把以 $PQ$ 为直径的圆盘映到以 $AB$ 为直径的圆盘。因此，题目的修路条件恰好等价于：以 $AB$ 为直径的闭圆盘内不存在其他城市。这正是这些城市的 Gabriel 图。",
+          "先证连通性。反设城市 $p,q$ 位于不同连通分支。则 $pq$ 不是边，所以以 $pq$ 为直径的圆盘内含另一个城市 $r$。泰勒斯定理背后的恒等式给出 $$pr^2+qr^2\\le pq^2.$$ 点 $r$ 至少与 $p,q$ 之一不在同一分支；不妨设它与 $p$ 不同分支，并令 $\\delta_1=pq$、$\\delta_2=pr$。",
+          "对距离为 $\\delta_2$ 的这对城市重复上述过程。每一步中，被舍去的另一条距离都大于 $1$，因为 Bob 放置的任意两个不同城市距离均大于 $1$。所以 $$0<\\delta_{j+1}^2\\le\\delta_j^2-1.$$ 迭代得到 $0<\\delta_j^2\\le\\delta_1^2-(j-1)$，当 $j$ 足够大时矛盾。因此道路图连通，而且该论证同时保证任意两城间存在有限条边组成的道路。",
+          "再证道路不相交。若两条边 $AC,BD$ 在内部相交，则 $A,B,C,D$ 构成凸四边形，其四个内角中至少一个不小于 $90^\\circ$。例如若 $\\angle BAD\\ge90^\\circ$，由泰勒斯定理的逆命题，$A$ 位于以 $BD$ 为直径的闭圆盘内，这与 $BD$ 是边矛盾。其余三个大角情形同理，会与 $AC$ 或 $BD$ 为边矛盾。",
+          "故无论 Bob 如何合法放置城市，所得道路图总是连通且无交叉。因此 Alice 的上述 $S$ 构成必胜策略。"
+        ],
+        "credit": "Evan Chen, USAMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2025-notes.pdf#page=6"
+  },
+  "usamo-2025-q4": {
+    "summary": "In acute triangle $ABC$, let $H$ be the orthocenter and $F$ the foot from $C$ to $AB$. Reflect $H$ across $BC$ to $P$. If the circumcircle of $AFP$ meets line $BC$ at distinct points $X,Y$, prove $CX=CY$.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，$H$ 为垂心，$F$ 为 $C$ 到 $AB$ 的垂足。把 $H$ 关于 $BC$ 反射到 $P$。若三角形 $AFP$ 的外接圆与直线 $BC$ 交于不同两点 $X,Y$，证明 $CX=CY$。",
+    "answer": "$C$ is the midpoint of chord $XY$, so $CX=CY$.",
+    "answerZh": "$C$ 是弦 $XY$ 的中点，因此 $CX=CY$。",
+    "methods": [
+      {
+        "title": "Identify the circumcenter of $AFP$",
+        "titleZh": "确定三角形 $AFP$ 的外心",
+        "topics": [
+          {"en": "Orthocenter", "zh": "垂心"},
+          {"en": "Reflections", "zh": "轴对称"},
+          {"en": "Isosceles trapezoids", "zh": "等腰梯形"},
+          {"en": "Chord bisectors", "zh": "弦的垂直平分线"}
+        ],
+        "steps": [
+          "Let $Q$ be the antipode of $B$ on the circumcircle of $ABC$. Since $BQ$ is a diameter, $AQ\\perp AB$ and $CQ\\perp BC$. Also $CH\\perp AB$ and $AH\\perp BC$. Hence $$AQ\\parallel CH,\\qquad CQ\\parallel AH,$$ so $A,H,C,Q$ form a parallelogram in that order.",
+          "Because $P$ is the reflection of $H$ across $BC$, we have $PC=HC=AQ$. Moreover, $A,H,P$ lie on the line perpendicular to $BC$, so $AP\\parallel CQ$. Thus $APCQ$ is an isosceles trapezoid with parallel bases $AP,CQ$.",
+          "Let $M$ be the midpoint of $CQ$. The symmetry axis of the isosceles trapezoid passes through the midpoints of its bases, so $MA=MP$. Let $N$ be the midpoint of $AF$. From the parallelogram relation $A+C=H+Q$, $$2(M-N)=Q+C-A-F=2C-H-F.$$ Points $C,H,F$ are collinear, so $MN\\parallel CF\\perp AF$. Therefore $M$ lies on the perpendicular bisector of $AF$, and $MA=MF$.",
+          "Now $MA=MF=MP$, so $M$ is the circumcenter of triangle $AFP$. Since $M,C,Q$ are collinear and $CQ\\perp BC$, the line from the circle center $M$ to the chord $XY\\subset BC$ meets that chord at $C$ perpendicularly. A perpendicular from a circle center bisects a chord; hence $CX=CY$."
+        ],
+        "stepsZh": [
+          "设 $Q$ 为点 $B$ 在三角形 $ABC$ 外接圆上的对径点。因为 $BQ$ 是直径，所以 $AQ\\perp AB$、$CQ\\perp BC$；又有 $CH\\perp AB$、$AH\\perp BC$。因此 $$AQ\\parallel CH,\\qquad CQ\\parallel AH,$$ 从而 $A,H,C,Q$ 依次构成平行四边形。",
+          "由于 $P$ 是 $H$ 关于 $BC$ 的对称点，$PC=HC=AQ$。同时 $A,H,P$ 都在垂直于 $BC$ 的直线上，所以 $AP\\parallel CQ$。故 $APCQ$ 是以 $AP,CQ$ 为底的等腰梯形。",
+          "设 $M$ 为 $CQ$ 的中点。等腰梯形的对称轴经过两底中点，故 $MA=MP$。再设 $N$ 为 $AF$ 的中点。由平行四边形关系 $A+C=H+Q$，$$2(M-N)=Q+C-A-F=2C-H-F.$$ 点 $C,H,F$ 共线，因此 $MN\\parallel CF\\perp AF$。所以 $M$ 位于 $AF$ 的垂直平分线上，进而 $MA=MF$。",
+          "于是 $MA=MF=MP$，故 $M$ 是三角形 $AFP$ 的外心。又因 $M,C,Q$ 共线且 $CQ\\perp BC$，从圆心 $M$ 到弦 $XY\\subset BC$ 的垂线交弦于 $C$。圆心到弦的垂线平分弦，所以 $CX=CY$。"
+        ],
+        "credit": "Evan Chen, USAMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2025-notes.pdf#page=9"
+  },
+  "usamo-2025-q5": {
+    "summary": "Find all positive integers $k$ such that, for every positive integer $n$, $$\\sum_{i=0}^{n}\\binom ni^k$$ is divisible by $n+1$.",
+    "summaryZh": "求所有正整数 $k$，使得对每个正整数 $n$，$$\\sum_{i=0}^{n}\\binom ni^k$$ 都能被 $n+1$ 整除。",
+    "answer": "Exactly the positive even integers $k$.",
+    "answerZh": "恰为所有正偶数 $k$。",
+    "methods": [
+      {
+        "title": "Prime-power reduction of binomial rows",
+        "titleZh": "二项式系数行的素数幂降阶",
+        "topics": [
+          {"en": "Binomial coefficients", "zh": "二项式系数"},
+          {"en": "Prime-power congruences", "zh": "素数幂同余"},
+          {"en": "Induction", "zh": "数学归纳法"},
+          {"en": "Divisibility", "zh": "整除"}
+        ],
+        "steps": [
+          "Necessity is immediate from $n=2$: the required divisibility is $$3\\mid\\left(\\binom20^k+\\binom21^k+\\binom22^k\\right)=2+2^k.$$ Modulo $3$, this holds only when $k$ is even.",
+          "Now fix an even $k$ and write $S(n)=\\sum_{i=0}^{n}\\binom ni^k$. We shall prove $(n+1)\\mid S(n)$ by induction on $N=n+1$. The key congruence is the following. If $p^e\\mid N$ and $i=ap+b$ with $0\\le b<p$, then $$\\binom{N-1}{i}\\equiv(-1)^{i+a}\\binom{N/p-1}{a}\\pmod{p^e}.\\tag{1}$$",
+          "For completeness, (1) follows by writing the binomial coefficient as $\\prod_{j=1}^{i}(N-j)/j$. In each block of $p$ consecutive indices, the factors with $p\\nmid j$ reduce to their signed inverses modulo $p^e$ and contribute only the displayed sign. Cancelling a factor $p$ from each remaining numerator and denominator leaves exactly the product for $\\binom{N/p-1}{a}$.",
+          "Because $k$ is even, the sign in (1) disappears after taking the $k$th power. For each fixed $a$, the $p$ indices $ap,ap+1,\\ldots,ap+p-1$ therefore contribute the same residue. Grouping all $N$ terms gives $$S(N-1)\\equiv pS(N/p-1)\\pmod{p^e}.\\tag{2}$$",
+          "Let $p^e$ be the exact power of $p$ dividing $N$. By the induction hypothesis, $N/p$ divides $S(N/p-1)$; in particular, $p^{e-1}$ divides it. Equation (2) then yields $p^e\\mid S(N-1)$. This holds for every prime power exactly dividing $N$, so $N\\mid S(N-1)$. Together with necessity, the answer is precisely all positive even $k$."
+        ],
+        "stepsZh": [
+          "先证必要性。取 $n=2$，题设要求 $$3\\mid\\left(\\binom20^k+\\binom21^k+\\binom22^k\\right)=2+2^k.$$ 模 $3$ 考察可知，这当且仅当 $k$ 为偶数。",
+          "以下固定偶数 $k$，并记 $S(n)=\\sum_{i=0}^{n}\\binom ni^k$。对 $N=n+1$ 归纳证明 $N\\mid S(N-1)$。关键同余如下：若 $p^e\\mid N$，且 $i=ap+b$、$0\\le b<p$，则 $$\\binom{N-1}{i}\\equiv(-1)^{i+a}\\binom{N/p-1}{a}\\pmod{p^e}.\\tag{1}$$",
+          "说明 (1)：把二项式系数写成乘积 $\\prod_{j=1}^{i}(N-j)/j$。把指标按每 $p$ 个分组；其中 $p\\nmid j$ 的因子模 $p^e$ 化为带符号的逆元，只贡献式中的符号。对剩余分子、分母各约去一个因子 $p$ 后，恰得到 $\\binom{N/p-1}{a}$ 的乘积。",
+          "由于 $k$ 为偶数，(1) 的符号在取 $k$ 次幂后消失。对固定的 $a$，指标 $ap,ap+1,\\ldots,ap+p-1$ 对应的 $p$ 项同余，因此把全部 $N$ 项分组可得 $$S(N-1)\\equiv pS(N/p-1)\\pmod{p^e}.\\tag{2}$$",
+          "设 $p^e$ 是整除 $N$ 的最高 $p$ 次幂。由归纳假设，$N/p\\mid S(N/p-1)$，特别地 $p^{e-1}\\mid S(N/p-1)$。于是 (2) 给出 $p^e\\mid S(N-1)$。这对 $N$ 的每个素数幂因子都成立，故 $N\\mid S(N-1)$。结合必要性，所求恰为所有正偶数 $k$。"
+        ],
+        "credit": "Evan Chen, USAMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2025-notes.pdf#page=10"
+  },
+  "usamo-2025-q6": {
+    "summary": "Let $m>n$ be positive integers. There are $m$ differently flavored cupcakes around a circle and $n$ people. Each person assigns a nonnegative score to every cupcake. For each person, the circle can be partitioned into $n$ consecutive groups, each worth at least $1$ to that person. Prove that the cupcakes can be distributed so everyone receives total score at least $1$.",
+    "summaryZh": "设正整数 $m>n$。圆周上排列着 $m$ 个不同口味的纸杯蛋糕，有 $n$ 个人。每个人都给每个蛋糕赋予非负评分，并且对每个人而言，都能把圆周分成 $n$ 个连续蛋糕组，使每组对该人的总评分至少为 $1$。证明可以分配这些蛋糕，使每个人所得蛋糕对自己的总评分至少为 $1$。",
+    "answer": "Such an allocation always exists.",
+    "answerZh": "总能找到满足要求的分配。",
+    "methods": [
+      {
+        "title": "Hall reduction followed by induction",
+        "titleZh": "Hall 约化与归纳",
+        "topics": [
+          {"en": "Hall's marriage theorem", "zh": "Hall 婚配定理"},
+          {"en": "Bipartite matching", "zh": "二分图匹配"},
+          {"en": "Induction", "zh": "数学归纳法"},
+          {"en": "Circular intervals", "zh": "圆周区间"}
+        ],
+        "steps": [
+          "Induct on the number $n$ of people; $n=1$ is immediate. Choose one person, Pip, and fix a partition of the circle into $n$ consecutive arcs $A_1,\\ldots,A_n$, each worth at least $1$ to Pip. Form a bipartite graph between the people and these arcs, joining a person to an arc exactly when that arc is worth at least $1$ to the person.",
+          "If Hall's condition holds, a matching covers all people and solves the problem. Otherwise choose a set $B_1$ of people with fewer than $|B_1|$ neighboring arcs, and delete $B_1$ together with all its neighbors. Repeat in the remaining graph until Hall's condition holds there, then take a matching $\\mathcal M$ covering all remaining people. The process terminates nontrivially: after every deletion at least as many people as arcs are removed, and Pip can never belong to a deficient set because she is adjacent to every remaining Pip-arc.",
+          "Assign each person in $\\mathcal M$ the matched Pip-arc. Let $t=|\\mathcal M|$. Every person Quinn not in $\\mathcal M$ was removed in some deficient set, while all finally matched arcs survived that deletion; hence none of those $t$ arcs is worth $1$ to Quinn.",
+          "Fix such a Quinn and one of Quinn's own partitions into $n$ arcs of value at least $1$. A deleted matched arc, having value less than $1$, cannot contain one complete Quinn-arc. Consequently it crosses at most one boundary of Quinn's partition. If it crosses a boundary, deleting it merges the remainders of two adjacent Quinn-arcs, whose combined value is at least $$1+1-1=1.$$ If it lies inside one Quinn-arc, that arc may lose less than $1$ of value; merge its remainder with either neighboring Quinn-arc, again obtaining value at least $(1-1)+1=1$. Thus deleting each matched arc reduces the number of groups by one while preserving a partition into groups of value at least $1$.",
+          "After all $t$ matched arcs are removed, concatenate the remaining pieces around a circle. For each of the remaining $n-t$ people, the argument above gives a partition into $n-t$ consecutive groups, each worth at least $1$. By the induction hypothesis, the remaining cupcakes can be allocated to those people. Together with the $t$ matched assignments, this gives every person value at least $1$."
+        ],
+        "stepsZh": [
+          "对人数 $n$ 归纳；$n=1$ 时显然。任选一人 Pip，并固定她的一个分割，把圆周分成 $n$ 个连续弧段 $A_1,\\ldots,A_n$，每段对 Pip 的价值至少为 $1$。构造二分图：左侧为所有人，右侧为这些弧段；当且仅当某弧段对某人的价值至少为 $1$ 时连边。",
+          "若 Hall 条件成立，则存在覆盖所有人的匹配，直接完成分配。否则选取邻接弧段少于 $|B_1|$ 的人集 $B_1$，删除 $B_1$ 及其所有邻接弧段；在剩余图中重复此操作，直至 Hall 条件成立，再取覆盖所有剩余人的匹配 $\\mathcal M$。该过程必以非空图结束：每次删除的人数不少于弧段数；而 Pip 与每个尚未删除的 Pip 弧段相邻，所以她不可能属于缺陷集合。",
+          "把 $\\mathcal M$ 中每个人与其匹配的 Pip 弧段直接分配，记 $t=|\\mathcal M|$。任一不在 $\\mathcal M$ 中的人 Quinn 都曾在某个缺陷集合中被删除，而最终匹配的弧段当时均未被删除；所以这 $t$ 个弧段对 Quinn 的价值都小于 $1$。",
+          "固定 Quinn，并取她自己的一个 $n$ 段分割，每段价值至少为 $1$。一个被删的匹配弧段因价值小于 $1$，不可能完整包含 Quinn 的某一段，所以至多跨过 Quinn 分割的一个边界。若跨过一个边界，删去该弧段会把 Quinn 的两个相邻段的剩余部分合并，合并后价值至少为 $$1+1-1=1.$$ 若它完全位于 Quinn 的某一段内，则该段损失的价值小于 $1$；把其剩余部分与任一相邻段合并，价值仍至少为 $(1-1)+1=1$。因此每删去一个匹配弧段，分组数减少一，而每组价值仍至少为 $1$。",
+          "删去全部 $t$ 个已分配弧段后，把剩余部分依次拼接成圆周。对其余 $n-t$ 个人，上述论证都给出一个含 $n-t$ 个连续组、且每组价值至少为 $1$ 的分割。由归纳假设，剩余蛋糕可分给这些人；再合并先前的 $t$ 份匹配分配，即得到所求方案。"
+        ],
+        "credit": "Evan Chen, USAMO 2025 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2025-notes.pdf#page=13"
+  }
+}
