@@ -1,0 +1,205 @@
+{
+  "usamo-2024-q1": {
+    "summary": "For an integer $n\\ge3$, list the positive divisors of $n!$ in increasing order, $1=d_1<d_2<\\cdots<d_k=n!$. Determine all $n$ for which the consecutive gaps are nondecreasing: $$d_2-d_1\\le d_3-d_2\\le\\cdots\\le d_k-d_{k-1}.$$",
+    "summaryZh": "设整数 $n\\ge3$，把 $n!$ 的正因数按递增顺序排列为 $1=d_1<d_2<\\cdots<d_k=n!$。求所有使相邻因数间距单调不减的 $n$：$$d_2-d_1\\le d_3-d_2\\le\\cdots\\le d_k-d_{k-1}.$$",
+    "answer": "$n=3$ and $n=4$.",
+    "answerZh": "$n=3$ 或 $n=4$。",
+    "methods": [
+      {
+        "title": "Force a late unit gap and use Bertrand's postulate",
+        "titleZh": "构造后段单位间距并使用 Bertrand 定理",
+        "topics": [
+          {"en": "Factorials and divisors", "zh": "阶乘与因数"},
+          {"en": "Bertrand's postulate", "zh": "Bertrand 定理"},
+          {"en": "Monotone gaps", "zh": "单调间距"}
+        ],
+        "steps": [
+          "Directly list the divisors. For $3!=6$ they are $1,2,3,6$, with gaps $1,1,3$. For $4!=24$ they are $1,2,3,4,6,8,12,24$, with gaps $1,1,1,2,2,4,12$. Thus $n=3,4$ work.",
+          "The cases $5\\le n\\le12$ fail using three consecutive divisors of $n!$: for $n=5$, $$20-15=5>4=24-20;$$ for $n=6$, $$18-15=3>2=20-18;$$ and for $7\\le n\\le12$, the integers $12,14,15$ divide $n!$ while $13$ does not, so they occur consecutively and $$14-12=2>1=15-14.$$",
+          "Now let $n\\ge13$ and put $t=\\lfloor n/2\\rfloor$. Both $t^2-1=(t-1)(t+1)$ and $t^2=t\\cdot t$ divide $n!$; for the square, use the two distinct factorial factors $t$ and $2t\\le n$. Hence $t^2-1$ and $t^2$ are consecutive divisors and produce a gap of $1$.",
+          "Because the first divisor gap is also $2-1=1$ and all gaps are assumed nondecreasing, every gap before $t^2$ must equal $1$. Therefore every integer from $1$ through $t^2$ would have to divide $n!$.",
+          "For $n\\ge13$, one checks $t^2-1\\ge2n$. Bertrand's postulate supplies a prime $p$ with $n<p<2n\\le t^2-1$. The preceding conclusion would make $p$ divide $n!$, impossible because $p>n$. Thus no $n\\ge13$ works, completing the classification."
+        ],
+        "stepsZh": [
+          "直接列举因数。$3!=6$ 的因数为 $1,2,3,6$，间距为 $1,1,3$；$4!=24$ 的因数为 $1,2,3,4,6,8,12,24$，间距为 $1,1,1,2,2,4,12$。所以 $n=3,4$ 均满足要求。",
+          "对 $5\\le n\\le12$，找出 $n!$ 的三个连续因数即可排除：$n=5$ 时，$$20-15=5>4=24-20;$$ $n=6$ 时，$$18-15=3>2=20-18;$$ 当 $7\\le n\\le12$ 时，$12,14,15$ 都整除 $n!$ 而 $13$ 不整除，故它们在因数序列中连续，且 $$14-12=2>1=15-14.$$",
+          "以下设 $n\\ge13$，记 $t=\\lfloor n/2\\rfloor$。$t^2-1=(t-1)(t+1)$ 与 $t^2$ 都整除 $n!$；对 $t^2$，可使用阶乘中的两个不同因子 $t$ 与 $2t\\le n$。因此 $t^2-1,t^2$ 是相邻整数且都是因数，产生一个大小为 $1$ 的间距。",
+          "最前面的因数间距也是 $2-1=1$。若全部间距单调不减，则在到达 $t^2$ 以前的每个间距都只能等于 $1$，从而 $1$ 到 $t^2$ 的每个整数都必须整除 $n!$。",
+          "当 $n\\ge13$ 时可验证 $t^2-1\\ge2n$。由 Bertrand 定理，存在素数 $p$ 满足 $n<p<2n\\le t^2-1$。上一步却迫使 $p\\mid n!$，这与 $p>n$ 矛盾。因此 $n\\ge13$ 均不成立，所求只有 $3,4$。"
+        ],
+        "credit": "Evan Chen, USAMO 2024 Solution Notes; proof rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2024-notes.pdf#page=3"
+  },
+  "usamo-2024-q2": {
+    "summary": "Finite integer sets $S_1,\\ldots,S_{100}$ have nonempty common intersection. For every nonempty subcollection $T$, the size of the intersection of the sets in $T$ is divisible by $|T|$. Find the smallest possible number of integers that belong to at least $50$ of the sets.",
+    "summaryZh": "有限整数集 $S_1,\\ldots,S_{100}$ 的总交集非空。对任意非空子族 $T$，其中各集合的交集大小都能被 $|T|$ 整除。求至少属于 $50$ 个集合的整数个数的最小可能值。",
+    "answer": "$50\\binom{100}{50}$.",
+    "answerZh": "$50\\binom{100}{50}$。",
+    "methods": [
+      {
+        "title": "Membership vectors and a divisibility-preserving push-down",
+        "titleZh": "成员向量与保持整除性的下推操作",
+        "topics": [
+          {"en": "Set systems", "zh": "集合族"},
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Divisibility invariants", "zh": "整除不变量"},
+          {"en": "Smoothing", "zh": "平滑化"}
+        ],
+        "steps": [
+          "Encode an integer by its membership vector $v\\in\\{0,1\\}^{100}$, and let $f(v)$ count integers having exactly that vector. For a nonzero vector $u$, the hypothesis becomes $$|u|\\mid\\sum_{v\\supseteq u}f(v).\\tag{1}$$ The desired quantity is $$A=\\sum_{|v|\\ge50}f(v),$$ and the nonempty total intersection says $f(1,\\ldots,1)>0$.",
+          "Only the values with $|v|\\ge50$ matter for minimizing $A$. After choosing them so that (1) holds for all such $u$, choose the remaining $f(u)$ by descending induction on $|u|$: increase $f(u)$ to the required nonnegative residue modulo $|u|$. This does not alter $A$.",
+          "A construction is $$f_0(v)=2|v|-100\\qquad(|v|\\ge50).$$ If $|u|=100-r$, then $$\\sum_{v\\supseteq u}f_0(v)=\\sum_{j=0}^{r}\\binom rj(100-2j)=(100-r)2^r,$$ which is divisible by $|u|$. Also $f_0(1,\\ldots,1)=100>0$, so the lower layers can be completed as above.",
+          "Its objective value is $$A_0=\\sum_{s=50}^{100}\\binom{100}{s}(2s-100)=50\\binom{100}{50},$$ using $s\\binom{100}{s}=100\\binom{99}{s-1}$ and the symmetry of the binomial coefficients.",
+          "For the lower bound, whenever $f(v)\\ge|v|$ with $|v|\\ge50$, perform a push-down: subtract $|v|$ from $f(v)$ and add $1$ to each of its $|v|$ immediate sub-vectors. For every $u\\subseteq v$, the sum in (1) changes by a multiple of $|u|$, so all divisibility conditions survive. The value of $A$ is unchanged if $|v|>50$ and decreases by $50$ if $|v|=50$.",
+          "Push down level by level, first making the top value $100$, then making $0\\le f(v)<|v|$ on levels $99,98,\\ldots,50$. Descending induction in (1) gives $$f(v)\\equiv f_0(v)\\pmod{|v|}.$$ Both sides lie in $[0,|v|)$, hence $f(v)=f_0(v)$. The process never increased $A$, so every original system has $A\\ge A_0$, and the construction is optimal."
+        ],
+        "stepsZh": [
+          "用成员向量 $v\\in\\{0,1\\}^{100}$ 编码每个整数，并令 $f(v)$ 表示成员向量恰为 $v$ 的整数个数。对任一非零向量 $u$，题设等价于 $$|u|\\mid\\sum_{v\\supseteq u}f(v).\\tag{1}$$ 目标量为 $$A=\\sum_{|v|\\ge50}f(v),$$ 而总交集非空等价于 $f(1,\\ldots,1)>0$。",
+          "最小化 $A$ 时只需先规定 $|v|\\ge50$ 的各层。若这些层已使 (1) 对所有相应的 $u$ 成立，则可按 $|u|$ 递减逐层选取其余 $f(u)$：把 $f(u)$ 取成满足模 $|u|$ 条件的非负余数即可。这不会改变 $A$。",
+          "构造 $$f_0(v)=2|v|-100\\qquad(|v|\\ge50).$$ 若 $|u|=100-r$，则 $$\\sum_{v\\supseteq u}f_0(v)=\\sum_{j=0}^{r}\\binom rj(100-2j)=(100-r)2^r,$$ 能被 $|u|$ 整除；且 $f_0(1,\\ldots,1)=100>0$，故低层可按上一步补全。",
+          "该构造的目标值为 $$A_0=\\sum_{s=50}^{100}\\binom{100}{s}(2s-100)=50\\binom{100}{50},$$ 其中使用 $s\\binom{100}{s}=100\\binom{99}{s-1}$ 及二项式系数的对称性。",
+          "为证下界，若 $|v|\\ge50$ 且 $f(v)\\ge|v|$，作一次下推：从 $f(v)$ 减去 $|v|$，并给它的每个直接子向量各加 $1$。对每个 $u\\subseteq v$，(1) 中的和只改变 $|u|$ 的倍数，故全部整除条件保持不变。当 $|v|>50$ 时 $A$ 不变；当 $|v|=50$ 时 $A$ 减少 $50$。",
+          "从顶层开始逐层下推：先使顶层值变为 $100$，再使第 $99,98,\\ldots,50$ 层均满足 $0\\le f(v)<|v|$。由 (1) 对层数递降归纳，得到 $$f(v)\\equiv f_0(v)\\pmod{|v|}.$$ 两者都在 $[0,|v|)$ 内，故必相等。下推过程从不增大 $A$，所以原系统均有 $A\\ge A_0$，构造达到最小值。"
+        ],
+        "credit": "Evan Chen, USAMO 2024 Solution Notes; rewritten with the completion and smoothing details made explicit."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2024-notes.pdf#page=4"
+  },
+  "usamo-2024-q3": {
+    "summary": "A regular $n$-gon, $n\\ge3$, is triangulated into $n-2$ triangles. Each triangle receives one of $m$ colors, and the total area assigned to every color must be the same. Determine all positive-integer pairs $(m,n)$ for which this is possible.",
+    "summaryZh": "把正 $n$ 边形（$n\\ge3$）三角剖分成 $n-2$ 个三角形，并给每个三角形染上 $m$ 种颜色之一，要求每种颜色对应三角形的面积和相等。求所有可行的正整数对 $(m,n)$。",
+    "answer": "Exactly when $m$ is a proper divisor of $n$: $m\\mid n$ and $m<n$.",
+    "answerZh": "当且仅当 $m$ 是 $n$ 的真因数，即 $m\\mid n$ 且 $m<n$。",
+    "methods": [
+      {
+        "title": "Root-of-unity area sums",
+        "titleZh": "单位根面积求和",
+        "topics": [
+          {"en": "Regular polygons", "zh": "正多边形"},
+          {"en": "Complex numbers", "zh": "复数"},
+          {"en": "Roots of unity", "zh": "单位根"},
+          {"en": "Algebraic integers", "zh": "代数整数"}
+        ],
+        "steps": [
+          "Let $\\omega=e^{2\\pi i/n}$ and use $1,\\omega,\\ldots,\\omega^{n-1}$ as the vertices. A shoelace calculation shows that the signed area of the triangle with vertices $\\omega^k,\\omega^{k+a},\\omega^{k+b}$ is $$T(a,b)=\\frac{(\\omega^a-1)(\\omega^b-1)(\\omega^{-a}-\\omega^{-b})}{2i}.\\tag{1}$$",
+          "Assume $m\\mid n$ and $m<n$. Draw the fan from vertex $1$ and color its triangles cyclically by the residue of their index modulo $m$. It is convenient to include the two zero-area degenerate end triangles. For color $r$, expansion of (1) gives its area as $$\\frac{\\omega-1}{2i}\\left[\\frac nm(1+\\omega^{-1})+\\sum_{j\\equiv r\\ (m)}(\\omega^{-j}-\\omega^j)\\right].$$",
+          "Because $m\\mid n$, each residue class contains a complete geometric progression in $\\omega^m$, so $$\\sum_{j\\equiv r\\ (m)}\\omega^j=\\sum_{j\\equiv r\\ (m)}\\omega^{-j}=0.$$ Hence every color has the same area $$S=\\frac nm\\frac{(\\omega-1)(\\omega^{-1}+1)}{2i},$$ proving sufficiency.",
+          "Conversely, equal positive area for all colors implies $m\\le n-2$, in particular $m<n$. Formula (1) also gives a divisibility lemma: after multiplying any triangle area by $$\\frac{2i}{(\\omega-1)(\\omega^{-1}+1)},$$ the result is an algebraic integer. Indeed, the three factors in (1) contain both the required $\\omega-1$ and $\\omega+1$ factors; the latter follows by a parity check on $a,b$.",
+          "The common color area must be total polygon area divided by $m$, which is the same $S$ displayed above. Scaling $S$ by the preceding factor yields the rational number $n/m$. Since it must be an algebraic integer and every rational algebraic integer is an integer, $n/m\\in\\mathbb Z$. Thus $m\\mid n$, proving necessity."
+        ],
+        "stepsZh": [
+          "令 $\\omega=e^{2\\pi i/n}$，把正多边形顶点记为 $1,\\omega,\\ldots,\\omega^{n-1}$。用复数形式的鞋带公式可得：顶点为 $\\omega^k,\\omega^{k+a},\\omega^{k+b}$ 的三角形有向面积为 $$T(a,b)=\\frac{(\\omega^a-1)(\\omega^b-1)(\\omega^{-a}-\\omega^{-b})}{2i}.\\tag{1}$$",
+          "先设 $m\\mid n$ 且 $m<n$。从顶点 $1$ 作扇形剖分，并按三角形指标模 $m$ 的余数循环染色；为方便求和，把两端面积为零的退化三角形也计入。对颜色 $r$，展开 (1) 得其面积为 $$\\frac{\\omega-1}{2i}\\left[\\frac nm(1+\\omega^{-1})+\\sum_{j\\equiv r\\ (m)}(\\omega^{-j}-\\omega^j)\\right].$$",
+          "因 $m\\mid n$，每个同余类中的幂构成关于 $\\omega^m$ 的完整等比数列，所以 $$\\sum_{j\\equiv r\\ (m)}\\omega^j=\\sum_{j\\equiv r\\ (m)}\\omega^{-j}=0.$$ 因而每种颜色的面积均为 $$S=\\frac nm\\frac{(\\omega-1)(\\omega^{-1}+1)}{2i},$$ 充分性得证。",
+          "反之，各颜色面积相等且为正，故 $m\\le n-2$，特别地 $m<n$。由 (1) 还可得整除引理：任意三角形面积乘以 $$\\frac{2i}{(\\omega-1)(\\omega^{-1}+1)}$$ 后都是代数整数。事实上，(1) 的三个因子含有所需的 $\\omega-1$ 与 $\\omega+1$ 因子；后者对 $a,b$ 的奇偶性分类即可验证。",
+          "每种颜色的公共面积等于正多边形总面积除以 $m$，即上式的 $S$。用前述因子缩放 $S$ 得到有理数 $n/m$。它必须是代数整数，而有理代数整数只能是整数，因此 $n/m\\in\\mathbb Z$，即 $m\\mid n$。必要性成立。"
+        ],
+        "credit": "Evan Chen, USAMO 2024 Solution Notes; the root-of-unity proof is reorganized and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2024-notes.pdf#page=7"
+  },
+  "usamo-2024-q4": {
+    "summary": "A circular necklace has $mn$ beads, each red or blue. Determine all positive-integer pairs $(m,n)$ for which the colors can be arranged so that, for every way of cutting the necklace into $m$ consecutive blocks of $n$ beads, the $m$ blocks have pairwise distinct red-bead counts.",
+    "summaryZh": "一个圆环项链有 $mn$ 颗珠子，每颗为红色或蓝色。求所有正整数对 $(m,n)$，使得可将珠子染色，并保证无论从何处把项链切成 $m$ 个连续的、每段含 $n$ 颗珠子的区块，这 $m$ 段中的红珠数都两两不同。",
+    "answer": "Exactly the pairs satisfying $m\\le n+1$.",
+    "answerZh": "恰为所有满足 $m\\le n+1$ 的正整数对。",
+    "methods": [
+      {
+        "title": "A staircase necklace construction",
+        "titleZh": "阶梯形项链构造",
+        "topics": [
+          {"en": "Constructive combinatorics", "zh": "构造组合"},
+          {"en": "Circular sequences", "zh": "循环序列"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"}
+        ],
+        "steps": [
+          "Necessity is immediate: a block of length $n$ can contain only $0,1,\\ldots,n$ red beads. Since the $m$ block counts must be distinct, $m\\le n+1$.",
+          "First construct the extremal case $m=n+1$. Arrange the circular word as $n+1$ consecutive rows of length $n$: $$R^n, R^{n-1}B, R^{n-2}B^2,\\ldots,B^n.$$ Cutting into blocks of length $n$ corresponds to choosing a common offset $s\\in\\{0,1,\\ldots,n-1\\}$ in these rows.",
+          "Index a row by its original red count $r\\in\\{0,1,\\ldots,n\\}$. After shifting the cuts by $s$ beads, its new red count is $$\\begin{cases}r,&r>s,\\\\r-1,&s\\ge r>0,\\\\s,&r=0.\\end{cases}$$ Thus the $n+1$ counts are exactly $0,1,\\ldots,n$ in some order, so they remain pairwise distinct for every cut.",
+          "The case $m=1$ is automatic. For $2\\le m<n+1$, start with the preceding extremal construction for $(m,m-1)$, which has $m$ rows of length $m-1$. Prepend $t=n+1-m$ blue beads to every row, making each row length $n$, and concatenate the rows around the circle.",
+          "For offsets within the common blue prefixes, the original distinct row counts $0,1,\\ldots,m-1$ do not change. Once an offset passes the prefixes, the boundary motion is exactly a shifted cut in the $(m,m-1)$ staircase core, whose counts are distinct by the extremal case. Hence every $m\\le n+1$ is achievable."
+        ],
+        "stepsZh": [
+          "必要性很直接：长度为 $n$ 的区块中红珠数只能是 $0,1,\\ldots,n$。若 $m$ 个区块的计数两两不同，就必须有 $m\\le n+1$。",
+          "先构造极值情形 $m=n+1$。把循环序列写成 $n+1$ 个长度为 $n$ 的连续行：$$R^n, R^{n-1}B, R^{n-2}B^2,\\ldots,B^n.$$ 切成长度为 $n$ 的区块，等价于对所有行使用同一偏移量 $s\\in\\{0,1,\\ldots,n-1\\}$。",
+          "用原红珠数 $r\\in\\{0,1,\\ldots,n\\}$ 标记各行。把切口移动 $s$ 颗后，该行的新红珠数为 $$\\begin{cases}r,&r>s,\\\\r-1,&s\\ge r>0,\\\\s,&r=0.\\end{cases}$$ 因此 $n+1$ 个计数仍恰为 $0,1,\\ldots,n$ 的一个排列，任意切法下都两两不同。",
+          "$m=1$ 时结论显然。对 $2\\le m<n+1$，从参数为 $(m,m-1)$ 的上述极值构造出发，它有 $m$ 行，每行长度 $m-1$。在每行开头补上 $t=n+1-m$ 颗蓝珠，使每行长度变为 $n$，再把各行首尾相接成圆环。",
+          "当偏移仍处于各行共同的蓝色前缀时，原有的互异计数 $0,1,\\ldots,m-1$ 不变；越过前缀后，切口在长度 $m-1$ 的阶梯核心中的移动恰是极值构造的某次平移，计数仍互异。因此每个 $m\\le n+1$ 都能实现。"
+        ],
+        "credit": "Evan Chen, USAMO 2024 Solution Notes; the general staircase construction is rewritten algebraically for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2024-notes.pdf#page=9"
+  },
+  "usamo-2024-q5": {
+    "summary": "Inside acute triangle $ABC$, choose $D$ so that $\\angle DAC=\\angle ACB$ and $\\angle BDC=90^\\circ+\\angle BAC$. On ray $BD$, choose $E$ with $AE=EC$, and let $M$ be the midpoint of $BC$. Prove that $AB$ is tangent to the circumcircle of $BEM$.",
+    "summaryZh": "在锐角三角形 $ABC$ 内取点 $D$，满足 $\\angle DAC=\\angle ACB$ 且 $\\angle BDC=90^\\circ+\\angle BAC$。在射线 $BD$ 上取点 $E$，使 $AE=EC$；令 $M$ 为 $BC$ 的中点。证明 $AB$ 与三角形 $BEM$ 的外接圆相切。",
+    "answer": "$AB$ is tangent to $(BEM)$ at $B$.",
+    "answerZh": "$AB$ 在 $B$ 点与圆 $(BEM)$ 相切。",
+    "methods": [
+      {
+        "title": "Isosceles trapezoid and a reflected point",
+        "titleZh": "等腰梯形与反射点",
+        "topics": [
+          {"en": "Directed angles", "zh": "有向角"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Tangency", "zh": "切线"},
+          {"en": "Homothety", "zh": "位似"}
+        ],
+        "steps": [
+          "Complete the isosceles trapezoid $ABQC$ with bases $AC\\parallel BQ$. Its symmetry gives $\\angle QAC=\\angle ACB$, so the hypothesis places $D$ on $AQ$. Reflect $B$ across $E$ to $F$; then $B,E,F$ are collinear and $E$ is the midpoint of $BF$.",
+          "Since $AE=CE$, point $E$ lies on the perpendicular bisector of $AC$. Under the homothety centered at $B$ with factor $2$, this perpendicular bisector maps to the line $QF$; hence $QF\\perp AC$.",
+          "We show $D,Q,C,F$ are cyclic. Using $D,B,F$ collinear and the given angle at $D$, $$\\measuredangle FDC=-\\measuredangle CDB=180^\\circ-(90^\\circ+\\measuredangle CAB)=90^\\circ-\\measuredangle CAB.$$ The equal base angles of the trapezoid give $\\angle QCA=\\angle CAB$; together with $QF\\perp AC$, the last expression equals $\\measuredangle FQC$. Thus $\\measuredangle FDC=\\measuredangle FQC$, proving the cyclicity.",
+          "Now use $E$ as midpoint of $BF$ and $M$ as midpoint of $BC$. The midpoint theorem gives $EM\\parallel FC$, so $$\\measuredangle BEM=\\measuredangle BFC=\\measuredangle DFC.$$",
+          "From the cyclic quadrilateral and then the trapezoid, $$\\measuredangle DFC=\\measuredangle DQC=\\measuredangle AQC=\\measuredangle ABC=\\measuredangle ABM.$$ Therefore $\\angle BEM=\\angle ABM$; by the tangent-chord theorem, $AB$ is tangent to $(BEM)$ at $B$."
+        ],
+        "stepsZh": [
+          "补出以 $AC,BQ$ 为两底的等腰梯形 $ABQC$，其中 $AC\\parallel BQ$。由对称性，$\\angle QAC=\\angle ACB$，故题设说明 $D$ 位于 $AQ$ 上。把 $B$ 关于 $E$ 对称到 $F$；于是 $B,E,F$ 共线，且 $E$ 是 $BF$ 的中点。",
+          "由 $AE=CE$，点 $E$ 在 $AC$ 的垂直平分线上。以 $B$ 为中心、倍率为 $2$ 的位似把这条垂直平分线映为直线 $QF$，因此 $QF\\perp AC$。",
+          "证明 $D,Q,C,F$ 共圆。利用 $D,B,F$ 共线及题设的 $D$ 点角条件，$$\\measuredangle FDC=-\\measuredangle CDB=180^\\circ-(90^\\circ+\\measuredangle CAB)=90^\\circ-\\measuredangle CAB.$$ 等腰梯形的底角给出 $\\angle QCA=\\angle CAB$；再结合 $QF\\perp AC$，上式等于 $\\measuredangle FQC$。所以 $\\measuredangle FDC=\\measuredangle FQC$，四点共圆。",
+          "$E$ 是 $BF$ 中点，$M$ 是 $BC$ 中点，由中位线定理 $EM\\parallel FC$，所以 $$\\measuredangle BEM=\\measuredangle BFC=\\measuredangle DFC.$$",
+          "由圆内接四边形及等腰梯形，$$\\measuredangle DFC=\\measuredangle DQC=\\measuredangle AQC=\\measuredangle ABC=\\measuredangle ABM.$$ 因而 $\\angle BEM=\\angle ABM$。由切线—弦定理的逆命题，$AB$ 在 $B$ 点与圆 $(BEM)$ 相切。"
+        ],
+        "credit": "Anton Trygub's construction as presented in Evan Chen, USAMO 2024 Solution Notes; rewritten and expanded for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2024-notes.pdf#page=11"
+  },
+  "usamo-2024-q6": {
+    "summary": "Let $n>2$ and $1\\le\\ell\\le n$. For any $k$, nonnegative $x_1,\\ldots,x_k$, and subsets $A_i\\subseteq\\{1,\\ldots,n\\}$ with $|A_i|\\ge\\ell$, find the largest real $c$ such that $$\\sum_{i,j=1}^{k}x_ix_j\\frac{|A_i\\cap A_j|^2}{|A_i||A_j|}\\ge c\\left(\\sum_{i=1}^{k}x_i\\right)^2$$ always holds.",
+    "summaryZh": "设 $n>2$ 且 $1\\le\\ell\\le n$。对任意正整数 $k$、非负数 $x_1,\\ldots,x_k$ 以及满足 $A_i\\subseteq\\{1,\\ldots,n\\}$、$|A_i|\\ge\\ell$ 的集合，求使下式恒成立的最大实数 $c$：$$\\sum_{i,j=1}^{k}x_ix_j\\frac{|A_i\\cap A_j|^2}{|A_i||A_j|}\\ge c\\left(\\sum_{i=1}^{k}x_i\\right)^2.$$",
+    "answer": "$\\displaystyle c=\\frac{n+\\ell^2-2\\ell}{n(n-1)}$.",
+    "answerZh": "$\\displaystyle c=\\frac{n+\\ell^2-2\\ell}{n(n-1)}$。",
+    "methods": [
+      {
+        "title": "Embed intersections as vectors and optimize Cauchy-Schwarz",
+        "titleZh": "把交集嵌入向量并优化 Cauchy–Schwarz",
+        "topics": [
+          {"en": "Cauchy-Schwarz inequality", "zh": "Cauchy–Schwarz 不等式"},
+          {"en": "Vector embeddings", "zh": "向量嵌入"},
+          {"en": "Extremal set systems", "zh": "极值集合族"}
+        ],
+        "steps": [
+          "Work in $\\mathbb R^{n^2}$ with coordinates indexed by ordered pairs $(p,q)$. For each $A_i$, define $$v_i[p,q]=\\begin{cases}|A_i|^{-1},&p,q\\in A_i,\\\\0,&\\text{otherwise},\\end{cases}\\qquad v=\\sum_i x_iv_i.$$ Then $\\langle v_i,v_j\\rangle=|A_i\\cap A_j|^2/(|A_i||A_j|)$, so the left side of the desired inequality is $\\|v\\|^2$.",
+          "Let $e$ be the vector supported by the diagonal coordinates $(p,p)$ with value $1$, and let $\\mathbf1$ be the all-ones vector. Directly, $$\\langle e,v\\rangle=\\sum_i x_i,\\qquad \\langle\\mathbf1,v\\rangle=\\sum_i x_i|A_i|\\ge\\ell\\sum_i x_i.$$",
+          "For nonnegative $\\alpha,\\beta$, not both zero, Cauchy-Schwarz gives $$\\|v\\|\\ge\\frac{(\\alpha+\\ell\\beta)\\sum_i x_i}{\\sqrt{n(\\alpha+\\beta)^2+(n^2-n)\\beta^2}}.$$ Choose $\\alpha=n-\\ell$ and $\\beta=\\ell-1$. These parameters are valid for every $1\\le\\ell\\le n$. Squaring and simplifying yields $$\\|v\\|^2\\ge\\frac{n+\\ell^2-2\\ell}{n(n-1)}\\left(\\sum_i x_i\\right)^2.$$",
+          "It remains to show sharpness. Take all $\\binom n\\ell$ subsets of size $\\ell$ and give each weight $x_i=1$. For this family, $$v[p,p]=\\binom{n-1}{\\ell-1}/\\ell,\\qquad v[p,q]=\\binom{n-2}{\\ell-2}/\\ell\\; (p\\ne q),$$ where $\\binom{n-2}{-1}=0$ when $\\ell=1$.",
+          "The binomial identity $\\binom{n-1}{\\ell-1}/\\binom{n-2}{\\ell-2}=(n-1)/(\\ell-1)$ (interpreted directly when $\\ell=1$) shows that $v$ is a scalar multiple of $w=(n-\\ell)e+(\\ell-1)\\mathbf1$. This also holds at $\\ell=n$. Hence equality holds in Cauchy-Schwarz and in $|A_i|\\ge\\ell$. No larger constant can work, proving the stated value is optimal."
+        ],
+        "stepsZh": [
+          "在 $\\mathbb R^{n^2}$ 中工作，坐标用有序对 $(p,q)$ 标记。对每个 $A_i$ 定义 $$v_i[p,q]=\\begin{cases}|A_i|^{-1},&p,q\\in A_i,\\\\0,&\\text{其他},\\end{cases}\\qquad v=\\sum_i x_iv_i.$$ 则 $\\langle v_i,v_j\\rangle=|A_i\\cap A_j|^2/(|A_i||A_j|)$，所以待证不等式左端正是 $\\|v\\|^2$。",
+          "令 $e$ 在对角坐标 $(p,p)$ 处取 $1$、其余为 $0$；令 $\\mathbf1$ 为全 $1$ 向量。直接计算得 $$\\langle e,v\\rangle=\\sum_i x_i,\\qquad \\langle\\mathbf1,v\\rangle=\\sum_i x_i|A_i|\\ge\\ell\\sum_i x_i.$$",
+          "对非负数 $\\alpha,\\beta$（不同时为零），由 Cauchy–Schwarz，$$\\|v\\|\\ge\\frac{(\\alpha+\\ell\\beta)\\sum_i x_i}{\\sqrt{n(\\alpha+\\beta)^2+(n^2-n)\\beta^2}}.$$ 取 $\\alpha=n-\\ell$、$\\beta=\\ell-1$；对每个 $1\\le\\ell\\le n$，这两个参数都合法。平方并化简得到 $$\\|v\\|^2\\ge\\frac{n+\\ell^2-2\\ell}{n(n-1)}\\left(\\sum_i x_i\\right)^2.$$",
+          "再证常数不可增大。取全部 $\\binom n\\ell$ 个大小为 $\\ell$ 的子集，并令各权重 $x_i=1$。此时 $$v[p,p]=\\binom{n-1}{\\ell-1}/\\ell,\\qquad v[p,q]=\\binom{n-2}{\\ell-2}/\\ell\\; (p\\ne q),$$ 其中当 $\\ell=1$ 时约定 $\\binom{n-2}{-1}=0$。",
+          "二项式恒等式 $\\binom{n-1}{\\ell-1}/\\binom{n-2}{\\ell-2}=(n-1)/(\\ell-1)$（$\\ell=1$ 时直接核对）表明 $v$ 是 $w=(n-\\ell)e+(\\ell-1)\\mathbf1$ 的数量倍；$\\ell=n$ 的端点也同样成立。因此 Cauchy–Schwarz 及 $|A_i|\\ge\\ell$ 两处都取等号。故任何更大的常数都不成立，所给 $c$ 即为最优值。"
+        ],
+        "credit": "Evan Chen, USAMO 2024 Solution Notes; the vector proof and equality case are rewritten for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2024-notes.pdf#page=16"
+  }
+}
