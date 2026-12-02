@@ -1,0 +1,634 @@
+{
+  "step-2023-p2-q1": {
+    "summary": "Let $F(x)=(1+x^2)^{-3/2}$. For $0<a<b$, show that $x=1/t$ sends $\\int_a^b F(x)\\,dx$ to $\\int_{1/a}^{1/b}-tF(t)\\,dt$. Evaluate the integrals of $F$ over $[1/2,2]$ and $[-2,2]$. Now integrate over $[1/2,2]$ throughout. Show that the integrals of $(1+x^2)^{-2}$ and $x^2(1+x^2)^{-2}$ both equal half the integral of $(1+x^2)^{-1}$ and obtain their value. Finally integrate $(1-x)/(x\\sqrt{1+x^2})$ over the same interval.",
+    "summaryZh": "令 $F(x)=(1+x^2)^{-3/2}$。对 $0<a<b$，证明 $x=1/t$ 将 $\\int_a^b F(x)\\,dx$ 化为 $\\int_{1/a}^{1/b}-tF(t)\\,dt$。分别求 $F$ 在 $[1/2,2]$ 和 $[-2,2]$ 上的积分。以下积分区间均取 $[1/2,2]$。证明 $(1+x^2)^{-2}$ 与 $x^2(1+x^2)^{-2}$ 的积分都等于 $(1+x^2)^{-1}$ 的积分的一半，求其值。最后求 $(1-x)/(x\\sqrt{1+x^2})$ 在同一区间上的积分。",
+    "answer": "The first values are $1/\\sqrt5$ and $4/\\sqrt5$. The two equal integrals are each $\\tfrac12\\arctan(3/4)$. The final integral is $0$.",
+    "answerZh": "前两积分依次为 $1/\\sqrt5$、$4/\\sqrt5$。相等的两积分均为 $\\tfrac12\\arctan(3/4)$。最后的积分为 $0$。",
+    "topics": [
+      {
+        "en": "Reciprocal substitution",
+        "zh": "倒数换元"
+      },
+      {
+        "en": "Definite integrals",
+        "zh": "定积分"
+      },
+      {
+        "en": "Symmetry",
+        "zh": "对称性"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=3",
+    "methods": [
+      {
+        "title": "Use reciprocal symmetry on a self-mapped interval",
+        "titleZh": "利用区间在倒数变换下的不变性",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Reciprocal substitution",
+            "zh": "倒数换元"
+          },
+          {
+            "en": "Definite integrals",
+            "zh": "定积分"
+          },
+          {
+            "en": "Symmetry",
+            "zh": "对称性"
+          }
+        ],
+        "steps": [
+          "With $x=1/t$ and $t>0$, $dx=-t^{-2}dt$ and $(1+x^2)^{3/2}=(1+t^2)^{3/2}/t^3$. Hence $\\int_a^b(1+x^2)^{-3/2}dx=\\int_{1/a}^{1/b}-t(1+t^2)^{-3/2}dt$.",
+          "For $[1/2,2]$ the reciprocal substitution reverses the same interval, so the integral becomes $\\int_{1/2}^2t(1+t^2)^{-3/2}dt=[-(1+t^2)^{-1/2}]_{1/2}^2=1/\\sqrt5$. On $[0,1/2]$, apply the same formula on $[a,1/2]$ and let $a\\downarrow0$; it contributes another $1/\\sqrt5$. Evenness therefore gives $4/\\sqrt5$ on $[-2,2]$.",
+          "Let $J=\\int_{1/2}^2(1+x^2)^{-2}dx$. The same substitution gives $J=\\int_{1/2}^2x^2(1+x^2)^{-2}dx=:K$. Adding integrands yields $J+K=\\int_{1/2}^2(1+x^2)^{-1}dx$, so $J=K=\\tfrac12(\\arctan2-\\arctan\\tfrac12)=\\tfrac12\\arctan\\tfrac34$.",
+          "For $L=\\int_{1/2}^2(1-x)/(x\\sqrt{1+x^2})dx$, the substitution $x=1/t$ transforms the integral into $-L$ on the same interval. Thus $2L=0$ and $L=0$. This also explains the cancellation of the positive part on $[1/2,1]$ and the negative part on $[1,2]$."
+        ],
+        "stepsZh": [
+          "令 $x=1/t$。因 $t>0$，有 $dx=-t^{-2}dt$ 且 $(1+x^2)^{3/2}=(1+t^2)^{3/2}/t^3$，故 $\\int_a^b(1+x^2)^{-3/2}dx=\\int_{1/a}^{1/b}-t(1+t^2)^{-3/2}dt$。",
+          "区间 $[1/2,2]$ 在倒数变换下仅反向，因此积分化为 $\\int_{1/2}^2t(1+t^2)^{-3/2}dt=[-(1+t^2)^{-1/2}]_{1/2}^2=1/\\sqrt5$。对 $[0,1/2]$，先在 $[a,1/2]$ 使用公式再令 $a\\downarrow0$，也得 $1/\\sqrt5$；再由偶性知 $[-2,2]$ 上积分为 $4/\\sqrt5$。",
+          "记 $J=\\int_{1/2}^2(1+x^2)^{-2}dx$。同一换元给出 $J=\\int_{1/2}^2x^2(1+x^2)^{-2}dx=:K$。两被积函数相加后为 $(1+x^2)^{-1}$，故 $J=K=\\tfrac12(\\arctan2-\\arctan\\tfrac12)=\\tfrac12\\arctan\\tfrac34$。",
+          "对 $L=\\int_{1/2}^2(1-x)/(x\\sqrt{1+x^2})dx$ 再作 $x=1/t$，所得仍是同一区间上的积分但符号相反，即 $L=-L$。因此 $L=0$；这也说明 $[1/2,1]$ 的正面积与 $[1,2]$ 的负面积恰好抵消。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q2": {
+    "summary": "A three-variable system is formed from a map $D$ by $y=D(x)$, $z=D(y)$, $x=D(z)$. First take $D(t)=2t/(1-t^2)$. Set $x=\\tan\\alpha$, derive $y=\\tan(2\\alpha)$ and $\\tan\\alpha=\\tan(8\\alpha)$, and find every ordered real triple. Express each coordinate as a tangent of an angle in $(-\\pi/2,\\pi/2)$. Count the real triples for $D(t)=(3t-t^3)/(1-3t^2)$, respecting all denominator restrictions. Finally take $D(t)=2t^2-1$. Count the solutions with all coordinates in $[-1,1]$, then use the degree of the resulting polynomial in $x$ to prove there are no others.",
+    "summaryZh": "对映射 $D$ 考虑三元方程组 $y=D(x)$、$z=D(y)$、$x=D(z)$。先取 $D(t)=2t/(1-t^2)$。令 $x=\\tan\\alpha$，导出 $y=\\tan(2\\alpha)$ 与 $\\tan\\alpha=\\tan(8\\alpha)$，求所有有序实数解，并将每一坐标表示成 $(-\\pi/2,\\pi/2)$ 内某角的正切。再取 $D(t)=(3t-t^3)/(1-3t^2)$，注意分母限制，求实数解组数。最后令 $D(t)=2t^2-1$，求三个坐标都落在 $[-1,1]$ 内的解组数，并利用消元所得关于 $x$ 的多项式次数证明没有其他解。",
+    "answer": "Let $[j]$ denote the representative of $j$ modulo 7 in $\\{-3,-2,-1,0,1,2,3\\}$ and put $T_j=\\tan([j]\\pi/7)$. The first seven triples are $(T_j,T_{2j},T_{4j})$ for $-3\\le j\\le3$. The triple-angle system has $25$ solutions. The quadratic map has eight, exhausting the degree-eight equation.",
+    "answerZh": "令 $[j]$ 表示 $j$ 模 7 在 $\\{-3,-2,-1,0,1,2,3\\}$ 中的代表，记 $T_j=\\tan([j]\\pi/7)$。首问七组解为 $(T_j,T_{2j},T_{4j})$，$-3\\le j\\le3$。三倍角系统有 $25$ 组解；二次映射有八组解，已穷尽八次方程可能的根。",
+    "topics": [
+      {
+        "en": "Tangent multiple-angle formulas",
+        "zh": "正切倍角公式"
+      },
+      {
+        "en": "Function iteration",
+        "zh": "函数迭代"
+      },
+      {
+        "en": "Polynomial degree",
+        "zh": "多项式次数"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=7",
+    "methods": [
+      {
+        "title": "Convert the iterations to angle multiplication and count carefully",
+        "titleZh": "把迭代化为倍角并严格计数",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Tangent multiple-angle formulas",
+            "zh": "正切倍角公式"
+          },
+          {
+            "en": "Function iteration",
+            "zh": "函数迭代"
+          },
+          {
+            "en": "Polynomial degree",
+            "zh": "多项式次数"
+          }
+        ],
+        "steps": [
+          "For $D(t)=2t/(1-t^2)$, write $x=\\tan\\alpha$ with $-\\pi/2<\\alpha<\\pi/2$. The equations give $y=\\tan2\\alpha$, $z=\\tan4\\alpha$, and $x=\\tan8\\alpha$. Thus $7\\alpha=k\\pi$, so $k=-3,-2,\\ldots,3$. None makes a forbidden denominator zero. Reducing $2k$ and $4k$ modulo $7$ gives exactly $(T_k,T_{2k},T_{4k})$, with representatives in $\\{-3,\\ldots,3\\}$.",
+          "For $D(t)=(3t-t^3)/(1-3t^2)$, the triple-angle formula gives $y=\\tan3\\alpha$, $z=\\tan9\\alpha$, $x=\\tan27\\alpha$. Hence $26\\alpha=k\\pi$ and $-13<k<13$, giving 25 candidates. A zero denominator would require $3^jk\\pi/26\\equiv\\pm\\pi/6\\pmod\\pi$, impossible modulo $3$; an undefined tangent would force $13\\mid k$ but does not occur. Therefore all 25 are valid.",
+          "For $D(t)=2t^2-1$, put $x=\\cos\\alpha$, $0\\le\\alpha\\le\\pi$. Then $y=\\cos2\\alpha$, $z=\\cos4\\alpha$, and $x=\\cos8\\alpha$. The equations $8\\alpha=\\alpha+2m\\pi$ or $8\\alpha=-\\alpha+2n\\pi$ give four and five values respectively, with only $\\alpha=0$ repeated, hence eight solutions in $[-1,1]^3$.",
+          "Eliminating $y,z$ gives $128x^8-256x^6+160x^4-32x^2-x+1=0$. Since $x$ determines $y,z$, there are at most eight real triples. The eight already found exhaust this bound, so no solutions outside $[-1,1]^3$ exist."
+        ],
+        "stepsZh": [
+          "当 $D(t)=2t/(1-t^2)$ 时，令 $x=\\tan\\alpha$，其中 $-\\pi/2<\\alpha<\\pi/2$。依次得到 $y=\\tan2\\alpha$、$z=\\tan4\\alpha$、$x=\\tan8\\alpha$，故 $7\\alpha=k\\pi$，$k=-3,-2,\\ldots,3$。这些值均不使分母为零；把 $2k,4k$ 模 $7$ 化到 $\\{-3,\\ldots,3\\}$，恰得七组 $(T_k,T_{2k},T_{4k})$。",
+          "当 $D(t)=(3t-t^3)/(1-3t^2)$ 时，三倍角公式给出 $y=\\tan3\\alpha$、$z=\\tan9\\alpha$、$x=\\tan27\\alpha$。于是 $26\\alpha=k\\pi$ 且 $-13<k<13$，共有 25 个候选。若分母为零，则需 $3^jk\\pi/26\\equiv\\pm\\pi/6\\pmod\\pi$，模 $3$ 即矛盾；正切无定义也不可能。因此 25 个候选全部有效。",
+          "当 $D(t)=2t^2-1$ 时，令 $x=\\cos\\alpha$，$0\\le\\alpha\\le\\pi$。依次有 $y=\\cos2\\alpha$、$z=\\cos4\\alpha$、$x=\\cos8\\alpha$。由 $8\\alpha=\\alpha+2m\\pi$ 或 $8\\alpha=-\\alpha+2n\\pi$ 得到 4 个与 5 个角，只有 $\\alpha=0$ 重复，因此 $[-1,1]^3$ 中恰有 8 解。",
+          "消去 $y,z$ 得 $128x^8-256x^6+160x^4-32x^2-x+1=0$。每个 $x$ 唯一确定 $y,z$，故实数解组至多 8 个；前一步已经找到 8 个，所以不存在区间外的其他解。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q3": {
+    "summary": "Suppose $p$ is a degree-$n$ polynomial positive on the whole real line, and define $q=\\sum_{k=0}^n p^{(k)}$ with $p^{(0)}=p$. Explain the parity of $n$, prove that $q$ is positive somewhere, and obtain $q'=q-p$. Establish $q>0$ everywhere by three separate arguments: (1) locate $q$ relative to $p$ at every stationary point of $q$; (2) examine the monotonicity of $e^{-x}q(x)$; (3) prove by parts that $\\int_0^\\infty p(x+t)e^{-t}\\,dt=p(x)+\\int_0^\\infty p'(x+t)e^{-t}\\,dt$, and iterate to identify the integral with $q(x)$.",
+    "summaryZh": "设 $n$ 次多项式 $p$ 在整个实轴上为正，定义 $q=\\sum_{k=0}^n p^{(k)}$，其中 $p^{(0)}=p$。说明 $n$ 的奇偶性、证明存在 $x$ 使 $q(x)>0$，并导出 $q'=q-p$。分别用三种方法证明 $q$ 处处为正：(1) 考察 $q$ 的每个驻点处 $q$ 与 $p$ 的关系；(2) 考察 $e^{-x}q(x)$ 的单调性；(3) 分部积分证明 $\\int_0^\\infty p(x+t)e^{-t}\\,dt=p(x)+\\int_0^\\infty p'(x+t)e^{-t}\\,dt$，再反复使用以说明左边等于 $q(x)$。",
+    "answer": "$n$ is even. A nonconstant $q$ takes its global minimum where $q=p>0$; the constant case is immediate. Also $(e^{-x}q)'=-e^{-x}p<0$ and its limit at $+\\infty$ is zero. Finally $q(x)=\\int_0^\\infty p(x+t)e^{-t}\\,dt>0$.",
+    "answerZh": "$n$ 为偶数。非常数 $q$ 在全局极小点满足 $q=p>0$，常数情形直接成立。此外 $(e^{-x}q)'=-e^{-x}p<0$，且 $e^{-x}q$ 在正无穷处趋于零。积分法则给出 $q(x)=\\int_0^\\infty p(x+t)e^{-t}\\,dt>0$。",
+    "topics": [
+      {
+        "en": "Polynomial derivatives",
+        "zh": "多项式导数"
+      },
+      {
+        "en": "Stationary points",
+        "zh": "驻点"
+      },
+      {
+        "en": "Integration by parts",
+        "zh": "分部积分"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=11",
+    "methods": [
+      {
+        "title": "Exploit the differential identity in three independent proofs",
+        "titleZh": "围绕微分恒等式给出三种独立证明",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Polynomial derivatives",
+            "zh": "多项式导数"
+          },
+          {
+            "en": "Stationary points",
+            "zh": "驻点"
+          },
+          {
+            "en": "Integration by parts",
+            "zh": "分部积分"
+          }
+        ],
+        "steps": [
+          "If $p$ had odd degree, its values at the two ends of the real line would have opposite signs, contradicting $p>0$. Thus $n$ is even and the leading coefficient is positive. Since all derivatives after $p$ have lower degree, $q$ has the same leading term and tends to $+\\infty$ at both ends, so it is positive somewhere.",
+          "Termwise differentiation gives $q'=p'+p''+\\cdots+p^{(n+1)}=q-p$, because $p^{(n+1)}=0$. For the stationary-point proof, $q$ attains a global minimum (unless constant). At a minimiser $q'=0$, hence $q=p>0$, so $q$ is positive everywhere.",
+          "For the integrating-factor proof, $(e^{-x}q)'=e^{-x}(q'-q)=-e^{-x}p<0$. Also $e^{-x}q(x)\\to0$ as $x\\to\\infty$. A strictly decreasing function lying above its limiting value is positive, so $q(x)>0$.",
+          "For the integral proof, integration by parts gives $I_k(x):=\\int_0^\\infty p^{(k)}(x+t)e^{-t}dt=p^{(k)}(x)+I_{k+1}(x)$. Since $I_{n+1}=0$, iteration yields $q(x)=I_0(x)=\\int_0^\\infty p(x+t)e^{-t}dt>0$. The boundary terms vanish because an exponential dominates any polynomial."
+        ],
+        "stepsZh": [
+          "若 $p$ 的次数为奇数，则在实轴两端趋向异号无穷，与处处为正矛盾，故 $n$ 为偶数且首项系数为正。各阶导数的次数都低于 $n$，所以 $q$ 与 $p$ 有相同首项，并在两端趋于 $+\\infty$，从而至少在某处为正。",
+          "逐项求导得 $q'=p'+p''+\\cdots+p^{(n+1)}=q-p$，因为 $p^{(n+1)}=0$。第一种证明中，若 $q$ 非常数，它取得全局最小值；在最小点 $q'=0$，于是 $q=p>0$，故 $q$ 处处为正。",
+          "第二种证明使用积分因子：$(e^{-x}q)'=e^{-x}(q'-q)=-e^{-x}p<0$。又因指数函数压过多项式，$e^{-x}q(x)\\to0$（$x\\to\\infty$）。严格递减函数始终高于其右端极限，所以 $q(x)>0$。",
+          "第三种证明中，分部积分给出 $I_k(x):=\\int_0^\\infty p^{(k)}(x+t)e^{-t}dt=p^{(k)}(x)+I_{k+1}(x)$。因 $I_{n+1}=0$，迭代可得 $q(x)=I_0(x)=\\int_0^\\infty p(x+t)e^{-t}dt>0$；边界项消失同样源于指数衰减快于多项式增长。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q4": {
+    "summary": "Eliminate radicals to produce integer polynomials. From $(x-\\sqrt2)^2=3$, derive $x^4-10x^2+1=0$ and confirm that $\\sqrt2+\\sqrt3$ is a root. Give a degree-eight polynomial vanishing at $\\sqrt2+\\sqrt3+\\sqrt5$. If $a,b,c$ are the roots of $t^3-3t+1=0$, find one degree-six polynomial vanishing at each of $a+\\sqrt2,b+\\sqrt2,c+\\sqrt2$. Finally find a polynomial vanishing at $\\sqrt[3]2+\\sqrt[3]3$. Give the last three polynomials fully expanded.",
+    "summaryZh": "通过消去根式构造整系数多项式。从 $(x-\\sqrt2)^2=3$ 推出 $x^4-10x^2+1=0$，并验证 $\\sqrt2+\\sqrt3$ 是根。求以 $\\sqrt2+\\sqrt3+\\sqrt5$ 为根的八次多项式。若 $a,b,c$ 为 $t^3-3t+1=0$ 的三根，求同时以 $a+\\sqrt2,b+\\sqrt2,c+\\sqrt2$ 为根的六次多项式。最后求以 $\\sqrt[3]2+\\sqrt[3]3$ 为根的多项式。后三个多项式都须写成完全展开形式。",
+    "answer": "One choice for each in order is $x^8-40x^6+352x^4-960x^2+576$, $x^6-12x^4+2x^3+21x^2+6x-1$, and $x^9-15x^6-87x^3-125$.",
+    "answerZh": "依次可取 $x^8-40x^6+352x^4-960x^2+576$、$x^6-12x^4+2x^3+21x^2+6x-1$ 和 $x^9-15x^6-87x^3-125$。",
+    "topics": [
+      {
+        "en": "Radical elimination",
+        "zh": "根式消元"
+      },
+      {
+        "en": "Polynomial construction",
+        "zh": "多项式构造"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=15",
+    "methods": [
+      {
+        "title": "Isolate each radical before raising to a power",
+        "titleZh": "每次先孤立根式再乘方消元",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Radical elimination",
+            "zh": "根式消元"
+          },
+          {
+            "en": "Polynomial construction",
+            "zh": "多项式构造"
+          }
+        ],
+        "steps": [
+          "From $(x-\\sqrt2)^2=3$, isolate the radical: $x^2-1=2\\sqrt2x$. Squaring gives $x^4-10x^2+1=0$, so $\\sqrt2+\\sqrt3$ is a root because it satisfies the original equation.",
+          "Let $x=\\sqrt2+\\sqrt3+\\sqrt5$ and $y=x-\\sqrt5$. Substituting $y$ into $y^4-10y^2+1=0$ simplifies to $x^4+20x^2-24=4\\sqrt5x^3$. Squaring and expanding gives $x^8-40x^6+352x^4-960x^2+576=0$.",
+          "If $x=a+\\sqrt2$ and $a^3-3a+1=0$, substitution yields $x^3+3x+1=\\sqrt2(3x^2-1)$. Squaring produces $x^6-12x^4+2x^3+21x^2+6x-1=0$. The derivation uses only the cubic equation, so the same polynomial vanishes at $b+\\sqrt2$ and $c+\\sqrt2$.",
+          "For $x=\\sqrt[3]2+\\sqrt[3]3$, write $p=\\sqrt[3]2,q=\\sqrt[3]3$. Then $x^3=5+3pqx$, so $(x^3-5)^3=27(pq)^3x^3=162x^3$. Expansion gives $x^9-15x^6-87x^3-125=0$."
+        ],
+        "stepsZh": [
+          "由 $(x-\\sqrt2)^2=3$ 先孤立根式，得 $x^2-1=2\\sqrt2x$；平方后为 $x^4-10x^2+1=0$。而 $\\sqrt2+\\sqrt3$ 满足原方程，所以必为该多项式的根。",
+          "令 $x=\\sqrt2+\\sqrt3+\\sqrt5$、$y=x-\\sqrt5$。把 $y$ 代入 $y^4-10y^2+1=0$ 并化简，得 $x^4+20x^2-24=4\\sqrt5x^3$。再次平方并展开，得到 $x^8-40x^6+352x^4-960x^2+576=0$。",
+          "若 $x=a+\\sqrt2$ 且 $a^3-3a+1=0$，代入后可化为 $x^3+3x+1=\\sqrt2(3x^2-1)$。平方得到 $x^6-12x^4+2x^3+21x^2+6x-1=0$。推导只使用三次方程，所以 $b+\\sqrt2,c+\\sqrt2$ 也都是其根。",
+          "对 $x=\\sqrt[3]2+\\sqrt[3]3$，记 $p=\\sqrt[3]2,q=\\sqrt[3]3$。则 $x^3=5+3pqx$，故 $(x^3-5)^3=27(pq)^3x^3=162x^3$。展开即得 $x^9-15x^6-87x^3-125=0$。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q5": {
+    "summary": "Start $x_0=y_0=1$. The first iteration is $x_{n+1}=(x_n+2)/(x_n+1)$. Show $x_n\\ge1$ and that $x_n^2-2$ changes sign at every step while $|x_{n+1}^2-2|\\le|x_n^2-2|/4$. Bound $x_{10}^2$ between $2-10^{-6}$ and $2$. The other iteration is $y_{n+1}=(y_n^2+2)/(2y_n)$. Derive $y_{n+1}-\\sqrt2=(y_n-\\sqrt2)^2/(2y_n)$ and $y_n\\ge1$. For $n\\ge1$ prove $y_n-\\sqrt2\\le2[(\\sqrt2-1)/2]^{2^n}$. Using $\\sqrt2-1<1/2$ or otherwise, show $\\sqrt2\\le y_{10}\\le\\sqrt2+10^{-600}$.",
+    "summaryZh": "取 $x_0=y_0=1$。第一种迭代为 $x_{n+1}=(x_n+2)/(x_n+1)$。证明 $x_n\\ge1$，$x_n^2-2$ 每一步变号，且 $|x_{n+1}^2-2|\\le|x_n^2-2|/4$。据此证明 $2-10^{-6}\\le x_{10}^2\\le2$。第二种迭代为 $y_{n+1}=(y_n^2+2)/(2y_n)$。导出 $y_{n+1}-\\sqrt2=(y_n-\\sqrt2)^2/(2y_n)$ 及 $y_n\\ge1$。对 $n\\ge1$ 证明 $y_n-\\sqrt2\\le2[(\\sqrt2-1)/2]^{2^n}$；利用 $\\sqrt2-1<1/2$ 或其他方法，证明 $\\sqrt2\\le y_{10}\\le\\sqrt2+10^{-600}$。",
+    "answer": "$x_{n+1}^2-2=-(x_n^2-2)/(x_n+1)^2$, so $0<2-x_{10}^2\\le4^{-10}<10^{-6}$. The second iteration squares the normalised error, giving $0<y_{10}-\\sqrt2<2(1/4)^{1024}<10^{-600}$.",
+    "answerZh": "$x_{n+1}^2-2=-(x_n^2-2)/(x_n+1)^2$，故 $0<2-x_{10}^2\\le4^{-10}<10^{-6}$。后一迭代将归一化误差平方，得 $0<y_{10}-\\sqrt2<2(1/4)^{1024}<10^{-600}$。",
+    "topics": [
+      {
+        "en": "Iterative approximation",
+        "zh": "迭代逼近"
+      },
+      {
+        "en": "Error bounds",
+        "zh": "误差界"
+      },
+      {
+        "en": "Quadratic convergence",
+        "zh": "二次收敛"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=17",
+    "methods": [
+      {
+        "title": "Track the signed error and the Newton error",
+        "titleZh": "分别追踪交替误差与牛顿误差",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Iterative approximation",
+            "zh": "迭代逼近"
+          },
+          {
+            "en": "Error bounds",
+            "zh": "误差界"
+          },
+          {
+            "en": "Quadratic convergence",
+            "zh": "二次收敛"
+          }
+        ],
+        "steps": [
+          "Since $x_{n+1}=1+1/(x_n+1)$ and $x_0=1$, induction gives $x_n\\ge1$. Direct algebra gives $x_{n+1}^2-2=-(x_n^2-2)/(x_n+1)^2$, so the sign alternates and $|x_{n+1}^2-2|\\le|x_n^2-2|/4$.",
+          "Starting from $x_0^2-2=-1$, after ten steps $|x_{10}^2-2|\\le4^{-10}<10^{-6}$. The sign is negative at every even index, hence $2-10^{-6}<x_{10}^2<2$.",
+          "For the second recurrence, positivity is preserved and $y_{n+1}-\\sqrt2=(y_n-\\sqrt2)^2/(2y_n)$. Thus $y_n\\ge\\sqrt2$ for $n\\ge1$ (and $y_0=1$), so all denominators are safe. Put $e_n=y_n-\\sqrt2$ and $r=(\\sqrt2-1)/2$. Since $e_{n+1}\\le e_n^2/2$ and $e_1=2r^2$, induction yields $0\\le e_n\\le2r^{2^n}$.",
+          "Because $r<1/4$, $e_{10}<2(1/4)^{1024}=2^{-2047}$. From $2^{10}>10^3$, $2^{2040}>10^{612}$, so $2^{-2047}<10^{-600}$. Therefore $\\sqrt2\\le y_{10}<\\sqrt2+10^{-600}$."
+        ],
+        "stepsZh": [
+          "因 $x_{n+1}=1+1/(x_n+1)$ 且 $x_0=1$，归纳得 $x_n\\ge1$。直接整理得 $x_{n+1}^2-2=-(x_n^2-2)/(x_n+1)^2$，所以误差符号每步交替，且 $|x_{n+1}^2-2|\\le|x_n^2-2|/4$。",
+          "从 $x_0^2-2=-1$ 出发，十步后 $|x_{10}^2-2|\\le4^{-10}<10^{-6}$。偶数下标时误差为负，故 $2-10^{-6}<x_{10}^2<2$。",
+          "第二递推保持正性，并且 $y_{n+1}-\\sqrt2=(y_n-\\sqrt2)^2/(2y_n)$。因此 $n\\ge1$ 时 $y_n\\ge\\sqrt2$（而 $y_0=1$），所有分母均合法。令 $e_n=y_n-\\sqrt2$、$r=(\\sqrt2-1)/2$；由 $e_{n+1}\\le e_n^2/2$ 与 $e_1=2r^2$ 归纳得 $0\\le e_n\\le2r^{2^n}$。",
+          "由于 $r<1/4$，$e_{10}<2(1/4)^{1024}=2^{-2047}$。又由 $2^{10}>10^3$ 可得 $2^{2040}>10^{612}$，从而 $2^{-2047}<10^{-600}$。故 $\\sqrt2\\le y_{10}<\\sqrt2+10^{-600}$。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q6": {
+    "summary": "Let $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$. For $Q=\\left(\\begin{smallmatrix}1&1\\\\1&0\\end{smallmatrix}\\right)$ prove by induction that $Q^n$ has rows $(F_{n+1},F_n)$ and $(F_n,F_{n-1})$ for $n\\ge1$. Deduce $F_{n+1}F_{n-1}-F_n^2=(-1)^n$ and, for $m,n\\ge1$, $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$. Prove $Q^2=I+Q$. You may use the matrix binomial theorem for $(I+A)^n$. Writing $C_k=\\binom nk$ and summing from $k=0$ to $n$, establish $F_{2n}=\\sum C_kF_k$, $F_{3n}=\\sum C_k2^kF_k=\\sum C_kF_{n+k}$, and $\\sum(-1)^{n+k}C_kF_{n+k}=0$.",
+    "summaryZh": "令 $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$。对 $Q=\\left(\\begin{smallmatrix}1&1\\\\1&0\\end{smallmatrix}\\right)$，归纳证明 $n\\ge1$ 时 $Q^n$ 的两行为 $(F_{n+1},F_n)$、$(F_n,F_{n-1})$。导出 $F_{n+1}F_{n-1}-F_n^2=(-1)^n$，以及 $m,n\\ge1$ 时 $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$。证明 $Q^2=I+Q$。可使用 $(I+A)^n$ 的矩阵二项式定理。记 $C_k=\\binom nk$，求和范围均为 $0\\le k\\le n$，证明 $F_{2n}=\\sum C_kF_k$、$F_{3n}=\\sum C_k2^kF_k=\\sum C_kF_{n+k}$ 及 $\\sum(-1)^{n+k}C_kF_{n+k}=0$。",
+    "answer": "Take determinants and multiply powers for the first identities. For the sums use $Q^{2n}=(I+Q)^n$, $Q^{3n}=(I+2Q)^n=Q^n(I+Q)^n$, and $Q^n(Q-I)^n=I$, whose off-diagonal entry is zero.",
+    "answerZh": "前两组恒等式分别来自行列式和幂的乘法。对各和式使用 $Q^{2n}=(I+Q)^n$、$Q^{3n}=(I+2Q)^n=Q^n(I+Q)^n$ 和 $Q^n(Q-I)^n=I$；最后一个右端的非对角元为零。",
+    "topics": [
+      {
+        "en": "Fibonacci numbers",
+        "zh": "斐波那契数"
+      },
+      {
+        "en": "Matrix powers",
+        "zh": "矩阵幂"
+      },
+      {
+        "en": "Binomial theorem",
+        "zh": "二项式定理"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=22",
+    "methods": [
+      {
+        "title": "Read Fibonacci identities from a single matrix",
+        "titleZh": "从一个矩阵统一读出斐波那契恒等式",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Fibonacci numbers",
+            "zh": "斐波那契数"
+          },
+          {
+            "en": "Matrix powers",
+            "zh": "矩阵幂"
+          },
+          {
+            "en": "Binomial theorem",
+            "zh": "二项式定理"
+          }
+        ],
+        "steps": [
+          "Induction gives $Q^n=\\begin{pmatrix}F_{n+1}&F_n\\\\F_n&F_{n-1}\\end{pmatrix}$: multiplication by $Q$ replaces adjacent entries by their Fibonacci sums. Taking determinants yields $F_{n+1}F_{n-1}-F_n^2=\\det(Q)^n=(-1)^n$.",
+          "From $Q^{m+n}=Q^mQ^n$, compare the top-right entries to obtain $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$. Direct multiplication also gives $Q^2=I+Q$.",
+          "The top-right entry of $Q^k$ is $F_k$, including $k=0$. Hence $Q^{2n}=(I+Q)^n=\\sum_{k=0}^n\\binom nkQ^k$ gives $F_{2n}=\\sum\\binom nkF_k$. Since $Q^3=I+2Q$, $Q^{3n}=(I+2Q)^n$ gives $F_{3n}=\\sum\\binom nk2^kF_k$.",
+          "Alternatively $Q^{3n}=Q^nQ^{2n}=\\sum\\binom nkQ^{n+k}$ gives $F_{3n}=\\sum\\binom nkF_{n+k}$. Finally $Q(Q-I)=I$, so $Q^n(Q-I)^n=I$. Expanding $(Q-I)^n$ and taking the top-right entry of $I$ yields $\\sum_{k=0}^n(-1)^{n+k}\\binom nkF_{n+k}=0$."
+        ],
+        "stepsZh": [
+          "归纳可得 $Q^n=\\begin{pmatrix}F_{n+1}&F_n\\\\F_n&F_{n-1}\\end{pmatrix}$：右乘 $Q$ 正好把相邻元素替换为斐波那契和。取行列式即得 $F_{n+1}F_{n-1}-F_n^2=\\det(Q)^n=(-1)^n$。",
+          "比较 $Q^{m+n}=Q^mQ^n$ 的右上角元素，得到 $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$。直接相乘还可得 $Q^2=I+Q$。",
+          "$Q^k$ 的右上角元素为 $F_k$，$k=0$ 时也成立。因此 $Q^{2n}=(I+Q)^n=\\sum_{k=0}^n\\binom nkQ^k$ 给出 $F_{2n}=\\sum\\binom nkF_k$。又因 $Q^3=I+2Q$，由 $Q^{3n}=(I+2Q)^n$ 得 $F_{3n}=\\sum\\binom nk2^kF_k$。",
+          "另一方面，$Q^{3n}=Q^nQ^{2n}=\\sum\\binom nkQ^{n+k}$ 给出 $F_{3n}=\\sum\\binom nkF_{n+k}$。最后由 $Q(Q-I)=I$ 得 $Q^n(Q-I)^n=I$；展开并比较右上角元素，便有 $\\sum_{k=0}^n(-1)^{n+k}\\binom nkF_{n+k}=0$。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q7": {
+    "summary": "For $z=a+ib,w=c+id$, prove $|zw|=|z||w|$. Use $2+i$ and $10+11i$ to represent $5\\cdot221$ as the sum of two positive integer squares. Give such a representation for $8045$, and then for $36\\cdot50805$ using $102^2+201^2=50805$. Find three distinct pairs of positive integers $(r,s)$ with $r<s$ and $r^2+s^2=25\\cdot1002082$. Given $109\\cdot9193=1002037$, find a positive integer pair whose squares sum to $9193$.",
+    "summaryZh": "设 $z=a+ib,w=c+id$，证明 $|zw|=|z||w|$。利用 $2+i$ 和 $10+11i$，把 $5\\cdot221$ 表为两个正整数的平方和。再对 $8045$ 作这样的表示，并利用 $102^2+201^2=50805$ 表示 $36\\cdot50805$。求三组不同的正整数 $(r,s)$，满足 $r<s$ 且 $r^2+s^2=25\\cdot1002082$。已知 $109\\cdot9193=1002037$，求平方和为 $9193$ 的一对正整数。",
+    "answer": "The first three pairs may be $(9,32)$, $(46,77)$ and $(612,1206)$. For $25\\cdot1002082$ take $(45,5005),(2967,4031),(3039,3977)$. Finally $9193=27^2+92^2$.",
+    "answerZh": "前三问可依次取 $(9,32)$、$(46,77)$、$(612,1206)$。对 $25\\cdot1002082$ 可取 $(45,5005),(2967,4031),(3039,3977)$。最后有 $9193=27^2+92^2$。",
+    "topics": [
+      {
+        "en": "Complex modulus",
+        "zh": "复数的模"
+      },
+      {
+        "en": "Sums of two squares",
+        "zh": "两平方和"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=27",
+    "methods": [
+      {
+        "title": "Multiply and divide Gaussian integers",
+        "titleZh": "利用高斯整数的乘法与除法",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Complex modulus",
+            "zh": "复数的模"
+          },
+          {
+            "en": "Sums of two squares",
+            "zh": "两平方和"
+          }
+        ],
+        "steps": [
+          "Expanding $zw=(ac-bd)+(ad+bc)i$ gives $|zw|^2=(ac-bd)^2+(ad+bc)^2=(a^2+b^2)(c^2+d^2)=|z|^2|w|^2$. Non-negativity then gives $|zw|=|z||w|$.",
+          "Since $5=|2+i|^2$ and $221=|10+11i|^2$, $(2+i)(10+11i)=9+32i$, so $5\\cdot221=9^2+32^2$. Also $8045=5(40^2+3^2)$ and $(2+i)(40+3i)=77+46i$, giving $8045=77^2+46^2$. Scaling $102+201i$ by $6$ gives $36\\cdot50805=612^2+1206^2$.",
+          "Use $1002082=1001^2+9^2$ and the three representations $25=|5|^2=|3+4i|^2=|3-4i|^2$. Multiplying by $1001+9i$ gives respectively $5005+45i$, $2967+4031i$, and $3039-3977i$. Their absolute coordinate pairs are the three requested distinct solutions.",
+          "For the final part, $1002037=1001^2+6^2=|1001+6i|^2$ and $109=|10+3i|^2$. Exact Gaussian division gives $(1001+6i)/(10+3i)=92-27i$. Taking squared moduli and using $1002037=109\\cdot9193$ yields $9193=92^2+27^2$."
+        ],
+        "stepsZh": [
+          "展开 $zw=(ac-bd)+(ad+bc)i$，可得 $|zw|^2=(ac-bd)^2+(ad+bc)^2=(a^2+b^2)(c^2+d^2)=|z|^2|w|^2$。两边非负，故 $|zw|=|z||w|$。",
+          "因 $5=|2+i|^2$、$221=|10+11i|^2$，且 $(2+i)(10+11i)=9+32i$，所以 $5\\cdot221=9^2+32^2$。又 $8045=5(40^2+3^2)$ 且 $(2+i)(40+3i)=77+46i$，得到 $8045=77^2+46^2$。把 $102+201i$ 乘以 $6$，则 $36\\cdot50805=612^2+1206^2$。",
+          "利用 $1002082=1001^2+9^2$ 以及 $25=|5|^2=|3+4i|^2=|3-4i|^2$。分别与 $1001+9i$ 相乘得到 $5005+45i$、$2967+4031i$、$3039-3977i$；取实部和虚部的绝对值即得到三组互异答案。",
+          "最后，$1002037=1001^2+6^2=|1001+6i|^2$，而 $109=|10+3i|^2$。高斯整数中恰有 $(1001+6i)/(10+3i)=92-27i$。比较模平方并使用 $1002037=109\\cdot9193$，得到 $9193=92^2+27^2$。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q8": {
+    "summary": "Call a nondegenerate tetrahedron isosceles when opposite edges are equal in each of its three pairs. Prove this is equivalent to equality of all four face perimeters. In an isosceles tetrahedron $OABC$, write $a,b,c$ for the position vectors of $A,B,C$ from $O$. Use $OA=BC$ to derive $2b\\cdot c=|b|^2+|c|^2-|a|^2$, and establish $a\\cdot(b+c)=|a|^2$. Show the centroid with vector $(a+b+c)/4$ is equidistant from all four vertices. Use $|a-b-c|$ or another argument to exclude obtuse angles between edges meeting at a vertex, and decide whether a right angle can occur.",
+    "summaryZh": "称非退化四面体为等腰四面体，若三对相对棱的长度分别相等。证明这与四个面的周长都相等互为充要条件。在等腰四面体 $OABC$ 中，设 $A,B,C$ 相对于 $O$ 的位置向量为 $a,b,c$。用 $OA=BC$ 导出 $2b\\cdot c=|b|^2+|c|^2-|a|^2$，并证明 $a\\cdot(b+c)=|a|^2$。证明位置向量为 $(a+b+c)/4$ 的重心至四顶点等距。利用 $|a-b-c|$ 或其他方法排除共顶点两棱之间的钝角，并判断是否可以出现直角。",
+    "answer": "The centroid is also the circumcentre. The identity $4b\\cdot c=|a-b-c|^2$ shows that the angle is nonobtuse. Equality forces $a=b+c$, making the four points coplanar. By relabelling, every face angle is acute.",
+    "answerZh": "重心也是外接球心。由 $4b\\cdot c=|a-b-c|^2$，棱间夹角不可能为钝角；取等号将迫使 $a=b+c$，从而四点共面。通过重命名顶点可知所有面角都是锐角。",
+    "topics": [
+      {
+        "en": "Tetrahedron geometry",
+        "zh": "四面体几何"
+      },
+      {
+        "en": "Vector dot products",
+        "zh": "向量点积"
+      },
+      {
+        "en": "Circumcentres",
+        "zh": "外心"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=30",
+    "methods": [
+      {
+        "title": "Translate edge equalities into dot products",
+        "titleZh": "把边长条件转化为点积恒等式",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Tetrahedron geometry",
+            "zh": "四面体几何"
+          },
+          {
+            "en": "Vector dot products",
+            "zh": "向量点积"
+          },
+          {
+            "en": "Circumcentres",
+            "zh": "外心"
+          }
+        ],
+        "steps": [
+          "Let opposite edge pairs be $(p,p'),(q,q'),(r,r')$. If they are equal, all four face perimeters are $p+q+r$. Conversely, equality of the four perimeters gives $X+Y=X+Z=Y+Z=0$ for $X=p-p'$, $Y=q-q'$, $Z=r-r'$, hence $X=Y=Z=0$.",
+          "With position vectors $a,b,c$, $OA=BC$ gives $|a|^2=|c-b|^2$, hence $2b\\cdot c=|b|^2+|c|^2-|a|^2$. Cyclically, $2a\\cdot c=|a|^2+|c|^2-|b|^2$ and $2a\\cdot b=|a|^2+|b|^2-|c|^2$, so $a\\cdot(b+c)=|a|^2$.",
+          "Let $G=(a+b+c)/4$ and $S=|a|^2+|b|^2+|c|^2$. Summing the dot-product identities gives $2(a\\cdot b+b\\cdot c+c\\cdot a)=S$, hence $OG^2=S/8$. Expanding $AG^2=|b+c-3a|^2/16$ and using $a\\cdot(b+c)=|a|^2$ gives the same $S/8$; cyclic symmetry handles $B,C$. Thus the centroid is the circumcentre.",
+          "Expansion gives $|a-b-c|^2=4b\\cdot c$, so $b\\cdot c\\ge0$ and the angle $BOC$ is non-obtuse. Relabelling proves this at every vertex. Equality would force $a=b+c$, making $O,A,B,C$ coplanar, contrary to nondegeneracy. Therefore every such angle is acute and no right angle occurs."
+        ],
+        "stepsZh": [
+          "把三组对边记为 $(p,p'),(q,q'),(r,r')$。若每组相等，四个面的周长都为 $p+q+r$。反之，四面周长相等时，令 $X=p-p'$、$Y=q-q'$、$Z=r-r'$，可得 $X+Y=X+Z=Y+Z=0$，从而 $X=Y=Z=0$。",
+          "以 $a,b,c$ 表示 $A,B,C$ 的位置向量。由 $OA=BC$ 有 $|a|^2=|c-b|^2$，即 $2b\\cdot c=|b|^2+|c|^2-|a|^2$。循环置换还得另外两式，二式相加便有 $a\\cdot(b+c)=|a|^2$。",
+          "令 $G=(a+b+c)/4$、$S=|a|^2+|b|^2+|c|^2$。三条点积式相加给出 $2(a\\cdot b+b\\cdot c+c\\cdot a)=S$，故 $OG^2=S/8$。再展开 $AG^2=|b+c-3a|^2/16$ 并用 $a\\cdot(b+c)=|a|^2$，也得 $S/8$；循环对称说明 $BG^2=CG^2=S/8$。因此重心同时是外心。",
+          "展开可得 $|a-b-c|^2=4b\\cdot c$，所以 $b\\cdot c\\ge0$，角 $BOC$ 不钝。重新标记顶点即可覆盖所有角。若取等号，则 $a=b+c$，四点共面，与非退化条件矛盾；故所有相关角均为锐角，不可能出现直角。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q9": {
+    "summary": "A truck of mass $M$ tows a trailer of mass $kM$ with a light rigid bar parallel to the road. Its constant driving force $D$ acts along the road; only the trailer experiences resistance, given by friction coefficient $\\mu>0$. Compare travel uphill at inclination $\\alpha$, on level ground, and downhill at the same acute inclination. Write $a_1,a_2,a_3$ for accelerations along the direction of travel and $T_1,T_2,T_3$ for bar tensions in this order. Prove $T_1=T_3$ and $M(a_1+a_3-2a_2)=2(T_2-T_1)$. With $\\mu<1$ establish $a_2<(a_1+a_3)/2<a_3$ and separately show $a_1<a_2$.",
+    "summaryZh": "质量 $M$ 的货车以平行路面的轻质刚杆牵引质量 $kM$ 的拖车。恒定牵引力 $D$ 沿路面，阻力仅为拖车所受的摩擦，系数 $\\mu>0$。依次考虑仰角 $\\alpha$ 的上坡、平路以及相同锐角的下坡。记顺行进方向的加速度为 $a_1,a_2,a_3$，对应杆内拉力为 $T_1,T_2,T_3$。证明 $T_1=T_3$ 及 $M(a_1+a_3-2a_2)=2(T_2-T_1)$。再设 $\\mu<1$，证明 $a_2<(a_1+a_3)/2<a_3$，并另证 $a_1<a_2$。",
+    "answer": "$T_1=T_3=k(D+\\mu Mg\\cos\\alpha)/(1+k)$ and $T_2=k(D+\\mu Mg)/(1+k)$. In the stated friction range the accelerations satisfy $a_1<a_2<(a_1+a_3)/2<a_3$.",
+    "answerZh": "$T_1=T_3=k(D+\\mu Mg\\cos\\alpha)/(1+k)$，$T_2=k(D+\\mu Mg)/(1+k)$。在所给摩擦范围内有 $a_1<a_2<(a_1+a_3)/2<a_3$。",
+    "topics": [
+      {
+        "en": "Connected particles",
+        "zh": "连接体运动"
+      },
+      {
+        "en": "Friction on inclines",
+        "zh": "斜面摩擦力"
+      },
+      {
+        "en": "Newton’s laws",
+        "zh": "牛顿运动定律"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=34",
+    "methods": [
+      {
+        "title": "Use one signed slope angle in Newton’s laws",
+        "titleZh": "用带符号坡角统一列牛顿方程",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Connected particles",
+            "zh": "连接体运动"
+          },
+          {
+            "en": "Friction on inclines",
+            "zh": "斜面摩擦力"
+          },
+          {
+            "en": "Newton’s laws",
+            "zh": "牛顿运动定律"
+          }
+        ],
+        "steps": [
+          "Let the slope angle be $\\theta$, with $\\theta=\\alpha,0,-\\alpha$ for uphill, level and downhill. The trailer reaction is $R=kMg\\cos\\theta$. Resolving along the motion gives $D-T-Mg\\sin\\theta=Ma$ and $T-kMg\\sin\\theta-\\mu kMg\\cos\\theta=kMa$.",
+          "Adding gives $a=D/((1+k)M)-g\\sin\\theta-\\mu kg\\cos\\theta/(1+k)$. Substitution back gives $T=k(D+\\mu Mg\\cos\\theta)/(1+k)$. Therefore $T_1=T_3=k(D+\\mu Mg\\cos\\alpha)/(1+k)$ and $T_2=k(D+\\mu Mg)/(1+k)$.",
+          "Adding the uphill and downhill truck equations and subtracting twice the level equation yields $M(a_1+a_3-2a_2)=2(T_2-T_1)$. Since $T_2-T_1=\\mu kMg(1-\\cos\\alpha)/(1+k)>0$, $a_2<(a_1+a_3)/2$. Also $a_3-a_1=2g\\sin\\alpha>0$, so $(a_1+a_3)/2<a_3$.",
+          "Finally $a_2-a_1=g[\\sin\\alpha-\\mu k(1-\\cos\\alpha)/(1+k)]$. Here $\\mu k/(1+k)<1$ and $(1-\\cos\\alpha)/\\sin\\alpha=\\tan(\\alpha/2)<1$, so the bracket is positive. Thus $a_1<a_2<(a_1+a_3)/2<a_3$ under $0<\\mu<1$."
+        ],
+        "stepsZh": [
+          "以带符号坡角 $\\theta$ 统一表示上坡、平路、下坡，分别取 $\\alpha,0,-\\alpha$。拖车支持力为 $R=kMg\\cos\\theta$。沿运动方向列式：$D-T-Mg\\sin\\theta=Ma$，$T-kMg\\sin\\theta-\\mu kMg\\cos\\theta=kMa$。",
+          "两式相加得 $a=D/((1+k)M)-g\\sin\\theta-\\mu kg\\cos\\theta/(1+k)$；代回得 $T=k(D+\\mu Mg\\cos\\theta)/(1+k)$。因此 $T_1=T_3=k(D+\\mu Mg\\cos\\alpha)/(1+k)$，$T_2=k(D+\\mu Mg)/(1+k)$。",
+          "把上坡与下坡的卡车方程相加，再减去两倍平路方程，得到 $M(a_1+a_3-2a_2)=2(T_2-T_1)$。又 $T_2-T_1=\\mu kMg(1-\\cos\\alpha)/(1+k)>0$，故 $a_2<(a_1+a_3)/2$；同时 $a_3-a_1=2g\\sin\\alpha>0$，所以 $(a_1+a_3)/2<a_3$。",
+          "最后 $a_2-a_1=g[\\sin\\alpha-\\mu k(1-\\cos\\alpha)/(1+k)]$。因 $\\mu k/(1+k)<1$，且 $(1-\\cos\\alpha)/\\sin\\alpha=\\tan(\\alpha/2)<1$，括号内为正。因此在 $0<\\mu<1$ 下有 $a_1<a_2<(a_1+a_3)/2<a_3$。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q10": {
+    "summary": "Use horizontal axes $x,y$ and upward axis $z$ under constant gravity $g$. A point $P_\\alpha$ leaves the origin with speed $u$ at elevation $0<\\alpha<\\pi/2$ along positive $x$ in the plane $y=0$. If its path is tangent to $E:z=A-Bx^2,\\ y=0$, prove $u^2-2gA=u^2(1-4AB)\\cos^2\\alpha$. Determine $A,B$ if this holds by tangency for every such $\\alpha$. Suppose particles start at the same instant from the origin with speed $u$ in all directions and move freely for $t\\ge0$. Describe their reachable set, then find the centre and radius of their sphere of positions at time $t$. A further point $Q$ starts at $(0,0,A)$ with horizontal velocity $(u,0,0)$. Show its trajectory stays on $E$ and find the delay in its start required to meet $P_\\alpha$.",
+    "summaryZh": "取水平轴 $x,y$、竖直向上轴 $z$，重力加速度为常数 $g$。质点 $P_\\alpha$ 自原点在 $y=0$ 平面内沿正 $x$ 方向、以仰角 $0<\\alpha<\\pi/2$ 和速率 $u$ 出发。若轨迹与 $E:z=A-Bx^2,\\ y=0$ 相切，证明 $u^2-2gA=u^2(1-4AB)\\cos^2\\alpha$。若对所有此类 $\\alpha$ 均相切，求 $A,B$。现有质点同时从原点以速率 $u$ 向各个方向出发，$t\\ge0$ 时自由运动。说明可达点的集合，再求时刻 $t$ 各质点所在球面的球心及半径。另有质点 $Q$ 从 $(0,0,A)$ 以水平速度 $(u,0,0)$ 出发。证明其轨迹位于 $E$ 上，并求使其与 $P_\\alpha$ 相遇所需的出发延迟。",
+    "answer": "$A=u^2/(2g)$ and $B=g/(2u^2)$. Reachable points satisfy $z\\le A-B(x^2+y^2)$. At time $t$ the centre is $(0,0,-gt^2/2)$ and the radius $ut$. The required delay is $u(1-\\cos\\alpha)/(g\\sin\\alpha)$.",
+    "answerZh": "$A=u^2/(2g)$、$B=g/(2u^2)$。可达集合由 $z\\le A-B(x^2+y^2)$ 给出。时刻 $t$ 的球心为 $(0,0,-gt^2/2)$、半径为 $ut$。所需延迟为 $u(1-\\cos\\alpha)/(g\\sin\\alpha)$。",
+    "topics": [
+      {
+        "en": "Projectile motion",
+        "zh": "抛体运动"
+      },
+      {
+        "en": "Envelopes of curves",
+        "zh": "曲线包络"
+      },
+      {
+        "en": "Parametric motion",
+        "zh": "参数运动"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=38",
+    "methods": [
+      {
+        "title": "Use a repeated root to identify the projectile envelope",
+        "titleZh": "用重根条件确定抛物线包络",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Projectile motion",
+            "zh": "抛体运动"
+          },
+          {
+            "en": "Envelopes of curves",
+            "zh": "曲线包络"
+          },
+          {
+            "en": "Parametric motion",
+            "zh": "参数运动"
+          }
+        ],
+        "steps": [
+          "For $P_\\alpha$, $x=u\\cos\\alpha\\,t$ and $z=u\\sin\\alpha\\,t-gt^2/2$, so $z=x\\tan\\alpha-gx^2/(2u^2\\cos^2\\alpha)$. Intersections with $E$ satisfy $[g/(2u^2\\cos^2\\alpha)-B]x^2-x\\tan\\alpha+A=0$. Tangency means zero discriminant, which simplifies to $u^2-2gA=u^2(1-4AB)\\cos^2\\alpha$.",
+          "If the identity holds for every $\\alpha$, both the constant term and the coefficient of the varying $\\cos^2\\alpha$ must vanish: $A=u^2/(2g)$ and $B=g/(2u^2)$. For horizontal distance $r=\\sqrt{x^2+y^2}$, allowing any launch angle gives a real trajectory exactly when $z\\le u^2/(2g)-gr^2/(2u^2)$, the solid on or below the rotated envelope.",
+          "At time $t$, a particle launched in unit direction $n$ is at $utn-(gt^2/2)k$. Its displacement from $(0,0,-gt^2/2)$ has length $ut$, so all positions form the stated sphere.",
+          "For $Q$, with elapsed time $\\tau$, $x=u\\tau$ and $z=A-g\\tau^2/2=A-Bx^2$, so its path is $E$. If it starts after delay $T$ and meets $P_\\alpha$ at global time $t$, horizontal equality gives $T=t(1-\\cos\\alpha)$. Vertical equality then reduces to $(g t\\sin\\alpha-u)^2=0$, so $t=u/(g\\sin\\alpha)$ and $T=u(1-\\cos\\alpha)/(g\\sin\\alpha)$."
+        ],
+        "stepsZh": [
+          "对 $P_\\alpha$，有 $x=u\\cos\\alpha\\,t$、$z=u\\sin\\alpha\\,t-gt^2/2$，消去 $t$ 得 $z=x\\tan\\alpha-gx^2/(2u^2\\cos^2\\alpha)$。与 $E$ 的交点满足 $[g/(2u^2\\cos^2\\alpha)-B]x^2-x\\tan\\alpha+A=0$。相切等价于判别式为零，化简即得 $u^2-2gA=u^2(1-4AB)\\cos^2\\alpha$。",
+          "若对所有 $\\alpha$ 恒成立，则常数项与随 $\\cos^2\\alpha$ 变化的系数都必须为零，故 $A=u^2/(2g)$、$B=g/(2u^2)$。对水平距离 $r=\\sqrt{x^2+y^2}$，存在某一发射角能到达当且仅当 $z\\le u^2/(2g)-gr^2/(2u^2)$，即旋转包络面及其下方实体。",
+          "时刻 $t$，沿单位方向 $n$ 发射的质点位置为 $utn-(gt^2/2)k$。它到 $(0,0,-gt^2/2)$ 的距离恒为 $ut$，所以全部位置构成题述球面。",
+          "对 $Q$，以自身运动时间 $\\tau$ 计，有 $x=u\\tau$、$z=A-g\\tau^2/2=A-Bx^2$，故轨迹始终在 $E$ 上。若延迟 $T$ 发射并在全局时刻 $t$ 与 $P_\\alpha$ 相遇，横坐标相等给出 $T=t(1-\\cos\\alpha)$；纵坐标相等化为 $(gt\\sin\\alpha-u)^2=0$，所以 $t=u/(g\\sin\\alpha)$，最终 $T=u(1-\\cos\\alpha)/(g\\sin\\alpha)$。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q11": {
+    "summary": "A mixture $Y$ selects distribution $X_1$ with probability $p$, or $X_2$ with probability $q=1-p$. Both variables have finite support, with means $\\mu_i$ and variances $\\sigma_i^2$. Find $E[Y]$ and show $\\operatorname{Var}(Y)=p\\sigma_1^2+q\\sigma_2^2+pq(\\mu_1-\\mu_2)^2$. For a fresh fair coin and fair die, score 1 if heads accompanies a six or tails accompanies a non-six, and 0 otherwise. Let $Z_1$ total $n$ independent scores. Identify its binomial law and use a normal approximation to show the probability of being within 10% of its mean tends to one. Now toss just one fair coin for all $n$ independent dice. On heads let $Z_2$ count sixes and on tails let it count non-sixes. Find its mean and variance, explain why a single normal with those moments is unsuitable, and show its probability of being within 10% of its mean tends to zero.",
+    "summaryZh": "混合随机变量 $Y$ 以概率 $p$ 选用 $X_1$ 的分布，以概率 $q=1-p$ 选用 $X_2$ 的分布。二者均取有限个值，均值为 $\\mu_i$、方差为 $\\sigma_i^2$。求 $E[Y]$ 并证明 $\\operatorname{Var}(Y)=p\\sigma_1^2+q\\sigma_2^2+pq(\\mu_1-\\mu_2)^2$。每次独立抛公平硬币并掷公平骰子，正面配六点或反面配非六点得 1 分，其余得 0 分。$Z_1$ 为 $n$ 次独立得分之和，写出其二项分布，并用正态近似证明它落在均值上下 10% 内的概率趋于一。现在 $n$ 枚独立骰子共用一次公平硬币结果；正面时 $Z_2$ 数六点个数，反面时数非六点个数。求均值和方差，说明为何不能以相同均值、方差的单一正态分布良好逼近，并证明它落在均值上下 10% 内的概率趋于零。",
+    "answer": "$E[Y]=p\\mu_1+q\\mu_2$. The fresh-coin total is $Z_1\\sim\\operatorname{Bin}(n,1/2)$. The shared-coin total has mean $n/2$ and variance $5n/36+n^2/9$. It concentrates in two separate groups near $n/6$ and $5n/6$.",
+    "answerZh": "$E[Y]=p\\mu_1+q\\mu_2$。每次重新抛币时 $Z_1\\sim\\operatorname{Bin}(n,1/2)$。共用一次结果时 $Z_2$ 均值为 $n/2$，方差为 $5n/36+n^2/9$，分布的质量分别集中在 $n/6$ 和 $5n/6$ 附近。",
+    "topics": [
+      {
+        "en": "Mixture distributions",
+        "zh": "混合分布"
+      },
+      {
+        "en": "Total variance",
+        "zh": "全方差公式"
+      },
+      {
+        "en": "Normal approximation",
+        "zh": "正态近似"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=42",
+    "methods": [
+      {
+        "title": "Separate within-component and between-component variation",
+        "titleZh": "区分组内波动与组间波动",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Mixture distributions",
+            "zh": "混合分布"
+          },
+          {
+            "en": "Total variance",
+            "zh": "全方差公式"
+          },
+          {
+            "en": "Normal approximation",
+            "zh": "正态近似"
+          }
+        ],
+        "steps": [
+          "From $P(Y=x_i)=pa_i+qb_i$, $E[Y]=p\\mu_1+q\\mu_2$ and $E[Y^2]=p(\\sigma_1^2+\\mu_1^2)+q(\\sigma_2^2+\\mu_2^2)$. Subtracting the square of the mean gives $\\operatorname{Var}(Y)=p\\sigma_1^2+q\\sigma_2^2+pq(\\mu_1-\\mu_2)^2$.",
+          "With a fresh coin and die each time, success has probability $\\tfrac12\\cdot\\tfrac16+\\tfrac12\\cdot\\tfrac56=\\tfrac12$, so $Z_1\\sim\\operatorname{Bin}(n,1/2)$. Under $N(n/2,n/4)$, the event $|Z_1-n/2|\\le n/20$ becomes $|N(0,1)|\\le\\sqrt n/10$, whose probability tends to one.",
+          "With one shared coin, conditionally $Z_2\\sim\\operatorname{Bin}(n,1/6)$ or $\\operatorname{Bin}(n,5/6)$, each with probability $1/2$. The mixture formula gives $E[Z_2]=n/2$ and $\\operatorname{Var}(Z_2)=5n/36+n^2/9$. A single normal is unsuitable because the actual law has two narrow peaks near $n/6$ and $5n/6$, not one peak near its mean.",
+          "Being within 10% of the mean means $0.45n\\le Z_2\\le0.55n$. Conditional on either coin result, this interval is a distance of order $n$ from the relevant conditional mean while the conditional variance is only $5n/36$. For example Chebyshev gives $P(|X-n/6|\\ge17n/60)\\le500/(289n)\\to0$; symmetry handles the other component. Therefore the mixture probability tends to zero."
+        ],
+        "stepsZh": [
+          "由 $P(Y=x_i)=pa_i+qb_i$，可得 $E[Y]=p\\mu_1+q\\mu_2$、$E[Y^2]=p(\\sigma_1^2+\\mu_1^2)+q(\\sigma_2^2+\\mu_2^2)$。减去均值平方，得到 $\\operatorname{Var}(Y)=p\\sigma_1^2+q\\sigma_2^2+pq(\\mu_1-\\mu_2)^2$。",
+          "每轮重新抛硬币并掷骰子时，得分 1 的概率为 $\\tfrac12\\cdot\\tfrac16+\\tfrac12\\cdot\\tfrac56=\\tfrac12$，故 $Z_1\\sim\\operatorname{Bin}(n,1/2)$。在正态近似 $N(n/2,n/4)$ 下，$|Z_1-n/2|\\le n/20$ 标准化为 $|N(0,1)|\\le\\sqrt n/10$，其概率趋于 1。",
+          "只抛一次共用硬币时，条件分布分别为 $\\operatorname{Bin}(n,1/6)$ 与 $\\operatorname{Bin}(n,5/6)$，各占一半。混合公式给出 $E[Z_2]=n/2$、$\\operatorname{Var}(Z_2)=5n/36+n^2/9$。单一正态分布不合适，因为真实分布在 $n/6$ 与 $5n/6$ 附近有两个窄峰，而非在均值附近只有一个峰。",
+          "落在均值的 $10\\%$ 内即 $0.45n\\le Z_2\\le0.55n$。在任一条件分布下，该区间距相应均值为 $n$ 的量级，而条件方差只有 $5n/36$。例如切比雪夫不等式给出 $P(|X-n/6|\\ge17n/60)\\le500/(289n)\\to0$；另一分量由对称性相同。因此混合概率趋于 0。"
+        ]
+      }
+    ]
+  },
+  "step-2023-p2-q12": {
+    "summary": "Let $Y$ be the maximum of $n$ independent draws with density $\\tfrac12\\sin x$ on $[0,\\pi]$, zero elsewhere. If $F$ is the distribution function of one draw, justify $P(Y\\le t)=F(t)^n$ and derive the density of $Y$. Determine its median $m(n)$ and how it changes with $n$. Prove that the mean is $\\mu(n)=\\pi-2^{-n}\\int_0^\\pi(1-\\cos x)^n\\,dx$, show it increases with $n$, and prove $\\mu(2)<m(2)$.",
+    "summaryZh": "从密度为 $\\tfrac12\\sin x$（$0\\le x\\le\\pi$，区间外为零）的分布中独立抽样 $n$ 次，令 $Y$ 为最大值。记单次分布函数为 $F$，说明 $P(Y\\le t)=F(t)^n$ 并求 $Y$ 的密度。求中位数 $m(n)$ 并说明它如何随 $n$ 变化。证明均值为 $\\mu(n)=\\pi-2^{-n}\\int_0^\\pi(1-\\cos x)^n\\,dx$，再证明它随 $n$ 递增，且 $\\mu(2)<m(2)$。",
+    "answer": "The density on $[0,\\pi]$ is $n\\sin x(1-\\cos x)^{n-1}/2^n$. The median $\\arccos(1-2^{1-1/n})$ increases to $\\pi$. At $n=2$ the mean is $5\\pi/8$ while the median is $\\arccos(1-\\sqrt2)>5\\pi/8$.",
+    "answerZh": "在 $[0,\\pi]$ 上密度为 $n\\sin x(1-\\cos x)^{n-1}/2^n$。中位数 $\\arccos(1-2^{1-1/n})$ 递增趋于 $\\pi$。当 $n=2$ 时均值为 $5\\pi/8$，而中位数为 $\\arccos(1-\\sqrt2)>5\\pi/8$。",
+    "topics": [
+      {
+        "en": "Order statistics",
+        "zh": "顺序统计量"
+      },
+      {
+        "en": "Medians",
+        "zh": "中位数"
+      },
+      {
+        "en": "Integration by parts",
+        "zh": "分部积分"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP2Mock.pdf#page=45",
+    "methods": [
+      {
+        "title": "Work from the distribution function of the maximum",
+        "titleZh": "从最大次序统计量的分布函数出发",
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Order statistics",
+            "zh": "顺序统计量"
+          },
+          {
+            "en": "Medians",
+            "zh": "中位数"
+          },
+          {
+            "en": "Integration by parts",
+            "zh": "分部积分"
+          }
+        ],
+        "steps": [
+          "For one draw, $F(t)=\\int_0^t\\tfrac12\\sin x\\,dx=(1-\\cos t)/2$ on $[0,\\pi]$. Since $Y\\le t$ exactly when all $n$ independent draws are at most $t$, $G(t)=F(t)^n=(1-\\cos t)^n/2^n$. Differentiation gives $g(t)=n\\sin t(1-\\cos t)^{n-1}/2^n$.",
+          "The median satisfies $G(m)=1/2$, so $m(n)=\\arccos(1-2^{1-1/n})$. As $n$ increases, the cosine argument decreases toward $-1$; since arccos is decreasing, $m(n)$ increases toward $\\pi$.",
+          "Using $g=G'$, integration by parts gives $\\mu(n)=[tG(t)]_0^\\pi-\\int_0^\\pi G(t)dt=\\pi-2^{-n}\\int_0^\\pi(1-\\cos t)^n dt$. Put $h=(1-\\cos t)/2$. Then $0<h<1$ inside the interval and $\\mu(n+1)-\\mu(n)=\\int_0^\\pi h^n(1-h)dt>0$.",
+          "For $n=2$, $\\int_0^\\pi(1-\\cos t)^2dt=3\\pi/2$, hence $\\mu(2)=5\\pi/8$. Also $m(2)=\\arccos(1-\\sqrt2)$. Both lie in $[0,\\pi]$, so it suffices to show $\\cos(5\\pi/8)>1-\\sqrt2$. Now $\\cos(5\\pi/8)=-\\tfrac12\\sqrt{2-\\sqrt2}$; after moving positive terms and squaring twice, the inequality reduces to $100>98$. Thus $\\mu(2)<m(2)$."
+        ],
+        "stepsZh": [
+          "单次抽样的分布函数为 $F(t)=\\int_0^t\\tfrac12\\sin x\\,dx=(1-\\cos t)/2$（$0\\le t\\le\\pi$）。事件 $Y\\le t$ 等价于 $n$ 个独立样本全都不超过 $t$，故 $G(t)=F(t)^n=(1-\\cos t)^n/2^n$；求导得 $g(t)=n\\sin t(1-\\cos t)^{n-1}/2^n$。",
+          "中位数满足 $G(m)=1/2$，所以 $m(n)=\\arccos(1-2^{1-1/n})$。随 $n$ 增大，余弦自变量递减至 $-1$；而反余弦函数递减，故 $m(n)$ 递增并趋于 $\\pi$。",
+          "利用 $g=G'$ 分部积分，$\\mu(n)=[tG(t)]_0^\\pi-\\int_0^\\pi G(t)dt=\\pi-2^{-n}\\int_0^\\pi(1-\\cos t)^n dt$。令 $h=(1-\\cos t)/2$，则区间内部 $0<h<1$，且 $\\mu(n+1)-\\mu(n)=\\int_0^\\pi h^n(1-h)dt>0$。",
+          "当 $n=2$ 时，$\\int_0^\\pi(1-\\cos t)^2dt=3\\pi/2$，故 $\\mu(2)=5\\pi/8$；同时 $m(2)=\\arccos(1-\\sqrt2)$。二者都在 $[0,\\pi]$，只需证明 $\\cos(5\\pi/8)>1-\\sqrt2$。由 $\\cos(5\\pi/8)=-\\tfrac12\\sqrt{2-\\sqrt2}$，移项后两次平方可把不等式化为 $100>98$，因此 $\\mu(2)<m(2)$。"
+        ]
+      }
+    ]
+  }
+}
