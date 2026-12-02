@@ -1,0 +1,162 @@
+{
+  "usamo-1981-q1": {
+    "summary": "An angle has measure $180^\\circ/n$, where $n$ is a positive integer not divisible by $3$. Prove that this particular angle can be trisected using only straightedge-and-compass constructions.",
+    "summaryZh": "给定角的度数为 $180^\\circ/n$，其中正整数 $n$ 不被 $3$ 整除。证明：这个特定的角可以只用尺规作图三等分。",
+    "answer": "The trisecting angle $60^\\circ/n$ is constructible. If $3r+ns=1$, then $$\\frac{60^\\circ}{n}=r\\frac{180^\\circ}{n}+s\\cdot60^\\circ,$$ an integer combination of two constructible angles.",
+    "answerZh": "三等分角 $60^\\circ/n$ 可作。若 $3r+ns=1$，则 $$\\frac{60^\\circ}{n}=r\\frac{180^\\circ}{n}+s\\cdot60^\\circ,$$ 它是两个可作角的整数线性组合。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1981_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Turn Bézout's identity into an angle construction",
+        "titleZh": "把贝祖等式转化为角的作图",
+        "topics": [
+          { "en": "Straightedge-and-compass construction", "zh": "尺规作图" },
+          { "en": "Bézout's identity", "zh": "贝祖等式" },
+          { "en": "Integer combinations of angles", "zh": "角的整数线性组合" }
+        ],
+        "steps": [
+          "Because $3\\nmid n$, we have $\\gcd(3,n)=1$. Bézout's identity therefore supplies integers $r,s$ such that $$3r+ns=1.$$ The integers may be negative; this causes no difficulty because a constructible angle may be copied, added, subtracted, or reflected.",
+          "Multiply the identity by $60^\\circ/n$. This gives $$r\\frac{180^\\circ}{n}+s\\cdot60^\\circ=\\frac{60^\\circ}{n}.\\tag{1}$$",
+          "The angle $180^\\circ/n$ is given. A $60^\\circ$ angle is constructible as an angle of an equilateral triangle. Hence repeated angle copying constructs the integer multiples in (1), and ordinary angle addition or subtraction constructs their signed sum.",
+          "The positive angle on the right of (1) is exactly one third of $180^\\circ/n$. Copying it three times inside the given angle therefore gives the required trisection. This does not claim that every angle is trisectable; the arithmetic form of this angle is essential."
+        ],
+        "stepsZh": [
+          "由于 $3\\nmid n$，有 $\\gcd(3,n)=1$。由贝祖等式，存在整数 $r,s$ 使得 $$3r+ns=1.$$ $r,s$ 可以为负数；尺规作图中可以复制、相加、相减或关于射线翻转角，因此负号不会造成困难。",
+          "把上式乘以 $60^\\circ/n$，得到 $$r\\frac{180^\\circ}{n}+s\\cdot60^\\circ=\\frac{60^\\circ}{n}.\\tag{1}$$",
+          "角 $180^\\circ/n$ 已经给定，而 $60^\\circ$ 可由等边三角形作出。反复复制角即可作出式 (1) 中的整数倍，再通过角的加减作出其带符号的和。",
+          "式 (1) 右端的正角恰为 $180^\\circ/n$ 的三分之一。把它在原角内连续复制三次，便得到所需三等分。这里并不是说任意角都可三等分；关键在于题给角具有这种特殊的算术形式。"
+        ]
+      }
+    ]
+  },
+  "usamo-1981-q2": {
+    "summary": "Every pair of towns in a county is connected directly by exactly one of three transport modes: bus, train, or airplane. All three modes occur somewhere. No town is incident with all three modes, and no three towns have all three pairwise links of the same mode. Determine the largest possible number of towns.",
+    "summaryZh": "某县任意两个城镇之间都恰由公交、火车、飞机三种交通方式中的一种直接连接。三种方式都至少出现一次；没有一个城镇同时拥有三种交通方式；也不存在三个城镇，使它们两两之间的连接方式完全相同。求城镇数的最大可能值。",
+    "answer": "$4$. One construction colors $AB$ by train, $CD$ by bus, and the other four links by airplane.",
+    "answerZh": "$4$。一种构造是：$AB$ 用火车，$CD$ 用公交，其余四条连接均用飞机。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1981_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "View transport modes as a three-edge-coloring",
+        "titleZh": "把交通方式视为三色边染色",
+        "topics": [
+          { "en": "Graph coloring", "zh": "图染色" },
+          { "en": "Extremal combinatorics", "zh": "极值组合" },
+          { "en": "Monochromatic triangles", "zh": "单色三角形" }
+        ],
+        "steps": [
+          "Represent towns by vertices of a complete graph and the three transport modes by three edge colors. We first claim that no vertex can have three incident edges of one color. Otherwise, suppose $A$ is joined in red to $B,C,D$. The three edges among $B,C,D$ are not red. They also cannot all have one of the other two colors, so some one of $B,C,D$ is incident there with both other colors. Together with its red link to $A$, that town would use all three modes, a contradiction.",
+          "Every vertex is incident with at most two colors by hypothesis, and with at most two edges of either color by the claim. Thus its degree is at most $4$. Since a complete graph on $N$ vertices has degree $N-1$, we obtain $N\\le5$.",
+          "Assume for contradiction that $N=5$. At every vertex the four edges must then split as two edges of each of exactly two colors. Label the towns so that $AB,AC$ have color $M_1$ and $AD,AE$ have color $M_2$.",
+          "At $C$, the second $M_1$ edge cannot be $CB$, since $ABC$ would be a monochromatic triangle. After interchanging $D,E$ if necessary, let $CD$ have color $M_1$. Vertex $D$ already sees $M_1$ on $DC$ and $M_2$ on $DA$, so it cannot see the third color. Also $DE$ cannot have color $M_2$, because $ADE$ would be monochromatic. Hence $DE$ is $M_1$ and $DB$ is $M_2$.",
+          "Now $C$ has used both of its $M_1$ edges, so $CE$ is not $M_1$. Vertex $E$ already sees $M_2$ on $EA$ and $M_1$ on $ED$, so $CE$ cannot be the third color either; therefore $CE$ is $M_2$. It follows successively that $CB$ is $M_2$ and $EB$ is $M_1$. Thus every edge of the five-town graph has color $M_1$ or $M_2$, contradicting the requirement that all three modes occur. Hence $N\\le4$.",
+          "Finally, four towns are possible: color $AB$ by train, $CD$ by bus, and all four remaining edges by airplane. Every town sees only two modes, all three modes occur, and every triangle contains two airplane links and one non-airplane link. Therefore the maximum is $4$."
+        ],
+        "stepsZh": [
+          "把城镇看作完全图的顶点，把三种交通方式看作三种边颜色。先证明：任何顶点都不可能有三条同色关联边。否则设 $A$ 到 $B,C,D$ 都是红边。$B,C,D$ 之间的三条边都不能是红色，也不能全为另外两种颜色中的同一种，因此 $B,C,D$ 中必有一个顶点在这个三角形内同时接触另外两种颜色；再加上它到 $A$ 的红边，该城镇就拥有三种交通方式，矛盾。",
+          "由题设，每个顶点至多接触两种颜色；由上一步，每种颜色至多出现两条关联边。所以每个顶点的度至多为 $4$。而 $N$ 个顶点的完全图中每个顶点度为 $N-1$，故 $N\\le5$。",
+          "反设 $N=5$。此时每个顶点的四条边只能由恰好两种颜色各占两条。适当编号后，可设 $AB,AC$ 的颜色为 $M_1$，而 $AD,AE$ 的颜色为 $M_2$。",
+          "在顶点 $C$ 处，第二条 $M_1$ 边不能是 $CB$，否则三角形 $ABC$ 单色。必要时交换 $D,E$，可设 $CD$ 为 $M_1$。顶点 $D$ 已在 $DC$ 上见到 $M_1$、在 $DA$ 上见到 $M_2$，所以不能再见第三种颜色；同时 $DE$ 不能为 $M_2$，否则 $ADE$ 单色。因此 $DE$ 为 $M_1$，而 $DB$ 为 $M_2$。",
+          "$C$ 的两条 $M_1$ 边已经是 $CA,CD$，所以 $CE$ 不是 $M_1$。顶点 $E$ 已通过 $EA$ 见到 $M_2$、通过 $ED$ 见到 $M_1$，故 $CE$ 也不能是第三种颜色；于是 $CE$ 为 $M_2$。继续由每种颜色恰占两条可得 $CB$ 为 $M_2$、$EB$ 为 $M_1$。这样五个顶点之间的所有边都只用了 $M_1,M_2$，与三种方式都必须出现矛盾。因此 $N\\le4$。",
+          "最后说明 $4$ 可以达到：令 $AB$ 为火车，$CD$ 为公交，其余四条边均为飞机。每个城镇只接触两种方式，三种方式均出现，而且每个三角形都有两条飞机边和一条非飞机边，不会单色。因此最大值为 $4$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1981-q3": {
+    "summary": "Let $A,B,C$ be the angles of a triangle. Prove that $$-2\\le \\sin(3A)+\\sin(3B)+\\sin(3C)\\le\\frac{3\\sqrt3}{2},$$ and determine all equality cases (including the limiting degenerate case for the lower bound).",
+    "summaryZh": "设 $A,B,C$ 为三角形的三个内角。证明 $$-2\\le \\sin(3A)+\\sin(3B)+\\sin(3C)\\le\\frac{3\\sqrt3}{2},$$ 并确定所有取等情形（下界需说明退化极限情形）。",
+    "answer": "The upper equality occurs, up to permutation, at $(A,B,C)=(20^\\circ,20^\\circ,140^\\circ)$. The lower equality occurs only in the degenerate closure, at a permutation of $(0^\\circ,90^\\circ,90^\\circ)$; hence a nondegenerate triangle never attains $-2$.",
+    "answerZh": "上界取等当且仅当三个角经排列后为 $(20^\\circ,20^\\circ,140^\\circ)$。下界只在退化闭包中取等，即三个角为 $(0^\\circ,90^\\circ,90^\\circ)$ 的排列；非退化三角形不能达到 $-2$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1981_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Sign analysis for the lower bound and Jensen for the upper bound",
+        "titleZh": "用符号分析证明下界、用 Jensen 不等式证明上界",
+        "topics": [
+          { "en": "Trigonometric inequalities", "zh": "三角不等式" },
+          { "en": "Jensen's inequality", "zh": "Jensen 不等式" },
+          { "en": "Equality cases", "zh": "取等条件" }
+        ],
+        "steps": [
+          "Relabel so that $A\\le B\\le C$. Then $A\\le60^\\circ$, so $0\\le3A\\le180^\\circ$ and $\\sin3A\\ge0$. Since each of the other two sine terms is at least $-1$, $$\\sin3A+\\sin3B+\\sin3C\\ge-2.$$",
+          "Equality in the lower bound would require $\\sin3A=0$ and $\\sin3B=\\sin3C=-1$. The angle-sum condition forces $A=0^\\circ$ and $B=C=90^\\circ$. Thus the lower equality belongs only to the degenerate closure; for an ordinary triangle the inequality is strict on the left.",
+          "For the upper bound, if the sum of the three sine terms is at most $2$, the desired estimate is immediate because $2<3\\sqrt3/2$. Otherwise all three terms must be positive. The signs of $\\sin3x$ for $0<x<180^\\circ$, together with $A+B+C=180^\\circ$, then force two angles to be below $60^\\circ$ and the third to exceed $120^\\circ$. Let the latter be $C$ and put $D=C-120^\\circ$. Then $A,B,D\\in(0,60^\\circ)$ and $$A+B+D=60^\\circ,$$ while $\\sin3C=\\sin(3D+360^\\circ)=\\sin3D$.",
+          "The function $\\sin t$ is concave on $[0,180^\\circ]$. Jensen's inequality applied to $3A,3B,3D$ gives $$\\sin3A+\\sin3B+\\sin3D\\le3\\sin\\left(\\frac{3A+3B+3D}{3}\\right)=3\\sin60^\\circ=\\frac{3\\sqrt3}{2}.$$",
+          "Strict concavity shows that equality occurs exactly when $3A=3B=3D=60^\\circ$. Hence $A=B=D=20^\\circ$ and $C=D+120^\\circ=140^\\circ$. Permuting the angles gives all upper equality cases."
+        ],
+        "stepsZh": [
+          "不妨重新编号使 $A\\le B\\le C$。于是 $A\\le60^\\circ$，从而 $0\\le3A\\le180^\\circ$，故 $\\sin3A\\ge0$。另外两项各自至少为 $-1$，所以 $$\\sin3A+\\sin3B+\\sin3C\\ge-2.$$",
+          "下界取等要求 $\\sin3A=0$ 且 $\\sin3B=\\sin3C=-1$。结合三角形内角和，只能得到 $A=0^\\circ$、$B=C=90^\\circ$。因此下界只在退化三角形的闭包中达到；对普通非退化三角形，左侧不等式严格。",
+          "证明上界时，若三个正弦项之和不超过 $2$，则因 $2<3\\sqrt3/2$，结论立即成立。否则三项必须全为正。结合 $0<x<180^\\circ$ 时 $\\sin3x$ 的符号以及 $A+B+C=180^\\circ$，只能有两个角小于 $60^\\circ$、另一个角大于 $120^\\circ$。设后者为 $C$，令 $D=C-120^\\circ$。则 $A,B,D\\in(0,60^\\circ)$，且 $$A+B+D=60^\\circ,$$ 同时 $\\sin3C=\\sin(3D+360^\\circ)=\\sin3D$。",
+          "函数 $\\sin t$ 在 $[0,180^\\circ]$ 上为凹函数。对 $3A,3B,3D$ 使用 Jensen 不等式：$$\\sin3A+\\sin3B+\\sin3D\\le3\\sin\\left(\\frac{3A+3B+3D}{3}\\right)=3\\sin60^\\circ=\\frac{3\\sqrt3}{2}.$$",
+          "由严格凹性，取等当且仅当 $3A=3B=3D=60^\\circ$。因此 $A=B=D=20^\\circ$，而 $C=D+120^\\circ=140^\\circ$。再对三个角任意排列，即得到全部上界取等情形。"
+        ]
+      }
+    ]
+  },
+  "usamo-1981-q4": {
+    "summary": "A convex polyhedral angle is formed by rays from one apex. Suppose the sum of all its face angles equals the sum of all its dihedral angles. Prove that exactly three faces meet at the apex; that is, the polyhedral angle is trihedral.",
+    "summaryZh": "从同一顶点发出的若干射线构成一个凸多面角。已知所有面角之和等于所有二面角之和。证明该顶点处恰有三个面相交，即这个多面角是三面角。",
+    "answer": "The polyhedral angle has exactly $3$ faces.",
+    "answerZh": "该多面角恰有 $3$ 个面。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1981_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Intersect the angle with a unit sphere",
+        "titleZh": "用单位球截取多面角",
+        "topics": [
+          { "en": "Spherical geometry", "zh": "球面几何" },
+          { "en": "Polyhedral angles", "zh": "多面角" },
+          { "en": "Spherical excess", "zh": "球面超额" }
+        ],
+        "steps": [
+          "Center a unit sphere at the apex and intersect it with the convex polyhedral angle. The intersection is a convex spherical polygon with, say, $m$ sides. Each spherical side has length equal (in radians) to the corresponding face angle, and each spherical interior angle equals the corresponding dihedral angle.",
+          "We need a bound for its perimeter $L$. Realize the angle by joining the apex $P$ to the consecutive vertices $A_1,\\ldots,A_m$ of a convex planar polygon. At each $A_i$, the triangle inequality for the three ray directions gives $$\\angle PA_iA_{i-1}+\\angle PA_iA_{i+1}>\\angle A_{i-1}A_iA_{i+1}.$$ Summing over $i$, the right side is $(m-2)\\pi$. On the left, the two base angles of each triangle $PA_iA_{i+1}$ occur once and sum to $\\pi-\\angle A_iPA_{i+1}$. Therefore $$m\\pi-L>(m-2)\\pi,$$ so $$L<2\\pi.$$",
+          "Triangulate the spherical $m$-gon by drawing diagonals from one vertex. This produces $m-2$ nondegenerate spherical triangles. Every spherical triangle has angle sum strictly greater than $\\pi$, its excess being its positive area. Hence the sum $S$ of the polygon's interior angles satisfies $$S>(m-2)\\pi.$$",
+          "The hypothesis says that the sum of the face angles equals the sum of the dihedral angles, which on the sphere is exactly $L=S$. Consequently $$(m-2)\\pi<S=L<2\\pi,$$ so $m-2<2$ and therefore $m<4$.",
+          "A polyhedral angle has at least three faces, so $m=3$. Thus it is trihedral. The equality hypothesis is consistent: for example, three mutually perpendicular rays give a spherical triangle with three sides and three angles all equal to $\\pi/2$."
+        ],
+        "stepsZh": [
+          "以多面角顶点为球心作单位球，并用该球截取凸多面角，得到一个设有 $m$ 条边的凸球面多边形。每条球面边的长度（用弧度表示）等于相应的面角，而每个球面内角等于相应的二面角。",
+          "下面直接估计其周长 $L$。把多面角写成顶点 $P$ 与某个凸平面多边形连续顶点 $A_1,\\ldots,A_m$ 的连线。在每个 $A_i$ 处，三个射线方向满足角的三角不等式：$$\\angle PA_iA_{i-1}+\\angle PA_iA_{i+1}>\\angle A_{i-1}A_iA_{i+1}.$$ 对所有 $i$ 求和，右端为 $(m-2)\\pi$。左端中，三角形 $PA_iA_{i+1}$ 的两个底角各出现一次，它们之和为 $\\pi-\\angle A_iPA_{i+1}$。故 $$m\\pi-L>(m-2)\\pi,$$ 从而 $$L<2\\pi.$$",
+          "从一个顶点向所有不相邻顶点作球面角线，把该 $m$ 边形分成 $m-2$ 个非退化球面三角形。每个球面三角形的内角和严格大于 $\\pi$；超出的部分等于其正面积。因此球面多边形内角和 $S$ 满足 $$S>(m-2)\\pi.$$",
+          "题设中的“面角和等于二面角和”，在球面多边形上正好变成 $L=S$。于是 $$(m-2)\\pi<S=L<2\\pi,$$ 从而 $m-2<2$，即 $m<4$。",
+          "多面角至少有三个面，所以 $m=3$，即它是三面角。该条件确实可以出现：例如三条两两垂直的射线对应一个球面三角形，其三条边和三个内角都等于 $\\pi/2$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1981-q5": {
+    "summary": "For a positive real number $x$ and a positive integer $n$, prove that $$\\lfloor nx\\rfloor\\ge\\sum_{k=1}^{n}\\frac{\\lfloor kx\\rfloor}{k}.$$",
+    "summaryZh": "设 $x$ 为正实数、$n$ 为正整数。证明 $$\\lfloor nx\\rfloor\\ge\\sum_{k=1}^{n}\\frac{\\lfloor kx\\rfloor}{k}.$$",
+    "answer": "The inequality holds for all $x>0$ and $n\\ge1$. In particular, equality holds whenever $x$ is an integer.",
+    "answerZh": "该不等式对所有 $x>0$ 和 $n\\ge1$ 成立；特别地，当 $x$ 为整数时取等。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1981_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Check the rational jump points and rearrange residues",
+        "titleZh": "检查有理跳点并重排余数",
+        "topics": [
+          { "en": "Floor functions", "zh": "取整函数" },
+          { "en": "Modular residues", "zh": "模余数" },
+          { "en": "Rearrangement inequality", "zh": "重排不等式" }
+        ],
+        "steps": [
+          "Write $x=m+y$ with $m=\\lfloor x\\rfloor$ and $0\\le y<1$. Since $\\lfloor kx\\rfloor=km+\\lfloor ky\\rfloor$, both sides gain exactly $nm$. It is enough to prove the result for $0\\le y<1$; the case $y=0$ is equality.",
+          "As a function of $y$, the difference $$D(y)=\\lfloor ny\\rfloor-\\sum_{k=1}^n\\frac{\\lfloor ky\\rfloor}{k}$$ is constant between the finitely many rational jump points $p/q$ in $[0,1)$ with $2\\le q\\le n$. The floor functions are right-continuous, so it suffices to prove $D(p/q)\\ge0$ at every such point, with $p,q$ coprime.",
+          "For $k=1,\\ldots,n$, divide $kp$ by $q$: $$kp=a_kq+b_k,\\qquad0\\le b_k<q.$$ Then $a_k=\\lfloor kp/q\\rfloor$. Because $p$ is invertible modulo $q$, the residues $b_1,\\ldots,b_{q-1}$ are a permutation of $1,\\ldots,q-1$.",
+          "The weights $1,1/2,\\ldots,1/(q-1)$ decrease. The rearrangement inequality therefore gives the smallest possible weighted sum when $b_k=k$: $$\\sum_{k=1}^{q-1}\\frac{b_k}{k}\\ge\\sum_{k=1}^{q-1}1=q-1.$$ Adding the nonnegative remaining terms yields $$\\sum_{k=1}^{n}\\frac{b_k}{k}\\ge q-1\\ge b_n.\\tag{1}$$",
+          "Finally, summing the identities $p/q=a_k/k+b_k/(kq)$ for $k=1,\\ldots,n$ gives $$\\frac{np}{q}=\\sum_{k=1}^{n}\\frac{a_k}{k}+\\frac1q\\sum_{k=1}^{n}\\frac{b_k}{k}.$$ But $np/q=a_n+b_n/q$. Using (1) and subtracting the residue terms, we obtain $$a_n\\ge\\sum_{k=1}^{n}\\frac{a_k}{k},$$ which is precisely the desired floor inequality at $y=p/q$. This completes all intervals and hence all positive $x$."
+        ],
+        "stepsZh": [
+          "写成 $x=m+y$，其中 $m=\\lfloor x\\rfloor$、$0\\le y<1$。由于 $\\lfloor kx\\rfloor=km+\\lfloor ky\\rfloor$，不等式两边都会增加恰好 $nm$。因此只需证明 $0\\le y<1$ 的情形；$y=0$ 时直接取等。",
+          "把 $$D(y)=\\lfloor ny\\rfloor-\\sum_{k=1}^n\\frac{\\lfloor ky\\rfloor}{k}$$ 看作 $y$ 的函数。它只会在 $[0,1)$ 内分母满足 $2\\le q\\le n$ 的有限多个有理数 $p/q$ 处跳跃，并在相邻跳点之间保持常数。取整函数右连续，因此只需在每个既约分数跳点 $p/q$ 处证明 $D(p/q)\\ge0$。",
+          "对 $k=1,\\ldots,n$ 作带余除法：$$kp=a_kq+b_k,\\qquad0\\le b_k<q.$$ 此时 $a_k=\\lfloor kp/q\\rfloor$。由于 $p$ 在模 $q$ 意义下可逆，$b_1,\\ldots,b_{q-1}$ 恰为 $1,\\ldots,q-1$ 的一个排列。",
+          "权重 $1,1/2,\\ldots,1/(q-1)$ 递减。由重排不等式，当 $b_k=k$ 时加权和最小，因此 $$\\sum_{k=1}^{q-1}\\frac{b_k}{k}\\ge\\sum_{k=1}^{q-1}1=q-1.$$ 再加上其余非负项，得到 $$\\sum_{k=1}^{n}\\frac{b_k}{k}\\ge q-1\\ge b_n.\\tag{1}$$",
+          "最后，对 $k=1,\\ldots,n$ 的恒等式 $p/q=a_k/k+b_k/(kq)$ 求和：$$\\frac{np}{q}=\\sum_{k=1}^{n}\\frac{a_k}{k}+\\frac1q\\sum_{k=1}^{n}\\frac{b_k}{k}.$$ 另一方面，$np/q=a_n+b_n/q$。利用 (1) 并移项，便得 $$a_n\\ge\\sum_{k=1}^{n}\\frac{a_k}{k},$$ 这正是 $y=p/q$ 处所需的不等式。所有常值区间因而都已覆盖，结论对任意正实数 $x$ 成立。"
+        ]
+      }
+    ]
+  }
+}
