@@ -1,0 +1,217 @@
+{
+  "imo-2024-q1": {
+    "summary": "Find all real numbers $\\alpha$ such that, for every positive integer $n$, the integer $$\\lfloor\\alpha\\rfloor+\\lfloor2\\alpha\\rfloor+\\cdots+\\lfloor n\\alpha\\rfloor$$ is divisible by $n$.",
+    "summaryZh": "求所有实数 $\\alpha$，使得对每个正整数 $n$，整数 $$\\lfloor\\alpha\\rfloor+\\lfloor2\\alpha\\rfloor+\\cdots+\\lfloor n\\alpha\\rfloor$$ 都能被 $n$ 整除。",
+    "answer": "$\\boxed{\\alpha\\in2\\mathbb Z}$.",
+    "answerZh": "$\\boxed{\\alpha\\in2\\mathbb Z}$，即所有偶整数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reduce modulo $2$ and force a one-term obstruction",
+        "titleZh": "模 $2$ 约化并构造单项障碍",
+        "topics": [
+          {"en": "Floor functions", "zh": "取整函数"},
+          {"en": "Divisibility", "zh": "整除"},
+          {"en": "Minimal counterexample", "zh": "最小反例思想"}
+        ],
+        "steps": [
+          "Write $S_n(\\alpha)=\\sum_{j=1}^n\\lfloor j\\alpha\\rfloor$. Replacing $\\alpha$ by $\\alpha+2k$ changes the sum by $$2k(1+2+\\cdots+n)=kn(n+1),$$ a multiple of $n$. Hence the property depends only on $\\alpha$ modulo $2$.",
+          "If $\\alpha$ is an integer, then $S_n(\\alpha)=\\alpha n(n+1)/2$. Every even integer works. If $\\alpha$ is odd, $S_2(\\alpha)=3\\alpha$ is not divisible by $2$, so no odd integer works.",
+          "It remains to exclude nonintegers. After adding an even integer, assume $-1<\\alpha<1$ and $\\alpha\\ne0$.",
+          "If $0<\\alpha<1$, let $m\\ge2$ be least with $m\\alpha\\ge1$. Then $0\\le j\\alpha<1$ for $j<m$, while $1\\le m\\alpha<2$. Therefore $$S_m(\\alpha)=0+\\cdots+0+1=1,$$ which is not divisible by $m$.",
+          "If $-1<\\alpha<0$, let $m\\ge2$ be least with $m\\alpha<-1$. For $j<m$ we have $-1\\le j\\alpha<0$, and minimality also gives $-2<m\\alpha<-1$. Thus $$S_m(\\alpha)=\\underbrace{-1-\\cdots-1}_{m-1\\text{ terms}}-2=-(m+1),$$ again not divisible by $m$.",
+          "All nonintegers and all odd integers have been excluded, while every even integer works. Hence the solution set is $2\\mathbb Z$."
+        ],
+        "stepsZh": [
+          "记 $S_n(\\alpha)=\\sum_{j=1}^n\\lfloor j\\alpha\\rfloor$。把 $\\alpha$ 换成 $\\alpha+2k$ 时，和式增加 $$2k(1+2+\\cdots+n)=kn(n+1),$$ 它能被 $n$ 整除。因此题设性质只取决于 $\\alpha$ 模 $2$ 的剩余部分。",
+          "若 $\\alpha$ 为整数，则 $S_n(\\alpha)=\\alpha n(n+1)/2$。所有偶整数都满足条件；若 $\\alpha$ 为奇整数，则 $S_2(\\alpha)=3\\alpha$ 不能被 $2$ 整除。",
+          "以下排除非整数。加上适当的偶整数后，不妨设 $-1<\\alpha<1$ 且 $\\alpha\\ne0$。",
+          "若 $0<\\alpha<1$，令 $m\\ge2$ 为满足 $m\\alpha\\ge1$ 的最小整数。则 $j<m$ 时 $0\\le j\\alpha<1$，且 $1\\le m\\alpha<2$，所以 $$S_m(\\alpha)=0+\\cdots+0+1=1,$$ 不能被 $m$ 整除。",
+          "若 $-1<\\alpha<0$，令 $m\\ge2$ 为满足 $m\\alpha<-1$ 的最小整数。对 $j<m$ 有 $-1\\le j\\alpha<0$，并且由最小性得 $-2<m\\alpha<-1$。故 $$S_m(\\alpha)=\\underbrace{-1-\\cdots-1}_{m-1\\text{ 项}}-2=-(m+1),$$ 仍不能被 $m$ 整除。",
+          "因此非整数与奇整数全部被排除，而所有偶整数均可行，解集为 $2\\mathbb Z$。"
+        ],
+        "credit": "Official IMO 2024 problem statement; Evan Chen, IMO 2024 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2024-q2": {
+    "summary": "Determine all pairs of positive integers $(a,b)$ for which the sequence $$\\gcd(a^n+b,b^n+a),\\qquad n=1,2,\\ldots,$$ is eventually constant.",
+    "summaryZh": "求所有正整数对 $(a,b)$，使数列 $$\\gcd(a^n+b,b^n+a),\\qquad n=1,2,\\ldots,$$ 从某一项起恒定。",
+    "answer": "$\\boxed{(a,b)=(1,1)}$.",
+    "answerZh": "$\\boxed{(a,b)=(1,1)}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Use the modulus $ab+1$ at three consecutive indices",
+        "titleZh": "在三个连续指标处使用模数 $ab+1$",
+        "topics": [
+          {"en": "Greatest common divisors", "zh": "最大公因数"},
+          {"en": "Euler's theorem", "zh": "欧拉定理"},
+          {"en": "Modular arithmetic", "zh": "模运算"}
+        ],
+        "steps": [
+          "Let $x_n=\\gcd(a^n+b,b^n+a)$ and suppose $x_n$ is constant for all sufficiently large $n$. Put $M=ab+1$. Since $\\gcd(a,M)=\\gcd(b,M)=1$, Euler's theorem applies to both bases modulo $M$.",
+          "Choose a sufficiently large multiple $n$ of $\\varphi(M)$ so that $x_{n-1}=x_n=x_{n+1}$. Then $a^n\\equiv b^n\\equiv1\\pmod M$ and $ab\\equiv-1\\pmod M$.",
+          "Multiplying the two arguments of $x_{n-1}$ by $a$ and $b$, respectively, gives $$a(a^{n-1}+b)=a^n+ab\\equiv0\\pmod M,$$ $$b(b^{n-1}+a)=b^n+ab\\equiv0\\pmod M.$$ Because $a$ and $b$ are invertible modulo $M$, both arguments are divisible by $M$; hence $M\\mid x_{n-1}$.",
+          "The three gcds are equal, so $M\\mid x_n$. Reducing the two arguments of $x_n$ modulo $M$ yields $$1+b\\equiv0,\\qquad1+a\\equiv0\\pmod M.$$ Thus $a\\equiv b\\equiv-1\\pmod M$.",
+          "Likewise $M\\mid x_{n+1}$, while both its arguments are congruent to $a+b$ modulo $M$. Hence $M\\mid a+b$. Combining this with $a\\equiv b\\equiv-1\\pmod M$ gives $M\\mid2$.",
+          "Since $M=ab+1\\ge2$, we have $M=2$, so $ab=1$ and therefore $a=b=1$. Conversely, for $(1,1)$ every term equals $\\gcd(2,2)=2$, completing the proof."
+        ],
+        "stepsZh": [
+          "令 $x_n=\\gcd(a^n+b,b^n+a)$，并设它从某项起恒定。记 $M=ab+1$。由于 $\\gcd(a,M)=\\gcd(b,M)=1$，可对 $a,b$ 模 $M$ 使用欧拉定理。",
+          "取充分大的 $\\varphi(M)$ 的倍数 $n$，使 $x_{n-1}=x_n=x_{n+1}$。此时 $a^n\\equiv b^n\\equiv1\\pmod M$，且 $ab\\equiv-1\\pmod M$。",
+          "分别把 $x_{n-1}$ 的两个参数乘以 $a,b$，得 $$a(a^{n-1}+b)=a^n+ab\\equiv0\\pmod M,$$ $$b(b^{n-1}+a)=b^n+ab\\equiv0\\pmod M.$$ 因为 $a,b$ 模 $M$ 可逆，所以两个参数本身都被 $M$ 整除，故 $M\\mid x_{n-1}$。",
+          "三个最大公因数相等，因而 $M\\mid x_n$。把 $x_n$ 的两个参数模 $M$ 化简，得到 $$1+b\\equiv0,\\qquad1+a\\equiv0\\pmod M,$$ 即 $a\\equiv b\\equiv-1\\pmod M$。",
+          "同理 $M\\mid x_{n+1}$，而它的两个参数模 $M$ 都同余于 $a+b$，所以 $M\\mid a+b$。结合 $a\\equiv b\\equiv-1\\pmod M$，可得 $M\\mid2$。",
+          "由于 $M=ab+1\\ge2$，只能有 $M=2$，从而 $ab=1$，即 $a=b=1$。反之，当 $(a,b)=(1,1)$ 时每一项都是 $\\gcd(2,2)=2$，故答案成立。"
+        ],
+        "credit": "Official IMO 2024 problem statement; Evan Chen, IMO 2024 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2024-q3": {
+    "summary": "Let $a_1,a_2,a_3,\\ldots$ be positive integers and let $N$ be positive. For every $n>N$, suppose $a_n$ equals the number of occurrences of $a_{n-1}$ in $(a_1,\\ldots,a_{n-1})$. Prove that at least one of the odd-indexed and even-indexed subsequences is eventually periodic.",
+    "summaryZh": "设 $a_1,a_2,a_3,\\ldots$ 为正整数数列，$N$ 为正整数。对每个 $n>N$，$a_n$ 等于 $a_{n-1}$ 在 $(a_1,\\ldots,a_{n-1})$ 中出现的次数。证明奇数项子列与偶数项子列中至少有一个最终为周期数列。",
+    "answer": "At least one parity subsequence is eventually periodic.",
+    "answerZh": "奇数项子列与偶数项子列中至少有一个从某项起周期重复。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Encode the recurrence by finitely many tower states",
+        "titleZh": "把递推过程编码为有限个塔状态",
+        "topics": [
+          {"en": "Sequences", "zh": "数列"},
+          {"en": "Finite-state dynamics", "zh": "有限状态动力系统"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"}
+        ],
+        "steps": [
+          "For each positive integer $j$, form a tower whose height $h_j(t)$ is the number of occurrences of $j$ among $a_1,\\ldots,a_t$. After the initial segment, the recurrence is $$a_{t+1}=h_{a_t}(t).\\tag{1}$$ Adding the term $a_t$ means placing one block on tower $a_t$; the height reached by that block is $a_{t+1}$.",
+          "Put $M=\\max(a_1,\\ldots,a_N)$. A block in tower $k+1$ can, apart from finitely many initial exceptions, be traced to a distinct earlier block at height $k+1$, then to the block immediately below it, and finally to a distinct block in tower $k$. Consequently there is a constant $C$ such that $$h_{k+1}(t)\\le h_k(t)+C\\tag{2}$$ for every $k,t$. In particular, if tower $k+1$ is unbounded, then so is tower $k$.",
+          "A second observation is that $$a_t>M\\quad\\Longrightarrow\\quad a_{t+1}\\le M.\\tag{3}$$ Otherwise take the first adjacent pair with both entries greater than $M$. Tower $a_t$ contains no initial block, so each of its more than $M$ blocks was produced by a different tower already reaching height $a_t>M$; one of those earlier moments would give such a pair sooner, a contradiction.",
+          "By (3), at least half of all sufficiently late terms are at most $M$, so some tower among $1,\\ldots,M$ is unbounded. By (2), the unbounded towers in this range are exactly $1,\\ldots,L$ for some $L$. Choose a time $T$ after towers $L+1,\\ldots,M$ have stopped growing and after $h_1,\\ldots,h_L$ all exceed $M$, with $a_T\\le L$.",
+          "From then on the terms alternate: $$a_T,a_{T+2},a_{T+4},\\ldots\\le L,$$ while the intervening terms exceed $M$. Indeed, (1) sends a small term to the large height of its tower; (3) sends the next term back to at most $M$, and it cannot lie in a tower $L+1,\\ldots,M$ that has already stopped.",
+          "At the small-parity times record only $$U(t)=(h_1-h_2,h_2-h_3,\\ldots,h_{L-1}-h_L; a_t).$$ The rule from $t$ to $t+2$ is determined by this state: the next large index is the height of tower $a_t$, and the following small index is the number of the first $L$ towers whose heights reach that level. Adding the resulting block updates one height. A common translation of all $h_i$ changes none of these comparisons.",
+          "The coordinates of $U(t)$ are bounded. Inequality (2) bounds every $h_{k+1}-h_k$ above. For the reverse direction, if for some $\\ell<L$ one had $$h_\\ell>h_{\\ell+1}+C(L-1),$$ then (2) would imply $\\min(h_1,\\ldots,h_\\ell)>\\max(h_{\\ell+1},\\ldots,h_L)$. Thereafter the dynamics would alternate between the first $\\ell$ towers and towers whose indices exceed that maximum, so towers $\\ell+1,\\ldots,L$ would never grow again, contradicting the definition of $L$.",
+          "Thus $U(t)$ ranges over a finite set, since also $1\\le a_t\\le L$. Its deterministic evolution must eventually repeat by the pigeonhole principle. Therefore the parity subsequence $a_T,a_{T+2},\\ldots$ is eventually periodic, proving the claim."
+        ],
+        "stepsZh": [
+          "对每个正整数 $j$ 建一座塔，令塔高 $h_j(t)$ 等于 $j$ 在 $a_1,\\ldots,a_t$ 中出现的次数。越过初始段后，递推式为 $$a_{t+1}=h_{a_t}(t).\\tag{1}$$ 写入一项 $a_t$ 相当于在第 $a_t$ 座塔上加一块，而该块到达的高度正是 $a_{t+1}$。",
+          "令 $M=\\max(a_1,\\ldots,a_N)$。除有限个初始例外外，第 $k+1$ 座塔中的每一块都可追溯到一个位于高度 $k+1$ 的不同旧块，再取其正下方的块，便对应到第 $k$ 座塔中的不同块。因此存在常数 $C$，使所有 $k,t$ 都满足 $$h_{k+1}(t)\\le h_k(t)+C.\\tag{2}$$ 特别地，若第 $k+1$ 座塔无界增长，则第 $k$ 座塔也无界增长。",
+          "另一个关键观察是 $$a_t>M\\quad\\Longrightarrow\\quad a_{t+1}\\le M.\\tag{3}$$ 否则取第一对相邻且均大于 $M$ 的项。第 $a_t$ 座塔没有初始块；其中超过 $M$ 个块分别由超过 $M$ 座不同的塔在达到高度 $a_t>M$ 时产生，这会在更早时刻造成同类相邻大数对，矛盾。",
+          "由 (3)，充分靠后的项中至少一半不超过 $M$，所以 $1,\\ldots,M$ 中至少有一座塔无界增长。结合 (2)，这些无界塔必恰为 $1,\\ldots,L$。取充分晚的时刻 $T$，使第 $L+1,\\ldots,M$ 座塔此后不再增长，$h_1,\\ldots,h_L$ 均已超过 $M$，并且 $a_T\\le L$。",
+          "此后数列交替满足 $$a_T,a_{T+2},a_{T+4},\\ldots\\le L,$$ 而夹在其中的项均大于 $M$。因为 (1) 把小指标送到相应塔的巨大高度；(3) 又把下一项送回不超过 $M$，且它不可能落入已经停止增长的第 $L+1,\\ldots,M$ 座塔。",
+          "在小指标出现的同一奇偶性时刻，只记录状态 $$U(t)=(h_1-h_2,h_2-h_3,\\ldots,h_{L-1}-h_L; a_t).$$ 从 $t$ 到 $t+2$ 的变化完全由此状态决定：下一大指标是第 $a_t$ 座塔的高度，再下一小指标等于前 $L$ 座塔中高度达到该层的塔数，最后在相应小塔上加一块。给所有 $h_i$ 同加常数不会改变任何比较。",
+          "$U(t)$ 的各坐标都有界。(2) 已给出 $h_{k+1}-h_k$ 的一侧界。反向若某个 $\\ell<L$ 满足 $$h_\\ell>h_{\\ell+1}+C(L-1),$$ 则由 (2) 可推出 $\\min(h_1,\\ldots,h_\\ell)>\\max(h_{\\ell+1},\\ldots,h_L)$。之后加块过程只会在前 $\\ell$ 座塔与指标超过该最大高度的塔之间交替，使第 $\\ell+1,\\ldots,L$ 座塔永不再增长，与 $L$ 的定义矛盾。",
+          "因此相邻塔高差均有界，且 $1\\le a_t\\le L$，所以 $U(t)$ 只能取有限多个状态。该状态按确定规则演化，由抽屉原理必最终重复；于是 $a_T,a_{T+2},\\ldots$ 最终周期，结论成立。"
+        ],
+        "credit": "Official IMO 2024 problem statement; Evan Chen, IMO 2024 Solution Notes, incorporating an official-shortlist/community tower argument; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2024-q4": {
+    "summary": "In triangle $ABC$ with incenter $I$ and $AB<AC<BC$, choose $X\\ne C$ and $Y\\ne B$ on line $BC$ so that the lines through $X,Y$ parallel to $AC,AB$, respectively, are tangent to the incircle. Let $AI$ meet the circumcircle again at $P$, and let $K,L$ be the midpoints of $AC,AB$. Prove that $\\angle KIL+\\angle YPX=180^\\circ$.",
+    "summaryZh": "在三角形 $ABC$ 中，内心为 $I$，且 $AB<AC<BC$。在直线 $BC$ 上分别取 $X\\ne C$、$Y\\ne B$，使过 $X$ 且平行于 $AC$ 的直线、过 $Y$ 且平行于 $AB$ 的直线都与内切圆相切。直线 $AI$ 再交外接圆于 $P$；$K,L$ 分别为 $AC,AB$ 的中点。证明 $\\angle KIL+\\angle YPX=180^\\circ$。",
+    "answer": "$\\angle KIL+\\angle YPX=180^\\circ$.",
+    "answerZh": "$\\angle KIL+\\angle YPX=180^\\circ$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Reflect the vertex in the incenter and use two cyclic quadrilaterals",
+        "titleZh": "把顶点关于内心反射并构造两个圆内接四边形",
+        "topics": [
+          {"en": "Incircle tangency", "zh": "内切圆相切"},
+          {"en": "Homothety", "zh": "位似"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Directed angles", "zh": "有向角"}
+        ],
+        "steps": [
+          "Let $T$ be the reflection of $A$ in $I$, so $I$ is the midpoint of $AT$. The dilation with centre $A$ and ratio $2$ sends $K,I,L$ to $C,T,B$, respectively. Hence $$\\angle KIL=\\angle CTB=\\angle BTC.$$",
+          "Central symmetry about $I$ sends the tangent lines $AC$ and $AB$ to the other parallel tangents through $T$. By the definitions of $X$ and $Y$, these are precisely $TX$ and $TY$. Thus $TX$ and $TY$ are tangent to the incircle and satisfy $TX\\parallel AC$, $TY\\parallel AB$.",
+          "Since $A,I,P,T$ are collinear and $A,B,C,P$ are concyclic, directed angles give $$\\angle TYC=\\angle ABC=\\angle APC=\\angle TPC.$$ Therefore $T,Y,C,P$ are concyclic. Similarly, $$\\angle TXB=\\angle ACB=\\angle APB=\\angle TPB,$$ so $T,X,B,P$ are concyclic.",
+          "Using these two circles, $$\\measuredangle CTB=\\measuredangle CTP+\\measuredangle PTB=\\measuredangle CYP+\\measuredangle PXB.$$ Because $B,X,Y,C$ are collinear, the last two directed angles combine to $\\measuredangle XPY$. Hence $$\\measuredangle CTB=\\measuredangle XPY.$$",
+          "The inequalities $AB<AC<BC$ fix the configuration order on line $BC$ and place $T$ on the side opposite $A$. Consequently the directed equality becomes the ordinary supplementary-angle relation $$\\angle BTC+\\angle YPX=180^\\circ.$$ Together with $\\angle KIL=\\angle BTC$, this proves the required result."
+        ],
+        "stepsZh": [
+          "把 $A$ 关于 $I$ 的对称点记为 $T$，于是 $I$ 是 $AT$ 的中点。以 $A$ 为中心、倍率为 $2$ 的位似把 $K,I,L$ 分别映到 $C,T,B$，因此 $$\\angle KIL=\\angle CTB=\\angle BTC$$。",
+          "关于 $I$ 的中心对称把切线 $AC,AB$ 映为经过 $T$ 的另外两条平行切线。由 $X,Y$ 的定义，这两条直线正是 $TX,TY$。故 $TX,TY$ 均与内切圆相切，且 $TX\\parallel AC$、$TY\\parallel AB$。",
+          "由于 $A,I,P,T$ 共线且 $A,B,C,P$ 共圆，有向角满足 $$\\angle TYC=\\angle ABC=\\angle APC=\\angle TPC.$$ 因而 $T,Y,C,P$ 共圆。同理，$$\\angle TXB=\\angle ACB=\\angle APB=\\angle TPB,$$ 所以 $T,X,B,P$ 共圆。",
+          "利用这两个圆，$$\\measuredangle CTB=\\measuredangle CTP+\\measuredangle PTB=\\measuredangle CYP+\\measuredangle PXB.$$ 又因 $B,X,Y,C$ 共线，最后两个有向角合并为 $\\measuredangle XPY$，故 $$\\measuredangle CTB=\\measuredangle XPY$$。",
+          "不等式 $AB<AC<BC$ 确定了 $BC$ 上各点的次序，并使 $T$ 与 $A$ 位于 $BC$ 两侧。因此上述有向角等式化为普通角的补角关系 $$\\angle BTC+\\angle YPX=180^\\circ.$$ 再结合 $\\angle KIL=\\angle BTC$，即得结论。"
+        ],
+        "credit": "Official IMO 2024 problem statement; Evan Chen, IMO 2024 Solution Notes; rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2024-q5": {
+    "summary": "On a $2024\\times2023$ grid there are $2022$ hidden monsters: exactly one in each row except the first and last, and at most one in each column. Turbo may start each attempt anywhere in the first row and move between side-adjacent cells; an attempt ends upon meeting a monster, whose position is remembered. Find the least number of attempts that always suffices to reach the last row.",
+    "summaryZh": "一个 $2024\\times2023$ 方格中藏有 $2022$ 只怪物：除首行和末行外每行恰有一只，且每列至多一只。Turbo 每次可从首行任意格出发，在共边相邻格之间移动；一旦遇到怪物，本次尝试结束，并记住已探明的信息。求保证到达末行所需尝试次数的最小值。",
+    "answer": "$\\boxed{3}$ attempts.",
+    "answerZh": "$\\boxed{3}$ 次。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Expose the second-row monster, then use two bypasses or a staircase",
+        "titleZh": "先找出第二行怪物，再用双侧绕行或阶梯路径",
+        "topics": [
+          {"en": "Combinatorial game strategy", "zh": "组合博弈策略"},
+          {"en": "Adversarial lower bound", "zh": "对抗下界"},
+          {"en": "Grid paths", "zh": "网格路径"}
+        ],
+        "steps": [
+          "At least three attempts may be necessary. An adversary can place the second-row monster in the first cell through which Turbo enters that row. On attempt two, after Turbo avoids it and first enters the third row, the adversary can arrange the third-row monster in that cell. Thus no strategy guarantees success in two attempts.",
+          "For the upper bound, on attempt one Turbo traverses the second row from one end until he meets its unique monster $M_1$. This reveals both its column and a safe interval of the second row. Restarting from the first row lets Turbo enter the second row on either side of $M_1$.",
+          "Suppose $M_1$ is not in an edge column. There are two bypasses: from the cell immediately left of $M_1$, go down one row, then right into the column of $M_1$; or symmetrically start immediately right, go down, then left. The two possible blocking cells lie in the same next row, which has only one monster, so at least one bypass is clear. Once Turbo enters the column of $M_1$ below it, he may descend straight to the last row because that column can contain no second monster. Trying the two bypasses uses at most attempts two and three.",
+          "Now suppose $M_1$ lies in an edge column, say the leftmost. On attempt two, start just to its right and follow a staircase: move one cell right, one cell down, one right, one down, and so on toward the bottom-right corner. If no monster is met, Turbo reaches the last row on this attempt.",
+          "If the staircase meets a monster $M_2$, every preceding staircase cell is known safe. On attempt three Turbo follows those safe cells to just before $M_2$. If $M_2$ was met on a horizontal step, enter its row from the safe cell immediately to its left; if it was met on a vertical step, step into its row from the safe cell diagonally up-left. Traverse that row leftward to the first column, then descend there.",
+          "This final route is safe: $M_2$ is the unique monster in its row, so all cells to its left are clear, and $M_1$ is the unique monster in the first column, so every cell below it is clear. Hence three attempts always suffice, matching the lower bound."
+        ],
+        "stepsZh": [
+          "有时至少需要三次。对手可把第二行怪物放在 Turbo 第一次进入第二行的格子；第二次尝试中，Turbo 绕开它首次进入第三行时，对手又可预先把第三行怪物安排在该格。因此没有策略能保证两次内成功。",
+          "为证明三次足够，第一次尝试让 Turbo 从一端沿第二行行走，直到遇到该行唯一的怪物 $M_1$。这样便确定了 $M_1$ 的列，并探明第二行的一段安全区域。重新从首行出发后，Turbo 可从 $M_1$ 任一侧进入第二行。",
+          "若 $M_1$ 不在边缘列，有两条绕行路线：从 $M_1$ 左邻格向下一格，再向右进入 $M_1$ 所在列；或从右邻格出发作对称绕行。这两条路线可能受阻的格子位于同一下一行，而该行只有一只怪物，所以至少一条绕行成功。一旦在 $M_1$ 下方进入其所在列，就可沿该列直达末行，因为这一列不可能再有第二只怪物。依次尝试两侧至多用掉第二、第三次机会。",
+          "若 $M_1$ 位于边缘列，不妨设在最左列。第二次从它右侧出发，沿“向右一格、向下一格”交替的阶梯路径走向右下方。若途中没有遇到怪物，本次便可到达末行。",
+          "若阶梯在 $M_2$ 处受阻，则此前经过的阶梯格全部已知安全。第三次沿这些安全格走到 $M_2$ 之前：若上次在横向移动时撞到 $M_2$，就从其左邻安全格进入该行；若在纵向移动时撞到它，就从其左上方的安全位置转入该行。随后沿 $M_2$ 所在行一直向左走到第一列，再沿第一列向下。",
+          "最后路径必安全：$M_2$ 是其所在行唯一的怪物，所以它左侧各格均安全；$M_1$ 是第一列唯一的怪物，所以其下方整列均安全。因此三次总能成功，与下界一致。"
+        ],
+        "credit": "Official IMO 2024 problem statement; Evan Chen, IMO 2024 Solution Notes; the diagrammatic strategy is replaced by an equivalent cell-by-cell path description and independently checked for this site."
+      }
+    ]
+  },
+  "imo-2024-q6": {
+    "summary": "A function $f:\\mathbb Q\\to\\mathbb Q$ is aquaesulian if, for every $x,y\\in\\mathbb Q$, at least one of $$f(x+f(y))=f(x)+y,\\qquad f(f(x)+y)=x+f(y)$$ holds. Find the smallest integer $c$ such that the set $\\{f(r)+f(-r):r\\in\\mathbb Q\\}$ has at most $c$ elements for every aquaesulian $f$.",
+    "summaryZh": "若函数 $f:\\mathbb Q\\to\\mathbb Q$ 对任意 $x,y\\in\\mathbb Q$ 至少满足 $$f(x+f(y))=f(x)+y,\\qquad f(f(x)+y)=x+f(y)$$ 中的一个等式，则称其为 aquaesulian 函数。求最小整数 $c$，使每个此类函数的集合 $\\{f(r)+f(-r):r\\in\\mathbb Q\\}$ 至多有 $c$ 个元素。",
+    "answer": "$\\boxed{c=2}$.",
+    "answerZh": "$\\boxed{c=2}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Orient each pair and compare all nonzero symmetric sums",
+        "titleZh": "给每对数定向并比较所有非零对称和",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Injectivity", "zh": "单射"},
+          {"en": "Extremal construction", "zh": "极值构造"}
+        ],
+        "steps": [
+          "Write $x\\to y$ when $f(x+f(y))=f(x)+y$. The second alternative in the problem is exactly $y\\to x$, so for every pair at least one direction holds. In particular $x\\to x$, whence $$f(x+f(x))=x+f(x).\\tag{1}$$",
+          "The function is injective. If $f(a)=f(b)$, choose the valid direction $a\\to b$ after interchanging $a,b$ if needed. Using (1), $$f(a)+a=f(a+f(a))=f(a+f(b))=f(a)+b,$$ so $a=b$.",
+          "We need one lemma. If $s\\to r$, put $x=s+f(r)$ and $y=-r$. If $x\\to y$, then $f(x+f(y))=f(x)+y=f(s)$; injectivity gives $f(r)+f(-r)=0$. If instead $y\\to x$, then $$f(f(s))=s+f(r)+f(-r).\\tag{2}$$ Thus for $s\\to r$, either the symmetric sum at $r$ is zero or (2) holds.",
+          "Suppose the symmetric sums at $a$ and $b$ are both nonzero. Orient the pair so that $a\\to b$. Applying the lemma first to $a\\to a$ and then to $a\\to b$ gives $$f(f(a))=a+f(a)+f(-a)=a+f(b)+f(-b).$$ Hence every nonzero value of $f(r)+f(-r)$ is the same. Together with the possible value $0$, there are at most two values.",
+          "To show that two values can occur, define $$f(x)=\\lfloor2x\\rfloor-x\\qquad(x\\in\\mathbb Q),$$ and put $h(x)=x+f(x)=\\lfloor2x\\rfloor$. The equality $x\\to y$ is equivalent to $$h(x+h(y)-y)=h(x)+h(y).\\tag{3}$$",
+          "Write $2x=p+u$ and $2y=q+v$ with integers $p,q$ and $u,v\\in[0,1)$. If $u\\ge v$, the left side of (3) is $p+q$ and $x\\to y$ holds; if $v\\ge u$, the reversed relation $y\\to x$ holds. Thus this $f$ is aquaesulian.",
+          "Finally, $f(0)+f(0)=0$, whereas $$f(1/3)+f(-1/3)=-1/3-2/3=-1.$$ The set can therefore have two elements, so the smallest possible bound is $c=2$."
+        ],
+        "stepsZh": [
+          "若 $f(x+f(y))=f(x)+y$，记作 $x\\to y$。题目的第二个等式恰好表示 $y\\to x$，所以任意一对数至少有一个方向成立。特别地总有 $x\\to x$，从而 $$f(x+f(x))=x+f(x).\\tag{1}$$",
+          "先证 $f$ 为单射。若 $f(a)=f(b)$，必要时交换 $a,b$，可设 $a\\to b$。利用 (1)，$$f(a)+a=f(a+f(a))=f(a+f(b))=f(a)+b,$$ 故 $a=b$。",
+          "证明一个引理。若 $s\\to r$，令 $x=s+f(r)$、$y=-r$。若 $x\\to y$，则 $f(x+f(y))=f(x)+y=f(s)$；由单射性得 $f(r)+f(-r)=0$。若反向 $y\\to x$，则 $$f(f(s))=s+f(r)+f(-r).\\tag{2}$$ 因而在 $s\\to r$ 时，对称和为零，或满足 (2)。",
+          "设 $a,b$ 处的对称和都非零，并取方向 $a\\to b$。把引理分别用于 $a\\to a$ 与 $a\\to b$，得到 $$f(f(a))=a+f(a)+f(-a)=a+f(b)+f(-b).$$ 所以所有非零的 $f(r)+f(-r)$ 都相等；再加上可能的零值，总共至多两个值。",
+          "为说明两个值确可出现，定义 $$f(x)=\\lfloor2x\\rfloor-x\\qquad(x\\in\\mathbb Q),$$ 并令 $h(x)=x+f(x)=\\lfloor2x\\rfloor$。关系 $x\\to y$ 等价于 $$h(x+h(y)-y)=h(x)+h(y).\\tag{3}$$",
+          "写成 $2x=p+u$、$2y=q+v$，其中 $p,q$ 为整数，$u,v\\in[0,1)$。若 $u\\ge v$，则 (3) 左端为 $p+q$，所以 $x\\to y$；若 $v\\ge u$，则反向关系 $y\\to x$ 成立。因此该 $f$ 的确是 aquaesulian 函数。",
+          "最后，$f(0)+f(0)=0$，而 $$f(1/3)+f(-1/3)=-1/3-2/3=-1.$$ 因此集合确可有两个元素，最小上界为 $c=2$。"
+        ],
+        "credit": "Official IMO 2024 problem statement; Evan Chen, IMO 2024 Solution Notes (Abel George Mathew's argument); rewritten and expanded for this site."
+      }
+    ]
+  }
+}
