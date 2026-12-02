@@ -1,0 +1,164 @@
+{
+  "usamo-1982-q1": {
+    "summary": "At a party of $1982$ people, acquaintance is mutual. Among every four people, at least one knows each of the other three. Determine the minimum possible number of people who know everyone at the party.",
+    "summaryZh": "一次聚会有 $1982$ 人，认识关系是相互的。任取四人，其中至少有一人认识另外三人。求至少有多少人认识聚会中的所有其他人。",
+    "answer": "$1979$ people. Equivalently, at most three people can fail to know everyone, and this bound is attainable.",
+    "answerZh": "$1979$ 人。等价地，至多有三人没有认识所有人，而且这个上界可以达到。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1982_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Study the missing-acquaintance graph",
+        "titleZh": "研究“不认识”关系图",
+        "topics": [
+          { "en": "Graph theory", "zh": "图论" },
+          { "en": "Extremal combinatorics", "zh": "极值组合" },
+          { "en": "Sharp construction", "zh": "取等构造" }
+        ],
+        "steps": [
+          "If everyone knows everyone else, the required lower bound is automatic. Otherwise choose two people $P_1,P_2$ who do not know each other.",
+          "Any two people $X,Y$ outside $\\{P_1,P_2\\}$ must know each other. Indeed, in the four-person set $\\{P_1,P_2,X,Y\\}$, neither $P_1$ nor $P_2$ can know the other three. The person guaranteed by the hypothesis is therefore $X$ or $Y$, and in either case $X$ and $Y$ know each other.",
+          "Consequently, all people outside $\\{P_1,P_2\\}$ form a clique. If such a person $X$ does not know everyone, the only possible person unknown to $X$ is $P_1$ or $P_2$.",
+          "There cannot be two distinct non-universal people $X,Y$ outside $\\{P_1,P_2\\}$. In the set $\\{P_1,P_2,X,Y\\}$, the pair $P_1,P_2$ do not know one another; each of $X,Y$ misses at least one of $P_1,P_2$; and $P_1,P_2$ each miss the other. Hence none of the four knows the other three, contradicting the hypothesis.",
+          "Thus at most $P_1,P_2$ and one further person fail to know everyone. At least $1982-3=1979$ people must know everyone else.",
+          "The bound is attainable. Let three people be $A,B,C$, delete only the acquaintance pairs $AB$ and $AC$, and let every other pair know each other. Exactly $A,B,C$ are non-universal. Every four-person set contains someone outside $\\{A,B,C\\}$, and that person knows the other three. Therefore the minimum is $1979$."
+        ],
+        "stepsZh": [
+          "若所有人彼此认识，所需下界显然成立。否则选取一对互不认识的人 $P_1,P_2$。",
+          "任取 $\\{P_1,P_2\\}$ 之外的两人 $X,Y$，他们必定彼此认识。事实上，在四人组 $\\{P_1,P_2,X,Y\\}$ 中，$P_1,P_2$ 都不可能认识其余三人；题设保证的那个人只能是 $X$ 或 $Y$，无论是哪一个，都推出 $X,Y$ 彼此认识。",
+          "因此，$\\{P_1,P_2\\}$ 之外的所有人构成一个完全子图。若其中某人 $X$ 没有认识所有人，那么他不认识的对象只能是 $P_1$ 或 $P_2$。",
+          "在 $\\{P_1,P_2\\}$ 之外不可能再有两个不同的非全识者 $X,Y$。考察四人组 $\\{P_1,P_2,X,Y\\}$：$P_1,P_2$ 互不认识；$X,Y$ 各自至少不认识 $P_1,P_2$ 中的一人；而 $P_1,P_2$ 又各自不认识对方。因此四人中没有任何一人认识其余三人，矛盾。",
+          "所以没有认识所有人的至多为 $P_1,P_2$ 以及另外一人，总数至多为 $3$。故至少有 $1982-3=1979$ 人认识所有其他人。",
+          "最后说明界可以达到。取三人 $A,B,C$，只删去认识关系 $AB,AC$，其余任意两人都彼此认识。恰有 $A,B,C$ 不是全识者；任意四人中必有一人不属于 $\\{A,B,C\\}$，此人认识另外三人。因此最小值确为 $1979$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1982-q2": {
+    "summary": "For real $x,y,z$, write $S_r=x^r+y^r+z^r$. Determine all integer pairs $(m,n)$ for which $$\\frac{S_{m+n}}{m+n}=\\frac{S_m}{m}\\frac{S_n}{n}$$ holds for every real triple satisfying $x+y+z=0$.",
+    "summaryZh": "对实数 $x,y,z$，记 $S_r=x^r+y^r+z^r$。求所有整数对 $(m,n)$，使得对每组满足 $x+y+z=0$ 的实数 $x,y,z$，恒有 $$\\frac{S_{m+n}}{m+n}=\\frac{S_m}{m}\\frac{S_n}{n}.$$",
+    "answer": "Exactly $(m,n)=(2,3),(3,2),(2,5),(5,2)$; there are no other pairs.",
+    "answerZh": "恰有 $(m,n)=(2,3),(3,2),(2,5),(5,2)$，不存在其他整数对。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1982_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Use two test triples, then verify by Newton sums",
+        "titleZh": "用两组测试值筛选，再以牛顿和验证",
+        "topics": [
+          { "en": "Power sums", "zh": "幂和" },
+          { "en": "Parity", "zh": "奇偶性" },
+          { "en": "Newton identities", "zh": "牛顿恒等式" }
+        ],
+        "steps": [
+          "The identity must be defined for triples containing zero, so $m,n$ must be positive. Substituting $(x,y,z)=(1,-1,0)$ rules out both exponents odd: then $S_m=S_n=0$ but $S_{m+n}=2$.",
+          "If $m,n$ are both even, the same substitution gives $$\\frac2{m+n}=\\frac4{mn},$$ or $(m-2)(n-2)=4$. Because $m,n$ are positive even integers, the only possibility is $m=n=4$. It fails, for example at $(-1,-1,2)$, so the exponents must have opposite parity.",
+          "By symmetry suppose $m$ is odd and $n$ is even. If $n=2$, substituting $(-1,-1,2)$ and simplifying gives $$(m-6)2^m=-4m-12.$$ The odd positive solutions are $m=3,5$: $m=1$ fails, while for every $m\\ge7$ the two sides have opposite signs.",
+          "Now suppose $n\\ge4$. The same test triple gives $$(2^{m+n}-2)(mn-m-n)=(m+n)(2^{m+1}-2^{n+1}-2).\\tag{1}$$ Here $mn-m-n>0$, so the last parenthesis must be positive; hence $m>n$ and $m\\ge5$. But the right side of (1) is strictly less than $(m+n)(2^{m+n}-2)$, so $$mn-m-n<m+n,$$ equivalently $(m-2)(n-2)<4$. This is impossible for $m\\ge5,n\\ge4$. Thus only $(m,n)=(3,2),(5,2)$ arise in this orientation; swapping the exponents gives the other two pairs.",
+          "It remains to verify that the four candidates really work. Put $q=xy+yz+zx$ and $r=xyz$. Since $x+y+z=0$, Newton's identities give $$S_2=-2q,\\quad S_3=3r,\\quad S_4=2q^2,\\quad S_5=-5qr,\\quad S_7=7q^2r.$$ Hence $$\\frac{S_5}{5}=(-q)r=\\frac{S_2}{2}\\frac{S_3}{3}$$ and $$\\frac{S_7}{7}=q^2r=\\frac{S_2}{2}\\frac{S_5}{5}.$$ These prove the identities for $(2,3)$ and $(2,5)$, and symmetry proves them for the reversed pairs."
+        ],
+        "stepsZh": [
+          "恒等式必须对含有零的三元组也有定义，所以 $m,n$ 必须为正整数。代入 $(x,y,z)=(1,-1,0)$ 可排除 $m,n$ 同为奇数：此时 $S_m=S_n=0$，但 $S_{m+n}=2$。",
+          "若 $m,n$ 同为偶数，同一组代入值得到 $$\\frac2{m+n}=\\frac4{mn},$$ 即 $(m-2)(n-2)=4$。由于 $m,n$ 是正偶数，唯一可能为 $m=n=4$；但在 $(-1,-1,2)$ 处该等式不成立。因此两个指数必须一奇一偶。",
+          "由对称性，不妨设 $m$ 为奇数、$n$ 为偶数。若 $n=2$，代入 $(-1,-1,2)$ 并化简得 $$(m-6)2^m=-4m-12.$$ 正奇数解只有 $m=3,5$：$m=1$ 不满足；而 $m\\ge7$ 时等式两边异号。",
+          "再设 $n\\ge4$。同一组三元组给出 $$(2^{m+n}-2)(mn-m-n)=(m+n)(2^{m+1}-2^{n+1}-2).\\tag{1}$$ 因为 $mn-m-n>0$，最后一个括号必须为正，所以 $m>n$ 且 $m\\ge5$。但是式 (1) 的右端严格小于 $(m+n)(2^{m+n}-2)$，故 $$mn-m-n<m+n,$$ 即 $(m-2)(n-2)<4$，这与 $m\\ge5,n\\ge4$ 矛盾。因此在这一奇偶次序下只有 $(3,2),(5,2)$；交换两个指数得到另外两组。",
+          "最后验证四组候选确实成立。令 $q=xy+yz+zx$、$r=xyz$。由 $x+y+z=0$ 及牛顿恒等式，$$S_2=-2q,\\quad S_3=3r,\\quad S_4=2q^2,\\quad S_5=-5qr,\\quad S_7=7q^2r.$$ 因而 $$\\frac{S_5}{5}=(-q)r=\\frac{S_2}{2}\\frac{S_3}{3},$$ 且 $$\\frac{S_7}{7}=q^2r=\\frac{S_2}{2}\\frac{S_5}{5}.$$ 这分别验证了 $(2,3)$ 与 $(2,5)$；由对称性，交换后的两组也成立。"
+        ]
+      }
+    ]
+  },
+  "usamo-1982-q3": {
+    "summary": "Point $A_1$ lies inside equilateral triangle $ABC$, and $A_2$ lies inside triangle $A_1BC$. For a plane figure $F$, define its isoperimetric quotient by $$\\operatorname{IQ}(F)=\\frac{\\operatorname{Area}(F)}{\\operatorname{Perimeter}(F)^2}.$$ Prove that $$\\operatorname{IQ}(\\triangle A_1BC)>\\operatorname{IQ}(\\triangle A_2BC).$$",
+    "summaryZh": "点 $A_1$ 位于等边三角形 $ABC$ 内部，点 $A_2$ 位于三角形 $A_1BC$ 内部。对平面图形 $F$，定义其等周商为 $$\\operatorname{IQ}(F)=\\frac{\\operatorname{Area}(F)}{\\operatorname{Perimeter}(F)^2}.$$ 证明 $$\\operatorname{IQ}(\\triangle A_1BC)>\\operatorname{IQ}(\\triangle A_2BC).$$",
+    "answer": "The inequality is strict. For triangles whose two base angles lie in $(0,60^\\circ)$, the isoperimetric quotient is strictly increasing in each base angle separately; both base angles decrease when $A_1$ is replaced by the interior point $A_2$.",
+    "answerZh": "不等式严格成立。对两个底角都在 $(0,60^\\circ)$ 内的三角形，等周商关于每个底角分别严格递增；从 $A_1$ 换成内部点 $A_2$ 后，两个底角都严格减小。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1982_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Express the quotient through the half-angles",
+        "titleZh": "用半角表示等周商",
+        "topics": [
+          { "en": "Isoperimetric quotient", "zh": "等周商" },
+          { "en": "Inradius", "zh": "内切圆半径" },
+          { "en": "Monotonicity", "zh": "单调性" }
+        ],
+        "steps": [
+          "Consider any triangle $DEF$ whose base is $EF$ and whose base angles are $E,F\\in(0,60^\\circ)$. Let $r$ and $s$ be its inradius and semiperimeter, and write $E=2\\eta$, $F=2\\varphi$. Since the area is $rs$ and the perimeter is $2s$, $$\\operatorname{IQ}(DEF)=\\frac{r}{4s}.$$",
+          "The tangent-length formulas at the three vertices give $$\\frac{s}{r}=\\cot\\eta+\\cot\\varphi+\\cot\\delta,$$ where $\\delta$ is half the third angle. Because $\\eta+\\varphi+\\delta=90^\\circ$, $$\\frac1{4\\operatorname{IQ}}=\\cot\\eta+\\cot\\varphi+\\tan(\\eta+\\varphi).\\tag{1}$$ This formula is an exact replacement for the usual incircle diagram.",
+          "Fix $\\varphi\\in(0,30^\\circ)$. Differentiating the right side of (1) with respect to $\\eta$ gives $$-\\csc^2\\eta+\\sec^2(\\eta+\\varphi).$$ Since $0<\\eta,\\varphi<30^\\circ$, we have $\\eta+\\varphi<90^\\circ-\\eta$, and therefore $\\sec^2(\\eta+\\varphi)<\\csc^2\\eta$. The derivative is strictly negative. Thus $1/(4\\operatorname{IQ})$ decreases, so $\\operatorname{IQ}$ strictly increases, when $E=2\\eta$ increases. By symmetry it also strictly increases with $F$.",
+          "Because $A_1$ is inside the equilateral triangle, the base angles $\\angle A_1BC$ and $\\angle A_1CB$ both lie strictly between $0$ and $60^\\circ$. Since $A_2$ is inside $\\triangle A_1BC$, the rays $BA_2$ and $CA_2$ lie strictly inside the corresponding angles, so $$0<\\angle A_2BC<\\angle A_1BC<60^\\circ,$$ $$0<\\angle A_2CB<\\angle A_1CB<60^\\circ.$$",
+          "Starting from $\\triangle A_2BC$, first enlarge its angle at $B$ to the corresponding angle of $\\triangle A_1BC$, and then enlarge its angle at $C$. The common base $BC$ determines a triangle uniquely from its two base angles, and each enlargement strictly increases the isoperimetric quotient. Hence $$\\operatorname{IQ}(\\triangle A_2BC)<\\operatorname{IQ}(\\triangle A_1BC),$$ as required."
+        ],
+        "stepsZh": [
+          "先考察任意三角形 $DEF$，底边为 $EF$，两个底角 $E,F\\in(0,60^\\circ)$。设其内切圆半径为 $r$、半周长为 $s$，并写成 $E=2\\eta,F=2\\varphi$。由于面积为 $rs$、周长为 $2s$，有 $$\\operatorname{IQ}(DEF)=\\frac{r}{4s}.$$",
+          "由三个顶点处的切线段公式，$$\\frac{s}{r}=\\cot\\eta+\\cot\\varphi+\\cot\\delta,$$ 其中 $\\delta$ 是第三个角的一半。又因为 $\\eta+\\varphi+\\delta=90^\\circ$，所以 $$\\frac1{4\\operatorname{IQ}}=\\cot\\eta+\\cot\\varphi+\\tan(\\eta+\\varphi).\\tag{1}$$ 该等式完整替代了通常所需的内切圆图。",
+          "固定 $\\varphi\\in(0,30^\\circ)$。式 (1) 右端关于 $\\eta$ 的导数为 $$-\\csc^2\\eta+\\sec^2(\\eta+\\varphi).$$ 因 $0<\\eta,\\varphi<30^\\circ$，有 $\\eta+\\varphi<90^\\circ-\\eta$，从而 $\\sec^2(\\eta+\\varphi)<\\csc^2\\eta$，导数严格为负。因此当 $E=2\\eta$ 增大时，$1/(4\\operatorname{IQ})$ 严格减小，即 $\\operatorname{IQ}$ 严格增大。由对称性，它关于 $F$ 也严格递增。",
+          "由于 $A_1$ 位于等边三角形内部，底角 $\\angle A_1BC,\\angle A_1CB$ 都严格介于 $0^\\circ$ 与 $60^\\circ$ 之间。又因 $A_2$ 位于 $\\triangle A_1BC$ 内部，射线 $BA_2,CA_2$ 分别严格位于相应角的内部，所以 $$0<\\angle A_2BC<\\angle A_1BC<60^\\circ,$$ $$0<\\angle A_2CB<\\angle A_1CB<60^\\circ.$$",
+          "从 $\\triangle A_2BC$ 出发，先把 $B$ 处底角增大到 $\\triangle A_1BC$ 的对应角，再把 $C$ 处底角增大到对应角。共同底边 $BC$ 与两个底角唯一确定三角形，而每次增大都会使等周商严格增加。因此 $$\\operatorname{IQ}(\\triangle A_2BC)<\\operatorname{IQ}(\\triangle A_1BC),$$ 证毕。"
+        ]
+      }
+    ]
+  },
+  "usamo-1982-q4": {
+    "summary": "Prove that there is a positive integer $k$ such that $k2^n+1$ is composite for every positive integer $n$.",
+    "summaryZh": "证明：存在正整数 $k$，使得对每个正整数 $n$，$k2^n+1$ 都是合数。",
+    "answer": "One valid choice is $k=1{,}624{,}097$. More generally, the Chinese Remainder Theorem supplies every $k$ satisfying $$k\\equiv2\\pmod3,\\ 6\\pmod7,\\ 2\\pmod5,\\ 2\\pmod{17},\\ 7\\pmod{13},\\ 239\\pmod{241}.$$",
+    "answerZh": "一个可行值是 $k=1{,}624{,}097$。更一般地，中国剩余定理给出所有同时满足 $$k\\equiv2\\pmod3,\\ 6\\pmod7,\\ 2\\pmod5,\\ 2\\pmod{17},\\ 7\\pmod{13},\\ 239\\pmod{241}$$ 的 $k$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1982_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Cover all exponents by congruence classes",
+        "titleZh": "用同余类覆盖所有指数",
+        "topics": [
+          { "en": "Covering congruences", "zh": "覆盖同余系" },
+          { "en": "Chinese remainder theorem", "zh": "中国剩余定理" },
+          { "en": "Modular arithmetic", "zh": "模运算" }
+        ],
+        "steps": [
+          "Use the following six triples $(a,b,p)$: $$(0,2,3),\\ (0,3,7),\\ (1,4,5),\\ (3,8,17),\\ (7,12,13),\\ (23,24,241).\\tag{1}$$ In every triple, $p$ is prime and $p\\mid 2^b-1$, so $2^b\\equiv1\\pmod p$.",
+          "The congruence classes $$n\\equiv0\\pmod2,\\ 0\\pmod3,\\ 1\\pmod4,\\ 3\\pmod8,\\ 7\\pmod{12},\\ 23\\pmod{24}\\tag{2}$$ cover every integer. To check this, work modulo $24$: the first class covers all even residues; among the odd residues, the remaining five classes together cover $1,3,5,7,9,11,13,15,17,19,21,23$.",
+          "For each triple in (1), impose $$k\\equiv-2^{b-a}\\pmod p.$$ Explicitly, these six conditions are $$k\\equiv2\\pmod3,\\quad k\\equiv6\\pmod7,\\quad k\\equiv2\\pmod5,$$ $$k\\equiv2\\pmod{17},\\quad k\\equiv7\\pmod{13},\\quad k\\equiv239\\pmod{241}.\\tag{3}$$ The six moduli are pairwise coprime, so the Chinese Remainder Theorem gives an integer solution. Solving the system gives, for example, $k=1{,}624{,}097$; adding any multiple of the product of the six moduli gives further solutions. In particular we may take $k>241$.",
+          "Let $n$ be any positive integer. Choose a triple $(a,b,p)$ whose class in (2) contains $n$, and write $n=a+bq$. Using (3) and $2^b\\equiv1\\pmod p$, $$k2^n\\equiv-2^{b-a}2^{a+bq}=-2^{b(q+1)}\\equiv-1\\pmod p.$$ Therefore $p\\mid k2^n+1$.",
+          "Finally, $k2^n+1>k>241\\ge p$, so this multiple of $p$ is strictly larger than $p$ and hence is composite. The argument works for every positive integer $n$."
+        ],
+        "stepsZh": [
+          "使用以下六个三元组 $(a,b,p)$：$$(0,2,3),\\ (0,3,7),\\ (1,4,5),\\ (3,8,17),\\ (7,12,13),\\ (23,24,241).\\tag{1}$$ 每个三元组中的 $p$ 都是质数，并且 $p\\mid2^b-1$，故 $2^b\\equiv1\\pmod p$。",
+          "同余类 $$n\\equiv0\\pmod2,\\ 0\\pmod3,\\ 1\\pmod4,\\ 3\\pmod8,\\ 7\\pmod{12},\\ 23\\pmod{24}\\tag{2}$$ 覆盖所有整数。只需模 $24$ 检验：第一类覆盖全部偶数剩余类；对奇数剩余类，其余五类合起来恰好覆盖 $1,3,5,7,9,11,13,15,17,19,21,23$。",
+          "对式 (1) 中的每个三元组规定 $$k\\equiv-2^{b-a}\\pmod p.$$ 展开后为 $$k\\equiv2\\pmod3,\\quad k\\equiv6\\pmod7,\\quad k\\equiv2\\pmod5,$$ $$k\\equiv2\\pmod{17},\\quad k\\equiv7\\pmod{13},\\quad k\\equiv239\\pmod{241}.\\tag{3}$$ 六个模数两两互素，因此中国剩余定理保证存在整数解。解这组同余式可得例如 $k=1{,}624{,}097$；再加上六个模数乘积的任意倍数还可得到更多解。特别地，可以保证 $k>241$。",
+          "任取正整数 $n$。由覆盖性，选择一个三元组 $(a,b,p)$ 使 $n$ 落在对应的同余类中，并写成 $n=a+bq$。利用式 (3) 及 $2^b\\equiv1\\pmod p$，得到 $$k2^n\\equiv-2^{b-a}2^{a+bq}=-2^{b(q+1)}\\equiv-1\\pmod p.$$ 因此 $p\\mid k2^n+1$。",
+          "最后，$k2^n+1>k>241\\ge p$，所以它是一个严格大于质因数 $p$ 的 $p$ 的倍数，必为合数。该论证适用于每个正整数 $n$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1982-q5": {
+    "summary": "Points $A,B,C$ lie inside a sphere $S$. The segments $AB$ and $AC$ are perpendicular to the diameter line of $S$ through $A$. Two spheres through $A,B,C$ are tangent internally to $S$. Prove that the sum of their radii equals the radius of $S$.",
+    "summaryZh": "点 $A,B,C$ 位于球 $S$ 内部，线段 $AB,AC$ 都垂直于经过 $A$ 的球 $S$ 的直径所在直线。存在两个经过 $A,B,C$ 且与 $S$ 内切的球。证明这两个球的半径之和等于 $S$ 的半径。",
+    "answer": "If the two radii are $r_1,r_2$ and the radius of $S$ is $R$, then $r_1+r_2=R$.",
+    "answerZh": "若两个小球半径为 $r_1,r_2$，球 $S$ 的半径为 $R$，则 $r_1+r_2=R$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1982_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Reduce the tangent-sphere condition to a quadratic",
+        "titleZh": "把相切球条件化为一元二次方程",
+        "topics": [
+          { "en": "Solid geometry", "zh": "立体几何" },
+          { "en": "Tangent spheres", "zh": "相切球" },
+          { "en": "Vieta's formulas", "zh": "韦达定理" }
+        ],
+        "steps": [
+          "Scale the configuration so that $S$ has radius $1$, and let its center be $O$. If $A=O$, then a sphere through $A$ has center distance equal to its radius $r$, while internal tangency gives the same distance as $1-r$; hence each of the two radii is $1/2$ and the result follows. We may therefore assume $A\\ne O$. Take the $x$-axis along $OA$, oriented so that $A=(a,0,0)$ with $0<a<1$.",
+          "Because $AB$ and $AC$ are perpendicular to $OA$, the plane $ABC$ is $x=a$. Let $D=(a,d,0)$ be the circumcenter of $\\triangle ABC$, after rotating the $y,z$ axes within that plane. Every sphere through $A,B,C$ contains their circumcircle, so its center lies on the line through $D$ perpendicular to plane $ABC$. Thus its center has the form $O'=(t,d,0)$. This coordinate description replaces the three-dimensional diagram completely.",
+          "Let the radius of such a sphere be $r$. Since it passes through $A$, $$r^2=(a-t)^2+d^2.\\tag{1}$$ Since it is internally tangent to the unit sphere, the distance between the centers is $1-r$, so $$(1-r)^2=t^2+d^2.\\tag{2}$$",
+          "Subtracting (1) from (2) gives $$1-2r=2at-a^2,$$ hence $$t-a=\\frac{1-2r-a^2}{2a}.\\tag{3}$$ Substituting (3) into (1) and simplifying yields the quadratic $$ (1-a^2)r^2-(1-a^2)r+a^2d^2+\\frac{(1-a^2)^2}{4}=0.\\tag{4}$$",
+          "The two tangent spheres in the hypothesis give the two real positive roots $r_1,r_2$ of (4). Since $A$ is inside $S$, $1-a^2>0$. Vieta's formula therefore gives $$r_1+r_2=\\frac{1-a^2}{1-a^2}=1.$$ Restoring the original scale, the sum is the original radius $R$ of $S$."
+        ],
+        "stepsZh": [
+          "先按比例缩放，使球 $S$ 的半径为 $1$，球心为 $O$。若 $A=O$，则任一经过 $A$ 的小球，其球心距等于自身半径 $r$；而内切条件又使该距离等于 $1-r$，故两个小球的半径都为 $1/2$，结论成立。以下设 $A\\ne O$，取 $OA$ 为 $x$ 轴，并选择方向使 $A=(a,0,0)$，其中 $0<a<1$。",
+          "由于 $AB,AC$ 都垂直于 $OA$，平面 $ABC$ 的方程为 $x=a$。在该平面内适当旋转 $y,z$ 轴，使 $\\triangle ABC$ 的外心为 $D=(a,d,0)$。任意经过 $A,B,C$ 的球都包含三点的外接圆，所以其球心必位于过 $D$ 且垂直于平面 $ABC$ 的直线上，可写成 $O'=(t,d,0)$。这一坐标描述已经完整替代三维示意图。",
+          "设该球半径为 $r$。因为它经过 $A$，$$r^2=(a-t)^2+d^2.\\tag{1}$$ 又因它与单位球内切，两球心距离为 $1-r$，所以 $$(1-r)^2=t^2+d^2.\\tag{2}$$",
+          "用式 (2) 减去式 (1)，得到 $$1-2r=2at-a^2,$$ 即 $$t-a=\\frac{1-2r-a^2}{2a}.\\tag{3}$$ 把式 (3) 代入式 (1) 并整理，得到关于 $r$ 的二次方程 $$ (1-a^2)r^2-(1-a^2)r+a^2d^2+\\frac{(1-a^2)^2}{4}=0.\\tag{4}$$",
+          "题设中的两个相切球对应式 (4) 的两个正实根 $r_1,r_2$。由于 $A$ 位于 $S$ 内部，$1-a^2>0$。由韦达定理，$$r_1+r_2=\\frac{1-a^2}{1-a^2}=1.$$ 恢复原来的长度比例，两球半径之和就是球 $S$ 的原半径 $R$。"
+        ]
+      }
+    ]
+  }
+}
