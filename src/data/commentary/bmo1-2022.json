@@ -1,0 +1,168 @@
+{
+  "bmo1-2022-q1": {
+    "summary": "Find three even integers below $400$ such that each can be written in at least six different ways as a sum of consecutive positive odd integers. Two sums count as different when they use different summands.",
+    "summaryZh": "找出三个小于 $400$ 的偶数，使每个数都至少能以六种不同方式表示为若干个连续正奇数之和；若两种表示使用的加数不同，就视为不同表示。",
+    "answer": "For example, $240,288,336$ work. In fact the five possible values are $240,288,336,360,384$.",
+    "answerZh": "例如 $240,288,336$ 均满足要求；事实上全部五个可能值为 $240,288,336,360,384$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2022.pdf#page=2",
+    "methods": [{
+      "title": "Translate odd-number runs into factor pairs",
+      "titleZh": "把连续奇数和转化为因数配对",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2021/22 problem and markers' report; original bilingual exposition by DR.WANG.",
+      "topics": [{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Divisor counting","zh":"因数计数"},{"en":"Factor pairs","zh":"因数配对"}],
+      "steps": [
+        "Suppose an even sum contains $2k$ consecutive positive odd integers. Their average is an even integer, say $2u$, so the sum is $N=(2k)(2u)=4ku$. The first and last terms are $2u-2k+1$ and $2u+2k-1$; positivity is equivalent to $k\\le u$.",
+        "Conversely, every factorisation $N/4=ku$ with $1\\le k\\le u$ produces exactly the run of $2k$ consecutive odd integers centred at $2u$. Thus different unordered factor pairs of $N/4$ give different valid representations.",
+        "Take $N=240$. Since $N/4=60$ has the six factor pairs $(1,60),(2,30),(3,20),(4,15),(5,12),(6,10)$, it has six required representations. The smallest terms are respectively $119,57,35,23,15,9$, so all six runs are positive.",
+        "Likewise, $288/4=72$ has the six pairs $(1,72),(2,36),(3,24),(4,18),(6,12),(8,9)$, and $336/4=84$ has $(1,84),(2,42),(3,28),(4,21),(6,14),(7,12)$. Each pair satisfies $k\\le u$ and therefore gives a valid positive run.",
+        "Hence $240,288,336$ are three answers. A complete search of $K=N/4\\le99$ for at least six factor pairs gives $K=60,72,84,90,96$, yielding the five values stated in the answer."
+      ],
+      "stepsZh": [
+        "设一个偶数由 $2k$ 个连续正奇数相加得到。它们的平均数必为某个偶数 $2u$，所以总和为 $N=(2k)(2u)=4ku$。首项与末项分别为 $2u-2k+1$、$2u+2k-1$；首项为正等价于 $k\\le u$。",
+        "反过来，每个满足 $N/4=ku$ 且 $1\\le k\\le u$ 的因数分解，都给出以 $2u$ 为中心的 $2k$ 个连续奇数。$N/4$ 的不同无序因数配对对应不同的合格表示。",
+        "取 $N=240$。由于 $N/4=60$ 有六组因数配对 $(1,60),(2,30),(3,20),(4,15),(5,12),(6,10)$，所以存在六种所需表示。相应各数列的首项依次为 $119,57,35,23,15,9$，均为正数。",
+        "同理，$288/4=72$ 有六组配对 $(1,72),(2,36),(3,24),(4,18),(6,12),(8,9)$；$336/4=84$ 有六组配对 $(1,84),(2,42),(3,28),(4,21),(6,14),(7,12)$。每组都满足 $k\\le u$，故都产生合格的正奇数数列。",
+        "因此 $240,288,336$ 是三个答案。若完整检查所有 $K=N/4\\le99$ 并要求至少六组因数配对，可得 $K=60,72,84,90,96$，对应答案中列出的五个数。"
+      ]
+    }]
+  },
+  "bmo1-2022-q2": {
+    "summary": "During a day Arun and Disha play several table-tennis games. At five moments, Arun's cumulative winning percentages are exactly $30\\%,40\\%,50\\%,60\\%,70\\%$, in some order. Determine the least possible total number of games.",
+    "summaryZh": "Arun 与 Disha 在一天中打了若干场乒乓球。一天中的五个时刻，Arun 截至当时的累计胜率依次出现了 $30\\%,40\\%,50\\%,60\\%,70\\%$，顺序不限。求当天比赛总场数的最小可能值。",
+    "answer": "$30$ games.",
+    "answerZh": "$30$ 场。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2022.pdf#page=2",
+    "methods": [{
+      "title": "Rule out twenty games, then exhibit thirty",
+      "titleZh": "排除二十场并构造三十场方案",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2021/22 problem and markers' report; proof rewritten and expanded for this site.",
+      "topics": [{"en":"Fractions and percentages","zh":"分数与百分数"},{"en":"Extremal construction","zh":"极值构造"},{"en":"Cumulative counts","zh":"累计计数"}],
+      "steps": [
+        "A cumulative winning percentage of $30\\%=3/10$ or $70\\%=7/10$ can occur only after a multiple of $10$ games. These two percentages cannot occur at the same moment, so any candidate total below $30$ would have to reach one after $10$ games and the other after $20$ games.",
+        "If the record changes from $3$ wins in $10$ games to $14$ wins in $20$, Arun would need $11$ wins in the next $10$ games, impossible. In the reverse order, changing from $7/10$ to $6/20$ would require the number of wins to decrease. Thus $20$ games cannot suffice, and the total is at least $30$.",
+        "Thirty games are attainable. Arrange the cumulative records to be $2/5,3/10,7/14,12/20,21/30$. These are respectively $40\\%,30\\%,50\\%,60\\%,70\\%$.",
+        "The successive additions are $1$ win in $5$ games, $4$ in $4$, $5$ in $6$, and $9$ in $10$; every number lies between $0$ and the number of new games, so an actual sequence of wins and losses realises the construction.",
+        "Therefore the minimum is exactly $30$."
+      ],
+      "stepsZh": [
+        "累计胜率为 $30\\%=3/10$ 或 $70\\%=7/10$ 时，已比赛场数必为 $10$ 的倍数。两种胜率不可能在同一时刻出现，所以若总场数小于 $30$，就必须在第 $10$ 场与第 $20$ 场分别出现这两个胜率。",
+        "若先在 $10$ 场后取得 $3$ 胜，再在 $20$ 场后取得 $14$ 胜，则接下来的 $10$ 场需要赢 $11$ 场，不可能。若顺序相反，则胜场数要从 $7$ 降到 $6$，同样不可能。因此 $20$ 场不足，总场数至少为 $30$。",
+        "$30$ 场可以实现：依次安排累计战绩为 $2/5,3/10,7/14,12/20,21/30$，它们分别等于 $40\\%,30\\%,50\\%,60\\%,70\\%$。",
+        "相邻阶段新增胜场数依次为：后 $5$ 场胜 $1$ 场、后 $4$ 场胜 $4$ 场、后 $6$ 场胜 $5$ 场、后 $10$ 场胜 $9$ 场；这些数均合法，所以确实能排出相应的胜负序列。",
+        "故最小值恰为 $30$。"
+      ]
+    }]
+  },
+  "bmo1-2022-q3": {
+    "summary": "For every $0\\le n\\le11$, Eliza owns three identical gold pieces of weight $2^n$ grams. Count the different selections of pieces having total weight $2021$ grams; only the number of pieces of each weight matters.",
+    "summaryZh": "对每个 $0\\le n\\le11$，Eliza 都有三块重量为 $2^n$ 克的相同金块。求总重恰为 $2021$ 克的不同选取方式数；只按每种重量所取块数区分方案。",
+    "answer": "$1011$.",
+    "answerZh": "$1011$ 种。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2022.pdf#page=2",
+    "methods": [{
+      "title": "Remove the one-gram pieces and halve",
+      "titleZh": "去掉一克金块后把其余重量减半",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2021/22 problem and markers' report; recurrence proof rewritten for this site.",
+      "topics": [{"en":"Recurrence relations","zh":"递推关系"},{"en":"Binary weights","zh":"二进制重量"},{"en":"Mathematical induction","zh":"数学归纳法"}],
+      "steps": [
+        "Let $f(t)$ be the number of legal selections weighing $t$ grams. Since $2021<2^{11}$, pieces heavier than the target never enter, so the stated stock is sufficient throughout the recurrence. Put $f(0)=1$.",
+        "For total $2r$, the number of one-gram pieces is either $0$ or $2$. Removing those pieces and halving all remaining weights gives respectively a legal selection of weight $r$ or $r-1$. This is reversible, hence $f(2r)=f(r)+f(r-1)$.",
+        "For total $2r+1$, the number of one-gram pieces is either $1$ or $3$. The same removal-and-halving operation again gives weights $r$ and $r-1$, so $f(2r+1)=f(r)+f(r-1)$. Thus $f(2r)=f(2r+1)$.",
+        "We prove by strong induction that $f(2r)=f(2r+1)=r+1$. The statement starts with $f(0)=f(1)=1$. If it holds below the current arguments, then $f(4r)=f(4r+1)=f(2r)+f(2r-1)=(r+1)+r=2r+1$, while $f(4r+2)=f(4r+3)=f(2r+1)+f(2r)=2r+2$.",
+        "Since $2021=2(1010)+1$, the formula gives $f(2021)=1010+1=1011$."
+      ],
+      "stepsZh": [
+        "令 $f(t)$ 表示总重为 $t$ 克的合法选取方式数。由于 $2021<2^{11}$，比目标更重的金块不会被选到，所以题设库存足以支持以下递推。约定 $f(0)=1$。",
+        "若总重为 $2r$，所取的一克金块数只能是 $0$ 或 $2$。去掉这些一克金块，再把其余每块的重量除以 $2$，分别得到总重为 $r$ 或 $r-1$ 的合法方案。该过程可逆，所以 $f(2r)=f(r)+f(r-1)$。",
+        "若总重为 $2r+1$，一克金块数只能是 $1$ 或 $3$。同样操作分别得到总重为 $r$、$r-1$ 的方案，故 $f(2r+1)=f(r)+f(r-1)$。于是 $f(2r)=f(2r+1)$。",
+        "用强归纳证明 $f(2r)=f(2r+1)=r+1$。初始情形为 $f(0)=f(1)=1$。若较小参数均成立，则 $f(4r)=f(4r+1)=f(2r)+f(2r-1)=(r+1)+r=2r+1$；而 $f(4r+2)=f(4r+3)=f(2r+1)+f(2r)=2r+2$。",
+        "由于 $2021=2(1010)+1$，公式给出 $f(2021)=1010+1=1011$。"
+      ]
+    }]
+  },
+  "bmo1-2022-q4": {
+    "summary": "Circles $\\Gamma_1,\\Gamma_2$ with centres $O_1,O_2$ pass through each other's centres and meet at $A,B$. Point $C$ is on the minor arc $BO_2$ of $\\Gamma_1$. Points $D,E$ lie on the line $O_2C$ and satisfy $\\angle AO_1D=\\angle DO_1C$ and $\\angle CO_1E=\\angle EO_1B$. Prove that $\\triangle DO_1E$ is equilateral.",
+    "summaryZh": "圆 $\\Gamma_1,\\Gamma_2$ 的圆心分别为 $O_1,O_2$，且各自经过另一圆的圆心，两圆交于 $A,B$。点 $C$ 位于 $\\Gamma_1$ 的劣弧 $BO_2$ 上。点 $D,E$ 位于直线 $O_2C$ 上，并满足 $\\angle AO_1D=\\angle DO_1C$、$\\angle CO_1E=\\angle EO_1B$。证明 $\\triangle DO_1E$ 为等边三角形。",
+    "answer": "$\\triangle DO_1E$ is equilateral.",
+    "answerZh": "$\\triangle DO_1E$ 是等边三角形。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2022.pdf#page=2",
+    "methods": [{
+      "title": "Use the two built-in equilateral triangles and chase angles",
+      "titleZh": "利用两个天然的等边三角形追角",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2021/22 problem and markers' report; the official diagram is encoded by the complete incidence description in the statement and the proof is rewritten for this site.",
+      "topics": [{"en":"Circle geometry","zh":"圆几何"},{"en":"Equilateral triangles","zh":"等边三角形"},{"en":"Angle chasing","zh":"追角"},{"en":"Isosceles triangles","zh":"等腰三角形"}],
+      "steps": [
+        "Because each circle passes through the other centre, the two radii are both $O_1O_2$. Hence $AO_1O_2$ and $BO_1O_2$ are equilateral, so the angles at $O_1$ adjacent to $O_1O_2$ are each $60^\\circ$ and $\\angle AO_1B=120^\\circ$ on the side containing $C$.",
+        "Set $\\alpha=\\angle CO_1E=\\angle EO_1B$ and $\\beta=\\angle AO_1D=\\angle DO_1C$. The rays occur in the order $O_1A,O_1D,O_1C,O_1E,O_1B$, so $2\\alpha+2\\beta=120^\\circ$. Therefore $\\angle DO_1E=\\alpha+\\beta=60^\\circ$.",
+        "Triangle $O_1O_2C$ is isosceles because $O_1C=O_1O_2$. Put $\\theta=\\angle O_1O_2C=\\angle O_2CO_1$. Then $\\angle CO_1O_2=180^\\circ-2\\theta$.",
+        "At $O_1$, the angle from $O_1A$ to $O_1C$ through $O_1O_2$ equals $60^\\circ+(180^\\circ-2\\theta)=2\\beta$. Hence $\\beta=120^\\circ-\\theta$.",
+        "Since $D,C,O_2$ are collinear in the configuration specified by the minor arc, triangle $DO_1C$ has angles $\\beta$ at $O_1$ and $\\theta$ at $C$. Thus $\\angle O_1DC=180^\\circ-\\beta-\\theta=60^\\circ$. Because $D,C,E$ are collinear, this is $\\angle O_1DE$.",
+        "Triangle $DO_1E$ now has two angles equal to $60^\\circ$; its third angle is also $60^\\circ$, so it is equilateral."
+      ],
+      "stepsZh": [
+        "由于每个圆都经过另一个圆心，两圆半径都等于 $O_1O_2$。因此 $AO_1O_2$ 与 $BO_1O_2$ 均为等边三角形，$O_1$ 处紧邻 $O_1O_2$ 的两个角都为 $60^\\circ$；在含 $C$ 的一侧，$\\angle AO_1B=120^\\circ$。",
+        "记 $\\alpha=\\angle CO_1E=\\angle EO_1B$、$\\beta=\\angle AO_1D=\\angle DO_1C$。各射线依次为 $O_1A,O_1D,O_1C,O_1E,O_1B$，故 $2\\alpha+2\\beta=120^\\circ$。于是 $\\angle DO_1E=\\alpha+\\beta=60^\\circ$。",
+        "因为 $O_1C=O_1O_2$，三角形 $O_1O_2C$ 为等腰三角形。令 $\\theta=\\angle O_1O_2C=\\angle O_2CO_1$，则 $\\angle CO_1O_2=180^\\circ-2\\theta$。",
+        "在 $O_1$ 处，从 $O_1A$ 经 $O_1O_2$ 到 $O_1C$ 的角为 $60^\\circ+(180^\\circ-2\\theta)=2\\beta$，所以 $\\beta=120^\\circ-\\theta$。",
+        "由题设劣弧所确定的构型，$D,C,O_2$ 共线。在三角形 $DO_1C$ 中，$O_1$、$C$ 处的角分别为 $\\beta,\\theta$，因此 $\\angle O_1DC=180^\\circ-\\beta-\\theta=60^\\circ$。又因 $D,C,E$ 共线，该角就是 $\\angle O_1DE$。",
+        "三角形 $DO_1E$ 已有两个角为 $60^\\circ$，第三个角也必为 $60^\\circ$，故它是等边三角形。"
+      ]
+    }]
+  },
+  "bmo1-2022-q5": {
+    "summary": "An $N$-set is a finite set of distinct positive integers containing $N$. Let $m(N)$ be the least possible arithmetic mean of an $N$-set. For how many positive integers $N<2021$ is $m(N)$ an integer?",
+    "summaryZh": "称一个包含给定正整数 $N$ 的有限互异正整数集合为 $N$-集合，并令 $m(N)$ 为所有 $N$-集合的算术平均数的最小可能值。问有多少个正整数 $N<2021$ 使 $m(N)$ 为整数？",
+    "answer": "$63$.",
+    "answerZh": "$63$ 个。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2022.pdf#page=2",
+    "methods": [{
+      "title": "Characterise the integer minima as triangular numbers",
+      "titleZh": "把整数最小均值刻画为三角数",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2021/22 problem and markers' report; both directions and the lower bound are written out for this site.",
+      "topics": [{"en":"Arithmetic means","zh":"算术平均数"},{"en":"Extremal sets","zh":"极值集合"},{"en":"Triangular numbers","zh":"三角数"}],
+      "steps": [
+        "Assume first that the minimum mean is the integer $m$. For $N>1$, the set $\\{1,N\\}$ shows $m<N$; the case $N=1$ is immediate. Adding $m$ when absent or deleting it when present leaves the mean unchanged. A minimizing set cannot contain any integer greater than $m$ other than the required element $N$, because deleting such an above-mean term lowers the mean; it must contain every positive integer below $m$, because adding a missing below-mean term lowers the mean.",
+        "Thus both $\\{1,2,\\ldots,m-1,N\\}$ and $\\{1,2,\\ldots,m,N\\}$ have mean $m$. From either mean equation, $N=m(m+1)/2$. Hence an integer minimum can occur only when $N$ is triangular.",
+        "Conversely, let $N=m(m+1)/2$. For any $N$-set of size $r\\le N$, its sum is at least $1+2+\\cdots+(r-1)+N$, so its mean is at least $(r-1)/2+N/r$. Subtracting $m$ and multiplying by $2r$ gives $(r-m)(r-m-1)\\ge0$ because $r$ is an integer. For $r>N$, the mean of $r$ distinct positive integers is at least $(r+1)/2>m$.",
+        "The set $\\{1,2,\\ldots,m-1,N\\}$ has mean exactly $m$, so the preceding lower bound proves $m(N)=m$. Therefore $m(N)$ is integral exactly for triangular $N$.",
+        "Now $T_{63}=63\\cdot64/2=2016<2021$, whereas $T_{64}=64\\cdot65/2=2080>2021$. Hence there are exactly $63$ admissible values of $N$."
+      ],
+      "stepsZh": [
+        "先设最小均值为整数 $m$。当 $N>1$ 时，集合 $\\{1,N\\}$ 说明 $m<N$；$N=1$ 的情形显然成立。若集合中没有 $m$，加入 $m$ 不改变均值；若已有 $m$，删去它也不改变均值。极小集合除必须保留的 $N$ 外，不能含有任何大于 $m$ 的整数，否则删去这个高于均值的元素会降低均值；它还必须包含所有小于 $m$ 的正整数，否则加入一个缺少的低于均值的元素会降低均值。",
+        "因此 $\\{1,2,\\ldots,m-1,N\\}$ 与 $\\{1,2,\\ldots,m,N\\}$ 的均值都为 $m$。由任一均值方程都得到 $N=m(m+1)/2$。所以整数最小均值只可能在 $N$ 为三角数时出现。",
+        "反过来，设 $N=m(m+1)/2$。任取大小为 $r\\le N$ 的 $N$-集合，其元素和至少为 $1+2+\\cdots+(r-1)+N$，故均值至少为 $(r-1)/2+N/r$。该式减去 $m$ 后乘以 $2r$，得到 $(r-m)(r-m-1)\\ge0$，因为 $r$ 是整数。若 $r>N$，$r$ 个互异正整数的均值至少为 $(r+1)/2>m$。",
+        "集合 $\\{1,2,\\ldots,m-1,N\\}$ 的均值恰为 $m$，结合上一步的下界可知 $m(N)=m$。因此 $m(N)$ 为整数当且仅当 $N$ 是三角数。",
+        "$T_{63}=63\\cdot64/2=2016<2021$，而 $T_{64}=64\\cdot65/2=2080>2021$，所以符合条件的 $N$ 恰有 $63$ 个。"
+      ]
+    }]
+  },
+  "bmo1-2022-q6": {
+    "summary": "Count the $71$-term integer lists whose first term is $1$, whose later terms are each either the preceding term or the sum of all preceding terms, and whose total sum is $999999$.",
+    "summaryZh": "求满足下列条件的 $71$ 项整数数列个数：首项为 $1$；此后每一项要么等于前一项，要么等于此前所有项之和；全数列各项之和为 $999999$。",
+    "answer": "$840$.",
+    "answerZh": "$840$ 个。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2022.pdf#page=2",
+    "methods": [{
+      "title": "Encode the choices by blocks and factor the final sum",
+      "titleZh": "按选择分块并分解最终总和",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2021/22 problem and markers' report; the bijection and exclusion of composite blocks are expanded for this site.",
+      "topics": [{"en":"Recurrence encoding","zh":"递推编码"},{"en":"Ordered factorizations","zh":"有序因数分解"},{"en":"Unique prime factorisation","zh":"唯一素因数分解"},{"en":"Permutations with repetition","zh":"含重复元素的排列"}],
+      "steps": [
+        "Label a term after the first by $P$ if it repeats the previous term and by $S$ if it equals the sum of all previous terms. The second term equals $1$ either way, so label it $S$ by convention; after that the two choices are distinct because all terms are positive.",
+        "Split the resulting $70$ labels into blocks, each consisting of one $S$ followed by zero or more $P$'s. Let the ordered block lengths be $b_1,\\ldots,b_s$. Then every $b_i$ is positive and $b_1+\\cdots+b_s=70$. Conversely, such an ordered composition uniquely recovers the labels and hence the original list.",
+        "If the sum before a block of length $b$ is $T$, the $S$ term and all following $P$ terms in that block are equal to $T$. After the block the running sum is therefore $(b+1)T$. Starting from sum $1$, the final total is $\\prod_{i=1}^s(b_i+1)$.",
+        "We need $\\prod(b_i+1)=999999=3^3\\cdot7\\cdot11\\cdot13\\cdot37$ together with $\\sum b_i=70$. Splitting a composite factor $b_i+1=uv$ into the two factors $u,v$ replaces $b_i=uv-1$ by $(u-1)+(v-1)$ and decreases the block-length sum by $(u-1)(v-1)>0$ while preserving the product.",
+        "If any $b_i+1$ were composite, repeatedly splitting all composite factors would end with the prime factors above and block lengths $2,2,2,6,10,12,36$, whose sum is already $70$. Since every split strictly decreases the sum, the original sum would have exceeded $70$, a contradiction. Hence these seven lengths are the only possible multiset.",
+        "Every ordering of $2,2,2,6,10,12,36$ produces one valid list, and only the three $2$'s repeat. The number of lists is therefore $7!/3!=840$."
+      ],
+      "stepsZh": [
+        "若首项之后的某一项等于前一项，就记作 $P$；若等于此前所有项之和，就记作 $S$。第二项无论如何都等于 $1$，约定把它记为 $S$；此后由于各项均为正，两种选择互不相同。",
+        "把所得的 $70$ 个标记分块，每块由一个 $S$ 和其后零个或若干个 $P$ 组成。设有序块长为 $b_1,\\ldots,b_s$，则每个 $b_i$ 为正且 $b_1+\\cdots+b_s=70$。反过来，任一这样的有序分拆都唯一确定标记序列，进而唯一确定原数列。",
+        "若某个长度为 $b$ 的块开始前累计和为 $T$，则该块中的 $S$ 项及其后所有 $P$ 项都等于 $T$。经过该块后，累计和变为 $(b+1)T$。从初始和 $1$ 出发，最终总和为 $\\prod_{i=1}^s(b_i+1)$。",
+        "所以需要同时满足 $\\prod(b_i+1)=999999=3^3\\cdot7\\cdot11\\cdot13\\cdot37$ 与 $\\sum b_i=70$。若某个复合因子 $b_i+1=uv$，把它拆成 $u,v$，就把块长 $uv-1$ 替换为 $(u-1)+(v-1)$；乘积不变，而块长总和减少 $(u-1)(v-1)>0$。",
+        "若某个 $b_i+1$ 为合数，反复拆分所有复合因子，最后会得到上述素因子对应的块长 $2,2,2,6,10,12,36$，其和已经是 $70$。但每次拆分都严格减小总和，这会迫使原总和大于 $70$，矛盾。因此唯一可能的块长多重集合就是这七个数。",
+        "对 $2,2,2,6,10,12,36$ 的每一种排列都得到唯一合法数列，只有三个 $2$ 重复。因此数列总数为 $7!/3!=840$。"
+      ]
+    }]
+  }
+}
