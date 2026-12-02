@@ -1,0 +1,156 @@
+{
+  "imo-1984-q1": {
+    "summary": "Let $x,y,z$ be non-negative real numbers with $x+y+z=1$. Prove the sharp double inequality $0\\le xy+yz+zx-2xyz\\le 7/27$.",
+    "summaryZh": "设非负实数 $x,y,z$ 满足 $x+y+z=1$。证明最优双边不等式 $0\\le xy+yz+zx-2xyz\\le 7/27$。",
+    "answer": "The expression lies in $[0,7/27]$. Equality on the left occurs at the permutations of $(1,0,0)$; equality on the right occurs at $x=y=z=1/3$.",
+    "answerZh": "该式的取值范围为 $[0,7/27]$。左端等号在 $(1,0,0)$ 的排列处成立；右端等号在 $x=y=z=1/3$ 处成立。",
+    "sourceUrl": "https://www.imo-official.org/problems/1984/eng.pdf#page=1",
+    "methods": [{
+      "title": "Encode the expression in a three-factor product",
+      "titleZh": "把原式编码为三个因子的乘积",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"AM-GM inequality","zh":"算术—几何平均不等式"},{"en":"Symmetric inequalities","zh":"对称不等式"},{"en":"Equality cases","zh":"等号条件"}],
+      "steps": [
+        "Write $E=xy+yz+zx-2xyz$. Since $0\\le x,y,z\\le1$, we have $E=xy(1-z)+yz(1-x)+zx\\ge0$.",
+        "Using $x+y+z=1$, expand $(1-2x)(1-2y)(1-2z)=1-2(x+y+z)+4(xy+yz+zx)-8xyz=4E-1$. Hence $E=\\frac14[1+(1-2x)(1-2y)(1-2z)]$.",
+        "If one variable is at least $1/2$, the other two are at most $1/2$, so the product in brackets is non-positive and $E\\le1/4<7/27$. Otherwise all three factors $1-2x,1-2y,1-2z$ are positive and have sum $1$. AM-GM gives their product at most $1/27$, hence $E\\le(1+1/27)/4=7/27$.",
+        "The upper equality requires $1-2x=1-2y=1-2z=1/3$, so $x=y=z=1/3$. If $E=0$, every non-negative term in the first decomposition vanishes. At least one variable is zero; substituting it shows a second variable is zero. Thus the lower equality cases are exactly the permutations of $(1,0,0)$."
+      ],
+      "stepsZh": [
+        "记 $E=xy+yz+zx-2xyz$。由于 $0\\le x,y,z\\le1$，有 $E=xy(1-z)+yz(1-x)+zx\\ge0$。",
+        "利用 $x+y+z=1$ 展开：$(1-2x)(1-2y)(1-2z)=1-2(x+y+z)+4(xy+yz+zx)-8xyz=4E-1$。因此 $E=\\frac14[1+(1-2x)(1-2y)(1-2z)]$。",
+        "若某个变量至少为 $1/2$，则另外两个至多为 $1/2$，上式中的乘积非正，所以 $E\\le1/4<7/27$。否则三个因子 $1-2x,1-2y,1-2z$ 均为正且和为 $1$。由算术—几何平均不等式，乘积至多为 $1/27$，故 $E\\le(1+1/27)/4=7/27$。",
+        "右端取等要求 $1-2x=1-2y=1-2z=1/3$，即 $x=y=z=1/3$。若 $E=0$，第一步分解中的每一项都必须为零；至少一个变量为零，代回后又有第二个变量为零。因此左端等号恰在 $(1,0,0)$ 的排列处成立。"
+      ]
+    }]
+  },
+  "imo-1984-q2": {
+    "summary": "Find positive integers $a,b$ such that $7\\nmid ab(a+b)$ but $7^7\\mid (a+b)^7-a^7-b^7$, and prove that the proposed pair works.",
+    "summaryZh": "求正整数 $a,b$，使 $7\\nmid ab(a+b)$，但 $7^7\\mid (a+b)^7-a^7-b^7$，并证明所给数对确实满足条件。",
+    "answer": "One valid pair is $(a,b)=(1,18)$ (and, by symmetry, $(18,1)$).",
+    "answerZh": "一个可行数对是 $(a,b)=(1,18)$（交换次序后的 $(18,1)$ 也可）。",
+    "sourceUrl": "https://www.imo-official.org/problems/1984/eng.pdf#page=1",
+    "methods": [{
+      "title": "Factor the seventh-power difference",
+      "titleZh": "分解七次幂之差",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Binomial theorem","zh":"二项式定理"},{"en":"Polynomial factorisation","zh":"多项式因式分解"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "Expanding and collecting terms gives the identity $(a+b)^7-a^7-b^7=7ab(a+b)(a^2+ab+b^2)^2$.",
+        "Choose $a=1$ and $b=18$. Then $ab(a+b)=18\\cdot19=342\\equiv6\\pmod7$, so the first condition holds.",
+        "For this pair, $a^2+ab+b^2=1+18+324=343=7^3$. Therefore $(a+b)^7-a^7-b^7=7\\cdot342\\cdot(7^3)^2=342\\cdot7^7$, which is divisible by $7^7$."
+      ],
+      "stepsZh": [
+        "展开并合并同类项可得恒等式 $(a+b)^7-a^7-b^7=7ab(a+b)(a^2+ab+b^2)^2$。",
+        "取 $a=1,b=18$。此时 $ab(a+b)=18\\cdot19=342\\equiv6\\pmod7$，所以第一个条件成立。",
+        "对该数对，$a^2+ab+b^2=1+18+324=343=7^3$。因此 $(a+b)^7-a^7-b^7=7\\cdot342\\cdot(7^3)^2=342\\cdot7^7$，确能被 $7^7$ 整除。"
+      ]
+    }]
+  },
+  "imo-1984-q3": {
+    "summary": "Fix distinct points $O,A$. For $X\\ne O$, let $\\alpha(X)\\in[0,2\\pi)$ be the counterclockwise angle from $OA$ to $OX$, and let $C(X)$ be the circle centered at $O$ with radius $OX+\\alpha(X)/OX$. If the plane is colored with finitely many colors, prove that some point $Y$ with $\\alpha(Y)>0$ has the same color as a point on $C(Y)$.",
+    "summaryZh": "固定不同的点 $O,A$。对 $X\\ne O$，记从 $OA$ 逆时针转到 $OX$ 的角为 $\\alpha(X)\\in[0,2\\pi)$，并令 $C(X)$ 为以 $O$ 为圆心、半径 $OX+\\alpha(X)/OX$ 的圆。若平面仅使用有限种颜色染色，证明存在 $\\alpha(Y)>0$ 的点 $Y$，其颜色也出现在 $C(Y)$ 的圆周上。",
+    "answer": "Such a point always exists; it follows by applying the pigeonhole principle to the sets of colors occurring on concentric circles.",
+    "answerZh": "这样的点一定存在；关键是对同心圆上出现的颜色集合使用抽屉原理。",
+    "sourceUrl": "https://www.imo-official.org/problems/1984/eng.pdf#page=1",
+    "methods": [{
+      "title": "Repeat a color set on two concentric circles",
+      "titleZh": "在两个同心圆上重复同一颜色集合",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Finite colorings","zh":"有限染色"},{"en":"Polar coordinates","zh":"极坐标"}],
+      "steps": [
+        "Suppose $m$ colors are used. For $t>0$, let $S(t)$ be the set of colors occurring on the circle centered at $O$ with radius $t$. There are at most $2^m$ possible sets $S(t)$.",
+        "Choose $2^m+1$ distinct radii in $[1,2]$. Two of them, say $r<s$, satisfy $S(r)=S(s)$ by the pigeonhole principle.",
+        "Set $\\theta=r(s-r)$. Since $1\\le r<s\\le2$, we have $0<\\theta<2<2\\pi$. Hence there is a point $Y$ with $OY=r$ and $\\alpha(Y)=\\theta$.",
+        "The radius of $C(Y)$ is $r+\\theta/r=r+(s-r)=s$. The color of $Y$ belongs to $S(r)=S(s)$, so the same color occurs on the circumference of $C(Y)$. Also $\\alpha(Y)=\\theta>0$, completing the proof."
+      ],
+      "stepsZh": [
+        "设共使用 $m$ 种颜色。对 $t>0$，令 $S(t)$ 为以 $O$ 为圆心、半径为 $t$ 的圆周上出现的颜色集合。这样的集合至多有 $2^m$ 种。",
+        "在 $[1,2]$ 中选取 $2^m+1$ 个互不相同的半径。由抽屉原理，其中存在 $r<s$ 使 $S(r)=S(s)$。",
+        "令 $\\theta=r(s-r)$。由 $1\\le r<s\\le2$ 得 $0<\\theta<2<2\\pi$，因此可取一点 $Y$，使 $OY=r$ 且 $\\alpha(Y)=\\theta$。",
+        "$C(Y)$ 的半径为 $r+\\theta/r=r+(s-r)=s$。点 $Y$ 的颜色属于 $S(r)=S(s)$，故同一颜色出现在 $C(Y)$ 的圆周上；同时 $\\alpha(Y)=\\theta>0$，结论成立。"
+      ]
+    }]
+  },
+  "imo-1984-q4": {
+    "summary": "A convex quadrilateral $ABCD$ has the property that line $CD$ is tangent to the circle with diameter $AB$. Prove that line $AB$ is tangent to the circle with diameter $CD$ exactly when $AD\\parallel BC$.",
+    "summaryZh": "凸四边形 $ABCD$ 满足：直线 $CD$ 与以 $AB$ 为直径的圆相切。证明：直线 $AB$ 与以 $CD$ 为直径的圆相切，当且仅当 $AD\\parallel BC$。",
+    "answer": "The second tangency is equivalent to $[ABC]=[BCD]$, which is equivalent to $AD\\parallel BC$.",
+    "answerZh": "第二个相切条件等价于 $[ABC]=[BCD]$，而这又等价于 $AD\\parallel BC$。",
+    "sourceUrl": "https://www.imo-official.org/problems/1984/eng.pdf#page=1",
+    "methods": [{
+      "title": "Translate tangency into triangle-area identities",
+      "titleZh": "把相切条件转化为三角形面积恒等式",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Circle tangency","zh":"圆的相切"},{"en":"Triangle areas","zh":"三角形面积"},{"en":"Parallel lines","zh":"平行线"}],
+      "steps": [
+        "Let $M,N$ be the midpoints of $AB,CD$, respectively, and write $d(P,\\ell)$ for the distance from $P$ to line $\\ell$. Since $A,B$ lie on the same side of $CD$, $d(M,CD)$ is the average of $d(A,CD)$ and $d(B,CD)$.",
+        "The given tangency says $d(M,CD)=AB/2$. Therefore $[ACD]+[BCD]=\\frac{CD}{2}(d(A,CD)+d(B,CD))=CD\\,d(M,CD)=AB\\cdot CD/2$.",
+        "Likewise, $[ABC]+[ABD]=AB\\,d(N,AB)$. Thus $AB$ is tangent to the circle with center $N$ and radius $CD/2$ exactly when $[ABC]+[ABD]=AB\\cdot CD/2=[ACD]+[BCD]$.",
+        "Both diagonals split the quadrilateral into two triangles, so $[ABC]+[ACD]=[ABD]+[BCD]$. Combining this identity with the equality in the previous step shows that the latter holds exactly when $[ABC]=[BCD]$.",
+        "Triangles $ABC$ and $DBC$ have the same base $BC$. Convexity places $A,D$ on the same side of line $BC$, so their areas are equal exactly when their altitudes to $BC$ are equal, which is exactly $AD\\parallel BC$. Every step is reversible, proving both directions."
+      ],
+      "stepsZh": [
+        "设 $M,N$ 分别为 $AB,CD$ 的中点，并以 $d(P,\\ell)$ 表示点 $P$ 到直线 $\\ell$ 的距离。因 $A,B$ 位于 $CD$ 同侧，$d(M,CD)$ 等于 $d(A,CD)$ 与 $d(B,CD)$ 的平均值。",
+        "已知相切给出 $d(M,CD)=AB/2$。因此 $[ACD]+[BCD]=\\frac{CD}{2}(d(A,CD)+d(B,CD))=CD\\,d(M,CD)=AB\\cdot CD/2$。",
+        "同理，$[ABC]+[ABD]=AB\\,d(N,AB)$。所以 $AB$ 与以 $N$ 为圆心、$CD/2$ 为半径的圆相切，当且仅当 $[ABC]+[ABD]=AB\\cdot CD/2=[ACD]+[BCD]$。",
+        "两条对角线分别把四边形分为两个三角形，故 $[ABC]+[ACD]=[ABD]+[BCD]$。把它与上一步的等式联立可知，上一步的等式成立当且仅当 $[ABC]=[BCD]$。",
+        "三角形 $ABC$ 与 $DBC$ 共用底边 $BC$。由凸性，$A,D$ 位于直线 $BC$ 同侧；两面积相等当且仅当到 $BC$ 的高相等，也就是 $AD\\parallel BC$。各步均可逆，故充分性与必要性同时成立。"
+      ]
+    }]
+  },
+  "imo-1984-q5": {
+    "summary": "For a convex plane polygon with $n>3$ vertices, let $d$ be the sum of all diagonal lengths and $p$ its perimeter. Prove $n-3<2d/p<\\lfloor n/2\\rfloor\\lfloor(n+1)/2\\rfloor-2$.",
+    "summaryZh": "对一个有 $n>3$ 个顶点的平面凸多边形，记全部对角线长度之和为 $d$，周长为 $p$。证明 $n-3<2d/p<\\lfloor n/2\\rfloor\\lfloor(n+1)/2\\rfloor-2$。",
+    "answer": "$\\displaystyle n-3<\\frac{2d}{p}<\\left\\lfloor\\frac n2\\right\\rfloor\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor-2$.",
+    "answerZh": "$\\displaystyle n-3<\\frac{2d}{p}<\\left\\lfloor\\frac n2\\right\\rfloor\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor-2$。",
+    "sourceUrl": "https://www.imo-official.org/problems/1984/eng.pdf#page=1",
+    "methods": [{
+      "title": "Sum triangle inequalities by cyclic separation",
+      "titleZh": "按循环间距汇总三角不等式",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Convex polygons","zh":"凸多边形"},{"en":"Triangle inequality","zh":"三角不等式"},{"en":"Double counting","zh":"二重计数"}],
+      "steps": [
+        "Label the vertices cyclically $A_1,\\ldots,A_n$ and put $e_i=|A_iA_{i+1}|$, with indices modulo $n$. Then $\\sum e_i=p$.",
+        "Take two nonadjacent sides $A_iA_{i+1}$ and $A_jA_{j+1}$. The crossed diagonals $A_iA_j$ and $A_{i+1}A_{j+1}$ meet inside the polygon. Applying the triangle inequality at their intersection gives the strict inequality $e_i+e_j<|A_iA_j|+|A_{i+1}A_{j+1}|$.",
+        "Sum over all unordered pairs of nonadjacent sides. Each side occurs $n-3$ times, whereas each of the two diagonal sums runs through all diagonals once. Hence $(n-3)p<2d$, proving the lower bound.",
+        "For $1\\le k\\le n-1$, define $T_k=\\sum_{i=1}^n|A_iA_{i+k}|$. Following the boundary through $k$ sides gives $T_k\\le kp$. Since $T_k=T_{n-k}$, we have $T_k\\le\\min(k,n-k)p$. At least one of the triangle inequalities for $T_2$ is strict, because a genuine convex polygon has three noncollinear consecutive vertices.",
+        "Every unordered pair of vertices is counted twice in $\\sum_{k=1}^{n-1}T_k$, so $2(p+d)=\\sum_{k=1}^{n-1}T_k<p\\sum_{k=1}^{n-1}\\min(k,n-k)$. The last sum equals $m^2$ for $n=2m$ and $m(m+1)$ for $n=2m+1$, in both cases $\\lfloor n/2\\rfloor\\lfloor(n+1)/2\\rfloor$. Subtracting $2p$ and dividing by $p$ proves the upper bound."
+      ],
+      "stepsZh": [
+        "按边界顺序把顶点记为 $A_1,\\ldots,A_n$，下标按模 $n$ 解释，并令 $e_i=|A_iA_{i+1}|$。于是 $\\sum e_i=p$。",
+        "任取两条不相邻边 $A_iA_{i+1}$ 与 $A_jA_{j+1}$。交叉对角线 $A_iA_j$ 与 $A_{i+1}A_{j+1}$ 在多边形内部相交；在交点处使用三角不等式得到严格不等式 $e_i+e_j<|A_iA_j|+|A_{i+1}A_{j+1}|$。",
+        "对所有无序的不相邻边对求和。每条边出现 $n-3$ 次，而右边的两组对角线各把全部对角线遍历一次。因此 $(n-3)p<2d$，下界得证。",
+        "对 $1\\le k\\le n-1$，定义 $T_k=\\sum_{i=1}^n|A_iA_{i+k}|$。沿边界经过 $k$ 条边可得 $T_k\\le kp$；又因 $T_k=T_{n-k}$，故 $T_k\\le\\min(k,n-k)p$。真正的凸多边形至少有三个连续顶点不共线，所以 $T_2$ 对应的三角不等式中至少有一个严格成立。",
+        "在 $\\sum_{k=1}^{n-1}T_k$ 中，每一对不同顶点被计算两次，因此 $2(p+d)=\\sum_{k=1}^{n-1}T_k<p\\sum_{k=1}^{n-1}\\min(k,n-k)$。当 $n=2m$ 时末尾之和为 $m^2$；当 $n=2m+1$ 时为 $m(m+1)$，统一等于 $\\lfloor n/2\\rfloor\\lfloor(n+1)/2\\rfloor$。减去 $2p$ 并除以 $p$ 即得上界。"
+      ]
+    }]
+  },
+  "imo-1984-q6": {
+    "summary": "Let $a,b,c,d$ be odd integers with $0<a<b<c<d$ and $ad=bc$. If $a+d=2^k$ and $b+c=2^m$ for integers $k,m$, prove that $a=1$.",
+    "summaryZh": "设奇整数 $a,b,c,d$ 满足 $0<a<b<c<d$ 且 $ad=bc$。若对某些整数 $k,m$ 有 $a+d=2^k$、$b+c=2^m$，证明 $a=1$。",
+    "answer": "$a=1$.",
+    "answerZh": "$a=1$。",
+    "sourceUrl": "https://www.imo-official.org/problems/1984/eng.pdf#page=1",
+    "methods": [{
+      "title": "Force a half-power sum by 2-adic divisibility",
+      "titleZh": "用二进赋值迫使半幂和式成立",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"2-adic valuation","zh":"二进赋值"},{"en":"Congruences","zh":"同余"},{"en":"Diophantine equations","zh":"丢番图方程"}],
+      "steps": [
+        "Using $ad=bc$, compute $a[(a+d)-(b+c)]=a^2+bc-ab-ac=(b-a)(c-a)>0$. Hence $2^k>2^m$, so $k>m$. Also $b\\ge3,c\\ge5$, hence $m\\ge3$.",
+        "Modulo $2^m$, the two sum equations give $d\\equiv-a$ and $c\\equiv-b$. Combining these with $ad=bc$ yields $a^2\\equiv b^2\\pmod{2^m}$, so $2^m\\mid(b-a)(b+a)$.",
+        "Both $b-a$ and $b+a$ are even, but their difference $2a$ is $2$ modulo $4$. Thus exactly one factor has 2-adic valuation $1$; the other must be divisible by $2^{m-1}$. Since $0<b-a<b<(b+c)/2=2^{m-1}$, the highly divisible factor cannot be $b-a$. Therefore $2^{m-1}\\mid b+a$.",
+        "Because $0<b+a<b+c=2^m$, it follows that $a+b=2^{m-1}$. Put $T=2^{m-1}$. Then $b=T-a$ and $c=T+a$.",
+        "Finally, $a2^k=a(a+d)=a^2+ad=a^2+bc=a^2+(T-a)(T+a)=T^2=2^{2m-2}$. Hence the positive odd integer $a$ divides a power of $2$, which forces $a=1$."
+      ],
+      "stepsZh": [
+        "利用 $ad=bc$ 计算：$a[(a+d)-(b+c)]=a^2+bc-ab-ac=(b-a)(c-a)>0$。所以 $2^k>2^m$，即 $k>m$。又因 $b\\ge3,c\\ge5$，故 $m\\ge3$。",
+        "模 $2^m$ 考察两个和式，得 $d\\equiv-a$、$c\\equiv-b$。结合 $ad=bc$ 可得 $a^2\\equiv b^2\\pmod{2^m}$，于是 $2^m\\mid(b-a)(b+a)$。",
+        "$b-a$ 与 $b+a$ 都是偶数，但它们的差 $2a$ 模 $4$ 余 $2$，因此其中恰有一个因子的二进赋值为 $1$，另一个必须被 $2^{m-1}$ 整除。又 $0<b-a<b<(b+c)/2=2^{m-1}$，故高次整除的因子不可能是 $b-a$，只能有 $2^{m-1}\\mid b+a$。",
+        "由于 $0<b+a<b+c=2^m$，必有 $a+b=2^{m-1}$。令 $T=2^{m-1}$，则 $b=T-a$、$c=T+a$。",
+        "最后，$a2^k=a(a+d)=a^2+ad=a^2+bc=a^2+(T-a)(T+a)=T^2=2^{2m-2}$。因此正奇数 $a$ 整除某个 $2$ 的幂，只能有 $a=1$。"
+      ]
+    }]
+  }
+}
