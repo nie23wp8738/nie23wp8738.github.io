@@ -1,0 +1,210 @@
+{
+  "usamo-2020-q1": {
+    "summary": "Let acute triangle $ABC$ be inscribed in a circle $\\omega$ with centre $O$. A point $X$ varies on the minor arc $AB$. The line $CX$ meets $AB$ at $D$, and $O_1,O_2$ are the circumcentres of $\\triangle ADX$ and $\\triangle BDX$. Determine the position of $X$ that minimizes $[OO_1O_2]$.",
+    "summaryZh": "锐角三角形 $ABC$ 内接于圆 $\\omega$，圆心为 $O$。点 $X$ 在小弧 $AB$ 上移动，直线 $CX$ 与 $AB$ 交于 $D$；$O_1,O_2$ 分别为 $\\triangle ADX$、$\\triangle BDX$ 的外心。求使 $[OO_1O_2]$ 最小的点 $X$。",
+    "answer": "The unique point $X$ for which $CX\\perp AB$. The minimum area is $[ABC]/4$.",
+    "answerZh": "满足 $CX\\perp AB$ 的唯一点 $X$；最小面积为 $[ABC]/4$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2020-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Two projections and a sharp area bound",
+        "titleZh": "两次投影与取等面积下界",
+        "credit": "Evan Chen, USAMO 2020 Solution Notes (including Bobby Shen's approach); proof rewritten and expanded for this site.",
+        "topics": [
+          {"en":"Circumcentres","zh":"外心"},
+          {"en":"Orthogonal projection","zh":"正交投影"},
+          {"en":"Area inequalities","zh":"面积不等式"},
+          {"en":"Equality cases","zh":"取等条件"}
+        ],
+        "steps": [
+          "Let $M,N$ be the midpoints of $CX,DX$. Since $O$ is equidistant from $C,X$, the line $OM$ is perpendicular to $CX$. Both $O_1,O_2$ lie on the perpendicular bisector of $DX$, so $O_1O_2\\perp CX$ and passes through $N$. Hence the altitude from $O$ to $O_1O_2$ equals $$MN=\\frac{CD}{2}.$$",
+          "Let $h$ be the distance from $C$ to $AB$. Because $D\\in AB$, $CD\\ge h$, with equality exactly when $CD\\perp AB$. Therefore the preceding altitude is at least $h/2$.",
+          "The perpendicular projections of $O_1,O_2$ onto $AB$ are the midpoints of $AD,BD$, respectively. Their separation is $AB/2$. Consequently $$O_1O_2\\ge \\frac{AB}{2},$$ with equality exactly when $O_1O_2\\parallel AB$. Since $O_1O_2\\perp CX$, this equality is again equivalent to $CX\\perp AB$.",
+          "Using $O_1O_2$ as the base, $$[OO_1O_2]\\ge \\frac12\\cdot\\frac{AB}{2}\\cdot\\frac h2=\\frac18ABh=\\frac14[ABC].$$ Both inequalities are equalities simultaneously if and only if $CX\\perp AB$.",
+          "The line through $C$ perpendicular to $AB$ meets $\\omega$ again at exactly one point of the minor arc $AB$ (the triangle is acute). That second intersection is therefore the required and unique $X$."
+        ],
+        "stepsZh": [
+          "令 $M,N$ 分别为 $CX,DX$ 的中点。由于 $O$ 到 $C,X$ 等距，$OM\\perp CX$；而 $O_1,O_2$ 都在 $DX$ 的垂直平分线上，所以 $O_1O_2\\perp CX$ 且经过 $N$。因此从 $O$ 到 $O_1O_2$ 的高为 $$MN=\\frac{CD}{2}.$$",
+          "记 $h$ 为点 $C$ 到直线 $AB$ 的距离。因为 $D\\in AB$，所以 $CD\\ge h$，且等号当且仅当 $CD\\perp AB$。故上述高至少为 $h/2$。",
+          "$O_1,O_2$ 在 $AB$ 上的垂足分别为 $AD,BD$ 的中点，两垂足间距为 $AB/2$。于是 $$O_1O_2\\ge \\frac{AB}{2},$$ 且等号当且仅当 $O_1O_2\\parallel AB$。又 $O_1O_2\\perp CX$，所以该取等条件仍等价于 $CX\\perp AB$。",
+          "以 $O_1O_2$ 为底，得到 $$[OO_1O_2]\\ge \\frac12\\cdot\\frac{AB}{2}\\cdot\\frac h2=\\frac18ABh=\\frac14[ABC].$$ 两个不等式同时取等当且仅当 $CX\\perp AB$。",
+          "过 $C$ 作 $AB$ 的垂线，它与 $\\omega$ 的另一个交点唯一地位于小弧 $AB$ 上（这里使用三角形为锐角三角形）。因此该第二交点就是唯一所求的 $X$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2020-q2": {
+    "summary": "An empty $2020\\times2020\\times2020$ cube has a unit grid on every face. A beam is a $1\\times1\\times2020$ prism joining opposite unit cells. Beams have disjoint interiors, and the interior of every long face of each beam must touch either the cube boundary or a long face of another beam. Find the least positive number of beams.",
+    "summaryZh": "一个空的 $2020\\times2020\\times2020$ 立方体每个面都有单位方格。横梁是连接一对相对面单位方格的 $1\\times1\\times2020$ 长方体。各横梁内部不相交，且每根横梁的每个长侧面内部都必须接触立方体边界或另一根横梁的长侧面。求横梁数的最小正值。",
+    "answer": "$3030$ beams.",
+    "answerZh": "$3030$ 根横梁。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2020-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "A three-direction staircase and layer counting",
+        "titleZh": "三方向阶梯构造与分层计数",
+        "credit": "Evan Chen, USAMO 2020 Solution Notes; the diagram is replaced by exact coordinates and the lower bound is expanded for this site.",
+        "topics": [
+          {"en":"Extremal combinatorics","zh":"极值组合"},
+          {"en":"Three-dimensional constructions","zh":"三维构造"},
+          {"en":"Layer counting","zh":"分层计数"},
+          {"en":"Linear inequalities","zh":"线性不等式"}
+        ],
+        "steps": [
+          "First work in an $n\\times n\\times n$ cube with even $n$. Use coordinates $0\\le x,y,z\\le n$. For each $r=0,1,\\ldots,n/2-1$, place the following three beams (opposite corners are listed): $$\\begin{aligned}(2r,2r,0)&\\to(2r+1,2r+1,n),\\\\(2r+1,0,2r)&\\to(2r+2,n,2r+1),\\\\(0,2r+1,2r+1)&\\to(n,2r+2,2r+2).\\end{aligned}$$ They point in the $z,y,x$ directions, respectively.",
+          "The coordinate intervals show that interiors are disjoint. Each long face either lies on the boundary (at the ends of the staircase) or shares a unit square with the preceding or following beam of another direction. Thus the coordinates are an exact, diagram-free verification of all contact conditions. There are $n/2$ beams in each direction, hence $3n/2$ altogether.",
+          "For the lower bound, let $N_x,N_y,N_z$ count the beams parallel to the three axes. If one orientation is absent, say $N_z=0$, inspect the $n$ horizontal unit layers. Following the required side contacts inside any layer forces that layer to be filled from one boundary to the opposite boundary; it needs at least $n$ parallel beams. Hence at least $n^2$ beams are then required, already larger than $3n/2$ for $n>1$.",
+          "We may therefore assume all three orientations occur. If $N_z>0$, take a $z$-beam and inspect each of its $n$ unit-height slices. Each slice of a long face must touch an $x$- or $y$-beam, and one such transverse beam occupies only one height layer. Hence $$N_x+N_y\\ge n.$$ Cyclically, $$N_y+N_z\\ge n,\\qquad N_z+N_x\\ge n.$$",
+          "Adding the three inequalities gives $$2(N_x+N_y+N_z)\\ge3n,$$ so at least $3n/2$ beams are necessary. With $n=2020$, the construction and lower bound agree at $$\\frac{3\\cdot2020}{2}=3030.$$"
+        ],
+        "stepsZh": [
+          "先考虑边长为偶数 $n$ 的 $n\\times n\\times n$ 立方体，并使用坐标 $0\\le x,y,z\\le n$。对每个 $r=0,1,\\ldots,n/2-1$，放置以下三根横梁（列出一对相对顶点）：$$\\begin{aligned}(2r,2r,0)&\\to(2r+1,2r+1,n),\\\\(2r+1,0,2r)&\\to(2r+2,n,2r+1),\\\\(0,2r+1,2r+1)&\\to(n,2r+2,2r+2).\\end{aligned}$$ 它们分别沿 $z,y,x$ 方向。",
+          "由各坐标区间可直接看出内部互不相交。每个长侧面或者位于立方体边界（阶梯两端），或者与另一方向的前一根或后一根横梁共享一个单位正方形。因而上述坐标无需图形即可精确验证全部接触条件。每个方向有 $n/2$ 根，共 $3n/2$ 根。",
+          "下面证明下界。令 $N_x,N_y,N_z$ 分别表示沿三条坐标轴的横梁数。若缺少某一方向，例如 $N_z=0$，考察 $n$ 个水平单位层。由每个长侧面都必须受到支撑，从任一横梁侧面沿接触关系追踪，必须从该层一侧一直延伸到另一侧；每层至少需要 $n$ 根平行横梁。因此总数至少为 $n^2$，当 $n>1$ 时已大于 $3n/2$。",
+          "故可设三个方向都有横梁。若 $N_z>0$，固定一根 $z$ 方向横梁并考察它的 $n$ 个单位高度切片。每层的长侧面都必须与某根 $x$ 或 $y$ 方向横梁接触，而一根横向横梁只占一个高度层，所以 $$N_x+N_y\\ge n.$$ 循环变换方向还得到 $$N_y+N_z\\ge n,\\qquad N_z+N_x\\ge n.$$",
+          "三式相加得 $$2(N_x+N_y+N_z)\\ge3n,$$ 因而至少需要 $3n/2$ 根。取 $n=2020$，构造与下界一致，最小值为 $$\\frac{3\\cdot2020}{2}=3030.$$"
+        ]
+      }
+    ]
+  },
+  "usamo-2020-q3": {
+    "summary": "Let $p$ be an odd prime. A residue class is called a quadratic non-residue when it is not a square modulo $p$. Let $A$ contain the integers $1\\le a<p$ for which both $a$ and $4-a$ are quadratic non-residues. Determine $\\prod_{a\\in A}a\\pmod p$.",
+    "summaryZh": "设 $p$ 为奇素数。若某剩余类模 $p$ 不是平方，则称其为二次非剩余。令 $A$ 为所有满足 $1\\le a<p$ 且 $a,4-a$ 均为二次非剩余的整数。求 $\\prod_{a\\in A}a$ 模 $p$ 的余数。",
+    "answer": "$2\\pmod p$.",
+    "answerZh": "$2\\pmod p$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2020-notes.pdf#page=7",
+    "methods": [
+      {
+        "title": "A two-to-one map between residue classes",
+        "titleZh": "剩余类之间的二对一映射",
+        "credit": "Evan Chen, USAMO 2020 Solution Notes (Holden Mui presentation); finite-field proof rewritten and expanded for this site.",
+        "topics": [
+          {"en":"Quadratic residues","zh":"二次剩余"},
+          {"en":"Finite fields","zh":"有限域"},
+          {"en":"Two-to-one maps","zh":"二对一映射"},
+          {"en":"Vieta's formulas","zh":"韦达定理"}
+        ],
+        "steps": [
+          "Work in $\\mathbb F_p$. Let $$B=\\{b: b,4-b\\text{ are nonzero quadratic residues}\\}.$$ Then $$A\\cup B=\\{n\\ne0,4:n(4-n)\\text{ is a quadratic residue}\\}=:C.$$ Also $2\\in C$: its two entries $2$ and $4-2$ have the same quadratic character.",
+          "Define $$\\phi:C\\setminus\\{2\\}\\longrightarrow B,\\qquad \\phi(n)=n(4-n).$$ It is well defined because $\\phi(n)$ is a nonzero square and $$4-\\phi(n)=4-n(4-n)=(n-2)^2$$ is a nonzero square when $n\\ne2$.",
+          "For any $b\\in B$, the equation $n(4-n)=b$ is $$n^2-4n+b=0.$$ Its discriminant is $4(4-b)$, a nonzero square, so it has exactly two distinct roots in $\\mathbb F_p$. Both lie in $C\\setminus\\{2\\}$, their sum is $4$, and their product is $b$. Hence $\\phi$ is two-to-one.",
+          "Multiply the two preimages for every $b\\in B$. On one hand their total product is $\\prod_{b\\in B}b$. On the other hand it is the product of every element of $C$ except $2$: $$\\prod_{b\\in B}b=\\prod_{n\\in C\\setminus\\{2\\}}n=\\frac12\\left(\\prod_{a\\in A}a\\right)\\left(\\prod_{b\\in B}b\\right).$$",
+          "All factors in $B$ are nonzero, so their product can be cancelled in $\\mathbb F_p$. We obtain $$\\prod_{a\\in A}a=2,$$ including the small case $p=3$."
+        ],
+        "stepsZh": [
+          "在 $\\mathbb F_p$ 中运算。令 $$B=\\{b:b,4-b\\text{ 都是非零二次剩余}\\}.$$ 则 $$A\\cup B=\\{n\\ne0,4:n(4-n)\\text{ 为二次剩余}\\}=:C.$$ 此外 $2\\in C$，因为 $2$ 与 $4-2$ 的二次特征相同。",
+          "定义 $$\\phi:C\\setminus\\{2\\}\\longrightarrow B,\\qquad \\phi(n)=n(4-n).$$ 该映射确实落在 $B$ 中：$\\phi(n)$ 是非零平方，并且当 $n\\ne2$ 时，$$4-\\phi(n)=4-n(4-n)=(n-2)^2$$ 也是非零平方。",
+          "任取 $b\\in B$，方程 $n(4-n)=b$ 等价于 $$n^2-4n+b=0.$$ 判别式 $4(4-b)$ 是非零平方，所以在 $\\mathbb F_p$ 中恰有两个不同根。两根都属于 $C\\setminus\\{2\\}$，和为 $4$、积为 $b$。故 $\\phi$ 为二对一映射。",
+          "对每个 $b\\in B$ 把它的两个原像相乘。一方面总乘积为 $\\prod_{b\\in B}b$；另一方面，它等于 $C$ 中除 $2$ 外所有元素的乘积：$$\\prod_{b\\in B}b=\\prod_{n\\in C\\setminus\\{2\\}}n=\\frac12\\left(\\prod_{a\\in A}a\\right)\\left(\\prod_{b\\in B}b\\right).$$",
+          "$B$ 中元素均非零，可以在 $\\mathbb F_p$ 中约去其乘积，从而 $$\\prod_{a\\in A}a=2.$$ 该论证也包含小素数情形 $p=3$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2020-q4": {
+    "summary": "Choose $100$ distinct ordered pairs $(a_i,b_i)$ of nonnegative integers. Let $N$ count pairs $i<j$ satisfying $|a_ib_j-a_jb_i|=1$. Determine the largest possible $N$.",
+    "summaryZh": "选取 $100$ 个互不相同的非负整数有序对 $(a_i,b_i)$。令 $N$ 表示满足 $i<j$ 且 $|a_ib_j-a_jb_i|=1$ 的指标对数量。求 $N$ 的最大值。",
+    "answer": "$197$.",
+    "answerZh": "$197$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2020-notes.pdf#page=9",
+    "methods": [
+      {
+        "title": "Unit-determinant edges and a farthest vertex",
+        "titleZh": "单位行列式边与最远顶点",
+        "credit": "Evan Chen, USAMO 2020 Solution Notes; extremal graph proof rewritten with the lattice-line step made explicit.",
+        "topics": [
+          {"en":"Determinants","zh":"行列式"},
+          {"en":"Lattice points","zh":"格点"},
+          {"en":"Extremal graphs","zh":"极值图论"},
+          {"en":"Induction","zh":"归纳法"}
+        ],
+        "steps": [
+          "For a construction, take $$(1,0),(1,1),(2,1),\\ldots,(99,1).$$ The point $(1,0)$ forms determinant $1$ with each of the other $99$ points. Consecutive points $(k,1),(k+1,1)$ contribute another $98$ pairs. Thus $N\\ge99+98=197$.",
+          "We prove the general upper bound $2m-3$ for $m\\ge2$ points by induction. Choose a point $P=(a,b)$ of greatest Euclidean distance from the origin. If it is incident to no counted pair, delete it. Otherwise $\\gcd(a,b)=1$, because every determinant $av-bu$ is divisible by this gcd.",
+          "For a fixed sign, all integer solutions $Q=(u,v)$ of $\\det(P,Q)=\\pm1$ lie on one affine lattice line parallel to $P$; consecutive solutions differ by the vector $P$. At most one such solution in the nonnegative quadrant can have $|Q|\\le|P|$: if two did, order them as $Q$ and $Q+kP$ with $k\\ge1$; then the latter is coordinatewise at least $kP$ and is strictly farther than $P$, since $Q\\ne(0,0)$.",
+          "There are two determinant signs, so the farthest point $P$ is incident to at most two counted pairs. Deleting $P$ and applying induction to the remaining $m-1$ points gives $$N\\le[2(m-1)-3]+2=2m-3.$$",
+          "For $m=100$, the upper bound is $197$, exactly attained by the construction. Hence the maximum is $197$."
+        ],
+        "stepsZh": [
+          "先给出构造：取 $$(1,0),(1,1),(2,1),\\ldots,(99,1).$$ 点 $(1,0)$ 与其余 $99$ 个点的行列式绝对值都为 $1$；相邻点 $(k,1),(k+1,1)$ 又贡献 $98$ 对。因此 $N\\ge99+98=197$。",
+          "下面对一般的 $m\\ge2$ 个点归纳证明上界 $2m-3$。取离原点欧氏距离最大的点 $P=(a,b)$。若它不属于任何被计数的点对，直接删去即可；否则 $\\gcd(a,b)=1$，因为所有行列式 $av-bu$ 都能被该最大公因数整除。",
+          "固定行列式符号后，方程 $\\det(P,Q)=\\pm1$ 的全部整数解 $Q=(u,v)$ 位于一条平行于 $P$ 的仿射格点直线上，相邻解相差向量 $P$。非负象限中至多有一个这样的解满足 $|Q|\\le|P|$：若有两个，写成 $Q$ 与 $Q+kP$（$k\\ge1$），则后者逐坐标不小于 $kP$；又因 $Q\\ne(0,0)$，它到原点的距离严格大于 $|P|$，矛盾。",
+          "行列式有正、负两种符号，所以最远点 $P$ 至多与两条被计数的边相连。删去 $P$ 并对剩下的 $m-1$ 个点使用归纳假设，得到 $$N\\le[2(m-1)-3]+2=2m-3.$$",
+          "取 $m=100$，上界为 $197$，并被前述构造达到。因此最大值是 $197$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2020-q5": {
+    "summary": "A finite planar point set $S$ is overdetermined if $|S|\\ge2$ and some nonzero real polynomial $P$ of degree at most $|S|-2$ passes through all its points: $P(x)=y$ for every $(x,y)\\in S$. For each $n\\ge2$, find the largest number of overdetermined subsets that a non-overdetermined set of $n$ distinct points can have.",
+    "summaryZh": "若有限平面点集 $S$ 满足 $|S|\\ge2$，且存在次数至多为 $|S|-2$ 的非零实系数多项式 $P$，使每个 $(x,y)\\in S$ 都满足 $P(x)=y$，则称 $S$ 为过定点集。对每个 $n\\ge2$，求一个本身不过定的 $n$ 点集所能拥有的过定子集最大数。",
+    "answer": "$2^{n-1}-n$.",
+    "answerZh": "$2^{n-1}-n$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2020-notes.pdf#page=11",
+    "methods": [
+      {
+        "title": "Interpolation uniqueness and downward double counting",
+        "titleZh": "插值唯一性与向下双重计数",
+        "credit": "Evan Chen, USAMO 2020 Solution Notes; the subset count and interpolation argument are rewritten and expanded for this site.",
+        "topics": [
+          {"en":"Polynomial interpolation","zh":"多项式插值"},
+          {"en":"Double counting","zh":"双重计数"},
+          {"en":"Subset lattices","zh":"子集格"},
+          {"en":"Extremal set theory","zh":"极值集合论"}
+        ],
+        "steps": [
+          "Construction: choose $$A=\\{(1,a),(2,b),(3,b),\\ldots,(n,b)\\},\\qquad a\\ne b,$$ with $b\\ne0$. Every subset of at least two among the final $n-1$ collinear points is witnessed by the nonzero constant polynomial $P(t)=b$. Their number is $$2^{n-1}-1-(n-1)=2^{n-1}-n.$$",
+          "The whole set $A$ is not overdetermined. Indeed, the unique polynomial of degree at most $n-1$ through the $n$ points is $$b+(a-b)\\frac{(t-2)(t-3)\\cdots(t-n)}{(1-2)(1-3)\\cdots(1-n)},$$ which has degree exactly $n-1$, so no polynomial of degree at most $n-2$ works.",
+          "For the upper bound, call a subset flooded if it is not overdetermined. We use the uniqueness lemma: through $r$ points with distinct $x$-coordinates there is at most one polynomial of degree at most $r-1$. This follows because the difference of two candidates would have $r$ roots but degree at most $r-1$.",
+          "If a flooded $m$-set $S$ with $m\\ge3$ had two overdetermined $(m-1)$-subsets, delete different points $p_i,p_j$ and let polynomials $f,g$ of degree at most $m-3$ witness them. On their common $m-2$ points, the $x$-coordinates are distinct (otherwise neither witness could exist), so the uniqueness lemma gives $f=g$. This single polynomial then passes through all of $S$, a contradiction. Thus at least $m-1$ children of every flooded $m$-set are flooded.",
+          "Let $F_m$ be the number of flooded $m$-subsets of an arbitrary flooded $n$-set. Downward induction gives $$F_m\\ge\\binom{n-1}{m-1}.$$ Indeed $F_n=1$, and double-counting parent-child incidences yields $$F_{m-1}\\ge\\frac{m-1}{n-m+1}F_m\\ge\\binom{n-1}{m-2}.$$",
+          "Therefore the number of overdetermined subsets is at most $$\\sum_{m=2}^n\\left[\\binom nm-\\binom{n-1}{m-1}\\right]=2^{n-1}-n.$$ The construction attains this bound, completing the proof."
+        ],
+        "stepsZh": [
+          "构造如下：取 $$A=\\{(1,a),(2,b),(3,b),\\ldots,(n,b)\\},\\qquad a\\ne b,$$ 且 $b\\ne0$。后 $n-1$ 个共线点中任取至少两个，非零常值多项式 $P(t)=b$ 都可作为见证。这样的子集数为 $$2^{n-1}-1-(n-1)=2^{n-1}-n.$$",
+          "整个点集 $A$ 不过定。事实上，经过全部 $n$ 个点且次数至多为 $n-1$ 的唯一插值多项式是 $$b+(a-b)\\frac{(t-2)(t-3)\\cdots(t-n)}{(1-2)(1-3)\\cdots(1-n)},$$ 其次数恰为 $n-1$，所以不存在次数至多 $n-2$ 的见证多项式。",
+          "为证上界，把不过定的子集称为“淹没”子集。先用插值唯一性引理：对横坐标互异的 $r$ 个点，次数至多为 $r-1$ 的插值多项式至多一个。因为两个候选之差次数至多 $r-1$，却有 $r$ 个根，只能恒为零。",
+          "若一个淹没的 $m$ 点集 $S$（$m\\ge3$）有两个过定的 $(m-1)$ 点子集，分别删去不同的点 $p_i,p_j$，并令次数至多为 $m-3$ 的 $f,g$ 见证这两个子集。它们在共同的 $m-2$ 个点上相等；这些点横坐标互异（否则任一见证都不可能存在），故由唯一性引理 $f=g$。这个多项式于是经过 $S$ 的全部点，与 $S$ 淹没矛盾。因此每个淹没 $m$ 点集至少有 $m-1$ 个淹没子集。",
+          "令 $F_m$ 表示一个淹没 $n$ 点集的淹没 $m$ 点子集数。向下归纳得到 $$F_m\\ge\\binom{n-1}{m-1}.$$ 基础情形 $F_n=1$；对父子子集关系作双重计数，有 $$F_{m-1}\\ge\\frac{m-1}{n-m+1}F_m\\ge\\binom{n-1}{m-2}.$$",
+          "所以过定子集数至多为 $$\\sum_{m=2}^n\\left[\\binom nm-\\binom{n-1}{m-1}\\right]=2^{n-1}-n.$$ 前述构造达到该上界，结论得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-2020-q6": {
+    "summary": "Let $n\\ge2$. Real sequences $x_1\\ge\\cdots\\ge x_n$ and $y_1\\ge\\cdots\\ge y_n$ satisfy $\\sum x_i=\\sum y_i=0$ and $\\sum x_i^2=\\sum y_i^2=1$. Prove $$\\sum_{i=1}^n(x_iy_i-x_iy_{n+1-i})\\ge\\frac{2}{\\sqrt{n-1}}.$$",
+    "summaryZh": "设 $n\\ge2$。实数列 $x_1\\ge\\cdots\\ge x_n$、$y_1\\ge\\cdots\\ge y_n$ 满足 $\\sum x_i=\\sum y_i=0$ 且 $\\sum x_i^2=\\sum y_i^2=1$。证明 $$\\sum_{i=1}^n(x_iy_i-x_iy_{n+1-i})\\ge\\frac{2}{\\sqrt{n-1}}.$$",
+    "answer": "The stated lower bound holds; it is sharp (for example, the standard two-level equality construction works for even $n$).",
+    "answerZh": "题设下界成立且为最佳常数；例如偶数 $n$ 时存在标准的两层取值构造达到等号。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2020-notes.pdf#page=13",
+    "methods": [
+      {
+        "title": "Random permutations, variance, and rearrangement",
+        "titleZh": "随机排列、方差与重排不等式",
+        "credit": "Evan Chen, USAMO 2020 Solution Notes; probabilistic proof rewritten with every moment calculation included.",
+        "topics": [
+          {"en":"Probabilistic method","zh":"概率方法"},
+          {"en":"Variance bounds","zh":"方差界"},
+          {"en":"Random permutations","zh":"随机排列"},
+          {"en":"Rearrangement inequality","zh":"重排不等式"}
+        ],
+        "steps": [
+          "For a uniformly random permutation $\\sigma$ of $\\{1,\\ldots,n\\}$, define $$S_\\sigma=\\sum_{i=1}^n x_i y_{\\sigma(i)}.$$ Since each $y_j$ occurs equally often in every position, $$\\mathbb E S_\\sigma=\\frac1n\\left(\\sum_i x_i\\right)\\left(\\sum_j y_j\\right)=0.$$",
+          "For each $i$, $\\mathbb E[y_{\\sigma(i)}^2]=1/n$. For $i\\ne j$, use $\\sum_{r\\ne s}y_ry_s=(\\sum y_r)^2-\\sum y_r^2=-1$ to obtain $$\\mathbb E[y_{\\sigma(i)}y_{\\sigma(j)}]=-\\frac1{n(n-1)}.$$",
+          "Also $2\\sum_{i<j}x_ix_j=(\\sum x_i)^2-\\sum x_i^2=-1$. Expanding the square therefore gives $$\\mathbb E S_\\sigma^2=\\frac1n-\\frac1{n(n-1)}\\left(2\\sum_{i<j}x_ix_j\\right)=\\frac1n+\\frac1{n(n-1)}=\\frac1{n-1}.$$",
+          "If a real random variable $Z$ lies in $[m,M]$, then $\\operatorname{Var}(Z)\\le(M-m)^2/4$. After shifting and scaling to $0\\le Z\\le1$, this follows from $Z^2\\le Z$: $$\\operatorname{Var}(Z)\\le\\mu-\\mu^2\\le\\frac14.$$",
+          "Apply this to the finitely many values $S_\\sigma$. Since their variance is $1/(n-1)$, $$\\max_\\sigma S_\\sigma-\\min_\\sigma S_\\sigma\\ge\\frac{2}{\\sqrt{n-1}}.$$",
+          "By the rearrangement inequality for the two decreasing sequences, the maximum occurs at the identity permutation and the minimum at reversal: $$\\max S_\\sigma=\\sum_i x_iy_i,\\qquad \\min S_\\sigma=\\sum_i x_iy_{n+1-i}.$$ Subtracting proves the required inequality."
+        ],
+        "stepsZh": [
+          "对 $\\{1,\\ldots,n\\}$ 的均匀随机排列 $\\sigma$，定义 $$S_\\sigma=\\sum_{i=1}^n x_i y_{\\sigma(i)}.$$ 每个 $y_j$ 在每个位置出现次数相同，因此 $$\\mathbb E S_\\sigma=\\frac1n\\left(\\sum_i x_i\\right)\\left(\\sum_j y_j\\right)=0.$$",
+          "对每个 $i$，有 $\\mathbb E[y_{\\sigma(i)}^2]=1/n$。当 $i\\ne j$ 时，由 $\\sum_{r\\ne s}y_ry_s=(\\sum y_r)^2-\\sum y_r^2=-1$ 得 $$\\mathbb E[y_{\\sigma(i)}y_{\\sigma(j)}]=-\\frac1{n(n-1)}.$$",
+          "又有 $2\\sum_{i<j}x_ix_j=(\\sum x_i)^2-\\sum x_i^2=-1$。展开平方可得 $$\\mathbb E S_\\sigma^2=\\frac1n-\\frac1{n(n-1)}\\left(2\\sum_{i<j}x_ix_j\\right)=\\frac1n+\\frac1{n(n-1)}=\\frac1{n-1}.$$",
+          "若实随机变量 $Z$ 的取值落在 $[m,M]$，则 $\\operatorname{Var}(Z)\\le(M-m)^2/4$。平移缩放到 $0\\le Z\\le1$ 后，由 $Z^2\\le Z$ 得 $$\\operatorname{Var}(Z)\\le\\mu-\\mu^2\\le\\frac14.$$",
+          "把该方差界用于有限个 $S_\\sigma$。由于其方差为 $1/(n-1)$，所以 $$\\max_\\sigma S_\\sigma-\\min_\\sigma S_\\sigma\\ge\\frac{2}{\\sqrt{n-1}}.$$",
+          "由两个递减数列的重排不等式，最大值在同序排列取得，最小值在逆序排列取得：$$\\max S_\\sigma=\\sum_i x_iy_i,\\qquad \\min S_\\sigma=\\sum_i x_iy_{n+1-i}.$$ 两式相减即得所证不等式。"
+        ]
+      }
+    ]
+  }
+}
