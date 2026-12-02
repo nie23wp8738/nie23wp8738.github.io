@@ -1,0 +1,128 @@
+{
+  "bmo2-2018-q1": {
+    "summary": "In triangle $ABC$, let $M$ be the midpoint of $AC$. A circle tangent to $BC$ at $B$ and passing through $M$ meets the line $AB$ again at $P$. Prove that $AB\\cdot BP=2BM^2$.",
+    "summaryZh": "在三角形 $ABC$ 中，$M$ 是 $AC$ 的中点。一个圆与 $BC$ 相切于 $B$，并经过 $M$；该圆与直线 $AB$ 的另一个交点为 $P$。证明 $AB\\cdot BP=2BM^2$。",
+    "answer": "$AB\\cdot BP=2BM^2$.",
+    "answerZh": "$AB\\cdot BP=2BM^2$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2018.pdf#page=1",
+    "methods": [
+      {
+        "title": "Coordinates adapted to the tangent",
+        "titleZh": "以切线为坐标轴",
+        "topics": [
+          {"en": "Coordinate geometry", "zh": "解析几何"},
+          {"en": "Tangency", "zh": "圆的切线"},
+          {"en": "Parametric equations", "zh": "参数方程"}
+        ],
+        "steps": [
+          "Put $B=(0,0)$ and take $BC$ as the $x$-axis. Write $A=(u,v)$ and $C=(c,0)$, choosing the upper half-plane so that $v>0$. Then $M=((u+c)/2,v/2)$.",
+          "Because the circle is tangent to the $x$-axis at the origin, its centre is $(0,r)$ for some $r>0$, and its equation is $x^2+y^2=2ry$. Since $M$ lies on it, $$BM^2=2r\\cdot\\frac v2=rv.\\tag{1}$$",
+          "A point of the line $AB$ has the form $(\\lambda u,\\lambda v)$. Substitution in the circle equation gives $$\\lambda^2(u^2+v^2)=2r\\lambda v.$$ Besides $\\lambda=0$, which gives $B$, the second intersection $P$ has $\\lambda=2rv/(u^2+v^2)$.",
+          "Thus $BP=\\lambda AB$, and therefore $$AB\\cdot BP=\\lambda AB^2=\\frac{2rv}{u^2+v^2}(u^2+v^2)=2rv=2BM^2$$ by (1)."
+        ],
+        "stepsZh": [
+          "令 $B=(0,0)$，并把 $BC$ 取作 $x$ 轴。写成 $A=(u,v)$、$C=(c,0)$，不妨取 $A$ 位于上半平面，即 $v>0$。于是 $M=((u+c)/2,v/2)$。",
+          "圆在原点与 $x$ 轴相切，所以圆心为 $(0,r)$，其中 $r>0$；圆方程为 $x^2+y^2=2ry$。因 $M$ 在圆上，得到 $$BM^2=2r\\cdot\\frac v2=rv.\\tag{1}$$",
+          "直线 $AB$ 上的点可写为 $(\\lambda u,\\lambda v)$。代入圆方程得 $$\\lambda^2(u^2+v^2)=2r\\lambda v.$$ 除了对应 $B$ 的 $\\lambda=0$ 外，另一个交点 $P$ 对应 $\\lambda=2rv/(u^2+v^2)$。",
+          "因此 $BP=\\lambda AB$，从而由 (1) 得 $$AB\\cdot BP=\\lambda AB^2=\\frac{2rv}{u^2+v^2}(u^2+v^2)=2rv=2BM^2.$$"
+        ]
+      }
+    ]
+  },
+  "bmo2-2018-q2": {
+    "summary": "There are $n$ equally spaced seats around a circular table, with one cake at each seat. Alice eats the cake at her initial seat. The Hatter then announces positive integers $a_1,\\ldots,a_{n-1}$. At move $i$, Alice must move $a_i$ seats clockwise or anticlockwise, choosing the direction herself, and eats any cake there. For which positive integers $n$ can the Hatter choose the distances so that Alice is forced to eat every cake?",
+    "summaryZh": "圆桌周围等距放置 $n$ 个座位，每座有一块蛋糕。Alice 先吃掉起始座位的蛋糕。随后疯帽匠给出正整数 $a_1,\\ldots,a_{n-1}$；第 $i$ 步 Alice 必须顺时针或逆时针移动 $a_i$ 个座位，方向由她选择，并吃掉到达座位上的蛋糕。求哪些正整数 $n$ 使疯帽匠能够选取这些距离，迫使 Alice 吃完全部蛋糕。",
+    "answer": "Exactly the powers of two: $n=2^r$ for integers $r\\ge0$.",
+    "answerZh": "恰为 2 的幂：$n=2^r$，其中 $r\\ge0$ 为整数。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2018.pdf#page=1",
+    "methods": [
+      {
+        "title": "Avoid an odd residue class, then construct by doubling",
+        "titleZh": "避开奇数模的剩余类，再用倍增法构造",
+        "topics": [
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Constructive combinatorics", "zh": "构造组合"},
+          {"en": "Mathematical induction", "zh": "数学归纳法"}
+        ],
+        "steps": [
+          "First suppose that $n$ has an odd prime divisor $p$. Label the initial seat $0$ and reduce all seat labels modulo $p$. Alice will avoid ever entering the residue class $1\\pmod p$.",
+          "If Alice is currently at residue $b$ and the next distance is $a$, her possible new residues are $b+a$ and $b-a$. If both were $1$, then $2a\\equiv0\\pmod p$, so $a\\equiv0\\pmod p$ because $p$ is odd; this would also give $b\\equiv1\\pmod p$. Thus, before the forbidden class has been visited, at least one direction still avoids it. Alice can maintain the strategy for all moves, leaving every cake in that residue class uneaten. Hence a successful $n$ has no odd prime divisor and must be a power of two.",
+          "It remains to construct a successful list for every power of two. The case $n=1$ needs no moves. If a list $(a_1,\\ldots,a_{n-1})$ works for $n$, then for $2n$ use $$2a_1,\\ldots,2a_{n-1},\\ 1,\\ 2a_1,\\ldots,2a_{n-1}.\\tag{1}$$",
+          "During the first block in (1), all moves are even. After dividing labels by 2, the old $n$-seat strategy shows that Alice visits every seat of the parity class in which she started. The middle move of length 1 transfers her to the other parity class. Dividing that class's labels by 2 (after a fixed shift), the final block again reproduces the old strategy and visits every seat there.",
+          "Thus (1) works for $2n$. Induction gives a successful list for every $n=2^r$; for example, $n=8$ uses $(4,2,4,1,4,2,4)$."
+        ],
+        "stepsZh": [
+          "先设 $n$ 有奇素因子 $p$。把 Alice 的起始座位标为 $0$，并把所有座位编号按模 $p$ 化简。Alice 采取策略：始终不进入模 $p$ 余 $1$ 的座位。",
+          "若当前剩余类为 $b$，下一步距离为 $a$，两个可能的新位置是 $b+a$ 与 $b-a$。若二者都余 $1$，则 $2a\\equiv0\\pmod p$；因 $p$ 为奇数，得 $a\\equiv0\\pmod p$，继而 $b\\equiv1\\pmod p$。所以在尚未进入禁区时，两种方向中至少有一种仍能避开它。Alice 可以一直执行此策略，最终至少有一个剩余类中的蛋糕完全未被吃掉。因此可行的 $n$ 没有奇素因子，只能是 2 的幂。",
+          "下面对所有 2 的幂构造。$n=1$ 时无需移动。若 $(a_1,\\ldots,a_{n-1})$ 对 $n$ 个座位有效，则对 $2n$ 个座位使用 $$2a_1,\\ldots,2a_{n-1},\\ 1,\\ 2a_1,\\ldots,2a_{n-1}.\\tag{1}$$",
+          "在 (1) 的第一段中，所有移动距离均为偶数。将座位编号除以 2 后，原来的 $n$ 座策略保证 Alice 访问起始位置所在奇偶类的全部座位。中间移动 1 步把她送到另一奇偶类。对新奇偶类作固定平移后再除以 2，最后一段再次复制原策略，从而访问该类的全部座位。",
+          "所以 (1) 对 $2n$ 有效。归纳可知每个 $n=2^r$ 都可行；例如 $n=8$ 时可取 $(4,2,4,1,4,2,4)$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2018-q3": {
+    "summary": "Determine whether there is a positive integer $m$ for which $(m+1)^3+(m+2)^3+\\cdots+(2m)^3$ is a perfect square.",
+    "summaryZh": "判断是否存在正整数 $m$，使得 $(m+1)^3+(m+2)^3+\\cdots+(2m)^3$ 为完全平方数。",
+    "answer": "No such positive integer $m$ exists.",
+    "answerZh": "不存在这样的正整数 $m$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2018.pdf#page=1",
+    "methods": [
+      {
+        "title": "Factor the sum and separate coprime parts",
+        "titleZh": "因式分解并分离互素部分",
+        "topics": [
+          {"en": "Sum of cubes", "zh": "立方和"},
+          {"en": "Greatest common divisor", "zh": "最大公因数"},
+          {"en": "Quadratic residues", "zh": "二次剩余"}
+        ],
+        "steps": [
+          "Using $1^3+\\cdots+N^3=[N(N+1)/2]^2$, the proposed sum is $$S=m^2(2m+1)^2-\\left(\\frac{m(m+1)}2\\right)^2=\\frac{m^2}{4}(3m+1)(5m+3).$$ Hence, if $S$ were a square, $(3m+1)(5m+3)$ would also be a square.",
+          "Let $d=\\gcd(3m+1,5m+3)$. Since $d$ divides $5(3m+1)-3(5m+3)=-4$, we have $d\\in\\{1,2,4\\}$.",
+          "Write $3m+1=dx$ and $5m+3=dy$ with $\\gcd(x,y)=1$. If their product is a square, then $xy$ is a square; coprimality forces both $x$ and $y$ to be squares.",
+          "If $d=1$ or $d=4$, then $5m+3$ itself is a square. But $5m+3\\equiv3\\pmod5$, whereas a square modulo 5 can only be $0,1,$ or $4$. This is impossible.",
+          "If $d=2$, then $3m+1=2u^2$ for some integer $u$. Reducing modulo 3 gives $1\\equiv2u^2\\pmod3$, or $u^2\\equiv2\\pmod3$, again impossible. All possible gcds lead to contradictions, so no such $m$ exists."
+        ],
+        "stepsZh": [
+          "利用 $1^3+\\cdots+N^3=[N(N+1)/2]^2$，题中和式为 $$S=m^2(2m+1)^2-\\left(\\frac{m(m+1)}2\\right)^2=\\frac{m^2}{4}(3m+1)(5m+3).$$ 因此若 $S$ 是平方数，则 $(3m+1)(5m+3)$ 也必须是平方数。",
+          "令 $d=\\gcd(3m+1,5m+3)$。由于 $d$ 整除 $5(3m+1)-3(5m+3)=-4$，所以 $d\\in\\{1,2,4\\}$。",
+          "写成 $3m+1=dx$、$5m+3=dy$，其中 $\\gcd(x,y)=1$。若两因子的乘积为平方数，则 $xy$ 为平方数；由互素性，$x,y$ 都必须分别为平方数。",
+          "若 $d=1$ 或 $d=4$，则 $5m+3$ 本身是平方数。但 $5m+3\\equiv3\\pmod5$，而平方数模 5 只能余 $0,1,4$，矛盾。",
+          "若 $d=2$，则存在整数 $u$ 使 $3m+1=2u^2$。模 3 化简得 $1\\equiv2u^2\\pmod3$，即 $u^2\\equiv2\\pmod3$，仍然不可能。所有可能的最大公因数均产生矛盾，故不存在这样的 $m$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2018-q4": {
+    "summary": "Call a function $f:\\mathbb R\\to\\mathbb R$ absorbing if it is non-decreasing and the 2018-fold iterate $f^{2018}(z)$ is an integer for every real $z$. (a) Can an absorbing function have only finitely many real inputs $x$ for which $f(x)$ is an integer? (b) Can an absorbing function have an increasing sequence $a_1<a_2<\\cdots$ such that $f(x)$ can be an integer only when $x=a_i$ for some $i$?",
+    "summaryZh": "若函数 $f:\\mathbb R\\to\\mathbb R$ 非减，且对每个实数 $z$，2018 次复合迭代 $f^{2018}(z)$ 都是整数，则称 $f$ 为吸收函数。(a) 是否存在吸收函数，使满足 $f(x)$ 为整数的实数 $x$ 只有有限个？(b) 是否存在吸收函数及严格递增数列 $a_1<a_2<\\cdots$，使得只有当 $x$ 等于某个 $a_i$ 时，$f(x)$ 才可能为整数？",
+    "answer": "(a) No. (b) Yes; one example has $a_i=i/2$ and becomes integer-valued after at most two iterations.",
+    "answerZh": "(a) 不存在。(b) 存在；可取 $a_i=i/2$，并构造一个至多迭代两次就取整数值的函数。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2018.pdf#page=1",
+    "methods": [
+      {
+        "title": "Monotone orbits and a two-step construction",
+        "titleZh": "单调轨道与两步吸收构造",
+        "topics": [
+          {"en": "Functional iteration", "zh": "函数迭代"},
+          {"en": "Monotone functions", "zh": "单调函数"},
+          {"en": "Constructive examples", "zh": "构造例子"}
+        ],
+        "steps": [
+          "For part (a), suppose $A=\\{x:f(x)\\in\\mathbb Z\\}$ is finite. For any starting value $x$, every $f^k(x)$ with $k\\ge2018$ is an integer: apply the absorbing condition to $f^{k-2018}(x)$. Moreover, for $k\\ge2018$, both $f^k(x)$ and its image $f^{k+1}(x)$ are integers, so $f^k(x)\\in A\\cap\\mathbb Z$, a finite set.",
+          "Every orbit $x,f(x),f^2(x),\\ldots$ is monotone. Indeed, if $x\\le f(x)$, applying the non-decreasing function repeatedly preserves this inequality; if $x\\ge f(x)$, all inequalities reverse. Since the tail of the orbit lies in a finite set, it is eventually constant at some integer $n$, with $f(n)=n$.",
+          "Start from any non-integer $x$. At the first time its orbit reaches its eventual constant value $n$, the preceding value $y$ is different from $n$ and satisfies $f(y)=f(n)=n$. Monotonicity then makes $f$ equal to $n$ on the whole interval between $y$ and $n$. This gives infinitely many members of $A$, contradicting its finiteness. Thus the answer to (a) is no.",
+          "For part (b), take $a_i=i/2$ for $i=1,2,\\ldots$ and define $$f(x)=\\begin{cases}\\frac12,&x<\\frac12,\\\\ i,&x=\\frac i2\\ (i\\ge1),\\\\ i+\\frac12,&\\frac i2<x<\\frac{i+1}2\\ (i\\ge1).\\end{cases}$$ At each endpoint and open interval these values occur in increasing order, so $f$ is non-decreasing.",
+          "The value $f(x)$ is an integer exactly at the points $x=i/2=a_i$. If $x<1/2$, then $x\\mapsto1/2\\mapsto1$; if $x=i/2$, its first image is already the integer $i$; and if $i/2<x<(i+1)/2$, then $x\\mapsto i+1/2\\mapsto2i+1$. Hence $f^2(x)$ is an integer for every real $x$. In particular $f^{2018}(x)$ is an integer, because positive integers are sent to positive integers. This proves (b)."
+        ],
+        "stepsZh": [
+          "对 (a)，反设集合 $A=\\{x:f(x)\\in\\mathbb Z\\}$ 有限。任取起点 $x$，当 $k\\ge2018$ 时，$f^k(x)$ 都是整数：只需把吸收条件用于 $f^{k-2018}(x)$。而且 $f^k(x)$ 与其像 $f^{k+1}(x)$ 都为整数，所以 $f^k(x)\\in A\\cap\\mathbb Z$；这是有限集。",
+          "每条轨道 $x,f(x),f^2(x),\\ldots$ 都是单调的。若 $x\\le f(x)$，反复使用非减性即可保持不等号；若 $x\\ge f(x)$，则轨道单调不增。轨道尾部落在有限集中，因此最终必恒等于某个整数 $n$，并有 $f(n)=n$。",
+          "从任一非整数 $x$ 出发。在轨道第一次到达最终常值 $n$ 时，其前一项 $y$ 与 $n$ 不同，却满足 $f(y)=f(n)=n$。由非减性，$y$ 与 $n$ 之间整段区间都被映为 $n$，从而 $A$ 含有无穷多个点，与有限性矛盾。因此 (a) 的答案为否。",
+          "对 (b)，取 $a_i=i/2$（$i=1,2,\\ldots$），并定义 $$f(x)=\\begin{cases}\\frac12,&x<\\frac12,\\\\ i,&x=\\frac i2\\ (i\\ge1),\\\\ i+\\frac12,&\\frac i2<x<\\frac{i+1}2\\ (i\\ge1).\\end{cases}$$ 在每个端点和相邻开区间上，这些函数值按顺序递增，所以 $f$ 非减。",
+          "$f(x)$ 为整数恰好发生在 $x=i/2=a_i$。若 $x<1/2$，则 $x\\mapsto1/2\\mapsto1$；若 $x=i/2$，第一步已得到整数 $i$；若 $i/2<x<(i+1)/2$，则 $x\\mapsto i+1/2\\mapsto2i+1$。因此对每个实数 $x$，$f^2(x)$ 都是整数。正整数又被映到正整数，所以 $f^{2018}(x)$ 也必为整数，(b) 得证。"
+        ]
+      }
+    ]
+  }
+}
