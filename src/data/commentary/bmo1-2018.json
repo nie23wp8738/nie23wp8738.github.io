@@ -1,0 +1,148 @@
+{
+  "bmo1-2018-q1": {
+    "summary": "Helen records the remainders when $365$ is divided by each integer $1,2,\\ldots,365$. Phil does the analogous calculation with $366$ and the divisors $1,2,\\ldots,366$. Determine whose list has the larger sum of remainders, and by how much.",
+    "summaryZh": "Helen 依次用 $1,2,\\ldots,365$ 除 $365$，记录每次的余数；Phil 则依次用 $1,2,\\ldots,366$ 除 $366$。判断谁的余数总和较大，并求差值。",
+    "answer": "Helen's sum is larger by $13$.",
+    "answerZh": "Helen 的余数和较大，恰好多 $13$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2018.pdf#page=1",
+    "methods": [{
+      "title": "Compare corresponding remainders and isolate divisors of 366",
+      "titleZh": "逐项比较余数并单独处理 366 的因数",
+      "topics": [{"en":"Remainders","zh":"余数"},{"en":"Divisors","zh":"因数"}],
+      "steps": [
+        "For $1\\le d\\le365$, let $h_d$ and $p_d$ be the remainders of $365$ and $366$ on division by $d$. Normally increasing the dividend by one increases the remainder by one, so $p_d=h_d+1$.",
+        "The only exception occurs when $h_d=d-1$, equivalently when $d\\mid366$. Then $p_d=0$ and $p_d-h_d=-(d-1)$ instead of $1$.",
+        "Now $366=2\\cdot3\\cdot61$. Its positive divisors below $366$ are $1,2,3,6,61,122,183$, whose sum is $378$. Starting with a contribution $1$ from each of the $365$ corresponding positions and correcting by $-d$ for each exceptional divisor gives $$\\sum_{d=1}^{365}(p_d-h_d)=365-378=-13.$$ The extra term $p_{366}$ equals $0$.",
+        "Thus Phil's total minus Helen's total is $-13$, so Helen's list has the greater sum by $13$."
+      ],
+      "stepsZh": [
+        "对 $1\\le d\\le365$，分别记 $365$、$366$ 除以 $d$ 的余数为 $h_d,p_d$。通常被除数增加 $1$ 时余数也增加 $1$，即 $p_d=h_d+1$。",
+        "唯一例外是 $h_d=d-1$，这等价于 $d\\mid366$。此时 $p_d=0$，所以差为 $p_d-h_d=-(d-1)$，而不是 $1$。",
+        "分解 $366=2\\cdot3\\cdot61$。小于 $366$ 的正因数为 $1,2,3,6,61,122,183$，其和为 $378$。先把 $365$ 个对应位置都按差 $1$ 计入，再对每个例外因数 $d$ 修正 $-d$，得到 $$\\sum_{d=1}^{365}(p_d-h_d)=365-378=-13.$$ Phil 多出的最后一项 $p_{366}=0$。",
+        "故 Phil 的总和减 Helen 的总和为 $-13$，即 Helen 的余数和恰好多 $13$。"
+      ]
+    }]
+  },
+  "bmo1-2018-q2": {
+    "summary": "During a period of $100$ days, each of six friends swims on exactly $75$ days. Let $n$ be the number of days on which at least five friends swim. Find the smallest and largest possible values of $n$, and justify that both bounds can be attained.",
+    "summaryZh": "在连续 $100$ 天中，六位朋友每人恰好游泳 $75$ 天。设至少有五人游泳的天数为 $n$。求 $n$ 的最小值与最大值，并给出达到两个界的安排。",
+    "answer": "The minimum is $25$ and the maximum is $90$.",
+    "answerZh": "最小值为 $25$，最大值为 $90$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2018.pdf#page=1",
+    "methods": [{
+      "title": "Double-count the total number of swimming attendances",
+      "titleZh": "对游泳总人次作双重计数",
+      "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Extremal constructions","zh":"极值构造"}],
+      "steps": [
+        "There are $6\\cdot75=450$ swimming attendances in total. On each of the $100-n$ other days at most four friends swim, while on each of the $n$ counted days at most six swim. Hence $$450\\le4(100-n)+6n,$$ so $n\\ge25$.",
+        "This lower bound is attainable. Let all six swim on $25$ days. Split the other $75$ days into three blocks of $25$; in the three blocks respectively let the absent pairs be $(A,B),(C,D),(E,F)$. Everyone then swims $25+50=75$ days, and exactly $25$ days have at least five swimmers.",
+        "For the upper bound, each counted day contributes at least five attendances and all other days contribute at least zero. Thus $450\\ge5n$, giving $n\\le90$.",
+        "To attain $90$, split $90$ days into six blocks of $15$. In each block exactly one different friend is absent; nobody swims on the final $10$ days. Each friend swims in five blocks, hence on $75$ days, and precisely $90$ days have five swimmers."
+      ],
+      "stepsZh": [
+        "总游泳人次为 $6\\cdot75=450$。在其余 $100-n$ 天中，每天至多四人游泳；在所计的 $n$ 天中，每天至多六人。因此 $$450\\le4(100-n)+6n,$$ 从而 $n\\ge25$。",
+        "该下界可以达到：先让六人在 $25$ 天中全部游泳；把其余 $75$ 天分成三个各 $25$ 天的区间，依次让 $(A,B),(C,D),(E,F)$ 两人缺席。每人游泳 $25+50=75$ 天，而至少五人游泳的天数恰为 $25$。",
+        "对上界，每个被计入的日子至少贡献五人次，其余日子至少贡献零人次，所以 $450\\ge5n$，即 $n\\le90$。",
+        "把 $90$ 天分成六个各 $15$ 天的区间，每个区间恰让一位不同的朋友缺席；最后 $10$ 天无人游泳。每人参加五个区间，正好游泳 $75$ 天，且恰有 $90$ 天为五人游泳。"
+      ]
+    }]
+  },
+  "bmo1-2018-q3": {
+    "summary": "In an isosceles triangle $ABC$ with $AB=AC$ and with $BC$ the longest side, choose $N$ on $BC$ so that $BN=AB$. The perpendicular to $AB$ through $N$ meets $AB$ at $M$. Prove that the line $MN$ divides both the area and the perimeter of $ABC$ into two equal parts.",
+    "summaryZh": "在等腰三角形 $ABC$ 中，$AB=AC$ 且 $BC$ 为最长边。取 $N\\in BC$ 使 $BN=AB$，过 $N$ 作 $AB$ 的垂线并交 $AB$ 于 $M$。证明直线 $MN$ 同时把三角形 $ABC$ 的面积与周长各分成相等的两部分。",
+    "answer": "$[BMN]=\\tfrac12[ABC]$, and the two boundary arcs cut off by $M,N$ have equal length.",
+    "answerZh": "$[BMN]=\\tfrac12[ABC]$，且 $M,N$ 截出的两段三角形边界长度相等。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2018.pdf#page=1",
+    "methods": [{
+      "title": "Introduce the symmetry altitude and use congruent right triangles",
+      "titleZh": "作等腰三角形的对称高并利用直角三角形全等",
+      "topics": [{"en":"Isosceles triangles","zh":"等腰三角形"},{"en":"Congruent triangles","zh":"全等三角形"},{"en":"Area and perimeter","zh":"面积与周长"}],
+      "steps": [
+        "Let $D$ be the foot of the perpendicular from $A$ to $BC$. Since $AB=AC$, $D$ is also the midpoint of $BC$, and $AD$ divides both the area and the perimeter of $ABC$ into equal halves.",
+        "Triangles $BMN$ and $BAD$ are right-angled at $M$ and $D$. Their hypotenuses satisfy $BN=BA$, and their acute angles at $B$ are equal because $BM,BA$ are collinear and $BN,BD$ are collinear. Therefore the two right triangles are congruent.",
+        "Consequently $[BMN]=[BAD]=\\tfrac12[ABC]$, proving the area assertion.",
+        "Congruence also gives $BM+BN=BD+BA$. The two boundary portions of $ABC$ between $M$ and $N$ have lengths $BM+BN$ and $MA+AC+CN$. Since $BD=DC$, $AB=AC$, and $BC=BN+NC$, the latter equals $BD+BA$ as well. Thus the perimeter is bisected."
+      ],
+      "stepsZh": [
+        "从 $A$ 向 $BC$ 作垂线，垂足记为 $D$。由于 $AB=AC$，$D$ 也是 $BC$ 的中点；因此 $AD$ 已把三角形的面积与周长都平分。",
+        "三角形 $BMN$、$BAD$ 分别在 $M,D$ 处为直角。其斜边满足 $BN=BA$；又因 $BM,BA$ 共线且 $BN,BD$ 共线，两三角形在 $B$ 处的锐角相等。故这两个直角三角形全等。",
+        "于是 $[BMN]=[BAD]=\\tfrac12[ABC]$，面积结论成立。",
+        "全等还给出 $BM+BN=BD+BA$。三角形边界上连接 $M,N$ 的两段长度分别为 $BM+BN$ 与 $MA+AC+CN$。利用 $BD=DC$、$AB=AC$ 及 $BC=BN+NC$，后一长度也等于 $BD+BA$。故周长亦被平分。"
+      ]
+    }]
+  },
+  "bmo1-2018-q4": {
+    "summary": "A sequence of positive real numbers starts with $a_1=1$ and satisfies $$a_{n+1}+a_n=(a_{n+1}-a_n)^2$$ for every positive integer $n$. Determine how many distinct values $a_{2017}$ can take.",
+    "summaryZh": "正实数数列满足 $a_1=1$，且对每个正整数 $n$ 有 $$a_{n+1}+a_n=(a_{n+1}-a_n)^2.$$ 求 $a_{2017}$ 可能取到的不同数值个数。",
+    "answer": "$a_{2017}$ has $1009$ possible values, namely $T_1,T_3,\\ldots,T_{2017}$ where $T_k=k(k+1)/2$.",
+    "answerZh": "$a_{2017}$ 共有 $1009$ 个可能值，即 $T_1,T_3,\\ldots,T_{2017}$，其中 $T_k=k(k+1)/2$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2018.pdf#page=1",
+    "methods": [{
+      "title": "Convert the recurrence into a walk on triangular numbers",
+      "titleZh": "把递推关系化为三角数指标上的步行",
+      "topics": [{"en":"Triangular numbers","zh":"三角数"},{"en":"Recurrences","zh":"递推数列"},{"en":"Parity","zh":"奇偶性"}],
+      "steps": [
+        "Write $T_k=k(k+1)/2$. Suppose $a_n=T_k$ and put $d=a_{n+1}-a_n$. The recurrence becomes $d^2-d-2T_k=0$. Since $1+8T_k=(2k+1)^2$, its roots are $d=k+1$ and $d=-k$.",
+        "Therefore $a_{n+1}$ is respectively $T_{k+1}$ or $T_{k-1}$. When $k=1$, the second choice gives $T_0=0$ and is forbidden by positivity. Starting from $a_1=T_1$, every term is thus a positive triangular number, and its index moves by one at each step without falling below $1$.",
+        "After $2016$ moves from index $1$, the final index must be odd and at most $2017$. Hence the only candidates are $1,3,5,\\ldots,2017$, giving at most $1009$ values.",
+        "Every such odd index $k$ is attainable: move upward from $1$ to $k$, then use the remaining even number of moves in back-and-forth pairs between two adjacent positive indices. Thus all $T_1,T_3,\\ldots,T_{2017}$ occur, and the answer is $1009$."
+      ],
+      "stepsZh": [
+        "记 $T_k=k(k+1)/2$。若 $a_n=T_k$，令 $d=a_{n+1}-a_n$，则递推式化为 $d^2-d-2T_k=0$。因为 $1+8T_k=(2k+1)^2$，两根为 $d=k+1$ 与 $d=-k$。",
+        "所以 $a_{n+1}$ 分别为 $T_{k+1}$ 或 $T_{k-1}$。当 $k=1$ 时，后一选择给出 $T_0=0$，与正性矛盾。从 $a_1=T_1$ 出发，每一项都是正三角数，且其下标每步改变 $1$ 而不能低于 $1$。",
+        "从下标 $1$ 走 $2016$ 步后，终点下标必为奇数且不超过 $2017$。因此候选仅为 $1,3,5,\\ldots,2017$，至多有 $1009$ 个。",
+        "每个这样的奇数下标 $k$ 都能达到：先从 $1$ 逐步上升到 $k$，剩余步数为偶数，再在两个相邻的正下标之间往返。故 $T_1,T_3,\\ldots,T_{2017}$ 全部可取，答案为 $1009$。"
+      ]
+    }]
+  },
+  "bmo1-2018-q5": {
+    "summary": "A $100$-comb consists of the $150$ cells left after alternate cells along one long side are removed from a $2\\times100$ or $100\\times2$ rectangle. In a $200\\times200$ grid, Henry colours $k$ cells so that no entirely uncoloured $100$-comb remains. Find the least possible $k$.",
+    "summaryZh": "从 $2\\times100$（或 $100\\times2$）长方形的一条长边一侧交替删去方格，余下的 $150$ 格称为一个 $100$-comb。在 $200\\times200$ 方格中，Henry 涂黑 $k$ 格，使任何 $100$-comb 都不可能全部未涂色。求 $k$ 的最小值。",
+    "answer": "$k_{\\min}=400$.",
+    "answerZh": "$k$ 的最小值为 $400$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2018.pdf#page=1",
+    "methods": [{
+      "title": "Tile by strips for the lower bound and use four quadrant diagonals",
+      "titleZh": "用条带分割证明下界，再以四个象限对角线构造",
+      "topics": [{"en":"Extremal colouring","zh":"极值染色"},{"en":"Grid tilings","zh":"方格分割"},{"en":"Hitting sets","zh":"击中集"}],
+      "steps": [
+        "Fix any $2\\times100$ rectangle. According to which row is the full handle and which parity of cells supplies the teeth, it contains four possible combs. Classify its cells by row and column parity, giving four types. Each of the four combs omits exactly one type.",
+        "If the rectangle contained only one coloured cell, that cell would have one of the four types, and the comb omitting that type would be entirely uncoloured. Hence every $2\\times100$ rectangle in a disjoint tiling must contain at least two coloured cells.",
+        "Partition the $200\\times200$ board into $100$ pairs of rows and split each pair into two $2\\times100$ rectangles. These $200$ disjoint rectangles require at least $2\\cdot200=400$ coloured cells.",
+        "For a matching construction, number rows and columns $1$ to $200$, and colour $(r,c)$ whenever $c\\equiv r\\pmod {100}$. Each row has two coloured cells whose columns differ by $100$, and each column has two coloured cells whose rows differ by $100$, for a total of $400$ cells.",
+        "Every horizontal or vertical run of $100$ consecutive cells contains one of the two marked positions in its row or column. In particular the full $100$-cell handle of every possible comb contains a coloured cell. Thus $400$ cells suffice, completing the proof."
+      ],
+      "stepsZh": [
+        "固定任意一个 $2\\times100$ 长方形。根据哪一行作为完整的“梳柄”以及齿所在列的奇偶性，其中共有四种 $100$-comb。按行别与列奇偶性把格子分为四类，则四种 comb 各恰好缺少其中一类。",
+        "若这个长方形中只有一个涂色格，该格属于四类之一；缺少这一类的那种 comb 便会完全未涂色。因此，在任意互不相交的 $2\\times100$ 分块中，每块至少要有两个涂色格。",
+        "把 $200\\times200$ 棋盘按每两行分组，并把每组横向分成两个 $2\\times100$ 长方形。共得到 $200$ 个互不相交的分块，故至少需要 $2\\cdot200=400$ 个涂色格。",
+        "下面构造达到下界的方案。把行、列编号为 $1$ 到 $200$，当且仅当 $c\\equiv r\\pmod {100}$ 时涂色 $(r,c)$。每行有两个相距 $100$ 列的涂色格，每列也有两个相距 $100$ 行的涂色格，总数为 $400$。",
+        "任意横向或纵向连续 $100$ 格都包含对应行或列中的一个涂色位置。每个 comb 的完整 $100$ 格梳柄因此必含涂色格，所以 $400$ 格足够。结合下界，最小值为 $400$。"
+      ]
+    }]
+  },
+  "bmo1-2018-q6": {
+    "summary": "Cards numbered $1$ to $300$ are drawn without replacement and appended to a row. After every draw, the mean of all numbers currently in the row must be an integer. Matthew stops when no remaining card can preserve this condition. Find the smallest possible number of cards in the row when he stops, and give an example attaining it.",
+    "summaryZh": "有编号 $1$ 到 $300$ 的卡片，每次不放回地抽一张并接在队列右端；在任意时刻，队列中所有数字的平均数都必须是整数。当不存在能继续保持该条件的剩余卡片时停止。求停止时队列中卡片数的最小可能值，并给出达到该值的实例。",
+    "answer": "The minimum is $17$, attained by $1,19,37,\\ldots,289$ in that order.",
+    "answerZh": "最小值为 $17$；可依次取 $1,19,37,\\ldots,289$ 达到。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2018.pdf#page=1",
+    "methods": [{
+      "title": "Count the available residue class for the next partial sum",
+      "titleZh": "计算使下一部分和整除所需的剩余同余类",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Partial sums","zh":"部分和"},{"en":"Extremal construction","zh":"极值构造"}],
+      "steps": [
+        "Suppose $m$ cards $a_1,\\ldots,a_m$ have been placed and put $n=m+1$. If their sum is $S_m$, a next card $x$ is legal exactly when $$S_m+x\\equiv0\\pmod n.$$ Thus all cards in one residue class modulo $n$ would have to be already used before Matthew could be stuck.",
+        "Among $1,2,\\ldots,300$, every residue class modulo $n$ contains at least $\\lfloor300/n\\rfloor$ cards. Only $n-1$ cards have been used. Therefore stopping requires $$\\left\\lfloor\\frac{300}{n}\\right\\rfloor\\le n-1.$$ For $n\\le17$, the left side is at least $17$ while the right side is at most $16$, so stopping is impossible before $17$ cards have been placed.",
+        "Now take, in order, $$a_j=18(j-1)+1\\qquad(1\\le j\\le17),$$ namely $1,19,37,\\ldots,289$. For every $k\\le17$, $$\\sum_{j=1}^k a_j=k+18\\frac{k(k-1)}2=k\\bigl(1+9(k-1)\\bigr),$$ so the mean after each of these draws is an integer.",
+        "Their total is congruent to $-1$ modulo $18$. A legal eighteenth card would therefore have to be congruent to $1$ modulo $18$. But the seventeen such cards in $\\{1,\\ldots,300\\}$ are exactly $1,19,\\ldots,289$, and all have already been used. Matthew is stuck after $17$ cards, so the lower bound is sharp."
+      ],
+      "stepsZh": [
+        "设已放入 $m$ 张卡片 $a_1,\\ldots,a_m$，并令 $n=m+1$。若当前和为 $S_m$，下一张卡片 $x$ 合法当且仅当 $$S_m+x\\equiv0\\pmod n.$$ 因而 Matthew 要无法继续，模 $n$ 的某一个同余类中的卡片必须已被全部使用。",
+        "在 $1,2,\\ldots,300$ 中，模 $n$ 的每个同余类至少含 $\\lfloor300/n\\rfloor$ 张卡，而此时只用了 $n-1$ 张。因此停止的必要条件是 $$\\left\\lfloor\\frac{300}{n}\\right\\rfloor\\le n-1.$$ 当 $n\\le17$ 时，左边至少为 $17$、右边至多为 $16$，故不可能在放入 $17$ 张之前停止。",
+        "依次取 $$a_j=18(j-1)+1\\qquad(1\\le j\\le17),$$ 即 $1,19,37,\\ldots,289$。对每个 $k\\le17$，都有 $$\\sum_{j=1}^k a_j=k+18\\frac{k(k-1)}2=k\\bigl(1+9(k-1)\\bigr),$$ 所以每一步的平均数均为整数。",
+        "这十七张卡的总和模 $18$ 为 $-1$。合法的第十八张卡必须模 $18$ 余 $1$；但 $1$ 到 $300$ 中所有十七张此类卡正是 $1,19,\\ldots,289$，已经全部用完。因此恰可在 $17$ 张时停止，下界可以达到。"
+      ]
+    }]
+  }
+}
