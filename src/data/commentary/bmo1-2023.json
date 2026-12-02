@@ -1,0 +1,219 @@
+{
+  "bmo1-2023-q1": {
+    "summary": "Houses on a road are numbered $1,2,\\ldots,n$, where $n$ has three digits. The proportion of house numbers whose decimal representation begins with the digit $2$ is exactly $1/k$ for some positive integer $k$. Determine every possible value of $n$.",
+    "summaryZh": "一条道路上的房屋依次编号为 $1,2,\\ldots,n$，其中 $n$ 是三位数。十进制表示以数字 $2$ 开头的门牌号恰占总数的 $1/k$，其中 $k$ 为正整数。求 $n$ 的所有可能值。",
+    "answer": "$n\\in\\{110,121,132,143,154,165,176,187,198,235,282,333,444,555,666,777,888,999\\}$.",
+    "answerZh": "$n\\in\\{110,121,132,143,154,165,176,187,198,235,282,333,444,555,666,777,888,999\\}$。",
+    "methods": [
+      {
+        "title": "Count separately below, inside, and above the 200s",
+        "titleZh": "按 200 以前、200 段和 300 以后分类计数",
+        "topics": [
+          {"en": "Divisibility", "zh": "整除性"},
+          {"en": "Decimal counting", "zh": "十进制计数"},
+          {"en": "Case analysis", "zh": "分类讨论"}
+        ],
+        "steps": [
+          "Among $1,\\ldots,199$, exactly $11$ numbers begin with $2$: the number $2$ and the ten numbers $20,\\ldots,29$. Hence, if $100\\le n\\le199$, the condition is $11/n=1/k$, so $n=11k$. The three-digit multiples in this interval are $110,121,\\ldots,198$.",
+          "For $200\\le n\\le299$, write $n=199+x$ with $1\\le x\\le100$. There are then $11+x$ qualifying numbers, and $k=(199+x)/(11+x)=1+188/(11+x)$. Thus $11+x$ must divide $188=2^2\\cdot47$ and lie between $12$ and $111$.",
+          "The only divisors of $188$ in that interval are $47$ and $94$. They give $x=36,83$, hence $n=235,282$ respectively.",
+          "For $300\\le n\\le999$, all of $200,\\ldots,299$ are present, so the count is $11+100=111$. We need $111/n=1/k$, hence $n$ is a three-digit multiple of $111$: $333,444,555,666,777,888,999$.",
+          "The three cases exhaust all three-digit $n$, so the displayed list is complete."
+        ],
+        "stepsZh": [
+          "在 $1,\\ldots,199$ 中，以 $2$ 开头的数恰有 $11$ 个：数字 $2$ 以及 $20,\\ldots,29$。因此若 $100\\le n\\le199$，条件为 $11/n=1/k$，即 $n=11k$。该区间内的三位数倍数为 $110,121,\\ldots,198$。",
+          "若 $200\\le n\\le299$，写成 $n=199+x$，其中 $1\\le x\\le100$。此时合格门牌号有 $11+x$ 个，且 $k=(199+x)/(11+x)=1+188/(11+x)$。所以 $11+x$ 必须整除 $188=2^2\\cdot47$，并落在 $12$ 到 $111$ 之间。",
+          "$188$ 在该区间内仅有因子 $47,94$。它们分别给出 $x=36,83$，从而 $n=235,282$。",
+          "若 $300\\le n\\le999$，则 $200,\\ldots,299$ 全部出现，合格门牌号共有 $11+100=111$ 个。条件 $111/n=1/k$ 说明 $n$ 是 $111$ 的三位数倍数，即 $333,444,555,666,777,888,999$。",
+          "以上三种情形覆盖所有三位数 $n$，故答案表中的列表完整。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2023.pdf#page=2"
+  },
+  "bmo1-2023-q2": {
+    "summary": "Let $a_1=a$ and $a_2=b$ be positive integers. For every $n\\ge1$, define $a_{2n+1}=a_{2n}a_{2n-1}$ and $a_{2n+2}=a_{2n+1}+4$. Among $a_1,a_2,\\ldots,a_{2022}$, let $m$ be the number of perfect squares. Find the largest possible $m$ over all choices of $a,b$.",
+    "summaryZh": "设 $a_1=a$、$a_2=b$ 为正整数，并对每个 $n\\ge1$ 定义 $a_{2n+1}=a_{2n}a_{2n-1}$、$a_{2n+2}=a_{2n+1}+4$。令 $m$ 为 $a_1,a_2,\\ldots,a_{2022}$ 中完全平方数的个数。求遍历所有正整数 $a,b$ 时 $m$ 的最大值。",
+    "answer": "The maximum is $1012$.",
+    "answerZh": "最大值为 $1012$。",
+    "methods": [
+      {
+        "title": "Pair consecutive terms and identify all later squares",
+        "titleZh": "将相邻项配对并判定所有后续平方项",
+        "topics": [
+          {"en": "Recursive sequences", "zh": "递推数列"},
+          {"en": "Perfect squares", "zh": "完全平方数"},
+          {"en": "Extremal counting", "zh": "极值计数"}
+        ],
+        "steps": [
+          "Two positive squares cannot differ by $4$. Indeed, if $u>v\\ge1$ and $u^2-v^2=4$, then $(u-v)(u+v)=4$; the two positive factors have the same parity, and none of the factor pairs of $4$ gives positive integers $u,v$.",
+          "For every $n$, the pair $a_{2n+1},a_{2n+2}$ differs by $4$, so at most one member of each such pair can be a square.",
+          "For $n\\ge2$, the preceding rule gives $a_{2n}=a_{2n-1}+4$. Therefore $a_{2n+2}=a_{2n}a_{2n-1}+4=a_{2n-1}(a_{2n-1}+4)+4=(a_{2n-1}+2)^2$.",
+          "Consequently $a_6,a_8,\\ldots,a_{2022}$ are all squares, while their partners $a_5,a_7,\\ldots,a_{2021}$ are not. This supplies exactly $(2022-6)/2+1=1009$ squares among terms $5$ through $2022$.",
+          "The first four terms are $a,b,ab,ab+4$. The last two cannot both be squares, so at most three of these four are squares. This upper bound is attained whenever $a$ and $b$ are squares: then $a,b,ab$ are squares and $ab+4$ is not.",
+          "Hence the overall maximum is $1009+3=1012$."
+        ],
+        "stepsZh": [
+          "两个正完全平方数不可能相差 $4$。事实上，若 $u>v\\ge1$ 且 $u^2-v^2=4$，则 $(u-v)(u+v)=4$；左侧两因子奇偶性相同，而 $4$ 的各个正因子配对都不能给出正整数 $u,v$。",
+          "对每个 $n$，$a_{2n+1}$ 与 $a_{2n+2}$ 相差 $4$，所以每一对中至多有一项为完全平方数。",
+          "当 $n\\ge2$ 时，前一个递推关系给出 $a_{2n}=a_{2n-1}+4$。因此 $a_{2n+2}=a_{2n}a_{2n-1}+4=a_{2n-1}(a_{2n-1}+4)+4=(a_{2n-1}+2)^2$。",
+          "所以 $a_6,a_8,\\ldots,a_{2022}$ 全是完全平方数，而与它们配对的 $a_5,a_7,\\ldots,a_{2021}$ 都不是。在第 $5$ 项至第 $2022$ 项之间恰有 $(2022-6)/2+1=1009$ 个平方数。",
+          "前四项依次为 $a,b,ab,ab+4$。后两项不能同时为平方数，因此前四项至多有三项为平方数。若 $a,b$ 都取平方数，则 $a,b,ab$ 均为平方数，而 $ab+4$ 不是，故该上界可达到。",
+          "因此总数的最大值为 $1009+3=1012$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2023.pdf#page=2"
+  },
+  "bmo1-2023-q3": {
+    "summary": "Let $ABC$ be an acute non-isosceles triangle. Let $B_1$ and $C_1$ be the midpoints of $AC$ and $AB$. Point $D$ lies on line $BC$ beyond $C$. Choose $F$ so that $\\angle AFC=90^\\circ$ and $\\angle DCF=\\angle FCA$, and choose $G$ so that $\\angle AGB=90^\\circ$ and $\\angle CBG=\\angle GBA$. Prove that $B_1,C_1,F,G$ are collinear.",
+    "summaryZh": "设 $ABC$ 为锐角非等腰三角形，$B_1,C_1$ 分别为 $AC,AB$ 的中点。点 $D$ 位于直线 $BC$ 上且 $C$ 在 $B,D$ 之间。取点 $F$ 使 $\\angle AFC=90^\\circ$ 且 $\\angle DCF=\\angle FCA$；取点 $G$ 使 $\\angle AGB=90^\\circ$ 且 $\\angle CBG=\\angle GBA$。证明 $B_1,C_1,F,G$ 共线。",
+    "answer": "$B_1,C_1,F,G$ lie on the midline parallel to $BC$.",
+    "answerZh": "$B_1,C_1,F,G$ 共线于平行于 $BC$ 的中位线上。",
+    "methods": [
+      {
+        "title": "Extend two rays and use a dilation centred at $A$",
+        "titleZh": "延长两条射线并使用以 $A$ 为中心的位似",
+        "topics": [
+          {"en": "Congruent triangles", "zh": "全等三角形"},
+          {"en": "Dilation", "zh": "位似"},
+          {"en": "Triangle midlines", "zh": "三角形中位线"}
+        ],
+        "steps": [
+          "Extend $AF$ to meet line $BC$ at $F'$. Because $D,C,B,F'$ are collinear, $\\angle F'CF=\\angle DCF=\\angle FCA$. Also $\\angle CFF'=\\angle CFA=90^\\circ$, and $CF$ is common. Hence triangles $F'FC$ and $AFC$ are congruent by ASA, so $AF=FF'$.",
+          "Similarly, extend $AG$ to meet $BC$ at $G'$. The conditions at $B$, together with the two right angles at $G$, give congruent triangles $G'GB$ and $AGB$. Thus $AG=GG'$.",
+          "Therefore $F$ and $G$ are the midpoints of $AF'$ and $AG'$ respectively. By definition, $B_1$ and $C_1$ are the midpoints of $AC$ and $AB$.",
+          "The dilation centred at $A$ with scale factor $1/2$ sends the single line $BC$, containing $B,G',C,F'$, to one line containing their images $C_1,G,B_1,F$. Hence $B_1,C_1,F,G$ are collinear."
+        ],
+        "stepsZh": [
+          "延长 $AF$ 交直线 $BC$ 于 $F'$。由于 $D,C,B,F'$ 共线，有 $\\angle F'CF=\\angle DCF=\\angle FCA$。又 $\\angle CFF'=\\angle CFA=90^\\circ$，且 $CF$ 为公共边。因此三角形 $F'FC$ 与 $AFC$ 由 ASA 全等，故 $AF=FF'$。",
+          "同理，延长 $AG$ 交 $BC$ 于 $G'$。点 $B$ 处的角条件及点 $G$ 处的两个直角说明三角形 $G'GB$ 与 $AGB$ 全等，从而 $AG=GG'$。",
+          "因此 $F,G$ 分别是 $AF',AG'$ 的中点；按定义，$B_1,C_1$ 分别是 $AC,AB$ 的中点。",
+          "以 $A$ 为中心、比例为 $1/2$ 的位似把同一直线 $BC$ 上的 $B,G',C,F'$ 映到同一直线上的 $C_1,G,B_1,F$。所以 $B_1,C_1,F,G$ 共线。"
+        ]
+      },
+      {
+        "title": "Use the circles with diameters $AC$ and $AB$",
+        "titleZh": "利用以 $AC$、$AB$ 为直径的圆追角",
+        "topics": [
+          {"en": "Circle theorems", "zh": "圆定理"},
+          {"en": "Angle chasing", "zh": "追角"},
+          {"en": "Midpoint theorem", "zh": "中点定理"}
+        ],
+        "steps": [
+          "Since $B_1,C_1$ are midpoints, $B_1C_1\\parallel BC$. Because $\\angle AGB=90^\\circ$, the point $G$ lies on the circle with diameter $AB$, whose centre is $C_1$.",
+          "The central-angle theorem gives $\\angle GC_1A=2\\angle GBA$. The bisector condition at $B$ gives $2\\angle GBA=\\angle GBA+\\angle CBG=\\angle ABC$. Meanwhile $\\angle B_1C_1A=\\angle ABC$ by parallelism. Thus $G$ lies on line $B_1C_1$.",
+          "Likewise, $F$ lies on the circle with diameter $AC$, centred at $B_1$. Hence $\\angle FB_1A=2\\angle FCA=\\angle FCA+\\angle DCF=\\angle DCA=180^\\circ-\\angle ACB$.",
+          "But $\\angle AB_1C_1=\\angle ACB$ because $B_1C_1\\parallel BC$. The last two angles sum to $180^\\circ$, so $F$ also lies on line $B_1C_1$. Therefore all four points are collinear."
+        ],
+        "stepsZh": [
+          "因为 $B_1,C_1$ 是中点，所以 $B_1C_1\\parallel BC$。由 $\\angle AGB=90^\\circ$，点 $G$ 位于以 $AB$ 为直径、以 $C_1$ 为圆心的圆上。",
+          "圆心角定理给出 $\\angle GC_1A=2\\angle GBA$。由 $B$ 处的角平分条件，$2\\angle GBA=\\angle GBA+\\angle CBG=\\angle ABC$。另一方面，由平行关系有 $\\angle B_1C_1A=\\angle ABC$。故 $G$ 位于直线 $B_1C_1$ 上。",
+          "同理，$F$ 位于以 $AC$ 为直径、以 $B_1$ 为圆心的圆上。因此 $\\angle FB_1A=2\\angle FCA=\\angle FCA+\\angle DCF=\\angle DCA=180^\\circ-\\angle ACB$。",
+          "又因 $B_1C_1\\parallel BC$，有 $\\angle AB_1C_1=\\angle ACB$。最后两个角之和为 $180^\\circ$，所以 $F$ 也在直线 $B_1C_1$ 上。于是四点共线。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2023.pdf#page=2"
+  },
+  "bmo1-2023-q4": {
+    "summary": "Alex and Katy play on an $8\\times8$ grid. Alex moves first and writes A in one empty cell on each turn. Katy writes K in two edge-adjacent empty cells on each turn. The game stops when the player whose turn it is cannot move, and Katy's score is the total number of Ks. What greatest score can Katy guarantee, regardless of Alex's play?",
+    "summaryZh": "Alex 与 Katy 在 $8\\times8$ 方格上游戏。Alex 先手，每回合在一个空格中写 A；Katy 每回合在两个共边的空格中各写 K。当轮到某位玩家却无法行动时游戏结束，Katy 的得分为最终 K 的总数。无论 Alex 如何行动，Katy 通过最优策略至少能保证的最高分是多少？",
+    "answer": "$32$.",
+    "answerZh": "$32$ 分。",
+    "methods": [
+      {
+        "title": "Match the board for a lower bound and colour it for an upper bound",
+        "titleZh": "用骨牌配对给下界、用棋盘染色给上界",
+        "topics": [
+          {"en": "Combinatorial games", "zh": "组合游戏"},
+          {"en": "Pairing strategies", "zh": "配对策略"},
+          {"en": "Chessboard colouring", "zh": "棋盘染色"}
+        ],
+        "steps": [
+          "Katy first partitions the board into $32$ fixed $1\\times2$ dominoes. On each turn she chooses any domino whose two cells are still empty and fills both cells with K.",
+          "Before Katy's $r$th move, Alex has made $r$ moves and Katy has previously used $r-1$ dominoes. Alex's marks can spoil at most $r$ further dominoes. Thus fewer than $2r$ dominoes are unavailable. For $r\\le16$, this is below $32$, so Katy can always make her first $16$ moves and score at least $32$.",
+          "For the opposite bound, Alex colours the grid as a chessboard and always places A on an empty black cell. Every Katy move covers two adjacent cells and therefore uses exactly one black cell.",
+          "After each full round, Alex and Katy have together occupied two black cells. Since there are only $32$ black cells, Katy can make at most $16$ moves under this strategy, and hence score at most $32$.",
+          "Katy can force at least $32$, while Alex can hold her to at most $32$. Therefore the guaranteed optimum is exactly $32$."
+        ],
+        "stepsZh": [
+          "Katy 预先把棋盘划分为 $32$ 个固定的 $1\\times2$ 骨牌。每回合，她选择一个两格均为空的骨牌，并在其中两格写 K。",
+          "在 Katy 第 $r$ 次行动之前，Alex 已行动 $r$ 次，而 Katy 已用掉 $r-1$ 个骨牌。Alex 的标记至多再破坏 $r$ 个骨牌，所以不可用骨牌少于 $2r$ 个。当 $r\\le16$ 时，该数小于 $32$，故 Katy 的前 $16$ 次行动一定都能完成，至少得到 $32$ 分。",
+          "为给出反向上界，Alex 把棋盘按标准棋盘格染色，并且每次都在一个空的黑格写 A。Katy 每次占据两个相邻格，因而恰好占用一个黑格。",
+          "每经过一个完整回合，Alex 与 Katy 合计占用两个黑格。黑格总共只有 $32$ 个，因此在此策略下 Katy 至多行动 $16$ 次，得分至多为 $32$。",
+          "Katy 能保证至少 $32$ 分，而 Alex 能把她限制在至多 $32$ 分，所以最优保证值恰为 $32$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2023.pdf#page=2"
+  },
+  "bmo1-2023-q5": {
+    "summary": "For $n\\ge1$, let $f(n)$ count finite lists of distinct positive integers that start at $1$, end at $n$, and in which every term except the last divides the next term. Prove that for every positive integer $N$ there is some $n$ for which $N$ divides $f(n)$.",
+    "summaryZh": "对 $n\\ge1$，令 $f(n)$ 表示满足下列条件的有限正整数序列数：各项互不相同，首项为 $1$、末项为 $n$，且除末项外每一项都整除其后一项。证明：对任意正整数 $N$，都存在某个 $n$ 使 $N\\mid f(n)$。",
+    "answer": "Such an $n$ always exists; for $N\\ge3$, one may take $n=p^{N-2}q$ for any two distinct primes $p,q$.",
+    "answerZh": "这样的 $n$ 总存在；当 $N\\ge3$ 时，可任取两个不同素数 $p,q$ 并令 $n=p^{N-2}q$。",
+    "methods": [
+      {
+        "title": "Count divisor chains ending at $p^mq$",
+        "titleZh": "计数终点为 $p^mq$ 的整除链",
+        "topics": [
+          {"en": "Divisor chains", "zh": "整除链"},
+          {"en": "Recurrence relations", "zh": "递推关系"},
+          {"en": "Mathematical induction", "zh": "数学归纳法"}
+        ],
+        "steps": [
+          "Since all entries are distinct and each divides the next, every allowed list is strictly increasing. Classifying a list by its penultimate term gives, for $n>1$, $f(n)=\\sum_{d\\mid n,\\,d<n} f(d)$, with $f(1)=1$.",
+          "For a prime $p$, this recurrence and induction give $f(p^m)=2^{m-1}$ for every $m\\ge1$: the proper divisors are $1,p,\\ldots,p^{m-1}$, so the values sum to $1+1+2+\\cdots+2^{m-2}=2^{m-1}$.",
+          "For distinct primes $p,q$, we claim $f(p^mq)=(m+2)2^{m-1}$ for $m\\ge1$. The base case is $f(pq)=f(1)+f(p)+f(q)=3$.",
+          "For the induction step, the proper divisors of $p^{m+1}q$ consist of all proper divisors of $p^mq$, together with $p^mq$ and $p^{m+1}$. Therefore $f(p^{m+1}q)=2f(p^mq)+f(p^{m+1})=2(m+2)2^{m-1}+2^m=(m+3)2^m$.",
+          "Now handle the small targets explicitly: for $N=1$, take $n=1$; for $N=2$, take $n=4$, since $f(4)=2$. If $N\\ge3$, choose distinct primes $p,q$ and put $m=N-2$. Then $f(p^{N-2}q)=N2^{N-3}$, which is divisible by $N$.",
+          "Thus the required $n$ exists for every positive integer $N$."
+        ],
+        "stepsZh": [
+          "由于各项互异且前项整除后项，每个合格序列都严格递增。按倒数第二项分类，可得对 $n>1$，$f(n)=\\sum_{d\\mid n,\\,d<n}f(d)$，且 $f(1)=1$。",
+          "若 $p$ 为素数，利用该递推式归纳可得对每个 $m\\ge1$，$f(p^m)=2^{m-1}$：其真因子为 $1,p,\\ldots,p^{m-1}$，相应函数值之和为 $1+1+2+\\cdots+2^{m-2}=2^{m-1}$。",
+          "对不同素数 $p,q$，我们证明当 $m\\ge1$ 时，$f(p^mq)=(m+2)2^{m-1}$。初始情形为 $f(pq)=f(1)+f(p)+f(q)=3$。",
+          "归纳时，$p^{m+1}q$ 的真因子由 $p^mq$ 的全部真因子，再加上 $p^mq$ 与 $p^{m+1}$ 构成。因此 $f(p^{m+1}q)=2f(p^mq)+f(p^{m+1})=2(m+2)2^{m-1}+2^m=(m+3)2^m$。",
+          "最后单独处理小目标：当 $N=1$ 时取 $n=1$；当 $N=2$ 时取 $n=4$，因为 $f(4)=2$。若 $N\\ge3$，任选不同素数 $p,q$ 并令 $m=N-2$，则 $f(p^{N-2}q)=N2^{N-3}$，显然能被 $N$ 整除。",
+          "所以对每个正整数 $N$，所需的 $n$ 都存在。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2023.pdf#page=2"
+  },
+  "bmo1-2023-q6": {
+    "summary": "A circle $\\Gamma$ has radius $1$. A line $\\ell$ is at a perpendicular distance strictly between $0$ and $2$ from its centre. A frog starts at a point of $\\Gamma$ whose distance from $\\ell$ is less than $1$. It repeatedly makes jumps of length $1$, alternating between landing on $\\Gamma$ and on $\\ell$. Prove that after finitely many jumps it revisits a point.",
+    "summaryZh": "圆 $\\Gamma$ 的半径为 $1$，直线 $\\ell$ 到圆心的垂直距离严格介于 $0$ 与 $2$ 之间。一只青蛙从 $\\Gamma$ 上到 $\\ell$ 的距离小于 $1$ 的一点出发，每次跳跃长度为 $1$，并在 $\\Gamma$ 与 $\\ell$ 之间交替落地。证明它经过有限次跳跃后必回到曾到过的某一点。",
+    "answer": "A repeat occurs after at most $8$ jumps.",
+    "answerZh": "至多跳跃 $8$ 次便会重复到达某点。",
+    "methods": [
+      {
+        "title": "Use rhombi and parallel chords",
+        "titleZh": "利用菱形与平行弦",
+        "topics": [
+          {"en": "Rhombi", "zh": "菱形"},
+          {"en": "Parallel lines", "zh": "平行线"},
+          {"en": "Circle chords", "zh": "圆弦"}
+        ],
+        "steps": [
+          "Let $O$ be the centre of $\\Gamma$, and denote successive landing points by $P_0,P_1,P_2,\\ldots$, where even-indexed points lie on $\\Gamma$ and odd-indexed points lie on $\\ell$. If $P_{i+2}=P_i$ at any time, a repeat has already occurred; assume otherwise.",
+          "The four sides $OP_0,P_0P_1,P_1P_2,P_2O$ all have length $1$, so $OP_0P_1P_2$ is a rhombus. Hence $P_0P_1\\parallel OP_2$. Similarly, $OP_2P_3P_4$ is a rhombus, giving $P_3P_4\\parallel OP_2$.",
+          "Thus $P_0P_1$ and $P_3P_4$ are equal parallel segments. Consequently $P_0P_1P_3P_4$ is a parallelogram. Since $P_1,P_3$ lie on $\\ell$, its opposite side $P_0P_4$ is parallel to $\\ell$.",
+          "Applying the same argument four indices later gives $P_4P_8\\parallel\\ell$. Therefore $P_0$ and $P_8$ are both points where the unique line through $P_4$ parallel to $\\ell$ meets $\\Gamma$.",
+          "That line meets a circle in at most two points, one of which is $P_4$. If either $P_0$ or $P_8$ equals $P_4$, a point has already been revisited. Otherwise both are the only other intersection, so $P_8=P_0$.",
+          "Therefore either an earlier two-jump return occurs, or the frog returns to its starting point after eight jumps. In all cases a point is revisited after finitely many jumps."
+        ],
+        "stepsZh": [
+          "记 $O$ 为 $\\Gamma$ 的圆心，连续落点依次为 $P_0,P_1,P_2,\\ldots$；偶数下标点在 $\\Gamma$ 上，奇数下标点在 $\\ell$ 上。若某时刻 $P_{i+2}=P_i$，则已经出现重复；以下设这种情况从未发生。",
+          "$OP_0,P_0P_1,P_1P_2,P_2O$ 四条边长度均为 $1$，所以 $OP_0P_1P_2$ 是菱形，从而 $P_0P_1\\parallel OP_2$。同理，$OP_2P_3P_4$ 也是菱形，故 $P_3P_4\\parallel OP_2$。",
+          "因此 $P_0P_1$ 与 $P_3P_4$ 是等长平行线段，四边形 $P_0P_1P_3P_4$ 为平行四边形。由于 $P_1,P_3$ 都在 $\\ell$ 上，其对边 $P_0P_4$ 平行于 $\\ell$。",
+          "把同一论证的下标整体加 $4$，得到 $P_4P_8\\parallel\\ell$。于是 $P_0,P_8$ 都是过 $P_4$ 且平行于 $\\ell$ 的唯一一条直线与 $\\Gamma$ 的交点。",
+          "一条直线与圆至多有两个交点，其中一个是 $P_4$。若 $P_0$ 或 $P_8$ 等于 $P_4$，则已经出现重复；否则二者都只能是另一个交点，故 $P_8=P_0$。",
+          "所以要么更早发生两步返回，要么青蛙在第八次跳跃后回到起点。无论如何，它都会在有限次跳跃后重访某点。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2023.pdf#page=2"
+  }
+}
