@@ -1,0 +1,183 @@
+{
+  "usamo-1983-q1": {
+    "summary": "Six points $A,B,C,D,E,F$ are chosen independently and uniformly on a circle. Determine the probability that the two (closed) triangles $ABC$ and $DEF$ are disjoint, meaning that they have no point in common.",
+    "summaryZh": "在一个圆上独立、均匀地随机选取六点 $A,B,C,D,E,F$。求两个闭三角形 $ABC$ 与 $DEF$ 互不相交（即没有任何公共点）的概率。",
+    "answer": "$\\dfrac{3}{10}$.",
+    "answerZh": "$\\dfrac{3}{10}$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1983_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Count the separating circular orders",
+        "titleZh": "计数可分离的圆周排列",
+        "topics": [
+          { "en": "Geometric probability", "zh": "几何概率" },
+          { "en": "Circular permutations", "zh": "圆排列" },
+          { "en": "Convex separation", "zh": "凸集分离" }
+        ],
+        "steps": [
+          "Coincidences among the six random points have probability zero, so assume that all six points are distinct. Their relative circular order is uniformly distributed among the $6!/6=5!$ circular permutations.",
+          "The two inscribed triangles are disjoint exactly when the three vertices $A,B,C$ occur consecutively around the circle and the three vertices $D,E,F$ occupy the complementary consecutive block. Indeed, in that case a chord between the two blocks separates the triangles. Conversely, if the two colors alternate in more than two blocks, the endpoints of some side of one triangle separate the endpoints of a side of the other; those two chords cross, so the triangles are not disjoint.",
+          "Fix the circular order only up to rotation. A favorable order consists of one block containing $A,B,C$ in any of $3!$ internal orders, followed by one block containing $D,E,F$ in any of $3!$ internal orders. Thus there are $3!\\,3!=36$ favorable circular orders.",
+          "Therefore the required probability is $$\\frac{3!\\,3!}{5!}=\\frac{36}{120}=\\frac3{10}.$$ The boundary cases in which two points coincide do not change the probability because they form a probability-zero event."
+        ],
+        "stepsZh": [
+          "六个随机点中出现重合的概率为零，因此可设六点互异。它们的相对圆周次序均匀分布在 $6!/6=5!$ 个圆排列中。",
+          "两个内接三角形互不相交，当且仅当 $A,B,C$ 在圆周上连续占据一个区块，而 $D,E,F$ 占据互补的连续区块。充分性显然：可在两个区块之间作一条弦分隔两个三角形。反之，若两类顶点在圆周上分成超过两个区块，则可以找到两个三角形各自的一条边，使一条弦的两个端点把另一条弦的两个端点分开；这两条弦必相交，所以两个三角形不可能互不相交。",
+          "圆排列只计到旋转等价。一个有利排列先由 $A,B,C$ 构成一个区块，其内部有 $3!$ 种次序；再由 $D,E,F$ 构成另一个区块，其内部也有 $3!$ 种次序。因此有利圆排列共有 $3!\\,3!=36$ 个。",
+          "故所求概率为 $$\\frac{3!\\,3!}{5!}=\\frac{36}{120}=\\frac3{10}.$$ 两点重合等边界情形属于零概率事件，不影响结果。"
+        ]
+      }
+    ]
+  },
+  "usamo-1983-q2": {
+    "summary": "Prove that the five roots (counted with multiplicity) of $$x^5+ax^4+bx^3+cx^2+dx+e=0$$ cannot all be real if $2a^2<5b$.",
+    "summaryZh": "证明：若 $2a^2<5b$，则方程 $$x^5+ax^4+bx^3+cx^2+dx+e=0$$ 的五个根（按重数计算）不可能全为实数。",
+    "answer": "They cannot all be real: real roots would force $2a^2-5b=\\tfrac12\\sum_{i<j}(r_i-r_j)^2\\ge0$.",
+    "answerZh": "五根不可能全为实数：若根 $r_i$ 全为实数，则必有 $2a^2-5b=\\tfrac12\\sum_{i<j}(r_i-r_j)^2\\ge0$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1983_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Turn Vieta's formulas into a sum of squares",
+        "titleZh": "用韦达定理化为平方和",
+        "topics": [
+          { "en": "Vieta's formulas", "zh": "韦达定理" },
+          { "en": "Sum of squares", "zh": "平方和" },
+          { "en": "Real-root criterion", "zh": "实根判别" }
+        ],
+        "steps": [
+          "Assume for contradiction that the five roots $r_1,\\ldots,r_5$ are all real. Vieta's formulas give $$\\sum_{i=1}^5r_i=-a,\\qquad \\sum_{i<j}r_ir_j=b.$$",
+          "For any five numbers, expanding all ten squared differences gives $$\\sum_{i<j}(r_i-r_j)^2=4\\sum_i r_i^2-2\\sum_{i<j}r_ir_j.$$ Also $$(\\sum_i r_i)^2=\\sum_i r_i^2+2\\sum_{i<j}r_ir_j,$$ so $\\sum_i r_i^2=a^2-2b$.",
+          "Substitution yields $$\\sum_{i<j}(r_i-r_j)^2=4(a^2-2b)-2b=4a^2-10b=2(2a^2-5b).$$",
+          "The left side is a sum of squares of real numbers and is therefore nonnegative. Hence $2a^2-5b\\ge0$, contradicting the hypothesis $2a^2<5b$. Thus the five roots cannot all be real."
+        ],
+        "stepsZh": [
+          "反设五个根 $r_1,\\ldots,r_5$ 全为实数。由韦达定理，$$\\sum_{i=1}^5r_i=-a,\\qquad \\sum_{i<j}r_ir_j=b.$$",
+          "对任意五个数展开十个差的平方，有 $$\\sum_{i<j}(r_i-r_j)^2=4\\sum_i r_i^2-2\\sum_{i<j}r_ir_j.$$ 又因为 $$(\\sum_i r_i)^2=\\sum_i r_i^2+2\\sum_{i<j}r_ir_j,$$ 所以 $\\sum_i r_i^2=a^2-2b$。",
+          "代入得到 $$\\sum_{i<j}(r_i-r_j)^2=4(a^2-2b)-2b=4a^2-10b=2(2a^2-5b).$$",
+          "左端是实数平方和，必为非负数。因此 $2a^2-5b\\ge0$，与题设 $2a^2<5b$ 矛盾。故五个根不可能全为实数。"
+        ]
+      },
+      {
+        "title": "Use Rolle's theorem and the third derivative",
+        "titleZh": "用 Rolle 定理与三阶导数",
+        "topics": [
+          { "en": "Rolle's theorem", "zh": "Rolle 定理" },
+          { "en": "Polynomial derivatives", "zh": "多项式求导" },
+          { "en": "Discriminant", "zh": "判别式" }
+        ],
+        "steps": [
+          "Let $f(x)=x^5+ax^4+bx^3+cx^2+dx+e$. If all five zeros are real, counted with multiplicity, then repeated use of Rolle's theorem (with the usual multiplicity version) forces $f'$ to have four real zeros, $f''$ three, and $f'''$ two, all counted with multiplicity.",
+          "But $$f'''(x)=60x^2+24ax+6b.$$ Its discriminant is $$\\Delta=(24a)^2-4(60)(6b)=288(2a^2-5b).$$",
+          "The hypothesis makes $\\Delta<0$, so this quadratic has no real zero. This contradicts the two real zeros forced by Rolle's theorem. Hence $f$ cannot have five real roots."
+        ],
+        "stepsZh": [
+          "令 $f(x)=x^5+ax^4+bx^3+cx^2+dx+e$。若五个零点按重数计算全为实数，则反复使用 Rolle 定理（包括重根情形）可知：$f'$ 按重数有四个实零点，$f''$ 有三个，$f'''$ 有两个。",
+          "然而 $$f'''(x)=60x^2+24ax+6b,$$ 其判别式为 $$\\Delta=(24a)^2-4(60)(6b)=288(2a^2-5b).$$",
+          "由题设 $\\Delta<0$，这个二次多项式没有实零点，与 Rolle 定理迫使其拥有两个实零点矛盾。因此 $f$ 不可能有五个实根。"
+        ]
+      }
+    ]
+  },
+  "usamo-1983-q3": {
+    "summary": "Every member of a finite family of subsets of the real line is the union of two closed intervals. Any three members of the family have a common point. Prove that some point belongs to at least half of all the members.",
+    "summaryZh": "实数轴上有一个有限集合族，其中每个集合都是两个闭区间的并，并且任意三个集合都有公共点。证明：存在一个点，它至少属于该集合族中一半的集合。",
+    "answer": "Such a point exists. In fact, two explicitly chosen endpoints together meet every set, so one of them lies in at least half the sets.",
+    "answerZh": "这样的点必存在。事实上，可以选出两个端点，使每个集合至少包含其中之一，因此二者中至少一个属于不少于一半的集合。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1983_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Find a two-point transversal from extreme endpoints",
+        "titleZh": "用极端端点构造二点截集",
+        "topics": [
+          { "en": "Intervals", "zh": "区间" },
+          { "en": "Extremal principle", "zh": "极端原理" },
+          { "en": "Pigeonhole principle", "zh": "抽屉原理" }
+        ],
+        "steps": [
+          "Write the family as $F_1,\\ldots,F_N$, and write each member in the ordered form $$F_i=[a_i,b_i]\\cup[c_i,d_i],\\qquad a_i\\le b_i\\le c_i\\le d_i.$$ Empty gaps and touching intervals cause no difficulty.",
+          "Choose indices $j,k$ such that $$a_j=\\max_i a_i,\\qquad d_k=\\min_i d_i.$$ We claim that every $F_i$ contains at least one of the two points $a_j,d_k$.",
+          "Suppose instead that some $F_i$ contains neither point. Since $a_i\\le a_j$ but $a_j\\notin[a_i,b_i]$, we have $b_i<a_j$. Every point of $F_j$ is at least $a_j$, so $$F_j\\cap[a_i,b_i]=\\varnothing.\\tag{1}$$",
+          "Similarly, $d_i\\ge d_k$ but $d_k\\notin[c_i,d_i]$, so $d_k<c_i$. Every point of $F_k$ is at most $d_k$, and therefore $$F_k\\cap[c_i,d_i]=\\varnothing.\\tag{2}$$",
+          "The set $F_i$ is the union of the two intervals in (1) and (2). Thus no point can lie simultaneously in $F_i,F_j,F_k$, contradicting the hypothesis that every three members intersect. The claim follows.",
+          "Hence the two points $a_j,d_k$ together occur in all $N$ sets. Counting incidences, one of them occurs in at least $\\lceil N/2\\rceil$ sets, which is at least half the family."
+        ],
+        "stepsZh": [
+          "把集合族记为 $F_1,\\ldots,F_N$，并将每个集合按顺序写成 $$F_i=[a_i,b_i]\\cup[c_i,d_i],\\qquad a_i\\le b_i\\le c_i\\le d_i.$$ 两个区间相接或中间没有空隙都不影响论证。",
+          "选择下标 $j,k$，使得 $$a_j=\\max_i a_i,\\qquad d_k=\\min_i d_i.$$ 我们证明：每个 $F_i$ 至少包含 $a_j,d_k$ 中的一点。",
+          "反设某个 $F_i$ 两点都不包含。由于 $a_i\\le a_j$，但 $a_j\\notin[a_i,b_i]$，所以 $b_i<a_j$。而 $F_j$ 的每个点都不小于 $a_j$，故 $$F_j\\cap[a_i,b_i]=\\varnothing.\\tag{1}$$",
+          "同理，$d_i\\ge d_k$，但 $d_k\\notin[c_i,d_i]$，所以 $d_k<c_i$。而 $F_k$ 的每个点都不大于 $d_k$，于是 $$F_k\\cap[c_i,d_i]=\\varnothing.\\tag{2}$$",
+          "$F_i$ 正是式 (1)、(2) 中两个区间的并。因此不可能有点同时属于 $F_i,F_j,F_k$，这与任意三个集合有公共点矛盾。断言得证。",
+          "于是两个点 $a_j,d_k$ 合起来覆盖全部 $N$ 个集合。按所属关系计数，二者中至少一个属于 $\\lceil N/2\\rceil$ 个集合，也就是至少属于集合族的一半。"
+        ]
+      }
+    ]
+  },
+  "usamo-1983-q4": {
+    "summary": "Six planar segments are given, congruent respectively to the six edges $AB,AC,AD,BC,BD,CD$ of a tetrahedron $ABCD$. Using straightedge and compass only, construct a segment congruent to the altitude from $A$ to the plane $BCD$.",
+    "summaryZh": "平面内给出六条线段，它们分别与四面体 $ABCD$ 的六条棱 $AB,AC,AD,BC,BD,CD$ 等长。只用直尺和圆规，作出一条与顶点 $A$ 到平面 $BCD$ 的高等长的线段。",
+    "answer": "Construct the three face triangles in one plane, locate the true foot $H$ from two projected perpendiculars, and then construct $AH=\\sqrt{AB^2-BH^2}$ as a leg of a right triangle.",
+    "answerZh": "把三个面三角形在同一平面中作出，由两条投影垂线确定真实垂足 $H$，再把 $AH=\\sqrt{AB^2-BH^2}$ 作成直角三角形的一条直角边。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1983_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Unfold two faces and reconstruct the foot of the altitude",
+        "titleZh": "展开两个侧面并重建高的垂足",
+        "topics": [
+          { "en": "Straightedge-and-compass construction", "zh": "尺规作图" },
+          { "en": "Orthogonal projection", "zh": "正交投影" },
+          { "en": "Tetrahedron altitude", "zh": "四面体的高" }
+        ],
+        "steps": [
+          "First construct the base triangle $BCD$ from the given lengths $BC,BD,CD$. On the side $BC$, construct a planar triangle $A'BC$ with $A'B=AB$ and $A'C=AC$. On the side $CD$, construct a planar triangle $A''CD$ with $A''C=AC$ and $A''D=AD$. Choose either mirror image in each construction; the final length is unaffected.",
+          "In the face triangle $ABC$, drop $A'Y\\perp BC$. In the actual tetrahedron, let $H$ be the foot of the altitude from $A$ to plane $BCD$. Orthogonal projection onto the base preserves the component along $BC$, so the plane through $AH$ perpendicular to $BC$ meets the base in the line through $Y$ perpendicular to $BC$. Therefore the true $H$ lies on the constructible line through $Y$ perpendicular to $BC$.",
+          "Likewise, in the constructed face triangle $A''CD$, drop $A''X\\perp CD$. The same projection argument shows that $H$ lies on the line through $X$ perpendicular to $CD$ in the base plane.",
+          "Construct those two base-plane perpendiculars and let their intersection be $H$. This remains a valid straightedge-and-compass construction even when $H$, $X$, or $Y$ lies on an extension of a side. The two lines are not parallel because $BC$ and $CD$ are not parallel in the nondegenerate base triangle.",
+          "Now $AH\\perp BH$, so $AB$ is the hypotenuse of the right triangle $ABH$. The lengths $AB$ and $BH$ are both constructed. Draw a semicircle with diameter a copy $A'B$ of $AB$; draw a circle centered at $B$ with radius $BH$, and let it meet the semicircle at $H'$. By Thales' theorem, $A'H'\\perp BH'$ and $$A'H'^2=A'B^2-BH'^2=AB^2-BH^2=AH^2.$$",
+          "Thus the constructible segment $A'H'$ is congruent to the required tetrahedron altitude. No spatial placement of the tetrahedron was assumed; only its six given edge lengths were used."
+        ],
+        "stepsZh": [
+          "先由给定的 $BC,BD,CD$ 作出底面三角形 $BCD$。以 $BC$ 为一边，在平面内作三角形 $A'BC$，使 $A'B=AB$、$A'C=AC$；再以 $CD$ 为一边作三角形 $A''CD$，使 $A''C=AC$、$A''D=AD$。每次取哪一侧的镜像都不影响最终长度。",
+          "在面三角形 $ABC$ 的平面展开图中，作 $A'Y\\perp BC$。在真实四面体中，设 $H$ 为 $A$ 到底面 $BCD$ 的高的垂足。正交投影到底面时，沿 $BC$ 的分量保持不变；等价地，过 $AH$ 且垂直于 $BC$ 的平面与底面相交于过 $Y$ 且垂直于 $BC$ 的直线。因此真实的 $H$ 位于这条可作直线上。",
+          "同理，在所作面三角形 $A''CD$ 中作 $A''X\\perp CD$。相同的投影论证说明，$H$ 位于底面内过 $X$ 且垂直于 $CD$ 的直线上。",
+          "作出上述两条底面垂线，其交点即为 $H$。即使 $H,X,Y$ 落在边的延长线上，这仍是合法的尺规作图。由于非退化底面中的 $BC,CD$ 不平行，两条垂线也不平行。",
+          "现在 $AH\\perp BH$，所以在直角三角形 $ABH$ 中，$AB$ 是斜边。$AB$ 与 $BH$ 的长度都已作出。复制 $AB$ 为线段 $A'B$ 并以它为直径作半圆；再以 $B$ 为圆心、$BH$ 为半径作圆，与半圆交于 $H'$。由泰勒斯定理，$A'H'\\perp BH'$，且 $$A'H'^2=A'B^2-BH'^2=AB^2-BH^2=AH^2.$$",
+          "故可作线段 $A'H'$ 与所求四面体的高全等。整个过程只使用六条已知棱长，并未假定可以在空间中直接放置四面体。"
+        ]
+      }
+    ]
+  },
+  "usamo-1983-q5": {
+    "summary": "Let $I$ be an open interval of length $1/n$, where $n$ is a positive integer. Prove that $I$ contains at most $(n+1)/2$ distinct reduced fractions $p/q$ with $1\\le q\\le n$.",
+    "summaryZh": "设 $I$ 是实数轴上长度为 $1/n$ 的开区间，其中 $n$ 为正整数。证明：$I$ 中分母满足 $1\\le q\\le n$ 的不同既约分数 $p/q$ 至多有 $(n+1)/2$ 个。",
+    "answer": "At most $\\left\\lceil n/2\\right\\rceil=\\left\\lfloor(n+1)/2\\right\\rfloor$ fractions; in particular this is at most $(n+1)/2$.",
+    "answerZh": "至多有 $\\lceil n/2\\rceil=\\lfloor(n+1)/2\\rfloor$ 个；因而当然不超过 $(n+1)/2$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1983_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Inject the fractions into the large denominators",
+        "titleZh": "把分数单射到较大分母集合",
+        "topics": [
+          { "en": "Reduced fractions", "zh": "既约分数" },
+          { "en": "Injective counting", "zh": "单射计数" },
+          { "en": "Diophantine separation", "zh": "丢番图分离" }
+        ],
+        "steps": [
+          "Write $I=(\\alpha,\\alpha+1/n)$. Split the reduced fractions in $I$ into those with denominator $q>n/2$ and those with denominator $q\\le n/2$.",
+          "Keep a fraction $p/q$ with $q>n/2$ as the same representation. For each fraction $u/v$ with $v\\le n/2$, choose $$c=\\left\\lfloor\\frac{n}{2v}\\right\\rfloor+1$$ and assign to it the (not necessarily reduced) representation $$\\frac{cu}{cv}=\\frac uv.$$ Then $n/2<cv\\le n/2+v\\le n$, so every assigned denominator is an integer strictly greater than $n/2$ and at most $n$.",
+          "We claim that all assigned denominators are distinct. Suppose two distinct rational numbers in $I$ receive the same denominator $Q$. Written with that common denominator, they are $P/Q$ and $R/Q$ with $P\\ne R$, so $$\\left|\\frac PQ-\\frac RQ\\right|=\\frac{|P-R|}{Q}\\ge\\frac1Q\\ge\\frac1n.$$",
+          "But two points inside the same open interval of length $1/n$ have distance strictly less than $1/n$. This contradiction proves the claim. Notice that the argument also rules out a collision between an enlarged small denominator and an original large denominator.",
+          "Thus distinct fractions inject into the integer denominator slots $$\\lfloor n/2\\rfloor+1,\\lfloor n/2\\rfloor+2,\\ldots,n.$$ There are $n-\\lfloor n/2\\rfloor=\\lceil n/2\\rceil$ such slots.",
+          "Therefore the number of fractions is at most $$n-\\lfloor n/2\\rfloor=\\left\\lceil\\frac n2\\right\\rceil=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor\\le\\frac{n+1}{2},$$ as required."
+        ],
+        "stepsZh": [
+          "写成 $I=(\\alpha,\\alpha+1/n)$。把 $I$ 内的既约分数分为两类：分母 $q>n/2$，以及分母 $q\\le n/2$。",
+          "对分母 $q>n/2$ 的分数 $p/q$ 保留原表示。对每个 $v\\le n/2$ 的分数 $u/v$，取 $$c=\\left\\lfloor\\frac{n}{2v}\\right\\rfloor+1,$$ 并把它对应到未必既约的同值表示 $$\\frac{cu}{cv}=\\frac uv.$$ 此时 $n/2<cv\\le n/2+v\\le n$，所以每个对应分母都是严格大于 $n/2$ 且不超过 $n$ 的整数。",
+          "证明所有对应分母互不相同。若 $I$ 中两个不同有理数得到同一分母 $Q$，把它们写成 $P/Q,R/Q$，其中 $P\\ne R$，则 $$\\left|\\frac PQ-\\frac RQ\\right|=\\frac{|P-R|}{Q}\\ge\\frac1Q\\ge\\frac1n.$$",
+          "然而同一长度为 $1/n$ 的开区间内任意两点的距离严格小于 $1/n$，矛盾。这也同时排除了放大小分母后与原大分母发生碰撞的可能。",
+          "因此，不同分数被单射到整数分母槽 $$\\lfloor n/2\\rfloor+1,\\lfloor n/2\\rfloor+2,\\ldots,n.$$ 这样的槽共有 $n-\\lfloor n/2\\rfloor=\\lceil n/2\\rceil$ 个。",
+          "因此分数个数至多为 $$n-\\lfloor n/2\\rfloor=\\left\\lceil\\frac n2\\right\\rceil=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor\\le\\frac{n+1}{2},$$ 证毕。"
+        ]
+      }
+    ]
+  }
+}
