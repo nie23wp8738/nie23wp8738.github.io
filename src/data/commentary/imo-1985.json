@@ -1,0 +1,166 @@
+{
+  "imo-1985-q1": {
+    "summary": "A circle has its center $O$ on side $AB$ of a cyclic quadrilateral $ABCD$, and the other three sides $AD,DC,CB$ are tangent to the circle. Prove that $AD+BC=AB$.",
+    "summaryZh": "一个圆的圆心 $O$ 位于圆内接四边形 $ABCD$ 的边 $AB$ 上，另外三条边 $AD,DC,CB$ 均与该圆相切。证明 $AD+BC=AB$。",
+    "answer": "$AD+BC=AB$.",
+    "answerZh": "$AD+BC=AB$。",
+    "sourceUrl": "https://www.imo-official.org/problems/1985/eng.pdf#page=1",
+    "methods": [{
+      "title": "Pair tangent lengths using the two angle bisectors",
+      "titleZh": "利用两条角平分线配对切线段",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the contemporary IMO 1985 report",
+      "topics": [{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Circle tangency","zh":"圆的切线"},{"en":"Angle bisectors","zh":"角平分线"},{"en":"Half-angle identities","zh":"半角恒等式"}],
+      "steps": [
+        "Let the points of tangency on $AD,BC,CD$ be $P,Q,T$, respectively, and let the radius be $r$. Put $\\alpha=\\angle DAB$ and $\\beta=\\angle ABC$. Since $O$ lies on $AB$, the right triangles at $P,Q$ give $AP=AO\\cos\\alpha$, $r=AO\\sin\\alpha$, $BQ=BO\\cos\\beta$, and $r=BO\\sin\\beta$.",
+        "The two tangents from $C$ have equal lengths, and the right triangles $OCQ,OCT$ are congruent; hence $OC$ bisects $\\angle BCD$. Similarly, $OD$ bisects $\\angle CDA$.",
+        "Opposite angles of a cyclic quadrilateral are supplementary. Therefore $\\angle OCQ=(\\pi-\\alpha)/2$ and $\\angle ODP=(\\pi-\\beta)/2$. The corresponding right triangles yield $CQ=r\\tan(\\alpha/2)$ and $DP=r\\tan(\\beta/2)$.",
+        "Using $\\sin\\theta\\tan(\\theta/2)=1-\\cos\\theta$, we get $AP+CQ=AO[\\cos\\alpha+\\sin\\alpha\\tan(\\alpha/2)]=AO$. Likewise, $BQ+DP=BO$.",
+        "Finally, $AD+BC=(AP+DP)+(BQ+CQ)=AO+BO=AB$, because $O$ lies on the segment $AB$."
+      ],
+      "stepsZh": [
+        "设圆与 $AD,BC,CD$ 的切点分别为 $P,Q,T$，半径为 $r$，并记 $\\alpha=\\angle DAB$、$\\beta=\\angle ABC$。由于 $O$ 位于 $AB$ 上，切点处的直角三角形给出 $AP=AO\\cos\\alpha$、$r=AO\\sin\\alpha$、$BQ=BO\\cos\\beta$、$r=BO\\sin\\beta$。",
+        "从 $C$ 引出的两条切线段相等，且直角三角形 $OCQ,OCT$ 全等，所以 $OC$ 平分 $\\angle BCD$。同理，$OD$ 平分 $\\angle CDA$。",
+        "圆内接四边形的对角互补。因此 $\\angle OCQ=(\\pi-\\alpha)/2$、$\\angle ODP=(\\pi-\\beta)/2$。由相应的直角三角形可得 $CQ=r\\tan(\\alpha/2)$、$DP=r\\tan(\\beta/2)$。",
+        "利用恒等式 $\\sin\\theta\\tan(\\theta/2)=1-\\cos\\theta$，有 $AP+CQ=AO[\\cos\\alpha+\\sin\\alpha\\tan(\\alpha/2)]=AO$。同理，$BQ+DP=BO$。",
+        "最后，$AD+BC=(AP+DP)+(BQ+CQ)=AO+BO=AB$，其中使用了 $O$ 位于线段 $AB$ 上。"
+      ]
+    }]
+  },
+  "imo-1985-q2": {
+    "summary": "Let $n,k$ be relatively prime natural numbers with $k<n$. Each member of $M=\\{1,2,\\ldots,n-1\\}$ is colored blue or white. Assume (i) $i$ and $n-i$ always have the same color, and (ii) if $i\\ne k$, then $i$ and $|i-k|$ have the same color. Prove that all members of $M$ have the same color.",
+    "summaryZh": "设 $n,k$ 为互素自然数且 $k<n$。把集合 $M=\\{1,2,\\ldots,n-1\\}$ 中的每个数染成蓝色或白色。已知：(i) $i$ 与 $n-i$ 总是同色；(ii) 若 $i\\ne k$，则 $i$ 与 $|i-k|$ 同色。证明 $M$ 中所有数颜色相同。",
+    "answer": "Every element of $M$ has the same color.",
+    "answerZh": "$M$ 中每个元素的颜色都相同。",
+    "sourceUrl": "https://www.imo-official.org/problems/1985/eng.pdf#page=1",
+    "methods": [{
+      "title": "Walk through all nonzero residues by multiples of $k$",
+      "titleZh": "沿 $k$ 的倍数遍历全部非零剩余类",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the contemporary IMO 1985 report",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Coprimality","zh":"互素性"},{"en":"Coloring invariance","zh":"染色不变性"}],
+      "steps": [
+        "First show that if $i\\in M$ and $i\\ne k$, then $i$ has the same color as the unique member of $M$ congruent to $i-k\\pmod n$. If $i>k$, this is exactly condition (ii). If $i<k$, condition (ii) makes $i$ the same color as $k-i$, and condition (i) then makes it the same color as $n-(k-i)=n+i-k$.",
+        "For $j=1,\\ldots,n-1$, let $a_j$ be the remainder of $jk$ modulo $n$. Since $\\gcd(n,k)=1$, none of these remainders is zero. They are pairwise distinct: $a_p=a_q$ implies $n\\mid(p-q)k$, hence $n\\mid p-q$, and therefore $p=q$.",
+        "Thus $a_1,\\ldots,a_{n-1}$ are precisely the elements of $M$ in some order, and $a_1=k$.",
+        "For every $j\\ge2$, we have $a_j\\ne k$ and $a_j-k\\equiv a_{j-1}\\pmod n$. By the first step, $a_j$ and $a_{j-1}$ have the same color. Induction along the list shows that all $a_j$, and hence all elements of $M$, have one color."
+      ],
+      "stepsZh": [
+        "先证明：若 $i\\in M$ 且 $i\\ne k$，则 $i$ 与模 $n$ 意义下同余于 $i-k$ 的那个 $M$ 中元素同色。若 $i>k$，这正是条件 (ii)；若 $i<k$，条件 (ii) 说明 $i$ 与 $k-i$ 同色，再由条件 (i)，$k-i$ 与 $n-(k-i)=n+i-k$ 同色。",
+        "对 $j=1,\\ldots,n-1$，令 $a_j$ 为 $jk$ 除以 $n$ 的余数。由于 $\\gcd(n,k)=1$，这些余数都不为零。它们也两两不同：若 $a_p=a_q$，则 $n\\mid(p-q)k$，从而 $n\\mid p-q$，故 $p=q$。",
+        "因此 $a_1,\\ldots,a_{n-1}$ 恰好把 $M$ 的元素按某种顺序排列出来，并且 $a_1=k$。",
+        "对每个 $j\\ge2$，有 $a_j\\ne k$ 且 $a_j-k\\equiv a_{j-1}\\pmod n$。由第一步，$a_j$ 与 $a_{j-1}$ 同色。沿该序列归纳可知全部 $a_j$ 同色，因而 $M$ 中所有元素同色。"
+      ]
+    }]
+  },
+  "imo-1985-q3": {
+    "summary": "For an integer-coefficient polynomial $P$, let $w(P)$ be the number of odd coefficients. Put $Q_i(x)=(1+x)^i$. If $0\\le i_1<i_2<\\cdots<i_n$, prove that $w(Q_{i_1}+Q_{i_2}+\\cdots+Q_{i_n})\\ge w(Q_{i_1})$.",
+    "summaryZh": "对整系数多项式 $P$，以 $w(P)$ 表示其奇数系数的个数，并令 $Q_i(x)=(1+x)^i$。若 $0\\le i_1<i_2<\\cdots<i_n$，证明 $w(Q_{i_1}+Q_{i_2}+\\cdots+Q_{i_n})\\ge w(Q_{i_1})$。",
+    "answer": "$w(Q_{i_1}+\\cdots+Q_{i_n})\\ge w(Q_{i_1})$.",
+    "answerZh": "$w(Q_{i_1}+\\cdots+Q_{i_n})\\ge w(Q_{i_1})$。",
+    "sourceUrl": "https://www.imo-official.org/problems/1985/eng.pdf#page=1",
+    "methods": [{
+      "title": "Split the parity polynomial into even and odd powers",
+      "titleZh": "把奇偶系数多项式拆成偶次项与奇次项",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the contemporary IMO 1985 report",
+      "topics": [{"en":"Polynomials over $\\mathbb F_2$","zh":"有限域 $\\mathbb F_2$ 上的多项式"},{"en":"Strong induction","zh":"强归纳法"},{"en":"Parity","zh":"奇偶性"}],
+      "steps": [
+        "Reduce every coefficient modulo $2$ and work in $\\mathbb F_2[x]$; then $w(F)$ is the number of nonzero coefficients. For all $F,G$, $w(F+G)\\le w(F)+w(G)$.",
+        "Because $(1+x)^2=1+x^2$ in $\\mathbb F_2[x]$, $Q_{2r}(x)=Q_r(x^2)$ and $Q_{2r+1}(x)=(1+x)Q_r(x^2)$. Hence $w(Q_{2r})=w(Q_r)$ and $w(Q_{2r+1})=2w(Q_r)$.",
+        "Use strong induction on the smallest index $m=i_1$. The case $m=0$ is immediate because the leading term of the largest $Q_{i_n}$ cannot cancel, so the sum has weight at least $1=w(Q_0)$.",
+        "For $m>0$, put $A=\\sum_{i_j\\text{ even}}Q_{i_j/2}$ and $B=\\sum_{i_j\\text{ odd}}Q_{(i_j-1)/2}$. If $S=\\sum Q_{i_j}$, then $S(x)=(A+B)(x^2)+xB(x^2)$. The two parts have disjoint even and odd supports, so $w(S)=w(A+B)+w(B)$.",
+        "If $m=2r$, then $A$ has smallest index $r<m$. Thus $w(A)\\ge w(Q_r)$ by induction, while $A=(A+B)+B$ gives $w(S)\\ge w(A)\\ge w(Q_r)=w(Q_m)$.",
+        "If $m=2r+1$, the term $Q_r$ occurs in both $B$ and $A+B$, and every other term has index greater than $r$. The induction hypothesis gives $w(B),w(A+B)\\ge w(Q_r)$. Therefore $w(S)\\ge2w(Q_r)=w(Q_m)$, completing the induction."
+      ],
+      "stepsZh": [
+        "把所有系数模 $2$ 化，并在 $\\mathbb F_2[x]$ 中工作；此时 $w(F)$ 就是非零系数的个数。对任意 $F,G$，都有 $w(F+G)\\le w(F)+w(G)$。",
+        "在 $\\mathbb F_2[x]$ 中，$(1+x)^2=1+x^2$，所以 $Q_{2r}(x)=Q_r(x^2)$、$Q_{2r+1}(x)=(1+x)Q_r(x^2)$。于是 $w(Q_{2r})=w(Q_r)$、$w(Q_{2r+1})=2w(Q_r)$。",
+        "对最小下标 $m=i_1$ 作强归纳。当 $m=0$ 时，最大次数多项式 $Q_{i_n}$ 的首项不可能被消去，故总和的权至少为 $1=w(Q_0)$。",
+        "当 $m>0$ 时，令 $A=\\sum_{i_j\\text{ 为偶数}}Q_{i_j/2}$、$B=\\sum_{i_j\\text{ 为奇数}}Q_{(i_j-1)/2}$。若 $S=\\sum Q_{i_j}$，则 $S(x)=(A+B)(x^2)+xB(x^2)$。两部分分别只含偶次幂和奇次幂，支集不交，所以 $w(S)=w(A+B)+w(B)$。",
+        "若 $m=2r$，则 $A$ 的最小下标为 $r<m$。由归纳假设 $w(A)\\ge w(Q_r)$；又由 $A=(A+B)+B$ 得 $w(S)\\ge w(A)\\ge w(Q_r)=w(Q_m)$。",
+        "若 $m=2r+1$，则 $Q_r$ 同时出现在 $B$ 与 $A+B$ 中，而其余项的下标均大于 $r$。归纳假设给出 $w(B),w(A+B)\\ge w(Q_r)$。因此 $w(S)\\ge2w(Q_r)=w(Q_m)$，归纳完成。"
+      ]
+    }]
+  },
+  "imo-1985-q4": {
+    "summary": "A set $M$ contains 1985 distinct positive integers, none having a prime divisor greater than $26$. Prove that four distinct elements of $M$ have a product equal to the fourth power of an integer.",
+    "summaryZh": "集合 $M$ 含有 1985 个互不相同的正整数，其中没有任何数含有大于 $26$ 的素因子。证明：$M$ 中存在四个互不相同的元素，其乘积是某个整数的四次方。",
+    "answer": "Such four elements always exist.",
+    "answerZh": "这样的四个元素必定存在。",
+    "sourceUrl": "https://www.imo-official.org/problems/1985/eng.pdf#page=1",
+    "methods": [{
+      "title": "Apply the pigeonhole principle twice to parity vectors",
+      "titleZh": "对指数奇偶向量两次使用抽屉原理",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the contemporary IMO 1985 report",
+      "topics": [{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Prime factorisation","zh":"素因数分解"},{"en":"Parity vectors","zh":"指数奇偶向量"}],
+      "steps": [
+        "The only possible prime divisors are $2,3,5,7,11,13,17,19,23$. For $a=\\prod_{j=1}^9p_j^{e_j}$, associate the parity vector $v(a)=(e_1,\\ldots,e_9)\\pmod2$. There are only $2^9=512$ such vectors, and $v(a)=v(b)$ exactly when $ab$ is a square.",
+        "Repeatedly remove two remaining elements with the same parity vector. When this is no longer possible, at most $512$ elements remain. If $r$ disjoint pairs were removed, then $1985-2r\\le512$, so $r\\ge737>512$.",
+        "Write the disjoint pairs as $(a_i,b_i)$ and $a_ib_i=c_i^2$. Every $c_i$ also has no prime divisor greater than $26$.",
+        "There are more than $512$ numbers $c_i$, so two of them, say $c_i,c_j$, have the same parity vector. Hence $c_ic_j=d^2$ for some integer $d$.",
+        "The pairs are disjoint, so $a_i,b_i,a_j,b_j$ are four distinct members of $M$, and $a_ib_ia_jb_j=c_i^2c_j^2=(c_ic_j)^2=d^4$."
+      ],
+      "stepsZh": [
+        "可能出现的素因子只有 $2,3,5,7,11,13,17,19,23$。对 $a=\\prod_{j=1}^9p_j^{e_j}$，配上奇偶向量 $v(a)=(e_1,\\ldots,e_9)\\pmod2$。这样的向量只有 $2^9=512$ 个，并且 $v(a)=v(b)$ 当且仅当 $ab$ 是完全平方数。",
+        "反复从剩余元素中取出一对奇偶向量相同的数。无法再取时，至多剩下 $512$ 个元素。若共取出 $r$ 对，则 $1985-2r\\le512$，故 $r\\ge737>512$。",
+        "把这些互不相交的数对记为 $(a_i,b_i)$，并写成 $a_ib_i=c_i^2$。每个 $c_i$ 也不含大于 $26$ 的素因子。",
+        "由于 $c_i$ 超过 $512$ 个，其中必有两个 $c_i,c_j$ 的奇偶向量相同。因此存在整数 $d$ 使 $c_ic_j=d^2$。",
+        "各数对互不相交，所以 $a_i,b_i,a_j,b_j$ 是 $M$ 中四个互不相同的元素，并且 $a_ib_ia_jb_j=c_i^2c_j^2=(c_ic_j)^2=d^4$。"
+      ]
+    }]
+  },
+  "imo-1985-q5": {
+    "summary": "A circle with center $O$ passes through $A,C$ of triangle $ABC$ and meets the segments $AB,BC$ again at distinct points $K,N$, respectively. The circumcircles of $ABC$ and $KBN$ meet at the distinct points $B,M$. Prove that $\\angle OMB=90^\\circ$. (The official English scan misprints the undefined point $E$ in place of $K$; the contemporary IMO report confirms $KBN$.)",
+    "summaryZh": "一个以 $O$ 为圆心的圆经过三角形 $ABC$ 的顶点 $A,C$，并分别与线段 $AB,BC$ 再交于不同的点 $K,N$。三角形 $ABC$ 与 $KBN$ 的外接圆交于两个不同的点 $B,M$。证明 $\\angle OMB=90^\\circ$。（官方英文扫描件把 $KBN$ 中的 $K$ 误印为未定义的 $E$；当年 IMO 报告确认正确文本为 $KBN$。）",
+    "answer": "$\\angle OMB=90^\\circ$.",
+    "answerZh": "$\\angle OMB=90^\\circ$。",
+    "sourceUrl": "https://www.imo-official.org/problems/1985/eng.pdf#page=1",
+    "methods": [{
+      "title": "Add the two circumcenter vectors",
+      "titleZh": "相加两个外心向量",
+      "credit": "Original bilingual exposition by DR.WANG, with the KBN correction checked against the contemporary IMO 1985 report",
+      "topics": [{"en":"Circumcenters","zh":"外心"},{"en":"Vectors and dot products","zh":"向量与点积"},{"en":"Power of a point","zh":"点幂"},{"en":"Similarity","zh":"相似三角形"}],
+      "steps": [
+        "Take $B$ as the vector origin. Let $\\mathbf u,\\mathbf v$ be unit vectors along $BA,BC$, and write $A=a\\mathbf u$, $K=k\\mathbf u$, $C=c\\mathbf v$, $N=n\\mathbf v$, where $0<k<a$ and $0<n<c$.",
+        "Let $U,V$ be the circumcenters of $ABC,KBN$. Equality of the relevant radii gives $2U\\cdot\\mathbf u=a$, $2V\\cdot\\mathbf u=k$, and, because $O$ is equidistant from $A,K$, $2O\\cdot\\mathbf u=a+k$. Similarly, $2U\\cdot\\mathbf v=c$, $2V\\cdot\\mathbf v=n$, $2O\\cdot\\mathbf v=c+n$.",
+        "Thus $O-U-V$ is perpendicular to both independent vectors $\\mathbf u,\\mathbf v$, so $O=U+V$.",
+        "Since $B=0$ and $M$ lie on both circumcircles, $|M-U|^2=|U|^2$ and $|M-V|^2=|V|^2$. Expanding and adding gives $|M|^2=(U+V)\\cdot M=O\\cdot M$. Hence $(O-M)\\cdot(B-M)=0$.",
+        "To exclude $O=M$, use power of $B$ in the original circle: $ak=cn$. Hence triangles $BAC$ and $BNK$ are similar by SAS and have unequal scale because $a>k$ and $c>n$; their circumradii $|U|,|V|$ are unequal. But $O=M$ together with $O=U+V$ would give $|U|=|M-U|=|V|$, a contradiction. Therefore the dot product really proves $\\angle OMB=90^\\circ$."
+      ],
+      "stepsZh": [
+        "以 $B$ 为向量原点。设 $\\mathbf u,\\mathbf v$ 分别是沿 $BA,BC$ 的单位向量，并写成 $A=a\\mathbf u$、$K=k\\mathbf u$、$C=c\\mathbf v$、$N=n\\mathbf v$，其中 $0<k<a$、$0<n<c$。",
+        "设 $U,V$ 分别为三角形 $ABC,KBN$ 的外心。由相应半径相等，得到 $2U\\cdot\\mathbf u=a$、$2V\\cdot\\mathbf u=k$；又因 $O$ 到 $A,K$ 等距，$2O\\cdot\\mathbf u=a+k$。同理，$2U\\cdot\\mathbf v=c$、$2V\\cdot\\mathbf v=n$、$2O\\cdot\\mathbf v=c+n$。",
+        "因此 $O-U-V$ 同时垂直于线性无关的 $\\mathbf u,\\mathbf v$，只能有 $O=U+V$。",
+        "由于 $B=0$ 与 $M$ 都在两个外接圆上，$|M-U|^2=|U|^2$、$|M-V|^2=|V|^2$。展开并相加得 $|M|^2=(U+V)\\cdot M=O\\cdot M$，故 $(O-M)\\cdot(B-M)=0$。",
+        "还需排除 $O=M$。由 $B$ 对原圆的点幂，有 $ak=cn$。所以三角形 $BAC$ 与 $BNK$ 由边角边相似；又因 $a>k,c>n$，其相似比不为 $1$，故外接圆半径 $|U|,|V|$ 不相等。但若 $O=M$，结合 $O=U+V$ 就会得到 $|U|=|M-U|=|V|$，矛盾。因此上述点积确实说明 $\\angle OMB=90^\\circ$。"
+      ]
+    }]
+  },
+  "imo-1985-q6": {
+    "summary": "For a real initial value $x_1$, define $x_{n+1}=x_n(x_n+1/n)$ for $n\\ge1$. Prove that exactly one value of $x_1$ makes $0<x_n<x_{n+1}<1$ for every $n$.",
+    "summaryZh": "给定实数初值 $x_1$，对 $n\\ge1$ 定义 $x_{n+1}=x_n(x_n+1/n)$。证明恰好存在一个 $x_1$，使每个 $n$ 都满足 $0<x_n<x_{n+1}<1$。",
+    "answer": "There is exactly one such initial value; it is the common limit selected by the nested backward intervals (numerically $x_1\\approx0.4465349173$).",
+    "answerZh": "这样的初值恰好有一个；它是反向嵌套区间确定的公共极限（数值上 $x_1\\approx0.4465349173$）。",
+    "sourceUrl": "https://www.imo-official.org/problems/1985/eng.pdf#page=1",
+    "methods": [{
+      "title": "Construct the unique initial value by backward limits",
+      "titleZh": "用反向极限构造唯一初值",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the contemporary IMO 1985 report",
+      "topics": [{"en":"Recursive sequences","zh":"递推数列"},{"en":"Monotone functions","zh":"单调函数"},{"en":"Nested intervals","zh":"区间套"},{"en":"Existence and uniqueness","zh":"存在唯一性"}],
+      "steps": [
+        "Put $\\ell_n=1-1/n$ and $f_n(t)=t(t+1/n)$. For $t>0$, $f_n(t)>t$ exactly when $t>\\ell_n$. Thus the desired condition is equivalent to $\\ell_n<x_n<1$ for every $n$.",
+        "Each $f_n$ is continuous and strictly increasing on $[0,\\infty)$. Also $f_n(\\ell_n)=\\ell_n<\\ell_{n+1}$ and $f_n(1)=1+1/n>1$. Hence every $y\\in[\\ell_{n+1},1]$ has a unique positive preimage in $(\\ell_n,1)$.",
+        "For each $N$, set $z_N^{(N)}=1$ and solve backwards $f_n(z_n^{(N)})=z_{n+1}^{(N)}$ for $n=N-1,\\ldots,1$. Then $\\ell_n<z_n^{(N)}<1$. If $a_N=z_1^{(N)}$, backward monotonicity shows $a_{N+1}<a_N$, so $a_N$ tends to some $a\\ge0$.",
+        "Start the original recurrence at $x_1=a$. For fixed $n$, $x_n$ is a continuous polynomial in $x_1$, so $x_n=\\lim_{N\\to\\infty}z_n^{(N)}$ and $\\ell_n\\le x_n\\le1$. Equality cannot occur: $x_n=\\ell_n$ would give $x_{n+1}=\\ell_n<\\ell_{n+1}$, while $x_n=1$ would give $x_{n+1}>1$. Hence all inequalities are strict, proving existence.",
+        "For uniqueness, suppose two admissible sequences satisfy $u_1<v_1$. Monotonicity gives $u_n<v_n$. With $d_n=v_n-u_n$, we have $d_{n+1}=(u_n+v_n+1/n)d_n>d_n$, since $u_n>1-1/n$. Thus $d_n\\ge d_1>0$.",
+        "On the other hand, both terms lie in $(1-1/n,1)$, so $0<d_n<1/n$, contradicting $d_n\\ge d_1$ for large $n$. Therefore the admissible initial value is unique."
+      ],
+      "stepsZh": [
+        "令 $\\ell_n=1-1/n$、$f_n(t)=t(t+1/n)$。当 $t>0$ 时，$f_n(t)>t$ 当且仅当 $t>\\ell_n$。因此所求条件等价于对每个 $n$ 都有 $\\ell_n<x_n<1$。",
+        "每个 $f_n$ 在 $[0,\\infty)$ 上连续且严格递增，并且 $f_n(\\ell_n)=\\ell_n<\\ell_{n+1}$、$f_n(1)=1+1/n>1$。所以每个 $y\\in[\\ell_{n+1},1]$ 在 $(\\ell_n,1)$ 中恰有一个正原像。",
+        "对每个 $N$，令 $z_N^{(N)}=1$，再从 $n=N-1$ 到 $1$ 反向求解 $f_n(z_n^{(N)})=z_{n+1}^{(N)}$。于是 $\\ell_n<z_n^{(N)}<1$。记 $a_N=z_1^{(N)}$，由反向单调性有 $a_{N+1}<a_N$，故 $a_N$ 收敛到某个 $a\\ge0$。",
+        "以 $x_1=a$ 启动原递推。对固定的 $n$，$x_n$ 是 $x_1$ 的连续多项式，因此 $x_n=\\lim_{N\\to\\infty}z_n^{(N)}$，从而 $\\ell_n\\le x_n\\le1$。两端均不能取等：若 $x_n=\\ell_n$，则 $x_{n+1}=\\ell_n<\\ell_{n+1}$；若 $x_n=1$，则 $x_{n+1}>1$。所以不等式均严格成立，存在性得证。",
+        "为证唯一性，假设有两个合格数列且 $u_1<v_1$。由单调性，$u_n<v_n$。令 $d_n=v_n-u_n$，则 $d_{n+1}=(u_n+v_n+1/n)d_n>d_n$，因为 $u_n>1-1/n$。所以 $d_n\\ge d_1>0$。",
+        "另一方面，两项都位于 $(1-1/n,1)$ 中，故 $0<d_n<1/n$。当 $n$ 足够大时，这与 $d_n\\ge d_1$ 矛盾。因此满足条件的初值唯一。"
+      ]
+    }]
+  }
+}
