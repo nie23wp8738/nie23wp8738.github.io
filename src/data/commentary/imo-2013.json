@@ -1,0 +1,217 @@
+{
+  "imo-2013-q1": {
+    "summary": "Given positive integers $k$ and $n$, prove that one can choose positive integers $m_1,\\ldots,m_k$ (repetitions allowed) such that $$1+\\frac{2^k-1}{n}=\\prod_{i=1}^k\\left(1+\\frac1{m_i}\\right).$$",
+    "summaryZh": "给定正整数 $k,n$，证明可以选取正整数 $m_1,\\ldots,m_k$（允许重复），使得 $$1+\\frac{2^k-1}{n}=\\prod_{i=1}^k\\left(1+\\frac1{m_i}\\right).$$",
+    "answer": "Such positive integers always exist; an induction on $k$, splitting according to the parity of $n$, constructs them.",
+    "answerZh": "这样的正整数总是存在；按 $k$ 归纳，并根据 $n$ 的奇偶性递归构造即可。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2013/2013_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Halve the denominator and induct",
+        "titleZh": "对分母折半并归纳",
+        "topics": [
+          { "en": "Mathematical induction", "zh": "数学归纳法" },
+          { "en": "Parity", "zh": "奇偶性" },
+          { "en": "Product decompositions", "zh": "乘积分解" }
+        ],
+        "steps": [
+          "We induct on $k$. For $k=1$, take $m_1=n$, since $1+(2^1-1)/n=1+1/n$.",
+          "Assume the assertion is known with $k-1$ factors. If $n=2t-1$ is odd, then $$1+\\frac{2^k-1}{2t-1}=\\left(1+\\frac{2^{k-1}-1}{t}\\right)\\left(1+\\frac1{2t-1}\\right).$$ The induction hypothesis applied to $(k-1,t)$ supplies the first $k-1$ factors, and we set $m_k=2t-1$.",
+          "If $n=2t$ is even, use $$1+\\frac{2^k-1}{2t}=\\left(1+\\frac{2^{k-1}-1}{t}\\right)\\left(1+\\frac1{2t+2^k-2}\\right).$$ Indeed, the two numerators and denominators telescope to $(2t+2^k-1)/(2t)$.",
+          "Again the induction hypothesis applied to $(k-1,t)$ gives the first $k-1$ positive integers, while $m_k=2t+2^k-2>0$. Thus both parity cases produce exactly $k$ required factors, completing the induction."
+        ],
+        "stepsZh": [
+          "对 $k$ 作归纳。$k=1$ 时取 $m_1=n$，因为 $1+(2^1-1)/n=1+1/n$。",
+          "假设 $k-1$ 个因子的结论成立。若 $n=2t-1$ 为奇数，则 $$1+\\frac{2^k-1}{2t-1}=\\left(1+\\frac{2^{k-1}-1}{t}\\right)\\left(1+\\frac1{2t-1}\\right).$$ 对 $(k-1,t)$ 使用归纳假设可得到前 $k-1$ 个因子，再令 $m_k=2t-1$。",
+          "若 $n=2t$ 为偶数，则使用 $$1+\\frac{2^k-1}{2t}=\\left(1+\\frac{2^{k-1}-1}{t}\\right)\\left(1+\\frac1{2t+2^k-2}\\right).$$ 直接约分可见右端等于 $(2t+2^k-1)/(2t)$。",
+          "再次对 $(k-1,t)$ 使用归纳假设得到前 $k-1$ 个正整数，并取 $m_k=2t+2^k-2>0$。两种奇偶情形均完成构造，归纳得证。"
+        ],
+        "credit": "Problem verified against the official IMO 2013 paper; the inductive construction follows the official shortlist solution and is rewritten for this site."
+      }
+    ]
+  },
+  "imo-2013-q2": {
+    "summary": "A Colombian configuration consists of $2013$ red and $2014$ blue points in the plane, with no three collinear. Lines may be drawn through none of these points; they are called good if every resulting region contains points of at most one colour. Determine the least $k$ such that every Colombian configuration admits a good arrangement of $k$ lines.",
+    "summaryZh": "平面内有 $2013$ 个红点和 $2014$ 个蓝点，且任意三点不共线，称为一个 Colombian 构型。所画直线不得经过这些点；若直线划分出的每个区域至多含一种颜色的点，则称该直线组为良好直线组。求最小的 $k$，使任意这种构型都存在由 $k$ 条直线组成的良好直线组。",
+    "answer": "$$k=2013.$$",
+    "answerZh": "$$k=2013$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2013/2013_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "A convex-polygon lower bound and thin-strip construction",
+        "titleZh": "凸多边形下界与窄条带构造",
+        "topics": [
+          { "en": "Separating lines", "zh": "直线分割" },
+          { "en": "Convexity", "zh": "凸性" },
+          { "en": "Extremal constructions", "zh": "极值构造" }
+        ],
+        "steps": [
+          "For the lower bound, place $4026$ points at the vertices of a convex $4026$-gon and colour them alternately red and blue; add the last blue point in general position. Each of the $4026$ polygon sides joins opposite colours, so every such segment must be crossed by a separating line.",
+          "A line meets the boundary of a convex polygon in at most two points, hence crosses at most two of those sides. Therefore $2k\\ge4026$, so every universal bound satisfies $k\\ge2013$.",
+          "For the upper bound, inspect the convex hull. If it has a red vertex, a line sufficiently close to its two incident hull edges cuts this one red point off from all other points. Pair the remaining $2012$ red points.",
+          "For each red pair $A,B$, draw two lines parallel to $AB$, one on each side and sufficiently close to $AB$. Because no third marked point lies on $AB$, the strip between these lines contains exactly $A$ and $B$. Thus every region containing a red point contains no blue point. The construction uses $1+2\\cdot1006=2013$ lines.",
+          "If the convex hull has no red point, all its vertices are blue. Two consecutive hull vertices can be cut off together by one line. Pair the remaining $2012$ blue points and use the same two-line strip for each pair. Again $2013$ lines suffice, and every mixed-colour region is eliminated.",
+          "The lower and upper bounds agree, so the least possible value is $2013$."
+        ],
+        "stepsZh": [
+          "先证下界。把 $4026$ 个点放在一个凸 $4026$ 边形的顶点上，并按红、蓝交替染色；最后再在一般位置加入一个蓝点。多边形的每条边都连接异色点，因此每条这样的线段都必须被某条分割直线穿过。",
+          "一条直线与凸多边形边界至多有两个交点，所以至多穿过其中两条边。因此 $2k\\ge4026$，从而任何通用方案都必须满足 $k\\ge2013$。",
+          "再证上界。考察所有点的凸包。若凸包上有红点，可画一条紧贴该顶点两条邻边的直线，把这个红点单独切出。把剩余 $2012$ 个红点任意配成 $1006$ 对。",
+          "对每一对红点 $A,B$，在直线 $AB$ 两侧各画一条与之平行且充分接近的直线。由于任意三点不共线，两线之间的窄条带恰好只含 $A,B$。所以任何含红点的区域都不含蓝点。总直线数为 $1+2\\cdot1006=2013$。",
+          "若凸包上没有红点，则所有凸包顶点均为蓝点。用一条直线把两个相邻的蓝色凸包顶点一同切出，再把其余 $2012$ 个蓝点配对，并对每对作同样的窄条带。仍只需 $2013$ 条直线，且不会留下混色区域。",
+          "上下界相同，所以最小值为 $2013$。"
+        ],
+        "credit": "Problem verified against the official IMO 2013 paper; the extremal configuration and separation construction follow the published solution, with details rewritten and expanded for this site."
+      }
+    ]
+  },
+  "imo-2013-q3": {
+    "summary": "For triangle $ABC$, let the $A$-excircle touch the segment $BC$ at $A_1$; define $B_1\\in CA$ and $C_1\\in AB$ cyclically from the $B$- and $C$-excircles. (The $A$-excircle is tangent to segment $BC$ and to the rays $AB,AC$ beyond $B,C$.) If the circumcentre of $\\triangle A_1B_1C_1$ lies on the circumcircle of $\\triangle ABC$, prove that $ABC$ is right-angled.",
+    "summaryZh": "在三角形 $ABC$ 中，$A$ 旁切圆与线段 $BC$ 切于 $A_1$；循环定义 $B$、$C$ 旁切圆在 $CA,AB$ 上的切点 $B_1,C_1$。（$A$ 旁切圆与线段 $BC$ 以及射线 $AB,AC$ 越过 $B,C$ 的部分相切。）若 $\\triangle A_1B_1C_1$ 的外心位于 $\\triangle ABC$ 的外接圆上，证明 $ABC$ 为直角三角形。",
+    "answer": "Triangle $ABC$ must be right-angled.",
+    "answerZh": "$\\triangle ABC$ 必为直角三角形。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2013/2013_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Arc midpoints locate the small triangle's circumcentre",
+        "titleZh": "用弧中点确定小三角形的外心",
+        "topics": [
+          { "en": "Excircles", "zh": "旁切圆" },
+          { "en": "Arc midpoints", "zh": "弧中点" },
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" },
+          { "en": "Perpendicular bisectors", "zh": "垂直平分线" }
+        ],
+        "steps": [
+          "Let $\\Omega$ be the circumcircle of $ABC$, let $Q$ be the circumcentre of $A_1B_1C_1$, and let $A_0$ be the midpoint of the arc $CB$ of $\\Omega$ containing $A$. Define $B_0,C_0$ cyclically.",
+          "We use the following lemma: $$A_0B_1=A_0C_1,$$ the four points $A,A_0,B_1,C_1$ are cyclic, and $A,A_0$ lie on the same side of $B_1C_1$; cyclic analogues also hold. To prove it, note that $A_0B=A_0C$ and the excircle tangent lengths give $BC_1=CB_1$. Also $$\\angle C_1BA_0=\\angle ABA_0=\\angle ACA_0=\\angle B_1CA_0.$$ Hence $\\triangle A_0BC_1\\cong\\triangle A_0CB_1$, giving both the distance equality and the equal exterior angles needed for cyclicity; the side statement follows from this configuration.",
+          "The three contact points $A_1,B_1,C_1$ lie on an arc shorter than a semicircle of their circumcircle, so their triangle is obtuse. Relabel cyclically so that $\\angle A_1B_1C_1>90^\\circ$. Then $Q$ and $B_1$ are on opposite sides of $A_1C_1$. The points $B$ and $B_1$ are also on opposite sides, so $Q$ and $B$ are on the same side of $A_1C_1$.",
+          "The perpendicular bisector of $A_1C_1$ meets $\\Omega$ in two points on opposite sides of $A_1C_1$. By the lemma, $B_0$ is one intersection, while $Q$ is another candidate because $QA_1=QC_1$. Since $B_0$ and $Q$ are on the same side, they coincide: $Q=B_0$.",
+          "Again by the lemma, $QA_0$ and $QC_0$ are respectively the perpendicular bisectors of $B_1C_1$ and $A_1B_1$. Consequently $$\\angle C_1QA_1=2\\angle A_0QC_0=180^\\circ-\\angle ABC,$$ where the final equality follows because $A_0,C_0$ are the corresponding arc midpoints of $\\Omega$.",
+          "The cyclic versions of the lemma also give $B,Q,A_1,C_1$ concyclic. Therefore $$\\angle C_1QA_1=\\angle C_1BA_1=\\angle ABC.$$",
+          "Comparing the last two expressions yields $\\angle ABC=180^\\circ-\\angle ABC$, hence $\\angle ABC=90^\\circ$. Thus $ABC$ is right-angled."
+        ],
+        "stepsZh": [
+          "设 $\\Omega$ 为 $ABC$ 的外接圆，$Q$ 为 $A_1B_1C_1$ 的外心；令 $A_0$ 为 $\\Omega$ 上包含 $A$ 的弧 $CB$ 的中点，并循环定义 $B_0,C_0$。",
+          "先证引理：$$A_0B_1=A_0C_1,$$ 且 $A,A_0,B_1,C_1$ 共圆，$A,A_0$ 位于 $B_1C_1$ 同侧；其循环结论也成立。事实上 $A_0B=A_0C$，旁切圆的等切线性质给出 $BC_1=CB_1$，并且 $$\\angle C_1BA_0=\\angle ABA_0=\\angle ACA_0=\\angle B_1CA_0.$$ 因而 $\\triangle A_0BC_1\\cong\\triangle A_0CB_1$，距离相等与共圆所需的外角相等随即得到，同侧关系也由该构型可见。",
+          "三个切点 $A_1,B_1,C_1$ 位于其外接圆上一段短于半圆的弧内，所以该三角形为钝角三角形。循环重命名后可设 $\\angle A_1B_1C_1>90^\\circ$。于是 $Q$ 与 $B_1$ 位于 $A_1C_1$ 两侧；$B$ 与 $B_1$ 也位于两侧，所以 $Q$ 与 $B$ 位于同侧。",
+          "$A_1C_1$ 的垂直平分线与 $\\Omega$ 交于分居 $A_1C_1$ 两侧的两点。由引理，$B_0$ 是其中一点；又因 $QA_1=QC_1$，$Q$ 也是交点。由于 $B_0,Q$ 位于同侧，故 $Q=B_0$。",
+          "再次应用引理，$QA_0$ 与 $QC_0$ 分别是 $B_1C_1$、$A_1B_1$ 的垂直平分线。因此 $$\\angle C_1QA_1=2\\angle A_0QC_0=180^\\circ-\\angle ABC,$$ 最后一步利用了 $A_0,C_0$ 是 $\\Omega$ 上相应两段弧的中点。",
+          "引理的循环版本还表明 $B,Q,A_1,C_1$ 共圆。因此 $$\\angle C_1QA_1=\\angle C_1BA_1=\\angle ABC$$。",
+          "比较上述两式，得到 $\\angle ABC=180^\\circ-\\angle ABC$，所以 $\\angle ABC=90^\\circ$。故 $ABC$ 是直角三角形。"
+        ],
+        "credit": "Problem verified against the official IMO 2013 paper; this arc-midpoint proof follows Official Shortlist G6, Solution 1, and is rewritten as a self-contained site solution."
+      }
+    ]
+  },
+  "imo-2013-q4": {
+    "summary": "Let $ABC$ be acute with orthocentre $H$, and choose $W$ strictly inside $BC$. Let $M$ and $N$ be the feet of the altitudes from $B$ to $AC$ and from $C$ to $AB$. On the circumcircle $\\omega_1$ of $BWN$, choose $X$ so that $WX$ is a diameter; on the circumcircle $\\omega_2$ of $CWM$, choose $Y$ so that $WY$ is a diameter. Prove that $X,Y,H$ are collinear.",
+    "summaryZh": "设锐角三角形 $ABC$ 的垂心为 $H$，点 $W$ 严格位于边 $BC$ 内部。$M,N$ 分别是从 $B$ 向 $AC$、从 $C$ 向 $AB$ 所作高的垂足。在 $BWN$ 的外接圆 $\\omega_1$ 上取点 $X$，使 $WX$ 为直径；在 $CWM$ 的外接圆 $\\omega_2$ 上取点 $Y$，使 $WY$ 为直径。证明 $X,Y,H$ 共线。",
+    "answer": "The three points $X,Y,H$ are collinear.",
+    "answerZh": "$X,Y,H$ 三点共线。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2013/2013_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Use the Miquel point and radical axes",
+        "titleZh": "利用 Miquel 点与根轴",
+        "topics": [
+          { "en": "Miquel point", "zh": "Miquel 点" },
+          { "en": "Radical axis", "zh": "根轴" },
+          { "en": "Diameter angles", "zh": "直径所对圆周角" }
+        ],
+        "steps": [
+          "Let $P\\ne W$ be the second common point of $\\omega_1$ and $\\omega_2$. Since $N,M,W$ lie respectively on the sides $AB,AC,BC$ (with the usual extensions), Miquel's theorem for triangle $ABC$ shows that $P$ also lies on the circumcircle of $AMN$.",
+          "Because $BM\\perp AC$ and $CN\\perp AB$, the points $A,M,H,N$ lie on the circle with diameter $AH$. Hence $P$ lies on this circle and $$\\angle APH=90^\\circ.\\tag{1}$$",
+          "The points $B,N,C,M$ lie on the circle with diameter $BC$. Its radical axis with $\\omega_1$ is $BN=AB$, and its radical axis with $\\omega_2$ is $CM=AC$. The three radical axes concur, so the radical axis $PW$ of $\\omega_1,\\omega_2$ passes through $A$. Thus $A,P,W$ are collinear.",
+          "Since $WX$ is a diameter of $\\omega_1$, $\\angle XPW=90^\\circ$. Together with (1) and $A,P,W$ collinear, this gives $P,H,X$ collinear.",
+          "The same argument using the diameter $WY$ of $\\omega_2$ gives $P,H,Y$ collinear. Therefore $X,Y,H$ all lie on the line $PH$."
+        ],
+        "stepsZh": [
+          "令 $P\\ne W$ 为 $\\omega_1,\\omega_2$ 的另一个交点。由于 $N,M,W$ 分别位于三角形 $ABC$ 的边 $AB,AC,BC$（必要时取延长线）上，对三角形 $ABC$ 使用 Miquel 定理，可知 $P$ 还位于 $AMN$ 的外接圆上。",
+          "由 $BM\\perp AC$、$CN\\perp AB$，四点 $A,M,H,N$ 位于以 $AH$ 为直径的圆上。因此 $P$ 在此圆上，并有 $$\\angle APH=90^\\circ.\\tag{1}$$",
+          "$B,N,C,M$ 位于以 $BC$ 为直径的圆上。该圆与 $\\omega_1$ 的根轴为 $BN=AB$，与 $\\omega_2$ 的根轴为 $CM=AC$。三条根轴共点，所以 $\\omega_1,\\omega_2$ 的根轴 $PW$ 经过 $A$，即 $A,P,W$ 共线。",
+          "因为 $WX$ 是 $\\omega_1$ 的直径，$\\angle XPW=90^\\circ$。结合式 (1) 与 $A,P,W$ 共线，得到 $P,H,X$ 共线。",
+          "对 $\\omega_2$ 的直径 $WY$ 作同样论证，得到 $P,H,Y$ 共线。因此 $X,Y,H$ 均位于直线 $PH$ 上。"
+        ],
+        "credit": "Problem verified against the official IMO 2013 paper; the classical Miquel-point proof is independently expanded from the published solution notes for this site."
+      }
+    ]
+  },
+  "imo-2013-q5": {
+    "summary": "Let $\\mathbb Q_{>0}$ be the positive rationals. Suppose $f:\\mathbb Q_{>0}\\to\\mathbb R$ satisfies, for all positive rational $x,y$, $$f(x)f(y)\\ge f(xy),\\qquad f(x+y)\\ge f(x)+f(y),$$ and suppose $f(a)=a$ for some rational $a>1$. Prove that $f(x)=x$ for every $x\\in\\mathbb Q_{>0}$.",
+    "summaryZh": "设 $\\mathbb Q_{>0}$ 为正有理数集，函数 $f:\\mathbb Q_{>0}\\to\\mathbb R$ 对任意正有理数 $x,y$ 满足 $$f(x)f(y)\\ge f(xy),\\qquad f(x+y)\\ge f(x)+f(y),$$ 并且存在有理数 $a>1$ 使 $f(a)=a$。证明对所有 $x\\in\\mathbb Q_{>0}$ 都有 $f(x)=x$。",
+    "answer": "The only possible function is $$f(x)=x\\quad(x\\in\\mathbb Q_{>0}).$$",
+    "answerZh": "唯一可能的函数为 $$f(x)=x\\quad(x\\in\\mathbb Q_{>0})$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2013/2013_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Build a lower bound, then use large fixed points",
+        "titleZh": "先建立下界，再利用任意大的不动点",
+        "topics": [
+          { "en": "Functional equations", "zh": "函数方程" },
+          { "en": "Superadditivity", "zh": "超可加性" },
+          { "en": "Submultiplicative inequalities", "zh": "次乘性不等式" },
+          { "en": "Monotonicity", "zh": "单调性" }
+        ],
+        "steps": [
+          "From $f(a)f(1)\\ge f(a)$ and $f(a)=a>0$, we get $f(1)\\ge1$. Repeated superadditivity gives $f(nx)\\ge n f(x)$, hence $$f(n)\\ge n\\qquad(n\\in\\mathbb Z_{>0}).\\tag{1}$$",
+          "For positive integers $p,q$, $$f(q)f(p/q)\\ge f(p)>0.$$ Since $f(q)>0$ by (1), this proves $f(r)>0$ for every positive rational $r$. Superadditivity then makes $f$ strictly increasing.",
+          "Fix rational $x>1$. Repeated use of the first inequality and then (1) gives $$f(x)^N\\ge f(x^N)\\ge f(\\lfloor x^N\\rfloor)\\ge\\lfloor x^N\\rfloor>x^N-1.$$ Taking $N$th roots and letting $N\\to\\infty$ yields $$f(x)\\ge x.\\tag{2}$$",
+          "The powers of $a$ are fixed points. Indeed, the first inequality gives $f(a^m)\\le f(a)^m=a^m$, whereas (2) gives the reverse inequality; hence $$f(a^m)=a^m\\qquad(m\\ge1).\\tag{3}$$",
+          "For any rational $x>1$, choose $m$ so large that $a^m-x>1$. By superadditivity, (2), and (3), $$a^m=f(a^m)\\ge f(a^m-x)+f(x)\\ge(a^m-x)+x=a^m.$$ Thus equality holds throughout and $f(x)=x$ for every $x>1$.",
+          "Finally let $0<x\\le1$ and choose an integer $n$ with $nx>1$. We already know $f(n)=n$ and $f(nx)=nx$. Therefore $$n f(x)=f(n)f(x)\\ge f(nx)=nx,$$ while superadditivity gives $f(nx)\\ge n f(x)$. Both inequalities are equalities, so $f(x)=x$.",
+          "Thus $f$ is the identity on all positive rationals, as required."
+        ],
+        "stepsZh": [
+          "由 $f(a)f(1)\\ge f(a)$ 及 $f(a)=a>0$，得到 $f(1)\\ge1$。反复使用超可加性可得 $f(nx)\\ge n f(x)$，特别地 $$f(n)\\ge n\\qquad(n\\in\\mathbb Z_{>0}).\\tag{1}$$",
+          "对正整数 $p,q$，有 $$f(q)f(p/q)\\ge f(p)>0.$$ 由式 (1) 知 $f(q)>0$，所以每个正有理数 $r$ 都满足 $f(r)>0$。再由超可加性，$f$ 严格递增。",
+          "固定有理数 $x>1$。反复使用第一个不等式，再用式 (1)，得到 $$f(x)^N\\ge f(x^N)\\ge f(\\lfloor x^N\\rfloor)\\ge\\lfloor x^N\\rfloor>x^N-1.$$ 取 $N$ 次方根并令 $N\\to\\infty$，得到 $$f(x)\\ge x.\\tag{2}$$",
+          "$a$ 的所有正整数次幂都是不动点。事实上，第一个不等式给出 $f(a^m)\\le f(a)^m=a^m$，而式 (2) 给出反向不等式，所以 $$f(a^m)=a^m\\qquad(m\\ge1).\\tag{3}$$",
+          "任取有理数 $x>1$，选取充分大的 $m$ 使 $a^m-x>1$。由超可加性、式 (2) 与式 (3)，$$a^m=f(a^m)\\ge f(a^m-x)+f(x)\\ge(a^m-x)+x=a^m.$$ 因而处处取等，得到所有 $x>1$ 均满足 $f(x)=x$。",
+          "最后设 $0<x\\le1$，取正整数 $n$ 使 $nx>1$。此时已知 $f(n)=n$、$f(nx)=nx$，所以 $$n f(x)=f(n)f(x)\\ge f(nx)=nx,$$ 而超可加性又给出 $f(nx)\\ge n f(x)$。两边只能相等，故 $f(x)=x$。",
+          "因此 $f$ 在所有正有理数上都是恒等函数，命题得证。"
+        ],
+        "credit": "Problem verified against the official IMO 2013 paper; the positivity, growth, and fixed-point argument follows Official Shortlist A3 and is rewritten pedagogically for this site."
+      }
+    ]
+  },
+  "imo-2013-q6": {
+    "summary": "Let $n\\ge3$. Label $n+1$ equally spaced points of a circle bijectively by $0,1,\\ldots,n$, identifying labellings that differ only by rotation. A labelling is beautiful if whenever $a<b<c<d$ and $a+d=b+c$, the chord $ad$ does not intersect the chord $bc$. Let $M$ be the number of beautiful labellings, and let $N$ count ordered positive-integer pairs $(x,y)$ with $x+y\\le n$ and $\\gcd(x,y)=1$. Prove that $M=N+1$.",
+    "summaryZh": "设 $n\\ge3$，把 $0,1,\\ldots,n$ 一一标在圆周上 $n+1$ 个等距点处；仅相差旋转的标号视为相同。若对任意 $a<b<c<d$ 且 $a+d=b+c$，弦 $ad$ 与弦 $bc$ 不相交，则称该标号优美。记优美标号数为 $M$；记满足 $x,y$ 为正整数、$x+y\\le n$ 且 $\\gcd(x,y)=1$ 的有序对数为 $N$。证明 $M=N+1$。",
+    "answer": "$$M=N+1.$$",
+    "answerZh": "$$M=N+1$$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2013/2013_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Delete the largest label and count the two extension types",
+        "titleZh": "删除最大标号并计数两类扩张",
+        "topics": [
+          { "en": "Inductive counting", "zh": "归纳计数" },
+          { "en": "Euler totient function", "zh": "欧拉函数" },
+          { "en": "Circular arrangements", "zh": "圆排列" },
+          { "en": "Noncrossing chords", "zh": "不交弦" }
+        ],
+        "steps": [
+          "Call a chord whose endpoint labels add to $s$ an $s$-chord; degenerate chords are allowed. Say that a family of chords is aligned if, among every three, one chord separates the other two inside the disk. The key structural lemma is: in every beautiful labelling, all $s$-chords are aligned for each $s$.",
+          "Here is the induction behind the lemma. If three non-aligned $s$-chords avoid $n$, delete $n$; if they avoid $0$, delete $0$ and subtract $1$ from every remaining label. Either operation contradicts the smaller case. Hence $0,n$ must be endpoints, forcing one chord to be $0n$ and $s=n$. Let $u,v$ be the labels adjacent to $0,n$ on the side containing the other two chords and put $t=u+v$. If $t=n$, deletion of $0,n$ gives an immediate contradiction. If $t<n$, the noncrossing $t$-chords $0t$ and $uv$, followed by the $n$-chord $t(n-t)$, again leave three non-aligned $n$-chords after deletion. The case $t>n$ reduces to this one by replacing every label $r$ with $n-r$. Thus the lemma holds.",
+          "Let $M_n$ denote the number of beautiful labellings of $0,\\ldots,n$. Delete the label $n$ from such a labelling to obtain a beautiful labelling $T$ of $0,\\ldots,n-1$. Its $n$-chords are aligned and cover every point except $0$. Call $T$ Type I if $0$ lies between two of these chords, and Type II otherwise.",
+          "The aligned-chord lemma determines the reinsertion of $n$: a Type I labelling has exactly one valid extension, while a Type II labelling has exactly two, placing $n$ on either side of $0$. These candidates are beautiful: sums below $n$ inherit aligned chords from $T$, and sums above $n$ are their reflections across the common antisymmetry axis of the $n$-chords. Therefore, if $L_{n-1}$ counts Type II labellings of $0,\\ldots,n-1$, $$M_n=M_{n-1}+L_{n-1}.\\tag{1}$$",
+          "We now count Type II labellings. Number the $n$ circular positions modulo $n$, put label $0$ at position $0$, and let $f(i)$ be the label at position $i$. If $f(a)=n-1$, parallelism of the $n$- and $(n-1)$-chords gives $$f(i)+f(-i)=n,\\qquad f(i)+f(a-i)=n-1$$ whenever the endpoints are distinct. Hence $f(a-i)=f(-i)-1$, and induction starting from $f(0)=0$ yields $$f(-ak)=k\\qquad(k\\bmod n).\\tag{2}$$",
+          "Since $f$ is a permutation, (2) forces $\\gcd(a,n)=1$. Conversely, each residue $a$ coprime to $n$ defines a Type II labelling by (2). If $w+y=x+z$, the corresponding position sums satisfy $-a(w+y)=-a(x+z)$ modulo $n$, so the two equal-sum chords are parallel; the resulting labelling is beautiful. Thus $$L_{n-1}=\\varphi(n).\\tag{3}$$",
+          "From (1) and (3), with $M_2=2$, $$M_n=2+\\sum_{s=3}^n\\varphi(s)=1+\\sum_{s=2}^n\\varphi(s).\\tag{4}$$",
+          "For each fixed sum $s$, the ordered positive pairs $(x,y)$ with $x+y=s$ and $\\gcd(x,y)=1$ are in bijection with $1\\le x<s$ satisfying $\\gcd(x,s)=1$; there are $\\varphi(s)$ of them. Hence $$N=\\sum_{s=2}^n\\varphi(s).$$ Comparing with (4) gives $M=N+1$."
+        ],
+        "stepsZh": [
+          "把两个端点标号之和为 $s$ 的弦称为 $s$-弦，并允许退化弦。若任取三条弦，其中总有一条在圆盘内把另两条分隔开，就称这族弦对齐。关键结构引理是：在任意优美标号中，对每个 $s$，全部 $s$-弦都对齐。",
+          "引理可归纳证明。若三条不对齐的 $s$-弦均不以 $n$ 为端点，就删去 $n$；若均不以 $0$ 为端点，就删去 $0$ 并把其余标号都减 $1$。两种操作都会与较小规模的归纳结论矛盾。因此 $0,n$ 都必须出现，这迫使其中一条弦为 $0n$ 且 $s=n$。在其余两弦所在一侧，设紧邻 $0,n$ 的标号为 $u,v$，令 $t=u+v$。若 $t=n$，删去 $0,n$ 立即矛盾；若 $t<n$，利用互不相交的 $t$-弦 $0t,uv$，再考察 $n$-弦 $t(n-t)$，删点后仍得到三条不对齐的 $n$-弦。$t>n$ 可用变换 $r\\mapsto n-r$ 化为前一情形。故引理成立。",
+          "记 $M_n$ 为 $0,\\ldots,n$ 的优美标号数。从一个优美标号中删去 $n$，得到 $0,\\ldots,n-1$ 的优美标号 $T$。其中的 $n$-弦全部对齐，并覆盖除 $0$ 外的每个点。若 $0$ 位于两条这样的弦之间，称 $T$ 为 I 型；否则称为 II 型。",
+          "由对齐弦引理，重新插入 $n$ 的位置被完全限制：I 型恰有一种合法扩张，II 型恰有两种，分别把 $n$ 放在 $0$ 两侧。这些候选确实优美：小于 $n$ 的和继承 $T$ 中的对齐弦，大于 $n$ 的和则由 $n$-弦共同反对称轴下的反射得到。因此若 $L_{n-1}$ 为 II 型标号数，则 $$M_n=M_{n-1}+L_{n-1}.\\tag{1}$$",
+          "下面计算 II 型数。把 $n$ 个圆周位置按模 $n$ 编号，并把标号 $0$ 放在位置 $0$；设位置 $i$ 的标号为 $f(i)$。若 $f(a)=n-1$，由 $n$-弦和 $(n-1)$-弦的平行性，在端点不重合时有 $$f(i)+f(-i)=n,\\qquad f(i)+f(a-i)=n-1.$$ 因而 $f(a-i)=f(-i)-1$；从 $f(0)=0$ 出发归纳得到 $$f(-ak)=k\\qquad(k\\bmod n).\\tag{2}$$",
+          "由于 $f$ 是排列，式 (2) 迫使 $\\gcd(a,n)=1$。反过来，每个与 $n$ 互素的剩余类 $a$ 都可由式 (2) 定义一个 II 型标号。若 $w+y=x+z$，对应位置之和满足 $-a(w+y)=-a(x+z)\\pmod n$，所以两条等和弦平行；该标号确实优美。因此 $$L_{n-1}=\\varphi(n).\\tag{3}$$",
+          "由式 (1)、(3) 以及 $M_2=2$，$$M_n=2+\\sum_{s=3}^n\\varphi(s)=1+\\sum_{s=2}^n\\varphi(s).\\tag{4}$$",
+          "固定总和 $s$ 时，满足 $x+y=s$ 且 $\\gcd(x,y)=1$ 的正整数有序对，与满足 $1\\le x<s$ 且 $\\gcd(x,s)=1$ 的 $x$ 一一对应，共有 $\\varphi(s)$ 个。所以 $$N=\\sum_{s=2}^n\\varphi(s).$$ 与式 (4) 比较，得到 $M=N+1$。"
+        ],
+        "credit": "Problem verified against the official IMO 2013 paper; the aligned-chord recurrence and totient count follow the official shortlist solution, rewritten with text replacing the auxiliary diagrams."
+      }
+    ]
+  }
+}
