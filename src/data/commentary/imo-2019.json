@@ -1,0 +1,227 @@
+{
+  "imo-2019-q1": {
+    "summary": "Determine every function $f:\\mathbb Z\\to\\mathbb Z$ satisfying, for all integers $a,b$, $$f(2a)+2f(b)=f(f(a+b)).$$",
+    "summaryZh": "求所有函数 $f:\\mathbb Z\\to\\mathbb Z$，使对任意整数 $a,b$ 都有 $$f(2a)+2f(b)=f(f(a+b))$$。",
+    "answer": "Exactly $f(n)=0$ for all $n$, and $f(n)=2n+c$ for an arbitrary fixed $c\\in\\mathbb Z$.",
+    "answerZh": "恰有零函数 $f(n)=0$，以及 $f(n)=2n+c$（其中 $c$ 为任意固定整数）。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2019/2019_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reduce to the additive Cauchy equation",
+        "titleZh": "化为整数域上的柯西加法方程",
+        "topics": [
+          { "en": "Functional equations", "zh": "函数方程" },
+          { "en": "Additive functions on integers", "zh": "整数上的加性函数" },
+          { "en": "Parameter comparison", "zh": "参数比较" }
+        ],
+        "steps": [
+          "Put $c=f(0)$. Setting $a=0$ gives $$f(f(b))=c+2f(b).\\tag{1}$$",
+          "Now set $b=0$ in the original equation and use (1) with input $a$: $$f(2a)+2c=f(f(a))=c+2f(a),$$ so $$f(2a)=2f(a)-c.\\tag{2}$$",
+          "Use (1) on the right side of the original equation and (2) on its left side. After cancelling and dividing by $2$, $$f(a+b)=f(a)+f(b)-c.\\tag{3}$$ Therefore $g(n)=f(n)-c$ satisfies $g(a+b)=g(a)+g(b)$ on $\\mathbb Z$.",
+          "Let $m=g(1)$. Induction gives $g(n)=mn$ for $n\\ge0$, while $g(-n)=-g(n)$ gives the same formula for negative integers. Hence every possible solution has the form $$f(n)=mn+c$$ with $m,c\\in\\mathbb Z$.",
+          "Substitution yields, for every integer $a+b$, $$2m(a+b)+3c=m^2(a+b)+(m+1)c.$$ Comparing the coefficient of $a+b$ and the constant term gives $$m(m-2)=0,\\qquad (m-2)c=0.$$ Thus either $m=0,c=0$, or $m=2$ with arbitrary $c$.",
+          "Finally, $f\\equiv0$ plainly works. If $f(n)=2n+c$, then both sides equal $4(a+b)+3c$. Hence all and only the listed functions satisfy the equation."
+        ],
+        "stepsZh": [
+          "记 $c=f(0)$。令 $a=0$，得到 $$f(f(b))=c+2f(b).\\tag{1}$$",
+          "在原式中令 $b=0$，并对输入 $a$ 使用式 (1)：$$f(2a)+2c=f(f(a))=c+2f(a),$$ 因而 $$f(2a)=2f(a)-c.\\tag{2}$$",
+          "原方程右端使用式 (1)，左端使用式 (2)，约去公共项并除以 $2$，得到 $$f(a+b)=f(a)+f(b)-c.\\tag{3}$$ 所以令 $g(n)=f(n)-c$ 后，有 $g(a+b)=g(a)+g(b)$。",
+          "设 $m=g(1)$。对非负整数归纳可得 $g(n)=mn$；又由 $g(-n)=-g(n)$，该公式对负整数也成立。因此所有可能解必形如 $$f(n)=mn+c,$$ 其中 $m,c\\in\\mathbb Z$。",
+          "代回原方程，对任意整数 $a+b$ 有 $$2m(a+b)+3c=m^2(a+b)+(m+1)c$$。比较 $a+b$ 的系数与常数项，得到 $$m(m-2)=0,\\qquad (m-2)c=0$$。故要么 $m=0,c=0$，要么 $m=2$ 且 $c$ 任意。",
+          "最后直接检验：零函数显然成立；若 $f(n)=2n+c$，原方程两边都等于 $4(a+b)+3c$。所以所列函数恰为全部解。"
+        ]
+      }
+    ]
+  },
+  "imo-2019-q2": {
+    "summary": "In triangle $ABC$, choose $A_1\\in BC$ and $B_1\\in AC$. Points $P\\in AA_1$ and $Q\\in BB_1$ satisfy $PQ\\parallel AB$. On line $PB_1$, choose $P_1$ beyond $B_1$ from $P$ so that $\\angle PP_1C=\\angle BAC$. On line $QA_1$, choose $Q_1$ beyond $A_1$ from $Q$ so that $\\angle CQ_1Q=\\angle CBA$. Prove that $P,Q,P_1,Q_1$ are concyclic.",
+    "summaryZh": "在三角形 $ABC$ 中，取 $A_1\\in BC$、$B_1\\in AC$。点 $P\\in AA_1$、$Q\\in BB_1$ 满足 $PQ\\parallel AB$。在直线 $PB_1$ 上取点 $P_1$，使 $B_1$ 严格位于 $P,P_1$ 之间且 $\\angle PP_1C=\\angle BAC$；在直线 $QA_1$ 上取点 $Q_1$，使 $A_1$ 严格位于 $Q,Q_1$ 之间且 $\\angle CQ_1Q=\\angle CBA$。证明 $P,Q,P_1,Q_1$ 四点共圆。",
+    "answer": "$P,Q,P_1,Q_1$ lie on one circle.",
+    "answerZh": "$P,Q,P_1,Q_1$ 四点共圆。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2019/2019_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Two auxiliary intersections on the circumcircle",
+        "titleZh": "利用外接圆上的两个辅助交点",
+        "topics": [
+          { "en": "Directed angles", "zh": "有向角" },
+          { "en": "Cyclic quadrilaterals", "zh": "圆内接四边形" },
+          { "en": "Parallel lines", "zh": "平行线" }
+        ],
+        "steps": [
+          "All angles are directed modulo $180^\\circ$. Let the rays $AA_1$ and $BB_1$ meet the circumcircle of $ABC$ again at $A_2$ and $B_2$, respectively.",
+          "Because $PQ\\parallel AB$ and $P,A,A_2$ are collinear, $$\\angle QPA_2=\\angle BAA_2.$$ The cyclic quadrilateral $ABA_2B_2$ and the collinearity of $Q,B,B_2$ give $$\\angle BAA_2=\\angle BB_2A_2=\\angle QB_2A_2.$$ Hence $P,Q,A_2,B_2$ are concyclic; call their circle $\\Omega$.",
+          "We next place $Q_1$ on $\\Omega$. Since $A,A_1,A_2$ are collinear and $A_1,B,C$ are collinear, $$\\angle CA_2A_1=\\angle CA_2A=\\angle CBA=\\angle CQ_1Q=\\angle CQ_1A_1.$$ Thus $C,Q_1,A_2,A_1$ are concyclic.",
+          "Using this new circle, $$\\angle QQ_1A_2=\\angle A_1Q_1A_2=\\angle A_1CA_2=\\angle BCA_2=\\angle BAA_2=\\angle QPA_2.$$ Therefore $Q_1$ lies on $\\Omega$.",
+          "The same argument with $A$ and $B$ interchanged shows that $P_1$ also lies on $\\Omega$. Consequently $P,Q,P_1,Q_1$ are concyclic."
+        ],
+        "stepsZh": [
+          "以下角均按模 $180^\\circ$ 的有向角理解。设射线 $AA_1$、$BB_1$ 分别再次交三角形 $ABC$ 的外接圆于 $A_2,B_2$。",
+          "因为 $PQ\\parallel AB$ 且 $P,A,A_2$ 共线，$$\\angle QPA_2=\\angle BAA_2$$。又由 $A,B,A_2,B_2$ 共圆以及 $Q,B,B_2$ 共线，$$\\angle BAA_2=\\angle BB_2A_2=\\angle QB_2A_2$$。故 $P,Q,A_2,B_2$ 共圆，记此圆为 $\\Omega$。",
+          "下面证明 $Q_1\\in\\Omega$。由 $A,A_1,A_2$ 共线、$A_1,B,C$ 共线以及题设角相等，$$\\angle CA_2A_1=\\angle CA_2A=\\angle CBA=\\angle CQ_1Q=\\angle CQ_1A_1$$，所以 $C,Q_1,A_2,A_1$ 共圆。",
+          "在这个圆上进行角追踪：$$\\angle QQ_1A_2=\\angle A_1Q_1A_2=\\angle A_1CA_2=\\angle BCA_2=\\angle BAA_2=\\angle QPA_2$$。因此 $Q_1$ 位于 $\\Omega$ 上。",
+          "交换 $A,B$ 后完全同理可得 $P_1\\in\\Omega$。所以 $P,Q,P_1,Q_1$ 四点共圆。"
+        ]
+      }
+    ]
+  },
+  "imo-2019-q3": {
+    "summary": "Model a social network of $2019$ users as an undirected graph. Initially, $1010$ vertices have degree $1009$ and $1009$ vertices have degree $1010$. An allowed move chooses a vertex $A$ adjacent to two nonadjacent vertices $B,C$, deletes $AB,AC$, and adds $BC$. Prove that some finite sequence of moves leaves every vertex with degree at most $1$.",
+    "summaryZh": "把含 $2019$ 名用户的社交网络看成无向图。初始时，$1010$ 个顶点的度为 $1009$，另有 $1009$ 个顶点的度为 $1010$。一次操作可选取顶点 $A$ 及其两个彼此不相邻的邻点 $B,C$，删去边 $AB,AC$ 并加入边 $BC$。证明存在有限次操作，使最终每个顶点的度都不超过 $1$。",
+    "answer": "Such a sequence always exists; the final graph is a disjoint union of isolated vertices and single edges.",
+    "answerZh": "这样的操作序列必定存在；最终图是若干孤立点与独立边的不交并。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2019/2019_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reduce a connected graph to a tree, then to a matching",
+        "titleZh": "先化为树，再化为匹配",
+        "topics": [
+          { "en": "Graph transformations", "zh": "图变换" },
+          { "en": "Cycles and trees", "zh": "圈与树" },
+          { "en": "Degree parity", "zh": "度数奇偶性" }
+        ],
+        "steps": [
+          "The initial graph is connected. Indeed, for any two vertices $u,v$, $d(u)+d(v)\\ge2018$. If they are not adjacent, their neighbour sets lie among the other $2017$ vertices, so they must share a neighbour. The graph is not complete, and it has vertices of odd degree.",
+          "Every allowed move decreases the edge count by exactly one. It also preserves the parity of every degree: $d(A)$ drops by $2$, while each of $d(B),d(C)$ loses one incident edge and gains one. Thus at every later connected stage the graph still has an odd-degree vertex and cannot be a cycle in which every degree equals $2$.",
+          "Suppose the connected graph contains a triangle. Choose a maximal clique $K$; it has at least three vertices. Since the whole graph is not complete and is connected, there is an edge $AC$ with $A\\in K$ and $C\\notin K$. Maximality gives $B\\in K$ not adjacent to $C$. Choose a cycle inside $K$ containing $AB$, and perform the move centred at $A$ with neighbours $B,C$. Removing $AB$ does not break the cycle's alternate path, while the new edge $BC$ reconnects $C$'s side, so connectedness is preserved.",
+          "If the graph is triangle-free, take a shortest cycle $Z$. It cannot contain every vertex: otherwise any extra edge would create a shorter cycle, while with no extra edge every vertex would have degree $2$, contradicting the preserved odd degree. By connectedness, some $C\\notin Z$ is adjacent to $A\\in Z$. If $B$ is a neighbour of $A$ on $Z$, triangle-freeness gives $BC\\notin E$. The move using $A,B,C$ again leaves the graph connected because the rest of $Z$ replaces $AB$ and the new edge $BC$ attaches $C$.",
+          "Therefore, whenever a cycle remains, a move can remove one edge while keeping the graph connected. Repeating finitely many times produces a connected acyclic graph, hence a tree.",
+          "In a forest, any vertex $A$ of degree at least $2$ has two neighbours $B,C$ that are nonadjacent, so a move is possible. Such a move cannot create a cycle: the two deleted tree edges separate the relevant branches and the single new edge only joins two of them. Since every move lowers the number of edges, the process terminates. At termination no vertex can have two neighbours, so the maximum degree is at most $1$, as required."
+        ],
+        "stepsZh": [
+          "初始图连通。事实上，对任意两点 $u,v$ 都有 $d(u)+d(v)\\ge2018$；若二者不相邻，它们的邻点都来自其余 $2017$ 个顶点，因此必有公共邻点。该图并非完全图，并且含有奇度顶点。",
+          "每次操作恰使边数减少 $1$，同时保持每个顶点度数的奇偶性：$A$ 的度减少 $2$，而 $B,C$ 都是失去一条边再增加一条边。因此在后续仍连通的阶段，图始终含奇度顶点，不可能是所有顶点度数均为 $2$ 的圈。",
+          "若当前连通图含三角形，取一个极大团 $K$，则 $|K|\\ge3$。因为全图不完全且连通，存在边 $AC$，其中 $A\\in K$、$C\\notin K$。由 $K$ 的极大性，可取 $B\\in K$ 使 $BC$ 不是边。在 $K$ 内取一个含边 $AB$ 的圈，并以 $A$ 为中心对 $B,C$ 操作。删去 $AB$ 后圈的另一段仍连接其端点，而新边 $BC$ 接回 $C$ 所在部分，所以图仍连通。",
+          "若图不含三角形，取最短圈 $Z$。$Z$ 不可能经过全部顶点：否则任何额外弦都会产生更短的圈；若没有额外边，则每点度数都是 $2$，与存在奇度顶点矛盾。由连通性，存在 $C\\notin Z$ 与某个 $A\\in Z$ 相邻。取 $A$ 在 $Z$ 上的邻点 $B$，无三角形性保证 $BC$ 不是边。对 $A,B,C$ 操作后，$Z$ 的其余路径替代被删的 $AB$，新边 $BC$ 又把 $C$ 一侧接回，因此仍连通。",
+          "所以只要还存在圈，就能在保持连通的同时用一次操作减少一条边。有限次后得到连通无圈图，也就是一棵树。",
+          "在森林中，若某点 $A$ 的度至少为 $2$，其两个邻点 $B,C$ 必不相邻，因此仍可操作。该操作不会产生圈：删去的两条树边先分开相关分支，新增的一条边只重新连接其中两支。由于边数每次都下降，过程必终止；终止时不存在度至少为 $2$ 的顶点，故每点度数至多为 $1$。"
+        ]
+      }
+    ]
+  },
+  "imo-2019-q4": {
+    "summary": "Find all positive-integer pairs $(k,n)$ satisfying $$k!=(2^n-1)(2^n-2)(2^n-2^2)\\cdots(2^n-2^{n-1}).$$",
+    "summaryZh": "求所有正整数对 $(k,n)$，使 $$k!=(2^n-1)(2^n-2)(2^n-2^2)\\cdots(2^n-2^{n-1})$$。",
+    "answer": "$(k,n)=(1,1)$ and $(k,n)=(3,2)$.",
+    "answerZh": "$(k,n)=(1,1)$ 或 $(3,2)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2019/2019_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Compare the 2-adic valuation with the product size",
+        "titleZh": "比较二进赋值与乘积大小",
+        "topics": [
+          { "en": "Legendre's formula", "zh": "勒让德公式" },
+          { "en": "2-adic valuation", "zh": "二进赋值" },
+          { "en": "Factorial estimates", "zh": "阶乘估计" }
+        ],
+        "steps": [
+          "Write the right side as $L_n$. Factoring powers of $2$ gives $$L_n=2^{1+2+\\cdots+(n-1)}(2^n-1)(2^{n-1}-1)\\cdots(2-1),$$ hence $$v_2(L_n)=\\frac{n(n-1)}2.\\tag{1}$$",
+          "Legendre's formula gives $$v_2(k!)=\\sum_{j\\ge1}\\left\\lfloor\\frac{k}{2^j}\\right\\rfloor<\\sum_{j\\ge1}\\frac{k}{2^j}=k.$$ If $k!=L_n$, then with $m=n(n-1)/2$ we have $$m<k.\\tag{2}$$",
+          "Every factor in $L_n$ is below $2^n$, so $$L_n<2^{n^2}.\\tag{3}$$ For $n=6$, $m=15$ and $15!>2^{36}$. For $n\\ge7$, $$m! =15!\\cdot16\\cdots m>2^{36}16^{m-15}=2^{4m-24}=2^{2n(n-1)-24}>2^{n^2},$$ because $(n-6)(n+4)>0$.",
+          "For $n\\ge6$, equations (2) and (3) therefore imply $$L_n<2^{n^2}<m!<k!,$$ contradicting $L_n=k!$. Hence only $n\\le5$ need checking.",
+          "Direct computation gives $$L_1=1=1!,\\qquad L_2=6=3!,$$ $$5!<L_3=168<6!,\\quad 7!<L_4=20160<8!,$$ $$10!<L_5=9{,}999{,}360<11!.$$ Thus the only pairs are $(1,1)$ and $(3,2)$."
+        ],
+        "stepsZh": [
+          "把右端记为 $L_n$。提出各因子的 $2$ 的幂，得到 $$L_n=2^{1+2+\\cdots+(n-1)}(2^n-1)(2^{n-1}-1)\\cdots(2-1),$$ 因而 $$v_2(L_n)=\\frac{n(n-1)}2.\\tag{1}$$",
+          "由勒让德公式，$$v_2(k!)=\\sum_{j\\ge1}\\left\\lfloor\\frac{k}{2^j}\\right\\rfloor<\\sum_{j\\ge1}\\frac{k}{2^j}=k$$。若 $k!=L_n$，记 $m=n(n-1)/2$，则必有 $$m<k.\\tag{2}$$",
+          "$L_n$ 的每个因子都小于 $2^n$，所以 $$L_n<2^{n^2}.\\tag{3}$$ 当 $n=6$ 时，$m=15$ 且 $15!>2^{36}$。当 $n\\ge7$ 时，$$m!=15!\\cdot16\\cdots m>2^{36}16^{m-15}=2^{4m-24}=2^{2n(n-1)-24}>2^{n^2},$$ 最后一步等价于 $(n-6)(n+4)>0$。",
+          "因此当 $n\\ge6$ 时，由式 (2)、(3) 得 $$L_n<2^{n^2}<m!<k!,$$ 与 $L_n=k!$ 矛盾。故只需检查 $n\\le5$。",
+          "直接计算：$$L_1=1=1!,\\qquad L_2=6=3!,$$ $$5!<L_3=168<6!,\\quad 7!<L_4=20160<8!,$$ $$10!<L_5=9{,}999{,}360<11!$$。所以仅有 $(k,n)=(1,1),(3,2)$。"
+        ]
+      }
+    ]
+  },
+  "imo-2019-q5": {
+    "summary": "There are $n$ two-sided coins in a row, each showing H or T. If exactly $k>0$ coins show H, flip the $k$th coin from the left; if no coin shows H, stop. (a) Prove that every starting configuration eventually stops. (b) If $L(C)$ is the number of flips from configuration $C$, determine the average of $L(C)$ over all $2^n$ starting configurations.",
+    "summaryZh": "一排有 $n$ 枚硬币，每枚正面显示 H 或 T。若当前恰有 $k>0$ 枚显示 H，就翻转从左数第 $k$ 枚；若没有 H，则停止。（a）证明任意初始状态都会在有限步后停止。（b）记初态 $C$ 到停止所需步数为 $L(C)$，求 $L(C)$ 在全部 $2^n$ 个初态上的平均值。",
+    "answer": "Every process terminates, and the average is $$\\frac{n(n+1)}4.$$",
+    "answerZh": "每个过程都终止，且平均步数为 $$\\frac{n(n+1)}4.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2019/2019_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "A potential that counts every future flip",
+        "titleZh": "精确计数剩余翻转次数的势函数",
+        "topics": [
+          { "en": "Monovariants", "zh": "单调量" },
+          { "en": "Indicator variables", "zh": "指示变量" },
+          { "en": "Binomial expectation", "zh": "二项分布期望" }
+        ],
+        "steps": [
+          "For a configuration, let $I_i$ be $1$ if coin $i$ shows H and $0$ otherwise. Let $H_i=I_1+\\cdots+I_i$, and put $h=H_n$. Define $$t_i=I_i+2(\\min(i,h)-H_i),\\qquad T=\\sum_{i=1}^nt_i.$$ Since $H_i\\le\\min(i,h)$, every $t_i$ is a nonnegative integer.",
+          "Suppose $h=k>0$, so coin $k$ is flipped. If $i<k$, neither $I_i,H_i$ changes and $\\min(i,h)=i$ before and after the flip. If $i>k$, the changes in $h$ and $H_i$ are equal, so $\\min(i,h)-H_i$ is unchanged. Thus $t_i$ is unchanged for $i\\ne k$.",
+          "For $i=k$, if coin $k$ is H, then $I_k$, $h$, and $H_k$ all decrease by $1$, making $t_k$ decrease by $1$. If coin $k$ is T, then $I_k$ and $H_k$ increase by $1$ while $\\min(k,h)=k$ stays fixed, again making $t_k$ decrease by $1$. Hence every operation decreases $T$ by exactly $1$.",
+          "The all-T state has $T=0$. Since $T$ is a nonnegative integer and falls at every operation, the process must terminate; indeed, its exact length is $L(C)=T(C)$.",
+          "Average over all configurations, equivalently take independent fair indicators $I_i$. Then $$\\mathbb E\\sum I_i=\\frac n2,\\qquad \\mathbb E\\sum H_i=\\sum_{i=1}^n\\frac i2=\\frac{n(n+1)}4.$$ Also, with $h=\\sum I_i$, $$\\sum_{i=1}^n\\min(i,h)=nh-\\frac{h(h-1)}2.$$ Since $\\mathbb Eh=n/2$ and $\\mathbb E[h(h-1)]=n(n-1)/4$, $$2\\mathbb E\\sum\\min(i,h)=n^2-\\frac{n(n-1)}4.$$",
+          "Therefore $$\\mathbb E L=\\frac n2+\\left(n^2-\\frac{n(n-1)}4\\right)-2\\cdot\\frac{n(n+1)}4=\\boxed{\\frac{n(n+1)}4}.$$"
+        ],
+        "stepsZh": [
+          "对一个状态，若第 $i$ 枚硬币显示 H，就令 $I_i=1$，否则令 $I_i=0$。记 $H_i=I_1+\\cdots+I_i$，并令 $h=H_n$。定义 $$t_i=I_i+2(\\min(i,h)-H_i),\\qquad T=\\sum_{i=1}^nt_i$$。因为 $H_i\\le\\min(i,h)$，每个 $t_i$ 都是非负整数。",
+          "若当前 $h=k>0$，则翻转第 $k$ 枚。对 $i<k$，$I_i,H_i$ 都不变，且翻转前后 $\\min(i,h)=i$；对 $i>k$，$h$ 与 $H_i$ 的改变量相同，所以 $\\min(i,h)-H_i$ 不变。因此 $i\\ne k$ 时 $t_i$ 均不变。",
+          "当 $i=k$ 时，若第 $k$ 枚原为 H，则 $I_k,h,H_k$ 都减 $1$，使 $t_k$ 减 $1$；若原为 T，则 $I_k,H_k$ 加 $1$ 而 $\\min(k,h)=k$ 不变，同样使 $t_k$ 减 $1$。所以每一步都使 $T$ 恰好减少 $1$。",
+          "全 T 状态的 $T=0$。由于 $T$ 是非负整数且每步严格下降，过程必在有限步后停止；事实上精确地有 $L(C)=T(C)$。",
+          "对全部初态取平均，等价于令各 $I_i$ 为独立公平的 $0$-$1$ 变量。于是 $$\\mathbb E\\sum I_i=\\frac n2,\\qquad \\mathbb E\\sum H_i=\\sum_{i=1}^n\\frac i2=\\frac{n(n+1)}4$$。又因为 $$\\sum_{i=1}^n\\min(i,h)=nh-\\frac{h(h-1)}2,$$ 且 $\\mathbb Eh=n/2$、$\\mathbb E[h(h-1)]=n(n-1)/4$，故 $$2\\mathbb E\\sum\\min(i,h)=n^2-\\frac{n(n-1)}4$$。",
+          "最终 $$\\mathbb E L=\\frac n2+\\left(n^2-\\frac{n(n-1)}4\\right)-2\\cdot\\frac{n(n+1)}4=\\boxed{\\frac{n(n+1)}4}$$。"
+        ]
+      },
+      {
+        "title": "Recursive decomposition of the state graph",
+        "titleZh": "状态图的递归分解",
+        "topics": [
+          { "en": "Recursion", "zh": "递归" },
+          { "en": "State graphs", "zh": "状态图" },
+          { "en": "Expected value", "zh": "期望值" }
+        ],
+        "steps": [
+          "Let $E_n$ be the desired average. Partition the $2^n$ states into two copies of the $(n-1)$-coin state graph. The first copy is $$X=\\{sT:s\\in\\{H,T\\}^{n-1}\\};$$ appending T does not change which of the first $n-1$ coins is flipped, so trajectories inside $X$ reproduce the $(n-1)$-coin process.",
+          "For the second copy, transform a string $s=s_1\\cdots s_{n-1}$ into $$\\Phi(s)=\\overline{s_{n-1}}\\cdots\\overline{s_1}H,$$ where the bar swaps H and T. If $s$ contains $k$ H's, then $\\Phi(s)$ contains $n-k$ H's. Except at the terminal state of the smaller process, reversing and complementing carries each transition of the $(n-1)$-coin graph to a transition inside this second copy.",
+          "The only connecting transition is $H^n\\to H^{n-1}T$. Consequently a state in $X$ needs on average $E_{n-1}$ moves, while a state in the second copy needs on average $E_{n-1}+n$ moves: after reaching $H^n$, it takes the deterministic $n$ flips $n,n-1,\\ldots,1$ to reach all T.",
+          "Thus $$E_n=\\frac12(E_{n-1}+E_{n-1}+n)=E_{n-1}+\\frac n2.$$ The same recursive description proves termination by induction, starting from the empty state.",
+          "Since $E_0=0$, summing the recurrence gives $$E_n=\\frac12(1+2+\\cdots+n)=\\frac{n(n+1)}4.$$"
+        ],
+        "stepsZh": [
+          "记所求平均值为 $E_n$。把 $2^n$ 个状态分成两个 $(n-1)$ 枚硬币状态图的副本。第一部分为 $$X=\\{sT:s\\in\\{H,T\\}^{n-1}\\}$$；末尾添加一枚 T 不会改变前 $n-1$ 枚中应翻转的位置，所以 $X$ 内的轨迹与 $(n-1)$ 枚硬币的过程完全相同。",
+          "第二部分用变换 $$\\Phi(s_1\\cdots s_{n-1})=\\overline{s_{n-1}}\\cdots\\overline{s_1}H$$ 表示，其中横线表示交换 H、T。若 $s$ 中有 $k$ 个 H，则 $\\Phi(s)$ 中有 $n-k$ 个 H。除较小状态图的终点外，“逆序并取反”会把每条 $(n-1)$ 枚硬币的转移对应到第二部分的一条转移。",
+          "两个副本之间唯一的连接转移是 $H^n\\to H^{n-1}T$。因此 $X$ 中的状态平均还需 $E_{n-1}$ 步；第二部分的状态平均需 $E_{n-1}+n$ 步，因为到达 $H^n$ 后，会依次翻转第 $n,n-1,\\ldots,1$ 枚，共 $n$ 步到达全 T。",
+          "于是 $$E_n=\\frac12(E_{n-1}+E_{n-1}+n)=E_{n-1}+\\frac n2$$。同一递归结构从空状态出发，也可归纳证明任意状态都会终止。",
+          "由 $E_0=0$，累加递推式得 $$E_n=\\frac12(1+2+\\cdots+n)=\\frac{n(n+1)}4$$。"
+        ]
+      }
+    ]
+  },
+  "imo-2019-q6": {
+    "summary": "Let $I$ be the incenter of an acute triangle $ABC$ with $AB\\ne AC$. Its incircle $\\omega$ touches $BC,CA,AB$ at $D,E,F$. The line through $D$ perpendicular to $EF$ meets $\\omega$ again at $R$, and $AR$ meets $\\omega$ again at $P$. The circumcircles of $PCE$ and $PBF$ meet again at $Q$. Prove that the intersection of $DI$ and $PQ$ lies on the line through $A$ perpendicular to $AI$.",
+    "summaryZh": "设 $I$ 为锐角三角形 $ABC$ 的内心，且 $AB\\ne AC$。内切圆 $\\omega$ 分别切 $BC,CA,AB$ 于 $D,E,F$。过 $D$ 作 $EF$ 的垂线，再次交 $\\omega$ 于 $R$；直线 $AR$ 再次交 $\\omega$ 于 $P$。三角形 $PCE$ 与 $PBF$ 的外接圆除 $P$ 外再交于 $Q$。证明：直线 $DI$ 与 $PQ$ 的交点位于过 $A$ 且垂直于 $AI$ 的直线上。",
+    "answer": "If $L=DI\\cap PQ$, then $AL\\perp AI$.",
+    "answerZh": "若 $L=DI\\cap PQ$，则 $AL\\perp AI$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2019/2019_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Polarity, radical axes, and two auxiliary circles",
+        "titleZh": "极线、根轴与两个辅助圆",
+        "topics": [
+          { "en": "Pole and polar", "zh": "极点与极线" },
+          { "en": "Radical axis", "zh": "根轴" },
+          { "en": "Directed-angle geometry", "zh": "有向角几何" }
+        ],
+        "steps": [
+          "All angles are directed modulo $180^\\circ$. Let the external bisector of $\\angle BAC$ (the line through $A$ perpendicular to $AI$) meet $DI$ at $L$. Let $K$ be the second point where $DI$ meets $\\omega$, and let $N$ be the midpoint of $EF$. Thus $N\\in AI$.",
+          "The chord of contact $EF$ has midpoint $N$, and the external angle-bisector line $AL$ is the polar of $N$ with respect to $\\omega$. Also $$AN\\cdot AI=AE^2=AR\\cdot AP.$$ Hence $R,N,I,P$ are concyclic. Since $IR=IP$ are radii of $\\omega$, $NI$ is the external angle bisector of $\\angle PNR$; consequently the line $PN$ meets $\\omega$ again at $K$ (the reflection of $R$ across $AI$). Thus $P,N,K$ are collinear.",
+          "Let $DN$ meet $\\omega$ again at $S$, and put $X=DK\\cap PS$. For the cyclic quadrilateral $PDKS$, the complete-quadrilateral polar theorem says that $X$, the intersection of one pair of opposite sides, lies on the polar of the diagonal point $N=PK\\cap DS$. This polar is $AL$. But $X$ also lies on $DK=DI$, while $L=AL\\cap DI$; hence $X=L$. Therefore $P,S,L$ are collinear. It remains to prove $P,Q,S$ collinear.",
+          "Let $\\Gamma$ be the circumcircle of $BIC$. From the defining circles of $Q$, $$\\angle(BQ,QC)=\\angle(BF,FP)+\\angle(PE,EC)=\\angle(FP,EP)=\\angle(DF,DE)=\\angle(BI,IC).$$ Therefore $Q\\in\\Gamma$. Let $PQ$ meet $\\Gamma$ again at $T$; it now suffices to prove $S,P,T$ collinear.",
+          "Another directed-angle chase gives $$\\angle(BI,IT)=\\angle(BQ,QT)=\\angle(BF,FP)=\\angle(FK,KP).$$ The quadrilateral $BDIF$ is a kite: $BD=BF$ are tangent lengths and $ID=IF$ are radii, so its symmetry diagonal $BI$ is perpendicular to $DF$. Also $DK$ is a diameter of $\\omega$, whence $\\angle DFK=90^\\circ$ and $FK\\perp DF$. Thus $FK\\parallel BI$, and the displayed equality gives $IT\\parallel KP=KN$. Now $I$ is the midpoint of $DK$ because $DI=IK$. In triangle $DKN$, the line through this midpoint parallel to $KN$ meets $DN$ at its midpoint; call that point $M=IT\\cap DN$.",
+          "Let $E'$ and $F'$ be the midpoints of $DF$ and $DE$. Since $BI$ is the perpendicular bisector of $DF$, we have $B,E',I$ collinear. Moreover $BD\\perp DI$, so triangle $BDI$ is right-angled at $D$, and $DE'$ is its altitude to the hypotenuse $BI$. The right-triangle altitude theorem yields $$DE'\\cdot E'F=DE'^2=BE'\\cdot E'I.$$ Hence $E'$ has equal powers to $\\omega$ and $\\Gamma$; the analogous argument on the $C$ side gives the same conclusion for $F'$. Therefore $E'F'$ is the radical axis of $\\omega$ and $\\Gamma$. Since $M$ is the midpoint of $DN$ and $N$ is the midpoint of $EF$, the homothety centred at $D$ with ratio $1/2$ sends $E,F,N$ to $F',E',M$, respectively; hence $M\\in E'F'$.",
+          "Taking powers at $M$ along $IT$ and $DS$ now gives $$MI\\cdot MT=MD\\cdot MS,$$ so $S,I,D,T$ are concyclic. Therefore $$\\angle(DS,ST)=\\angle(DI,IT)=\\angle(DK,KP)=\\angle(DS,SP).$$ Hence $S,T,P$ are collinear. Since $P,Q,T$ are collinear as well, $P,Q,S,L$ lie on one line, and so $DI\\cap PQ=L$ lies on $AL\\perp AI$, as required."
+        ],
+        "stepsZh": [
+          "以下角均按模 $180^\\circ$ 的有向角理解。设 $\\angle BAC$ 的外角平分线（即过 $A$ 且垂直于 $AI$ 的直线）与 $DI$ 交于 $L$。设 $DI$ 再次交 $\\omega$ 于 $K$，并设 $N$ 为 $EF$ 的中点，则 $N\\in AI$。",
+          "接触弦 $EF$ 的中点为 $N$，而外角平分线 $AL$ 是 $N$ 关于 $\\omega$ 的极线。又有 $$AN\\cdot AI=AE^2=AR\\cdot AP$$，所以 $R,N,I,P$ 共圆。由于 $IR=IP$ 都是 $\\omega$ 的半径，$NI$ 是 $\\angle PNR$ 的外角平分线；因此 $PN$ 再次交 $\\omega$ 于 $K$（即 $R$ 关于 $AI$ 的对称点）。故 $P,N,K$ 共线。",
+          "令 $DN$ 再次交 $\\omega$ 于 $S$，并记 $X=DK\\cap PS$。对圆 $\\omega$ 上的圆内接四边形 $PDKS$ 使用完全四边形的极点—极线定理：一对对边的交点 $X$ 位于对角点 $N=PK\\cap DS$ 的极线上。该极线就是 $AL$。另一方面，$X$ 也在 $DK=DI$ 上，而 $L=AL\\cap DI$，故 $X=L$。因此 $P,S,L$ 共线。现在只需证明 $P,Q,S$ 共线。",
+          "设 $\\Gamma$ 为三角形 $BIC$ 的外接圆。利用定义 $Q$ 的两个圆进行角追踪：$$\\angle(BQ,QC)=\\angle(BF,FP)+\\angle(PE,EC)=\\angle(FP,EP)=\\angle(DF,DE)=\\angle(BI,IC)$$，故 $Q\\in\\Gamma$。设 $PQ$ 再次交 $\\Gamma$ 于 $T$，只需证明 $S,P,T$ 共线。",
+          "继续追踪有向角：$$\\angle(BI,IT)=\\angle(BQ,QT)=\\angle(BF,FP)=\\angle(FK,KP)$$。四边形 $BDIF$ 是筝形：$BD=BF$ 为从 $B$ 引出的两条切线，$ID=IF$ 为半径，所以对称轴 $BI\\perp DF$。又因 $DK$ 是 $\\omega$ 的直径，$\\angle DFK=90^\\circ$，即 $FK\\perp DF$。因此 $FK\\parallel BI$，由上式得到 $IT\\parallel KP=KN$。由于 $DI=IK$，$I$ 是 $DK$ 的中点；在三角形 $DKN$ 中，过 $I$ 作 $KN$ 的平行线与 $DN$ 交于其中点，记该点为 $M=IT\\cap DN$。",
+          "设 $E',F'$ 分别为 $DF,DE$ 的中点。因为 $BI$ 是 $DF$ 的垂直平分线，故 $B,E',I$ 共线。又 $BD\\perp DI$，所以三角形 $BDI$ 在 $D$ 处为直角，而 $DE'$ 是斜边 $BI$ 上的高。由直角三角形射影定理，$$DE'\\cdot E'F=DE'^2=BE'\\cdot E'I$$。所以 $E'$ 关于 $\\omega$ 与 $\\Gamma$ 的幂相等；在 $C$ 侧作完全相同的论证，$F'$ 也有此性质。因此 $E'F'$ 是两圆的根轴。又因 $M$ 是 $DN$ 中点、$N$ 是 $EF$ 中点，以 $D$ 为中心、比例 $1/2$ 的位似依次把 $E,F,N$ 映到 $F',E',M$，从而 $M\\in E'F'$。",
+          "在 $M$ 点分别沿 $IT$、$DS$ 使用幂定理，得到 $$MI\\cdot MT=MD\\cdot MS$$，故 $S,I,D,T$ 共圆。于是 $$\\angle(DS,ST)=\\angle(DI,IT)=\\angle(DK,KP)=\\angle(DS,SP)$$，所以 $S,T,P$ 共线。又 $P,Q,T$ 共线，故 $P,Q,S,L$ 在同一直线上；因此 $DI\\cap PQ=L$ 位于 $AL\\perp AI$ 上，结论成立。"
+        ]
+      }
+    ]
+  }
+}
