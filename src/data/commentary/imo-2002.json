@@ -1,0 +1,208 @@
+{
+  "imo-2002-q1": {
+    "summary": "Let $n$ be a positive integer and let $T=\\{(x,y):x,y\\in\\mathbb Z_{\\ge0},\\ x+y<n\\}$. Color every point of $T$ red or blue so that whenever $(x,y)$ is red, every $(x',y')\\in T$ with $x'\\le x$ and $y'\\le y$ is also red. Let $A$ count the selections of $n$ blue points having distinct $x$-coordinates, and let $B$ count those having distinct $y$-coordinates. Prove that $A=B$.",
+    "summaryZh": "设 $n$ 为正整数，$T=\\{(x,y):x,y\\in\\mathbb Z_{\\ge0},\\ x+y<n\\}$。把 $T$ 中每个点染成红色或蓝色，并满足：若 $(x,y)$ 为红色，则所有满足 $x'\\le x,y'\\le y$ 的 $(x',y')\\in T$ 也为红色。记 $A$ 为选取 $n$ 个横坐标互异的蓝点的方法数，$B$ 为选取 $n$ 个纵坐标互异的蓝点的方法数。证明 $A=B$。",
+    "answer": "The two counts are equal; in fact the multisets of blue-point counts in the columns and rows are equal.",
+    "answerZh": "两种选法数相等；事实上，各列蓝点数构成的多重集合与各行蓝点数构成的多重集合相同。",
+    "sourceUrl": "https://web.evanchen.cc/exams/IMO-2002-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Induct on the red order ideal",
+        "titleZh": "对红色序理想的大小作归纳",
+        "credit": "Evan Chen, IMO 2002 Solution Notes; the maximal-point induction and product count are expanded here.",
+        "topics": [
+          {"en": "Mathematical induction", "zh": "数学归纳法"},
+          {"en": "Order ideals", "zh": "序理想"},
+          {"en": "Double counting", "zh": "双重计数"}
+        ],
+        "steps": [
+          "For $0\\le x,y<n$, let $a_x$ be the number of blue points in column $x$ and $b_y$ the number in row $y$. A selection counted by $A$ must choose exactly one blue point in each of the $n$ columns, so $A=\\prod_{x=0}^{n-1}a_x$. Similarly, $B=\\prod_{y=0}^{n-1}b_y$.",
+          "We prove that the multisets $\\{a_0,\\ldots,a_{n-1}\\}$ and $\\{b_0,\\ldots,b_{n-1}\\}$ are equal. If there are no red points, column $x$ and row $x$ both contain $n-x$ points, so both multisets are $\\{1,2,\\ldots,n\\}$.",
+          "Suppose red points exist. Because they form a finite downward-closed set, choose a maximal red point $P=(x,y)$ and recolor only $P$ blue. Downward closure is preserved, and the new coloring has one fewer red point.",
+          "Before recoloring, maximality of $P$ shows that column $x$ has exactly $y+1$ red points and row $y$ exactly $x+1$ red points. Since column $x$ has $n-x$ points and row $y$ has $n-y$ points, $$a_x=b_y=n-x-y-1.$$ Recoloring $P$ increases both of these equal entries by $1$ and changes no other $a_i$ or $b_j$.",
+          "By induction, the two multisets after recoloring are equal. Replacing the same entry $n-x-y$ by $n-x-y-1$ on each side shows that the original multisets are equal as well. Their products are therefore equal, and hence $A=B$."
+        ],
+        "stepsZh": [
+          "对 $0\\le x,y<n$，令 $a_x$ 表示第 $x$ 列的蓝点数，$b_y$ 表示第 $y$ 行的蓝点数。被 $A$ 计数的选法必须在每一列恰选一个蓝点，因此 $A=\\prod_{x=0}^{n-1}a_x$；同理，$B=\\prod_{y=0}^{n-1}b_y$。",
+          "证明多重集合 $\\{a_0,\\ldots,a_{n-1}\\}$ 与 $\\{b_0,\\ldots,b_{n-1}\\}$ 相同。若没有红点，第 $x$ 列与第 $x$ 行都含 $n-x$ 个点，所以两个多重集合都是 $\\{1,2,\\ldots,n\\}$。",
+          "若存在红点，由于红点组成有限的向下封闭集合，可取一个极大红点 $P=(x,y)$，只把 $P$ 改染为蓝色。所得染色仍满足向下封闭条件，并且红点数减少 $1$。",
+          "改色前，由 $P$ 的极大性，第 $x$ 列恰有 $y+1$ 个红点，第 $y$ 行恰有 $x+1$ 个红点。第 $x$ 列共有 $n-x$ 个点，第 $y$ 行共有 $n-y$ 个点，故 $$a_x=b_y=n-x-y-1.$$ 把 $P$ 改成蓝色后，这两个相等的数同时增加 $1$，其余 $a_i,b_j$ 均不改变。",
+          "由归纳假设，改色后的两个多重集合相同。两边再同时把同一个元素 $n-x-y$ 换回 $n-x-y-1$，原来的两个多重集合也相同，故它们的乘积相等，即 $A=B$。"
+        ]
+      }
+    ]
+  },
+  "imo-2002-q2": {
+    "summary": "Let $BC$ be a diameter of a circle $\\omega$ with center $O$. A point $A\\in\\omega$ satisfies $0^\\circ<\\angle AOB<120^\\circ$. Let $D$ be the midpoint of the arc $AB$ not containing $C$. The line through $O$ parallel to $AD$ meets $AC$ at $J$. The perpendicular bisector of $OA$ meets $\\omega$ at $E$ and $F$. Prove that $J$ is the incenter of triangle $CEF$.",
+    "summaryZh": "设 $BC$ 是圆 $\\omega$ 的直径，圆心为 $O$。点 $A\\in\\omega$ 且 $0^\\circ<\\angle AOB<120^\\circ$。点 $D$ 是不含 $C$ 的弧 $AB$ 的中点。过 $O$ 作 $AD$ 的平行线，与 $AC$ 交于 $J$。线段 $OA$ 的垂直平分线与 $\\omega$ 交于 $E,F$。证明 $J$ 是三角形 $CEF$ 的内心。",
+    "answer": "$J$ is the incenter of $\\triangle CEF$.",
+    "answerZh": "$J$ 是 $\\triangle CEF$ 的内心。",
+    "sourceUrl": "https://web.evanchen.cc/exams/IMO-2002-notes.pdf#page=4",
+    "methods": [
+      {
+        "title": "Find the arc-midpoint distance",
+        "titleZh": "求出弧中点到交点的距离",
+        "credit": "Evan Chen, IMO 2002 Solution Notes; the arc-midpoint incenter lemma is proved explicitly here.",
+        "topics": [
+          {"en": "Circle geometry", "zh": "圆几何"},
+          {"en": "Arc-midpoint lemma", "zh": "弧中点引理"},
+          {"en": "Angle chasing", "zh": "角度追踪"},
+          {"en": "Incenter", "zh": "内心"}
+        ],
+        "steps": [
+          "Write $R=OA$ for the radius. Since $E$ and $F$ lie both on $\\omega$ and on the perpendicular bisector of $OA$, $$AE=EO=OA=OF=FA=R.$$ Thus $AEOF$ is a rhombus and, in particular, $AE=AF=R$.",
+          "Put $\\theta=\\angle BOD=\\angle DOA$; this equality follows because $D$ is the midpoint of arc $AB$. Hence $\\angle BOA=2\\theta$. Since $B,O,C$ are collinear and $OA=OC$, triangle $AOC$ gives $\\angle CAO=\\theta$.",
+          "Triangle $AOD$ is isosceles with vertex angle $\\theta$, so $\\angle OAD=90^\\circ-\\theta/2$. Because $OJ\\parallel AD$, $$\\angle AOJ=90^\\circ-\\theta/2.$$ Also $A,J,C$ are collinear, so $\\angle OAJ=\\theta$ and therefore $\\angle AJO=90^\\circ-\\theta/2$. Thus $\\angle AOJ=\\angle AJO$ and $$AJ=AO=R.$$ The restriction $0<2\\theta<120^\\circ$ places $J$ on the required interior part of $AC$.",
+          "We use the following standard lemma. In a triangle $XYZ$, let $M$ be the midpoint of the arc $YZ$ not containing $X$. If a point $I$ on the segment $XM$ satisfies $MI=MY= MZ$, then $I$ is the incenter. Indeed, the actual incenter $I_0$ lies on $XM$; moreover $MI_0=MY=MZ$. To see the last equality, $\\angle MYI_0=\\angle MI_0Y=90^\\circ-\\angle X/2$, so $MI_0=MY$. On the ray from $M$ toward $X$ there is only one point at distance $MY$ from $M$, hence $I=I_0$.",
+          "The equal chords $AE=AF$ show that $A$ is the midpoint of one arc $EF$. Moreover, $\\angle AOC=180^\\circ-2\\theta>60^\\circ$, whereas the minor arc $EF$ has central angle $120^\\circ$ and is centered at $A$; hence $C$ is not on that arc. Thus $A$ is precisely the midpoint of the arc $EF$ not containing $C$. Apply the lemma to triangle $CEF$ with $M=A$ and $I=J$. Because $AE=AF=AJ=R$ and $J$ lies on $CA$, all its hypotheses hold. Consequently $J$ is the incenter of triangle $CEF$."
+        ],
+        "stepsZh": [
+          "记圆的半径 $OA=R$。由于 $E,F$ 同时在圆 $\\omega$ 上并位于 $OA$ 的垂直平分线上，$$AE=EO=OA=OF=FA=R.$$ 因此四边形 $AEOF$ 是菱形，特别地，$AE=AF=R$。",
+          "令 $\\theta=\\angle BOD=\\angle DOA$；这是因为 $D$ 是弧 $AB$ 的中点。于是 $\\angle BOA=2\\theta$。又因 $B,O,C$ 共线且 $OA=OC$，在等腰三角形 $AOC$ 中有 $\\angle CAO=\\theta$。",
+          "三角形 $AOD$ 是顶角为 $\\theta$ 的等腰三角形，所以 $\\angle OAD=90^\\circ-\\theta/2$。由 $OJ\\parallel AD$，$$\\angle AOJ=90^\\circ-\\theta/2.$$ 又因 $A,J,C$ 共线，$\\angle OAJ=\\theta$，从而 $\\angle AJO=90^\\circ-\\theta/2$。故 $\\angle AOJ=\\angle AJO$，于是 $$AJ=AO=R.$$ 条件 $0<2\\theta<120^\\circ$ 保证 $J$ 位于 $AC$ 的所需内部部分。",
+          "使用如下标准引理：在三角形 $XYZ$ 中，设 $M$ 是不含 $X$ 的弧 $YZ$ 的中点。若线段 $XM$ 上的点 $I$ 满足 $MI=MY=MZ$，则 $I$ 是内心。证明如下：真正的内心 $I_0$ 位于 $XM$ 上，而且 $MI_0=MY=MZ$。事实上，$\\angle MYI_0=\\angle MI_0Y=90^\\circ-\\angle X/2$，故 $MI_0=MY$。从 $M$ 指向 $X$ 的射线上，距 $M$ 为 $MY$ 的点唯一，所以 $I=I_0$。",
+          "由等弦 $AE=AF$，点 $A$ 是两段弧 $EF$ 中一段的中点。又有 $\\angle AOC=180^\\circ-2\\theta>60^\\circ$，而以 $A$ 为中点的劣弧 $EF$ 所对圆心角为 $120^\\circ$，所以 $C$ 不在该弧上。因此 $A$ 正是不含 $C$ 的弧 $EF$ 的中点。对三角形 $CEF$ 应用引理，取 $M=A,I=J$。由于 $AE=AF=AJ=R$，且 $J$ 位于 $CA$ 上，引理条件全部满足。因此 $J$ 是三角形 $CEF$ 的内心。"
+        ]
+      }
+    ]
+  },
+  "imo-2002-q3": {
+    "summary": "Find all pairs of integers $m,n\\ge3$ for which there are infinitely many positive integers $a$ such that $$(a^m+a-1)/(a^n+a^2-1)$$ is an integer.",
+    "summaryZh": "求所有整数对 $m,n\\ge3$，使得存在无穷多个正整数 $a$，令 $$(a^m+a-1)/(a^n+a^2-1)$$ 为整数。",
+    "answer": "The only pair is $(m,n)=(5,3)$.",
+    "answerZh": "唯一的整数对是 $(m,n)=(5,3)$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/IMO-2002-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "Convert infinitely many integer values into polynomial divisibility",
+        "titleZh": "把无穷多个整数值化为多项式整除",
+        "credit": "Evan Chen, IMO 2002 Solution Notes; the remainder argument and final polynomial cases are made explicit here.",
+        "topics": [
+          {"en": "Polynomial divisibility", "zh": "多项式整除"},
+          {"en": "Euclidean remainder", "zh": "欧几里得余式"},
+          {"en": "Root bounds", "zh": "根与界估计"},
+          {"en": "Number theory", "zh": "数论"}
+        ],
+        "steps": [
+          "Let $P(X)=X^m+X-1$ and $Q(X)=X^n+X^2-1$. Divide $P$ by $Q$ over $\\mathbb Z[X]$ and write $P=HQ+R$ with $\\deg R<n$. If $Q(a)\\mid P(a)$, then $Q(a)\\mid R(a)$. For infinitely many, hence unbounded, positive integers $a$, the inequality $|R(a)|<|Q(a)|$ holds; divisibility then forces $R(a)=0$. A nonzero polynomial has only finitely many roots, so $R\\equiv0$ and $$Q(X)\\mid P(X).$$",
+          "For large $a$, the quotient cannot be an integer if $m\\le n$, so $m>n$. Let $r\\in(0,1)$ be the unique root of $r^n+r^2=1$. Since $Q\\mid P$, also $r^m+r-1=0$. If $m>2n$, then $m\\ge2n+1$ and $$0=r^m+r-1\\le r^{2n+1}+r-1=-(1-r)\\bigl(r^4+(1-r)(1-r^2)\\bigr)<0,$$ a contradiction. Hence $n<m\\le2n$.",
+          "Multiplying $P$ by $X+1$ and using $X^n\\equiv1-X^2\\pmod Q$ gives $$(X+1)P\\equiv(1-X^2)\\bigl(X^{m-n}(X+1)-1\\bigr)\\pmod Q.$$ Now $Q(1)=1$ and $Q(-1)=(-1)^n$, so $Q$ is coprime to $1-X^2$. Since $Q\\mid P$, cancellation yields $$Q(X)\\mid X^{m-n}(X+1)-1=:S(X).$$ Here $\\deg S=m-n+1\\le n+1$.",
+          "If $\\deg S<n$, divisibility is impossible. If $\\deg S=n+1$, then $m=2n$ and the monic quotient must be $X+1$ (its constant term is $1$), so $S=(X+1)Q$; substituting $X=-1$ gives $-1=0$, impossible. Thus $\\deg S=n$ and $m=2n-1$. Since both $S$ and $Q$ are monic of degree $n$, they must be equal: $$X^n+X^{n-1}-1=X^n+X^2-1.$$ Therefore $n-1=2$, so $(m,n)=(5,3)$.",
+          "Finally, the pair works because $$X^5+X-1=(X^2-X+1)(X^3+X^2-1).$$ Thus the displayed quotient is the integer $a^2-a+1$ for every positive integer $a$."
+        ],
+        "stepsZh": [
+          "令 $P(X)=X^m+X-1,Q(X)=X^n+X^2-1$。在 $\\mathbb Z[X]$ 中作除法，写成 $P=HQ+R$，其中 $\\deg R<n$。若 $Q(a)\\mid P(a)$，则 $Q(a)\\mid R(a)$。对无穷多个因而无界的正整数 $a$，有 $|R(a)|<|Q(a)|$，整除关系只能使 $R(a)=0$。非零多项式只有有限个根，所以 $R\\equiv0$，即 $$Q(X)\\mid P(X).$$",
+          "当 $a$ 足够大时，若 $m\\le n$，该商不可能为整数，故 $m>n$。令 $r\\in(0,1)$ 为方程 $r^n+r^2=1$ 的唯一根。由 $Q\\mid P$，还有 $r^m+r-1=0$。若 $m>2n$，则 $m\\ge2n+1$，并且 $$0=r^m+r-1\\le r^{2n+1}+r-1=-(1-r)\\bigl(r^4+(1-r)(1-r^2)\\bigr)<0,$$ 矛盾。因此 $n<m\\le2n$。",
+          "把 $P$ 乘以 $X+1$，并使用 $X^n\\equiv1-X^2\\pmod Q$，得到 $$(X+1)P\\equiv(1-X^2)\\bigl(X^{m-n}(X+1)-1\\bigr)\\pmod Q.$$ 又因 $Q(1)=1,Q(-1)=(-1)^n$，多项式 $Q$ 与 $1-X^2$ 互素。结合 $Q\\mid P$，消去该因子后得到 $$Q(X)\\mid X^{m-n}(X+1)-1=:S(X).$$ 此时 $\\deg S=m-n+1\\le n+1$。",
+          "若 $\\deg S<n$，显然不可能被 $Q$ 整除。若 $\\deg S=n+1$，则 $m=2n$，首一商只能是 $X+1$（其常数项必须为 $1$），于是 $S=(X+1)Q$；代入 $X=-1$ 得 $-1=0$，矛盾。因此 $\\deg S=n$ 且 $m=2n-1$。两个首一 $n$ 次多项式 $S,Q$ 必相等：$$X^n+X^{n-1}-1=X^n+X^2-1.$$ 故 $n-1=2$，从而 $(m,n)=(5,3)$。",
+          "最后验证该整数对确实成立：$$X^5+X-1=(X^2-X+1)(X^3+X^2-1).$$ 因而对每个正整数 $a$，题中商都等于整数 $a^2-a+1$。"
+        ]
+      }
+    ]
+  },
+  "imo-2002-q4": {
+    "summary": "Let $n\\ge2$ have positive divisors $1=d_1<d_2<\\cdots<d_k=n$. Prove that $$S=d_1d_2+d_2d_3+\\cdots+d_{k-1}d_k<n^2,$$ and determine exactly when $S$ divides $n^2$.",
+    "summaryZh": "设 $n\\ge2$ 的全部正因数为 $1=d_1<d_2<\\cdots<d_k=n$。证明 $$S=d_1d_2+d_2d_3+\\cdots+d_{k-1}d_k<n^2,$$ 并求出 $S\\mid n^2$ 成立的全部 $n$。",
+    "answer": "$S<n^2$ for every $n\\ge2$, and $S\\mid n^2$ exactly when $n$ is prime.",
+    "answerZh": "对每个 $n\\ge2$ 都有 $S<n^2$；且 $S\\mid n^2$ 当且仅当 $n$ 为素数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/IMO-2002-notes.pdf#page=6",
+    "methods": [
+      {
+        "title": "Bound successive divisors and use the largest proper divisor",
+        "titleZh": "估计相邻因数并利用最大真因数",
+        "credit": "Evan Chen, IMO 2002 Solution Notes; the divisor-order bound is written out in full here.",
+        "topics": [
+          {"en": "Divisors", "zh": "因数"},
+          {"en": "Telescoping series", "zh": "裂项级数"},
+          {"en": "Prime factors", "zh": "素因子"}
+        ],
+        "steps": [
+          "For $j=0,1,\\ldots,k-1$, the $(j+1)$-st largest divisor satisfies $$d_{k-j}\\le\\frac{n}{j+1}.$$ Indeed, $n/d_{k-j}$ is the $(j+1)$-st smallest divisor of $n$, hence is at least $j+1$.",
+          "Consequently, reversing the sum and applying the bound to two successive divisors gives $$S\\le n^2\\sum_{j=0}^{k-2}\\frac1{(j+1)(j+2)}=n^2\\left(1-\\frac1k\\right)<n^2.$$ This proves the first assertion.",
+          "If $n$ is prime, its divisors are $1,n$, so $S=n$ and certainly $S\\mid n^2$.",
+          "Now suppose $n$ is composite and let $p$ be its smallest prime factor. The largest proper divisor of $n$ is $n/p$, so the last summand of $S$ is $n(n/p)=n^2/p$. Since there is at least one earlier positive summand, $$S>\\frac{n^2}{p}.$$",
+          "The largest proper divisor of $n^2$ is also $n^2/p$. We already know $S<n^2$, so if $S$ divided $n^2$, it would have to be at most $n^2/p$, contradicting the preceding strict inequality. Hence no composite $n$ works, and the required integers are precisely the primes."
+        ],
+        "stepsZh": [
+          "对 $j=0,1,\\ldots,k-1$，第 $j+1$ 大的因数满足 $$d_{k-j}\\le\\frac{n}{j+1}.$$ 这是因为 $n/d_{k-j}$ 是第 $j+1$ 小的因数，所以至少为 $j+1$。",
+          "把原和式倒序，并对两个相邻因数使用上述估计，得到 $$S\\le n^2\\sum_{j=0}^{k-2}\\frac1{(j+1)(j+2)}=n^2\\left(1-\\frac1k\\right)<n^2.$$ 第一部分得证。",
+          "若 $n$ 为素数，它的因数只有 $1,n$，于是 $S=n$，显然 $S\\mid n^2$。",
+          "现设 $n$ 为合数，并令 $p$ 是其最小素因子。$n$ 的最大真因数是 $n/p$，故 $S$ 的最后一项为 $n(n/p)=n^2/p$。由于前面至少还有一个正项，$$S>\\frac{n^2}{p}.$$",
+          "$n^2$ 的最大真因数同样是 $n^2/p$。又已知 $S<n^2$；若 $S\\mid n^2$，则必有 $S\\le n^2/p$，与上述严格不等式矛盾。因此合数均不成立，所求 $n$ 恰为所有素数。"
+        ]
+      }
+    ]
+  },
+  "imo-2002-q5": {
+    "summary": "Determine all functions $f:\\mathbb R\\to\\mathbb R$ satisfying $$(f(x)+f(z))(f(y)+f(t))=f(xy-zt)+f(xt+yz)$$ for all real $x,y,z,t$.",
+    "summaryZh": "求所有函数 $f:\\mathbb R\\to\\mathbb R$，使任意实数 $x,y,z,t$ 都满足 $$(f(x)+f(z))(f(y)+f(t))=f(xy-zt)+f(xt+yz).$$",
+    "answer": "$f(x)\\equiv0$, $f(x)\\equiv\\tfrac12$, and $f(x)=x^2$.",
+    "answerZh": "$f(x)\\equiv0$、$f(x)\\equiv\\tfrac12$ 以及 $f(x)=x^2$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/IMO-2002-notes.pdf#page=7",
+    "methods": [
+      {
+        "title": "Obtain multiplicativity, then an additive square-root transform",
+        "titleZh": "先推出乘法性，再构造平方根加法变换",
+        "credit": "The multiplicativity route follows Evan Chen, IMO 2002 Solution Notes; the final additive-transform argument is supplied here to keep the proof elementary.",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Multiplicative functions", "zh": "乘法函数"},
+          {"en": "Additive functions", "zh": "可加函数"},
+          {"en": "Brahmagupta identity", "zh": "婆罗摩笈多恒等式"}
+        ],
+        "steps": [
+          "First suppose $f\\equiv c$ is constant. The equation becomes $4c^2=2c$, giving $c=0$ or $c=1/2$; both work.",
+          "Now assume $f$ is nonconstant and denote the assertion by $P(x,y,z,t)$. Comparing $P(x,1,0,0)$ with $P(0,0,1,x)$ gives $f(x)=f(-x)$, so $f$ is even. From $P(0,y,0,t)$, $$2f(0)(f(y)+f(t))=2f(0).$$ If $f(0)\\ne0$, this forces $f$ to be constant, a contradiction. Hence $f(0)=0$.",
+          "Substituting $z=t=0$ now gives $$f(xy)=f(x)f(y).$$ Nonconstancy implies $f(1)=1$. Moreover, by evenness and multiplicativity, $$f(x)=f(|x|)=f(\\sqrt{|x|})^2\\ge0$$ for every real $x$.",
+          "Set $(z,t)=(y,x)$ in the original equation. The two arguments on the right are $0$ and $x^2+y^2$, so $$f(x^2+y^2)=(f(x)+f(y))^2.$$ For $u,v\\ge0$, define $F(u)=f(\\sqrt u)$. Taking the nonnegative square root in the displayed identity yields $$F(u+v)=F(u)+F(v).$$",
+          "The additive function $F$ is nonnegative on $[0,\\infty)$, hence it is increasing there. The usual rational approximation argument then gives $F(u)=uF(1)=u$ for every $u\\ge0$. Therefore $f(x)=x^2$ for $x\\ge0$, and evenness gives the same formula on all of $\\mathbb R$.",
+          "Finally, $f(x)=x^2$ satisfies the equation by $$(x^2+z^2)(y^2+t^2)=(xy-zt)^2+(xt+yz)^2.$$ Together with the two constant solutions, this completes the classification."
+        ],
+        "stepsZh": [
+          "先设 $f\\equiv c$ 为常函数。方程化为 $4c^2=2c$，所以 $c=0$ 或 $c=1/2$；二者均成立。",
+          "以下设 $f$ 非常值，并把原命题记为 $P(x,y,z,t)$。比较 $P(x,1,0,0)$ 与 $P(0,0,1,x)$，得到 $f(x)=f(-x)$，故 $f$ 为偶函数。由 $P(0,y,0,t)$，$$2f(0)(f(y)+f(t))=2f(0).$$ 若 $f(0)\\ne0$，则 $f$ 被迫为常函数，矛盾；因此 $f(0)=0$。",
+          "令 $z=t=0$，得到 $$f(xy)=f(x)f(y).$$ 由非常值性可知 $f(1)=1$。再由偶性和乘法性，对每个实数 $x$ 都有 $$f(x)=f(|x|)=f(\\sqrt{|x|})^2\\ge0.$$",
+          "在原方程中取 $(z,t)=(y,x)$。右端两个自变量分别为 $0$ 和 $x^2+y^2$，所以 $$f(x^2+y^2)=(f(x)+f(y))^2.$$ 对 $u,v\\ge0$ 定义 $F(u)=f(\\sqrt u)$。由于各项非负，对上式开平方可得 $$F(u+v)=F(u)+F(v).$$",
+          "可加函数 $F$ 在 $[0,\\infty)$ 上非负，所以在该区间单调递增。利用有理数逼近的标准论证，得到对每个 $u\\ge0$，$F(u)=uF(1)=u$。于是 $x\\ge0$ 时 $f(x)=x^2$，再由偶性可知此式对所有实数成立。",
+          "最后，$f(x)=x^2$ 由恒等式 $$(x^2+z^2)(y^2+t^2)=(xy-zt)^2+(xt+yz)^2$$ 满足原方程。连同两个常值解，全部解即已求出。"
+        ]
+      }
+    ]
+  },
+  "imo-2002-q6": {
+    "summary": "Let $n\\ge3$ and let $C_1,\\ldots,C_n$ be unit circles in the plane with centers $O_1,\\ldots,O_n$. Assume that no line meets more than two of the circles. Prove that $$\\sum_{1\\le i<j\\le n}\\frac1{O_iO_j}\\le\\frac{(n-1)\\pi}{4}.$$",
+    "summaryZh": "设 $n\\ge3$，平面上有单位圆 $C_1,\\ldots,C_n$，圆心分别为 $O_1,\\ldots,O_n$。假设任一直线至多与其中两个圆相交。证明 $$\\sum_{1\\le i<j\\le n}\\frac1{O_iO_j}\\le\\frac{(n-1)\\pi}{4}.$$",
+    "answer": "The stated upper bound $\\frac{(n-1)\\pi}{4}$ holds.",
+    "answerZh": "所给上界 $\\frac{(n-1)\\pi}{4}$ 成立。",
+    "sourceUrl": "https://web.evanchen.cc/exams/IMO-2002-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Turn separation of circles into angular budgets",
+        "titleZh": "把圆的分离条件转化为角度预算",
+        "credit": "Evan Chen, IMO 2002 Solution Notes; the direction-gap assignment and final double count are corrected and expanded here.",
+        "topics": [
+          {"en": "Combinatorial geometry", "zh": "组合几何"},
+          {"en": "Convex hull", "zh": "凸包"},
+          {"en": "Angular ordering", "zh": "方向角排序"},
+          {"en": "Double counting", "zh": "双重计数"}
+        ],
+        "steps": [
+          "Write $d_{ij}=O_iO_j$. For three distinct centers $P,Q,R$, the distance from $P$ to line $QR$ is at least $2$: otherwise the line parallel to $QR$ halfway between $P$ and $QR$ would be within distance $1$ of all three centers and would meet all three unit circles. Therefore, if $\\theta=\\angle PQR$, then $$2\\le QP\\sin\\theta.$$ Applying the same argument with $P,R$ interchanged and using $\\sin\\theta\\le\\theta$ and $\\sin\\theta\\le\\pi-\\theta$ gives $$\\theta,\\ \\pi-\\theta\\ge\\max\\left\\{\\frac2{QP},\\frac2{QR}\\right\\}.$$",
+          "Fix a center $O_b$ that is a vertex of the convex hull, and let $\\beta_b$ be the hull's interior angle there. Order the other $n-1$ rays from $O_b$ inside that angle. Let the $n-2$ successive gaps be $\\alpha_1,\\ldots,\\alpha_{n-2}$, whose sum is $\\beta_b$, and put $q_i=2/O_bO_i$ in the corresponding ray order. The angular lemma gives $q_1\\le\\alpha_1$, $q_{n-1}\\le\\alpha_{n-2}$, and $q_i\\le\\min(\\alpha_{i-1},\\alpha_i)$ for interior rays.",
+          "Let $\\alpha_s$ be the smallest gap. Bound the $q_i$ to the left of it by their right-hand gaps and those to the right by their left-hand gaps. Every gap is then used once, except $\\alpha_s$, which is used twice. Hence $$\\sum_{i\\ne b}\\frac2{d_{bi}}\\le\\beta_b+\\alpha_s\\le\\frac{n-1}{n-2}\\,\\beta_b.$$",
+          "If $O_b$ is not a hull vertex, order the $n-1$ unoriented lines $O_bO_i$ through a half-turn. Their cyclic gaps sum to $\\pi$. Each $2/d_{bi}$ is at most both adjacent gaps by the angular lemma, so assigning each term to one adjacent gap gives $$\\sum_{i\\ne b}\\frac2{d_{bi}}\\le\\pi\\le\\frac{n-1}{n-2}\\pi.$$",
+          "Suppose the convex hull has $r$ vertices. Sum the hull-vertex estimates and the interior-point estimates. The hull angles sum to $(r-2)\\pi$, so $$\\sum_b\\sum_{i\\ne b}\\frac2{d_{bi}}\\le\\frac{n-1}{n-2}\\bigl((r-2)+(n-r)\\bigr)\\pi=(n-1)\\pi.$$",
+          "Each unordered pair $\\{i,j\\}$ occurs twice in the double sum and contributes $2/d_{ij}$ each time. Thus the left side is $4\\sum_{i<j}1/d_{ij}$. Dividing by $4$ yields $$\\sum_{1\\le i<j\\le n}\\frac1{O_iO_j}\\le\\frac{(n-1)\\pi}{4},$$ as required."
+        ],
+        "stepsZh": [
+          "记 $d_{ij}=O_iO_j$。对三个不同圆心 $P,Q,R$，点 $P$ 到直线 $QR$ 的距离至少为 $2$：否则，在 $P$ 与直线 $QR$ 之间取等距的平行线，它到三个圆心的距离都小于 $1$，因而会同时与三个单位圆相交。故若 $\\theta=\\angle PQR$，则 $$2\\le QP\\sin\\theta.$$ 交换 $P,R$ 再用同一论证，并利用 $\\sin\\theta\\le\\theta$ 与 $\\sin\\theta\\le\\pi-\\theta$，得到 $$\\theta,\\ \\pi-\\theta\\ge\\max\\left\\{\\frac2{QP},\\frac2{QR}\\right\\}.$$",
+          "固定一个位于凸包顶点的圆心 $O_b$，记该处凸包内角为 $\\beta_b$。在这个角内按方向排列从 $O_b$ 指向其余 $n-1$ 个圆心的射线。相邻射线间的 $n-2$ 个角记为 $\\alpha_1,\\ldots,\\alpha_{n-2}$，其和为 $\\beta_b$；按同一顺序记 $q_i=2/O_bO_i$。角度引理给出 $q_1\\le\\alpha_1$、$q_{n-1}\\le\\alpha_{n-2}$，而中间射线满足 $q_i\\le\\min(\\alpha_{i-1},\\alpha_i)$。",
+          "设 $\\alpha_s$ 是最小间隔。对它左侧的 $q_i$ 使用右边相邻间隔作上界，对它右侧的 $q_i$ 使用左边相邻间隔作上界。这样每个间隔恰使用一次，只有 $\\alpha_s$ 使用两次。因此 $$\\sum_{i\\ne b}\\frac2{d_{bi}}\\le\\beta_b+\\alpha_s\\le\\frac{n-1}{n-2}\\,\\beta_b.$$",
+          "若 $O_b$ 不是凸包顶点，则把经过 $O_b$ 与其余圆心的 $n-1$ 条无向直线在半周内排序；循环相邻间隔之和为 $\\pi$。由角度引理，每个 $2/d_{bi}$ 都不超过其两侧间隔，把各项一一分配给一个相邻间隔，得到 $$\\sum_{i\\ne b}\\frac2{d_{bi}}\\le\\pi\\le\\frac{n-1}{n-2}\\pi.$$",
+          "设凸包有 $r$ 个顶点。对凸包顶点使用第一类估计，对内部点使用第二类估计。凸包内角和为 $(r-2)\\pi$，故 $$\\sum_b\\sum_{i\\ne b}\\frac2{d_{bi}}\\le\\frac{n-1}{n-2}\\bigl((r-2)+(n-r)\\bigr)\\pi=(n-1)\\pi.$$",
+          "每个无序点对 $\\{i,j\\}$ 在双重和中出现两次，每次贡献 $2/d_{ij}$，所以左端等于 $4\\sum_{i<j}1/d_{ij}$。两边除以 $4$ 即得 $$\\sum_{1\\le i<j\\le n}\\frac1{O_iO_j}\\le\\frac{(n-1)\\pi}{4},$$ 证毕。"
+        ]
+      }
+    ]
+  }
+}
