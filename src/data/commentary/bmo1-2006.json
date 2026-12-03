@@ -1,0 +1,170 @@
+{
+  "bmo1-2006-q1": {
+    "summary": "Let $n>6$ be an integer. Prove that if both $n-1$ and $n+1$ are prime, then $720$ divides $n^2(n^2+16)$. Decide whether the converse is true.",
+    "summaryZh": "设整数 $n>6$。证明：若 $n-1$ 与 $n+1$ 都是素数，则 $720\\mid n^2(n^2+16)$；并判断其逆命题是否成立。",
+    "answer": "$720\\mid n^2(n^2+16)$. The converse is false; $n=48$ is a counterexample.",
+    "answerZh": "$720\\mid n^2(n^2+16)$。逆命题不成立；$n=48$ 是一个反例。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2006.pdf#page=1",
+    "methods": [{
+      "title": "Separate the prime factors of 720",
+      "titleZh": "分别处理 720 的各个素因子",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2005/06 problem; original bilingual exposition by DR.WANG, checked against the UKMT solution resources.",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Prime numbers","zh":"素数"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "Because $n>6$, the primes $n-1$ and $n+1$ are both odd, so $n$ is even. Among three consecutive integers $n-1,n,n+1$, one is divisible by $3$; neither adjacent prime can be divisible by $3$, hence $3\\mid n$. Therefore $36=4\\cdot9$ divides $n^2$.",
+        "We need two further factors of $2$. If $4\\mid n$, then $16\\mid n^2$. If $n\\equiv2\\pmod4$, then both $n^2$ and $n^2+16$ are divisible by $4$. In either case $16\\mid n^2(n^2+16)$.",
+        "For the factor $5$, if $5\\mid n$ there is nothing to prove. Otherwise $n\\equiv\\pm1$ or $\\pm2\\pmod5$. The residues $\\pm1$ are impossible: one of $n-1,n+1$ would then be a multiple of $5$ greater than $5$, contradicting primality. Thus $n\\equiv\\pm2\\pmod5$, so $n^2+16\\equiv4+1\\equiv0\\pmod5$.",
+        "The factors $16,9,5$ are pairwise coprime, so their product $720$ divides $n^2(n^2+16)$.",
+        "The converse fails. For $n=48$, the product is divisible by $16$ and $9$ through $48^2$, and by $5$ through $48^2+16=2320$; hence it is divisible by $720$. But $n+1=49$ is composite."
+      ],
+      "stepsZh": [
+        "因为 $n>6$，素数 $n-1,n+1$ 都是奇数，所以 $n$ 为偶数。在连续三个整数 $n-1,n,n+1$ 中必有一个被 $3$ 整除；两侧素数均大于 $3$，故只能有 $3\\mid n$。于是 $36=4\\cdot9\\mid n^2$。",
+        "还需补足两个因子 $2$。若 $4\\mid n$，则 $16\\mid n^2$；若 $n\\equiv2\\pmod4$，则 $n^2$ 与 $n^2+16$ 都被 $4$ 整除。两种情形下都有 $16\\mid n^2(n^2+16)$。",
+        "再处理因子 $5$。若 $5\\mid n$，结论显然；否则 $n\\equiv\\pm1$ 或 $\\pm2\\pmod5$。$n\\equiv\\pm1$ 不可能，因为这会使 $n-1,n+1$ 中的一个成为大于 $5$ 的 $5$ 的倍数，与其为素数矛盾。因此 $n\\equiv\\pm2\\pmod5$，从而 $n^2+16\\equiv4+1\\equiv0\\pmod5$。",
+        "$16,9,5$ 两两互素，故它们的乘积 $720$ 整除 $n^2(n^2+16)$。",
+        "逆命题不成立。取 $n=48$，$48^2$ 提供因子 $16$ 与 $9$，而 $48^2+16=2320$ 被 $5$ 整除，所以乘积被 $720$ 整除；但 $n+1=49$ 是合数。"
+      ]
+    }]
+  },
+  "bmo1-2006-q2": {
+    "summary": "A class consists of six distinct pairs of twins. No pair of twins may be placed on the same team. (i) In how many ways can the twelve pupils be partitioned into two unlabeled teams of six? (ii) In how many ways can they be partitioned into three unlabeled teams of four?",
+    "summaryZh": "一个班有六对双胞胎，共十二名不同的学生，任何一对双胞胎都不能被分到同一队。（i）把他们分成两个不标号的六人队有多少种方法？（ii）分成三个不标号的四人队有多少种方法？",
+    "answer": "(i) $32$. (ii) $960$.",
+    "answerZh": "（i）$32$ 种；（ii）$960$ 种。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2006.pdf#page=1",
+    "methods": [{
+      "title": "Label the teams first, then remove their labels",
+      "titleZh": "先给队伍编号，再消去编号",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2005/06 problem; original bilingual exposition by DR.WANG, checked against the UKMT solution resources.",
+      "topics": [{"en":"Set partitions","zh":"集合划分"},{"en":"Multinomial coefficients","zh":"多项式系数"},{"en":"Symmetry factors","zh":"对称因子"}],
+      "steps": [
+        "For two temporarily labeled teams $A,B$, each twin pair contributes one pupil to each team, and either twin may go to $A$. This gives $2^6$ assignments. Interchanging $A,B$ changes no unlabeled partition, so part (i) is $2^6/2=32$.",
+        "For part (ii), temporarily label the teams $A,B,C$. Each twin pair must occupy one of the three unordered pairs of teams: $AB,AC,$ or $BC$.",
+        "Let $x,y,z$ be the numbers of twin pairs using $AB,AC,BC$. The team sizes give $x+y=x+z=y+z=4$, hence $x=y=z=2$.",
+        "Choose which two twin pairs use each team-pair in $6!/(2!2!2!)=90$ ways. Within every twin pair there are two choices for which twin goes to which of its two teams, giving $90\\cdot2^6=5760$ assignments to labeled teams.",
+        "Every unlabeled three-team partition is counted once for each of the $3!$ team labelings. Therefore part (ii) is $5760/6=960$."
+      ],
+      "stepsZh": [
+        "对第（i）问，先把两队临时编号为 $A,B$。每对双胞胎必须各有一人进入两队，而其中任一人都可进入 $A$，故有 $2^6$ 种编号分配。交换 $A,B$ 不改变无编号划分，所以答案为 $2^6/2=32$。",
+        "对第（ii）问，先把三队临时编号为 $A,B,C$。每对双胞胎必须占据三个无序队伍对 $AB,AC,BC$ 中的一个。",
+        "设分别使用 $AB,AC,BC$ 的双胞胎对数为 $x,y,z$。由每队恰有四人，得到 $x+y=x+z=y+z=4$，故 $x=y=z=2$。",
+        "选择哪两对双胞胎使用每个队伍对，共有 $6!/(2!2!2!)=90$ 种。每对双胞胎内部还有两种分配方向，所以编号队伍的分法数为 $90\\cdot2^6=5760$。",
+        "每个无编号的三队划分被三队的 $3!$ 种编号重复计算。因此第（ii）问答案为 $5760/6=960$。"
+      ]
+    }]
+  },
+  "bmo1-2006-q3": {
+    "summary": "In a cyclic quadrilateral $ABCD$, the diagonal $AC$ bisects $\\angle DAB$. Extend $AD$ beyond $D$ to a point $E$. Prove that $CE=CA$ if and only if $DE=AB$.",
+    "summaryZh": "在圆内接四边形 $ABCD$ 中，对角线 $AC$ 平分 $\\angle DAB$。把边 $AD$ 经过 $D$ 延长到点 $E$。证明：$CE=CA$ 当且仅当 $DE=AB$。",
+    "answer": "$CE=CA\\iff DE=AB$.",
+    "answerZh": "$CE=CA\\iff DE=AB$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2006.pdf#page=1",
+    "methods": [{
+      "title": "Compare two triangles by angles and equal chords",
+      "titleZh": "利用等弦与角关系比较两个三角形",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2005/06 problem; original bilingual exposition by DR.WANG, checked against the UKMT solution resources.",
+      "topics": [{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Sine rule","zh":"正弦定理"},{"en":"Triangle congruence","zh":"三角形全等"}],
+      "steps": [
+        "Put $\\alpha=\\angle DAC=\\angle CAB$ and $\\beta=\\angle CBA$. Equal inscribed angles subtend equal chords, so $CD=CB$.",
+        "Opposite angles of a cyclic quadrilateral are supplementary: $\\angle CDA=180^\\circ-\\beta$. Since $DE$ is the extension opposite to $DA$, $\\angle CDE=\\beta$. Also, in triangle $ACD$, $\\angle ACD=\\beta-\\alpha>0$, so $\\beta>\\alpha$.",
+        "Assume first that $CE=CA$. Apply the sine rule in triangles $CDE$ and $CBA$. The equal sides opposite their equal $\\beta$ angles give the same circumdiameter; since $CD=CB$, we obtain $\\sin\\angle CED=\\sin\\alpha$.",
+        "The supplementary possibility $\\angle CED=180^\\circ-\\alpha$ is impossible, because then $\\angle CDE+\\angle CED=\\beta+180^\\circ-\\alpha>180^\\circ$. Hence $\\angle CED=\\alpha$.",
+        "Thus triangles $CDE$ and $CBA$ are similar, and the corresponding sides $CD,CB$ are equal. Their scale factor is $1$, so $DE=AB$.",
+        "Conversely, suppose $DE=AB$. We already have $CD=CB$ and $\\angle CDE=\\angle CBA$. The two triangles are congruent by side-angle-side, and therefore $CE=CA$."
+      ],
+      "stepsZh": [
+        "记 $\\alpha=\\angle DAC=\\angle CAB$、$\\beta=\\angle CBA$。相等的圆周角所对弦相等，因此 $CD=CB$。",
+        "圆内接四边形的对角互补，故 $\\angle CDA=180^\\circ-\\beta$。由于 $DE$ 是 $DA$ 的反向延长线，$\\angle CDE=\\beta$。又在三角形 $ACD$ 中，$\\angle ACD=\\beta-\\alpha>0$，所以 $\\beta>\\alpha$。",
+        "先设 $CE=CA$。分别在三角形 $CDE$ 与 $CBA$ 中使用正弦定理。相等的 $CE,CA$ 对着相等的 $\\beta$ 角，因此两三角形的外接圆直径因子相同；再由 $CD=CB$ 得 $\\sin\\angle CED=\\sin\\alpha$。",
+        "补角情形 $\\angle CED=180^\\circ-\\alpha$ 不可能，否则 $\\angle CDE+\\angle CED=\\beta+180^\\circ-\\alpha>180^\\circ$。故 $\\angle CED=\\alpha$。",
+        "于是三角形 $CDE$ 与 $CBA$ 相似，而对应边 $CD,CB$ 相等，所以相似比为 $1$，从而 $DE=AB$。",
+        "反过来，设 $DE=AB$。已有 $CD=CB$ 且 $\\angle CDE=\\angle CBA$，两三角形由边角边全等，因此 $CE=CA$。"
+      ]
+    }]
+  },
+  "bmo1-2006-q4": {
+    "summary": "An equilateral triangle of integer side length $N$ is tiled by unit equilateral triangles using lines parallel to its sides. Starting in the corner cell at vertex $A$, a route moves between cells only across a shared edge and visits no cell twice. Determine the greatest possible number of visited cells.",
+    "summaryZh": "边长为正整数 $N$ 的等边三角形被平行于三边的直线完全划分为单位等边三角形小格。从含顶点 $A$ 的角格出发，每一步只能穿过公共边进入相邻小格，且任何小格至多访问一次。求最多能访问的小格数。",
+    "answer": "$N(N-1)+1$ cells.",
+    "answerZh": "最多访问 $N(N-1)+1$ 个小格。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2006.pdf#page=1",
+    "methods": [{
+      "title": "Use the two orientations and construct a row snake",
+      "titleZh": "利用两种朝向并构造逐行蛇形路线",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2005/06 problem; original bilingual exposition by DR.WANG, checked against the UKMT solution resources. The construction is described completely without requiring the original diagram.",
+      "topics": [{"en":"Bipartite graphs","zh":"二分图"},{"en":"Extremal paths","zh":"极值路径"},{"en":"Triangular grids","zh":"三角形网格"}],
+      "steps": [
+        "There are $N(N+1)/2$ upward-pointing cells and $N(N-1)/2$ downward-pointing cells. Cells sharing an edge always have opposite orientations, so every allowed route alternates between the two types.",
+        "The starting corner cell points upward. Therefore a route can contain at most one more upward cell than downward cells. Since there are only $N(N-1)/2$ downward cells, its length is at most $2\\cdot N(N-1)/2+1=N(N-1)+1$.",
+        "To attain the bound, number the horizontal rows from the apex. Row $r$ contains $2r-1$ cells, alternating upward and downward, and begins and ends with an upward cell.",
+        "Start with the sole cell in row $1$. In row $2$, enter the downward cell adjacent to it, traverse to the right endpoint, and omit only the left endpoint cell. In row $3$, enter through the downward cell next to the right endpoint, traverse left to the opposite endpoint, and omit only the right endpoint cell.",
+        "Continue alternately: on every new row enter the downward cell next to the endpoint reached in the previous row, cross the row to the other endpoint, and omit only the upward endpoint behind the entry. Consecutive cells share edges, no cell is repeated, and every downward cell is visited.",
+        "Exactly one upward cell is omitted from each of rows $2,\\ldots,N$. Thus the route visits all $N(N-1)/2$ downward cells and exactly one more upward cell, achieving $N(N-1)+1$."
+      ],
+      "stepsZh": [
+        "朝上的单位三角形共有 $N(N+1)/2$ 个，朝下的共有 $N(N-1)/2$ 个。共边的两个小格朝向必相反，所以任何合法路线都在两种朝向之间交替。",
+        "起点的角格朝上，因此路线中朝上的小格最多比朝下的多一个。朝下小格只有 $N(N-1)/2$ 个，所以路线长度至多为 $2\\cdot N(N-1)/2+1=N(N-1)+1$。",
+        "下面构造达到上界的路线。把从顶点向下的水平行依次编号；第 $r$ 行有 $2r-1$ 个小格，朝向交替排列，首尾均为朝上小格。",
+        "先访问第 $1$ 行唯一的小格。在第 $2$ 行进入与它相邻的朝下小格，再走到该行右端，只略过左端小格；进入第 $3$ 行后，从靠近右端的朝下小格开始，向左走到另一端，只略过右端小格。",
+        "此后逐行交替：从上一行终点邻接的朝下小格进入新行，横穿到另一端，并只略过入口后方的那个朝上端格。相邻访问格均有公共边，路线不重复，而且访问了每一个朝下小格。",
+        "第 $2$ 至第 $N$ 行各略过一个朝上小格。因此路线访问所有 $N(N-1)/2$ 个朝下小格，并多访问一个朝上小格，恰好达到 $N(N-1)+1$。"
+      ]
+    }]
+  },
+  "bmo1-2006-q5": {
+    "summary": "Let $G$ be a convex quadrilateral. Prove that there is a point $X$ such that every line through $X$ divides $G$ into two regions of equal area if and only if $G$ is a parallelogram.",
+    "summaryZh": "设 $G$ 为凸四边形。证明：存在一点 $X$，使每条经过 $X$ 的直线都把 $G$ 分成两个等面积区域，当且仅当 $G$ 是平行四边形。",
+    "answer": "Such a point exists exactly for parallelograms; it is the centre where the diagonals meet.",
+    "answerZh": "这样的点恰好在平行四边形中存在；它就是两条对角线的交点。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2006.pdf#page=1",
+    "methods": [{
+      "title": "Show that every chord is centred at X",
+      "titleZh": "证明每条过 X 的弦都以 X 为中点",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2005/06 problem; original bilingual exposition by DR.WANG, checked against the UKMT solution resources.",
+      "topics": [{"en":"Area bisectors","zh":"面积平分线"},{"en":"Central symmetry","zh":"中心对称"},{"en":"Convex quadrilaterals","zh":"凸四边形"}],
+      "steps": [
+        "If $G$ is a parallelogram, take $X$ to be the intersection of its diagonals. A half-turn about $X$ maps $G$ to itself and interchanges the two sides of every line through $X$, so the two regions have equal area.",
+        "Conversely, suppose such an $X$ exists. It must lie in the interior: if it were outside or on the boundary, a suitable line through $X$ could leave all positive area on one side.",
+        "For a direction angle $\\theta$, let $r(\\theta)>0$ be the distance from $X$ to the boundary of $G$ along that ray. The area on one side of the oriented line at angle $\\phi$ is $$A(\\phi)=\\frac12\\int_{\\phi}^{\\phi+\\pi}r(\\theta)^2\\,d\\theta.$$",
+        "By hypothesis $A(\\phi)$ is constant. Away from the finitely many directions toward vertices, differentiating gives $$0=A'(\\phi)=\\frac12\\bigl(r(\\phi+\\pi)^2-r(\\phi)^2\\bigr).$$ Hence $r(\\phi+\\pi)=r(\\phi)$; continuity extends this equality to every direction.",
+        "Thus whenever $Y$ is on the boundary, the point obtained by the half-turn about $X$ is also on the boundary. The quadrilateral is centrally symmetric about $X$.",
+        "A centrally symmetric quadrilateral has its four vertices paired as opposite images under the half-turn. Consequently its diagonals have the same midpoint $X$, so they bisect each other; a quadrilateral whose diagonals bisect each other is a parallelogram."
+      ],
+      "stepsZh": [
+        "若 $G$ 为平行四边形，取 $X$ 为两条对角线的交点。绕 $X$ 旋转 $180^\\circ$ 会把 $G$ 映到自身，并交换每条过 $X$ 直线的两侧，因此两部分面积相等。",
+        "反过来，设这样的 $X$ 存在。$X$ 必在四边形内部；若在外部或边界上，可取一条经过 $X$ 的适当直线，使所有正面积都位于同一侧。",
+        "对方向角 $\\theta$，令 $r(\\theta)>0$ 表示从 $X$ 沿该射线到 $G$ 边界的距离。方向为 $\\phi$ 的有向直线一侧的面积为 $$A(\\phi)=\\frac12\\int_{\\phi}^{\\phi+\\pi}r(\\theta)^2\\,d\\theta$$。",
+        "由题设，$A(\\phi)$ 为常数。避开指向顶点的有限多个方向后求导，得 $$0=A'(\\phi)=\\frac12\\bigl(r(\\phi+\\pi)^2-r(\\phi)^2\\bigr)$$。所以 $r(\\phi+\\pi)=r(\\phi)$；再由连续性，该等式对所有方向成立。",
+        "因此边界上任一点绕 $X$ 旋转 $180^\\circ$ 后仍在边界上，四边形关于 $X$ 中心对称。",
+        "中心对称的四边形中，四个顶点在半周旋转下两两对应，所以两条对角线具有共同中点 $X$，即互相平分。对角线互相平分的四边形必为平行四边形。"
+      ]
+    }]
+  },
+  "bmo1-2006-q6": {
+    "summary": "A set $T$ consists of $2005$ points in the plane, with no three collinear. Fix any point $P\\in T$. Prove that the number of triangles whose vertices are other points of $T$ and whose interior contains $P$ is even.",
+    "summaryZh": "平面点集 $T$ 含有 $2005$ 个点，且任意三点不共线。任取 $P\\in T$。证明：以 $T$ 中其他点为顶点且内部严格包含 $P$ 的三角形个数为偶数。",
+    "answer": "The number is always even.",
+    "answerZh": "该三角形个数恒为偶数。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2006.pdf#page=1",
+    "methods": [{
+      "title": "Move P across edges and preserve parity",
+      "titleZh": "移动 P 穿过边并保持奇偶性",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2005/06 problem; original bilingual exposition by DR.WANG, checked against the UKMT solution resources and Joseph Myers' independent solution collection.",
+      "topics": [{"en":"Parity invariants","zh":"奇偶不变量"},{"en":"Geometric deformation","zh":"几何形变"},{"en":"Combinatorial geometry","zh":"组合几何"}],
+      "steps": [
+        "Remove the fixed point $P$ and call the remaining set $S$; it has $2004$ points. Imagine moving a test point continuously from a position outside the convex hull of $S$ to the actual position of $P$.",
+        "Choose the path generically so that it avoids every point of $S$ and every intersection of two segments joining points of $S$, and crosses such segments one at a time and transversely. The number of containing triangles changes only when the test point crosses one of these segments.",
+        "Suppose it crosses the interior of segment $AB$, where $A,B\\in S$. For every third point $C\\in S\\setminus\\{A,B\\}$, the segment $AB$ is an edge of triangle $ABC$; locally the triangle lies on the side of line $AB$ containing $C$. Therefore crossing $AB$ toggles whether the test point lies inside triangle $ABC$.",
+        "Exactly $2004-2=2002$ triangles are toggled at this crossing, one for every choice of $C$. Since $2002$ is even, the parity of the number of containing triangles does not change.",
+        "At the starting point outside the convex hull, no triangle contains the test point, so the count is $0$, an even number. Its parity remains even after every crossing, and hence the final count at $P$ is even."
+      ],
+      "stepsZh": [
+        "删去固定点 $P$，把其余点组成的集合记为 $S$，则 $|S|=2004$。设想把一个测试点从 $S$ 的凸包外连续移动到 $P$ 的实际位置。",
+        "可以选取一般位置的路径，使它避开 $S$ 中各点及所有连线段的交点，并且每次横截一条连线段。包含测试点的三角形个数只可能在穿过这类线段时改变。",
+        "设路径穿过线段 $AB$ 的内部，其中 $A,B\\in S$。对每个第三点 $C\\in S\\setminus\\{A,B\\}$，$AB$ 都是三角形 $ABC$ 的一条边；在线段内部附近，三角形恰位于直线 $AB$ 含 $C$ 的一侧。因此穿过 $AB$ 会切换测试点是否位于三角形 $ABC$ 内。",
+        "这次穿越恰好切换 $2004-2=2002$ 个三角形，每个第三点 $C$ 对应一个。由于 $2002$ 为偶数，包含三角形个数的奇偶性保持不变。",
+        "起点在凸包外，没有任何三角形包含测试点，计数为偶数 $0$。每次穿越后奇偶性都不变，所以最终到达 $P$ 时，所求计数仍为偶数。"
+      ]
+    }]
+  }
+}
