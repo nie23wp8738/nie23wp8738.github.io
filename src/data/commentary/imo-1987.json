@@ -1,0 +1,158 @@
+{
+  "imo-1987-q1": {
+    "summary": "Let $p_n(k)$ be the number of permutations of $\\{1,\\ldots,n\\}$ having exactly $k$ fixed points. Prove that $$\\sum_{k=0}^{n} k\\,p_n(k)=n!.$$",
+    "summaryZh": "设 $p_n(k)$ 表示集合 $\\{1,\\ldots,n\\}$ 中恰有 $k$ 个不动点的排列数。证明 $$\\sum_{k=0}^{n} k\\,p_n(k)=n!$$。",
+    "answer": "The identity holds because both sides count pairs $(f,i)$ in which $f$ is a permutation and $i$ is a fixed point of $f$.",
+    "answerZh": "等式成立，因为两边都在计算有序对 $(f,i)$ 的数量，其中 $f$ 是一个排列，$i$ 是 $f$ 的不动点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1987/1987_eng.pdf#page=1",
+    "methods": [{
+      "title": "Double-count a marked fixed point",
+      "titleZh": "对带标记的不动点作双重计数",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Permutations","zh":"排列"},{"en":"Fixed points","zh":"不动点"}],
+      "steps": [
+        "Count ordered pairs $(f,i)$ where $f$ is a permutation of $\\{1,\\ldots,n\\}$ and $i$ is a fixed point of $f$.",
+        "If $f$ has exactly $k$ fixed points, it occurs in exactly $k$ such pairs. Summing over all possible $k$ gives $$\\sum_{k=0}^{n}k\\,p_n(k).$$",
+        "Alternatively, choose the marked point $i$ first, in $n$ ways. After requiring $f(i)=i$, the remaining $n-1$ elements may be permuted freely, giving $(n-1)!$ choices.",
+        "Thus the same set of pairs has size $n(n-1)!=n!$. Equating the two counts proves the identity, including $n=1$ because $0!=1$."
+      ],
+      "stepsZh": [
+        "计算有序对 $(f,i)$ 的个数，其中 $f$ 是 $\\{1,\\ldots,n\\}$ 的一个排列，$i$ 是 $f$ 的一个不动点。",
+        "若 $f$ 恰有 $k$ 个不动点，则它恰好出现在 $k$ 个这样的有序对中。对 $k$ 求和得到 $$\\sum_{k=0}^{n}k\\,p_n(k)$$。",
+        "另一方面，先选择被标记的不动点 $i$，共有 $n$ 种选择。规定 $f(i)=i$ 后，其余 $n-1$ 个元素可任意排列，共有 $(n-1)!$ 种。",
+        "所以同一批有序对共有 $n(n-1)!=n!$ 个。令两种计数相等即得结论；当 $n=1$ 时也成立，因为 $0!=1$。"
+      ]
+    }]
+  },
+  "imo-1987-q2": {
+    "summary": "In an acute triangle $ABC$, the internal bisector of $\\angle A$ meets $BC$ at $L$ and the circumcircle again at $N$. The perpendiculars from $L$ to $AB$ and $AC$ have feet $K$ and $M$. Prove that quadrilateral $AKNM$ and triangle $ABC$ have equal areas.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，$\\angle A$ 的内角平分线与 $BC$ 交于 $L$，并与外接圆再次交于 $N$。从 $L$ 向 $AB,AC$ 作垂线，垂足分别为 $K,M$。证明四边形 $AKNM$ 与三角形 $ABC$ 面积相等。",
+    "answer": "$[AKNM]=[ABC]$.",
+    "answerZh": "$[AKNM]=[ABC]$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1987/1987_eng.pdf#page=1",
+    "methods": [{
+      "title": "Similarity followed by an area computation",
+      "titleZh": "先证相似，再计算面积",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Area","zh":"面积"}],
+      "steps": [
+        "Put $\\theta=\\angle BAL=\\angle LAC$. Because $A,L,N$ are collinear and $A,B,C,N$ are concyclic, $$\\angle BAL=\\angle NAC,\\qquad \\angle ABL=\\angle ABC=\\angle ANC.$$",
+        "Hence $\\triangle ABL\\sim\\triangle ANC$. The corresponding sides give $$\\frac{AB}{AN}=\\frac{AL}{AC},\\qquad AL\\cdot AN=AB\\cdot AC.\\tag{1}$$",
+        "The right triangles $AKL$ and $AML$ give $AK=AM=AL\\cos\\theta$. Moreover, $K$ and $M$ lie on opposite sides of the diagonal $AN$, so $AN$ divides $AKNM$ into triangles $AKN$ and $AMN$.",
+        "Therefore $$\\begin{aligned}[AKNM]&=\\tfrac12 AN\\cdot AK\\sin\\theta+\\tfrac12 AN\\cdot AM\\sin\\theta\\\\&=AN\\cdot AL\\sin\\theta\\cos\\theta\\\\&=\\tfrac12 AB\\cdot AC\\sin(2\\theta)=[ABC],\\end{aligned}$$ where (1) and $2\\theta=\\angle BAC$ were used."
+      ],
+      "stepsZh": [
+        "令 $\\theta=\\angle BAL=\\angle LAC$。由于 $A,L,N$ 共线且 $A,B,C,N$ 共圆，$$\\angle BAL=\\angle NAC,\\qquad \\angle ABL=\\angle ABC=\\angle ANC$$。",
+        "因此 $\\triangle ABL\\sim\\triangle ANC$。由对应边得到 $$\\frac{AB}{AN}=\\frac{AL}{AC},\\qquad AL\\cdot AN=AB\\cdot AC.\\tag{1}$$",
+        "直角三角形 $AKL,AML$ 给出 $AK=AM=AL\\cos\\theta$。又因 $K,M$ 位于对角线 $AN$ 的两侧，$AN$ 把四边形 $AKNM$ 分成三角形 $AKN$ 与 $AMN$。",
+        "于是 $$\\begin{aligned}[AKNM]&=\\tfrac12 AN\\cdot AK\\sin\\theta+\\tfrac12 AN\\cdot AM\\sin\\theta\\\\&=AN\\cdot AL\\sin\\theta\\cos\\theta\\\\&=\\tfrac12 AB\\cdot AC\\sin(2\\theta)=[ABC],\\end{aligned}$$ 其中使用了式 (1) 以及 $2\\theta=\\angle BAC$。"
+      ]
+    }]
+  },
+  "imo-1987-q3": {
+    "summary": "Let $x_1,\\ldots,x_n$ be real numbers with $\\sum_{i=1}^n x_i^2=1$. Prove that for every integer $k\\ge2$ there are integers $a_1,\\ldots,a_n$, not all zero, such that $|a_i|\\le k-1$ and $$\\left|\\sum_{i=1}^n a_ix_i\\right|\\le\\frac{(k-1)\\sqrt n}{k^n-1}.$$",
+    "summaryZh": "设实数 $x_1,\\ldots,x_n$ 满足 $\\sum_{i=1}^n x_i^2=1$。证明：对每个整数 $k\\ge2$，存在不全为零的整数 $a_1,\\ldots,a_n$，使 $|a_i|\\le k-1$，且 $$\\left|\\sum_{i=1}^n a_ix_i\\right|\\le\\frac{(k-1)\\sqrt n}{k^n-1}$$。",
+    "answer": "Such integers always exist. The official English paper has a typographical error in the second term; the intended form is $\\sum_{i=1}^n a_ix_i$.",
+    "answerZh": "这样的整数总是存在。官方英文题纸第二项有排印错误；正确的线性形式为 $\\sum_{i=1}^n a_ix_i$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1987/1987_eng.pdf#page=1",
+    "methods": [{
+      "title": "Order $k^n$ sums and use the smallest gap",
+      "titleZh": "排列 $k^n$ 个和并取最小间隙",
+      "credit": "Original bilingual exposition by DR.WANG; the official typo and proof were checked against the IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Cauchy–Schwarz inequality","zh":"柯西—施瓦茨不等式"},{"en":"Diophantine approximation","zh":"丢番图逼近"}],
+      "steps": [
+        "Consider the $N=k^n$ distinct integer tuples $\\mathbf b=(b_1,\\ldots,b_n)\\in\\{0,1,\\ldots,k-1\\}^n$ and the associated real numbers $s(\\mathbf b)=\\sum b_ix_i$.",
+        "Order these values, retaining distinct tuples even when values coincide: $$s_1\\le s_2\\le\\cdots\\le s_N.$$ The full spread satisfies $$s_N-s_1\\le(k-1)\\sum|x_i|\\le(k-1)\\sqrt{n\\sum x_i^2}=(k-1)\\sqrt n.$$",
+        "The $N-1=k^n-1$ consecutive nonnegative gaps sum to $s_N-s_1$. Hence some gap obeys $$s_{j+1}-s_j\\le\\frac{(k-1)\\sqrt n}{k^n-1}.$$",
+        "Let $a_i=b_i^{(j+1)}-b_i^{(j)}$. Then every $a_i$ is an integer with $|a_i|\\le k-1$, and the vector is nonzero because the two tuples are distinct.",
+        "Finally, $$\\left|\\sum a_ix_i\\right|=s_{j+1}-s_j\\le\\frac{(k-1)\\sqrt n}{k^n-1},$$ proving the claim. Coincident adjacent sums simply give the even stronger value $0$."
+      ],
+      "stepsZh": [
+        "考虑全部 $N=k^n$ 个互不相同的整数向量 $\\mathbf b=(b_1,\\ldots,b_n)\\in\\{0,1,\\ldots,k-1\\}^n$，并令相应实数为 $s(\\mathbf b)=\\sum b_ix_i$。",
+        "把这些值从小到大排列；即使数值相同，也保留不同向量：$$s_1\\le s_2\\le\\cdots\\le s_N$$。总跨度满足 $$s_N-s_1\\le(k-1)\\sum|x_i|\\le(k-1)\\sqrt{n\\sum x_i^2}=(k-1)\\sqrt n$$。",
+        "$N-1=k^n-1$ 个相邻非负间隙之和为 $s_N-s_1$，所以至少有一个间隙满足 $$s_{j+1}-s_j\\le\\frac{(k-1)\\sqrt n}{k^n-1}$$。",
+        "令 $a_i=b_i^{(j+1)}-b_i^{(j)}$。则每个 $a_i$ 都是整数且 $|a_i|\\le k-1$；由于两个向量不同，$a_i$ 不全为零。",
+        "最后 $$\\left|\\sum a_ix_i\\right|=s_{j+1}-s_j\\le\\frac{(k-1)\\sqrt n}{k^n-1}$$，结论成立。若相邻两个和相等，则左边直接等于 $0$，结论更强。"
+      ]
+    }]
+  },
+  "imo-1987-q4": {
+    "summary": "Prove that no function $f:\\mathbb N_0\\to\\mathbb N_0$ satisfies $$f(f(n))=n+1987$$ for every nonnegative integer $n$.",
+    "summaryZh": "证明不存在函数 $f:\\mathbb N_0\\to\\mathbb N_0$，使每个非负整数 $n$ 都满足 $$f(f(n))=n+1987$$。",
+    "answer": "No such function exists.",
+    "answerZh": "不存在这样的函数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1987/1987_eng.pdf#page=2",
+    "methods": [{
+      "title": "Count the missing values of the image",
+      "titleZh": "计算像集中缺失值的数量",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Injective functions","zh":"单射"},{"en":"Set counting","zh":"集合计数"}],
+      "steps": [
+        "Assume such an $f$ exists. It is injective: if $f(a)=f(b)$, applying $f$ gives $a+1987=b+1987$, hence $a=b$.",
+        "Let $I=f(\\mathbb N_0)$ and $A=\\mathbb N_0\\setminus I$. The equation gives $$f(I)=\\{1987,1988,1989,\\ldots\\}.$$ Since $f(I)\\subseteq I$, every member of $A$ is below $1987$, so $A$ is finite.",
+        "We have $I\\setminus f(I)=f(A)$. Indeed, for an element $f(a)\\in I$, injectivity gives $$f(a)\\in f(I)\\quad\\Longleftrightarrow\\quad a\\in I.$$",
+        "Thus $\\mathbb N_0\\setminus f(I)$ is the disjoint union of $A$ and $f(A)$. Injectivity gives $|f(A)|=|A|$, whereas the displayed description of $f(I)$ gives $$1987=|A|+|f(A)|=2|A|,$$ impossible because $1987$ is odd."
+      ],
+      "stepsZh": [
+        "反设存在这样的 $f$。它必为单射：若 $f(a)=f(b)$，再作用一次 $f$ 得 $a+1987=b+1987$，故 $a=b$。",
+        "令 $I=f(\\mathbb N_0)$、$A=\\mathbb N_0\\setminus I$。原方程给出 $$f(I)=\\{1987,1988,1989,\\ldots\\}$$。由于 $f(I)\\subseteq I$，$A$ 中元素都小于 $1987$，所以 $A$ 为有限集。",
+        "有 $I\\setminus f(I)=f(A)$。事实上，对任意 $f(a)\\in I$，由单射性知 $$f(a)\\in f(I)\\quad\\Longleftrightarrow\\quad a\\in I$$。",
+        "因此 $\\mathbb N_0\\setminus f(I)$ 是 $A$ 与 $f(A)$ 的不交并。单射性给出 $|f(A)|=|A|$；而 $f(I)$ 的具体形式又给出 $$1987=|A|+|f(A)|=2|A|$$，与 $1987$ 为奇数矛盾。"
+      ]
+    }]
+  },
+  "imo-1987-q5": {
+    "summary": "For every integer $n\\ge3$, construct $n$ points in the plane such that every pairwise distance is irrational and every three points form a nondegenerate triangle of rational area.",
+    "summaryZh": "对每个整数 $n\\ge3$，在平面上构造 $n$ 个点，使任意两点间距离均为无理数，且任意三点组成的非退化三角形面积均为有理数。",
+    "answer": "The points $P_i=(i,i^2)$ for $1\\le i\\le n$ satisfy all requirements.",
+    "answerZh": "取 $P_i=(i,i^2)$（$1\\le i\\le n$）即可满足全部要求。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1987/1987_eng.pdf#page=2",
+    "methods": [{
+      "title": "Use integer points on a parabola",
+      "titleZh": "取抛物线上的整点",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Irrational numbers","zh":"无理数"},{"en":"Determinants","zh":"行列式"}],
+      "steps": [
+        "Choose $P_i=(i,i^2)$ for $i=1,2,\\ldots,n$. These points are distinct.",
+        "For $i<j$, $$P_iP_j=\\sqrt{(j-i)^2+(j^2-i^2)^2}=(j-i)\\sqrt{1+(i+j)^2}.$$ If $m=i+j\\ge3$, then $m^2<m^2+1<(m+1)^2$, so $m^2+1$ is not a perfect square.",
+        "A rational square root of an integer must be an integer: if $(a/b)^2=N$ in lowest terms, every prime divisor of $b$ would also divide $a$. Therefore $\\sqrt{m^2+1}$, and hence every distance $P_iP_j$, is irrational.",
+        "For $i<j<k$, twice the triangle area is the absolute determinant $$\\left|\\det\\begin{pmatrix}j-i&j^2-i^2\\\\k-i&k^2-i^2\\end{pmatrix}\\right|=(j-i)(k-i)(k-j).$$",
+        "All three factors are positive integers, so the area is the positive rational number $\\frac12(j-i)(k-i)(k-j)$. Thus no chosen triple is collinear and every required condition holds."
+      ],
+      "stepsZh": [
+        "取 $P_i=(i,i^2)$，其中 $i=1,2,\\ldots,n$。这些点两两不同。",
+        "当 $i<j$ 时，$$P_iP_j=\\sqrt{(j-i)^2+(j^2-i^2)^2}=(j-i)\\sqrt{1+(i+j)^2}$$。令 $m=i+j\\ge3$，则 $m^2<m^2+1<(m+1)^2$，故 $m^2+1$ 不是完全平方数。",
+        "整数的有理平方根必为整数：若最简分数 $(a/b)^2=N$，则 $b$ 的每个素因子也会整除 $a$。因此 $\\sqrt{m^2+1}$ 为无理数，进而每个距离 $P_iP_j$ 都是无理数。",
+        "对 $i<j<k$，三角形面积的两倍等于行列式的绝对值：$$\\left|\\det\\begin{pmatrix}j-i&j^2-i^2\\\\k-i&k^2-i^2\\end{pmatrix}\\right|=(j-i)(k-i)(k-j)$$。",
+        "三个因子均为正整数，所以面积是正有理数 $\\frac12(j-i)(k-i)(k-j)$。因此任意三点不共线，且所有条件均满足。"
+      ]
+    }]
+  },
+  "imo-1987-q6": {
+    "summary": "Let $n\\ge2$ be an integer and put $F(k)=k^2+k+n$. Prove that if $F(k)$ is prime for every integer $0\\le k\\le\\sqrt{n/3}$, then it is prime for every integer $0\\le k\\le n-2$.",
+    "summaryZh": "设整数 $n\\ge2$，并令 $F(k)=k^2+k+n$。证明：若对所有整数 $0\\le k\\le\\sqrt{n/3}$，$F(k)$ 都是素数，则对所有整数 $0\\le k\\le n-2$，$F(k)$ 也都是素数。",
+    "answer": "The primality on the shorter interval forces primality throughout $0\\le k\\le n-2$.",
+    "answerZh": "较短区间上的素性条件足以推出整个 $0\\le k\\le n-2$ 区间上的素性。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1987/1987_eng.pdf#page=2",
+    "methods": [{
+      "title": "Reduce a least composite value modulo a small prime divisor",
+      "titleZh": "用小素因子把最小合数值降阶",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Prime divisors","zh":"素因子"},{"en":"Minimal counterexample","zh":"最小反例"},{"en":"Modular symmetry","zh":"模对称"}],
+      "steps": [
+        "Suppose some $F(k)$ with $0\\le k\\le n-2$ is composite, and choose the least such $k$. Let $p$ be a prime divisor with $p^2\\le F(k)$.",
+        "Since $F(k)\\le F(n-2)=n^2-2n+2<n^2$, we have $p<n$. Let $r$ be the remainder of $k$ modulo $p$ and set $$t=\\min\\{r,p-1-r\\}.$$ Then $0\\le t\\le(p-1)/2$.",
+        "Either $t\\equiv k\\pmod p$ or $t\\equiv-k-1\\pmod p$. Because $F(-k-1)=F(k)$, in either case $p\\mid F(t)$. Also $F(t)\\ge n>p$, so $F(t)$ is composite.",
+        "Minimality of $k$ therefore forces $t\\ge k$. Hence $$k\\le t\\le\\frac{p-1}{2},\\qquad p\\ge2k+1.$$",
+        "Now $$k^2+k+n=F(k)\\ge p^2\\ge(2k+1)^2,$$ so $n\\ge3k^2+3k+1>3k^2$. Thus $k<\\sqrt{n/3}$, where the hypothesis says $F(k)$ is prime. This contradiction proves the assertion."
+      ],
+      "stepsZh": [
+        "反设存在 $0\\le k\\le n-2$ 使 $F(k)$ 为合数，并取这样的最小 $k$。令 $p$ 为满足 $p^2\\le F(k)$ 的一个素因子。",
+        "因为 $F(k)\\le F(n-2)=n^2-2n+2<n^2$，所以 $p<n$。设 $r$ 是 $k$ 除以 $p$ 的余数，并令 $$t=\\min\\{r,p-1-r\\}$$，则 $0\\le t\\le(p-1)/2$。",
+        "或者 $t\\equiv k\\pmod p$，或者 $t\\equiv-k-1\\pmod p$。由于 $F(-k-1)=F(k)$，两种情形都给出 $p\\mid F(t)$。又有 $F(t)\\ge n>p$，所以 $F(t)$ 也是合数。",
+        "由 $k$ 的最小性，必须有 $t\\ge k$。因此 $$k\\le t\\le\\frac{p-1}{2},\\qquad p\\ge2k+1$$。",
+        "于是 $$k^2+k+n=F(k)\\ge p^2\\ge(2k+1)^2$$，从而 $n\\ge3k^2+3k+1>3k^2$。因此 $k<\\sqrt{n/3}$，但题设在此区间断言 $F(k)$ 为素数，矛盾。"
+      ]
+    }]
+  }
+}
