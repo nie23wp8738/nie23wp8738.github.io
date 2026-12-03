@@ -1,0 +1,202 @@
+{
+  "imo-2001-q1": {
+    "summary": "Let $ABC$ be an acute triangle with circumcenter $O$, and let $P$ be the foot of the altitude from $A$ to $BC$. If $\\angle BCA\\ge \\angle ABC+30^\\circ$, prove that $$\\angle CAB+\\angle COP<90^\\circ.$$",
+    "summaryZh": "设 $ABC$ 为锐角三角形，$O$ 为其外心，$P$ 为从 $A$ 向 $BC$ 所作高的垂足。若 $\\angle BCA\\ge \\angle ABC+30^\\circ$，证明 $$\\angle CAB+\\angle COP<90^\\circ.$$",
+    "answer": "The strict inequality $\\angle CAB+\\angle COP<90^\\circ$ always holds under the stated hypotheses.",
+    "answerZh": "在题设条件下恒有严格不等式 $\\angle CAB+\\angle COP<90^\\circ$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2001/2001_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Translate the angle comparison into a side inequality",
+        "titleZh": "把角度比较转化为边长不等式",
+        "credit": "International Mathematical Olympiad 2001, Problem 1. The reduction follows Evan Chen's IMO 2001 Solution Notes; the bilingual derivation is expanded and independently checked here.",
+        "topics": [
+          {"en": "Circumcenter geometry", "zh": "外心几何"},
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Extended sine rule", "zh": "正弦定理"},
+          {"en": "Trigonometric inequalities", "zh": "三角不等式"}
+        ],
+        "steps": [
+          "Write $A=\\angle CAB$, $B=\\angle ABC$, $C=\\angle BCA$, and let $R$ be the circumradius. Since $OBC$ is isosceles and $\\angle BOC=2A$, $$\\angle OCP=\\angle OCB=90^\\circ-A.$$ Thus the required result is equivalent to $\\angle COP<\\angle OCP$ in triangle $COP$.",
+          "In triangle $COP$, the larger angle faces the larger side. Hence it is enough to prove $CP<OP$. Because $P$ lies inside the circumcircle, the intersecting-chords identity gives $$PB\\cdot PC=R^2-OP^2.$$ Therefore $$PC<OP\\iff PC^2<R^2-PB\\cdot PC\\iff PC\\cdot BC<R^2.$$",
+          "Use the usual side notation $a=BC$ and $b=CA$. Since $PC=b\\cos C$, the last inequality becomes $ab\\cos C<R^2$. The extended sine rule $a=2R\\sin A$, $b=2R\\sin B$ reduces this to $$4\\sin A\\sin B\\cos C<1.$$",
+          "The hypothesis and acuteness give $30^\\circ\\le C-B<90^\\circ$, so $\\sin(C-B)\\ge1/2$. Hence $$\\sin B\\cos C=\\frac{\\sin(B+C)-\\sin(C-B)}2\\le\\frac{1-1/2}{2}=\\frac14.$$",
+          "Finally $A<90^\\circ$, so $\\sin A<1$. Consequently $4\\sin A\\sin B\\cos C<1$, which retraces the equivalences above and yields $\\angle COP<90^\\circ-A$. Therefore $\\angle CAB+\\angle COP<90^\\circ$."
+        ],
+        "stepsZh": [
+          "记 $A=\\angle CAB$、$B=\\angle ABC$、$C=\\angle BCA$，外接圆半径为 $R$。由于三角形 $OBC$ 为等腰三角形且 $\\angle BOC=2A$，所以 $$\\angle OCP=\\angle OCB=90^\\circ-A.$$ 因此原结论等价于三角形 $COP$ 中的 $\\angle COP<\\angle OCP$。",
+          "三角形中大角对大边，故只需证明 $CP<OP$。点 $P$ 位于外接圆内部，由相交弦定理，$$PB\\cdot PC=R^2-OP^2.$$ 因而 $$PC<OP\\iff PC^2<R^2-PB\\cdot PC\\iff PC\\cdot BC<R^2.$$",
+          "采用通常记号 $a=BC,b=CA$。因 $PC=b\\cos C$，上述不等式化为 $ab\\cos C<R^2$。再由扩展正弦定理 $a=2R\\sin A,b=2R\\sin B$，只需证明 $$4\\sin A\\sin B\\cos C<1.$$",
+          "由题设和三角形为锐角可知 $30^\\circ\\le C-B<90^\\circ$，故 $\\sin(C-B)\\ge1/2$。于是 $$\\sin B\\cos C=\\frac{\\sin(B+C)-\\sin(C-B)}2\\le\\frac{1-1/2}{2}=\\frac14.$$",
+          "又因 $A<90^\\circ$，所以 $\\sin A<1$。从而 $4\\sin A\\sin B\\cos C<1$。沿上述等价关系倒推，得到 $\\angle COP<90^\\circ-A$，即 $\\angle CAB+\\angle COP<90^\\circ$。"
+        ]
+      }
+    ]
+  },
+  "imo-2001-q2": {
+    "summary": "For positive real numbers $a,b,c$, prove $$\\frac{a}{\\sqrt{a^2+8bc}}+\\frac{b}{\\sqrt{b^2+8ca}}+\\frac{c}{\\sqrt{c^2+8ab}}\\ge1.$$",
+    "summaryZh": "设 $a,b,c$ 为正实数，证明 $$\\frac{a}{\\sqrt{a^2+8bc}}+\\frac{b}{\\sqrt{b^2+8ca}}+\\frac{c}{\\sqrt{c^2+8ab}}\\ge1.$$",
+    "answer": "The inequality holds, with equality exactly when $a=b=c$.",
+    "answerZh": "该不等式成立，且等号当且仅当 $a=b=c$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2001/2001_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Use Holder followed by a six-term AM-GM estimate",
+        "titleZh": "先用 Holder 不等式，再对六项使用均值不等式",
+        "credit": "International Mathematical Olympiad 2001, Problem 2. The Holder route is recorded in Evan Chen's IMO 2001 Solution Notes; all equality conditions and intermediate estimates are supplied here.",
+        "topics": [
+          {"en": "Holder inequality", "zh": "Holder 不等式"},
+          {"en": "AM-GM inequality", "zh": "均值不等式"},
+          {"en": "Cyclic inequalities", "zh": "轮换不等式"}
+        ],
+        "steps": [
+          "Put $D_a=a^2+8bc$ and define $D_b,D_c$ cyclically. Holder's inequality in the form $$(x_1+x_2+x_3)^2(y_1+y_2+y_3)\\ge\\left(\\sum_{i=1}^3x_i^{2/3}y_i^{1/3}\\right)^3$$ applied to $x_a=a/\\sqrt{D_a}$ and $y_a=aD_a$ gives $$\\left(\\sum_{\\rm cyc}\\frac{a}{\\sqrt{a^2+8bc}}\\right)^2\\left(\\sum_{\\rm cyc}a(a^2+8bc)\\right)\\ge(a+b+c)^3.$$",
+          "The second factor is $$\\sum_{\\rm cyc}a(a^2+8bc)=a^3+b^3+c^3+24abc.$$",
+          "Expand the cube: $$(a+b+c)^3-(a^3+b^3+c^3+24abc)=3\\sum_{\\rm sym}a^2b-18abc.$$ The six positive numbers $a^2b,a^2c,b^2a,b^2c,c^2a,c^2b$ have geometric mean $abc$, so their sum is at least $6abc$. Thus the displayed difference is nonnegative.",
+          "Consequently $\\sum a(a^2+8bc)\\le(a+b+c)^3$. Substitute this upper bound into the Holder estimate to obtain $$(a+b+c)^3\\left(\\sum_{\\rm cyc}\\frac{a}{\\sqrt{a^2+8bc}}\\right)^2\\ge(a+b+c)^3.$$ Since $a+b+c>0$, taking square roots proves the result. Equality in the six-term AM-GM estimate forces $a=b=c$, and direct substitution confirms equality there."
+        ],
+        "stepsZh": [
+          "令 $D_a=a^2+8bc$，并轮换定义 $D_b,D_c$。对 $x_a=a/\\sqrt{D_a}$、$y_a=aD_a$ 使用 Holder 不等式 $$(x_1+x_2+x_3)^2(y_1+y_2+y_3)\\ge\\left(\\sum_{i=1}^3x_i^{2/3}y_i^{1/3}\\right)^3,$$ 得到 $$\\left(\\sum_{\\rm cyc}\\frac{a}{\\sqrt{a^2+8bc}}\\right)^2\\left(\\sum_{\\rm cyc}a(a^2+8bc)\\right)\\ge(a+b+c)^3.$$",
+          "第二个因子为 $$\\sum_{\\rm cyc}a(a^2+8bc)=a^3+b^3+c^3+24abc.$$",
+          "展开立方可得 $$(a+b+c)^3-(a^3+b^3+c^3+24abc)=3\\sum_{\\rm sym}a^2b-18abc.$$ 六个正数 $a^2b,a^2c,b^2a,b^2c,c^2a,c^2b$ 的几何平均数为 $abc$，所以它们的和至少为 $6abc$。故上式右端非负。",
+          "因此 $\\sum a(a^2+8bc)\\le(a+b+c)^3$。把这个上界代回 Holder 估计，得到 $$(a+b+c)^3\\left(\\sum_{\\rm cyc}\\frac{a}{\\sqrt{a^2+8bc}}\\right)^2\\ge(a+b+c)^3.$$ 由于 $a+b+c>0$，开平方即得结论。六项均值不等式取等要求 $a=b=c$；直接代入也确实取等。"
+        ]
+      }
+    ]
+  },
+  "imo-2001-q3": {
+    "summary": "Twenty-one girls and twenty-one boys enter a mathematics contest. Every contestant solves at most six problems, while every girl-boy pair has at least one problem solved by both members of the pair. Prove that some problem is solved by at least three girls and at least three boys.",
+    "summaryZh": "21 名女生和 21 名男生参加数学竞赛。每位参赛者至多解出 6 道题；对任意一名女生和一名男生，至少有一道题被两人共同解出。证明：存在一道题，至少有 3 名女生和 3 名男生解出。",
+    "answer": "At least one problem must have at least three female and at least three male solvers.",
+    "answerZh": "必有一道题同时至少被 3 名女生和 3 名男生解出。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2001/2001_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Color a girl-boy incidence grid and count one column",
+        "titleZh": "给男女配对表格染色并统计一列",
+        "credit": "International Mathematical Olympiad 2001, Problem 3. The incidence-grid strategy follows Evan Chen's IMO 2001 Solution Notes; the coloring rule is made deterministic and the contradiction is detailed here.",
+        "topics": [
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Incidence matrices", "zh": "关联矩阵"},
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Contrapositive", "zh": "逆否命题"}
+        ],
+        "steps": [
+          "Assume the contrary: no problem has at least three solvers of each gender. Then every problem is solved either by at most two girls or by at most two boys (possibly both). Form a $21\\times21$ grid whose rows are girls and columns are boys.",
+          "For every cell $(G,B)$, choose one problem solved by both $G$ and $B$. Color the cell green if that chosen problem has at most two female solvers; otherwise color it blue. In the blue case the problem has at least three female solvers, so our contrary assumption guarantees that it has at most two male solvers.",
+          "Of the $441$ cells, at least $221$ have the same color. By interchanging the roles of girls and boys if necessary, suppose at least $221$ cells are green. Some boy's column then contains at least $\\lceil221/21\\rceil=11$ green cells.",
+          "Each problem named in a green cell occurs in at most two rows, because it has at most two female solvers. Thus the $11$ green cells in that column name at least $\\lceil11/2\\rceil=6$ distinct problems, all solved by that boy. If his column contains any blue cell, its problem has at least three female solvers and hence cannot be any of those green-cell problems. The boy would then have solved at least seven problems, a contradiction.",
+          "If the column contains no blue cell, all its $21$ cells are green. They name at least $\\lceil21/2\\rceil=11$ distinct problems solved by the boy, again a contradiction. Therefore the contrary assumption is impossible, proving the claim."
+        ],
+        "stepsZh": [
+          "反设不存在一道题同时有至少 3 名女生和至少 3 名男生解出。于是每道题要么至多有 2 名女生解出，要么至多有 2 名男生解出（也可能两者同时成立）。构造一个 $21\\times21$ 表格，行对应女生，列对应男生。",
+          "对每个单元格 $(G,B)$，选择一道被女生 $G$ 与男生 $B$ 共同解出的题。若这道题至多有 2 名女生解出，就把单元格染成绿色；否则染成蓝色。蓝色对应的题至少有 3 名女生解出，因此由反设，它至多有 2 名男生解出。",
+          "$441$ 个单元格中至少有 $221$ 个同色。必要时交换男女角色，可设至少有 $221$ 个绿色单元格。由抽屉原理，某位男生对应的一列至少有 $\\lceil221/21\\rceil=11$ 个绿色单元格。",
+          "绿色单元格中写入的每道题至多出现在两行，因为它至多有 2 名女生解出。因此该列的 11 个绿色单元格至少涉及 $\\lceil11/2\\rceil=6$ 道不同的题，而且这位男生都解出了。若该列还有蓝色单元格，其题目至少有 3 名女生解出，不可能与任何绿色题目相同；于是该男生至少解出 7 道题，矛盾。",
+          "若该列没有蓝色单元格，则整列 21 个单元格均为绿色，至少涉及 $\\lceil21/2\\rceil=11$ 道不同的题，同样与每人至多解出 6 道题矛盾。因此反设不成立，结论得证。"
+        ]
+      }
+    ]
+  },
+  "imo-2001-q4": {
+    "summary": "Let $n>1$ be odd and let $k_1,\\ldots,k_n$ be integers. For every permutation $a=(a_1,\\ldots,a_n)$ of $1,\\ldots,n$, define $S(a)=\\sum_{i=1}^n k_i a_i$. Prove that two distinct permutations $b,c$ satisfy $$n!\\mid S(b)-S(c).$$",
+    "summaryZh": "设 $n>1$ 为奇数，$k_1,\\ldots,k_n$ 为整数。对 $1,\\ldots,n$ 的每个排列 $a=(a_1,\\ldots,a_n)$，定义 $S(a)=\\sum_{i=1}^n k_i a_i$。证明存在两个不同排列 $b,c$，使得 $$n!\\mid S(b)-S(c).$$",
+    "answer": "Two distinct permutations always have congruent $S$-values modulo $n!$.",
+    "answerZh": "必有两个不同排列的 $S$ 值模 $n!$ 同余。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2001/2001_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Sum all residues and contradict complete distinctness",
+        "titleZh": "对全部余数求和，排除两两不同",
+        "credit": "International Mathematical Olympiad 2001, Problem 4. The residue-sum argument follows Evan Chen's IMO 2001 Solution Notes and is written out with the parity step explicit.",
+        "topics": [
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Congruences", "zh": "同余"},
+          {"en": "Permutation symmetry", "zh": "排列对称性"}
+        ],
+        "steps": [
+          "Assume for contradiction that all $n!$ values $S(a)$ are distinct modulo $n!$. They must then form a complete residue system modulo $n!$, so their sum is congruent to $$0+1+\\cdots+(n!-1)=\\frac{n!(n!-1)}2\\not\\equiv0\\pmod{n!},$$ because $n!$ is even.",
+          "On the other hand, fix a position $i$. Across all $n!$ permutations, each number $1,\\ldots,n$ occurs in position $i$ exactly $(n-1)!$ times. Hence $$\\sum_a a_i=(n-1)!(1+\\cdots+n)=(n-1)!\\frac{n(n+1)}2.$$",
+          "Therefore $$\\sum_a S(a)=\\sum_{i=1}^n k_i\\sum_a a_i=n!\\cdot\\frac{n+1}{2}\\sum_{i=1}^n k_i.$$ Since $n$ is odd, $(n+1)/2$ is an integer, and this sum is divisible by $n!$.",
+          "The two conclusions about the same sum contradict each other. Thus two values $S(b),S(c)$ have the same residue modulo $n!$. Their permutations are distinct, and $n!\\mid S(b)-S(c)$ as required."
+        ],
+        "stepsZh": [
+          "反设全部 $n!$ 个数 $S(a)$ 模 $n!$ 两两不同。它们必构成模 $n!$ 的完全剩余系，因此其和同余于 $$0+1+\\cdots+(n!-1)=\\frac{n!(n!-1)}2\\not\\equiv0\\pmod{n!},$$ 因为 $n!$ 为偶数。",
+          "另一方面，固定位置 $i$。在全部 $n!$ 个排列中，$1,\\ldots,n$ 中的每个数恰在第 $i$ 位出现 $(n-1)!$ 次。因此 $$\\sum_a a_i=(n-1)!(1+\\cdots+n)=(n-1)!\\frac{n(n+1)}2.$$",
+          "于是 $$\\sum_a S(a)=\\sum_{i=1}^n k_i\\sum_a a_i=n!\\cdot\\frac{n+1}{2}\\sum_{i=1}^n k_i.$$ 由于 $n$ 为奇数，$(n+1)/2$ 是整数，所以这个总和能被 $n!$ 整除。",
+          "同一个总和得到相互矛盾的两个结论，故反设不成立。于是存在两个不同排列 $b,c$，其 $S$ 值模 $n!$ 同余，即 $n!\\mid S(b)-S(c)$。"
+        ]
+      }
+    ]
+  },
+  "imo-2001-q5": {
+    "summary": "In triangle $ABC$, the internal bisectors of $\\angle A$ and $\\angle B$ meet $BC$ and $CA$ at $P$ and $Q$, respectively. Given $\\angle A=60^\\circ$ and $$AB+BP=AQ+QB,$$ determine all three angles of the triangle.",
+    "summaryZh": "在三角形 $ABC$ 中，$\\angle A$ 与 $\\angle B$ 的内角平分线分别交 $BC$、$CA$ 于 $P$、$Q$。已知 $\\angle A=60^\\circ$ 且 $$AB+BP=AQ+QB,$$ 求三角形的三个内角。",
+    "answer": "$(\\angle A,\\angle B,\\angle C)=(60^\\circ,80^\\circ,40^\\circ)$.",
+    "answerZh": "$(\\angle A,\\angle B,\\angle C)=(60^\\circ,80^\\circ,40^\\circ)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2001/2001_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Use the sine rule and solve the resulting trigonometric equation",
+        "titleZh": "用正弦定理建立并求解三角方程",
+        "credit": "International Mathematical Olympiad 2001, Problem 5. The trigonometric route follows Evan Chen's IMO 2001 Solution Notes; admissible ranges and excluded roots are verified explicitly here.",
+        "topics": [
+          {"en": "Angle bisectors", "zh": "角平分线"},
+          {"en": "Sine rule", "zh": "正弦定理"},
+          {"en": "Sum-to-product identities", "zh": "和差化积"},
+          {"en": "Trigonometric equations", "zh": "三角方程"}
+        ],
+        "steps": [
+          "Set $x=\\angle ABQ=\\angle QBC=\\tfrac12\\angle B$. Since $\\angle A=60^\\circ$, we have $0<x<60^\\circ$ and $\\angle C=120^\\circ-2x$. The relevant angles are $$\\angle APB=150^\\circ-2x,\\qquad \\angle AQB=120^\\circ-x.$$",
+          "Apply the sine rule in triangles $ABP$ and $ABQ$: $$\\frac{BP}{AB}=\\frac{\\sin30^\\circ}{\\sin(150^\\circ-2x)},\\quad \\frac{AQ}{AB}=\\frac{\\sin x}{\\sin(120^\\circ-x)},\\quad \\frac{QB}{AB}=\\frac{\\sin60^\\circ}{\\sin(120^\\circ-x)}.$$",
+          "Divide the given length equality by $AB$. It becomes $$1+\\frac{\\sin30^\\circ}{\\sin(150^\\circ-2x)}=\\frac{\\sin x+\\sin60^\\circ}{\\sin(120^\\circ-x)}.$$ Because $\\sin(120^\\circ-x)=\\sin(x+60^\\circ)$, the right side equals $$\\frac{\\cos(x/2-30^\\circ)}{\\cos(x/2+30^\\circ)}.$$",
+          "Put $y=x/2$, so $0<y<30^\\circ$. Subtracting $1$ from the last ratio and simplifying turns the equation into $$\\cos(y+30^\\circ)=2\\sin y\\sin(150^\\circ-4y).$$ Product-to-sum gives $$\\cos(y+30^\\circ)+\\cos(5y+30^\\circ)=\\cos(3y+30^\\circ),$$ hence $$\\cos(3y+30^\\circ)\\bigl(2\\cos2y-1\\bigr)=0.$$",
+          "Within $0<y<30^\\circ$, the equation $2\\cos2y-1=0$ would force the excluded endpoint $y=30^\\circ$. The other factor gives $3y+30^\\circ=90^\\circ$, so $y=20^\\circ$ and $x=40^\\circ$.",
+          "Therefore $\\angle B=2x=80^\\circ$ and $\\angle C=120^\\circ-2x=40^\\circ$. These angles make every denominator above positive, and reversing the identities verifies the original length equation, so this is the unique solution."
+        ],
+        "stepsZh": [
+          "令 $x=\\angle ABQ=\\angle QBC=\\tfrac12\\angle B$。由 $\\angle A=60^\\circ$，有 $0<x<60^\\circ$，且 $\\angle C=120^\\circ-2x$。相关角度为 $$\\angle APB=150^\\circ-2x,\\qquad \\angle AQB=120^\\circ-x.$$",
+          "分别在三角形 $ABP$ 与 $ABQ$ 中使用正弦定理：$$\\frac{BP}{AB}=\\frac{\\sin30^\\circ}{\\sin(150^\\circ-2x)},\\quad \\frac{AQ}{AB}=\\frac{\\sin x}{\\sin(120^\\circ-x)},\\quad \\frac{QB}{AB}=\\frac{\\sin60^\\circ}{\\sin(120^\\circ-x)}.$$",
+          "把题设长度等式两边除以 $AB$，得到 $$1+\\frac{\\sin30^\\circ}{\\sin(150^\\circ-2x)}=\\frac{\\sin x+\\sin60^\\circ}{\\sin(120^\\circ-x)}.$$ 又因 $\\sin(120^\\circ-x)=\\sin(x+60^\\circ)$，右端等于 $$\\frac{\\cos(x/2-30^\\circ)}{\\cos(x/2+30^\\circ)}.$$",
+          "令 $y=x/2$，则 $0<y<30^\\circ$。把最后一个比值减去 $1$ 并化简，方程变为 $$\\cos(y+30^\\circ)=2\\sin y\\sin(150^\\circ-4y).$$ 使用积化和差公式可得 $$\\cos(y+30^\\circ)+\\cos(5y+30^\\circ)=\\cos(3y+30^\\circ),$$ 从而 $$\\cos(3y+30^\\circ)\\bigl(2\\cos2y-1\\bigr)=0.$$",
+          "在 $0<y<30^\\circ$ 内，$2\\cos2y-1=0$ 只会给出被排除的端点 $y=30^\\circ$。另一因子给出 $3y+30^\\circ=90^\\circ$，故 $y=20^\\circ,x=40^\\circ$。",
+          "因此 $\\angle B=2x=80^\\circ$，$\\angle C=120^\\circ-2x=40^\\circ$。这些角使上述各分母均为正，反向代回全部恒等式可验证原长度等式，所以这是唯一解。"
+        ]
+      }
+    ]
+  },
+  "imo-2001-q6": {
+    "summary": "Let integers $a>b>c>d>0$ satisfy $$ac+bd=(b+d+a-c)(b+d-a+c).$$ Prove that $ab+cd$ is not a prime number.",
+    "summaryZh": "设整数 $a>b>c>d>0$ 满足 $$ac+bd=(b+d+a-c)(b+d-a+c).$$ 证明 $ab+cd$ 不是素数。",
+    "answer": "$ab+cd$ must be composite.",
+    "answerZh": "$ab+cd$ 必为合数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2001/2001_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Derive an integer product identity and use primality",
+        "titleZh": "导出整数乘积恒等式并利用素性",
+        "credit": "International Mathematical Olympiad 2001, Problem 6. The key identity is equivalent to the Ptolemy route in Evan Chen's IMO 2001 Solution Notes; an entirely algebraic derivation is presented here.",
+        "topics": [
+          {"en": "Algebraic identities", "zh": "代数恒等式"},
+          {"en": "Divisibility", "zh": "整除"},
+          {"en": "Prime numbers", "zh": "素数"},
+          {"en": "Rearrangement inequalities", "zh": "重排比较"}
+        ],
+        "steps": [
+          "Expand the given equation: $$ac+bd=(b+d)^2-(a-c)^2.$$ Rearrangement gives the equivalent relation $$a^2-ac+c^2=b^2+bd+d^2.\\tag{1}$$",
+          "A direct expansion shows $$\\begin{aligned}&(ac+bd)(a^2-ac+c^2)-(ab+cd)(ad+bc)\\\\&=ac\\bigl[(a^2-ac+c^2)-(b^2+bd+d^2)\\bigr].\\end{aligned}$$ By (1), the bracket is zero, so $$ (ac+bd)(a^2-ac+c^2)=(ab+cd)(ad+bc).\\tag{2}$$",
+          "The strict ordering of the variables gives $$ab+cd-(ac+bd)=(a-d)(b-c)>0$$ and $$ac+bd-(ad+bc)=(a-b)(c-d)>0.$$ Thus, with $p=ab+cd$, $$0<ad+bc<ac+bd<p.\\tag{3}$$",
+          "Assume for contradiction that $p$ is prime. Equation (2) says that $p$ divides the product $(ac+bd)(a^2-ac+c^2)$. By (3), $0<ac+bd<p$, so $p$ does not divide $ac+bd$. Euclid's lemma therefore gives $p\\mid a^2-ac+c^2$.",
+          "Write $a^2-ac+c^2=pt$ with a positive integer $t$. Cancelling $p$ in (2) yields $$(ac+bd)t=ad+bc,$$ impossible because the left side is at least $ac+bd$ while (3) says $ad+bc<ac+bd$. Hence $p=ab+cd$ cannot be prime."
+        ],
+        "stepsZh": [
+          "展开题设等式：$$ac+bd=(b+d)^2-(a-c)^2.$$ 移项整理得到等价关系 $$a^2-ac+c^2=b^2+bd+d^2.\\tag{1}$$",
+          "直接展开可验证 $$\\begin{aligned}&(ac+bd)(a^2-ac+c^2)-(ab+cd)(ad+bc)\\\\&=ac\\bigl[(a^2-ac+c^2)-(b^2+bd+d^2)\\bigr].\\end{aligned}$$ 由式 (1)，括号内为零，因此 $$ (ac+bd)(a^2-ac+c^2)=(ab+cd)(ad+bc).\\tag{2}$$",
+          "变量的严格大小关系给出 $$ab+cd-(ac+bd)=(a-d)(b-c)>0$$ 以及 $$ac+bd-(ad+bc)=(a-b)(c-d)>0.$$ 令 $p=ab+cd$，则 $$0<ad+bc<ac+bd<p.\\tag{3}$$",
+          "反设 $p$ 为素数。式 (2) 表明 $p$ 整除乘积 $(ac+bd)(a^2-ac+c^2)$。由式 (3)，$0<ac+bd<p$，所以 $p$ 不整除 $ac+bd$。由欧几里得引理，必有 $p\\mid a^2-ac+c^2$。",
+          "写成 $a^2-ac+c^2=pt$，其中 $t$ 为正整数。在式 (2) 中约去 $p$，得到 $$(ac+bd)t=ad+bc.$$ 左端至少为 $ac+bd$，而式 (3) 表明右端严格小于 $ac+bd$，矛盾。因此 $p=ab+cd$ 不可能为素数。"
+        ]
+      }
+    ]
+  }
+}
