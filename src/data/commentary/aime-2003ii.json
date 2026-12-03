@@ -1,0 +1,475 @@
+{
+  "aime-2003ii-q1": {
+    "summary": "Three positive integers have product $N$ equal to six times their sum, and the largest one equals the sum of the other two. Determine the sum of all possible values of $N$.",
+    "summaryZh": "三个正整数的乘积为 $N$，且 $N$ 等于三数之和的 $6$ 倍；其中一个数等于另外两个数之和。求所有可能的 $N$ 之和。",
+    "answer": "336",
+    "answerZh": "336",
+    "methods": [
+      {
+        "title": "Reduce to factor pairs",
+        "titleZh": "化为因数对枚举",
+        "topics": [
+          { "en": "Diophantine equations", "zh": "丢番图方程" },
+          { "en": "Factor pairs", "zh": "因数对" }
+        ],
+        "steps": [
+          "Call the two smaller integers $a,b$ and the third one $c=a+b$. The given condition is $abc=6(a+b+c)$.",
+          "Because $a+b+c=2c$, the equation becomes $abc=12c$. Since $c>0$, cancellation gives $ab=12$.",
+          "Up to interchanging $a$ and $b$, the positive factor pairs are $(1,12),(2,6),(3,4)$. Thus $c$ is respectively $13,8,7$.",
+          "Also $N=12c$, so the possible products are $156,96,84$. Their sum is $156+96+84=336$."
+        ],
+        "stepsZh": [
+          "设两个较小的正整数为 $a,b$，第三个为 $c=a+b$。题设条件写成 $abc=6(a+b+c)$。",
+          "由于 $a+b+c=2c$，方程化为 $abc=12c$。又因 $c>0$，约去 $c$ 得 $ab=12$。",
+          "不计 $a,b$ 的交换，正因数对为 $(1,12),(2,6),(3,4)$，对应的 $c$ 分别为 $13,8,7$。",
+          "又有 $N=12c$，所以可能的乘积为 $156,96,84$，总和是 $156+96+84=336$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/1"
+  },
+  "aime-2003ii-q2": {
+    "summary": "Let $N$ be the largest multiple of $8$ whose decimal digits are all distinct. Find the remainder when $N$ is divided by $1000$.",
+    "summaryZh": "设 $N$ 是十进制各位数字互不相同的最大 $8$ 的倍数。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "120",
+    "answerZh": "120",
+    "methods": [
+      {
+        "title": "Maximize the prefix, then test divisibility by 8",
+        "titleZh": "先最大化前缀，再检验被8整除",
+        "topics": [
+          { "en": "Divisibility by 8", "zh": "被8整除判定" },
+          { "en": "Decimal digits", "zh": "十进制数字" }
+        ],
+        "steps": [
+          "A largest number with no repeated digit should use all ten digits; otherwise an unused digit can be inserted to create a larger number.",
+          "Divisibility by $8$ depends only on the last three digits. To maximize the number, place $9,8,7,6,5,4,3$ first, leaving $0,1,2$ for the final three positions.",
+          "The six endings are $012,021,102,120,201,210$. Among them only $120$ is divisible by $8$.",
+          "Hence the maximal number ends in $120$, and its remainder modulo $1000$ is $120$."
+        ],
+        "stepsZh": [
+          "各位数字互异的最大数应使用全部十个数字；若有数字未使用，就可以插入该数字得到位数更多的更大整数。",
+          "一个整数能否被 $8$ 整除只由末三位决定。为使整个数最大，前七位依次放 $9,8,7,6,5,4,3$，末三位只能使用 $0,1,2$。",
+          "六种末三位是 $012,021,102,120,201,210$，其中只有 $120$ 能被 $8$ 整除。",
+          "因此最大整数的末三位为 $120$，除以 $1000$ 的余数就是 $120$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/2"
+  },
+  "aime-2003ii-q3": {
+    "summary": "A seven-letter word uses only $A,B,C$. It is called good when the adjacent pairs $AB$, $BC$, and $CA$ never occur. Count all good words.",
+    "summaryZh": "一个七字母单词只使用 $A,B,C$。若相邻位置从不出现 $AB$、$BC$ 或 $CA$，则称其为好单词。求好单词的总数。",
+    "answer": "192",
+    "answerZh": "192",
+    "methods": [
+      {
+        "title": "Count choices position by position",
+        "titleZh": "逐位使用乘法原理",
+        "topics": [
+          { "en": "Restricted words", "zh": "限制排列" },
+          { "en": "Multiplication principle", "zh": "乘法原理" }
+        ],
+        "steps": [
+          "The first position may be any of $A,B,C$, giving $3$ choices.",
+          "After $A$, only $A$ or $C$ is allowed; after $B$, only $A$ or $B$ is allowed; after $C$, only $B$ or $C$ is allowed.",
+          "Thus, regardless of the preceding letter, every later position has exactly $2$ choices.",
+          "There are six positions after the first, so the count is $3\\cdot2^6=192$."
+        ],
+        "stepsZh": [
+          "第一位可以任取 $A,B,C$，共有 $3$ 种选择。",
+          "$A$ 后只能接 $A$ 或 $C$；$B$ 后只能接 $A$ 或 $B$；$C$ 后只能接 $B$ 或 $C$。",
+          "因此无论前一个字母是什么，后续每一位都恰有 $2$ 种选择。",
+          "第一位之后还有六位，故好单词共有 $3\\cdot2^6=192$ 个。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/3"
+  },
+  "aime-2003ii-q4": {
+    "summary": "The four face centers of a regular tetrahedron form a smaller tetrahedron. If the smaller-to-larger volume ratio is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "正四面体四个面的中心组成一个较小四面体。若小四面体与原四面体的体积比为最简分数 $m/n$，求 $m+n$。",
+    "answer": "028",
+    "answerZh": "028",
+    "methods": [
+      {
+        "title": "Use the centroid homothety",
+        "titleZh": "利用以重心为中心的位似",
+        "topics": [
+          { "en": "Centroids", "zh": "重心" },
+          { "en": "Similarity and volume", "zh": "相似与体积比" }
+        ],
+        "steps": [
+          "Let the vertex position vectors be $A,B,C,D$ and let $G=(A+B+C+D)/4$ be the tetrahedron's centroid.",
+          "The center of the face opposite $A$ is $(B+C+D)/3=(4G-A)/3=G-(A-G)/3$.",
+          "The same formula holds for all four vertices, so the face-center tetrahedron is the image of the original under a homothety centered at $G$ with signed ratio $-1/3$.",
+          "Volumes scale by the cube of the length ratio, giving $m/n=(1/3)^3=1/27$. Therefore $m+n=28$."
+        ],
+        "stepsZh": [
+          "以 $A,B,C,D$ 表示四个顶点的位置向量，并设四面体重心为 $G=(A+B+C+D)/4$。",
+          "$A$ 对面三角形的中心为 $(B+C+D)/3=(4G-A)/3=G-(A-G)/3$。",
+          "其他三个面也满足同样关系，所以面心四面体是原四面体关于 $G$、位似比为 $-1/3$ 的像。",
+          "体积按线性比的三次方缩放，故 $m/n=(1/3)^3=1/27$，从而 $m+n=28$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/4"
+  },
+  "aime-2003ii-q5": {
+    "summary": "A radius-$6$ cylindrical log is cut by two planes. One plane is perpendicular to the cylinder axis; the other makes a $45^\\circ$ angle with it, and their intersection line touches the log at exactly one point. Find $n$ when the wedge volume is $n\\pi$.",
+    "summaryZh": "半径为 $6$ 的圆柱木料被两个贯穿木料的平面切割：第一平面垂直于圆柱轴，第二平面与第一平面成 $45^\\circ$，且两平面的交线与木料恰有一个公共点。若切下楔体体积为 $n\\pi$，求 $n$。",
+    "answer": "216",
+    "answerZh": "216",
+    "methods": [
+      {
+        "title": "Pair symmetric points in the circular base",
+        "titleZh": "配对圆底内的中心对称点",
+        "topics": [
+          { "en": "Cavalieri's principle", "zh": "卡瓦列里原理" },
+          { "en": "Symmetry", "zh": "对称性" }
+        ],
+        "steps": [
+          "Regard the perpendicular cut as the base plane. The line where the two planes meet is tangent to the radius-$6$ circular cross-section because it has exactly one point in the log.",
+          "Since the second plane is inclined by $45^\\circ$, its height above the base increases at slope $1$ in the direction perpendicular to the tangent line.",
+          "At a point of the disk and its reflection through the center, the two heights add to the disk's diameter, $12$. Thus the average wedge height over each symmetric pair is $6$.",
+          "The volume is therefore base area times average height: $\\pi\\cdot6^2\\cdot6=216\\pi$. Hence $n=216$."
+        ],
+        "stepsZh": [
+          "把垂直于圆柱轴的切面视为底面。两切面的交线与木料只有一个公共点，因此它是半径为 $6$ 的圆形截面的切线。",
+          "第二切面与底面成 $45^\\circ$，所以沿垂直于切线的方向，其高度以斜率 $1$ 线性增加。",
+          "圆盘内任一点与其关于圆心的对称点到切线的距离之和为直径 $12$，故两点上方楔体高度之和为 $12$，平均高度为 $6$。",
+          "于是体积等于底面积乘平均高度：$\\pi\\cdot6^2\\cdot6=216\\pi$，所以 $n=216$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/5"
+  },
+  "aime-2003ii-q6": {
+    "summary": "Triangle $ABC$ has side lengths $13,14,15$ and centroid $G$. Rotate the triangle $180^\\circ$ about $G$ to obtain $A'B'C'$. Find the area of the union of the two triangular regions.",
+    "summaryZh": "三角形 $ABC$ 的三边长为 $13,14,15$，重心为 $G$。将其绕 $G$ 旋转 $180^\\circ$ 得到 $A'B'C'$。求两个三角形区域并集的面积。",
+    "answer": "112",
+    "answerZh": "112",
+    "methods": [
+      {
+        "title": "Measure the three exposed corner triangles",
+        "titleZh": "计算三个露出的相似角部三角形",
+        "topics": [
+          { "en": "Centroid geometry", "zh": "重心几何" },
+          { "en": "Heron's formula", "zh": "海伦公式" }
+        ],
+        "steps": [
+          "A half-turn about $G$ makes $A'B'C'$ congruent to $ABC$, with corresponding sides parallel.",
+          "Take $BC$ as a base and let the altitude from $A$ be $h$. The centroid is $h/3$ above $BC$, so $A'$ lies $h/3$ below $BC$, while $B'C'$ lies $2h/3$ above it.",
+          "Consequently $BC$ cuts from $A'B'C'$ a corner triangle similar to the full triangle with length ratio $1/3$ and area ratio $1/9$. The same reasoning applies at all three sides.",
+          "The part of the rotated triangle outside $ABC$ has area $3\\cdot[ABC]/9=[ABC]/3$, so the union has area $4[ABC]/3$.",
+          "For sides $13,14,15$, the semiperimeter is $21$, and Heron's formula gives $[ABC]=\\sqrt{21\\cdot8\\cdot7\\cdot6}=84$.",
+          "Thus the union area is $(4/3)\\cdot84=112$."
+        ],
+        "stepsZh": [
+          "绕 $G$ 半周旋转后，$A'B'C'$ 与 $ABC$ 全等，且对应边互相平行。",
+          "以 $BC$ 为底，设 $A$ 到 $BC$ 的高为 $h$。重心位于 $BC$ 上方 $h/3$，故 $A'$ 位于 $BC$ 下方 $h/3$，而 $B'C'$ 位于其上方 $2h/3$。",
+          "因此直线 $BC$ 从 $A'B'C'$ 切下一个与整个三角形相似、线性比为 $1/3$ 的角部小三角形，其面积比为 $1/9$。另外两边同理。",
+          "旋转后三角形落在 $ABC$ 外的部分面积为 $3[ABC]/9=[ABC]/3$，所以并集面积为 $4[ABC]/3$。",
+          "三边为 $13,14,15$ 时半周长为 $21$，海伦公式给出 $[ABC]=\\sqrt{21\\cdot8\\cdot7\\cdot6}=84$。",
+          "故并集面积为 $(4/3)\\cdot84=112$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/6"
+  },
+  "aime-2003ii-q7": {
+    "summary": "In rhombus $ABCD$, the circumradii of triangles $ABD$ and $ACD$ are $12.5$ and $25$. Find the area of the rhombus.",
+    "summaryZh": "在菱形 $ABCD$ 中，三角形 $ABD$ 与 $ACD$ 的外接圆半径分别为 $12.5$ 和 $25$。求菱形面积。",
+    "answer": "400",
+    "answerZh": "400",
+    "methods": [
+      {
+        "title": "Express the diagonals through a half-angle",
+        "titleZh": "用半角表示两条对角线",
+        "topics": [
+          { "en": "Extended law of sines", "zh": "正弦定理推广" },
+          { "en": "Rhombus diagonals", "zh": "菱形对角线" }
+        ],
+        "steps": [
+          "Let the side length be $s$ and put $\\alpha=\\angle BAC$. Since $AC$ bisects angle $A$, the diagonals are $AC=2s\\cos\\alpha$ and $BD=2s\\sin\\alpha$.",
+          "In $\\triangle ABD$, side $BD$ subtends angle $2\\alpha$, so $12.5=BD/(2\\sin2\\alpha)=s/(2\\cos\\alpha)$.",
+          "In $\\triangle ACD$, side $AC$ subtends an angle with sine $\\sin2\\alpha$, giving $25=AC/(2\\sin2\\alpha)=s/(2\\sin\\alpha)$.",
+          "Dividing these equations yields $\\tan\\alpha=12.5/25=1/2$. Hence $\\sin\\alpha=1/\\sqrt5$, $\\cos\\alpha=2/\\sqrt5$, and $s=50/\\sqrt5=10\\sqrt5$.",
+          "The area is half the product of the diagonals: $2s^2\\sin\\alpha\\cos\\alpha=2\\cdot500\\cdot(2/5)=400$."
+        ],
+        "stepsZh": [
+          "设菱形边长为 $s$，并令 $\\alpha=\\angle BAC$。由于 $AC$ 平分角 $A$，两条对角线为 $AC=2s\\cos\\alpha$、$BD=2s\\sin\\alpha$。",
+          "在 $\\triangle ABD$ 中，边 $BD$ 所对角为 $2\\alpha$，故 $12.5=BD/(2\\sin2\\alpha)=s/(2\\cos\\alpha)$。",
+          "在 $\\triangle ACD$ 中，边 $AC$ 所对角的正弦为 $\\sin2\\alpha$，所以 $25=AC/(2\\sin2\\alpha)=s/(2\\sin\\alpha)$。",
+          "两式相除得 $\\tan\\alpha=12.5/25=1/2$，从而 $\\sin\\alpha=1/\\sqrt5$、$\\cos\\alpha=2/\\sqrt5$，并且 $s=50/\\sqrt5=10\\sqrt5$。",
+          "菱形面积等于对角线乘积的一半，即 $2s^2\\sin\\alpha\\cos\\alpha=2\\cdot500\\cdot(2/5)=400$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/7"
+  },
+  "aime-2003ii-q8": {
+    "summary": "The sequence $1440,1716,1848,\\ldots$ is obtained by multiplying corresponding terms of two arithmetic sequences. Find its eighth term.",
+    "summaryZh": "数列 $1440,1716,1848,\\ldots$ 的每一项由两个等差数列的对应项相乘得到。求该数列第八项。",
+    "answer": "348",
+    "answerZh": "348",
+    "methods": [
+      {
+        "title": "Use constant second differences",
+        "titleZh": "利用恒定二阶差分",
+        "topics": [
+          { "en": "Arithmetic sequences", "zh": "等差数列" },
+          { "en": "Quadratic sequences", "zh": "二次数列" }
+        ],
+        "steps": [
+          "The product of two linear expressions in the term index is quadratic, so the desired sequence has constant second differences.",
+          "The first two differences are $1716-1440=276$ and $1848-1716=132$, so the constant second difference is $132-276=-144$.",
+          "Continue the first differences by subtracting $144$ each time: $-12,-156,-300,-444,-588$.",
+          "Starting from the third term $1848$, the next terms are $1836,1680,1380,936,348$. Therefore the eighth term is $348$."
+        ],
+        "stepsZh": [
+          "两个等差数列的通项都是关于项数的一次式，它们的乘积是二次式，因此所得数列的二阶差分为常数。",
+          "前两个一阶差分为 $1716-1440=276$ 和 $1848-1716=132$，所以二阶差分为 $132-276=-144$。",
+          "之后的一阶差分每次减去 $144$，依次得到 $-12,-156,-300,-444,-588$。",
+          "从第三项 $1848$ 起继续累加，得到 $1836,1680,1380,936,348$，故第八项为 $348$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/8"
+  },
+  "aime-2003ii-q9": {
+    "summary": "Let $P(x)=x^6-x^5-x^3-x^2-x$ and $Q(x)=x^4-x^3-x^2-1$. If $z_1,\\ldots,z_4$ are the roots of $Q$, find $\\sum_{i=1}^4P(z_i)$.",
+    "summaryZh": "设 $P(x)=x^6-x^5-x^3-x^2-x$，$Q(x)=x^4-x^3-x^2-1$。若 $z_1,\\ldots,z_4$ 是 $Q$ 的四个根，求 $\\sum_{i=1}^4P(z_i)$。",
+    "answer": "006",
+    "answerZh": "006",
+    "methods": [
+      {
+        "title": "Reduce modulo $Q$ and apply Vieta",
+        "titleZh": "对 $Q$ 取余并使用韦达定理",
+        "topics": [
+          { "en": "Polynomial remainders", "zh": "多项式余式" },
+          { "en": "Vieta's formulas", "zh": "韦达定理" }
+        ],
+        "steps": [
+          "Polynomial division gives $P(x)=Q(x)(x^2+1)+(x^2-x+1)$.",
+          "For every root $z_i$ of $Q$, this reduces to $P(z_i)=z_i^2-z_i+1$.",
+          "Vieta's formulas for $Q=x^4-x^3-x^2-1$ give $\\sum z_i=1$ and $\\sum_{i<j}z_iz_j=-1$.",
+          "Therefore $\\sum z_i^2=(\\sum z_i)^2-2\\sum_{i<j}z_iz_j=1+2=3$.",
+          "Finally, $\\sum P(z_i)=\\sum z_i^2-\\sum z_i+4=3-1+4=6$, recorded as $006$."
+        ],
+        "stepsZh": [
+          "多项式除法给出 $P(x)=Q(x)(x^2+1)+(x^2-x+1)$。",
+          "对 $Q$ 的任一根 $z_i$，有 $P(z_i)=z_i^2-z_i+1$。",
+          "由 $Q=x^4-x^3-x^2-1$ 的韦达定理，$\\sum z_i=1$，且 $\\sum_{i<j}z_iz_j=-1$。",
+          "所以 $\\sum z_i^2=(\\sum z_i)^2-2\\sum_{i<j}z_iz_j=1+2=3$。",
+          "最终 $\\sum P(z_i)=\\sum z_i^2-\\sum z_i+4=3-1+4=6$，按 AIME 格式记为 $006$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/9"
+  },
+  "aime-2003ii-q10": {
+    "summary": "Two positive integers differ by $60$. Their square roots add to $\\sqrt{k}$ for an integer $k$ that is not a perfect square. Find the largest possible sum of the two integers.",
+    "summaryZh": "两个正整数相差 $60$，它们平方根之和等于 $\\sqrt{k}$，其中整数 $k$ 不是完全平方数。求这两个整数之和的最大值。",
+    "answer": "156",
+    "answerZh": "156",
+    "methods": [
+      {
+        "title": "Turn the radical condition into a difference of squares",
+        "titleZh": "把根式条件化为平方差",
+        "topics": [
+          { "en": "Perfect squares", "zh": "完全平方数" },
+          { "en": "Factorization", "zh": "因式分解" }
+        ],
+        "steps": [
+          "Write the integers as $x$ and $x+60$. If $\\sqrt{x}+\\sqrt{x+60}=\\sqrt{k}$ with integer $k$, squaring shows that $x(x+60)$ must be a square, say $z^2$.",
+          "Complete the square: $(x+30)^2-z^2=900$, hence $(x+30+z)(x+30-z)=900$.",
+          "Both factors must be positive even integers. The relevant pairs $(450,2),(150,6),(90,10),(50,18)$ give $x=196,48,20,4$; the pair $(30,30)$ gives $x=0$ and is excluded.",
+          "For $x=196$, the integers are $196$ and $256$, whose root sum is $30=\\sqrt{900}$; here $k=900$ is a square, so this case is forbidden.",
+          "For $x=48$, the integers are $48$ and $108$, and $\\sqrt{48}+\\sqrt{108}=10\\sqrt3=\\sqrt{300}$, with $300$ nonsquare.",
+          "All remaining valid $x$ are smaller, so the maximum sum is $48+108=156$."
+        ],
+        "stepsZh": [
+          "把两个整数写成 $x$ 与 $x+60$。若 $\\sqrt{x}+\\sqrt{x+60}=\\sqrt{k}$ 且 $k$ 为整数，平方后可知 $x(x+60)$ 必为完全平方数，记为 $z^2$。",
+          "配方得 $(x+30)^2-z^2=900$，即 $(x+30+z)(x+30-z)=900$。",
+          "两个因子必须是正偶数。因数对 $(450,2),(150,6),(90,10),(50,18)$ 分别给出 $x=196,48,20,4$；$(30,30)$ 给出 $x=0$，不合题意。",
+          "当 $x=196$ 时，两数为 $196,256$，平方根之和为 $30=\\sqrt{900}$，但 $900$ 是完全平方数，因此排除。",
+          "当 $x=48$ 时，两数为 $48,108$，且 $\\sqrt{48}+\\sqrt{108}=10\\sqrt3=\\sqrt{300}$，其中 $300$ 不是完全平方数。",
+          "其余合格的 $x$ 更小，所以最大和为 $48+108=156$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/10"
+  },
+  "aime-2003ii-q11": {
+    "summary": "Right triangle $ABC$ has legs $AC=7$, $BC=24$. Let $M$ be the midpoint of hypotenuse $AB$. On the same side of $AB$ as $C$, choose $D$ with $AD=BD=15$. Express $[CDM]=m\\sqrt n/p$ in normalized form and find $m+n+p$.",
+    "summaryZh": "直角三角形 $ABC$ 在 $C$ 处为直角，且 $AC=7$、$BC=24$。$M$ 是斜边 $AB$ 中点；在 $AB$ 与 $C$ 同侧取点 $D$，使 $AD=BD=15$。将 $[CDM]$ 写成规范形式 $m\\sqrt n/p$，求 $m+n+p$。",
+    "answer": "578",
+    "answerZh": "578",
+    "methods": [
+      {
+        "title": "Use perpendicular distances from the hypotenuse midpoint",
+        "titleZh": "利用斜边中点处的垂距",
+        "topics": [
+          { "en": "Right-triangle projections", "zh": "直角三角形射影" },
+          { "en": "Area from base and height", "zh": "底乘高求面积" }
+        ],
+        "steps": [
+          "The hypotenuse is $AB=25$. Since $AD=BD$, point $D$ lies on the perpendicular bisector of $AB$, so $DM\\perp AB$.",
+          "In right triangle $AMD$, $AM=25/2$ and $AD=15$, hence $DM=\\sqrt{15^2-(25/2)^2}=5\\sqrt{11}/2$.",
+          "Let $H$ be the foot from $C$ to $AB$. The right-triangle projection theorem gives $AH=AC^2/AB=49/25$.",
+          "Because $M$ is the midpoint of $AB$, $HM=AM-AH=25/2-49/25=527/50$. This is the perpendicular distance from $C$ to line $DM$.",
+          "Thus $[CDM]=(1/2)(DM)(HM)=\\frac12\\cdot\\frac{5\\sqrt{11}}2\\cdot\\frac{527}{50}=527\\sqrt{11}/40$.",
+          "The normalized parameters are $m=527,n=11,p=40$, so $m+n+p=578$."
+        ],
+        "stepsZh": [
+          "斜边 $AB=25$。由于 $AD=BD$，点 $D$ 位于 $AB$ 的垂直平分线上，因此 $DM\\perp AB$。",
+          "在直角三角形 $AMD$ 中，$AM=25/2$、$AD=15$，故 $DM=\\sqrt{15^2-(25/2)^2}=5\\sqrt{11}/2$。",
+          "设 $H$ 为 $C$ 到 $AB$ 的垂足。直角三角形射影定理给出 $AH=AC^2/AB=49/25$。",
+          "因 $M$ 是 $AB$ 中点，$HM=AM-AH=25/2-49/25=527/50$；这正是 $C$ 到直线 $DM$ 的距离。",
+          "于是 $[CDM]=(1/2)(DM)(HM)=\\frac12\\cdot\\frac{5\\sqrt{11}}2\\cdot\\frac{527}{50}=527\\sqrt{11}/40$。",
+          "规范形式中 $m=527,n=11,p=40$，所以 $m+n+p=578$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/11"
+  },
+  "aime-2003ii-q12": {
+    "summary": "Every member of a committee votes for one of $27$ presidential candidates. For each candidate, the exact vote percentage is at least $1$ less than that candidate's number of votes. Find the smallest possible committee size.",
+    "summaryZh": "委员会每位成员在 $27$ 名主席候选人中投一票。对每位候选人，其准确得票百分数至少比其得票数小 $1$。求委员会人数的最小可能值。",
+    "answer": "134",
+    "answerZh": "134",
+    "methods": [
+      {
+        "title": "Derive a per-candidate lower bound",
+        "titleZh": "推导每名候选人的最低票数",
+        "topics": [
+          { "en": "Inequalities", "zh": "不等式" },
+          { "en": "Extremal construction", "zh": "极值构造" }
+        ],
+        "steps": [
+          "Let the committee have $T$ members and let a candidate receive $v$ votes. The condition is $100v/T\\le v-1$.",
+          "Rearranging gives $v(T-100)\\ge T$. In particular $T>100$ and every candidate must satisfy $v\\ge T/(T-100)$.",
+          "If $T\\le133$, then $T/(T-100)>4$, so every one of the $27$ candidates needs at least $5$ votes. That would require at least $135$ votes, impossible.",
+          "For $T=134$, the bound is $v\\ge134/34$, so $v\\ge4$. Give $4$ votes to each of $26$ candidates and $30$ votes to the last candidate.",
+          "For $v=4$, $400/134<3=v-1$; for $v=30$, $3000/134<29=v-1$. Thus the allocation works and the minimum is $134$."
+        ],
+        "stepsZh": [
+          "设委员会共有 $T$ 人，某候选人得到 $v$ 票。题设条件为 $100v/T\\le v-1$。",
+          "整理得 $v(T-100)\\ge T$。因此 $T>100$，且每位候选人都必须满足 $v\\ge T/(T-100)$。",
+          "若 $T\\le133$，则 $T/(T-100)>4$，所以 $27$ 名候选人每人至少需要 $5$ 票，总票数至少为 $135$，矛盾。",
+          "当 $T=134$ 时，下界为 $v\\ge134/34$，即 $v\\ge4$。可令 $26$ 人各得 $4$ 票，最后一人得 $30$ 票。",
+          "对 $v=4$，有 $400/134<3=v-1$；对 $v=30$，有 $3000/134<29=v-1$。构造成立，故最小人数为 $134$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/12"
+  },
+  "aime-2003ii-q13": {
+    "summary": "A bug performs a random walk on the three vertices of an equilateral triangle, moving at each step to either other vertex with equal probability. Find $m+n$ if the probability of returning to its starting vertex on move $10$ is $m/n$ in lowest terms.",
+    "summaryZh": "一只虫子在等边三角形的三个顶点上随机游走，每一步等概率移动到另外两个顶点之一。若第 $10$ 步后回到起点的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "683",
+    "answerZh": "683",
+    "methods": [
+      {
+        "title": "Solve a one-state probability recurrence",
+        "titleZh": "求解单状态概率递推",
+        "topics": [
+          { "en": "Random walks", "zh": "随机游走" },
+          { "en": "Linear recurrences", "zh": "线性递推" }
+        ],
+        "steps": [
+          "Let $p_t$ be the probability of being at the starting vertex after $t$ moves. Initially $p_0=1$.",
+          "To be home after the next move, the bug must currently be away (probability $1-p_t$) and then choose home (probability $1/2$). Hence $p_{t+1}=(1-p_t)/2$.",
+          "The fixed point is $1/3$. Subtracting it gives $p_{t+1}-1/3=-\\frac12(p_t-1/3)$.",
+          "Since $p_0-1/3=2/3$, we obtain $p_t=1/3+(2/3)(-1/2)^t$.",
+          "At $t=10$, $p_{10}=1/3+2/(3\\cdot1024)=171/512$. The fraction is reduced, so $m+n=171+512=683$."
+        ],
+        "stepsZh": [
+          "设 $p_t$ 为走完 $t$ 步后位于起点的概率，初始时 $p_0=1$。",
+          "下一步后回到起点，必须先不在起点（概率 $1-p_t$），再以概率 $1/2$ 选中起点。因此 $p_{t+1}=(1-p_t)/2$。",
+          "该递推的不动点为 $1/3$。两边减去 $1/3$ 得 $p_{t+1}-1/3=-\\frac12(p_t-1/3)$。",
+          "又因 $p_0-1/3=2/3$，所以 $p_t=1/3+(2/3)(-1/2)^t$。",
+          "取 $t=10$，得 $p_{10}=1/3+2/(3\\cdot1024)=171/512$。该分数已最简，故 $m+n=171+512=683$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/13"
+  },
+  "aime-2003ii-q14": {
+    "summary": "Let $A=(0,0)$ and $B=(b,2)$. A convex equilateral hexagon $ABCDEF$ has $\\angle FAB=120^\\circ$, opposite sides parallel in the pairs $AB\\parallel DE$, $BC\\parallel EF$, $CD\\parallel FA$, and its six distinct vertex heights are $0,2,4,6,8,10$. If its area is $m\\sqrt n$ with $n$ squarefree, find $m+n$.",
+    "summaryZh": "设 $A=(0,0)$、$B=(b,2)$。凸等边六边形 $ABCDEF$ 满足 $\\angle FAB=120^\\circ$，且 $AB\\parallel DE$、$BC\\parallel EF$、$CD\\parallel FA$；六个顶点的纵坐标恰为互异的 $0,2,4,6,8,10$。若面积为 $m\\sqrt n$，其中 $n$ 无平方因子，求 $m+n$。",
+    "answer": "051",
+    "answerZh": "051",
+    "methods": [
+      {
+        "title": "Recover the vertices from central symmetry",
+        "titleZh": "由中心对称恢复全部顶点",
+        "topics": [
+          { "en": "Vectors and rotations", "zh": "向量与旋转" },
+          { "en": "Shoelace and area decomposition", "zh": "鞋带公式与面积分割" }
+        ],
+        "steps": [
+          "Equal opposite parallel sides are traversed in opposite directions, so $\\vec{AB}=\\vec{ED}$, $\\vec{BC}=\\vec{FE}$, and $\\vec{CD}=\\vec{AF}$. Hence the hexagon is centrally symmetric.",
+          "Opposite vertex heights have a common sum. Since the six heights total $30$, that sum is $30/3=10$. Thus $y_D=10$, $y_E=8$, and the remaining heights of $C,F$ are $4,6$.",
+          "Convexity rules out $y_C=4$. Write $\\vec{AB}=(b,2)$ with $b>0$. Equal rise and equal side length force $\\vec{BC}=(-b,2)$ (the choice $(b,2)$ would be collinear), while $\\vec{CD}=(q,6)$ has $|q|<b$. Then $\\det(\\vec{AB},\\vec{BC})=4b>0$ but $\\det(\\vec{BC},\\vec{CD})=-6b-2q<0$, so the turn changes direction. Therefore $y_C=6$ and $y_F=4$.",
+          "Reflect across the $y$-axis if necessary so $b>0$. Rotating $B=(b,2)$ counterclockwise by $120^\\circ$ about $A$ must give $F$; the clockwise image has negative height.",
+          "The rotation formula gives $F=(-b/2-\\sqrt3,\\,\\sqrt3 b/2-1)$. Since $y_F=4$, $b=10/\\sqrt3$, and then $F=(-8/\\sqrt3,4)$.",
+          "Because $\\vec{CD}=\\vec{AF}$, $D=(10/\\sqrt3,10)$ implies $C=(6\\sqrt3,6)$. Central symmetry then gives $E=(0,8)$.",
+          "The resulting vertices are $A=(0,0)$, $B=(10/\\sqrt3,2)$, $C=(6\\sqrt3,6)$, $D=(10/\\sqrt3,10)$, $E=(0,8)$, $F=(-8/\\sqrt3,4)$.",
+          "Decompose the hexagon into parallelogram $ABDE$ and congruent triangles $BCD,EFA$. Their total area is $8(10/\\sqrt3)+2\\cdot\\frac12\\cdot8(8/\\sqrt3)=144/\\sqrt3=48\\sqrt3$.",
+          "Thus $m=48,n=3$, and the requested value is $51$, recorded as $051$."
+        ],
+        "stepsZh": [
+          "等长且平行的对边沿边界方向相反，因此 $\\vec{AB}=\\vec{ED}$、$\\vec{BC}=\\vec{FE}$、$\\vec{CD}=\\vec{AF}$，从而六边形中心对称。",
+          "每对相对顶点的纵坐标之和相同。六个纵坐标总和为 $30$，故每对之和为 $30/3=10$。于是 $y_D=10$、$y_E=8$，而 $C,F$ 的纵坐标为 $4,6$。",
+          "凸性排除 $y_C=4$。设 $\\vec{AB}=(b,2)$ 且 $b>0$。相同的纵向增量与边长迫使 $\\vec{BC}=(-b,2)$（取 $(b,2)$ 会三点共线），而 $\\vec{CD}=(q,6)$ 满足 $|q|<b$。此时 $\\det(\\vec{AB},\\vec{BC})=4b>0$，但 $\\det(\\vec{BC},\\vec{CD})=-6b-2q<0$，转向符号改变，违背凸性。因此 $y_C=6$、$y_F=4$。",
+          "必要时关于 $y$ 轴反射，可设 $b>0$。把 $B=(b,2)$ 绕 $A$ 逆时针旋转 $120^\\circ$ 得到 $F$；顺时针旋转会使 $F$ 的纵坐标为负。",
+          "旋转公式给出 $F=(-b/2-\\sqrt3,\\,\\sqrt3 b/2-1)$。由 $y_F=4$ 得 $b=10/\\sqrt3$，进而 $F=(-8/\\sqrt3,4)$。",
+          "由 $\\vec{CD}=\\vec{AF}$ 以及 $D=(10/\\sqrt3,10)$，得到 $C=(6\\sqrt3,6)$；再由中心对称得到 $E=(0,8)$。",
+          "六个顶点依次为 $A=(0,0)$、$B=(10/\\sqrt3,2)$、$C=(6\\sqrt3,6)$、$D=(10/\\sqrt3,10)$、$E=(0,8)$、$F=(-8/\\sqrt3,4)$。",
+          "把六边形分成平行四边形 $ABDE$ 和全等三角形 $BCD,EFA$，总面积为 $8(10/\\sqrt3)+2\\cdot\\frac12\\cdot8(8/\\sqrt3)=144/\\sqrt3=48\\sqrt3$。",
+          "所以 $m=48,n=3$，所求为 $51$，按 AIME 格式记为 $051$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/14"
+  },
+  "aime-2003ii-q15": {
+    "summary": "Let $P(x)=24x^{24}+\\sum_{j=1}^{23}(24-j)(x^{24-j}+x^{24+j})$. For the distinct zeros $z_k$ of $P$, write $z_k^2=a_k+b_ki$. If $\\sum|b_k|=m+n\\sqrt p$ with squarefree $p$, find $m+n+p$.",
+    "summaryZh": "设 $P(x)=24x^{24}+\\sum_{j=1}^{23}(24-j)(x^{24-j}+x^{24+j})$。对 $P$ 的所有互异零点 $z_k$，写成 $z_k^2=a_k+b_ki$。若 $\\sum|b_k|=m+n\\sqrt p$，其中 $p$ 无平方因子，求 $m+n+p$。",
+    "answer": "015",
+    "answerZh": "015",
+    "methods": [
+      {
+        "title": "Factor by telescoping and sum unit-root sines",
+        "titleZh": "望远镜分解并求单位根正弦和",
+        "topics": [
+          { "en": "Roots of unity", "zh": "单位根" },
+          { "en": "Telescoping polynomials", "zh": "多项式望远镜求和" }
+        ],
+        "steps": [
+          "The coefficients of $P$ rise $1,2,\\ldots,24$ and then fall $23,\\ldots,1$. Multiplication by $1-x$ subtracts adjacent coefficients.",
+          "Therefore $(1-x)P(x)=(x+x^2+\\cdots+x^{24})-(x^{25}+\\cdots+x^{48})=(x+\\cdots+x^{24})(1-x^{24})$.",
+          "For $x\\ne1$, simplify the geometric sum to obtain $P(x)=x((x^{24}-1)/(x-1))^2$. Direct substitution shows $P(1)\\ne0$.",
+          "The distinct zeros are $0$ and the $24$th roots of unity other than $1$: $z_k=e^{2\\pi ik/24}$ for $1\\le k\\le23$.",
+          "For these roots, $z_k^2=e^{\\pi ik/6}$, so $|b_k|=|\\sin(\\pi k/6)|$; the zero $z=0$ contributes nothing.",
+          "Over one six-term period the absolute sines are $1/2,\\sqrt3/2,1,\\sqrt3/2,1/2,0$, whose sum is $2+\\sqrt3$.",
+          "The indices $1$ through $23$ contain three full periods and the first five terms of a fourth. Thus the total is $3(2+\\sqrt3)+(2+\\sqrt3)=8+4\\sqrt3$.",
+          "Hence $m=8,n=4,p=3$, and $m+n+p=15$, recorded as $015$."
+        ],
+        "stepsZh": [
+          "$P$ 的系数依次从 $1,2,\\ldots,24$ 上升，再按 $23,\\ldots,1$ 下降。乘以 $1-x$ 相当于相邻系数作差。",
+          "因此 $(1-x)P(x)=(x+x^2+\\cdots+x^{24})-(x^{25}+\\cdots+x^{48})=(x+\\cdots+x^{24})(1-x^{24})$。",
+          "当 $x\\ne1$ 时化简等比和，得到 $P(x)=x((x^{24}-1)/(x-1))^2$；直接代入可知 $P(1)\\ne0$。",
+          "故互异零点为 $0$ 以及除 $1$ 外的全部 $24$ 次单位根：$z_k=e^{2\\pi ik/24}$，$1\\le k\\le23$。",
+          "对这些单位根，$z_k^2=e^{\\pi ik/6}$，所以 $|b_k|=|\\sin(\\pi k/6)|$；零点 $z=0$ 的贡献为 $0$。",
+          "每个六项周期内绝对正弦值为 $1/2,\\sqrt3/2,1,\\sqrt3/2,1/2,0$，和为 $2+\\sqrt3$。",
+          "指标 $1$ 到 $23$ 包含三个完整周期和第四周期的前五项，因此总和为 $3(2+\\sqrt3)+(2+\\sqrt3)=8+4\\sqrt3$。",
+          "于是 $m=8,n=4,p=3$，故 $m+n+p=15$，按 AIME 格式记为 $015$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2003II/problem/15"
+  }
+}
