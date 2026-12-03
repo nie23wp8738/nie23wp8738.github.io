@@ -1,0 +1,200 @@
+{
+  "usamo-2000-q1": {
+    "summary": "A real-valued function $f$ is called very convex when, for every pair of real numbers $x,y$, $$\\frac{f(x)+f(y)}2\\ge f\\!\\left(\\frac{x+y}2\\right)+|x-y|.$$ Prove that no such function exists.",
+    "summaryZh": "若实值函数 $f$ 对任意实数 $x,y$ 都满足 $$\\frac{f(x)+f(y)}2\\ge f\\!\\left(\\frac{x+y}2\\right)+|x-y|,$$ 则称它为“强凸函数”。证明这样的函数不存在。",
+    "answer": "No real-valued function can satisfy the displayed inequality for every $x,y\\in\\mathbb R$.",
+    "answerZh": "不存在对所有实数 $x,y$ 都满足题设不等式的实值函数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2000-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Amplify the convexity constant on an arithmetic progression",
+        "titleZh": "在等差数列上放大凸性常数",
+        "credit": "MAA USAMO 2000 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's USAMO 2000 solution notes.",
+        "topics": [
+          {"en": "Functional inequalities", "zh": "函数不等式"},
+          {"en": "Convexity", "zh": "凸性"},
+          {"en": "Infinite descent", "zh": "无限递推"}
+        ],
+        "steps": [
+          "For $C\\ge0$, call $f$ $C$-convex if $$\\frac{f(x)+f(y)}2\\ge f\\!\\left(\\frac{x+y}2\\right)+C|x-y|$$ for all real $x,y$. The required function would be $1$-convex.",
+          "Assume that $f$ is $C$-convex. Choose five equally spaced numbers $a<b<c<d<e$ and put $t=e-a>0$. Applying the inequality to $(a,c)$, $(c,e)$, and $(b,d)$ gives $$f(a)+f(c)\\ge2f(b)+Ct,$$ $$f(c)+f(e)\\ge2f(d)+Ct,$$ $$f(b)+f(d)\\ge2f(c)+Ct.$$",
+          "Add the first two inequalities and twice the third. After cancelling $2f(b)+2f(d)+2f(c)$, one obtains $$f(a)+f(e)\\ge2f(c)+4Ct.$$ Since $c=(a+e)/2$, this is exactly the $2C$-convex inequality for the pair $(a,e)$.",
+          "The same argument works inside every interval, so a $C$-convex function is automatically $2C$-convex. Iterating, a $1$-convex function would be $2^m$-convex for every positive integer $m$.",
+          "Fix any distinct $a,e$ and let $c=(a+e)/2$. Then $$\\frac{f(a)+f(e)}2-f(c)\\ge2^m|a-e|$$ for every $m$. The left side is one fixed finite real number, whereas the right side tends to infinity. This contradiction proves that a very convex function cannot exist."
+        ],
+        "stepsZh": [
+          "对 $C\\ge0$，若 $f$ 对所有实数 $x,y$ 满足 $$\\frac{f(x)+f(y)}2\\ge f\\!\\left(\\frac{x+y}2\\right)+C|x-y|,$$ 就称 $f$ 为 $C$-凸函数。题设函数应当是 $1$-凸函数。",
+          "假设 $f$ 是 $C$-凸函数。取五个等距实数 $a<b<c<d<e$，并令 $t=e-a>0$。分别对 $(a,c)$、$(c,e)$、$(b,d)$ 使用不等式，得到 $$f(a)+f(c)\\ge2f(b)+Ct,$$ $$f(c)+f(e)\\ge2f(d)+Ct,$$ $$f(b)+f(d)\\ge2f(c)+Ct.$$",
+          "将前两个不等式与第三个不等式的两倍相加，约去 $2f(b)+2f(d)+2f(c)$ 后得到 $$f(a)+f(e)\\ge2f(c)+4Ct.$$ 因为 $c=(a+e)/2$，这正是点对 $(a,e)$ 的 $2C$-凸不等式。",
+          "同一论证可在任意区间内使用，因此 $C$-凸函数必然也是 $2C$-凸函数。反复迭代可知，若存在 $1$-凸函数，它就对每个正整数 $m$ 都是 $2^m$-凸函数。",
+          "固定不同的 $a,e$，并令 $c=(a+e)/2$。于是对每个 $m$ 都有 $$\\frac{f(a)+f(e)}2-f(c)\\ge2^m|a-e|.$$ 左边是固定的有限实数，右边却趋于无穷，矛盾。因此题设函数不存在。"
+        ]
+      }
+    ]
+  },
+  "usamo-2000-q2": {
+    "summary": "In a triangle $ABC$, the incircle touches $AB,BC,CA$ at $P,Q,R$, respectively, and has radius $r$. Suppose $$5\\left(\\frac1{AP}+\\frac1{BQ}+\\frac1{CR}\\right)-\\frac3{\\min\\{AP,BQ,CR\\}}=\\frac6r.$$ Prove that every triangle satisfying this condition is isosceles and that all such triangles are mutually similar.",
+    "summaryZh": "在三角形 $ABC$ 中，内切圆分别与 $AB,BC,CA$ 相切于 $P,Q,R$，内切圆半径为 $r$。若 $$5\\left(\\frac1{AP}+\\frac1{BQ}+\\frac1{CR}\\right)-\\frac3{\\min\\{AP,BQ,CR\\}}=\\frac6r,$$ 证明所有满足条件的三角形都是等腰三角形，并且彼此相似。",
+    "answer": "Every such triangle has side-length ratio $5:5:8$; hence it is isosceles, and all such triangles are similar.",
+    "answerZh": "所有满足条件的三角形三边之比均为 $5:5:8$，因此它们都是等腰三角形且彼此相似。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2000-notes.pdf#page=4",
+    "methods": [
+      {
+        "title": "Tangent lengths and the equality case of a sharp inequality",
+        "titleZh": "切线长与尖锐不等式的等号条件",
+        "credit": "MAA USAMO 2000 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's USAMO 2000 solution notes.",
+        "topics": [
+          {"en": "Incircle tangent lengths", "zh": "内切圆切线长"},
+          {"en": "Heron's formula", "zh": "海伦公式"},
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"}
+        ],
+        "steps": [
+          "Put $x=AP$, $y=BQ$, and $z=CR$. Equal tangents from one vertex give $$AB=x+y,\\qquad BC=y+z,\\qquad CA=z+x.$$ Thus the semiperimeter is $s=x+y+z$. Heron's formula and $[ABC]=rs$ yield $$r^2=\\frac{xyz}{x+y+z}.\\tag{1}$$",
+          "Relabel the vertices cyclically if necessary so that $x=\\min\\{x,y,z\\}$. The given equality becomes $$\\frac2x+\\frac5y+\\frac5z=\\frac6r.\\tag{2}$$ We prove that the left side is always at least the right side and determine when equality occurs.",
+          "Both sides are positive. On squaring and using (1), the desired inequality is equivalent to $$\\frac4{x^2}+\\frac{25}{y^2}+\\frac{25}{z^2}+\\frac{14}{yz}\\ge\\frac{16}{xy}+\\frac{16}{xz}.\\tag{3}$$ Set $x=1/a$, $y=4/b$, and $z=4/c$. After multiplication by $16$, (3) becomes $$64a^2+25(b+c)^2\\ge64a(b+c)+36bc.$$",
+          "This follows by adding $$16\\bigl(4a^2+(b+c)^2\\bigr)\\ge64a(b+c)$$ and $$9(b+c)^2\\ge36bc.$$ Equality in both occurs exactly when $2a=b+c$ and $b=c$, hence when $a=b=c$. Therefore equality in (2) forces $$x:y:z=1:4:4.$$",
+          "Consequently the sides satisfy $$AB:BC:CA=(x+y):(y+z):(z+x)=5:8:5.$$ Conversely these ratios make both inequalities equalities and satisfy the original condition. Hence every admissible triangle is isosceles with side ratio $5:5:8$, so all of them are similar."
+        ],
+        "stepsZh": [
+          "令 $x=AP$、$y=BQ$、$z=CR$。由同一点向圆所作切线等长，$$AB=x+y,\\qquad BC=y+z,\\qquad CA=z+x.$$ 因此半周长 $s=x+y+z$。结合海伦公式与 $[ABC]=rs$，得到 $$r^2=\\frac{xyz}{x+y+z}.\\tag{1}$$",
+          "必要时循环重命名三个顶点，使 $x=\\min\\{x,y,z\\}$。题设等式化为 $$\\frac2x+\\frac5y+\\frac5z=\\frac6r.\\tag{2}$$ 下面证明左边恒不小于右边，并确定等号条件。",
+          "两边均为正。平方并利用 (1)，目标不等式等价于 $$\\frac4{x^2}+\\frac{25}{y^2}+\\frac{25}{z^2}+\\frac{14}{yz}\\ge\\frac{16}{xy}+\\frac{16}{xz}.\\tag{3}$$ 令 $x=1/a$、$y=4/b$、$z=4/c$。将 (3) 乘以 $16$ 后化为 $$64a^2+25(b+c)^2\\ge64a(b+c)+36bc.$$",
+          "把下列两个不等式相加即可得到上式：$$16\\bigl(4a^2+(b+c)^2\\bigr)\\ge64a(b+c),$$ $$9(b+c)^2\\ge36bc.$$ 二者同时取等当且仅当 $2a=b+c$ 且 $b=c$，也就是 $a=b=c$。所以 (2) 取等必有 $$x:y:z=1:4:4.$$",
+          "于是三边之比为 $$AB:BC:CA=(x+y):(y+z):(z+x)=5:8:5.$$ 反过来，这一比例使上述两个不等式同时取等，也满足原条件。因此每个合格三角形都是边长比为 $5:5:8$ 的等腰三角形，故它们彼此相似。"
+        ]
+      }
+    ]
+  },
+  "usamo-2000-q3": {
+    "summary": "A player holds $R$ red, $W$ white, and $B$ blue cards and plays them one at a time. Playing a blue card costs the number of white cards still held; playing a white card costs twice the number of red cards still held; playing a red card costs three times the number of blue cards still held. Determine the least possible total penalty and, treating cards of one colour as indistinguishable, the number of colour sequences attaining it.",
+    "summaryZh": "玩家手中有 $R$ 张红牌、$W$ 张白牌和 $B$ 张蓝牌，并逐张打出。打出蓝牌时，罚分等于手中剩余白牌数；打出白牌时，罚分等于剩余红牌数的两倍；打出红牌时，罚分等于剩余蓝牌数的三倍。求最小总罚分，并在同色牌不作区分时求达到最小值的颜色顺序数。",
+    "answer": "The minimum is $M=\\min\\{BW,2WR,3RB\\}$. For positive $B,W,R$, the number of optimal colour words is $1$ for a unique minimum; $W+1$ if $BW=2WR<3RB$; $R+1$ if $2WR=3RB<BW$; $B+1$ if $3RB=BW<2WR$; and $B+W+R$ if all three are equal. If a colour count is zero, the optimal colour word is unique.",
+    "answerZh": "最小罚分为 $M=\\min\\{BW,2WR,3RB\\}$。当 $B,W,R$ 均为正数时：若最小项唯一，最优顺序数为 $1$；若 $BW=2WR<3RB$，为 $W+1$；若 $2WR=3RB<BW$，为 $R+1$；若 $3RB=BW<2WR$，为 $B+1$；若三者相等，为 $B+W+R$。若某种颜色数量为零，则最优颜色顺序唯一。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2000-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "Dynamic programming and equality paths",
+        "titleZh": "动态规划与等号路径",
+        "credit": "MAA USAMO 2000 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's USAMO 2000 solution notes.",
+        "topics": [
+          {"en": "Dynamic programming", "zh": "动态规划"},
+          {"en": "Induction", "zh": "归纳法"},
+          {"en": "Optimal sequences", "zh": "最优顺序"}
+        ],
+        "steps": [
+          "Let $F(B,W,R)$ be the minimum remaining penalty. According to the colour of the first card, $$F(B,W,R)=\\min\\!\\begin{cases}W+F(B-1,W,R),\\\\2R+F(B,W-1,R),\\\\3B+F(B,W,R-1).\\end{cases}\\tag{1}$$ If one count is zero, playing the zero-cost colour block first gives penalty $0$ and a unique optimal colour word.",
+          "We prove by induction on $B+W+R$ that $$F(B,W,R)=M:=\\min\\{BW,2WR,3RB\\}.$$ For the blue-first branch, the induction hypothesis gives the minimum of $BW$, $W+2WR$, and $W+3R(B-1)$. The first is at least $M$, and so is the second. For the third: if $W\\ge3R$, compare it with $3RB$; if $W<3R$, compare it with $BW$, obtaining $(B-1)(3R-W)\\ge0$. Hence the entire branch is at least $M$. The white-first and red-first branches follow by the same cyclic comparison.",
+          "Conversely, the blue-first branch contains the candidate $BW$, the white-first branch contains $2WR$, and the red-first branch contains $3RB$. Thus the minimum in (1) is at most $M$. Together with the preceding lower bound this proves the formula.",
+          "Tracking equality in (1) counts the optimal words. A unique smallest product gives one forced block order. If $BW=2WR<3RB$, the words are $$W^kB^BR^RW^{W-k}\\qquad(0\\le k\\le W),$$ giving $W+1$ choices. Cyclically, the other two-way ties give $R+1$ and $B+1$ choices, respectively.",
+          "If all three products are equal, the first card can have any colour. Beginning with blue, white, or red leaves, respectively, $B$, $W$, or $R$ equality paths of the preceding two-way types. These families have different first cards, so they are disjoint and total $B+W+R$. This completes both the minimisation and the count."
+        ],
+        "stepsZh": [
+          "设 $F(B,W,R)$ 表示当前状态的最小剩余罚分。按第一张牌的颜色分类，$$F(B,W,R)=\\min\\!\\begin{cases}W+F(B-1,W,R),\\\\2R+F(B,W-1,R),\\\\3B+F(B,W,R-1).\\end{cases}\\tag{1}$$ 若某种颜色数量为零，先打出零罚分的颜色块即可使总罚分为零，而且最优颜色顺序唯一。",
+          "对 $B+W+R$ 作归纳，证明 $$F(B,W,R)=M:=\\min\\{BW,2WR,3RB\\}.$$ 对蓝牌开头的分支，归纳假设将其写成 $BW$、$W+2WR$、$W+3R(B-1)$ 三者的最小值。前两项显然不小于 $M$。对第三项：若 $W\\ge3R$，就与 $3RB$ 比较；若 $W<3R$，就与 $BW$ 比较，差为 $(B-1)(3R-W)\\ge0$。所以整个分支不小于 $M$。白牌与红牌开头的分支可循环同理处理。",
+          "反过来，蓝牌开头的分支含有候选值 $BW$，白牌开头分支含有 $2WR$，红牌开头分支含有 $3RB$，故 (1) 的最小值不超过 $M$。结合上一步即得最小罚分公式。",
+          "沿着 (1) 中取等的分支即可计数。若最小乘积唯一，颜色块顺序被唯一确定。若 $BW=2WR<3RB$，所有最优顺序恰为 $$W^kB^BR^RW^{W-k}\\qquad(0\\le k\\le W),$$ 共 $W+1$ 种。循环换色后，另外两种二项并列情形分别给出 $R+1$ 与 $B+1$ 种。",
+          "若三个乘积全部相等，第一张牌可以是任意颜色。分别以蓝、白、红开头后，余下状态落入上述二项并列情形，并分别留下 $B$、$W$、$R$ 条等号路径。三类顺序的首牌不同，互不重叠，因此总数为 $B+W+R$。最小值与计数均已完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-2000-q4": {
+    "summary": "Some squares of a $1000\\times1000$ chessboard are coloured. Find the least positive integer $n$ such that every colouring of $n$ squares contains three coloured-square centres forming a right triangle whose legs are parallel to the board's sides.",
+    "summaryZh": "在一个 $1000\\times1000$ 棋盘中染色若干方格。求最小正整数 $n$，使得任意染色 $n$ 个方格时，都必有三个染色方格的中心构成一个两直角边分别平行于棋盘边的直角三角形。",
+    "answer": "$n=1999$.",
+    "answerZh": "$n=1999$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2000-notes.pdf#page=6",
+    "methods": [
+      {
+        "title": "Encode coloured squares as a bipartite graph",
+        "titleZh": "把染色方格编码为二分图",
+        "credit": "MAA USAMO 2000 problem; original bilingual exposition by DR.WANG, with the extremal bound independently checked by exhaustive search on small grids.",
+        "topics": [
+          {"en": "Extremal combinatorics", "zh": "极值组合"},
+          {"en": "Bipartite graphs", "zh": "二分图"},
+          {"en": "Constructions", "zh": "构造法"}
+        ],
+        "steps": [
+          "Create a bipartite graph with $1000$ row vertices and $1000$ column vertices. Join a row to a column exactly when their square is coloured. Thus coloured squares correspond one-to-one with edges.",
+          "A forbidden right triangle occurs exactly when some coloured square has another coloured square in its row and another in its column. Therefore, in an admissible graph, no edge may have both endpoints of degree at least $2$.",
+          "Every nonempty connected component is consequently a star. Indeed, if a component had two vertices of degree at least $2$, a shortest path between them would contain an edge whose endpoints both have degree at least $2$, a contradiction. A single edge is included as a one-edge star.",
+          "Suppose there are $t$ nonempty components and $e$ edges. A star with $e_i$ edges uses $e_i+1$ vertices, so all components use $e+t$ of the available $2000$ vertices. If $t\\ge2$, then $e\\le2000-t\\le1998$. If $t=1$, the single star has at most $1000$ edges, again at most $1998$. Thus $1999$ coloured squares always force the triangle.",
+          "The bound is sharp. Colour all squares in one row except one square, and all squares in the column through that omitted square except the square itself. This punctured L contains $999+999=1998$ coloured squares. Each coloured square is alone either in its row or in its column, so no forbidden triangle is present. Hence the least forcing number is $1999$."
+        ],
+        "stepsZh": [
+          "构造二分图：一侧的 $1000$ 个顶点代表各行，另一侧的 $1000$ 个顶点代表各列；某个方格被染色，当且仅当对应行、列顶点之间连一条边。因此染色方格与边一一对应。",
+          "出现所禁止的直角三角形，当且仅当某个染色方格所在行还有另一个染色方格，同时所在列也还有另一个染色方格。所以在合格图中，任何一条边的两个端点不能同时具有至少为 $2$ 的度数。",
+          "因此每个非空连通分支都是星形图。否则，若一个分支有两个度数至少为 $2$ 的顶点，连接它们的最短路上会出现一条两端度数都至少为 $2$ 的边，矛盾。只有一条边的分支也视为星形图。",
+          "设有 $t$ 个非空分支和 $e$ 条边。含 $e_i$ 条边的星形图使用 $e_i+1$ 个顶点，所以所有分支共使用 $e+t$ 个顶点，不超过 $2000$。若 $t\\ge2$，则 $e\\le2000-t\\le1998$；若 $t=1$，单个星形图至多有 $1000$ 条边，同样不超过 $1998$。所以染色 $1999$ 格必然出现所求三角形。",
+          "该界可以达到。在一行中除去一个方格后全部染色，再把经过该空格的一列中除该空格外的方格全部染色。这个“缺角 L 形”共有 $999+999=1998$ 个染色方格。每个染色方格在其所在行或所在列中是唯一的，因此不存在禁用三角形。故最小强制数为 $1999$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2000-q5": {
+    "summary": "Let $A_1A_2A_3$ be a triangle. A circle $\\omega_1$ passes through $A_1,A_2$. For $k=2,3,\\ldots,7$, a circle $\\omega_k$ passes through $A_k,A_{k+1}$ (indices are read modulo $3$) and is externally tangent to $\\omega_{k-1}$. Prove that $\\omega_7=\\omega_1$.",
+    "summaryZh": "设 $A_1A_2A_3$ 为一个三角形，圆 $\\omega_1$ 经过 $A_1,A_2$。对 $k=2,3,\\ldots,7$，圆 $\\omega_k$ 经过 $A_k,A_{k+1}$（下标按模 $3$ 读取），并且与 $\\omega_{k-1}$ 外切。证明 $\\omega_7=\\omega_1$。",
+    "answer": "The directed radius-chord parameter is transformed by an involution after every three circles; after six steps it returns to its initial value, uniquely determining $\\omega_7=\\omega_1$.",
+    "answerZh": "每经过三个圆，有向的半径—弦角参数经历一次对合变换；六步后参数回到初值，而该参数唯一确定圆，故 $\\omega_7=\\omega_1$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2000-notes.pdf#page=7",
+    "methods": [
+      {
+        "title": "A three-step involution in directed angles",
+        "titleZh": "有向角中的三步对合",
+        "credit": "MAA USAMO 2000 problem; original bilingual exposition by DR.WANG, expanded from the directed-angle recurrence in Evan Chen's USAMO 2000 solution notes.",
+        "topics": [
+          {"en": "Directed angles", "zh": "有向角"},
+          {"en": "Tangent circles", "zh": "相切圆"},
+          {"en": "Isosceles triangles", "zh": "等腰三角形"}
+        ],
+        "steps": [
+          "Let $O_k$ be the centre of $\\omega_k$, and let $\\alpha_i=\\angle A_{i-1}A_iA_{i+1}$, with indices modulo $3$. Define the directed angle, modulo $\\pi$, $$\\theta_k=\\measuredangle O_kA_{k+1}A_k.$$ The chord $A_kA_{k+1}$ together with $\\theta_k$ uniquely determines the centre $O_k$: it is the intersection of the line through $A_{k+1}$ having this direction with the perpendicular bisector of the chord.",
+          "The circles $\\omega_{k-1}$ and $\\omega_k$ both pass through $A_k$ and are externally tangent, so their tangency point is $A_k$ and $O_{k-1},A_k,O_k$ are collinear. The triangles $O_{k-1}A_{k-1}A_k$ and $O_kA_kA_{k+1}$ are isosceles. Chasing the directed base angles at $A_k$ gives the one-step recurrence $$\\theta_k\\equiv-\\alpha_k-\\theta_{k-1}\\pmod\\pi.\\tag{1}$$",
+          "Starting with $\\theta_1$, recurrence (1) gives $$\\theta_2=-\\alpha_2-\\theta_1,$$ $$\\theta_3=\\alpha_2-\\alpha_3+\\theta_1,$$ $$\\theta_4=-\\alpha_1-\\alpha_2+\\alpha_3-\\theta_1.$$ Put $K=-\\alpha_1-\\alpha_2+\\alpha_3$. Then the effect of three successive circles is simply $$\\theta_4=K-\\theta_1.\\tag{2}$$",
+          "The triangle angles repeat with period $3$, so applying the same three-step computation to $\\theta_4$ gives $$\\theta_7=K-\\theta_4=K-(K-\\theta_1)=\\theta_1\\pmod\\pi.$$",
+          "Both $\\omega_1$ and $\\omega_7$ pass through the same chord $A_1A_2$. The equality $\\theta_7=\\theta_1$ says that the lines $A_2O_7$ and $A_2O_1$ coincide. Both centres also lie on the perpendicular bisector of $A_1A_2$, so that common line meets the bisector in only one point. Hence $O_7=O_1$, and therefore $\\omega_7=\\omega_1$."
+        ],
+        "stepsZh": [
+          "设 $O_k$ 为 $\\omega_k$ 的圆心，并令 $\\alpha_i=\\angle A_{i-1}A_iA_{i+1}$，下标按模 $3$ 读取。定义模 $\\pi$ 的有向角 $$\\theta_k=\\measuredangle O_kA_{k+1}A_k.$$ 弦 $A_kA_{k+1}$ 与角参数 $\\theta_k$ 唯一确定圆心 $O_k$：它是过 $A_{k+1}$ 且具有该方向的直线与弦的垂直平分线的交点。",
+          "圆 $\\omega_{k-1}$ 与 $\\omega_k$ 都经过 $A_k$ 且外切，所以切点必为 $A_k$，并且 $O_{k-1},A_k,O_k$ 共线。三角形 $O_{k-1}A_{k-1}A_k$ 和 $O_kA_kA_{k+1}$ 都是等腰三角形。在 $A_k$ 处追踪有向底角，得到一步递推 $$\\theta_k\\equiv-\\alpha_k-\\theta_{k-1}\\pmod\\pi.\\tag{1}$$",
+          "从 $\\theta_1$ 出发，利用 (1) 依次得到 $$\\theta_2=-\\alpha_2-\\theta_1,$$ $$\\theta_3=\\alpha_2-\\alpha_3+\\theta_1,$$ $$\\theta_4=-\\alpha_1-\\alpha_2+\\alpha_3-\\theta_1.$$ 令 $K=-\\alpha_1-\\alpha_2+\\alpha_3$，则连续经过三个圆的作用就是 $$\\theta_4=K-\\theta_1.\\tag{2}$$",
+          "三角形的三个角以周期 $3$ 重复，因此从 $\\theta_4$ 再作同样的三步计算，得到 $$\\theta_7=K-\\theta_4=K-(K-\\theta_1)=\\theta_1\\pmod\\pi.$$",
+          "$\\omega_1$ 与 $\\omega_7$ 都经过同一条弦 $A_1A_2$。等式 $\\theta_7=\\theta_1$ 表明直线 $A_2O_7$ 与 $A_2O_1$ 重合；两个圆心又都位于 $A_1A_2$ 的垂直平分线上。该公共直线与垂直平分线只有一个交点，所以 $O_7=O_1$，从而 $\\omega_7=\\omega_1$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2000-q6": {
+    "summary": "Let $a_1,b_1,a_2,b_2,\\ldots,a_n,b_n$ be nonnegative real numbers. Prove that $$\\sum_{i,j=1}^n\\min\\{a_ia_j,b_ib_j\\}\\le\\sum_{i,j=1}^n\\min\\{a_ib_j,a_jb_i\\}.$$",
+    "summaryZh": "设 $a_1,b_1,a_2,b_2,\\ldots,a_n,b_n$ 均为非负实数。证明 $$\\sum_{i,j=1}^n\\min\\{a_ia_j,b_ib_j\\}\\le\\sum_{i,j=1}^n\\min\\{a_ib_j,a_jb_i\\}.$$",
+    "answer": "The inequality holds for every collection of nonnegative pairs $(a_i,b_i)$.",
+    "answerZh": "该不等式对任意非负数对 $(a_i,b_i)$ 都成立。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2000-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Convert the difference to a positive min-kernel",
+        "titleZh": "把差转化为半正定的最小值核",
+        "credit": "MAA USAMO 2000 problem; original bilingual exposition by DR.WANG, following the min-kernel idea credited to Vincent Huang and Ravi Boppana in Evan Chen's notes.",
+        "topics": [
+          {"en": "Inequalities", "zh": "不等式"},
+          {"en": "Positive semidefinite kernels", "zh": "半正定核"},
+          {"en": "Integral representation", "zh": "积分表示"}
+        ],
+        "steps": [
+          "By continuity it is enough first to assume every $a_i>0$; zero values follow by replacing $a_i$ with $a_i+\\varepsilon$ and letting $\\varepsilon\\to0^+$. Write $b_i=r_i a_i$ with $r_i\\ge0$. The right side minus the left side is $$D=\\sum_{i,j}a_ia_j\\bigl(\\min\\{r_i,r_j\\}-\\min\\{1,r_ir_j\\}\\bigr).\\tag{1}$$",
+          "For $r_i\\ne1$, set $s_i=|r_i-1|$, let $\\varepsilon_i=1$ when $r_i>1$ and $\\varepsilon_i=-1$ when $r_i<1$, and put $$t_i=\\frac{r_i+1}{s_i}-1\\ge0.$$ If $r_i=1$, set $x_i=0$ and choose $t_i=0$. A direct check of the four cases determined by $r_i\\gtreqless1$ and $r_j\\gtreqless1$ gives $$2\\bigl(\\min\\{r_i,r_j\\}-\\min\\{1,r_ir_j\\}\\bigr)=(\\varepsilon_is_i)(\\varepsilon_js_j)\\min\\{t_i,t_j\\}.\\tag{2}$$",
+          "Define $x_i=a_i\\varepsilon_i s_i$, with $x_i=0$ if $r_i=1$. Substitution of (2) into (1) gives $$2D=\\sum_{i,j}x_ix_j\\min\\{t_i,t_j\\}.\\tag{3}$$ The $x_i$ may have either sign, but all $t_i$ are nonnegative.",
+          "For $u\\ge0$, let $\\mathbf1_{u\\le t}$ be the indicator of $u\\le t$. The elementary identity $$\\min\\{t_i,t_j\\}=\\int_0^\\infty\\mathbf1_{u\\le t_i}\\mathbf1_{u\\le t_j}\\,du$$ transforms (3) into $$2D=\\int_0^\\infty\\left(\\sum_i x_i\\mathbf1_{u\\le t_i}\\right)^2du\\ge0.$$",
+          "Thus the right side of the required inequality minus the left side is nonnegative whenever all $a_i>0$. Passing to the limit in the continuous finite sums covers all nonnegative $a_i,b_i$, completing the proof."
+        ],
+        "stepsZh": [
+          "由连续性，只需先证明所有 $a_i>0$ 的情形；若有 $a_i=0$，可将其换成 $a_i+\\varepsilon$，最后令 $\\varepsilon\\to0^+$。写成 $b_i=r_i a_i$，其中 $r_i\\ge0$。右边减左边为 $$D=\\sum_{i,j}a_ia_j\\bigl(\\min\\{r_i,r_j\\}-\\min\\{1,r_ir_j\\}\\bigr).\\tag{1}$$",
+          "当 $r_i\\ne1$ 时，令 $s_i=|r_i-1|$；若 $r_i>1$，取 $\\varepsilon_i=1$，若 $r_i<1$，取 $\\varepsilon_i=-1$；再令 $$t_i=\\frac{r_i+1}{s_i}-1\\ge0.$$ 若 $r_i=1$，令 $x_i=0$ 并任取 $t_i=0$。按 $r_i,r_j$ 分别大于或小于 $1$ 的四种情况直接验证，得到 $$2\\bigl(\\min\\{r_i,r_j\\}-\\min\\{1,r_ir_j\\}\\bigr)=(\\varepsilon_is_i)(\\varepsilon_js_j)\\min\\{t_i,t_j\\}.\\tag{2}$$",
+          "定义 $x_i=a_i\\varepsilon_i s_i$；当 $r_i=1$ 时令 $x_i=0$。把 (2) 代入 (1)，得到 $$2D=\\sum_{i,j}x_ix_j\\min\\{t_i,t_j\\}.\\tag{3}$$ 虽然 $x_i$ 可正可负，但所有 $t_i$ 都非负。",
+          "对 $u\\ge0$，用 $\\mathbf1_{u\\le t}$ 表示事件 $u\\le t$ 的示性函数。恒等式 $$\\min\\{t_i,t_j\\}=\\int_0^\\infty\\mathbf1_{u\\le t_i}\\mathbf1_{u\\le t_j}\\,du$$ 将 (3) 化为 $$2D=\\int_0^\\infty\\left(\\sum_i x_i\\mathbf1_{u\\le t_i}\\right)^2du\\ge0.$$",
+          "因此在所有 $a_i>0$ 时，目标不等式右边减左边非负。最后对有限个连续的和取极限，即覆盖所有 $a_i,b_i$ 非负的情形，证明完成。"
+        ]
+      }
+    ]
+  }
+}
