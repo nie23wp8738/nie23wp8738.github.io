@@ -1,0 +1,161 @@
+{
+  "usamo-1984-q1": {
+    "summary": "The product of two of the four roots of $$x^4-18x^3+kx^2+200x-1984=0$$ is $-32$. Determine $k$.",
+    "summaryZh": "方程 $$x^4-18x^3+kx^2+200x-1984=0$$ 的四个根中，有两个根的乘积为 $-32$。求 $k$。",
+    "answer": "$k=86$.",
+    "answerZh": "$k=86$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1984_USAMO_Problems/Problem_1",
+    "methods": [{
+      "title": "Factor the quartic into the two root pairs",
+      "titleZh": "按两组根分解四次多项式",
+      "topics": [
+        { "en": "Vieta's formulas", "zh": "韦达定理" },
+        { "en": "Polynomial factorization", "zh": "多项式因式分解" },
+        { "en": "Coefficient comparison", "zh": "系数比较" }
+      ],
+      "steps": [
+        "Let the two roots whose product is $-32$ be the roots of $x^2+hx-32$. Since the product of all four roots is $-1984$, the other two roots have product $(-1984)/(-32)=62$ and are the roots of $x^2+\\ell x+62$. We need not initially assume that $h$ and $\\ell$ are real.",
+        "Thus $$x^4-18x^3+kx^2+200x-1984=(x^2+hx-32)(x^2+\\ell x+62).$$ Expanding gives $$x^4+(h+\\ell)x^3+(h\\ell+30)x^2+(62h-32\\ell)x-1984.$$",
+        "Comparing the $x^3$- and $x$-coefficients gives $$h+\\ell=-18,\\qquad 62h-32\\ell=200.$$ Substitution yields $h=-4$ and $\\ell=-14$.",
+        "The $x^2$-coefficient is therefore $$k=h\\ell+30=(-4)(-14)+30=86.$$"
+      ],
+      "stepsZh": [
+        "设乘积为 $-32$ 的两个根是 $x^2+hx-32$ 的根。四根之积为 $-1984$，所以另外两根之积为 $(-1984)/(-32)=62$，可设它们是 $x^2+\\ell x+62$ 的根。开始时不必预先假设 $h,\\ell$ 为实数。",
+        "因此 $$x^4-18x^3+kx^2+200x-1984=(x^2+hx-32)(x^2+\\ell x+62).$$ 展开得到 $$x^4+(h+\\ell)x^3+(h\\ell+30)x^2+(62h-32\\ell)x-1984.$$",
+        "比较 $x^3$ 项和 $x$ 项系数，有 $$h+\\ell=-18,\\qquad 62h-32\\ell=200.$$ 解得 $h=-4,\\ell=-14$。",
+        "所以 $x^2$ 项系数为 $$k=h\\ell+30=(-4)(-14)+30=86.$$"
+      ],
+      "credit": "Original bilingual exposition by DR.WANG, checked against the AoPS problem archive and the Kalva solution archive."
+    }]
+  },
+  "usamo-1984-q2": {
+    "summary": "The geometric mean of $m$ nonnegative numbers is the $m$th root of their product. (i) For which positive integers $n$ is there a set $S_n$ of $n$ distinct positive integers such that the geometric mean of every nonempty subset is an integer? (ii) Does an infinite set $S$ of distinct positive integers with this property exist?",
+    "summaryZh": "$m$ 个非负数的几何平均数定义为它们乘积的 $m$ 次方根。(i) 对哪些正整数 $n$，存在一个由 $n$ 个互异正整数组成的集合 $S_n$，使其每个非空子集的几何平均数都是整数？(ii) 是否存在具有同样性质的互异正整数无限集 $S$？",
+    "answer": "(i) Every positive integer $n$. (ii) No infinite set exists.",
+    "answerZh": "(i) 每个正整数 $n$ 都可以；(ii) 不存在这样的无限集。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1984_USAMO_Problems/Problem_2",
+    "methods": [{
+      "title": "Use common powers and prime-adic valuations",
+      "titleZh": "用公倍指数与素数赋值",
+      "topics": [
+        { "en": "Geometric means", "zh": "几何平均数" },
+        { "en": "Prime-adic valuation", "zh": "素数赋值" },
+        { "en": "Divisibility", "zh": "整除性" }
+      ],
+      "steps": [
+        "For any positive integer $n$, take $$S_n=\\{1^{n!},2^{n!},\\ldots,n^{n!}\\}.$$ These are $n$ distinct positive integers.",
+        "A subset containing $m$ elements has product $(a_1\\cdots a_m)^{n!}$. Since $1\\le m\\le n$, we have $m\\mid n!$, and its geometric mean is $(a_1\\cdots a_m)^{n!/m}$, an integer. Thus every positive $n$ is possible.",
+        "Suppose instead that an infinite set $S$ has the property. Choose distinct $a,b\\in S$. Their prime factorizations differ, so for some prime $p$ the integer $$d=v_p(a)-v_p(b)$$ is nonzero.",
+        "Choose an integer $m>|d|$ and choose $m-1$ further distinct elements $c_1,\\ldots,c_{m-1}$ outside $\\{a,b\\}$. The two $m$-element subsets formed by adjoining respectively $a$ and $b$ to these common elements must both have integral geometric means. Hence both products are perfect $m$th powers.",
+        "Their $p$-adic valuations are divisible by $m$. Subtracting them shows that $m\\mid d$, contradicting $0<|d|<m$. Hence no infinite set exists."
+      ],
+      "stepsZh": [
+        "对任意正整数 $n$，取 $$S_n=\\{1^{n!},2^{n!},\\ldots,n^{n!}\\}.$$ 这是由 $n$ 个互异正整数组成的集合。",
+        "含 $m$ 个元素的子集的乘积为 $(a_1\\cdots a_m)^{n!}$。因为 $1\\le m\\le n$，所以 $m\\mid n!$，其几何平均数为 $(a_1\\cdots a_m)^{n!/m}$，是整数。因此每个正整数 $n$ 都可以。",
+        "反设存在这样的无限集 $S$。任选不同的 $a,b\\in S$。它们的素因数分解不同，故存在素数 $p$，使 $$d=v_p(a)-v_p(b)\\ne0.$$",
+        "取整数 $m>|d|$，再从 $S\\setminus\\{a,b\\}$ 中选取 $m-1$ 个互异元素 $c_1,\\ldots,c_{m-1}$。分别把 $a$ 与 $b$ 加入这组公共元素所得的两个 $m$ 元子集，其几何平均数都应为整数，因此两个乘积都是完全 $m$ 次幂。",
+        "两个乘积的 $p$-进赋值都能被 $m$ 整除。相减便得 $m\\mid d$，这与 $0<|d|<m$ 矛盾。因此不存在这样的无限集。"
+      ],
+      "credit": "Original bilingual exposition by DR.WANG, checked against the AoPS problem archive and the Kalva solution archive."
+    }]
+  },
+  "usamo-1984-q3": {
+    "summary": "Five distinct points $P,A,B,C,D$ in space satisfy $$\\angle APB=\\angle BPC=\\angle CPD=\\angle DPA=\\theta,$$ where $\\theta$ is a given acute angle. Determine the greatest and least possible values of $\\angle APC+\\angle BPD$.",
+    "summaryZh": "空间中五个互异点 $P,A,B,C,D$ 满足 $$\\angle APB=\\angle BPC=\\angle CPD=\\angle DPA=\\theta,$$ 其中 $\\theta$ 是给定的锐角。求 $\\angle APC+\\angle BPD$ 的最大值与最小值。",
+    "answer": "The least value is $0$ and the greatest value is $$2\\arccos(2\\cos\\theta-1).$$",
+    "answerZh": "最小值为 $0$，最大值为 $$2\\arccos(2\\cos\\theta-1).$$",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1984_USAMO_Problems/Problem_3",
+    "methods": [{
+      "title": "Apply Cauchy to the four unit direction vectors",
+      "titleZh": "对四个单位方向向量使用柯西不等式",
+      "topics": [
+        { "en": "Vectors in space", "zh": "空间向量" },
+        { "en": "Cauchy-Schwarz inequality", "zh": "柯西–施瓦茨不等式" },
+        { "en": "Trigonometric bounds", "zh": "三角函数界" }
+      ],
+      "steps": [
+        "Let $\\mathbf a,\\mathbf b,\\mathbf c,\\mathbf d$ be the unit vectors from $P$ toward $A,B,C,D$, and put $t=\\cos\\theta$. Then $$\\mathbf a\\cdot\\mathbf b=\\mathbf b\\cdot\\mathbf c=\\mathbf c\\cdot\\mathbf d=\\mathbf d\\cdot\\mathbf a=t.$$",
+        "Write $\\alpha=\\angle APC$ and $\\beta=\\angle BPD$. We have $$|\\mathbf a+\\mathbf c|=2\\cos\\frac\\alpha2,\\quad |\\mathbf b+\\mathbf d|=2\\cos\\frac\\beta2,$$ and $$(\\mathbf a+\\mathbf c)\\cdot(\\mathbf b+\\mathbf d)=4t.$$",
+        "Cauchy's inequality gives $t\\le\\cos(\\alpha/2)\\cos(\\beta/2)$. Also, $$\\cos\\frac\\alpha2\\cos\\frac\\beta2=\\frac{\\cos((\\alpha+\\beta)/2)+\\cos((\\alpha-\\beta)/2)}2\\le\\frac{\\cos((\\alpha+\\beta)/2)+1}{2}.$$",
+        "Hence $$\\cos\\frac{\\alpha+\\beta}{2}\\ge2\\cos\\theta-1.$$ Since cosine decreases on $[0,\\pi]$, $$\\alpha+\\beta\\le2\\arccos(2\\cos\\theta-1).$$",
+        "Equality is attained by four unit directions having a common polar angle $\\phi$ and azimuths $0,\\pi/2,\\pi,3\\pi/2$, with $\\cos^2\\phi=\\cos\\theta$. Adjacent dot products are $\\cos\\theta$, while both opposite angles have cosine $2\\cos\\theta-1$; this is a square-pyramid configuration.",
+        "For the lower bound, put $A,C$ at distinct distances along one ray from $P$, and $B,D$ at distinct distances along a second ray making angle $\\theta$ with the first. The five points remain distinct, all four prescribed angles equal $\\theta$, and $\\alpha=\\beta=0$. Thus the least value is $0$."
+      ],
+      "stepsZh": [
+        "设 $\\mathbf a,\\mathbf b,\\mathbf c,\\mathbf d$ 分别为从 $P$ 指向 $A,B,C,D$ 的单位方向向量，并令 $t=\\cos\\theta$。则 $$\\mathbf a\\cdot\\mathbf b=\\mathbf b\\cdot\\mathbf c=\\mathbf c\\cdot\\mathbf d=\\mathbf d\\cdot\\mathbf a=t.$$",
+        "记 $\\alpha=\\angle APC,\\beta=\\angle BPD$。有 $$|\\mathbf a+\\mathbf c|=2\\cos\\frac\\alpha2,\\quad |\\mathbf b+\\mathbf d|=2\\cos\\frac\\beta2,$$ 且 $$(\\mathbf a+\\mathbf c)\\cdot(\\mathbf b+\\mathbf d)=4t.$$",
+        "由柯西不等式，$t\\le\\cos(\\alpha/2)\\cos(\\beta/2)$。此外，$$\\cos\\frac\\alpha2\\cos\\frac\\beta2=\\frac{\\cos((\\alpha+\\beta)/2)+\\cos((\\alpha-\\beta)/2)}2\\le\\frac{\\cos((\\alpha+\\beta)/2)+1}{2}.$$",
+        "因此 $$\\cos\\frac{\\alpha+\\beta}{2}\\ge2\\cos\\theta-1.$$ 余弦函数在 $[0,\\pi]$ 上递减，故 $$\\alpha+\\beta\\le2\\arccos(2\\cos\\theta-1).$$",
+        "取四个单位方向具有相同极角 $\\phi$，方位角依次为 $0,\\pi/2,\\pi,3\\pi/2$，并令 $\\cos^2\\phi=\\cos\\theta$，即可取得等号。此时相邻点积均为 $\\cos\\theta$，两个对角的余弦均为 $2\\cos\\theta-1$；这正是正方形棱锥构型。",
+        "为取得下界，让 $A,C$ 位于从 $P$ 出发的同一射线上但距离不同，让 $B,D$ 位于另一条与前一射线夹角为 $\\theta$ 的射线上且距离不同。五点互异，四个指定角均为 $\\theta$，而 $\\alpha=\\beta=0$。所以最小值为 $0$。"
+      ],
+      "credit": "Original bilingual exposition by DR.WANG, checked against the AoPS problem archive and the Kalva solution archive."
+    }]
+  },
+  "usamo-1984-q4": {
+    "summary": "A mathematical competition consisted of Part I and Part II with $28$ problems in total. Each contestant solved $7$ problems altogether, and for every pair of problems exactly two contestants solved both. Prove that some contestant solved either no Part I problems or at least four Part I problems.",
+    "summaryZh": "一场数学竞赛分为第一部分和第二部分，共有 $28$ 道题。每名参赛者总共解出 $7$ 道题，并且任意一对题恰好被两名参赛者同时解出。证明：至少有一名参赛者在第一部分一道题也没解出，或者至少解出了四道题。",
+    "answer": "Such a contestant must exist.",
+    "answerZh": "这样的参赛者必然存在。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1984_USAMO_Problems/Problem_4",
+    "methods": [{
+      "title": "Double-count contestants, incidences, and pairs",
+      "titleZh": "对参赛者、作答关系与题对作三次双计数",
+      "topics": [
+        { "en": "Double counting", "zh": "双计数" },
+        { "en": "Incidence counting", "zh": "关联计数" },
+        { "en": "Contradiction", "zh": "反证法" }
+      ],
+      "steps": [
+        "Let $N$ be the number of contestants. Each contestant solves $\\binom72=21$ pairs, while each of the $\\binom{28}{2}=378$ problem pairs is solved by two contestants. Thus $$21N=2\\binom{28}{2}=756,$$ so $N=36$.",
+        "Fix a problem and suppose $r$ contestants solved it. They produce $6r$ incidences with pairs containing that problem. The problem belongs to $27$ pairs, each solved by two contestants, so $6r=54$. Thus every problem is solved by exactly $9$ contestants.",
+        "Assume the conclusion is false. If Part I has $m$ problems, every contestant solves exactly $1$, $2$, or $3$ of them. Let the respective numbers of contestants be $a,b,c$. Then $$a+b+c=36,\\qquad a+2b+3c=9m.$$",
+        "Count solved pairs of Part I problems. Each of the $\\binom m2$ pairs is solved by two contestants. Contestants of the three types contribute $0,1,3$ pairs, so $$b+3c=m(m-1).$$",
+        "The first two equations give $b+2c=9m-36$. Combining this with the third gives $c=m^2-10m+36$ and $$b=-2m^2+29m-108=-2\\left(m-\\frac{29}{4}\\right)^2-\\frac{23}{8}<0.$$",
+        "This is impossible because $b$ counts contestants. Therefore some contestant solves either $0$ or at least $4$ Part I problems."
+      ],
+      "stepsZh": [
+        "设参赛者总数为 $N$。每名参赛者解出 $7$ 题，因此解出 $\\binom72=21$ 个题对；而 $\\binom{28}{2}=378$ 个题对各被两人解出。故 $$21N=2\\binom{28}{2}=756,$$ 从而 $N=36$。",
+        "固定一道题，设有 $r$ 人解出它。这些人产生 $6r$ 次含该题的题对关联。该题属于 $27$ 个题对，每对被两人解出，所以 $6r=54$。因此每道题恰好被 $9$ 人解出。",
+        "反设结论不成立。若第一部分有 $m$ 道题，则每名参赛者恰好解出其中 $1,2$ 或 $3$ 道。分别设三类人数为 $a,b,c$，则 $$a+b+c=36,\\qquad a+2b+3c=9m.$$",
+        "计数被解出的第一部分题对。每个 $\\binom m2$ 题对被两人解出，而三类参赛者分别贡献 $0,1,3$ 个题对，所以 $$b+3c=m(m-1).$$",
+        "前两式给出 $b+2c=9m-36$。与第三式联立，得 $c=m^2-10m+36$，并且 $$b=-2m^2+29m-108=-2\\left(m-\\frac{29}{4}\\right)^2-\\frac{23}{8}<0.$$",
+        "$b$ 是人数，不可能为负，矛盾。因此必有参赛者在第一部分解出 $0$ 道或至少 $4$ 道题。"
+      ],
+      "credit": "Original bilingual exposition by DR.WANG, checked against the AoPS problem archive and the Kalva solution archive."
+    }]
+  },
+  "usamo-1984-q5": {
+    "summary": "A polynomial $P(x)$ of degree $3n$ satisfies $$P(0)=P(3)=\\cdots=P(3n)=2,$$ $$P(1)=P(4)=\\cdots=P(3n-2)=1,$$ and $$P(2)=P(5)=\\cdots=P(3n-1)=0.$$ If $P(3n+1)=730$, determine $n$.",
+    "summaryZh": "一个次数为 $3n$ 的多项式 $P(x)$ 满足 $$P(0)=P(3)=\\cdots=P(3n)=2,$$ $$P(1)=P(4)=\\cdots=P(3n-2)=1,$$ 以及 $$P(2)=P(5)=\\cdots=P(3n-1)=0.$$ 已知 $P(3n+1)=730$，求 $n$。",
+    "answer": "$n=4$.",
+    "answerZh": "$n=4$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1984_USAMO_Problems/Problem_5",
+    "methods": [{
+      "title": "Use a periodic sequence and finite differences",
+      "titleZh": "利用周期数列与有限差分",
+      "topics": [
+        { "en": "Finite differences", "zh": "有限差分" },
+        { "en": "Roots of unity", "zh": "单位根" },
+        { "en": "Polynomial interpolation", "zh": "多项式插值" }
+      ],
+      "steps": [
+        "Let $N=3n+1$ and define the periodic sequence $q_j$ to be $2,1,0$ according as $j\\equiv0,1,2\\pmod3$. The polynomial agrees with $q_j$ at $j=0,1,\\ldots,N-1$ and has degree $N-1$.",
+        "For every sequence, $$\\Delta^Nq_0=\\sum_{j=0}^N(-1)^{N-j}\\binom Njq_j.$$ The $N$th difference of a degree-$(N-1)$ polynomial is zero. Comparing the formulas for $q$ and $P$, which differ only at $j=N$, gives $$P(N)=q_N-\\Delta^Nq_0=1-\\Delta^Nq_0.$$",
+        "Let $\\omega=e^{2\\pi i/3}$. The periodic sequence can be written as $$q_j=1+A\\omega^j+\\overline A\\,\\overline\\omega^{\\,j},\\qquad A=\\frac1{\\sqrt3}e^{-\\pi i/6}.$$ Applying $\\Delta$ multiplies the $\\omega^j$ component by $\\omega-1=\\sqrt3e^{5\\pi i/6}$ and the conjugate component by its conjugate.",
+        "Therefore $$\\Delta^Nq_0=A(\\omega-1)^N+\\overline A(\\overline\\omega-1)^N=2\\,3^{(N-1)/2}\\cos\\frac{(5N-1)\\pi}{6}.$$",
+        "For $N=3n+1$, its absolute value is $3^{\\lceil3n/2\\rceil}$, and its sign is negative exactly when $n\\equiv0$ or $1\\pmod4$. Since $P(N)=730$, $$\\Delta^Nq_0=1-730=-729=-3^6.$$",
+        "Hence $\\lceil3n/2\\rceil=6$, forcing $n=4$; this value has the required negative sign. Indeed, $\\Delta^{13}q_0=-729$ and $P(13)=1-(-729)=730$."
+      ],
+      "stepsZh": [
+        "令 $N=3n+1$，并定义周期数列 $q_j$：当 $j\\equiv0,1,2\\pmod3$ 时，$q_j$ 分别等于 $2,1,0$。多项式在 $j=0,1,\\ldots,N-1$ 处与 $q_j$ 相等，次数为 $N-1$。",
+        "对任意数列，$$\\Delta^Nq_0=\\sum_{j=0}^N(-1)^{N-j}\\binom Njq_j.$$ 次数为 $N-1$ 的多项式的 $N$ 阶差分为零。比较 $q$ 与 $P$ 的公式；二者只在 $j=N$ 处可能不同，故 $$P(N)=q_N-\\Delta^Nq_0=1-\\Delta^Nq_0.$$",
+        "令 $\\omega=e^{2\\pi i/3}$。周期数列可写为 $$q_j=1+A\\omega^j+\\overline A\\,\\overline\\omega^{\\,j},\\qquad A=\\frac1{\\sqrt3}e^{-\\pi i/6}.$$ 一次差分会把 $\\omega^j$ 分量乘以 $\\omega-1=\\sqrt3e^{5\\pi i/6}$，并把共轭分量乘以其共轭。",
+        "因此 $$\\Delta^Nq_0=A(\\omega-1)^N+\\overline A(\\overline\\omega-1)^N=2\\,3^{(N-1)/2}\\cos\\frac{(5N-1)\\pi}{6}.$$",
+        "当 $N=3n+1$ 时，该式绝对值为 $3^{\\lceil3n/2\\rceil}$；当且仅当 $n\\equiv0$ 或 $1\\pmod4$ 时符号为负。由 $P(N)=730$，有 $$\\Delta^Nq_0=1-730=-729=-3^6.$$",
+        "所以 $\\lceil3n/2\\rceil=6$，只能有 $n=4$，且其符号确为负。此时 $\\Delta^{13}q_0=-729$，从而 $P(13)=1-(-729)=730$。"
+      ],
+      "credit": "Original bilingual exposition by DR.WANG, checked against the AoPS problem archive and the Kalva solution archive; the final value was independently verified by finite differences to avoid arithmetic slips in secondary transcriptions."
+    }]
+  }
+}
