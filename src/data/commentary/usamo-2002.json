@@ -1,0 +1,206 @@
+{
+  "usamo-2002-q1": {
+    "summary": "Let $S$ be a set with $2002$ elements and let $0\\le N\\le 2^{2002}$. Color every subset of $S$ black or white so that the union of two white sets is white, the union of two black sets is black, and exactly $N$ subsets are white. Prove that this is possible for every $N$.",
+    "summaryZh": "设集合 $S$ 有 $2002$ 个元素，且 $0\\le N\\le 2^{2002}$。要把 $S$ 的每个子集染成黑色或白色，使两个白色集合的并仍为白色、两个黑色集合的并仍为黑色，并且恰有 $N$ 个白色子集。证明对每个 $N$ 都能做到。",
+    "answer": "A valid coloring exists for every integer $0\\le N\\le 2^{2002}$.",
+    "answerZh": "对每个整数 $0\\le N\\le 2^{2002}$，满足条件的染色都存在。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2002-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Induct on the ground-set size",
+        "titleZh": "对集合大小作归纳",
+        "credit": "Evan Chen, USAMO 2002 Solution Notes; induction details and boundary case expanded for this site.",
+        "topics": [
+          {"en": "Mathematical induction", "zh": "数学归纳法"},
+          {"en": "Set systems", "zh": "集合族"},
+          {"en": "Closure under union", "zh": "对并运算封闭"}
+        ],
+        "steps": [
+          "We prove the stronger statement for an $m$-element set and every $0\\le N\\le2^m$. For $m=0$, the only subset is $\\varnothing$; color it black when $N=0$ and white when $N=1$.",
+          "Assume the statement for $m-1$ and distinguish one element $t$. If $N\\le2^{m-1}$, use an inductive coloring with $N$ white sets on the subsets not containing $t$, and color every subset containing $t$ black.",
+          "In this first case, the union of two white sets avoids $t$ and is white by induction. For two black sets, if either contains $t$, so does their union and it is black; if neither contains $t$, induction again applies. The white count is $N$.",
+          "If $N>2^{m-1}$, use an inductive coloring with $N-2^{m-1}$ white sets on the subsets not containing $t$, and color all $2^{m-1}$ subsets containing $t$ white.",
+          "Now two black sets both avoid $t$, so their union is black by induction. For two white sets, if either contains $t$, their union contains $t$ and is white; otherwise induction applies. The white count is $(N-2^{m-1})+2^{m-1}=N$. Taking $m=2002$ proves the claim."
+        ],
+        "stepsZh": [
+          "证明更强的命题：对任意含 $m$ 个元素的集合及每个 $0\\le N\\le2^m$ 都存在所需染色。当 $m=0$ 时只有子集 $\\varnothing$；$N=0$ 时染黑，$N=1$ 时染白。",
+          "假设命题对 $m-1$ 成立，并从集合中单独取出元素 $t$。若 $N\\le2^{m-1}$，先对不含 $t$ 的子集使用归纳假设，使其中恰有 $N$ 个白色集合；再把所有含 $t$ 的子集染黑。",
+          "在这一情形中，两个白色集合的并不含 $t$，由归纳假设仍为白色。对两个黑色集合，若至少一个含 $t$，其并含 $t$，故为黑色；若二者都不含 $t$，仍由归纳假设得并为黑色。白色集合数恰为 $N$。",
+          "若 $N>2^{m-1}$，则在不含 $t$ 的子集中用归纳假设构造恰有 $N-2^{m-1}$ 个白色集合的染色，并把所有 $2^{m-1}$ 个含 $t$ 的子集染白。",
+          "此时两个黑色集合都不含 $t$，其并由归纳假设为黑色。两个白色集合中若至少一个含 $t$，其并含 $t$，故为白色；若都不含 $t$，仍用归纳假设。白色总数为 $(N-2^{m-1})+2^{m-1}=N$。取 $m=2002$ 即得结论。"
+        ]
+      }
+    ]
+  },
+  "usamo-2002-q2": {
+    "summary": "Triangle $ABC$ has semiperimeter $s$ and inradius $r$, and satisfies $$(\\cot(A/2))^2+(2\\cot(B/2))^2+(3\\cot(C/2))^2=\\left(\\frac{6s}{7r}\\right)^2.$$ Prove that it is similar to a triangle whose positive integer side lengths have greatest common divisor $1$, and determine those side lengths.",
+    "summaryZh": "三角形 $ABC$ 的半周长和内切圆半径分别为 $s,r$，且满足 $$(\\cot(A/2))^2+(2\\cot(B/2))^2+(3\\cot(C/2))^2=\\left(\\frac{6s}{7r}\\right)^2.$$ 证明它与一个三边为互素正整数的三角形相似，并求出这三个边长。",
+    "answer": "The primitive integer side lengths are $13,40,45$ (opposite $A,B,C$, respectively).",
+    "answerZh": "对应于 $A,B,C$ 的最简整数边长依次为 $13,40,45$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2002-notes.pdf#page=4",
+    "methods": [
+      {
+        "title": "Force equality in Cauchy--Schwarz",
+        "titleZh": "利用柯西不等式的取等条件",
+        "credit": "Evan Chen, USAMO 2002 Solution Notes; half-angle identities and the similarity conclusion expanded for this site.",
+        "topics": [
+          {"en": "Half-angle formulas", "zh": "半角公式"},
+          {"en": "Cauchy--Schwarz inequality", "zh": "柯西—施瓦茨不等式"},
+          {"en": "Equality cases", "zh": "取等条件"},
+          {"en": "Triangle side substitution", "zh": "三角形边长代换"}
+        ],
+        "steps": [
+          "Put $x=s-a$, $y=s-b$, and $z=s-c$. These numbers are positive, $s=x+y+z$, and the side lengths are $a=y+z$, $b=z+x$, $c=x+y$. The standard identities $\\tan(A/2)=r/(s-a)$ and its cyclic versions give $\\cot(A/2)=x/r$, $\\cot(B/2)=y/r$, and $\\cot(C/2)=z/r$.",
+          "Multiplying the given equation by $r^2$ yields $$x^2+4y^2+9z^2=\\frac{36}{49}(x+y+z)^2.$$",
+          "Cauchy--Schwarz gives $$\\left(1+\\frac14+\\frac19\\right)(x^2+4y^2+9z^2)\\ge(x+y+z)^2.$$ Since $1+1/4+1/9=49/36$, the hypothesis says that equality holds.",
+          "Equality requires $$x:2y:3z=1:\\frac12:\\frac13,$$ and hence $$x:y:z=1:\\frac14:\\frac19=36:9:4.$$",
+          "Therefore $$a:b:c=(y+z):(z+x):(x+y)=13:40:45.$$ These three integers have greatest common divisor $1$, and $13+40>45$, so they indeed form the required primitive triangle."
+        ],
+        "stepsZh": [
+          "令 $x=s-a,y=s-b,z=s-c$。三者均为正数，且 $s=x+y+z$；三边可写为 $a=y+z,b=z+x,c=x+y$。由半角公式 $\\tan(A/2)=r/(s-a)$ 及其循环形式，得到 $\\cot(A/2)=x/r,\\cot(B/2)=y/r,\\cot(C/2)=z/r$。",
+          "将题设等式乘以 $r^2$，得到 $$x^2+4y^2+9z^2=\\frac{36}{49}(x+y+z)^2.$$",
+          "柯西—施瓦茨不等式给出 $$\\left(1+\\frac14+\\frac19\\right)(x^2+4y^2+9z^2)\\ge(x+y+z)^2.$$ 因为 $1+1/4+1/9=49/36$，题设恰好说明此处取等。",
+          "取等条件为 $$x:2y:3z=1:\\frac12:\\frac13,$$ 因而 $$x:y:z=1:\\frac14:\\frac19=36:9:4.$$",
+          "于是 $$a:b:c=(y+z):(z+x):(x+y)=13:40:45.$$ 三个整数的最大公因数为 $1$，并且 $13+40>45$，所以它们确实构成所求的最简整数边长三角形。"
+        ]
+      }
+    ]
+  },
+  "usamo-2002-q3": {
+    "summary": "Prove that every monic polynomial $f$ of degree $n$ with real coefficients can be written as the average $f=(g+h)/2$ of two monic degree-$n$ polynomials $g,h$, each having $n$ real roots (counted with multiplicity).",
+    "summaryZh": "证明：每个实系数首一 $n$ 次多项式 $f$ 都可写成两个首一 $n$ 次多项式 $g,h$ 的平均值 $f=(g+h)/2$，并且 $g,h$ 各有 $n$ 个实根（按重数计）。",
+    "answer": "Such monic real-rooted polynomials $g,h$ always exist; the construction below gives them with $n$ distinct real roots.",
+    "answerZh": "这样的首一实根多项式 $g,h$ 总是存在；下述构造事实上使二者各有 $n$ 个互异实根。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2002-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "Interpolate opposite alternating values",
+        "titleZh": "插值构造两组相反的交错符号",
+        "credit": "Evan Chen, USAMO 2002 Solution Notes; the interpolation and end-behaviour arguments are made fully explicit for this site.",
+        "topics": [
+          {"en": "Polynomial interpolation", "zh": "多项式插值"},
+          {"en": "Intermediate value theorem", "zh": "介值定理"},
+          {"en": "Real-rooted polynomials", "zh": "实根多项式"},
+          {"en": "Sign alternation", "zh": "符号交错"}
+        ],
+        "steps": [
+          "Choose real numbers $x_1<\\cdots<x_n$ and take $M>2\\max_i|f(x_i)|$. Prescribe $a_i=(-1)^iM$. There is a unique monic degree-$n$ polynomial $g$ with $g(x_i)=a_i$: start with $P(x)=\\prod_{i=1}^n(x-x_i)$ and add the unique polynomial of degree at most $n-1$ interpolating the values $a_i-P(x_i)=a_i$.",
+          "Define $h=2f-g$. Since both $f$ and $g$ are monic of degree $n$, so is $h$, and $(g+h)/2=f$. At every $x_i$, $$h(x_i)=2f(x_i)-(-1)^iM$$ has sign $(-1)^{i+1}$ because $M>2|f(x_i)|$.",
+          "The values of $g$ alternate in sign, so the intermediate value theorem supplies a root in every interval $(x_i,x_{i+1})$, for $n-1$ distinct roots. One more root lies outside: if $n$ is even, $g(x_1)<0$ while $g(x)\\to+\\infty$ as $x\\to-\\infty$; if $n$ is odd, $g(x_n)<0$ while $g(x)\\to+\\infty$ as $x\\to+\\infty$.",
+          "The values of $h$ also alternate, with the opposite signs. If $n$ is even, $h(x_n)<0$ and $h(x)\\to+\\infty$ as $x\\to+\\infty$; if $n$ is odd, $h(x_1)>0$ while $h(x)\\to-\\infty$ as $x\\to-\\infty$. Thus $h$ also has an additional exterior root.",
+          "Each polynomial has at least $n$ distinct real roots and degree $n$, so these are all its roots. Therefore $f$ is the required average of two monic real-rooted polynomials."
+        ],
+        "stepsZh": [
+          "任取实数 $x_1<\\cdots<x_n$，并令 $M>2\\max_i|f(x_i)|$。指定 $a_i=(-1)^iM$。存在唯一的首一 $n$ 次多项式 $g$ 满足 $g(x_i)=a_i$：先取 $P(x)=\\prod_{i=1}^n(x-x_i)$，再加上次数至多为 $n-1$、在各 $x_i$ 处取值 $a_i-P(x_i)=a_i$ 的插值多项式。",
+          "定义 $h=2f-g$。由于 $f,g$ 都是首一 $n$ 次多项式，$h$ 也是首一 $n$ 次多项式，且 $(g+h)/2=f$。在每个 $x_i$ 处，$$h(x_i)=2f(x_i)-(-1)^iM$$ 的符号为 $(-1)^{i+1}$，因为 $M>2|f(x_i)|$。",
+          "$g$ 在相邻插值点处符号交错，故由介值定理，每个区间 $(x_i,x_{i+1})$ 内至少有一个根，共得到 $n-1$ 个互异实根。还可在外侧找到一个根：若 $n$ 为偶数，则 $g(x_1)<0$，而 $x\\to-\\infty$ 时 $g(x)\\to+\\infty$；若 $n$ 为奇数，则 $g(x_n)<0$，而 $x\\to+\\infty$ 时 $g(x)\\to+\\infty$。",
+          "$h$ 的符号也交错，且与 $g$ 相反。若 $n$ 为偶数，则 $h(x_n)<0$，而 $x\\to+\\infty$ 时 $h(x)\\to+\\infty$；若 $n$ 为奇数，则 $h(x_1)>0$，而 $x\\to-\\infty$ 时 $h(x)\\to-\\infty$。所以 $h$ 也有一个外侧实根。",
+          "两个多项式都至少有 $n$ 个互异实根，而次数恰为 $n$，所以这些就是它们的全部根。因此 $f$ 确为两个首一实根多项式的平均值。"
+        ]
+      }
+    ]
+  },
+  "usamo-2002-q4": {
+    "summary": "Determine all functions $f:\\mathbb R\\to\\mathbb R$ satisfying $$f(x^2-y^2)=xf(x)-yf(y)$$ for every pair of real numbers $x,y$.",
+    "summaryZh": "求所有满足 $$f(x^2-y^2)=xf(x)-yf(y)$$（对任意实数 $x,y$ 均成立）的函数 $f:\\mathbb R\\to\\mathbb R$。",
+    "answer": "$f(x)=cx$ for an arbitrary real constant $c$.",
+    "answerZh": "$f(x)=cx$，其中 $c$ 为任意实常数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2002-notes.pdf#page=6",
+    "methods": [
+      {
+        "title": "Derive oddness, additivity, then linearity",
+        "titleZh": "依次推出奇性、可加性与线性",
+        "credit": "Evan Chen, USAMO 2002 Solution Notes; the extension of additivity to all sign cases is included explicitly.",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Additive functions", "zh": "可加函数"},
+          {"en": "Difference of squares", "zh": "平方差"}
+        ],
+        "steps": [
+          "Substituting $x=y=0$ gives $f(0)=0$. Setting $y=0$ and $x=0$, respectively, gives $$f(x^2)=xf(x),\\qquad f(-y^2)=-yf(y).$$ Comparing the two formulas shows $f(-t)=-f(t)$ for every $t\\ge0$, so $f$ is odd on $\\mathbb R$.",
+          "Use the two displayed identities in the original equation to obtain $$f(x^2-y^2)=f(x^2)-f(y^2).$$ Hence for all $u,v\\ge0$, $$f(u-v)=f(u)-f(v).$$",
+          "For $a,b\\ge0$, choose $u=a+b$ and $v=b$ to get $f(a+b)=f(a)+f(b)$. Oddness then extends this identity to arbitrary real $a,b$: if they have opposite signs, apply the nonnegative identity to the difference of their absolute values; if both are negative, negate the corresponding positive identity. Thus $f$ is additive.",
+          "Now apply $f(t^2)=tf(t)$ with $t=x+1$. Additivity gives $$f((x+1)^2)=f(x^2)+2f(x)+f(1)=xf(x)+2f(x)+f(1),$$ while the right side is $$(x+1)f(x+1)=(x+1)(f(x)+f(1)).$$ Cancelling common terms yields $f(x)=xf(1)$ for every real $x$.",
+          "Therefore $f(x)=cx$, where $c=f(1)$. Direct substitution gives $c(x^2-y^2)=cx^2-cy^2$, so every real $c$ indeed produces a solution."
+        ],
+        "stepsZh": [
+          "代入 $x=y=0$ 得 $f(0)=0$。分别令 $y=0$、$x=0$，得到 $$f(x^2)=xf(x),\\qquad f(-y^2)=-yf(y).$$ 比较两式可知，对每个 $t\\ge0$ 都有 $f(-t)=-f(t)$，故 $f$ 在整个实数轴上为奇函数。",
+          "把上述两个恒等式代回原方程，得到 $$f(x^2-y^2)=f(x^2)-f(y^2).$$ 因此对任意 $u,v\\ge0$，均有 $$f(u-v)=f(u)-f(v).$$",
+          "若 $a,b\\ge0$，取 $u=a+b,v=b$，即得 $f(a+b)=f(a)+f(b)$。再利用奇性可把它推广到任意实数 $a,b$：异号时化为两个非负数之差，同为负数时对相应的正数恒等式取负。因此 $f$ 是可加函数。",
+          "在 $f(t^2)=tf(t)$ 中令 $t=x+1$。由可加性，$$f((x+1)^2)=f(x^2)+2f(x)+f(1)=xf(x)+2f(x)+f(1),$$ 而右端也等于 $$(x+1)f(x+1)=(x+1)(f(x)+f(1)).$$ 约去相同项，得到对所有实数 $x$ 都有 $f(x)=xf(1)$。",
+          "故 $f(x)=cx$，其中 $c=f(1)$。直接代入可得 $c(x^2-y^2)=cx^2-cy^2$，所以任意实数 $c$ 都确实给出一个解。"
+        ]
+      }
+    ]
+  },
+  "usamo-2002-q5": {
+    "summary": "Let $a,b>2$ be integers. Prove that there are positive integers $n_1,\\ldots,n_k$ with $n_1=a$, $n_k=b$, and $$n_i+n_{i+1}\\mid n_i n_{i+1}$$ for every $1\\le i<k$.",
+    "summaryZh": "设 $a,b>2$ 为整数。证明存在正整数序列 $n_1,\\ldots,n_k$，满足 $n_1=a,n_k=b$，并且对每个 $1\\le i<k$ 都有 $$n_i+n_{i+1}\\mid n_i n_{i+1}.$$",
+    "answer": "Such a sequence exists for every pair $a,b>2$; all integers at least $3$ lie in one connected divisibility graph.",
+    "answerZh": "对每对 $a,b>2$，这样的序列都存在；在相应的整除关系图中，所有不小于 $3$ 的整数属于同一连通分支。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2002-notes.pdf#page=7",
+    "methods": [
+      {
+        "title": "Connect every integer through factorials",
+        "titleZh": "利用阶乘把所有整数连通起来",
+        "credit": "Evan Chen, USAMO 2002 Solution Notes; every divisibility check in the factorial chains is supplied here.",
+        "topics": [
+          {"en": "Graph connectivity", "zh": "图的连通性"},
+          {"en": "Divisibility", "zh": "整除"},
+          {"en": "Factorials", "zh": "阶乘"},
+          {"en": "Constructive proof", "zh": "构造性证明"}
+        ],
+        "steps": [
+          "Make an undirected graph on the integers $3,4,\\ldots$, joining $u$ and $v$ when $u+v\\mid uv$. The required sequence is precisely a path from $a$ to $b$.",
+          "For $m>2$, put $P_j=m(m-1)\\cdots(m-j+1)$. Consecutive terms satisfy $P_{j+1}=P_j(m-j)$, and $$\\frac{P_jP_{j+1}}{P_j+P_{j+1}}=\\frac{P_j(m-j)}{m-j+1}$$ is an integer because $m-j+1$ is a factor of $P_j$. Thus $m$ is connected through the falling products to $m!$.",
+          "It remains to connect consecutive factorials. If $m$ is even, then $m!$ is adjacent to $(m+1)!$, because $$\\frac{m!(m+1)!}{m!+(m+1)!}=\\frac{(m+1)m!}{m+2}$$ is an integer: $m+2=2(m/2+1)$ is a product of two factors occurring in $m!$ (for $m>2$).",
+          "If $m$ is odd, use $m!\\to2m!\\to(m+1)!$. The first quotient is $2m!/3$, an integer. For the second edge the quotient is $$\\frac{2m!(m+1)!}{2m!+(m+1)!}=\\frac{2(m+1)m!}{m+3},$$ which is an integer because $(m+3)/2\\le m$ is a factor of $m!$.",
+          "Hence all factorials $3!,4!,5!,\\ldots$ lie in one component, and every integer $m>2$ is connected to $m!$. Follow the path from $a$ to $a!$, along the factorial chain (in either direction), and then from $b!$ back to $b$. This gives the desired finite sequence."
+        ],
+        "stepsZh": [
+          "以整数 $3,4,\\ldots$ 为顶点构造无向图；当 $u+v\\mid uv$ 时连接顶点 $u,v$。题目所求序列正是从 $a$ 到 $b$ 的一条路径。",
+          "对 $m>2$，令 $P_j=m(m-1)\\cdots(m-j+1)$。相邻两项满足 $P_{j+1}=P_j(m-j)$，并且 $$\\frac{P_jP_{j+1}}{P_j+P_{j+1}}=\\frac{P_j(m-j)}{m-j+1}$$ 是整数，因为 $m-j+1$ 本身就是 $P_j$ 的一个因子。因此从 $m$ 沿递降连乘可以一直走到 $m!$。",
+          "下面连接相邻的阶乘。若 $m$ 为偶数，则 $m!$ 与 $(m+1)!$ 相邻，因为 $$\\frac{m!(m+1)!}{m!+(m+1)!}=\\frac{(m+1)m!}{m+2}$$ 为整数：当 $m>2$ 时，$m+2=2(m/2+1)$，右侧两个因子都已出现在 $m!$ 中。",
+          "若 $m$ 为奇数，则使用 $m!\\to2m!\\to(m+1)!$。第一条边的商为 $2m!/3$，是整数；第二条边的商为 $$\\frac{2m!(m+1)!}{2m!+(m+1)!}=\\frac{2(m+1)m!}{m+3},$$ 由于 $(m+3)/2\\le m$ 是 $m!$ 的因子，该商也是整数。",
+          "所以 $3!,4!,5!,\\ldots$ 全部位于同一连通分支，而每个 $m>2$ 又与 $m!$ 连通。从 $a$ 走到 $a!$，沿阶乘链正向或反向走到 $b!$，最后反向走到 $b$，便得到所需有限序列。"
+        ]
+      }
+    ]
+  },
+  "usamo-2002-q6": {
+    "summary": "From an $n\\times n$ sheet of stamps, tear out disjoint blocks of three consecutive stamps lying in one row or one column. Let $b(n)$ be the smallest number of blocks in a configuration after which no further block can be torn out. Prove that constants $c,d\\in\\mathbb R$ exist such that $$\\frac17n^2-cn\\le b(n)\\le\\frac15n^2+dn$$ for every positive integer $n$.",
+    "summaryZh": "从一张 $n\\times n$ 的邮票纸中撕下若干互不重叠的块，每块由同一行或同一列中三个连续邮票组成。令 $b(n)$ 表示达到“再也无法撕下任何一块”时，已撕块数的最小值。证明存在实常数 $c,d$，使每个正整数 $n$ 都满足 $$\\frac17n^2-cn\\le b(n)\\le\\frac15n^2+dn.$$",
+    "answer": "For example, the proof establishes the bounds with $c=2/7$ and $d=9$.",
+    "answerZh": "例如，下述证明给出了可行常数 $c=2/7,d=9$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2002-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Count destroyed placements and use a period-five packing",
+        "titleZh": "计算被破坏的位置并构造五周期铺排",
+        "credit": "Evan Chen, USAMO 2002 Solution Notes; the placement count and period-five vertical pattern are followed, while boundary completion and explicit constants are supplied for this site.",
+        "topics": [
+          {"en": "Extremal combinatorics", "zh": "极值组合"},
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Periodic constructions", "zh": "周期构造"},
+          {"en": "Boundary error terms", "zh": "边界误差项"}
+        ],
+        "steps": [
+          "There are $n(n-2)$ possible horizontal positions and the same number of vertical positions, hence $2n(n-2)$ possible blocks before anything is removed. A fixed horizontal block meets at most five horizontal positions in its row and at most three vertical positions through each of its three cells, so it destroys at most $5+9=14$ possible positions. The same bound holds for a vertical block.",
+          "A maximal configuration must destroy every original position. Therefore $$14b(n)\\ge2n(n-2),$$ and $$b(n)\\ge\\frac17n^2-\\frac27n.$$ Thus the required lower bound holds with $c=2/7$.",
+          "For the upper bound, number rows and columns from $1$. In every column $j$, place every vertical block whose top row $r$ satisfies $$r\\equiv2j-1\\pmod5$$ and $1\\le r\\le n-2$. These blocks are disjoint. Each column has at most $n/5+1$ of them, so their total number is at most $n^2/5+n$.",
+          "On the infinite grid this pattern hits every three consecutive cells in a row or column. Vertically this is immediate: three occupied cells are followed by two gaps. For a fixed row, the occupied column residues are three of the five classes and the two unoccupied classes are isolated, because the starting residues $2j-1$ run through all classes modulo $5$. Hence no horizontal run of three survives.",
+          "Restricting the infinite pattern to the finite square omits only blocks crossing the top or bottom boundary. Their cells inside the square lie in the first two or last two rows. Consequently any still-available horizontal block is in those rows, and any still-available vertical block is contained in the first four or last four rows.",
+          "Greedily add available blocks until none remains. Removal cannot create a new available block, so every added block lies in the union of those two four-row strips. There are at most $8n$ added blocks (a deliberately crude bound). The final maximal configuration therefore uses at most $$\\frac15n^2+n+8n=\\frac15n^2+9n.$$ Taking $d=9$ completes the proof for all $n>0$."
+        ],
+        "stepsZh": [
+          "开始时，横向三连块有 $n(n-2)$ 个可能位置，纵向同样有 $n(n-2)$ 个，共 $2n(n-2)$ 个。固定一个横向块，它至多与本行中的五个横向位置相交；它的三个格子各至多属于三个纵向位置，所以又至多破坏九个纵向位置，总计不超过 $5+9=14$ 个。纵向块同理。",
+          "极大配置必须破坏所有原始可能位置，因此 $$14b(n)\\ge2n(n-2),$$ 从而 $$b(n)\\ge\\frac17n^2-\\frac27n.$$ 这就给出下界，并可取 $c=2/7$。",
+          "构造上界。把行、列从 $1$ 开始编号。在每一列 $j$ 中，放入所有顶端行号 $r$ 满足 $$r\\equiv2j-1\\pmod5$$ 且 $1\\le r\\le n-2$ 的竖直三连块。这些块互不重叠。每列至多有 $n/5+1$ 块，所以总数至多为 $n^2/5+n$。",
+          "在无限方格上，这一周期图案会击中每个横向或纵向三连位置。纵向很直观：三个已删除格之后是两个空格。固定一行时，由于 $2j-1$ 随 $j$ 遍历模 $5$ 的全部剩余类，该行五个列剩余类中有三个被占用，另外两个彼此隔开，所以不存在连续三个未占格。",
+          "把无限图案截取到有限正方形时，只有越过上、下边界的块会被遗漏；这些遗漏块落在正方形内的格子只可能位于最上两行或最下两行。因此，尚可撕下的横向块必位于这四行中；尚可撕下的纵向块则必完全包含在最上四行或最下四行内。",
+          "继续贪心加入任何可撕块，直至无法再加入。删除格子不会产生新的可撕位置，所以所有补加块都位于上述两个四行边界带中。补加块数粗略估计不超过 $8n$。最终极大配置的块数至多为 $$\\frac15n^2+n+8n=\\frac15n^2+9n.$$ 因而可取 $d=9$，结论对所有 $n>0$ 成立。"
+        ]
+      }
+    ]
+  }
+}
