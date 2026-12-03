@@ -1,0 +1,165 @@
+{
+  "bmo1-2003-q1": {
+    "summary": "The decimal expansion of $34!$ is displayed with four missing digits: $$34!=295\\,232\\,799\\,cd9\\,604\\,140\\,847\\,618\\,609\\,643\\,5ab\\,000\\,000.$$ Determine the digits $a,b,c,d$.",
+    "summaryZh": "$34!$ 的十进制展开中有四个数字缺失：$$34!=295\\,232\\,799\\,cd9\\,604\\,140\\,847\\,618\\,609\\,643\\,5ab\\,000\\,000.$$ 求数字 $a,b,c,d$。",
+    "answer": "$(a,b,c,d)=(2,0,0,3)$.",
+    "answerZh": "$(a,b,c,d)=(2,0,0,3)$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2003.pdf#page=1",
+    "methods": [
+      {
+        "title": "Trailing zeros and divisibility tests",
+        "titleZh": "末尾零与整除判别",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2002/03 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Factorials", "zh": "阶乘"},
+          {"en": "Divisibility tests", "zh": "整除判别"},
+          {"en": "Modular arithmetic", "zh": "模运算"}
+        ],
+        "steps": [
+          "The number of terminal zeros of $34!$ is $$\\left\\lfloor\\frac{34}{5}\\right\\rfloor+\\left\\lfloor\\frac{34}{25}\\right\\rfloor=6+1=7.$$ Only six zeros are printed after the block $5ab$, so its last digit must supply the seventh: $b=0$.",
+          "The exponent of $2$ in $34!$ is $17+8+4+2+1=32$. After the seven terminal factors $10$ are removed, $34!/10^7$ is still divisible by $2^{25}$, hence by $8$. Its final three digits are $35a$, so $350+a$ is divisible by $8$. Since $a$ is a digit, this forces $a=2$.",
+          "Because $9\\mid34!$, its digit sum is divisible by $9$. The fixed displayed digits have sum $139$, so $$139+a+b+c+d\\equiv0\\pmod9.$$ With $a=2,b=0$, this says $c+d\\equiv3\\pmod9$, hence $c+d$ is either $3$ or $12$.",
+          "Also $11\\mid34!$. The alternating digit sum of the displayed number is $$21-a+b-c+d.$$ Therefore $21-a+b-c+d\\equiv0\\pmod {11}$, and substitution of $a=2,b=0$ gives $d-c\\equiv3\\pmod {11}$. Since $c,d$ are digits, $d-c$ is $3$ or $-8$. Combining this with $c+d\\in\\{3,12\\}$ leaves only $c=0,d=3$.",
+          "Thus $(a,b,c,d)=(2,0,0,3)$. Indeed the completed expansion is $$34!=295\\,232\\,799\\,039\\,604\\,140\\,847\\,618\\,609\\,643\\,520\\,000\\,000.$$"
+        ],
+        "stepsZh": [
+          "$34!$ 末尾零的个数为 $$\\left\\lfloor\\frac{34}{5}\\right\\rfloor+\\left\\lfloor\\frac{34}{25}\\right\\rfloor=6+1=7.$$ 题面在数字组 $5ab$ 之后只写出了六个零，因此第七个零必须由该数字组的末位给出，即 $b=0$。",
+          "$34!$ 中因子 $2$ 的指数为 $17+8+4+2+1=32$。去掉末尾的七组因子 $10$ 后，$34!/10^7$ 仍被 $2^{25}$ 整除，因而被 $8$ 整除。该商的末三位是 $35a$，所以 $350+a$ 被 $8$ 整除。又因 $a$ 是一位数字，只能有 $a=2$。",
+          "因为 $9\\mid34!$，其各位数字和应被 $9$ 整除。题面中已知数字之和为 $139$，故 $$139+a+b+c+d\\equiv0\\pmod9.$$ 代入 $a=2,b=0$，得到 $c+d\\equiv3\\pmod9$，所以 $c+d$ 只能是 $3$ 或 $12$。",
+          "又因为 $11\\mid34!$，该数的交错数字和也被 $11$ 整除。直接按位计算，交错和为 $$21-a+b-c+d.$$ 因此 $21-a+b-c+d\\equiv0\\pmod {11}$。代入 $a=2,b=0$，得到 $d-c\\equiv3\\pmod {11}$。由于 $c,d$ 都是数字，$d-c$ 只能为 $3$ 或 $-8$。再结合 $c+d\\in\\{3,12\\}$，唯一可能是 $c=0,d=3$。",
+          "所以 $(a,b,c,d)=(2,0,0,3)$。补全后的展开式确为 $$34!=295\\,232\\,799\\,039\\,604\\,140\\,847\\,618\\,609\\,643\\,520\\,000\\,000.$$"
+        ]
+      }
+    ]
+  },
+  "bmo1-2003-q2": {
+    "summary": "Triangle $ABC$, with $AB<AC$, has circumcircle $S$. The perpendicular from $A$ to $BC$ meets $S$ again at $P$. A point $X$ lies on the segment $AC$, and the line $BX$ meets $S$ again at $Q$. Prove that $$BX=CX$$ if and only if $PQ$ is a diameter of $S$.",
+    "summaryZh": "三角形 $ABC$ 满足 $AB<AC$，其外接圆为 $S$。从 $A$ 向 $BC$ 作垂线，与 $S$ 再交于 $P$。点 $X$ 在线段 $AC$ 上，直线 $BX$ 与 $S$ 再交于 $Q$。证明：$$BX=CX$$ 当且仅当 $PQ$ 是圆 $S$ 的一条直径。",
+    "answer": "$BX=CX\\iff PQ$ is a diameter of $S$.",
+    "answerZh": "$BX=CX\\iff PQ$ 是圆 $S$ 的直径。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2003.pdf#page=1",
+    "methods": [
+      {
+        "title": "Identify the antipode in symmetric coordinates",
+        "titleZh": "用对称坐标确定对径点",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2002/03 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Circumcircles", "zh": "外接圆"},
+          {"en": "Coordinate geometry", "zh": "坐标几何"},
+          {"en": "Necessary and sufficient conditions", "zh": "充要条件"}
+        ],
+        "steps": [
+          "Choose coordinates $B=(-1,0)$, $C=(1,0)$ and $A=(u,v)$ with $v>0$. The condition $AB<AC$ gives $(u+1)^2+v^2<(u-1)^2+v^2$, so $u<0$. In particular, the vertical line $x=0$ meets the segment $AC$.",
+          "A circle through $B$ and $C$ has equation $$x^2+y^2+\\lambda y=1$$ for some real $\\lambda$, and its centre is $O=(0,-\\lambda/2)$. The line through $A$ perpendicular to $BC$ is $x=u$. Its two intersections with the circle are $A$ and $P$; their $y$-coordinates sum to $-\\lambda$.",
+          "Let $R$ be the point antipodal to $P$. Reflection in the centre changes the coordinates of $P$ to $$R=(-u,-\\lambda-y_P)=(-u,v),$$ because $v+y_P=-\\lambda$. Consequently, $PQ$ is a diameter exactly when $Q=R$.",
+          "The perpendicular bisector of $BC$ is $x=0$, so $BX=CX$ exactly when $X$ has $x$-coordinate $0$. The line $AC$ has height $v/(1-u)$ at $x=0$. The line $BR$, joining $(-1,0)$ to $(-u,v)$, has slope $v/(1-u)$ and has the same height $v/(1-u)$ at $x=0$. Thus $$AC\\cap BR$$ is precisely the point of $AC$ with $x=0$.",
+          "If $BX=CX$, then $X=AC\\cap BR$, so $B,X,R$ are collinear. Since $B$ and $R$ are the two intersections of this line with $S$, the second intersection $Q$ equals $R$; hence $PQ$ is a diameter. Conversely, if $PQ$ is a diameter, then $Q=R$, so $X=AC\\cap BQ=AC\\cap BR$ has $x=0$, and therefore $BX=CX$. Both implications are proved."
+        ],
+        "stepsZh": [
+          "取坐标 $B=(-1,0)$、$C=(1,0)$、$A=(u,v)$，其中 $v>0$。条件 $AB<AC$ 给出 $(u+1)^2+v^2<(u-1)^2+v^2$，故 $u<0$。因此直线 $x=0$ 确实与线段 $AC$ 相交。",
+          "经过 $B,C$ 的圆可写为 $$x^2+y^2+\\lambda y=1,$$ 其圆心为 $O=(0,-\\lambda/2)$。过 $A$ 且垂直于 $BC$ 的直线是 $x=u$。它与圆的两个交点为 $A,P$，所以这两个点的纵坐标之和为 $-\\lambda$。",
+          "设 $R$ 为 $P$ 的对径点。关于圆心作中心对称后，$P$ 变为 $$R=(-u,-\\lambda-y_P)=(-u,v),$$ 这里使用了 $v+y_P=-\\lambda$。因此，$PQ$ 是直径当且仅当 $Q=R$。",
+          "$BC$ 的垂直平分线是 $x=0$，所以 $BX=CX$ 当且仅当 $X$ 的横坐标为 $0$。直线 $AC$ 在 $x=0$ 处的纵坐标为 $v/(1-u)$。连接 $B=(-1,0)$ 与 $R=(-u,v)$ 的直线 $BR$ 的斜率也是 $v/(1-u)$，故它在 $x=0$ 处的纵坐标同样为 $v/(1-u)$。所以 $$AC\\cap BR$$ 恰为 $AC$ 上横坐标为 $0$ 的点。",
+          "若 $BX=CX$，则 $X=AC\\cap BR$，于是 $B,X,R$ 共线。该直线与圆 $S$ 的两个交点是 $B,R$，故第二交点 $Q=R$，从而 $PQ$ 为直径。反之，若 $PQ$ 是直径，则 $Q=R$，于是 $X=AC\\cap BQ=AC\\cap BR$ 的横坐标为 $0$，所以 $BX=CX$。两个方向均得证。"
+        ]
+      }
+    ]
+  },
+  "bmo1-2003-q3": {
+    "summary": "Let $x,y,z$ be positive real numbers satisfying $$x^2+y^2+z^2=1.$$ Prove that $$x^2yz+xy^2z+xyz^2\\le\\frac13.$$",
+    "summaryZh": "设正实数 $x,y,z$ 满足 $$x^2+y^2+z^2=1.$$ 证明 $$x^2yz+xy^2z+xyz^2\\le\\frac13.$$",
+    "answer": "The maximum is $1/3$, attained exactly when $x=y=z=1/\\sqrt3$.",
+    "answerZh": "最大值为 $1/3$，且仅当 $x=y=z=1/\\sqrt3$ 时取到。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2003.pdf#page=1",
+    "methods": [
+      {
+        "title": "Separate the sum and product",
+        "titleZh": "分别估计和与积",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2002/03 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"},
+          {"en": "Cauchy-Schwarz inequality", "zh": "柯西—施瓦茨不等式"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "Factor the expression as $$x^2yz+xy^2z+xyz^2=xyz(x+y+z).\\tag{1}$$",
+          "By Cauchy-Schwarz and the given condition, $$(x+y+z)^2\\le3(x^2+y^2+z^2)=3,$$ so $x+y+z\\le\\sqrt3$.",
+          "Apply AM-GM to $x^2,y^2,z^2$: $$\\sqrt[3]{x^2y^2z^2}\\le\\frac{x^2+y^2+z^2}{3}=\\frac13.$$ Since all variables are positive, this gives $xyz\\le1/(3\\sqrt3)$.",
+          "Multiplying the last two bounds in (1) yields $$xyz(x+y+z)\\le\\frac1{3\\sqrt3}\\cdot\\sqrt3=\\frac13.$$ Equality in both inequalities requires and is achieved by $x=y=z=1/\\sqrt3$, completing the proof."
+        ],
+        "stepsZh": [
+          "先将目标式因式分解：$$x^2yz+xy^2z+xyz^2=xyz(x+y+z).\\tag{1}$$",
+          "由柯西—施瓦茨不等式及已知条件，$$(x+y+z)^2\\le3(x^2+y^2+z^2)=3,$$ 因而 $x+y+z\\le\\sqrt3$。",
+          "对 $x^2,y^2,z^2$ 使用算术—几何平均不等式：$$\\sqrt[3]{x^2y^2z^2}\\le\\frac{x^2+y^2+z^2}{3}=\\frac13.$$ 因 $x,y,z$ 均为正数，所以 $xyz\\le1/(3\\sqrt3)$。",
+          "将上述两个界代入 (1)，得到 $$xyz(x+y+z)\\le\\frac1{3\\sqrt3}\\cdot\\sqrt3=\\frac13.$$ 两个不等式同时取等当且仅当 $x=y=z=1/\\sqrt3$，证明完成。"
+        ]
+      }
+    ]
+  },
+  "bmo1-2003-q4": {
+    "summary": "Let $m,n>1$ be integers. In an $m\\times n$ rectangular grid of points, $k$ points are coloured red. No three red points may be the vertices of a right-angled triangle whose two perpendicular sides are parallel to the sides of the grid. Determine the greatest possible value of $k$.",
+    "summaryZh": "设整数 $m,n>1$。在一个 $m\\times n$ 的矩形点阵中，将 $k$ 个点染成红色。任何三个红点都不能构成一个直角三角形，且该三角形的两条直角边分别平行于点阵的两边。求 $k$ 的最大可能值。",
+    "answer": "$k_{\\max}=m+n-2$.",
+    "answerZh": "$k$ 的最大值为 $m+n-2$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2003.pdf#page=1",
+    "methods": [
+      {
+        "title": "Translate the colouring into disjoint stars",
+        "titleZh": "把染色转化为互不相交的星形图",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2002/03 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Extremal combinatorics", "zh": "极值组合"},
+          {"en": "Bipartite graphs", "zh": "二分图"},
+          {"en": "Constructions and upper bounds", "zh": "构造与上界"}
+        ],
+        "steps": [
+          "Form a bipartite graph with one vertex for each of the $m$ rows and one for each of the $n$ columns. Join a row vertex to a column vertex exactly when their grid point is red. Thus the number of edges is $k$.",
+          "A forbidden right triangle exists exactly when some red point has another red point in its row and another in its column. In graph language, no edge may have both endpoints of degree at least $2$.",
+          "Every non-empty connected component of such a graph is a star. Indeed, if a component had two vertices of degree at least $2$, a shortest path between them would contain an edge whose two endpoints both have degree at least $2$, contradicting the preceding condition. A single edge is also a star.",
+          "Suppose there are $t$ non-empty components. A star with $e$ edges uses $e+1$ vertices, so all components together use $k+t$ of the available $m+n$ vertices. Hence $$k+t\\le m+n.\\tag{1}$$ If $t\\ge2$, (1) gives $k\\le m+n-2$. If $t=1$, the graph is one star and $k\\le\\max(m,n)\\le m+n-2$, because $m,n>1$. Thus $k\\le m+n-2$ in all cases.",
+          "The bound is attainable. Choose one row and one column, leave their intersection uncoloured, and colour every other point in that row and column red. This gives $(n-1)+(m-1)=m+n-2$ red points. Each red point is the only red point in either its column or its row, so no forbidden triangle occurs. Therefore $k_{\\max}=m+n-2$."
+        ],
+        "stepsZh": [
+          "构造一个二分图：一侧的 $m$ 个顶点代表各行，另一侧的 $n$ 个顶点代表各列；若某行与某列的交点被染红，就连接对应的两个顶点。于是图的边数正是 $k$。",
+          "出现禁用的直角三角形，当且仅当某个红点所在行还有另一红点，并且所在列也还有另一红点。用图论语言说，就是任何一条边的两个端点不能同时具有至少为 $2$ 的度数。",
+          "这种图的每个非空连通分支都是星形图。否则，若一个分支中有两个度数至少为 $2$ 的顶点，取连接它们的最短路，这条路上必有一条边的两个端点度数都至少为 $2$，与上一步矛盾。只有一条边的分支也视为星形图。",
+          "设共有 $t$ 个非空连通分支。含 $e$ 条边的星形图使用 $e+1$ 个顶点，因此所有分支共使用 $k+t$ 个顶点，不超过总顶点数 $m+n$：$$k+t\\le m+n.\\tag{1}$$ 若 $t\\ge2$，由 (1) 得 $k\\le m+n-2$。若 $t=1$，整张图是一个星形图，故 $k\\le\\max(m,n)\\le m+n-2$，这里用了 $m,n>1$。所以总有 $k\\le m+n-2$。",
+          "该上界可以达到。任选一行和一列，不染它们的交点，而将该行与该列的其余点全部染红。红点数为 $(n-1)+(m-1)=m+n-2$。每个红点都在其所在列或所在行中是唯一红点，因此不会出现禁用三角形。故 $k_{\\max}=m+n-2$。"
+        ]
+      }
+    ]
+  },
+  "bmo1-2003-q5": {
+    "summary": "Find all triples of positive integers $(a,b,c)$ satisfying $$a!\\,b!=a!+b!+c!.$$",
+    "summaryZh": "求满足下式的所有正整数三元组 $(a,b,c)$：$$a!\\,b!=a!+b!+c!.$$",
+    "answer": "The unique solution is $(a,b,c)=(3,3,4)$.",
+    "answerZh": "唯一解为 $(a,b,c)=(3,3,4)$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2003.pdf#page=1",
+    "methods": [
+      {
+        "title": "Order the variables and force equal factorials",
+        "titleZh": "排序变量并迫使两个阶乘相等",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2002/03 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Diophantine equations", "zh": "丢番图方程"},
+          {"en": "Factorials", "zh": "阶乘"},
+          {"en": "Wilson's theorem", "zh": "威尔逊定理"}
+        ],
+        "steps": [
+          "The equation is symmetric in $a,b$, so assume $a\\le b$. If $a=1$, the equation reduces to $b!=1+b!+c!$, impossible. If $a=2$, it gives $c!=b!-2$. For $b=2,3$ this is not a positive factorial; for $b\\ge4$, $$(b-1)!<b!-2<b!,$$ so it is again impossible.",
+          "Now let $a\\ge3$. Rearranging gives $$c!=(a!-1)b!-a!>b!,$$ so $c>b$. Reducing the original equation modulo $b!$, the terms $a!b!$, $b!$, and $c!$ vanish, hence $b!\\mid a!$. Since $3\\le a\\le b$ and factorials are strictly increasing here, this forces $a=b$.",
+          "The equation becomes $$c!=a!(a!-2).$$ Since $c>a$, division by $a!$ gives $$(a+1)(a+2)\\cdots c=a!-2.\\tag{1}$$ For $a=3$, (1) is solved by $c=4$, and indeed $3!\\,3!=3!+3!+4!$.",
+          "It remains to exclude $a\\ge4$. The left side of (1) is divisible by $a+1$, so (1) would imply $a!\\equiv2\\pmod {a+1}$. Put $N=a+1\\ge5$. If $N$ is prime, Wilson's theorem gives $(N-1)!\\equiv-1\\pmod N$, not $2$. If $N$ is composite, then $(N-1)!\\equiv0\\pmod N$: write $N=rs$ with $2\\le r\\le s<N$; when $r<s$, both factors occur in the factorial, while when $r=s\\ge3$, the factors $r$ and $2r$ occur and their product is divisible by $N$. Again the residue cannot be $2$.",
+          "Thus no $a\\ge4$ is possible, and all smaller cases have already been settled. The unique positive-integer solution is $(a,b,c)=(3,3,4)$."
+        ],
+        "stepsZh": [
+          "原方程关于 $a,b$ 对称，故不妨设 $a\\le b$。若 $a=1$，方程化为 $b!=1+b!+c!$，不可能。若 $a=2$，则 $c!=b!-2$。当 $b=2,3$ 时右边不是正整数的阶乘；当 $b\\ge4$ 时，$$(b-1)!<b!-2<b!,$$ 仍不可能是阶乘。",
+          "以下设 $a\\ge3$。移项得 $$c!=(a!-1)b!-a!>b!,$$ 所以 $c>b$。将原方程模 $b!$ 化简，$a!b!$、$b!$、$c!$ 三项均为 $0$，故 $b!\\mid a!$。由于 $3\\le a\\le b$，且此处阶乘严格递增，只能有 $a=b$。",
+          "方程于是变为 $$c!=a!(a!-2).$$ 因 $c>a$，两边除以 $a!$ 得 $$(a+1)(a+2)\\cdots c=a!-2.\\tag{1}$$ 当 $a=3$ 时，取 $c=4$ 即满足 (1)，而且确有 $3!\\,3!=3!+3!+4!$。",
+          "下面排除 $a\\ge4$。式 (1) 左边被 $a+1$ 整除，因此它要求 $a!\\equiv2\\pmod {a+1}$。令 $N=a+1\\ge5$。若 $N$ 为素数，威尔逊定理给出 $(N-1)!\\equiv-1\\pmod N$，不等于 $2$。若 $N$ 为合数，则 $(N-1)!\\equiv0\\pmod N$：写成 $N=rs$，其中 $2\\le r\\le s<N$；若 $r<s$，因子 $r,s$ 都出现在阶乘中；若 $r=s\\ge3$，因子 $r,2r$ 都出现且其乘积被 $N$ 整除。所得余数同样不可能为 $2$。",
+          "所以 $a\\ge4$ 均无解，而更小的情形已全部讨论。唯一的正整数解为 $(a,b,c)=(3,3,4)$。"
+        ]
+      }
+    ]
+  }
+}
