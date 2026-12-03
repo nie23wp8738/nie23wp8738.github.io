@@ -1,0 +1,184 @@
+{
+  "usamo-1985-q1": {
+    "summary": "Decide whether there can be $1985$ distinct positive integers $x_1,\\ldots,x_{1985}$ for which $\\sum x_i^2$ is a perfect cube and $\\sum x_i^3$ is a perfect square.",
+    "summaryZh": "判断是否存在 $1985$ 个互不相同的正整数 $x_1,\\ldots,x_{1985}$，使 $\\sum x_i^2$ 为完全立方数且 $\\sum x_i^3$ 为完全平方数。",
+    "answer": "Yes. Scaling any $1985$ distinct positive integers by a suitable common factor gives such a set.",
+    "answerZh": "存在。把任意 $1985$ 个互不相同的正整数同时乘以一个合适的公因子即可。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1985_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Force both powers by one common scaling",
+        "titleZh": "用同一次整体缩放同时配成立方与平方",
+        "credit": "Original bilingual exposition by DR.WANG, cross-checked against the Klamkin USAMO collection and the John Scholes archive.",
+        "topics": [
+          {"en": "Perfect powers", "zh": "完全幂"},
+          {"en": "Constructive proof", "zh": "构造性证明"},
+          {"en": "Homogeneity", "zh": "齐次性"}
+        ],
+        "steps": [
+          "Start with any $1985$ distinct positive integers, for instance $u_i=i$ for $1\\le i\\le1985$. Put $$B=\\sum_{i=1}^{1985}u_i^2,\\qquad C=\\sum_{i=1}^{1985}u_i^3.$$ Both $B$ and $C$ are positive integers.",
+          "Multiply every $u_i$ by the same positive integer $$K=B^4C^3,$$ and set $x_i=Ku_i$. The $x_i$ remain positive and distinct.",
+          "The sum of squares is $$\\sum x_i^2=K^2B=B^9C^6=(B^3C^2)^3,$$ which is a perfect cube.",
+          "Likewise, $$\\sum x_i^3=K^3C=B^{12}C^{10}=(B^6C^5)^2,$$ which is a perfect square. Hence the required integers do exist."
+        ],
+        "stepsZh": [
+          "先任取 $1985$ 个互不相同的正整数，例如令 $u_i=i\\ (1\\le i\\le1985)$，并记 $$B=\\sum_{i=1}^{1985}u_i^2,\\qquad C=\\sum_{i=1}^{1985}u_i^3.$$ 显然 $B,C$ 都是正整数。",
+          "把每个 $u_i$ 同时乘以正整数 $$K=B^4C^3,$$ 并令 $x_i=Ku_i$。整体缩放不改变正性与互异性。",
+          "平方和为 $$\\sum x_i^2=K^2B=B^9C^6=(B^3C^2)^3,$$ 因而是完全立方数。",
+          "同理，立方和为 $$\\sum x_i^3=K^3C=B^{12}C^{10}=(B^6C^5)^2,$$ 因而是完全平方数。所以所求整数确实存在。"
+        ]
+      }
+    ]
+  },
+  "usamo-1985-q2": {
+    "summary": "Find every real root, correct to four decimal places, of $$x^4-(2\\cdot10^{10}+1)x^2-x+10^{20}+10^{10}-1=0.$$(All real roots must be identified and justified.)",
+    "summaryZh": "求方程 $$x^4-(2\\cdot10^{10}+1)x^2-x+10^{20}+10^{10}-1=0$$ 的全部实根，精确到小数点后四位，并说明没有遗漏。",
+    "answer": "$x=99999.9984$ or $x=100000.0016$, correct to four decimal places.",
+    "answerZh": "精确到小数点后四位，实根为 $x=99999.9984$ 与 $x=100000.0016$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1985_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Complete the square and certify two narrow brackets",
+        "titleZh": "配方并用窄区间严格锁定两个根",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the Klamkin and John Scholes archives; all four endpoint signs were independently recomputed with exact decimal arithmetic.",
+        "topics": [
+          {"en": "Polynomial roots", "zh": "多项式根"},
+          {"en": "Root isolation", "zh": "根的隔离"},
+          {"en": "Descartes' rule of signs", "zh": "笛卡尔符号法则"},
+          {"en": "Numerical certification", "zh": "数值认证"}
+        ],
+        "steps": [
+          "Let $N=10^{10}$. The polynomial equation is equivalent to $$\\bigl(x^2-N-\\tfrac12\\bigr)^2=x+\\tfrac54.$$ This form is useful both for excluding negative roots and for locating the positive ones near $\\sqrt N=10^5$.",
+          "There is no negative root. If $x<-5/4$, the right side is negative whereas the left side is nonnegative. If $-5/4\\le x\\le0$, then $x^2\\le25/16$, so $|x^2-N-1/2|>N-17/16$; its square is far larger than $x+5/4\\le5/4$.",
+          "The coefficient signs of the original polynomial are $+,-,-,+$ after the zero cubic coefficient is omitted. Descartes' rule of signs therefore allows at most two positive roots.",
+          "Direct exact-decimal substitution gives $$\\begin{array}{c|rrrr}x&99999.99835&99999.99845&100000.00155&100000.00165\\\\ \\hline f(x)&9228.99985\\ldots&-3590.99994\\ldots&-4211.00006\\ldots&8569.00014\\ldots\\end{array}$$ Hence continuity gives one root in each of the two sign-changing intervals.",
+          "Those two roots are approximately $99999.998421351\\ldots$ and $100000.001583649\\ldots$. The two brackets certify the four-decimal values $99999.9984$ and $100000.0016$; Descartes' rule and the exclusion of negative roots prove that no other real root exists."
+        ],
+        "stepsZh": [
+          "令 $N=10^{10}$。原方程等价于 $$\\bigl(x^2-N-\\tfrac12\\bigr)^2=x+\\tfrac54.$$ 这一形式既便于排除负根，也说明正根应位于 $\\sqrt N=10^5$ 附近。",
+          "方程没有负根。若 $x<-5/4$，则右边为负而左边非负；若 $-5/4\\le x\\le0$，则 $x^2\\le25/16$，从而 $|x^2-N-1/2|>N-17/16$，其平方远大于 $x+5/4\\le5/4$。",
+          "忽略三次项的零系数，原多项式系数的符号依次为 $+,-,-,+$，共有两次变号。由笛卡尔符号法则，正根至多有两个。",
+          "用精确十进制数直接代入可得 $$\\begin{array}{c|rrrr}x&99999.99835&99999.99845&100000.00155&100000.00165\\\\ \\hline f(x)&9228.99985\\ldots&-3590.99994\\ldots&-4211.00006\\ldots&8569.00014\\ldots\\end{array}$$ 因而由连续性，两个变号区间中各有一个根。",
+          "两根约为 $99999.998421351\\ldots$ 与 $100000.001583649\\ldots$。上述窄区间严格保证四位小数分别为 $99999.9984$ 和 $100000.0016$；再结合负根排除与正根个数上界，全部实根均已找到。"
+        ]
+      }
+    ]
+  },
+  "usamo-1985-q3": {
+    "summary": "Four points $A,B,C,D$ lie in space, and at most one of the six pairwise distances is greater than $1$. Determine the largest possible sum of the six distances.",
+    "summaryZh": "空间中有四点 $A,B,C,D$，六个两两距离中至多一个大于 $1$。求六个距离之和的最大值。",
+    "answer": "$5+\\sqrt3$.",
+    "answerZh": "$5+\\sqrt3$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1985_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Bound the diameter of the intersection of two unit balls",
+        "titleZh": "估计两个单位球交集的直径",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the Klamkin USAMO collection and the John Scholes archive.",
+        "topics": [
+          {"en": "Geometric inequalities", "zh": "几何不等式"},
+          {"en": "Distance optimization", "zh": "距离极值"},
+          {"en": "Coordinate geometry in space", "zh": "空间解析几何"}
+        ],
+        "steps": [
+          "Relabel the points so that $AB=d$ is the possibly exceptional distance. The other five distances are at most $1$, and the triangle inequality through $C$ gives $0\\le d\\le2$.",
+          "Let $O$ be the midpoint of $AB$. Choose coordinates with $A=(-d/2,\\mathbf0)$ and $B=(d/2,\\mathbf0)$. If $X=(u,\\mathbf w)$ satisfies $AX\\le1$ and $BX\\le1$, then $$|\\mathbf w|^2+(|u|+d/2)^2\\le1.$$ Consequently $$OX^2=u^2+|\\mathbf w|^2\\le1-\\frac{d^2}{4}-d|u|\\le1-\\frac{d^2}{4}.$$",
+          "Both $C$ and $D$ satisfy these two unit-ball conditions. Therefore $$CD\\le OC+OD\\le2\\sqrt{1-d^2/4}=\\sqrt{4-d^2}.$$ Since also $CD\\le1$ and the four distances from $C,D$ to $A,B$ sum to at most $4$, the required total $T$ satisfies $$T\\le d+4+\\min\\{1,\\sqrt{4-d^2}\\}.$$",
+          "If $d\\le\\sqrt3$, this gives $T\\le d+5\\le5+\\sqrt3$. If $d\\ge\\sqrt3$, the function $d+\\sqrt{4-d^2}$ is decreasing there, so $$T\\le4+d+\\sqrt{4-d^2}\\le4+\\sqrt3+1=5+\\sqrt3.$$",
+          "Equality is attainable. Take $AB=\\sqrt3$ and let $C,D$ be opposite points, each at distance $1/2$ from the midpoint of $AB$, on a line perpendicular to $AB$. Then $AC=AD=BC=BD=CD=1$, so the sum is exactly $\\sqrt3+5$."
+        ],
+        "stepsZh": [
+          "重新标记各点，使可能超过 $1$ 的距离为 $AB=d$。其余五个距离均不超过 $1$，且由经过 $C$ 的三角不等式可知 $0\\le d\\le2$。",
+          "设 $O$ 为 $AB$ 的中点，并取坐标 $A=(-d/2,\\mathbf0)$、$B=(d/2,\\mathbf0)$。若 $X=(u,\\mathbf w)$ 满足 $AX\\le1$、$BX\\le1$，则 $$|\\mathbf w|^2+(|u|+d/2)^2\\le1.$$ 因此 $$OX^2=u^2+|\\mathbf w|^2\\le1-\\frac{d^2}{4}-d|u|\\le1-\\frac{d^2}{4}$$。",
+          "$C,D$ 都满足上述两个单位球条件，所以 $$CD\\le OC+OD\\le2\\sqrt{1-d^2/4}=\\sqrt{4-d^2}.$$ 又有 $CD\\le1$，且 $C,D$ 到 $A,B$ 的四个距离之和至多为 $4$，故总和 $T$ 满足 $$T\\le d+4+\\min\\{1,\\sqrt{4-d^2}\\}$$。",
+          "若 $d\\le\\sqrt3$，则 $T\\le d+5\\le5+\\sqrt3$。若 $d\\ge\\sqrt3$，函数 $d+\\sqrt{4-d^2}$ 在该区间单调递减，所以 $$T\\le4+d+\\sqrt{4-d^2}\\le4+\\sqrt3+1=5+\\sqrt3$$。",
+          "等号可以达到：令 $AB=\\sqrt3$，在 $AB$ 的垂直平分线上取关于中点对称的 $C,D$，且二者到中点的距离均为 $1/2$。此时 $AC=AD=BC=BD=CD=1$，六个距离之和恰为 $\\sqrt3+5$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1985-q4": {
+    "summary": "At a party of $n>2$ people, knowing is mutual. Prove that two people $A,B$ can be chosen so that at least $\\lfloor n/2\\rfloor-1$ of the other people know both $A,B$ or know neither of them.",
+    "summaryZh": "在一个有 $n>2$ 人的聚会中，“认识”关系是相互的。证明：可选出两人 $A,B$，使其余人中至少有 $\\lfloor n/2\\rfloor-1$ 人同时认识 $A,B$，或同时不认识 $A,B$。",
+    "answer": "Such a pair always exists.",
+    "answerZh": "这样的两人总能选出。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1985_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Double-count the people who distinguish a pair",
+        "titleZh": "双重计数能区分一对人的第三者",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the Klamkin USAMO collection and the John Scholes archive.",
+        "topics": [
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Graph theory", "zh": "图论"},
+          {"en": "Averaging", "zh": "平均值原理"}
+        ],
+        "steps": [
+          "Represent the party by a simple graph. Count pairs $(X,\\{Y,Z\\})$ in which $X,Y,Z$ are distinct and $X$ is adjacent to exactly one of $Y,Z$.",
+          "If $X$ has degree $d_X$, then it distinguishes exactly $d_X(n-1-d_X)$ unordered pairs $\\{Y,Z\\}$. Since $d_X(n-1-d_X)\\le\\lfloor(n-1)^2/4\\rfloor$, the total number of counted pairs is at most $$n\\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor.$$",
+          "There are $\\binom n2$ choices of $\\{Y,Z\\}$. Averaging shows that some pair $\\{A,B\\}$ is distinguished by at most $$\\left\\lfloor\\frac{2\\lfloor(n-1)^2/4\\rfloor}{n-1}\\right\\rfloor=\\left\\lfloor\\frac{n-1}{2}\\right\\rfloor$$ of the other people.",
+          "Every remaining person either distinguishes $A,B$, or has the same relation to both. Hence the number having the same relation to both is at least $$n-2-\\left\\lfloor\\frac{n-1}{2}\\right\\rfloor=\\left\\lfloor\\frac n2\\right\\rfloor-1,$$ as required."
+        ],
+        "stepsZh": [
+          "把聚会表示成简单图。计数有序对象 $(X,\\{Y,Z\\})$：其中 $X,Y,Z$ 互不相同，且 $X$ 恰好认识 $Y,Z$ 中的一人。",
+          "若 $X$ 的度数为 $d_X$，则它恰能区分 $d_X(n-1-d_X)$ 个无序对 $\\{Y,Z\\}$。由于 $d_X(n-1-d_X)\\le\\lfloor(n-1)^2/4\\rfloor$，上述对象总数至多为 $$n\\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor$$。",
+          "无序对 $\\{Y,Z\\}$ 共有 $\\binom n2$ 个。由平均值原理，存在一对 $\\{A,B\\}$，被至多 $$\\left\\lfloor\\frac{2\\lfloor(n-1)^2/4\\rfloor}{n-1}\\right\\rfloor=\\left\\lfloor\\frac{n-1}{2}\\right\\rfloor$$ 个其他人区分。",
+          "其余每个人要么区分 $A,B$，要么与二者的关系相同。因此与二者关系相同的人数至少为 $$n-2-\\left\\lfloor\\frac{n-1}{2}\\right\\rfloor=\\left\\lfloor\\frac n2\\right\\rfloor-1,$$ 即得结论。"
+        ]
+      },
+      {
+        "title": "Encode acquaintance rows as sign vectors",
+        "titleZh": "把邻接关系编码成符号向量",
+        "credit": "Alternative original exposition by DR.WANG.",
+        "topics": [
+          {"en": "Sign vectors", "zh": "符号向量"},
+          {"en": "Inner products", "zh": "内积"},
+          {"en": "Parity", "zh": "奇偶性"}
+        ],
+        "steps": [
+          "For each person $i$, form $v_i\\in\\mathbb R^n$: its $k$th coordinate is $1$ if $i$ knows $k$, $-1$ if $i$ does not know $k$, and $0$ when $k=i$. Thus $\\|v_i\\|^2=n-1$.",
+          "Because a squared norm is nonnegative, $$0\\le\\left\\|\\sum_i v_i\\right\\|^2=n(n-1)+2\\sum_{i<j}v_i\\cdot v_j.$$ The average inner product over all pairs is therefore at least $-1$, so some pair $A,B$ satisfies $v_A\\cdot v_B\\ge-1$.",
+          "Let $g$ be the number of other people whose relation to $A$ and $B$ is the same. In the inner product, such a person contributes $1$ and each remaining person contributes $-1$, so $$v_A\\cdot v_B=2g-(n-2).$$",
+          "If $n$ is even, this inner product is even and at least $-1$, hence at least $0$; then $g\\ge(n-2)/2$. If $n$ is odd, it is odd and at least $-1$, giving $g\\ge(n-3)/2$. Both bounds equal $\\lfloor n/2\\rfloor-1$."
+        ],
+        "stepsZh": [
+          "对每个人 $i$ 构造向量 $v_i\\in\\mathbb R^n$：若 $i$ 认识 $k$，第 $k$ 个分量取 $1$；若不认识则取 $-1$；当 $k=i$ 时取 $0$。于是 $\\|v_i\\|^2=n-1$。",
+          "平方范数非负，因此 $$0\\le\\left\\|\\sum_i v_i\\right\\|^2=n(n-1)+2\\sum_{i<j}v_i\\cdot v_j.$$ 所有点对的内积平均值至少为 $-1$，故存在 $A,B$ 使 $v_A\\cdot v_B\\ge-1$。",
+          "设其余人中有 $g$ 人与 $A,B$ 的关系相同。这些人在内积中各贡献 $1$，其余人各贡献 $-1$，所以 $$v_A\\cdot v_B=2g-(n-2)$$。",
+          "若 $n$ 为偶数，该内积为偶数且不小于 $-1$，故至少为 $0$，从而 $g\\ge(n-2)/2$；若 $n$ 为奇数，该内积为奇数且不小于 $-1$，故 $g\\ge(n-3)/2$。两种情形都给出 $g\\ge\\lfloor n/2\\rfloor-1$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1985-q5": {
+    "summary": "Let $0<a_1\\le a_2\\le\\cdots$ be an unbounded sequence of integers, and define $b_m=\\min\\{n:a_n\\ge m\\}$. Given $a_{19}=85$, maximize $$\\sum_{i=1}^{19}a_i+\\sum_{m=1}^{85}b_m.$$",
+    "summaryZh": "设 $0<a_1\\le a_2\\le\\cdots$ 是无界整数序列，并定义 $b_m=\\min\\{n:a_n\\ge m\\}$。已知 $a_{19}=85$，求 $$\\sum_{i=1}^{19}a_i+\\sum_{m=1}^{85}b_m$$ 的最大值。",
+    "answer": "$1700$; in fact the displayed sum is always $1700$.",
+    "answerZh": "$1700$；事实上题中总和恒等于 $1700$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1985_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Count complementary cells in a $19$ by $85$ rectangle",
+        "titleZh": "在 $19\\times85$ 矩形中计数互补格子",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the Klamkin USAMO collection and the John Scholes archive.",
+        "topics": [
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Monotone sequences", "zh": "单调序列"},
+          {"en": "Ferrers diagrams", "zh": "费雷尔图"}
+        ],
+        "steps": [
+          "Since the sequence is nondecreasing and $a_{19}=85$, we have $1\\le a_i\\le85$ for $1\\le i\\le19$. Also $b_m\\le19$ for every $1\\le m\\le85$.",
+          "For a fixed $m\\le85$, the definition of $b_m$ means that exactly $b_m-1$ of the first $19$ terms are smaller than $m$. Hence $$b_m-1=\\#\\{i\\le19:a_i<m\\}.$$",
+          "Sum this identity over $m=1,\\ldots,85$ and interchange the order of counting. For a fixed $i$, the integers $m$ with $a_i<m\\le85$ are precisely $85-a_i$ in number. Therefore $$\\sum_{m=1}^{85}(b_m-1)=\\sum_{i=1}^{19}(85-a_i).$$",
+          "Rearranging gives $$\\sum_{i=1}^{19}a_i+\\sum_{m=1}^{85}b_m=19\\cdot85+85=20\\cdot85=1700.$$ The value is independent of the admissible sequence, so its maximum is $1700$."
+        ],
+        "stepsZh": [
+          "由序列单调不减且 $a_{19}=85$，对 $1\\le i\\le19$ 有 $1\\le a_i\\le85$；同时对每个 $1\\le m\\le85$ 都有 $b_m\\le19$。",
+          "固定 $m\\le85$。由 $b_m$ 的定义，前 $19$ 项中恰有 $b_m-1$ 项小于 $m$，即 $$b_m-1=\\#\\{i\\le19:a_i<m\\}$$。",
+          "对 $m=1,\\ldots,85$ 求和并交换计数顺序。对固定的 $i$，满足 $a_i<m\\le85$ 的整数 $m$ 恰有 $85-a_i$ 个，因此 $$\\sum_{m=1}^{85}(b_m-1)=\\sum_{i=1}^{19}(85-a_i)$$。",
+          "整理得到 $$\\sum_{i=1}^{19}a_i+\\sum_{m=1}^{85}b_m=19\\cdot85+85=20\\cdot85=1700.$$ 该值与具体的合格序列无关，所以最大值为 $1700$。"
+        ]
+      }
+    ]
+  }
+}
