@@ -1,0 +1,107 @@
+{
+  "aime-2002ii-q1": {
+    "summary": "Integers $x$ and $y$ are both between $100$ and $999$, and $y$ is obtained by reversing the digits of $x$. How many distinct values can $z=|x-y|$ have?",
+    "summaryZh": "整数 $x,y$ 均在 $100$ 到 $999$ 之间，且 $y$ 由 $x$ 的各位数字倒序得到。$z=|x-y|$ 一共可能取多少个不同的值？",
+    "answer": "009", "answerZh": "009",
+    "methods": [{"title":"Use place value","titleZh":"利用位值展开","topics":[{"en":"Digits","zh":"数字"},{"en":"Place value","zh":"位值"}],"steps":["Write $x=100h+10t+u$. Because both $x$ and its reversal $y$ are three-digit integers, $h,u\\in\\{1,\\ldots,9\\}$.","Then $y=100u+10t+h$, so $z=|x-y|=99|h-u|$; the tens digit cancels.","As $h$ and $u$ range from $1$ to $9$, the difference $|h-u|$ takes exactly the nine values $0,1,\\ldots,8$.","Therefore $z$ has $9$ distinct values, recorded as $009$."],"stepsZh":["写成 $x=100h+10t+u$。由于 $x$ 及其倒序数 $y$ 都是三位数，故 $h,u\\in\\{1,\\ldots,9\\}$。","于是 $y=100u+10t+h$，所以 $z=|x-y|=99|h-u|$，十位数字抵消。","当 $h,u$ 在 $1$ 到 $9$ 间变化时，$|h-u|$ 恰可取 $0,1,\\ldots,8$ 共九个值。","因此 $z$ 有 $9$ 个不同取值，记为 $009$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/1"
+  },
+  "aime-2002ii-q2": {
+    "summary": "Three vertices of a cube are $P=(7,12,10)$, $Q=(8,8,1)$, and $R=(11,3,9)$. Find the surface area of the cube.",
+    "summaryZh": "一个立方体的三个顶点为 $P=(7,12,10)$、$Q=(8,8,1)$、$R=(11,3,9)$。求该立方体的表面积。",
+    "answer":"294", "answerZh":"294",
+    "methods":[{"title":"Compare vertex distances","titleZh":"比较顶点间距离","topics":[{"en":"3D coordinates","zh":"空间坐标"},{"en":"Cube geometry","zh":"立方体几何"}],"steps":["Compute $PQ^2=1^2+(-4)^2+(-9)^2=98$.","Likewise, $PR^2=4^2+(-9)^2+(-1)^2=98$ and $QR^2=3^2+(-5)^2+8^2=98$.","In a cube, three mutually equidistant vertices can be the three neighbors of one omitted vertex; their pairwise distances are face diagonals. Hence $s\\sqrt2=\\sqrt{98}=7\\sqrt2$, so the edge length is $s=7$.","The surface area is $6s^2=6\\cdot49=294$."],"stepsZh":["计算 $PQ^2=1^2+(-4)^2+(-9)^2=98$。","同理，$PR^2=4^2+(-9)^2+(-1)^2=98$，且 $QR^2=3^2+(-5)^2+8^2=98$。","立方体中，这三个等距顶点可视为同一顶点的三个相邻顶点；它们之间的距离均为面对角线。因此 $s\\sqrt2=\\sqrt{98}=7\\sqrt2$，棱长 $s=7$。","表面积为 $6s^2=6\\cdot49=294$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/2"
+  },
+  "aime-2002ii-q3": {
+    "summary": "Positive integers $a<b<c$ form a geometric sequence, $\\log_6a+\\log_6b+\\log_6c=6$, and $b-a$ is the square of an integer. Find $a+b+c$.",
+    "summaryZh": "正整数 $a<b<c$ 成等比数列，满足 $\\log_6a+\\log_6b+\\log_6c=6$，且 $b-a$ 是整数的平方。求 $a+b+c$。",
+    "answer":"111", "answerZh":"111",
+    "methods":[{"title":"Combine the logarithm and square conditions","titleZh":"结合对数与平方条件","topics":[{"en":"Sequences","zh":"数列"},{"en":"Logarithms","zh":"对数"}],"steps":["The logarithm sum gives $\\log_6(abc)=6$, so $abc=6^6$.","Because $a,b,c$ are geometric, $ac=b^2$. Therefore $b^3=abc=6^6$, so $b=36$ and $ac=1296$.","Since $b-a$ is a positive square, write $a=36-k^2$ with $k=1,\\ldots,5$. The candidates are $35,32,27,20,11$.","Only $27$ divides $1296$ among these candidates. Thus $c=1296/27=48$, and $a+b+c=27+36+48=111$."],"stepsZh":["对数之和给出 $\\log_6(abc)=6$，故 $abc=6^6$。","由于 $a,b,c$ 成等比数列，$ac=b^2$。于是 $b^3=abc=6^6$，故 $b=36$ 且 $ac=1296$。","因 $b-a$ 为正平方，写成 $a=36-k^2$，其中 $k=1,\\ldots,5$，候选为 $35,32,27,20,11$。","其中只有 $27$ 整除 $1296$。因此 $c=1296/27=48$，总和为 $27+36+48=111$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/3"
+  },
+  "aime-2002ii-q4": {
+    "summary": "Regular hexagonal patio tiles of side length $1$ form a one-tile-wide hexagonal path, with $n$ tiles along each of its six sides. (For $n=5$, picture a hexagonal ring five tiles long on every side.) For $n=202$, the garden inside the path, excluding the path itself, has area $m(\\sqrt3/2)$. Find $m\\bmod1000$.",
+    "summaryZh": "边长为 $1$ 的正六边形地砖首尾相接，围成一圈宽度为一块砖的六边形小路，每边有 $n$ 块砖。（当 $n=5$ 时，可等价想象成每边含五块砖的六边形砖环。）当 $n=202$ 时，不含小路本身的内部花园面积为 $m(\\sqrt3/2)$。求 $m$ 除以 $1000$ 的余数。",
+    "answer":"803", "answerZh":"803",
+    "methods":[{"title":"Count the inner hexagonal array","titleZh":"计数内部六边形阵列","topics":[{"en":"Hexagonal tiling","zh":"六边形铺砌"},{"en":"Area","zh":"面积"}],"steps":["The enclosed garden is a centered hexagonal array with $n-1$ unit hexagons along each side, hence $n-2$ complete rings around its central tile.","It contains $1+6(1+2+\\cdots+(n-2))=1+3(n-2)(n-1)$ unit hexagons.","For $n=202$, this count is $1+3\\cdot200\\cdot201=120601$. A unit hexagon is six equilateral triangles of side $1$, so its area is $6(\\sqrt3/4)=3(\\sqrt3/2)$.","Therefore $m=3\\cdot120601=361803$, whose remainder modulo $1000$ is $803$."],"stepsZh":["内部花园是每边含 $n-1$ 个单元六边形的中心六边形阵列，即中心砖外有 $n-2$ 圈。","单元总数为 $1+6(1+2+\\cdots+(n-2))=1+3(n-2)(n-1)$。","取 $n=202$，得到 $1+3\\cdot200\\cdot201=120601$。每个单元六边形由六个边长为 $1$ 的正三角形组成，面积为 $3(\\sqrt3/2)$。","所以 $m=3\\cdot120601=361803$，模 $1000$ 的余数为 $803$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/4"
+  },
+  "aime-2002ii-q5": {
+    "summary": "Let $S$ be the set of positive integers of the form $2^n3^m$ with nonnegative integers $n,m$, for which $a^6$ does not divide $6^a$. Find the sum of the elements of $S$.",
+    "summaryZh": "设 $S$ 为所有形如 $a=2^n3^m$（$n,m$ 为非负整数）的正整数中，满足 $a^6\\nmid6^a$ 的数所成的集合。求 $S$ 中所有元素之和。",
+    "answer":"042", "answerZh":"042",
+    "methods":[{"title":"Compare prime exponents","titleZh":"比较素因子指数","topics":[{"en":"Divisibility","zh":"整除"},{"en":"Prime factorization","zh":"质因数分解"}],"steps":["We have $a^6=2^{6n}3^{6m}$ and $6^a=2^a3^a$. Thus $a^6\\mid6^a$ exactly when both $6n\\le a$ and $6m\\le a$.","If $n,m\\ge1$, then $2^n3^m\\ge6n$ and $\\ge6m$ (with equality only in small cases), so no mixed-power exception survives.","For $m=0$, the failures are $2^n<6n$, namely $2,4,8,16$. For $n=0$, the failures are $3^m<6m$, namely $3,9$.","Their sum is $2+4+8+16+3+9=42$, recorded as $042$."],"stepsZh":["有 $a^6=2^{6n}3^{6m}$，而 $6^a=2^a3^a$。故 $a^6\\mid6^a$ 当且仅当 $6n\\le a$ 且 $6m\\le a$。","若 $n,m\\ge1$，则混合幂均满足上述两个不等式，因此不会产生例外。","当 $m=0$ 时，失败条件为 $2^n<6n$，得到 $2,4,8,16$；当 $n=0$ 时，$3^m<6m$，得到 $3,9$。","总和为 $2+4+8+16+3+9=42$，记为 $042$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/5"
+  },
+  "aime-2002ii-q6": {
+    "summary": "Find the integer nearest to $1000\\displaystyle\\sum_{n=3}^{10000}\\frac1{n^2-4}$.",
+    "summaryZh": "求最接近 $1000\\displaystyle\\sum_{n=3}^{10000}\\frac1{n^2-4}$ 的整数。",
+    "answer":"521", "answerZh":"521",
+    "methods":[{"title":"Telescope by partial fractions","titleZh":"部分分式裂项求和","topics":[{"en":"Telescoping series","zh":"裂项相消"},{"en":"Estimation","zh":"估计"}],"steps":["Use $1/(n^2-4)=\\frac14(1/(n-2)-1/(n+2))$.","After cancellation, the expression equals $250(1+1/2+1/3+1/4-1/9999-1/10000-1/10001-1/10002)$.","The positive part is $250\\cdot25/12=520+5/6$. The four subtracted terms total between $4/10002$ and $4/9999$.","After multiplying by $250$, the result lies between $520.733$ and $520.734$, so the nearest integer is $521$."],"stepsZh":["利用 $1/(n^2-4)=\\frac14(1/(n-2)-1/(n+2))$。","相消后原式为 $250(1+1/2+1/3+1/4-1/9999-1/10000-1/10001-1/10002)$。","正项部分为 $250\\cdot25/12=520+5/6$，末尾四项之和介于 $4/10002$ 与 $4/9999$ 之间。","乘以 $250$ 后，结果约为 $520.733$，故最近整数为 $521$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/6"
+  },
+  "aime-2002ii-q7": {
+    "summary": "Find the least positive integer $k$ such that $1^2+2^2+\\cdots+k^2$ is divisible by $200$.",
+    "summaryZh": "求最小正整数 $k$，使 $1^2+2^2+\\cdots+k^2$ 能被 $200$ 整除。",
+    "answer":"112", "answerZh":"112",
+    "methods":[{"title":"Reduce to congruences","titleZh":"化为同余条件","topics":[{"en":"Modular arithmetic","zh":"模运算"},{"en":"Chinese remainder theorem","zh":"中国剩余定理"}],"steps":["Since $1^2+\\cdots+k^2=k(k+1)(2k+1)/6$, divisibility by $200$ is equivalent to $1200\\mid k(k+1)(2k+1)$.","The factor $3$ is automatic, so impose the factors $16$ and $25$. Modulo $16$, one obtains $k\\equiv0$ or $15$. Modulo $25$, one obtains $k\\equiv0,12,$ or $24$.","Combining the six pairs by the Chinese remainder theorem gives least positive representatives $400,175,224,399,112,287$.","The smallest is $k=112$. Direct substitution confirms that the square sum is divisible by $200$."],"stepsZh":["由 $1^2+\\cdots+k^2=k(k+1)(2k+1)/6$，要求等价于 $1200\\mid k(k+1)(2k+1)$。","因子 $3$ 自动满足，只需处理 $16$ 与 $25$。模 $16$ 得 $k\\equiv0$ 或 $15$；模 $25$ 得 $k\\equiv0,12,24$。","用中国剩余定理组合六组条件，最小正代表依次为 $400,175,224,399,112,287$。","其中最小值为 $112$，代回可验证平方和确能被 $200$ 整除。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/7"
+  },
+  "aime-2002ii-q8": {
+    "summary": "Find the least positive integer that cannot be written as $\\lfloor2002/n\\rfloor$ for any positive integer $n$.",
+    "summaryZh": "求不能表示为 $\\lfloor2002/n\\rfloor$（$n$ 为正整数）的最小正整数。",
+    "answer":"049", "answerZh":"049",
+    "methods":[{"title":"Locate the first gap","titleZh":"寻找第一个缺口","topics":[{"en":"Floor function","zh":"取整函数"},{"en":"Inequalities","zh":"不等式"}],"steps":["The value $k$ occurs exactly when the interval $(2002/(k+1),2002/k]$ contains an integer $n$.","For $k\\le44$, this interval has length at least $2002/(44\\cdot45)>1$, so every such $k$ occurs.","Near the first possible gap, direct division gives $\\lfloor2002/44\\rfloor=45$, then for $n=43,42,41,40$ the values are $46,47,48,50$.","Thus $49$ is skipped, while all smaller positive integers occur. The answer is $049$."],"stepsZh":["数值 $k$ 出现，当且仅当区间 $(2002/(k+1),2002/k]$ 中含有整数 $n$。","当 $k\\le44$ 时，该区间长度至少为 $2002/(44\\cdot45)>1$，故这些 $k$ 全部出现。","在可能首次断档处直接计算：$n=44,43,42,41,40$ 时，商的下取整依次为 $45,46,47,48,50$。","因此 $49$ 被跳过，而所有更小正整数均出现，答案为 $049$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/8"
+  },
+  "aime-2002ii-q9": {
+    "summary": "Let $S=\\{1,2,\\ldots,10\\}$. Count the unordered pairs $\\{A,B\\}$ of nonempty, disjoint subsets of $S$, and report the last three digits.",
+    "summaryZh": "设 $S=\\{1,2,\\ldots,10\\}$。求由两个非空、不相交子集组成的无序对子 $\\{A,B\\}$ 的数量，并写出其后三位。",
+    "answer":"501", "answerZh":"501",
+    "methods":[{"title":"Assign three states","titleZh":"给每个元素分配三种状态","topics":[{"en":"Combinatorics","zh":"组合计数"},{"en":"Inclusion-exclusion","zh":"容斥原理"}],"steps":["For an ordered pair $(A,B)$ of disjoint subsets, each element has three choices: belong to $A$, belong to $B$, or belong to neither. This gives $3^{10}$ assignments.","Exclude the $2^{10}$ assignments with $A$ empty and the $2^{10}$ with $B$ empty, then restore the one assignment counted twice where both are empty.","There are $3^{10}-2\\cdot2^{10}+1=57002$ valid ordered pairs.","Because nonempty disjoint $A$ and $B$ are distinct, swapping them has no fixed point. Divide by $2$: $28501$, whose last three digits are $501$."],"stepsZh":["对于有序对子 $(A,B)$，每个元素有三种去向：进入 $A$、进入 $B$ 或两者都不进，共 $3^{10}$ 种。","减去 $A$ 为空的 $2^{10}$ 种和 $B$ 为空的 $2^{10}$ 种，再加回两者均空这一种。","有效有序对子共有 $3^{10}-2\\cdot2^{10}+1=57002$ 个。","因 $A,B$ 非空且不相交，交换二者没有不动点，故无序数为 $57002/2=28501$，后三位为 $501$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/9"
+  },
+  "aime-2002ii-q10": {
+    "summary": "Find the two least positive real values of $x$ for which the sine of $x$ degrees equals the sine of $x$ radians. They have the forms $m\\pi/(n-\\pi)$ and $p\\pi/(q+\\pi)$ for positive integers $m,n,p,q$. Find $m+n+p+q$.",
+    "summaryZh": "求使“$x$ 度的正弦”等于“$x$ 弧度的正弦”的两个最小正实数。它们分别写成 $m\\pi/(n-\\pi)$ 与 $p\\pi/(q+\\pi)$，其中 $m,n,p,q$ 为正整数。求 $m+n+p+q$。",
+    "answer":"900", "answerZh":"900",
+    "methods":[{"title":"Use the sine solution families","titleZh":"使用正弦方程的两族解","topics":[{"en":"Trigonometric equations","zh":"三角方程"},{"en":"Angle units","zh":"角度单位"}],"steps":["Since $x^\\circ=x\\pi/180$ radians, solve $\\sin(x\\pi/180)=\\sin x$.","The two families come from $x\\pi/180=x+2j\\pi$ and $x\\pi/180=\\pi-x+2k\\pi$.","The two least positive values are $360\\pi/(180-\\pi)$ and $180\\pi/(180+\\pi)$; comparing them and the next members of each family verifies that no smaller positive solution is omitted.","Matching the prescribed forms gives $(m,n)=(360,180)$ and $(p,q)=(180,180)$. Thus $m+n+p+q=360+180+180+180=900$."],"stepsZh":["因 $x^\\circ=x\\pi/180$ 弧度，方程化为 $\\sin(x\\pi/180)=\\sin x$。","两族解来自 $x\\pi/180=x+2j\\pi$ 与 $x\\pi/180=\\pi-x+2k\\pi$。","两个最小正解为 $360\\pi/(180-\\pi)$ 与 $180\\pi/(180+\\pi)$；比较两族的后续解可确认没有遗漏更小正解。","与题设形式对照，$(m,n)=(360,180)$，$(p,q)=(180,180)$，故总和为 $900$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/10"
+  },
+  "aime-2002ii-q11": {
+    "summary": "Two distinct real convergent infinite geometric series each have sum $1$ and the same second term. In one series, the third term is $1/8$. The common second term is $(\\sqrt m-n)/p$, where $m,n,p$ are positive integers and $m$ is squarefree. Find $100m+10n+p$.",
+    "summaryZh": "两个不同的实数收敛无穷等比级数的和都为 $1$，且第二项相同。其中一个级数的第三项为 $1/8$。公共第二项写成 $(\\sqrt m-n)/p$，其中 $m,n,p$ 为正整数且 $m$ 不含平方素因子。求 $100m+10n+p$。",
+    "answer":"518", "answerZh":"518",
+    "methods":[{"title":"Relate the two ratios","titleZh":"联系两个公比","topics":[{"en":"Infinite geometric series","zh":"无穷等比级数"},{"en":"Polynomial factorization","zh":"多项式因式分解"}],"steps":["A geometric series with ratio $r$ and sum $1$ has first term $1-r$, so its second term is $r(1-r)$ and third term is $r^2(1-r)$.","If the two distinct ratios are $r,s$, equality of second terms gives $r(1-r)=s(1-s)$, hence $s=1-r$.","The third-term condition is $r^2(1-r)=1/8$. Setting $t=2r$ gives $(t-1)(t^2-t-1)=0$; distinctness excludes $t=1$, and convergence selects $r=(1+\\sqrt5)/4$ or its complementary partner.","The common second term is $r(1-r)=(\\sqrt5-1)/8$. Thus $(m,n,p)=(5,1,8)$ and $100m+10n+p=518$."],"stepsZh":["公比为 $r$、和为 $1$ 的等比级数首项为 $1-r$，故第二项为 $r(1-r)$，第三项为 $r^2(1-r)$。","若两个不同公比分别为 $r,s$，第二项相同给出 $r(1-r)=s(1-s)$，所以 $s=1-r$。","第三项条件为 $r^2(1-r)=1/8$。令 $t=2r$，得 $(t-1)(t^2-t-1)=0$；不同性排除 $t=1$，收敛条件选出 $r=(1+\\sqrt5)/4$ 及其互补公比。","公共第二项为 $(\\sqrt5-1)/8$，故 $(m,n,p)=(5,1,8)$，所求为 $518$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/11"
+  },
+  "aime-2002ii-q12": {
+    "summary": "A basketball player makes each shot independently with probability $0.4$. During ten shots, after every initial block of $n=1,2,\\ldots,9$ shots her made-shot proportion is at most $0.4$, and after all ten it is exactly $0.4$. If this event has probability $p^a q^b r/s^c$, where $p,q,r,s$ are distinct primes, find $(p+q+r+s)(a+b+c)$.",
+    "summaryZh": "一名球员每次独立投篮命中的概率为 $0.4$。在十次投篮中，对每个前缀 $n=1,2,\\ldots,9$，其命中比例均不超过 $0.4$，且十次结束后命中比例恰为 $0.4$。若该事件概率写成 $p^a q^b r/s^c$，其中 $p,q,r,s$ 为互不相同的素数，求 $(p+q+r+s)(a+b+c)$。",
+    "answer":"660", "answerZh":"660",
+    "methods":[{"title":"Count constrained lattice paths","titleZh":"计数受限格路径","topics":[{"en":"Lattice paths","zh":"格路径"},{"en":"Binomial probability","zh":"二项概率"}],"steps":["The final condition requires exactly $4$ makes and $6$ misses. Represent a make by an upward step and a miss by a rightward step.","At each time $n<10$, the number of makes must not exceed $\\lfloor2n/5\\rfloor$. A short dynamic program under this boundary gives $23$ admissible make/miss sequences ending at $(10,4)$.","Every admissible sequence has probability $(2/5)^4(3/5)^6$, so the event probability is $23(2/5)^4(3/5)^6=2^4 3^6\\cdot23/5^{10}$.","Therefore $(p,q,r,s)=(2,3,23,5)$ and $(a,b,c)=(4,6,10)$. The required product is $(2+3+23+5)(4+6+10)=33\\cdot20=660$."],"stepsZh":["最终命中率为 $0.4$，故恰有 $4$ 次命中、$6$ 次未中。把命中记作向上一步，未中记作向右一步。","每个 $n<10$ 时刻，累计命中数不得超过 $\\lfloor2n/5\\rfloor$。沿此边界作简短动态规划，得到通向 $(10,4)$ 的合法序列共 $23$ 条。","每条合法序列概率均为 $(2/5)^4(3/5)^6$，故总概率为 $23(2/5)^4(3/5)^6=2^4 3^6\\cdot23/5^{10}$。","所以 $(p,q,r,s)=(2,3,23,5)$，$(a,b,c)=(4,6,10)$，所求为 $33\\cdot20=660$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/12"
+  },
+  "aime-2002ii-q13": {
+    "summary": "In triangle $ABC$, point $D$ lies on $BC$ with $CD=2$, $DB=5$, and point $E$ lies on $CA$ with $CE=1$, $EA=3$; also $AB=8$. Cevians $AD$ and $BE$ meet at $P$. Points $Q,R$ lie on $AB$ so that $PQ\\parallel CA$ and $PR\\parallel CB$. If $[PQR]/[ABC]=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在三角形 $ABC$ 中，$D$ 在 $BC$ 上且 $CD=2,DB=5$；$E$ 在 $CA$ 上且 $CE=1,EA=3$；另有 $AB=8$。线段 $AD$ 与 $BE$ 交于 $P$。点 $Q,R$ 位于 $AB$ 上，满足 $PQ\\parallel CA$、$PR\\parallel CB$。若 $[PQR]/[ABC]=m/n$ 为最简分数，求 $m+n$。",
+    "answer":"901", "answerZh":"901",
+    "methods":[{"title":"Mass points and homothety","titleZh":"质量点与位似","topics":[{"en":"Mass points","zh":"质量点"},{"en":"Area ratio","zh":"面积比"},{"en":"Homothety","zh":"位似"}],"steps":["Assign masses from $CD:DB=2:5$ and $CE:EA=1:3$. A compatible choice is $m_A=5$, $m_B=6$, $m_C=15$.","Let line $CP$ meet $AB$ at $F$. The mass at $F$ is $m_A+m_B=11$, so mass points gives $CP:PF=11:15$ and hence $FP/FC=15/26$.","Because $PQ\\parallel CA$ and $PR\\parallel CB$, triangle $PQR$ is the image of triangle $FCA$ under a homothety centered at $F$ with scale factor $FP/FC=15/26$.","Area scales by the square, so $[PQR]/[ABC]=(15/26)^2=225/676$. Therefore $m+n=225+676=901$."],"stepsZh":["由 $CD:DB=2:5$ 与 $CE:EA=1:3$ 配置质量，可取 $m_A=5,m_B=6,m_C=15$。","令 $CP$ 交 $AB$ 于 $F$。点 $F$ 的合质量为 $m_A+m_B=11$，质量点法给出 $CP:PF=11:15$，故 $FP/FC=15/26$。","因 $PQ\\parallel CA$ 且 $PR\\parallel CB$，三角形 $PQR$ 是三角形 $FCA$ 关于中心 $F$、比例 $15/26$ 的位似像。","面积比为比例平方：$[PQR]/[ABC]=(15/26)^2=225/676$，故 $m+n=901$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/13"
+  },
+  "aime-2002ii-q14": {
+    "summary": "Right triangle $APM$ has right angle at $A$ and perimeter $152$. A circle of radius $19$ has center $O$ on $AP$ and is tangent to both $AM$ and $PM$. If $OP=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "直角三角形 $APM$ 在 $A$ 处为直角，周长为 $152$。半径为 $19$ 的圆的圆心 $O$ 位于 $AP$ 上，并与 $AM$、$PM$ 都相切。若最简分数 $OP=m/n$，求 $m+n$。",
+    "answer":"098", "answerZh":"098",
+    "methods":[{"title":"Use tangency and similarity","titleZh":"利用切线与相似","topics":[{"en":"Tangency","zh":"切线"},{"en":"Similar triangles","zh":"相似三角形"}],"steps":["The circle touches $AM$ at $A$ because $OA\\perp AM$ and $OA=19$. Let it touch $PM$ at $T$. Equal tangents from $M$ give $MT=MA$.","Thus $PT=PM-MA$, while the triangle perimeter gives $PA+PM=152-MA$. Hence the perimeter of triangle $POT$ is $PA+PT=152-2MA$.","Right triangles $POT$ and $PMA$ are similar, so $19/MA=(152-2MA)/152$. This simplifies to $(MA-38)^2=0$, hence $MA=38$ and the similarity ratio is $1/2$.","Therefore $OP=PM/2$. Also $PA+PM=114$ and $PA=AO+OP=19+PM/2$, giving $PM=190/3$ and $OP=95/3$. Thus $m+n=95+3=98$, recorded as $098$."],"stepsZh":["因 $OA\\perp AM$ 且 $OA=19$，圆在 $A$ 点与 $AM$ 相切。设它在 $T$ 点与 $PM$ 相切，则由同一点 $M$ 引出的切线相等，$MT=MA$。","于是 $PT=PM-MA$；由周长得 $PA+PM=152-MA$，故小三角形 $POT$ 的周长为 $PA+PT=152-2MA$。","直角三角形 $POT$ 与 $PMA$ 相似，故 $19/MA=(152-2MA)/152$。化简为 $(MA-38)^2=0$，所以 $MA=38$，相似比为 $1/2$。","因此 $OP=PM/2$。又 $PA+PM=114$ 且 $PA=19+PM/2$，解得 $PM=190/3$、$OP=95/3$。所以 $m+n=98$，记为 $098$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/14"
+  },
+  "aime-2002ii-q15": {
+    "summary": "Two circles intersect at two points, one of which is $(9,6)$. Both circles are tangent to the $x$-axis and to the line $y=mx$, where $m>0$, and the product of their radii is $68$. If $m=a\\sqrt b/c$ in lowest terms, find $a+b+c$.",
+    "summaryZh": "两个圆相交于两点，其中一点为 $(9,6)$。两圆都与 $x$ 轴及直线 $y=mx$（$m>0$）相切，且两圆半径之积为 $68$。若 $m=a\\sqrt b/c$ 为最简形式，求 $a+b+c$。",
+    "answer":"282", "answerZh":"282",
+    "methods":[{"title":"Parameterize centers on an angle bisector","titleZh":"用角平分线参数化圆心","topics":[{"en":"Tangent circles","zh":"相切圆"},{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Vieta's formulas","zh":"韦达定理"}],"steps":["Let the angle between the two tangent lines be $2\\alpha$. Centers of circles tangent to both lines lie on the internal angle bisector. In coordinates adapted to the $x$-axis, write a center as $(x,x\\tan\\alpha)$ with radius $x\\tan\\alpha$.","Requiring the circle to pass through $(9,6)$ gives a quadratic in $x$: $x^2-(18+12\\tan\\alpha)x+117=0$.","The two circles correspond to the two roots, so Vieta gives $x_1x_2=117$. Their radius product is $x_1x_2\\tan^2\\alpha=68$, hence $\\tan^2\\alpha=68/117$.","Since the second tangent line has slope $m=\\tan(2\\alpha)$, $m=2\\tan\\alpha/(1-\\tan^2\\alpha)=12\\sqrt{221}/49$. Therefore $a+b+c=12+221+49=282$."],"stepsZh":["设两条切线夹角为 $2\\alpha$。同时与两线相切的圆，其圆心位于内角平分线上。可将圆心写为 $(x,x\\tan\\alpha)$，半径为 $x\\tan\\alpha$。","要求圆经过 $(9,6)$，化简得到关于 $x$ 的二次方程 $x^2-(18+12\\tan\\alpha)x+117=0$。","两个圆对应两个根，韦达定理给出 $x_1x_2=117$。半径积为 $x_1x_2\\tan^2\\alpha=68$，故 $\\tan^2\\alpha=68/117$。","第二条切线斜率 $m=\\tan(2\\alpha)=2\\tan\\alpha/(1-\\tan^2\\alpha)=12\\sqrt{221}/49$。所以 $a+b+c=12+221+49=282$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/2002II/problem/15"
+  }
+}
