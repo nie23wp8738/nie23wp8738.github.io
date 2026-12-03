@@ -1,0 +1,196 @@
+{
+  "usamo-2001-q1": {
+    "summary": "Eight boxes each contain six balls. The six balls in any one box have different colors, and no pair of colors occurs together in more than one box. What is the smallest possible total number of colors?",
+    "summaryZh": "有八个盒子，每盒装六个球。同一盒中的六个球颜色互不相同，并且任意一对颜色至多在一个盒子中同时出现。问总共至少需要多少种颜色？",
+    "answer": "$23$ colors.",
+    "answerZh": "至少需要 $23$ 种颜色。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2001-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Reciprocal weights and an explicit design",
+        "titleZh": "倒数权重下界与显式构造",
+        "credit": "Evan Chen, USAMO 2001 Solution Notes; reciprocal-weight proof and construction independently expanded for this site.",
+        "topics": [
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Convexity and smoothing", "zh": "凸性与磨光法"},
+          {"en": "Block designs", "zh": "区组设计"}
+        ],
+        "steps": [
+          "For each color $x$, let $m_x$ be the number of boxes in which it occurs. Give every occurrence of $x$ weight $1/m_x$. Summing over all occurrences, the total weight is exactly the number $C$ of colors.",
+          "Fix one box, and let the multiplicities of its six colors be $m_1,\\ldots,m_6$. Each of the other seven boxes can contain at most one of these six colors; otherwise two colors from the fixed box would occur together a second time. Hence $\\sum_{i=1}^6(m_i-1)\\le7$, or $\\sum m_i\\le13$.",
+          "Among six positive integers with sum at most $13$, the reciprocal sum is smallest when the entries are as equal as possible. A smoothing step replaces $u,v$ with $u-1,v+1$ whenever $u\\ge v+2$ and decreases $1/u+1/v$. Thus $$\\sum_{i=1}^6\\frac1{m_i}\\ge\\frac13+5\\cdot\\frac12=\\frac{17}{6}.$$",
+          "Sum this inequality over all eight boxes. Every occurrence contributes its reciprocal weight, so $$C\\ge8\\cdot\\frac{17}{6}=\\frac{68}{3}>22.$$ Therefore at least $23$ colors are necessary.",
+          "To attain $23$, use colors $X,Y,1,2,\\ldots,15,a,b,c,d,e,f$ and the eight boxes $$\\begin{array}{c|l}1&X,1,2,3,4,5\\\\2&X,6,7,8,9,10\\\\3&X,11,12,13,14,15\\\\4&1,6,11,Y,a,b\\\\5&2,7,12,Y,c,d\\\\6&3,8,13,Y,e,f\\\\7&4,9,14,a,c,e\\\\8&5,10,15,b,d,f\\end{array}$$ Each row has six distinct colors. Directly comparing the rows shows that no unordered pair is repeated, so $23$ is achievable and therefore minimal."
+        ],
+        "stepsZh": [
+          "对每种颜色 $x$，设它出现在 $m_x$ 个盒子中，并给它的每次出现赋权 $1/m_x$。对所有球求权重和时，每种颜色的总贡献都是 $1$，所以总权重恰为颜色总数 $C$。",
+          "固定一个盒子，设其中六种颜色的出现次数为 $m_1,\\ldots,m_6$。其余七个盒子中，每盒至多出现这六种颜色中的一种；否则固定盒中的某一对颜色会在另一盒再次同时出现。因此 $\\sum_{i=1}^6(m_i-1)\\le7$，即 $\\sum m_i\\le13$。",
+          "六个正整数之和不超过 $13$ 时，其倒数和在各数尽量接近时最小。若 $u\\ge v+2$，把 $u,v$ 换成 $u-1,v+1$ 会减小 $1/u+1/v$。因此 $$\\sum_{i=1}^6\\frac1{m_i}\\ge\\frac13+5\\cdot\\frac12=\\frac{17}{6}.$$",
+          "把这一不等式对八个盒子求和。每个球贡献的正是其颜色的倒数权重，故 $$C\\ge8\\cdot\\frac{17}{6}=\\frac{68}{3}>22.$$ 因而至少需要 $23$ 种颜色。",
+          "下面给出达到 $23$ 的构造。取颜色 $X,Y,1,2,\\ldots,15,a,b,c,d,e,f$，八盒依次为 $$\\begin{array}{c|l}1&X,1,2,3,4,5\\\\2&X,6,7,8,9,10\\\\3&X,11,12,13,14,15\\\\4&1,6,11,Y,a,b\\\\5&2,7,12,Y,c,d\\\\6&3,8,13,Y,e,f\\\\7&4,9,14,a,c,e\\\\8&5,10,15,b,d,f\\end{array}$$ 每行六种颜色互异；逐行比较可见任意无序颜色对都没有重复。因此 $23$ 可达到，且就是最小值。"
+        ]
+      }
+    ]
+  },
+  "usamo-2001-q2": {
+    "summary": "The incircle of triangle $ABC$ touches $BC$ and $CA$ at $D_1$ and $E_1$. Choose $D_2$ on $BC$ and $E_2$ on $CA$ so that $CD_2=BD_1$ and $CE_2=AE_1$. Let $P=AD_2\\cap BE_2$. The incircle meets $AD_2$ at two points; let $Q$ be the one nearer $A$. Prove that $AQ=D_2P$.",
+    "summaryZh": "三角形 $ABC$ 的内切圆分别在 $D_1,E_1$ 处与 $BC,CA$ 相切。在 $BC,CA$ 上分别取点 $D_2,E_2$，使 $CD_2=BD_1$、$CE_2=AE_1$。令 $P=AD_2\\cap BE_2$。内切圆与 $AD_2$ 相交于两点，记靠近 $A$ 的交点为 $Q$。证明 $AQ=D_2P$。",
+    "answer": "$AQ=D_2P$.",
+    "answerZh": "$AQ=D_2P$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2001-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "Semiperimeter ratios and the $A$-excircle",
+        "titleZh": "半周长比例与 $A$ 旁切圆",
+        "credit": "Evan Chen, USAMO 2001 Solution Notes; tangent-length, barycentric, and homothety details expanded for this site.",
+        "topics": [
+          {"en": "Tangent lengths", "zh": "切线长"},
+          {"en": "Barycentric coordinates", "zh": "重心坐标"},
+          {"en": "Incircle--excircle homothety", "zh": "内切圆与旁切圆的位似"}
+        ],
+        "steps": [
+          "Write $a=BC$, $b=CA$, $c=AB$, and $s=(a+b+c)/2$. Equal tangent lengths give $BD_1=s-b$ and $AE_1=s-a$. Hence $$CD_2=s-b,\\quad BD_2=s-c,\\quad CE_2=s-a,\\quad AE_2=s-c.$$",
+          "In barycentric coordinates with respect to $ABC$, $$D_2=(0:s-b:s-c),\\qquad E_2=(s-a:0:s-c).$$ Therefore the lines $AD_2$ and $BE_2$ meet at $$P=(s-a:s-b:s-c).$$ Since these three coordinates sum to $s$, the affine coefficient of $A$ on the segment $AD_2$ is $(s-a)/s$. Consequently $$\\frac{D_2P}{AD_2}=\\frac{s-a}{s}.$$",
+          "The relations $BD_2=s-c$ and $CD_2=s-b$ also identify $D_2$ as the contact point of the $A$-excircle with $BC$. Let the inradius and $A$-exradius be $r$ and $r_a$. The homothety centered at $A$ that sends the incircle to the $A$-excircle sends the nearer intersection $Q$ of $AD_2$ with the incircle to $D_2$.",
+          "If $\\Delta$ is the area of $ABC$, then $r=\\Delta/s$ and $r_a=\\Delta/(s-a)$. Thus $$\\frac{AQ}{AD_2}=\\frac{r}{r_a}=\\frac{s-a}{s}=\\frac{D_2P}{AD_2}.$$ Multiplying by $AD_2$ proves $AQ=D_2P$."
+        ],
+        "stepsZh": [
+          "记 $a=BC,b=CA,c=AB$，半周长为 $s=(a+b+c)/2$。由同一点引圆的切线长相等，$BD_1=s-b$、$AE_1=s-a$。因此 $$CD_2=s-b,\\quad BD_2=s-c,\\quad CE_2=s-a,\\quad AE_2=s-c.$$",
+          "在关于三角形 $ABC$ 的重心坐标中，$$D_2=(0:s-b:s-c),\\qquad E_2=(s-a:0:s-c).$$ 因而直线 $AD_2$ 与 $BE_2$ 的交点为 $$P=(s-a:s-b:s-c).$$ 三个坐标之和为 $s$，所以在线段 $AD_2$ 上，点 $P$ 对顶点 $A$ 的仿射系数为 $(s-a)/s$，从而 $$\\frac{D_2P}{AD_2}=\\frac{s-a}{s}.$$",
+          "等式 $BD_2=s-c$、$CD_2=s-b$ 还说明 $D_2$ 正是 $A$ 旁切圆在 $BC$ 上的切点。设内切圆半径和 $A$ 旁切圆半径分别为 $r,r_a$。以 $A$ 为中心、把内切圆映到 $A$ 旁切圆的位似，会把 $AD_2$ 与内切圆靠近 $A$ 的交点 $Q$ 映到 $D_2$。",
+          "若三角形面积为 $\\Delta$，则 $r=\\Delta/s$、$r_a=\\Delta/(s-a)$。于是 $$\\frac{AQ}{AD_2}=\\frac{r}{r_a}=\\frac{s-a}{s}=\\frac{D_2P}{AD_2}.$$ 两边同乘 $AD_2$，即得 $AQ=D_2P$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2001-q3": {
+    "summary": "Let $a,b,c$ be nonnegative real numbers satisfying $a^2+b^2+c^2+abc=4$. Prove that $$0\\le ab+bc+ca-abc\\le2.$$",
+    "summaryZh": "设 $a,b,c$ 为非负实数，且 $a^2+b^2+c^2+abc=4$。证明 $$0\\le ab+bc+ca-abc\\le2.$$",
+    "answer": "$0\\le ab+bc+ca-abc\\le2$. Equality on the left occurs at permutations of $(2,0,0)$; equality on the right occurs at $(1,1,1)$ and permutations of $(\\sqrt2,\\sqrt2,0)$.",
+    "answerZh": "$0\\le ab+bc+ca-abc\\le2$。左端取等于 $(2,0,0)$ 的排列；右端取等包括 $(1,1,1)$ 及 $(\\sqrt2,\\sqrt2,0)$ 的排列。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2001-notes.pdf#page=6",
+    "methods": [
+      {
+        "title": "Boundary analysis and constrained extrema",
+        "titleZh": "边界分析与约束极值",
+        "credit": "Evan Chen, USAMO 2001 Solution Notes; a complete compactness, boundary, and Lagrange-multiplier verification is supplied here.",
+        "topics": [
+          {"en": "Constrained optimization", "zh": "约束优化"},
+          {"en": "Lagrange multipliers", "zh": "拉格朗日乘子"},
+          {"en": "Equality cases", "zh": "取等情形"}
+        ],
+        "steps": [
+          "At least one of $a,b,c$ is at most $1$; otherwise $a^2+b^2+c^2>3$ and $abc>1$, contradicting the constraint. Suppose without loss of generality that $c\\le1$. Then $$ab+bc+ca-abc=ab(1-c)+c(a+b)\\ge0.$$",
+          "Using $abc=4-a^2-b^2-c^2$, the upper bound is equivalent to $$H:=a^2+b^2+c^2+ab+bc+ca\\le6.$$ The feasible set is compact, so $H$ has a maximum. On a boundary face, say $c=0$, we have $a^2+b^2=4$ and $$H=4+ab\\le4+\\frac{a^2+b^2}{2}=6.$$",
+          "Consider an interior maximum. For $G=a^2+b^2+c^2+abc$, the Lagrange equations $\\nabla H=\\lambda\\nabla G$ hold. Subtracting the equations for $a$ and $b$ gives $$(a-b)\\bigl(1-\\lambda(2-c)\\bigr)=0,$$ and the two cyclic analogues.",
+          "If $a,b,c$ are pairwise distinct, the three bracketed factors vanish and force $a=b=c$, a contradiction. If all three are equal, the constraint gives $a=b=c=1$, and $H=6$.",
+          "It remains to treat exactly two equal variables; let $a=b$. The constraint factors as $$(c+2)(c+a^2-2)=0,$$ so $c=2-a^2$ with $0<a\\le\\sqrt2$. Direct substitution into the target expression gives $$ab+bc+ca-abc=2+(a-1)^2(a^2-2)\\le2.$$ Thus every boundary and interior maximum satisfies the desired bound. The displayed cases also verify the stated equalities."
+        ],
+        "stepsZh": [
+          "$a,b,c$ 中至少有一个不超过 $1$；否则 $a^2+b^2+c^2>3$ 且 $abc>1$，与约束矛盾。不妨设 $c\\le1$，则 $$ab+bc+ca-abc=ab(1-c)+c(a+b)\\ge0.$$",
+          "由 $abc=4-a^2-b^2-c^2$，上界等价于 $$H:=a^2+b^2+c^2+ab+bc+ca\\le6.$$ 可行集是紧集，因此 $H$ 有最大值。在边界面上，例如 $c=0$，有 $a^2+b^2=4$，并且 $$H=4+ab\\le4+\\frac{a^2+b^2}{2}=6.$$",
+          "再考察内部最大值。令 $G=a^2+b^2+c^2+abc$，则拉格朗日方程 $\\nabla H=\\lambda\\nabla G$ 成立。把关于 $a,b$ 的两个方程相减，得到 $$(a-b)\\bigl(1-\\lambda(2-c)\\bigr)=0,$$ 另有两个循环形式。",
+          "若 $a,b,c$ 两两不同，则三个括号都必须为零，反而推出 $a=b=c$，矛盾。若三者相等，约束给出 $a=b=c=1$，此时 $H=6$。",
+          "最后只需处理恰有两个变量相等的情形，设 $a=b$。约束可分解为 $$(c+2)(c+a^2-2)=0,$$ 因而 $c=2-a^2$ 且 $0<a\\le\\sqrt2$。代回目标式得 $$ab+bc+ca-abc=2+(a-1)^2(a^2-2)\\le2.$$ 因此所有边界与内部极值都满足上界；上述计算也核实了所列取等情形。"
+        ]
+      }
+    ]
+  },
+  "usamo-2001-q4": {
+    "summary": "A point $P$ is chosen so that the three lengths $PA,PB,PC$ form the side lengths of an obtuse triangle and $PA$ is the longest of them. Prove that angle $BAC$ is acute.",
+    "summaryZh": "取一点 $P$，使三段长度 $PA,PB,PC$ 能构成一个钝角三角形，并且其中 $PA$ 最长。证明 $\\angle BAC$ 为锐角。",
+    "answer": "$\\angle BAC<90^\\circ$.",
+    "answerZh": "$\\angle BAC<90^\\circ$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2001-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Euler's quadrilateral identity",
+        "titleZh": "欧拉四边形恒等式",
+        "credit": "Evan Chen, USAMO 2001 Solution Notes; the quadrilateral identity and cosine-law conclusion are written out fully here.",
+        "topics": [
+          {"en": "Euler quadrilateral identity", "zh": "欧拉四边形恒等式"},
+          {"en": "Cosine law", "zh": "余弦定理"},
+          {"en": "Obtuse triangles", "zh": "钝角三角形"}
+        ],
+        "steps": [
+          "Because $PA$ is the longest side of the obtuse triangle whose side lengths are $PA,PB,PC$, its opposite angle is obtuse. The converse form of the cosine law therefore gives $$PA^2>PB^2+PC^2.$$",
+          "Let $M$ and $N$ be the midpoints of $AP$ and $BC$. Euler's identity for quadrilateral $ABPC$ states $$AB^2+BP^2+PC^2+CA^2=AP^2+BC^2+4MN^2.$$ This identity follows directly by writing all four squared distances with position vectors and expanding.",
+          "Rearranging and using the strict inequality above, $$AB^2+AC^2=AP^2-BP^2-PC^2+BC^2+4MN^2>BC^2.$$",
+          "In triangle $ABC$, the cosine law says $BC^2=AB^2+AC^2-2(AB)(AC)\\cos A$. The inequality $AB^2+AC^2>BC^2$ implies $\\cos A>0$, hence $\\angle BAC$ is acute."
+        ],
+        "stepsZh": [
+          "由 $PA$ 是以 $PA,PB,PC$ 为三边的钝角三角形中的最长边，它所对的角为钝角。余弦定理的逆形式给出 $$PA^2>PB^2+PC^2.$$",
+          "设 $M,N$ 分别为 $AP,BC$ 的中点。四边形 $ABPC$ 的欧拉恒等式为 $$AB^2+BP^2+PC^2+CA^2=AP^2+BC^2+4MN^2.$$ 用位置向量表示各段长度并展开平方即可直接验证这一恒等式。",
+          "移项并利用上面的严格不等式，得到 $$AB^2+AC^2=AP^2-BP^2-PC^2+BC^2+4MN^2>BC^2.$$",
+          "在三角形 $ABC$ 中，余弦定理给出 $BC^2=AB^2+AC^2-2(AB)(AC)\\cos A$。由 $AB^2+AC^2>BC^2$ 可知 $\\cos A>0$，所以 $\\angle BAC$ 为锐角。"
+        ]
+      }
+    ]
+  },
+  "usamo-2001-q5": {
+    "summary": "Let $S\\subseteq\\mathbb Z$ satisfy: (i) some $a,b\\in S$ obey $\\gcd(a,b)=\\gcd(a-2,b-2)=1$; and (ii) whenever $x,y\\in S$, the integer $x^2-y$ also lies in $S$. Prove that $S=\\mathbb Z$.",
+    "summaryZh": "设 $S\\subseteq\\mathbb Z$ 满足：(i) 存在 $a,b\\in S$，使 $\\gcd(a,b)=\\gcd(a-2,b-2)=1$；(ii) 对任意 $x,y\\in S$，都有 $x^2-y\\in S$。证明 $S=\\mathbb Z$。",
+    "answer": "$S=\\mathbb Z$.",
+    "answerZh": "$S=\\mathbb Z$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2001-notes.pdf#page=9",
+    "methods": [
+      {
+        "title": "Build a translation subgroup and eliminate every prime divisor",
+        "titleZh": "构造平移子群并排除所有素因子",
+        "credit": "Evan Chen, USAMO 2001 Solution Notes; the translation-subgroup and congruence argument is independently expanded here.",
+        "topics": [
+          {"en": "Additive subgroups", "zh": "加法子群"},
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Greatest common divisors", "zh": "最大公因数"}
+        ],
+        "steps": [
+          "For $u,v,x\\in S$, closure first gives $u^2-x\\in S$ and then $$v^2-(u^2-x)=x+(v^2-u^2)\\in S.$$ Interchanging $u$ and $v$ gives the reverse shift. Thus every difference $v^2-u^2$ is a two-sided translation period of $S$.",
+          "There is a nonzero such period. Indeed, if the special $a,b$ from (i) have $a^2\\ne b^2$, we are done. If $a^2=b^2$, then $\\gcd(a,b)=1$ forces $a,b\\in\\{1,-1\\}$; applying $x^2-y$ to these elements produces an element with a different square. Hence the group of all translation periods is $d\\mathbb Z$ for some $d\\ge1$.",
+          "All square differences of elements of $S$ are divisible by $d$, so all $u^2$ for $u\\in S$ are congruent modulo $d$. Since $u^2-u\\in S$, comparison with $u$ gives $$(u^2-u)^2\\equiv u^2\\pmod d,$$ or equivalently $$d\\mid u^3(u-2).$$",
+          "Assume $d>1$ and choose a prime $p\\mid d$. Every $u\\in S$ then satisfies $u\\equiv0$ or $2\\pmod p$. For the special elements $a,b$, we also have $a^2\\equiv b^2\\pmod p$. If $p$ is odd, the residues $0$ and $2$ have different squares, so either $p\\mid a,b$ or $p\\mid a-2,b-2$. If $p=2$, both conclusions hold because both residues are even.",
+          "Either alternative contradicts $\\gcd(a,b)=1$ or $\\gcd(a-2,b-2)=1$. Therefore $d=1$. Since translation by $1$ and by $-1$ preserve the nonempty set $S$, every integer lies in $S$, and $S=\\mathbb Z$."
+        ],
+        "stepsZh": [
+          "任取 $u,v,x\\in S$。由封闭性先有 $u^2-x\\in S$，再有 $$v^2-(u^2-x)=x+(v^2-u^2)\\in S.$$ 交换 $u,v$ 又得到反向平移。因此每个平方差 $v^2-u^2$ 都是 $S$ 的双向平移周期。",
+          "这样的周期中必有非零者。若条件 (i) 中的 $a,b$ 满足 $a^2\\ne b^2$，结论立即成立；若 $a^2=b^2$，则 $\\gcd(a,b)=1$ 强迫 $a,b\\in\\{1,-1\\}$，再对这些元素使用 $x^2-y$ 就能得到一个平方不同的元素。因此所有平移周期构成某个子群 $d\\mathbb Z$，其中 $d\\ge1$。",
+          "$S$ 中任意两个元素的平方差都被 $d$ 整除，所以所有 $u^2$ 在模 $d$ 意义下相同。又因 $u^2-u\\in S$，把它的平方与 $u^2$ 比较，得到 $$(u^2-u)^2\\equiv u^2\\pmod d,$$ 即 $$d\\mid u^3(u-2).$$",
+          "反设 $d>1$，取素数 $p\\mid d$。于是每个 $u\\in S$ 都满足 $u\\equiv0$ 或 $2\\pmod p$。对条件 (i) 中的 $a,b$，还有 $a^2\\equiv b^2\\pmod p$。若 $p$ 为奇素数，余数 $0,2$ 的平方不同，所以要么 $p\\mid a,b$，要么 $p\\mid a-2,b-2$；若 $p=2$，两组数实际上都为偶数。",
+          "无论哪种情形，都分别与 $\\gcd(a,b)=1$ 或 $\\gcd(a-2,b-2)=1$ 矛盾。因此 $d=1$。由于非空集合 $S$ 在加 $1$ 与减 $1$ 下都不变，所有整数都属于 $S$，故 $S=\\mathbb Z$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2001-q6": {
+    "summary": "Assign a real number to every point of the plane. For every nondegenerate triangle, the number assigned to its incenter equals the arithmetic mean of the numbers at its three vertices. Prove that every point has the same assigned number.",
+    "summaryZh": "给平面上的每一点赋一个实数。已知对任意非退化三角形，其内心所赋的数等于三个顶点所赋数的算术平均。证明平面上所有点所赋的数都相同。",
+    "answer": "The assignment is constant on the plane.",
+    "answerZh": "该赋值函数在整个平面上为常数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2001-notes.pdf#page=10",
+    "methods": [
+      {
+        "title": "An isosceles-trapezoid relation and a regular pentagon",
+        "titleZh": "等腰梯形关系与正五边形",
+        "credit": "Evan Chen, USAMO 2001 Solution Notes; the shared-incircle lemma and pentagon deduction are expanded for this site.",
+        "topics": [
+          {"en": "Incenters", "zh": "内心"},
+          {"en": "Isosceles trapezoids", "zh": "等腰梯形"},
+          {"en": "Functional equations on geometry", "zh": "几何赋值型函数方程"}
+        ],
+        "steps": [
+          "Write the value at a point $A$ as $a$, and similarly for other capital letters. We first prove a lemma: if $ABCD$ is a nonrectangular isosceles trapezoid in cyclic order, then $$a+c=b+d.$$",
+          "Extend the equal legs $BA$ and $CD$ until their rays meet at $X$. By the reflection symmetry of the isosceles trapezoid, triangles $XAC$ and $XBD$ have the same incircle and hence the same incenter $I$. Applying the hypothesis to these two triangles gives $$i=\\frac{x+a+c}{3}=\\frac{x+b+d}{3},$$ which proves the lemma.",
+          "Now choose any two distinct points $A,B$ and construct a regular pentagon $ABCDE$ having $AB$ as one side. Every set of four consecutive vertices forms a nonrectangular isosceles trapezoid, so the lemma yields $$a+c=b+d=c+e=d+a=e+b.$$",
+          "From $a+c=c+e$ we get $a=e$; from $c+e=d+a$ we then get $c=d$; from $d+a=e+b$ we get $d=b$; and from $b+d=c+e$ we finally get $b=a$. Hence $a=b=c=d=e$.",
+          "The original points $A,B$ were arbitrary. Thus every pair of distinct points has equal assigned values; the assertion is also trivial for a repeated point. Therefore the assignment is constant throughout the plane."
+        ],
+        "stepsZh": [
+          "用对应的小写字母表示点的赋值，例如点 $A$ 的值记为 $a$。先证明引理：若 $ABCD$ 依次为一个非矩形等腰梯形的四个顶点，则 $$a+c=b+d.$$",
+          "延长两腰所在的射线 $BA,CD$，令其交于 $X$。由等腰梯形的轴对称性，三角形 $XAC$ 与 $XBD$ 共用同一个内切圆，因而有同一内心 $I$。分别对这两个三角形应用题设，得到 $$i=\\frac{x+a+c}{3}=\\frac{x+b+d}{3},$$ 引理得证。",
+          "任取两个不同的点 $A,B$，以 $AB$ 为一边作正五边形 $ABCDE$。每四个连续顶点都构成非矩形等腰梯形，故引理给出 $$a+c=b+d=c+e=d+a=e+b.$$",
+          "由 $a+c=c+e$ 得 $a=e$；再由 $c+e=d+a$ 得 $c=d$；由 $d+a=e+b$ 得 $d=b$；最后由 $b+d=c+e$ 得 $b=a$。所以 $a=b=c=d=e$。",
+          "最初的点 $A,B$ 是任意选取的，因此任意两个不同点的赋值都相等；两点重合时当然也成立。故整个平面上的赋值为常数。"
+        ]
+      }
+    ]
+  }
+}
