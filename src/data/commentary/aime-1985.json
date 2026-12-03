@@ -1,0 +1,363 @@
+{
+  "aime-1985-q1": {
+    "summary": "Let $x_1=97$ and, for $n>1$, define $x_n=n/x_{n-1}$. Find $x_1x_2\\cdots x_8$.",
+    "summaryZh": "设 $x_1=97$，且对 $n>1$ 定义 $x_n=n/x_{n-1}$。求 $x_1x_2\\cdots x_8$。",
+    "answer": "384",
+    "answerZh": "384",
+    "methods": [{
+      "title": "Pair consecutive factors",
+      "titleZh": "相邻两项配对",
+      "topics": [{"en":"Recurrence relations","zh":"递推关系"},{"en":"Products","zh":"乘积"}],
+      "steps": [
+        "The recurrence immediately gives $x_{n-1}x_n=n$ for every $n>1$.",
+        "Pair the eight factors as $(x_1x_2)(x_3x_4)(x_5x_6)(x_7x_8)$.",
+        "The four pairs equal $2,4,6,8$, respectively, so the product is $2\\cdot4\\cdot6\\cdot8=384$."
+      ],
+      "stepsZh": [
+        "由递推式立刻得到：对每个 $n>1$，都有 $x_{n-1}x_n=n$。",
+        "把八个因子配成 $(x_1x_2)(x_3x_4)(x_5x_6)(x_7x_8)$。",
+        "四组乘积依次为 $2,4,6,8$，故原乘积为 $2\\cdot4\\cdot6\\cdot8=384$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/1"
+  },
+  "aime-1985-q2": {
+    "summary": "Rotating a right triangle about one leg produces a cone of volume $800\\pi$ cm$^3$; rotating it about the other leg produces a cone of volume $1920\\pi$ cm$^3$. Find the hypotenuse length.",
+    "summaryZh": "把一个直角三角形分别绕两条直角边旋转，所得两个圆锥的体积依次为 $800\\pi$ 与 $1920\\pi$ 立方厘米。求斜边长。",
+    "answer": "026",
+    "answerZh": "026",
+    "methods": [{
+      "title": "Recover the two legs from the cone volumes",
+      "titleZh": "由圆锥体积反求两条直角边",
+      "topics": [{"en":"Cone volume","zh":"圆锥体积"},{"en":"Pythagorean theorem","zh":"勾股定理"}],
+      "steps": [
+        "Let the legs be $a$ and $b$. The two rotations give $\\frac\\pi3a^2b=800\\pi$ and $\\frac\\pi3ab^2=1920\\pi$.",
+        "Dividing the equations yields $a/b=5/12$.",
+        "Substitute $a=5b/12$ into $a^2b=2400$ to obtain $a^3=1000$, hence $a=10$ and $b=24$.",
+        "The hypotenuse is $\\sqrt{10^2+24^2}=26$, recorded as $026$."
+      ],
+      "stepsZh": [
+        "设两条直角边为 $a,b$。两次旋转分别给出 $\\frac\\pi3a^2b=800\\pi$ 与 $\\frac\\pi3ab^2=1920\\pi$。",
+        "两式相除得 $a/b=5/12$。",
+        "把 $a=5b/12$ 代入 $a^2b=2400$，得到 $a^3=1000$，故 $a=10,b=24$。",
+        "斜边为 $\\sqrt{10^2+24^2}=26$，按三位数记为 $026$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/2"
+  },
+  "aime-1985-q3": {
+    "summary": "Positive integers $a,b,c$ satisfy $c=(a+bi)^3-107i$, where $i^2=-1$. Find $c$.",
+    "summaryZh": "正整数 $a,b,c$ 满足 $c=(a+bi)^3-107i$，其中 $i^2=-1$。求 $c$。",
+    "answer": "198",
+    "answerZh": "198",
+    "methods": [{
+      "title": "Force the imaginary part to vanish",
+      "titleZh": "令虚部为零",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Prime factorization","zh":"质因数分解"}],
+      "steps": [
+        "Expanding gives $c=a(a^2-3b^2)+i\\bigl(b(3a^2-b^2)-107\\bigr)$.",
+        "Because $c$ is real, $b(3a^2-b^2)=107$. Since $107$ is prime, either $b=1$ or $b=107$.",
+        "The case $b=107$ would require $3a^2=107^2+1$, impossible modulo $3$. Thus $b=1$ and $3a^2-1=107$, so $a=6$.",
+        "Therefore $c=6(6^2-3)=198$."
+      ],
+      "stepsZh": [
+        "展开得 $c=a(a^2-3b^2)+i\\bigl(b(3a^2-b^2)-107\\bigr)$。",
+        "由于 $c$ 为实数，必须有 $b(3a^2-b^2)=107$。因 $107$ 为质数，只可能 $b=1$ 或 $b=107$。",
+        "$b=107$ 会导致 $3a^2=107^2+1$，但右边不能被 $3$ 整除，矛盾。因此 $b=1$，且 $3a^2-1=107$，所以 $a=6$。",
+        "于是 $c=6(6^2-3)=198$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/3"
+  },
+  "aime-1985-q4": {
+    "summary": "Each side of a unit square is divided into $n$ equal parts. From every vertex, draw the segment to the subdivision point on the opposite side that is nearest the opposite vertex, using the same rotational pattern at all four vertices. The four segments form a small central square. If its area is $1/1985$, find $n$. (Equivalently, each relevant endpoint lies $1/n$ from the nearer corner of its side.)",
+    "summaryZh": "把单位正方形的每条边都分成 $n$ 等份。从每个顶点向对边上最靠近相对顶点的分点连线，四个顶点按同一旋转方向作图；四条线段围成一个中心小正方形。若其面积为 $1/1985$，求 $n$。（等价地，每个相关分点到所在边较近端点的距离均为 $1/n$。）",
+    "answer": "032",
+    "answerZh": "032",
+    "methods": [{
+      "title": "Use similarity in one rotational sector",
+      "titleZh": "在一个旋转扇区中利用相似",
+      "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Area scaling","zh":"面积缩放"}],
+      "steps": [
+        "Focus on one side of the central square. The construction produces two similar right triangles: the larger has perpendicular legs $1$ and $1-1/n$, while the corresponding short parallel separation is $1/n$.",
+        "The larger hypotenuse has squared length $1+(1-1/n)^2$. Similarity therefore gives the central-square side squared as $\\frac{1/n^2}{1+(1-1/n)^2}$.",
+        "Since this squared side is the central square's area, $\\frac1{1985}=\\frac1{n^2\\bigl(1+(1-1/n)^2\\bigr)}$.",
+        "Thus $2n^2-2n+1=1985$, or $2(n-32)(n+31)=0$. Positivity gives $n=32$, recorded as $032$."
+      ],
+      "stepsZh": [
+        "考察中心小正方形的一条边。该构造形成一对相似直角三角形：大三角形的两条直角边为 $1$ 与 $1-1/n$，对应的短平行间距为 $1/n$。",
+        "大三角形斜边平方为 $1+(1-1/n)^2$。由相似关系，中心小正方形边长的平方为 $\\frac{1/n^2}{1+(1-1/n)^2}$。",
+        "边长平方正是小正方形面积，因此 $\\frac1{1985}=\\frac1{n^2\\bigl(1+(1-1/n)^2\\bigr)}$。",
+        "化简得 $2n^2-2n+1=1985$，即 $2(n-32)(n+31)=0$。由 $n>0$ 得 $n=32$，记为 $032$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/4"
+  },
+  "aime-1985-q5": {
+    "summary": "An integer sequence satisfies $a_n=a_{n-1}-a_{n-2}$ for $n\\ge3$. If the sums of its first $1492$ and first $1985$ terms are $1985$ and $1492$, respectively, find the sum of its first $2001$ terms.",
+    "summaryZh": "一个整数数列满足 $a_n=a_{n-1}-a_{n-2}$（$n\\ge3$）。已知前 $1492$ 项和为 $1985$，前 $1985$ 项和为 $1492$，求前 $2001$ 项和。",
+    "answer": "986",
+    "answerZh": "986",
+    "methods": [{
+      "title": "Exploit the six-term cycle",
+      "titleZh": "利用六项循环",
+      "topics": [{"en":"Recurrence relations","zh":"递推关系"},{"en":"Periodic sequences","zh":"周期数列"}],
+      "steps": [
+        "Starting from $a_1,a_2$, the next four terms are $a_2-a_1,-a_1,-a_2,a_1-a_2$. Hence $a_{n+6}=a_n$, and every six consecutive terms sum to zero.",
+        "Let $s_m=\\sum_{j=1}^m a_j$. Reducing the indices modulo $6$ gives $s_{1492}=2a_2-a_1$, $s_{1985}=a_2-a_1$, and $s_{2001}=2a_2$.",
+        "Subtracting the two given equations yields $a_2=1985-1492=493$.",
+        "Therefore $s_{2001}=2a_2=986$."
+      ],
+      "stepsZh": [
+        "从 $a_1,a_2$ 出发，后四项依次为 $a_2-a_1,-a_1,-a_2,a_1-a_2$。因此 $a_{n+6}=a_n$，且任意连续六项之和为零。",
+        "记 $s_m=\\sum_{j=1}^m a_j$。按模 $6$ 化简下标可得 $s_{1492}=2a_2-a_1$、$s_{1985}=a_2-a_1$、$s_{2001}=2a_2$。",
+        "两条已知等式相减，得到 $a_2=1985-1492=493$。",
+        "故 $s_{2001}=2a_2=986$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/5"
+  },
+  "aime-1985-q6": {
+    "summary": "Cevians from the three vertices of triangle $ABC$ meet at an interior point and divide the triangle into six small triangles. Going clockwise around the common point from the upper-left region, their areas are $84,x,35,30,40,y$. Find the area of $ABC$.",
+    "summaryZh": "三角形 $ABC$ 的三条顶点劈线交于一个内点，把原三角形分成六个小三角形。从公共内点周围的左上区域起顺时针看，六块面积依次为 $84,x,35,30,40,y$。求 $ABC$ 的面积。",
+    "answer": "315",
+    "answerZh": "315",
+    "methods": [{
+      "title": "Compare areas sharing the same altitude",
+      "titleZh": "比较同高三角形的面积",
+      "topics": [{"en":"Area ratios","zh":"面积比"},{"en":"Cevians","zh":"顶点劈线"}],
+      "steps": [
+        "Triangles sharing an altitude have area ratio equal to their base ratio. Applying this along the three cevians gives $\\frac{40}{30}=\\frac{40+y+84}{30+35+x}$, $\\frac{35}{x}=\\frac{35+30+40}{x+84+y}$, and $\\frac{84}{y}=\\frac{84+x+35}{y+40+30}$.",
+        "The first equation simplifies to $4x-3y=112$. The second gives $35(x+y+84)=105x$, or $2x-y=84$.",
+        "Solving yields $x=70$ and $y=56$; these values also satisfy the third equation.",
+        "The total area is $84+70+35+30+40+56=315$."
+      ],
+      "stepsZh": [
+        "同高三角形的面积比等于底边比。沿三条劈线分别比较，得到 $\\frac{40}{30}=\\frac{40+y+84}{30+35+x}$、$\\frac{35}{x}=\\frac{35+30+40}{x+84+y}$ 与 $\\frac{84}{y}=\\frac{84+x+35}{y+40+30}$。",
+        "第一式化为 $4x-3y=112$；第二式化为 $35(x+y+84)=105x$，即 $2x-y=84$。",
+        "联立解得 $x=70,y=56$，并且它们也满足第三式。",
+        "原三角形面积为 $84+70+35+30+40+56=315$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/6"
+  },
+  "aime-1985-q7": {
+    "summary": "Positive integers $a,b,c,d$ satisfy $a^5=b^4$, $c^3=d^2$, and $c-a=19$. Find $d-b$.",
+    "summaryZh": "正整数 $a,b,c,d$ 满足 $a^5=b^4$、$c^3=d^2$ 且 $c-a=19$。求 $d-b$。",
+    "answer": "757",
+    "answerZh": "757",
+    "methods": [{
+      "title": "Parameterize perfect powers",
+      "titleZh": "参数化完全幂",
+      "topics": [{"en":"Unique factorization","zh":"唯一分解"},{"en":"Difference of squares","zh":"平方差"}],
+      "steps": [
+        "Unique prime factorization and $\\gcd(4,5)=1$ imply $a=m^4,b=m^5$ for some positive integer $m$.",
+        "Similarly, $\\gcd(2,3)=1$ gives $c=n^2,d=n^3$ for some positive integer $n$.",
+        "Now $19=n^2-m^4=(n-m^2)(n+m^2)$. Since $19$ is prime, the two factors are $1$ and $19$.",
+        "Thus $n=10,m^2=9$, so $m=3$. Hence $d-b=10^3-3^5=1000-243=757$."
+      ],
+      "stepsZh": [
+        "由质因数分解的唯一性及 $\\gcd(4,5)=1$，存在正整数 $m$ 使 $a=m^4,b=m^5$。",
+        "同理，因 $\\gcd(2,3)=1$，存在正整数 $n$ 使 $c=n^2,d=n^3$。",
+        "于是 $19=n^2-m^4=(n-m^2)(n+m^2)$。因 $19$ 为质数，两因子只能为 $1$ 与 $19$。",
+        "故 $n=10,m^2=9$，即 $m=3$。因此 $d-b=10^3-3^5=1000-243=757$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/7"
+  },
+  "aime-1985-q8": {
+    "summary": "The seven numbers $2.56,2.61,2.65,2.71,2.79,2.82,2.86$ sum to $19$. Replace them by integers $A_i$ that also sum to $19$, minimizing $M=\\max_i|A_i-a_i|$. Find $100M$.",
+    "summaryZh": "七个数 $2.56,2.61,2.65,2.71,2.79,2.82,2.86$ 的和为 $19$。把它们分别替换为整数 $A_i$，仍要求总和为 $19$，并使 $M=\\max_i|A_i-a_i|$ 最小。求 $100M$。",
+    "answer": "061",
+    "answerZh": "061",
+    "methods": [{
+      "title": "Choose which entries to round down",
+      "titleZh": "确定哪些项向下取整",
+      "topics": [{"en":"Minimax optimization","zh":"极小极大优化"},{"en":"Rounding","zh":"取整"}],
+      "steps": [
+        "An optimal error is below $1$, so every integer approximation must be either $2$ or $3$.",
+        "To make the integer sum $19$, exactly two entries must be replaced by $2$ and the other five by $3$.",
+        "For the two downward roundings, choose the smallest decimal parts, namely $2.56$ and $2.61$; otherwise exchanging a chosen entry with a smaller one cannot increase the maximum error.",
+        "The largest error is then $\\max(2.61-2,3-2.65)=\\max(0.61,0.35)=0.61$, so $100M=61$, recorded as $061$."
+      ],
+      "stepsZh": [
+        "最优误差小于 $1$，因此每个整数近似值只能是 $2$ 或 $3$。",
+        "要使整数和为 $19$，必须恰有两项取 $2$，其余五项取 $3$。",
+        "向下取整的两项应选小数部分最小的 $2.56$ 与 $2.61$；否则把所选项与更小的一项交换不会增大最大误差。",
+        "此时最大误差为 $\\max(2.61-2,3-2.65)=\\max(0.61,0.35)=0.61$，故 $100M=61$，记为 $061$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/8"
+  },
+  "aime-1985-q9": {
+    "summary": "In one circle, parallel chords of lengths $2,3,4$ subtend central angles $\\alpha,\\beta,\\alpha+\\beta$, respectively, with $\\alpha+\\beta<\\pi$. Write the positive rational number $\\cos\\alpha$ in lowest terms and find the sum of its numerator and denominator.",
+    "summaryZh": "同一圆内，长度为 $2,3,4$ 的三条平行弦所对圆心角依次为 $\\alpha,\\beta,\\alpha+\\beta$，且 $\\alpha+\\beta<\\pi$。把正有理数 $\\cos\\alpha$ 写成最简分数，求分子与分母之和。",
+    "answer": "049",
+    "answerZh": "049",
+    "methods": [{
+      "title": "Replace the chords by an inscribed triangle",
+      "titleZh": "把三条弦重组为圆内接三角形",
+      "topics": [{"en":"Inscribed angles","zh":"圆周角"},{"en":"Law of cosines","zh":"余弦定理"}],
+      "steps": [
+        "Equal chord lengths subtend equal arcs, so arrange an inscribed triangle with consecutive side lengths $2,3,4$; the angle opposite the side of length $2$ is $\\alpha/2$.",
+        "By the law of cosines, $\\cos(\\alpha/2)=\\frac{4^2+3^2-2^2}{2\\cdot4\\cdot3}=\\frac78$.",
+        "The double-angle identity gives $\\cos\\alpha=2(7/8)^2-1=17/32$.",
+        "The requested sum is $17+32=49$, recorded as $049$."
+      ],
+      "stepsZh": [
+        "等长弦所对弧相等，因此可把三条弦重组为边长依次为 $2,3,4$ 的圆内接三角形；长度 $2$ 的边所对圆周角为 $\\alpha/2$。",
+        "由余弦定理，$\\cos(\\alpha/2)=\\frac{4^2+3^2-2^2}{2\\cdot4\\cdot3}=\\frac78$。",
+        "用二倍角公式得 $\\cos\\alpha=2(7/8)^2-1=17/32$。",
+        "所求为 $17+32=49$，记为 $049$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/9"
+  },
+  "aime-1985-q10": {
+    "summary": "How many of the first $1000$ positive integers can equal $\\lfloor2x\\rfloor+\\lfloor4x\\rfloor+\\lfloor6x\\rfloor+\\lfloor8x\\rfloor$ for some real $x$?",
+    "summaryZh": "前 $1000$ 个正整数中，有多少个能表示为 $\\lfloor2x\\rfloor+\\lfloor4x\\rfloor+\\lfloor6x\\rfloor+\\lfloor8x\\rfloor$，其中 $x$ 为实数？",
+    "answer": "600",
+    "answerZh": "600",
+    "methods": [{
+      "title": "Count attainable residues in each block of twenty",
+      "titleZh": "按每二十个整数统计可达值",
+      "topics": [{"en":"Floor functions","zh":"取整函数"},{"en":"Periodicity","zh":"周期性"}],
+      "steps": [
+        "Let $f(x)=\\lfloor2x\\rfloor+\\lfloor4x\\rfloor+\\lfloor6x\\rfloor+\\lfloor8x\\rfloor$. For every integer $m$, $f(x+m)=f(x)+20m$.",
+        "It is enough to inspect $0<x\\le1$. The value changes only at distinct breakpoints $1/8,1/6,1/4,1/3,3/8,1/2,5/8,2/3,3/4,5/6,7/8,1$.",
+        "Because $f$ is nondecreasing and changes to a new value at each of these twelve breakpoints, exactly twelve values occur in every block of twenty consecutive integers.",
+        "The first $1000$ integers form $50$ such blocks, so the count is $50\\cdot12=600$."
+      ],
+      "stepsZh": [
+        "令 $f(x)=\\lfloor2x\\rfloor+\\lfloor4x\\rfloor+\\lfloor6x\\rfloor+\\lfloor8x\\rfloor$。对任意整数 $m$，有 $f(x+m)=f(x)+20m$。",
+        "因此只需考察 $0<x\\le1$。函数值只会在不同断点 $1/8,1/6,1/4,1/3,3/8,1/2,5/8,2/3,3/4,5/6,7/8,1$ 处改变。",
+        "$f$ 单调不减，并在这十二个断点处依次取得新值，所以每连续 $20$ 个整数中恰有 $12$ 个可表示。",
+        "前 $1000$ 个正整数分成 $50$ 组，故总数为 $50\\cdot12=600$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/10"
+  },
+  "aime-1985-q11": {
+    "summary": "An ellipse in the coordinate plane has foci $(9,20)$ and $(49,55)$ and is tangent to the $x$-axis. Find its major-axis length.",
+    "summaryZh": "平面上一椭圆的两个焦点为 $(9,20)$ 与 $(49,55)$，并与 $x$ 轴相切。求其长轴长。",
+    "answer": "085",
+    "answerZh": "085",
+    "methods": [{
+      "title": "Reflect one focus across the tangent line",
+      "titleZh": "把一个焦点关于切线反射",
+      "topics": [{"en":"Ellipses","zh":"椭圆"},{"en":"Reflection","zh":"反射"}],
+      "steps": [
+        "Reflect $F_2=(49,55)$ across the $x$-axis to $F_2'=(49,-55)$. For any point $P$ on the axis, $PF_2=PF_2'$.",
+        "Thus $PF_1+PF_2$ is minimized when $P$ lies on the straight segment $F_1F_2'$, and the minimum equals $F_1F_2'$.",
+        "At the tangency point, the axis just touches the ellipse, so this minimum equals the ellipse's constant focal sum, namely its major-axis length.",
+        "Therefore the length is $\\sqrt{(49-9)^2+(-55-20)^2}=\\sqrt{40^2+75^2}=85$, recorded as $085$."
+      ],
+      "stepsZh": [
+        "把 $F_2=(49,55)$ 关于 $x$ 轴反射到 $F_2'=(49,-55)$。对轴上任一点 $P$，都有 $PF_2=PF_2'$。",
+        "因此 $PF_1+PF_2$ 在 $P$ 位于线段 $F_1F_2'$ 与 $x$ 轴的交点时最小，最小值为 $F_1F_2'$。",
+        "在切点处，$x$ 轴恰与椭圆相切，所以该最小值等于椭圆上的恒定焦距和，也就是长轴长。",
+        "故长轴长为 $\\sqrt{(49-9)^2+(-55-20)^2}=\\sqrt{40^2+75^2}=85$，记为 $085$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/11"
+  },
+  "aime-1985-q12": {
+    "summary": "A bug starts at vertex $A$ of a regular tetrahedron of edge length $1$. At each vertex it chooses each of the three incident edges with equal probability and crawls to the other endpoint. If the probability of being back at $A$ after exactly $7$ moves is $n/729$, find $n$.",
+    "summaryZh": "一只虫从棱长为 $1$ 的正四面体顶点 $A$ 出发。每到一个顶点，它等概率选择三条相邻棱之一并爬到另一端。若恰走 $7$ 步后回到 $A$ 的概率为 $n/729$，求 $n$。",
+    "answer": "182",
+    "answerZh": "182",
+    "methods": [{
+      "title": "Track only whether the bug is at A",
+      "titleZh": "只追踪是否位于 $A$",
+      "topics": [{"en":"Markov chains","zh":"马尔可夫链"},{"en":"Probability recurrence","zh":"概率递推"}],
+      "steps": [
+        "Let $p_k$ be the probability that the bug is at $A$ after $k$ moves. It can return next only from one of the other three vertices, so $p_{k+1}=(1-p_k)/3$, with $p_0=1$.",
+        "Subtract the fixed point $1/4$: $p_{k+1}-1/4=-\\frac13(p_k-1/4)$.",
+        "Hence $p_k=\\frac14+\\frac34(-1/3)^k$.",
+        "At $k=7$, $p_7=\\frac14-\\frac{3}{4\\cdot3^7}=\\frac{182}{729}$, so $n=182$."
+      ],
+      "stepsZh": [
+        "设 $p_k$ 为走 $k$ 步后位于 $A$ 的概率。下一步回到 $A$ 必须先在另外三个顶点之一，因此 $p_{k+1}=(1-p_k)/3$，且 $p_0=1$。",
+        "减去不动点 $1/4$，得到 $p_{k+1}-1/4=-\\frac13(p_k-1/4)$。",
+        "所以 $p_k=\\frac14+\\frac34(-1/3)^k$。",
+        "当 $k=7$ 时，$p_7=\\frac14-\\frac{3}{4\\cdot3^7}=\\frac{182}{729}$，故 $n=182$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/12"
+  },
+  "aime-1985-q13": {
+    "summary": "For $n=1,2,\\ldots$, let $a_n=100+n^2$ and $d_n=\\gcd(a_n,a_{n+1})$. Find the maximum possible value of $d_n$.",
+    "summaryZh": "对 $n=1,2,\\ldots$，令 $a_n=100+n^2$，并令 $d_n=\\gcd(a_n,a_{n+1})$。求 $d_n$ 的最大可能值。",
+    "answer": "401",
+    "answerZh": "401",
+    "methods": [{
+      "title": "Bound the gcd by a fixed constant",
+      "titleZh": "把最大公因数约束到固定常数",
+      "topics": [{"en":"Greatest common divisors","zh":"最大公因数"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "More generally, put $a_n=a+n^2$. If $d=\\gcd(a+n^2,a+(n+1)^2)$, then $d$ divides their difference $2n+1$.",
+        "Also $2(a+n^2)=n(2n+1)+(2a-n)$, so $d\\mid(2a-n)$.",
+        "Therefore $d$ divides $(2n+1)+2(2a-n)=4a+1$. With $a=100$, every $d_n\\le401$.",
+        "For $n=2a=200$, the two terms are $a(4a+1)$ and $(a+1)(4a+1)$, whose gcd is $4a+1=401$. Thus the bound is attained."
+      ],
+      "stepsZh": [
+        "更一般地写成 $a_n=a+n^2$。若 $d=\\gcd(a+n^2,a+(n+1)^2)$，则 $d$ 整除两者之差 $2n+1$。",
+        "又因为 $2(a+n^2)=n(2n+1)+(2a-n)$，所以 $d\\mid(2a-n)$。",
+        "于是 $d$ 整除 $(2n+1)+2(2a-n)=4a+1$。取 $a=100$，得到所有 $d_n\\le401$。",
+        "当 $n=2a=200$ 时，两项分别为 $a(4a+1)$ 与 $(a+1)(4a+1)$，最大公因数恰为 $4a+1=401$，故上界可达。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/13"
+  },
+  "aime-1985-q14": {
+    "summary": "In a round-robin tournament, a win earns $1$ point, a loss $0$, and a tie $1/2$ for each player. For every player, exactly half of that player's total points came from games against the ten lowest-scoring players. Find the number of players.",
+    "summaryZh": "一项单循环赛中，胜者得 $1$ 分、负者得 $0$ 分，平局双方各得 $1/2$ 分。对每位选手而言，其总得分恰有一半来自与总分最低的十位选手之间的比赛。求参赛人数。",
+    "answer": "025",
+    "answerZh": "025",
+    "methods": [{
+      "title": "Count total points inside the two groups",
+      "titleZh": "分别统计两组内部比赛的总分",
+      "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Tournament scores","zh":"竞赛积分"}],
+      "steps": [
+        "Let there be $N$ players. Every game distributes one total point, so all players together earn $N(N-1)/2$ points.",
+        "The bottom ten earn $\\binom{10}{2}=45$ points in games among themselves. This is half of their combined total, so their total score is $90$.",
+        "The other $N-10$ players earn $\\binom{N-10}{2}$ points among themselves, also half of their combined total. Their total score is therefore $(N-10)(N-11)$.",
+        "Thus $N(N-1)/2=90+(N-10)(N-11)$, giving $(N-16)(N-25)=0$.",
+        "If $N=16$, the top six average only $30/6=5$ points while the bottom ten average $90/10=9$, contradicting their ranking. Hence $N=25$, recorded as $025$."
+      ],
+      "stepsZh": [
+        "设共有 $N$ 位选手。每场比赛总共产生 $1$ 分，因此全体总分为 $N(N-1)/2$。",
+        "后十名之间的比赛产生 $\\binom{10}{2}=45$ 分；这正是他们合计总分的一半，所以后十名总分为 $90$。",
+        "其余 $N-10$ 人内部产生 $\\binom{N-10}{2}$ 分，同样占他们合计总分的一半，因此这些人的总分为 $(N-10)(N-11)$。",
+        "故 $N(N-1)/2=90+(N-10)(N-11)$，化简得 $(N-16)(N-25)=0$。",
+        "若 $N=16$，前六名平均分仅为 $30/6=5$，而后十名平均分为 $90/10=9$，与排名矛盾。因此 $N=25$，记为 $025$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/14"
+  },
+  "aime-1985-q15": {
+    "summary": "Each of three $12\\text{ cm}\\times12\\text{ cm}$ squares is cut by the segment joining the midpoints of two adjacent sides, producing a large pentagonal piece $A$ and a small right-triangular corner piece $B$. Attach the six pieces alternately $A,B,A,B,A,B$ around a regular hexagon and fold the resulting net into a polyhedron. Find its volume in cm$^3$.",
+    "summaryZh": "将三个 $12\\text{ cm}\\times12\\text{ cm}$ 正方形分别沿相邻两边中点的连线剪开，每个正方形得到一个较大的五边形片 $A$ 与一个角部小直角三角形片 $B$。把六块按 $A,B,A,B,A,B$ 交替接在一个正六边形的六条边上，并折成一个多面体。求其体积（立方厘米）。",
+    "answer": "864",
+    "answerZh": "864",
+    "methods": [{
+      "title": "Fit two congruent solids into a cube",
+      "titleZh": "把两个全等多面体拼成立方体",
+      "topics": [{"en":"Polyhedron nets","zh":"多面体展开图"},{"en":"Dissection","zh":"拼割"}],
+      "steps": [
+        "At each vertex formed from a corner of a $12\\times12$ square, the three incident face angles are right angles. Thus the folded solid fits the geometry of a portion of a cube of side $12$.",
+        "Take a congruent copy, turn it over, and rotate it by $60^\\circ$ relative to the first. Their regular-hexagonal faces match, while the alternating large and small faces fill one another's missing part.",
+        "The two congruent polyhedra together form a $12\\times12\\times12$ cube.",
+        "Therefore one polyhedron has volume $12^3/2=1728/2=864$ cm$^3$."
+      ],
+      "stepsZh": [
+        "在由 $12\\times12$ 正方形角折成的每个顶点处，三个相邻面的面角均为直角。因此折成的多面体可看作棱长 $12$ 的立方体的一部分。",
+        "取一个全等副本，将其翻转并相对原件旋转 $60^\\circ$。两个正六边形面能够重合，而交替排列的大小侧面恰好互补。",
+        "两个全等多面体合在一起组成一个 $12\\times12\\times12$ 的立方体。",
+        "所以单个多面体体积为 $12^3/2=1728/2=864$ 立方厘米。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1985/problem/15"
+  }
+}
+
