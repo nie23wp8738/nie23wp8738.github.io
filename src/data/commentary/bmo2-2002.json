@@ -1,0 +1,124 @@
+{
+  "bmo2-2002-q1": {
+    "summary": "In an acute triangle $ABC$, the altitude from $A$ meets $BC$ at $D$. From $D$, draw $DE\\perp AC$ and $DF\\perp AB$, with $E\\in AC$ and $F\\in AB$. Prove that the length $EF$ is unchanged if the construction is instead made from either of the other two vertices.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，从 $A$ 作高交 $BC$ 于 $D$。再从 $D$ 分别向 $AC$、$AB$ 作垂线 $DE$、$DF$，其中 $E\\in AC$、$F\\in AB$。证明：若改从另外任一顶点作同样的构造，所得线段 $EF$ 的长度不变。",
+    "answer": "For every choice of vertex, the constructed length is $2R\\sin A\\sin B\\sin C$, where $R$ is the circumradius of $ABC$.",
+    "answerZh": "无论选择哪个顶点，所得长度均为 $2R\\sin A\\sin B\\sin C$，其中 $R$ 是三角形 $ABC$ 的外接圆半径。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "A cyclic quadrilateral and the extended sine rule",
+        "titleZh": "圆内接四边形与正弦定理",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Extended sine rule", "zh": "扩展正弦定理"},
+          {"en": "Symmetric expressions", "zh": "对称表达式"}
+        ],
+        "steps": [
+          "Because $DE\\perp AC$ and $DF\\perp AB$, we have $\\angle AED=\\angle AFD=90^\\circ$. Hence $A,E,D,F$ lie on the circle with diameter $AD$.",
+          "In this circle, the chord $EF$ subtends the angle $\\angle EAF=\\angle A$. The circle has radius $AD/2$, so the chord formula gives $$EF=2\\left(\\frac{AD}{2}\\right)\\sin A=AD\\sin A.\\tag{1}$$",
+          "Let $R$ be the circumradius of $ABC$. Since $AD$ is the altitude from $A$, $$AD=AB\\sin B=(2R\\sin C)\\sin B.$$ Substituting this in (1), $$EF=2R\\sin A\\sin B\\sin C.\\tag{2}$$",
+          "The expression in (2) is symmetric in $A,B,C$. Repeating the construction from $B$ or from $C$ therefore produces the same length, which proves the claim."
+        ],
+        "stepsZh": [
+          "由于 $DE\\perp AC$、$DF\\perp AB$，有 $\\angle AED=\\angle AFD=90^\\circ$。因此 $A,E,D,F$ 四点共圆，且该圆以 $AD$ 为直径。",
+          "在此圆中，弦 $EF$ 所对的圆周角为 $\\angle EAF=\\angle A$。圆的半径是 $AD/2$，故由弦长公式，$$EF=2\\left(\\frac{AD}{2}\\right)\\sin A=AD\\sin A.\\tag{1}$$",
+          "设 $ABC$ 的外接圆半径为 $R$。因为 $AD$ 是从 $A$ 引出的高，$$AD=AB\\sin B=(2R\\sin C)\\sin B.$$ 代入 (1) 得 $$EF=2R\\sin A\\sin B\\sin C.\\tag{2}$$",
+          "式 (2) 关于 $A,B,C$ 完全对称。因此改从 $B$ 或 $C$ 作同样构造时，所得长度仍相同，命题得证。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2002-q2": {
+    "summary": "There are $n$ chairs around a circular table and $n$ delegates. The first delegate chooses any chair. For $1\\le k\\le n-1$, delegate $k+1$ then sits $k$ places to the right of delegate $k$. No chair may be occupied twice. Determine all positive integers $n$ for which this seating procedure is possible.",
+    "summaryZh": "圆桌旁有 $n$ 把椅子和 $n$ 名代表。第一名代表任选一座；对 $1\\le k\\le n-1$，第 $k+1$ 名代表坐在第 $k$ 名代表右边第 $k$ 个座位。每把椅子至多坐一人。求使这种就座过程可行的所有正整数 $n$。",
+    "answer": "Exactly $n=2^a$ for integers $a\\ge0$.",
+    "answerZh": "恰好是 $n=2^a$，其中 $a\\ge0$ 为整数。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Triangular numbers modulo $n$",
+        "titleZh": "模 $n$ 的三角数",
+        "topics": [
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Chinese remainder theorem", "zh": "中国剩余定理"},
+          {"en": "Permutations of residues", "zh": "剩余类排列"}
+        ],
+        "steps": [
+          "Label the first chair $0$ modulo $n$. After moves of lengths $1,2,\\ldots,j$, delegate $j+1$ occupies $$T_j=1+2+\\cdots+j=\\frac{j(j+1)}2\\pmod n.$$ Thus the procedure works exactly when $T_0,T_1,\\ldots,T_{n-1}$ are all distinct modulo $n$.",
+          "Suppose first that $n=2^a$. If $0\\le r<s<n$ and $T_r\\equiv T_s\\pmod n$, then $$2n=2^{a+1}\\mid(s-r)(r+s+1).\\tag{1}$$ The two factors in (1) have opposite parity, since their sum is $2s+1$. Hence the even factor must itself be divisible by $2^{a+1}$.",
+          "But $0<s-r<n=2^a$, while $0<r+s+1<2n=2^{a+1}$. Neither factor can be divisible by $2^{a+1}$, a contradiction. Therefore all the $T_j$ are distinct, so every power of two works (including $n=1$).",
+          "Conversely, if $n>1$ is odd, then $T_{n-1}=n(n-1)/2\\equiv0=T_0\\pmod n$, so the procedure fails. It remains to exclude even numbers that are not powers of two. Write such an $n$ as $n=2^a m$, where $a\\ge1$ and $m>1$ is odd.",
+          "By the Chinese remainder theorem, choose $u$ modulo $2n=2^{a+1}m$ so that $$u\\equiv0\\pmod{2^{a+1}},\\qquad u\\equiv-1\\pmod m.$$ Then $2n\\mid u(u+1)$. The complementary residue $u'=2n-1-u$ also satisfies $2n\\mid u'(u'+1)$, and exactly one of $u,u'$ lies between $1$ and $n-1$; call it $j$. Thus $T_j=j(j+1)/2\\equiv0=T_0\\pmod n$, so a chair is repeated. Hence only powers of two are possible."
+        ],
+        "stepsZh": [
+          "将第一名代表所坐的椅子编号为模 $n$ 的 $0$。依次移动 $1,2,\\ldots,j$ 个座位后，第 $j+1$ 名代表所在位置为 $$T_j=1+2+\\cdots+j=\\frac{j(j+1)}2\\pmod n.$$ 因而过程可行，当且仅当 $T_0,T_1,\\ldots,T_{n-1}$ 在模 $n$ 下两两不同。",
+          "先设 $n=2^a$。若 $0\\le r<s<n$ 且 $T_r\\equiv T_s\\pmod n$，则 $$2n=2^{a+1}\\mid(s-r)(r+s+1).\\tag{1}$$ 式 (1) 中两个因子的和为 $2s+1$，所以它们一奇一偶。因此偶因子必须被 $2^{a+1}$ 整除。",
+          "然而 $0<s-r<n=2^a$，且 $0<r+s+1<2n=2^{a+1}$，两因子都不可能被 $2^{a+1}$ 整除，矛盾。所以所有 $T_j$ 两两不同，每个 2 的幂都可行（包括 $n=1$）。",
+          "反过来，若 $n>1$ 为奇数，则 $T_{n-1}=n(n-1)/2\\equiv0=T_0\\pmod n$，故过程不可行。下面排除不是 2 的幂的偶数。写成 $n=2^a m$，其中 $a\\ge1$，$m>1$ 为奇数。",
+          "由中国剩余定理，可在模 $2n=2^{a+1}m$ 下取 $u$ 满足 $$u\\equiv0\\pmod{2^{a+1}},\\qquad u\\equiv-1\\pmod m.$$ 因而 $2n\\mid u(u+1)$。互补剩余 $u'=2n-1-u$ 也满足 $2n\\mid u'(u'+1)$，并且 $u,u'$ 中恰有一个落在 $1$ 到 $n-1$ 之间，记为 $j$。于是 $T_j=j(j+1)/2\\equiv0=T_0\\pmod n$，出现重复座位。因此只有 2 的幂可行。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2002-q3": {
+    "summary": "The sequence $(y_n)$ is defined by $$y_0=1,\\qquad y_{n+1}=\\frac{3y_n+\\sqrt{5y_n^2-4}}2\\quad(n\\ge0).$$ Prove that every term of the sequence is an integer.",
+    "summaryZh": "数列 $(y_n)$ 定义为 $$y_0=1,\\qquad y_{n+1}=\\frac{3y_n+\\sqrt{5y_n^2-4}}2\\quad(n\\ge0).$$ 证明该数列的每一项都是整数。",
+    "answer": "All terms are integers; in fact $y_0,y_1,y_2,\\ldots=1,2,5,13,\\ldots$ and $y_{n+1}=3y_n-y_{n-1}$ for $n\\ge1$ (equivalently, $y_n=F_{2n+1}$).",
+    "answerZh": "所有项均为整数；事实上 $y_0,y_1,y_2,\\ldots=1,2,5,13,\\ldots$，且当 $n\\ge1$ 时 $y_{n+1}=3y_n-y_{n-1}$（等价地，$y_n=F_{2n+1}$）。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Build the hidden integer recurrence",
+        "titleZh": "构造隐藏的整系数递推",
+        "topics": [
+          {"en": "Recurrence relations", "zh": "递推关系"},
+          {"en": "Invariants", "zh": "不变量"},
+          {"en": "Mathematical induction", "zh": "数学归纳法"}
+        ],
+        "steps": [
+          "Define an auxiliary integer sequence by $$a_0=1,\\qquad a_1=2,\\qquad a_{n+1}=3a_n-a_{n-1}\\quad(n\\ge1).\\tag{1}$$ It consists of positive increasing integers: if $a_n>a_{n-1}>0$, then $a_{n+1}=3a_n-a_{n-1}>2a_n>a_n$.",
+          "The quantity $$a_n^2+a_{n-1}^2-3a_na_{n-1}$$ is invariant under (1). Indeed, replacing $(a_{n-1},a_n)$ by $(a_n,3a_n-a_{n-1})$ leaves it unchanged. At $n=1$ its value is $2^2+1^2-3\\cdot2\\cdot1=-1$, so $$a_n^2+a_{n-1}^2-3a_na_{n-1}=-1.\\tag{2}$$",
+          "From (2), $$5a_n^2-4=(3a_n-2a_{n-1})^2.\\tag{3}$$ Since $a_n>a_{n-1}>0$, the number $3a_n-2a_{n-1}$ is positive. Thus the principal square root in (3) is exactly $3a_n-2a_{n-1}$.",
+          "Now $y_0=a_0=1$ and the given formula gives $y_1=(3+1)/2=2=a_1$. If $y_{n-1}=a_{n-1}$ and $y_n=a_n$, then by (3) $$y_{n+1}=\\frac{3a_n+(3a_n-2a_{n-1})}{2}=3a_n-a_{n-1}=a_{n+1}.$$ Induction gives $y_n=a_n\\in\\mathbb Z$ for every $n$."
+        ],
+        "stepsZh": [
+          "定义辅助整数数列 $$a_0=1,\\qquad a_1=2,\\qquad a_{n+1}=3a_n-a_{n-1}\\quad(n\\ge1).\\tag{1}$$ 该数列由正的递增整数组成：若 $a_n>a_{n-1}>0$，则 $a_{n+1}=3a_n-a_{n-1}>2a_n>a_n$。",
+          "在递推 (1) 下，$$a_n^2+a_{n-1}^2-3a_na_{n-1}$$ 是不变量。事实上，将 $(a_{n-1},a_n)$ 换成 $(a_n,3a_n-a_{n-1})$ 后其值不变。在 $n=1$ 时，其值为 $2^2+1^2-3\\cdot2\\cdot1=-1$，所以 $$a_n^2+a_{n-1}^2-3a_na_{n-1}=-1.\\tag{2}$$",
+          "由 (2) 可得 $$5a_n^2-4=(3a_n-2a_{n-1})^2.\\tag{3}$$ 又因 $a_n>a_{n-1}>0$，数 $3a_n-2a_{n-1}$ 为正。因此 (3) 中的算术平方根恰为 $3a_n-2a_{n-1}$。",
+          "现在 $y_0=a_0=1$，且原递推给出 $y_1=(3+1)/2=2=a_1$。若 $y_{n-1}=a_{n-1}$、$y_n=a_n$，则由 (3)，$$y_{n+1}=\\frac{3a_n+(3a_n-2a_{n-1})}{2}=3a_n-a_{n-1}=a_{n+1}.$$ 由归纳法，任意 $n$ 都有 $y_n=a_n\\in\\mathbb Z$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2002-q4": {
+    "summary": "Unit spheres $B_1,\\ldots,B_N$ are arranged in space so that each sphere touches exactly two others externally. The resulting $N$ contact points are $C_1,\\ldots,C_N$. A point $P$ lies outside all the spheres, and $t_i$ is the length of a tangent from $P$ to $B_i$. Prove that $$\\prod_{i=1}^N t_i\\le\\prod_{i=1}^N PC_i.$$",
+    "summaryZh": "空间中有 $N$ 个单位球 $B_1,\\ldots,B_N$，每个球恰与另外两个球外切；所得 $N$ 个切点记为 $C_1,\\ldots,C_N$。点 $P$ 位于所有球之外，从 $P$ 到球 $B_i$ 的切线段长为 $t_i$。证明 $$\\prod_{i=1}^N t_i\\le\\prod_{i=1}^N PC_i.$$",
+    "answer": "The inequality always holds. For each contact of spheres $B_i,B_j$ at $C$, one has $PC^2\\ge t_it_j$; multiplying these $N$ local inequalities proves the result.",
+    "answerZh": "不等式恒成立。对在 $C$ 点相切的任意两球 $B_i,B_j$，均有 $PC^2\\ge t_it_j$；将全部 $N$ 个局部不等式相乘即得结论。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "A local inequality at every contact point",
+        "titleZh": "在每个切点建立局部不等式",
+        "topics": [
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Vector geometry", "zh": "向量几何"},
+          {"en": "Arithmetic-geometric mean inequality", "zh": "算术—几何平均不等式"}
+        ],
+        "steps": [
+          "Consider two touching unit spheres $B_i,B_j$, with centres $O_i,O_j$ and contact point $C$. Since the radii are equal and $O_iO_j=2$, the point $C$ is the midpoint of $O_iO_j$.",
+          "Put $r_i=PO_i$ and $r_j=PO_j$. The power of $P$ with respect to each unit sphere gives $$t_i^2=r_i^2-1,\\qquad t_j^2=r_j^2-1.\\tag{1}$$ By the midpoint (or parallelogram) identity and $O_iO_j=2$, $$PC^2=\\frac{r_i^2+r_j^2}{2}-\\frac{O_iO_j^2}{4}=\\frac{(r_i^2-1)+(r_j^2-1)}2.\\tag{2}$$",
+          "Applying the arithmetic-geometric mean inequality to the two non-negative numbers in (2), and then using (1), gives $$PC^2\\ge\\sqrt{(r_i^2-1)(r_j^2-1)}=t_it_j.\\tag{3}$$",
+          "Apply (3) at every contact point. Each sphere touches exactly two others, so its tangent length occurs exactly twice on the right when all $N$ inequalities are multiplied. Therefore $$\\prod_{k=1}^N PC_k^2\\ge\\prod_{i=1}^N t_i^2.$$ All lengths are non-negative; taking square roots yields $\\prod_i t_i\\le\\prod_k PC_k$, as required."
+        ],
+        "stepsZh": [
+          "考虑在点 $C$ 外切的两个单位球 $B_i,B_j$，球心分别为 $O_i,O_j$。由于两球半径相同且 $O_iO_j=2$，切点 $C$ 正是线段 $O_iO_j$ 的中点。",
+          "记 $r_i=PO_i$、$r_j=PO_j$。由点 $P$ 关于两个单位球的点幂，$$t_i^2=r_i^2-1,\\qquad t_j^2=r_j^2-1.\\tag{1}$$ 再由中点公式（或平行四边形恒等式）以及 $O_iO_j=2$，$$PC^2=\\frac{r_i^2+r_j^2}{2}-\\frac{O_iO_j^2}{4}=\\frac{(r_i^2-1)+(r_j^2-1)}2.\\tag{2}$$",
+          "对式 (2) 中两个非负数使用算术—几何平均不等式，再结合 (1)，得到 $$PC^2\\ge\\sqrt{(r_i^2-1)(r_j^2-1)}=t_it_j.\\tag{3}$$",
+          "在每个切点处应用 (3)。因为每个球恰与两个球相切，将全部 $N$ 个不等式相乘后，每个 $t_i$ 在右边恰出现两次。因此 $$\\prod_{k=1}^N PC_k^2\\ge\\prod_{i=1}^N t_i^2.$$ 所有长度均非负，开平方即得 $\\prod_i t_i\\le\\prod_k PC_k$。"
+        ]
+      }
+    ]
+  }
+}
