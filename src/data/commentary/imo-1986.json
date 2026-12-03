@@ -1,0 +1,176 @@
+{
+  "imo-1986-q1": {
+    "summary": "Let $d$ be a positive integer different from $2,5,13$. Prove that there are distinct $a,b\\in\\{2,5,13,d\\}$ for which $ab-1$ is not a perfect square.",
+    "summaryZh": "设 $d$ 是不同于 $2,5,13$ 的正整数。证明：在 $\\{2,5,13,d\\}$ 中存在两个不同的数 $a,b$，使 $ab-1$ 不是完全平方数。",
+    "answer": "Such a pair always exists; equivalently, $2d-1,5d-1,13d-1$ cannot all be perfect squares.",
+    "answerZh": "这样的数对总是存在；等价地，$2d-1,5d-1,13d-1$ 不可能同时为完全平方数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1986/1986_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Contradict the possible square residues modulo $4$",
+        "titleZh": "利用模 $4$ 的平方剩余导出矛盾",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+        "topics": [{"en":"Quadratic residues","zh":"二次剩余"},{"en":"Proof by contradiction","zh":"反证法"},{"en":"Parity","zh":"奇偶性"}],
+        "steps": [
+          "The three products among $2,5,13$ already give squares after subtracting $1$: $2\\cdot5-1=3^2$, $2\\cdot13-1=5^2$, and $5\\cdot13-1=8^2$. It is therefore enough to prove that $2d-1,5d-1,13d-1$ cannot all be squares.",
+          "Assume that $2d-1=x^2$, $5d-1=y^2$, and $13d-1=z^2$. If $d$ were even, then $x^2\\equiv3\\pmod4$, impossible. Hence $d$ is odd.",
+          "Now $y^2$ and $z^2$ are even, so write $y=2u$ and $z=2v$. Subtracting the last two equations gives $4(v^2-u^2)=8d$, or $$v^2-u^2=2d\\equiv2\\pmod4.$$",
+          "A square is congruent to $0$ or $1$ modulo $4$, so a difference of two squares can only be $0,1,$ or $3$ modulo $4$, never $2$. This contradiction proves that at least one required pair involving $d$ exists."
+        ],
+        "stepsZh": [
+          "$2,5,13$ 彼此相乘后减 $1$ 已经都是平方数：$2\\cdot5-1=3^2$、$2\\cdot13-1=5^2$、$5\\cdot13-1=8^2$。因此只需证明 $2d-1,5d-1,13d-1$ 不可能同时为平方数。",
+          "反设 $2d-1=x^2$、$5d-1=y^2$、$13d-1=z^2$。若 $d$ 为偶数，则 $x^2\\equiv3\\pmod4$，不可能，所以 $d$ 为奇数。",
+          "此时 $y^2,z^2$ 均为偶数，故可写成 $y=2u,z=2v$。后两式相减得到 $4(v^2-u^2)=8d$，即 $$v^2-u^2=2d\\equiv2\\pmod4$$。",
+          "平方数模 $4$ 只能为 $0$ 或 $1$，两个平方数之差模 $4$ 只能为 $0,1,3$，不可能为 $2$。矛盾说明至少有一个与 $d$ 配对的乘积满足要求。"
+        ]
+      },
+      {
+        "title": "A direct residue check modulo $16$",
+        "titleZh": "模 $16$ 的直接分类检验",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+        "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Case analysis","zh":"分类讨论"}],
+        "steps": [
+          "If $2d-1$ is a square, then the square residues $0,1,4,9\\pmod{16}$ force $d\\equiv1,5,9,$ or $13\\pmod{16}$.",
+          "For $d\\equiv1$ or $13\\pmod{16}$, the number $13d-1$ is respectively $12$ or $8\\pmod{16}$, not a square residue. For $d\\equiv5$ or $9\\pmod{16}$, the number $5d-1$ is respectively $8$ or $12\\pmod{16}$.",
+          "Thus, whether or not $2d-1$ is a square, at least one of $2d-1,5d-1,13d-1$ is not a square."
+        ],
+        "stepsZh": [
+          "若 $2d-1$ 是平方数，由模 $16$ 的平方剩余只有 $0,1,4,9$，可得 $d\\equiv1,5,9,13\\pmod{16}$。",
+          "当 $d\\equiv1$ 或 $13\\pmod{16}$ 时，$13d-1$ 分别同余于 $12$ 或 $8$，均非平方剩余；当 $d\\equiv5$ 或 $9\\pmod{16}$ 时，$5d-1$ 分别同余于 $8$ 或 $12$。",
+          "因此，无论 $2d-1$ 是否为平方数，$2d-1,5d-1,13d-1$ 中至少有一个不是平方数。"
+        ]
+      }
+    ]
+  },
+  "imo-1986-q2": {
+    "summary": "A triangle $A_1A_2A_3$ and a point $P_0$ are given. Put $A_s=A_{s-3}$ for $s\\ge4$. For $k\\ge0$, obtain $P_{k+1}$ by rotating $P_k$ clockwise through $120^\\circ$ about $A_{k+1}$. Prove that $P_{1986}=P_0$ implies that $A_1A_2A_3$ is equilateral.",
+    "summaryZh": "给定三角形 $A_1A_2A_3$ 与一点 $P_0$，并对 $s\\ge4$ 定义 $A_s=A_{s-3}$。对 $k\\ge0$，把 $P_k$ 绕 $A_{k+1}$ 顺时针旋转 $120^\\circ$ 得到 $P_{k+1}$。证明：若 $P_{1986}=P_0$，则 $A_1A_2A_3$ 为等边三角形。",
+    "answer": "The composition of each three rotations is a translation; the hypothesis makes its translation vector zero, which forces $A_1A_2A_3$ to be equilateral.",
+    "answerZh": "每连续三次旋转的复合是一个平移；题设迫使平移向量为零，进而得到 $A_1A_2A_3$ 为等边三角形。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1986/1986_eng.pdf#page=1",
+    "methods": [{
+      "title": "Compose the rotations in the complex plane",
+      "titleZh": "在复平面中复合三次旋转",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Rotations","zh":"旋转变换"},{"en":"Translations","zh":"平移变换"}],
+      "steps": [
+        "Identify the plane with $\\mathbb C$ and let $a_j,p_k$ be the coordinates of $A_j,P_k$. Put $\\omega=e^{-2\\pi i/3}$, so $\\omega^3=1$, $1+\\omega+\\omega^2=0$, and a clockwise $120^\\circ$ rotation about $a$ sends $z$ to $\\omega z+(1-\\omega)a$.",
+        "Composing the rotations about $a_1,a_2,a_3$ gives $$z\\longmapsto z+t,\\qquad t=(1-\\omega)(\\omega^2a_1+\\omega a_2+a_3).$$ Thus every block of three steps is the same translation.",
+        "Since $1986=3\\cdot662$, we have $p_{1986}=p_0+662t$. The equality $p_{1986}=p_0$ forces $t=0$, hence $$\\omega^2a_1+\\omega a_2+a_3=0.$$",
+        "Using $1+\\omega+\\omega^2=0$, rearrange this as $$a_3-a_1=-\\omega(a_2-a_1),\\qquad a_3-a_2=\\omega^2(a_2-a_1).$$ Taking absolute values and using $|\\omega|=1$ shows that all three side lengths are equal."
+      ],
+      "stepsZh": [
+        "把平面视为复平面，以 $a_j,p_k$ 表示 $A_j,P_k$ 的复坐标。令 $\\omega=e^{-2\\pi i/3}$，则 $\\omega^3=1$、$1+\\omega+\\omega^2=0$；绕 $a$ 顺时针旋转 $120^\\circ$ 的映射为 $z\\mapsto\\omega z+(1-\\omega)a$。",
+        "依次复合绕 $a_1,a_2,a_3$ 的旋转，得到 $$z\\longmapsto z+t,\\qquad t=(1-\\omega)(\\omega^2a_1+\\omega a_2+a_3)$$。所以每三步构成同一个平移。",
+        "由于 $1986=3\\cdot662$，有 $p_{1986}=p_0+662t$。条件 $p_{1986}=p_0$ 迫使 $t=0$，故 $$\\omega^2a_1+\\omega a_2+a_3=0$$。",
+        "结合 $1+\\omega+\\omega^2=0$，可改写为 $$a_3-a_1=-\\omega(a_2-a_1),\\qquad a_3-a_2=\\omega^2(a_2-a_1)$$。取模并利用 $|\\omega|=1$，得到三条边等长。"
+      ]
+    }]
+  },
+  "imo-1986-q3": {
+    "summary": "Integers are assigned to the vertices of a regular pentagon, with positive total sum. If three consecutive entries are $x,y,z$ with $y<0$, one may replace them by $x+y,-y,z+y$. The operation is repeated while a negative entry remains. Must the procedure end after finitely many steps?",
+    "summaryZh": "在正五边形五个顶点上各标一个整数，且五数之和为正。若连续三个顶点上的数依次为 $x,y,z$ 且 $y<0$，可将它们替换为 $x+y,-y,z+y$。只要仍有负数便继续操作。问该过程是否必在有限步后终止？",
+    "answer": "Yes. It terminates after finitely many steps, regardless of which negative entry is selected at each step.",
+    "answerZh": "是。无论每一步选择哪个负数，该过程都必在有限步后终止。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1986/1986_eng.pdf#page=1",
+    "methods": [{
+      "title": "Construct a strictly decreasing integer potential",
+      "titleZh": "构造严格递减的整数势函数",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Monovariants","zh":"单调不变量"},{"en":"Termination","zh":"过程终止性"},{"en":"Cyclic symmetry","zh":"循环对称"}],
+      "steps": [
+        "Write the entries cyclically as $a,b,c,d,e$ and set $S=a+b+c+d+e>0$. Every move preserves $S$ and keeps all entries integral.",
+        "Consider the nonnegative integer $$\\Phi=(a-c)^2+(b-d)^2+(c-e)^2+(d-a)^2+(e-b)^2.$$",
+        "By cyclic symmetry suppose the chosen negative entry is $b$. The move sends $(a,b,c,d,e)$ to $(a+b,-b,c+b,d,e)$. Direct expansion gives $$\\Phi'-\\Phi=2b(a+b+c+d+e)=2bS.$$",
+        "Because $b\\le-1$ and $S$ is a positive integer, every move decreases $\\Phi$ by at least $2S>0$. A nonnegative integer cannot decrease this way indefinitely; in fact there are at most $\\lfloor\\Phi_0/(2S)\\rfloor$ moves. Therefore the process terminates, and at termination no negative entry remains."
+      ],
+      "stepsZh": [
+        "按循环顺序把五个数记为 $a,b,c,d,e$，并令 $S=a+b+c+d+e>0$。每次操作都保持 $S$ 不变，且所有数始终为整数。",
+        "考虑非负整数 $$\\Phi=(a-c)^2+(b-d)^2+(c-e)^2+(d-a)^2+(e-b)^2$$。",
+        "由循环对称性，不妨设被选中的负数为 $b$。操作把 $(a,b,c,d,e)$ 变为 $(a+b,-b,c+b,d,e)$。直接展开可得 $$\\Phi'-\\Phi=2b(a+b+c+d+e)=2bS$$。",
+        "因为 $b\\le-1$ 且 $S$ 为正整数，每次操作都使 $\\Phi$ 至少减少 $2S>0$。非负整数不可能无限如此下降；操作次数至多为 $\\lfloor\\Phi_0/(2S)\\rfloor$。故过程必终止，且终止时不再有负数。"
+      ]
+    }]
+  },
+  "imo-1986-q4": {
+    "summary": "Let $A,B$ be adjacent vertices of a regular $n$-gon $(n\\ge5)$ with center $O$. A triangle $XYZ$, congruent to and initially coinciding with $OAB$, moves continuously so that $Y$ and $Z$ each trace the entire polygon boundary while $X$ remains inside. Find the locus of $X$.",
+    "summaryZh": "设 $A,B$ 是以 $O$ 为中心的正 $n$ 边形 $(n\\ge5)$ 的相邻顶点。三角形 $XYZ$ 与 $OAB$ 全等且初始重合；它连续运动，使 $Y,Z$ 各自遍历多边形的整个边界，而 $X$ 始终在多边形内部。求 $X$ 的轨迹。",
+    "answer": "Let $R=OA$ and $\\theta=\\pi/n$. For every vertex $V$, extend the ray $VO$ beyond $O$ to $P_V$ with $OP_V=R(\\sec\\theta-1)$. The locus is the $n$-armed star $\\bigcup_V OP_V$.",
+    "answerZh": "令 $R=OA$、$\\theta=\\pi/n$。对每个顶点 $V$，把射线 $VO$ 越过 $O$ 延长到 $P_V$，使 $OP_V=R(\\sec\\theta-1)$。轨迹为 $n$ 条线段的星形并集 $\\bigcup_V OP_V$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1986/1986_eng.pdf#page=2",
+    "methods": [{
+      "title": "Use coordinates at each polygon vertex",
+      "titleZh": "在每个多边形顶点建立坐标系",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Geometric loci","zh":"几何轨迹"},{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Regular polygons","zh":"正多边形"}],
+      "steps": [
+        "Put $R=OA$, $\\theta=\\pi/n$, and $s=AB=2R\\sin\\theta$. Since $XYZ\\cong OAB$, we have $XY=XZ=R$, $YZ=s$, and the altitude from $X$ to $YZ$ is $R\\cos\\theta$.",
+        "Use this boundary-distance lemma: two boundary points whose distance equals one side length $s$ lie on the same side or on two adjacent sides, with vertex cases assigned to adjacent sides. Indeed, if their sides have cyclic separation $k\\ge2$, their perpendicular separation is at least $2R\\sin((k-1)\\theta)\\ge s$; equality can only reduce to a shared adjacent-vertex configuration.",
+        "Let $V$ be the common vertex of the two relevant sides. Take $V=(0,0)$ and $O=(R,0)$, with the $x$-axis along $VO$. Write $$Y=(u\\sin\\theta,u\\cos\\theta),\\quad Z=(v\\sin\\theta,-v\\cos\\theta),\\quad0\\le u,v\\le s.$$ If $m=u+v$ and $d=u-v$, the condition $YZ=s$ becomes $$s^2=m^2\\cos^2\\theta+d^2\\sin^2\\theta.\\tag{1}$$",
+        "From the midpoint of $YZ$, move perpendicularly through the fixed altitude to get the two possible third vertices. Their coordinates simplify to $$X_+=\\left(\\frac{m}{2\\sin\\theta},0\\right),\\qquad X_-=\\left(-\\frac{m\\cos2\\theta}{2\\sin\\theta},d\\cos\\theta\\right).$$ Since $n\\ge5$ gives $\\cos2\\theta>0$ and the polygon lies in $x\\ge0$, only $X_+$ is inside.",
+        "Because $|d|\\le m$, equation (1) yields $s\\le m\\le s/\\cos\\theta$. Hence $$R\\le VX=\\frac{m}{2\\sin\\theta}\\le R\\sec\\theta.$$ Thus $X$ lies on the segment from $O$ along the ray opposite $V$, of length $R(\\sec\\theta-1)$.",
+        "Conversely, let $u$ decrease continuously from $s$ to $0$ and choose the unique nonnegative solution $$v=-u\\cos2\\theta+\\sqrt{s^2-u^2\\sin^22\\theta}$$ of $u^2+v^2+2uv\\cos2\\theta=s^2$. Then $v$ increases continuously from $0$ to $s$, and the parameters pass through $(u,v)=(s/(2\\cos\\theta),s/(2\\cos\\theta))$. Thus $m$ runs from $s$ to $s/\\cos\\theta$ and back, so $X$ traverses the entire segment. Repeating at every vertex gives exactly the stated $n$-armed star."
+      ],
+      "stepsZh": [
+        "令 $R=OA$、$\\theta=\\pi/n$、$s=AB=2R\\sin\\theta$。由 $XYZ\\cong OAB$，有 $XY=XZ=R$、$YZ=s$，且从 $X$ 到 $YZ$ 的高为 $R\\cos\\theta$。",
+        "先用一个边界距离引理：边界上距离等于边长 $s$ 的两点必位于同一条边或两条相邻边上，顶点情形也可归入相邻边。事实上，若两条边的循环间隔为 $k\\ge2$，两点的垂直距离至少为 $2R\\sin((k-1)\\theta)\\ge s$；等号只能退化为公共相邻顶点的情形。",
+        "设包含这两点的相邻边公共顶点为 $V$。取 $V=(0,0)$、$O=(R,0)$，并令 $x$ 轴沿 $VO$。可写成 $$Y=(u\\sin\\theta,u\\cos\\theta),\\quad Z=(v\\sin\\theta,-v\\cos\\theta),\\quad0\\le u,v\\le s.$$ 令 $m=u+v,d=u-v$，则 $YZ=s$ 等价于 $$s^2=m^2\\cos^2\\theta+d^2\\sin^2\\theta.\\tag{1}$$",
+        "从 $YZ$ 中点沿垂线移动固定高度，可得到两个可能第三顶点；化简后为 $$X_+=\\left(\\frac{m}{2\\sin\\theta},0\\right),\\qquad X_-=\\left(-\\frac{m\\cos2\\theta}{2\\sin\\theta},d\\cos\\theta\\right).$$ 因 $n\\ge5$ 时 $\\cos2\\theta>0$，且多边形位于 $x\\ge0$ 半平面内，只有 $X_+$ 位于内部。",
+        "由 $|d|\\le m$，式 (1) 给出 $s\\le m\\le s/\\cos\\theta$。因此 $$R\\le VX=\\frac{m}{2\\sin\\theta}\\le R\\sec\\theta$$，即 $X$ 位于从 $O$ 沿背离 $V$ 的方向伸出的线段上，线段长为 $R(\\sec\\theta-1)$。",
+        "反过来，让 $u$ 从 $s$ 连续减至 $0$，并取方程 $u^2+v^2+2uv\\cos2\\theta=s^2$ 的唯一非负解 $$v=-u\\cos2\\theta+\\sqrt{s^2-u^2\\sin^22\\theta}$$。此时 $v$ 从 $0$ 连续增至 $s$，参数途中经过 $(u,v)=(s/(2\\cos\\theta),s/(2\\cos\\theta))$。因此 $m$ 从 $s$ 连续增至 $s/\\cos\\theta$ 再返回，$X$ 恰好遍历整条所述线段。对所有顶点重复，即得到完整的 $n$ 臂星形轨迹。"
+      ]
+    }]
+  },
+  "imo-1986-q5": {
+    "summary": "Find all functions $f:[0,\\infty)\\to[0,\\infty)$ such that $$f(xf(y))f(y)=f(x+y)\\quad(x,y\\ge0),$$ with $f(2)=0$ and $f(x)\\ne0$ for $0\\le x<2$.",
+    "summaryZh": "求所有函数 $f:[0,\\infty)\\to[0,\\infty)$，满足 $$f(xf(y))f(y)=f(x+y)\\quad(x,y\\ge0),$$ 且 $f(2)=0$、当 $0\\le x<2$ 时 $f(x)\\ne0$。",
+    "answer": "$\\displaystyle f(x)=\\begin{cases}\\frac2{2-x},&0\\le x<2,\\\\0,&x\\ge2.\\end{cases}$",
+    "answerZh": "$\\displaystyle f(x)=\\begin{cases}\\frac2{2-x},&0\\le x<2,\\\\0,&x\\ge2.\\end{cases}$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1986/1986_eng.pdf#page=2",
+    "methods": [{
+      "title": "Determine the zero set, then squeeze every positive value",
+      "titleZh": "先确定零点集，再夹逼每个正值",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Strategic substitutions","zh":"特殊值代换"},{"en":"Piecewise functions","zh":"分段函数"}],
+      "steps": [
+        "Set $y=2$. Since $f(2)=0$, $$f(x+2)=f(xf(2))f(2)=0\\qquad(x\\ge0).$$ Together with the nonvanishing condition below $2$, this proves $$f(t)=0\\iff t\\ge2.$$",
+        "Fix $0\\le y<2$ and put $a=f(y)>0$. Taking $x=2-y$ gives $f((2-y)a)a=f(2)=0$. Hence $(2-y)a\\ge2$, so $$a\\ge\\frac2{2-y}.$$",
+        "Taking instead $x=2/a$ gives $f(y+2/a)=f(2)a=0$. Thus $y+2/a\\ge2$, so $$a\\le\\frac2{2-y}.$$ Consequently $f(y)=2/(2-y)$ throughout $[0,2)$, while the first step determines $f$ on $[2,\\infty)$.",
+        "Verify the result. If $y\\ge2$, both sides are zero. If $y<2$ and $x+y\\ge2$, then $xf(y)=2x/(2-y)\\ge2$, so both sides are again zero. If $x+y<2$, direct substitution gives $$f(xf(y))f(y)=\\frac{2}{2-2x/(2-y)}\\frac2{2-y}=\\frac2{2-x-y}=f(x+y).$$"
+      ],
+      "stepsZh": [
+        "令 $y=2$。由于 $f(2)=0$，有 $$f(x+2)=f(xf(2))f(2)=0\\qquad(x\\ge0)$$。结合 $2$ 以下没有零点，得到 $$f(t)=0\\iff t\\ge2$$。",
+        "固定 $0\\le y<2$，并令 $a=f(y)>0$。取 $x=2-y$，得 $f((2-y)a)a=f(2)=0$，所以 $(2-y)a\\ge2$，从而 $$a\\ge\\frac2{2-y}$$。",
+        "再取 $x=2/a$，得 $f(y+2/a)=f(2)a=0$，故 $y+2/a\\ge2$，即 $$a\\le\\frac2{2-y}$$。因此在 $[0,2)$ 上 $f(y)=2/(2-y)$；第一步已经确定了 $[2,\\infty)$ 上的函数值。",
+        "最后验证。若 $y\\ge2$，两边均为零；若 $y<2$ 且 $x+y\\ge2$，则 $xf(y)=2x/(2-y)\\ge2$，两边仍均为零。若 $x+y<2$，直接代入得到 $$f(xf(y))f(y)=\\frac{2}{2-2x/(2-y)}\\frac2{2-y}=\\frac2{2-x-y}=f(x+y)$$。"
+      ]
+    }]
+  },
+  "imo-1986-q6": {
+    "summary": "A finite set of points in the plane has integer coordinates. Can its points always be colored red or white so that on every horizontal or vertical line the absolute difference between the numbers of red and white points is at most $1$?",
+    "summaryZh": "平面上给定一个坐标均为整数的有限点集。是否总能把这些点染成红、白两色，使每条水平线或竖直线上两种颜色点数之差的绝对值不超过 $1$？",
+    "answer": "Yes, such a coloring always exists.",
+    "answerZh": "是，这样的染色总是存在。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1986/1986_eng.pdf#page=2",
+    "methods": [{
+      "title": "Pair points on each line and two-color the resulting graph",
+      "titleZh": "逐线配对并对所得图作二染色",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive",
+      "topics": [{"en":"Graph coloring","zh":"图染色"},{"en":"Matchings","zh":"匹配"},{"en":"Paths and even cycles","zh":"路径与偶环"}],
+      "steps": [
+        "On every horizontal line containing points, order them from left to right and pair the first with the second, the third with the fourth, and so on. Do the same independently on every vertical line, ordering from bottom to top. Each line leaves at most one point unpaired.",
+        "Make a graph whose vertices are the given points and whose edges are all chosen pairs. A vertex lies in at most one horizontal pair and at most one vertical pair, so every vertex has degree at most $2$.",
+        "Every connected component is therefore an isolated vertex, a path, or a cycle. On a cycle, horizontal and vertical edges must alternate, so every cycle has even length.",
+        "Color isolated vertices arbitrarily and alternate red and white along every path and every cycle. The evenness of the cycles makes this well-defined, and the endpoints of every pairing edge receive opposite colors.",
+        "On any horizontal line, each chosen pair contributes one point of each color, and at most one point is left over. Hence the color counts differ by at most $1$. The identical argument applies to every vertical line, proving the claim."
+      ],
+      "stepsZh": [
+        "在每条含有给定点的水平线上，从左到右排列这些点，并依次把第一个与第二个、第三个与第四个配对。再独立地对每条竖直线从下到上作同样配对。每条线至多剩一个点未配对。",
+        "以给定点为顶点、所有上述配对为边构造一个图。每个顶点至多属于一个水平配对和一个竖直配对，所以每个顶点的度数至多为 $2$。",
+        "因此每个连通分量只能是孤立点、路径或环。在一个环上，水平边与竖直边必须交替出现，故每个环的长度均为偶数。",
+        "任意染孤立点，并沿每条路径和每个环交替使用红、白两色。偶环保证染色相容，而且每条配对边的两个端点颜色相反。",
+        "对任意水平线，每个配对贡献一个红点和一个白点，且至多剩一个未配对点，所以两色点数之差至多为 $1$。对竖直线同理，结论得证。"
+      ]
+    }]
+  }
+}
