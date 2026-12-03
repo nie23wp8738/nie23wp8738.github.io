@@ -1,0 +1,157 @@
+{
+  "bmo1-2002-q1": {
+    "summary": "Find all pairs of positive integers $(m,n)$, with $n$ odd, satisfying $$\\frac1m+\\frac4n=\\frac1{12}.$$",
+    "summaryZh": "求所有满足下式的正整数对 $(m,n)$，其中 $n$ 为奇数：$$\\frac1m+\\frac4n=\\frac1{12}.$$",
+    "answer": "$(m,n)=(588,49),(204,51),(76,57)$.",
+    "answerZh": "$(m,n)=(588,49),(204,51),(76,57)$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Complete a rectangular factorisation",
+        "titleZh": "配方得到整数因式分解",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2001/02 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Diophantine equations", "zh": "丢番图方程"},
+          {"en": "Factorisation", "zh": "因式分解"},
+          {"en": "Parity", "zh": "奇偶性"}
+        ],
+        "steps": [
+          "Multiplying the equation by $12mn$ gives $$12n+48m=mn.$$ Moving all terms to one side and adding $576$ produces the useful factorisation $$(m-12)(n-48)=576.\\tag{1}$$",
+          "Both factors in (1) are positive. Indeed, each positive term in the original sum is smaller than $1/12$, so $1/m<1/12$ and $4/n<1/12$; hence $m>12$ and $n>48$.",
+          "Because $n$ is odd, $n-48$ is a positive odd divisor of $576=2^6\\cdot3^2$. Its only possibilities are therefore $1,3,9$. Equation (1) then gives respectively $m-12=576,192,64$.",
+          "Thus the only candidates are $(588,49),(204,51),(76,57)$. Each pair satisfies the original equation on direct substitution, so all three and only these three are solutions."
+        ],
+        "stepsZh": [
+          "将原方程乘以 $12mn$，得到 $$12n+48m=mn.$$ 移项并在两边补上 $576$，可化为 $$(m-12)(n-48)=576.\\tag{1}$$",
+          "式 (1) 的两个因子都为正。事实上，原式左边的两个正项都小于 $1/12$，故 $1/m<1/12$ 且 $4/n<1/12$，从而 $m>12,n>48$。",
+          "由于 $n$ 为奇数，$n-48$ 是 $576=2^6\\cdot3^2$ 的正奇因数，因此只能是 $1,3,9$。由式 (1)，对应的 $m-12$ 依次为 $576,192,64$。",
+          "所以候选解只有 $(588,49),(204,51),(76,57)$。逐一代回原方程均成立，故这三个整数对恰为全部解。"
+        ]
+      }
+    ]
+  },
+  "bmo1-2002-q2": {
+    "summary": "A cyclic quadrilateral $ABCD$ has diagonals $AC$ and $BD$ meeting at $Q$. The line $DA$ is extended through $A$, and the line $CB$ through $B$; the two extensions meet at $P$. Given $$CD=CP=DQ,$$ prove that $\\angle CAD=60^\\circ$.",
+    "summaryZh": "圆内接四边形 $ABCD$ 的对角线 $AC,BD$ 交于 $Q$。直线 $DA$ 越过 $A$ 延长，直线 $CB$ 越过 $B$ 延长，两条延长线交于 $P$。已知 $$CD=CP=DQ,$$ 证明 $\\angle CAD=60^\\circ$。",
+    "answer": "$\\angle CAD=60^\\circ$.",
+    "answerZh": "$\\angle CAD=60^\\circ$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Angle chase through two isosceles triangles",
+        "titleZh": "利用两个等腰三角形追角",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2001/02 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Isosceles triangles", "zh": "等腰三角形"},
+          {"en": "Angle chasing", "zh": "追角法"}
+        ],
+        "steps": [
+          "Set $\\theta=\\angle CPD$. Since $CP=CD$, triangle $PCD$ is isosceles, so $\\angle PDC=\\theta$ and $$\\angle DCP=180^\\circ-2\\theta.\\tag{1}$$ Set $\\phi=\\angle CQD$. Since $CD=DQ$, triangle $CDQ$ is isosceles, so $\\angle DCQ=\\phi$ and $$\\angle QDC=180^\\circ-2\\phi.\\tag{2}$$",
+          "The points $P,A,D$ are collinear and $Q$ lies on $AC$. Thus, in triangle $ACD$, $\\angle ADC=\\theta$ and $\\angle ACD=\\phi$. Its exterior angle at $A$ is therefore $$\\angle PAC=\\theta+\\phi.\\tag{3}$$ Hence $\\angle CAD=180^\\circ-\\theta-\\phi$.",
+          "Because $A,B,C,D$ are concyclic, angles subtending chord $CD$ are equal: $$\\angle CBD=\\angle CAD=180^\\circ-\\theta-\\phi.\\tag{4}$$ Also, the stated collinearities give $\\angle BCD=\\angle PCD=180^\\circ-2\\theta$ and $\\angle BDC=\\angle QDC=180^\\circ-2\\phi$.",
+          "Sum the three angles of triangle $BCD$: $$(180^\\circ-2\\theta)+(180^\\circ-2\\phi)+(180^\\circ-\\theta-\\phi)=180^\\circ.$$ Therefore $\\theta+\\phi=120^\\circ$. Substitution in (3) yields $\\angle CAD=180^\\circ-120^\\circ=60^\\circ$, as required."
+        ],
+        "stepsZh": [
+          "令 $\\theta=\\angle CPD$。由 $CP=CD$，三角形 $PCD$ 为等腰三角形，故 $\\angle PDC=\\theta$，且 $$\\angle DCP=180^\\circ-2\\theta.\\tag{1}$$ 再令 $\\phi=\\angle CQD$。由 $CD=DQ$，三角形 $CDQ$ 为等腰三角形，故 $\\angle DCQ=\\phi$，且 $$\\angle QDC=180^\\circ-2\\phi.\\tag{2}$$",
+          "$P,A,D$ 共线，且 $Q$ 在 $AC$ 上。因此在三角形 $ACD$ 中，$\\angle ADC=\\theta$、$\\angle ACD=\\phi$。$A$ 点的外角满足 $$\\angle PAC=\\theta+\\phi.\\tag{3}$$ 从而 $\\angle CAD=180^\\circ-\\theta-\\phi$。",
+          "因为 $A,B,C,D$ 四点共圆，同弦 $CD$ 所对的圆周角相等，所以 $$\\angle CBD=\\angle CAD=180^\\circ-\\theta-\\phi.\\tag{4}$$ 再由共线关系，$\\angle BCD=\\angle PCD=180^\\circ-2\\theta$，$\\angle BDC=\\angle QDC=180^\\circ-2\\phi$。",
+          "对三角形 $BCD$ 使用内角和：$$(180^\\circ-2\\theta)+(180^\\circ-2\\phi)+(180^\\circ-\\theta-\\phi)=180^\\circ.$$ 故 $\\theta+\\phi=120^\\circ$。代入式 (3)，得到 $\\angle CAD=180^\\circ-120^\\circ=60^\\circ$。"
+        ]
+      }
+    ]
+  },
+  "bmo1-2002-q3": {
+    "summary": "Find all positive real numbers $x$ satisfying $$x+\\left\\lfloor\\frac{x}{6}\\right\\rfloor=\\left\\lfloor\\frac{x}{2}\\right\\rfloor+\\left\\lfloor\\frac{2x}{3}\\right\\rfloor,$$ where $\\lfloor t\\rfloor$ is the greatest integer not exceeding $t$.",
+    "summaryZh": "求满足下式的所有正实数 $x$：$$x+\\left\\lfloor\\frac{x}{6}\\right\\rfloor=\\left\\lfloor\\frac{x}{2}\\right\\rfloor+\\left\\lfloor\\frac{2x}{3}\\right\\rfloor,$$ 其中 $\\lfloor t\\rfloor$ 表示不超过 $t$ 的最大整数。",
+    "answer": "All positive integers except those congruent to $1$ modulo $6$.",
+    "answerZh": "除模 $6$ 余 $1$ 的整数外，所有正整数均为解。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Force integrality, then use period six",
+        "titleZh": "先证明为整数，再利用六周期",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2001/02 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Floor functions", "zh": "取整函数"},
+          {"en": "Congruences", "zh": "同余"},
+          {"en": "Periodicity", "zh": "周期性"}
+        ],
+        "steps": [
+          "The right-hand side is an integer, and $\\lfloor x/6\\rfloor$ is also an integer. Hence the equation itself forces $x$ to be an integer. It remains only to test positive integers.",
+          "Let $$F(x)=x+\\left\\lfloor\\frac{x}{6}\\right\\rfloor-\\left\\lfloor\\frac{x}{2}\\right\\rfloor-\\left\\lfloor\\frac{2x}{3}\\right\\rfloor.$$ For an integer $x$, replacing $x$ by $x+6$ adds $7$ to each side of the original equation, so $F(x+6)=F(x)$.",
+          "It is therefore enough to test the six residues. For $x=0,1,2,3,4,5$, the equation holds respectively as $$0=0,\\quad1\\ne0,\\quad2=2,\\quad3=3,\\quad4=4,\\quad5=5.$$ Thus precisely the residue $1$ fails.",
+          "Combining integrality, positivity, and the period-six check, the complete solution set is $$x\\in\\mathbb Z_{>0},\\qquad x\\not\\equiv1\\pmod6.$$"
+        ],
+        "stepsZh": [
+          "原方程右边是整数，$\\lfloor x/6\\rfloor$ 也是整数，因此等式本身迫使 $x$ 为整数。于是只需检查正整数。",
+          "定义 $$F(x)=x+\\left\\lfloor\\frac{x}{6}\\right\\rfloor-\\left\\lfloor\\frac{x}{2}\\right\\rfloor-\\left\\lfloor\\frac{2x}{3}\\right\\rfloor.$$ 对整数 $x$，把 $x$ 换成 $x+6$ 时原方程两边都增加 $7$，故 $F(x+6)=F(x)$。",
+          "因此只需检验六个剩余类。取 $x=0,1,2,3,4,5$ 时，等式依次成为 $$0=0,\\quad1\\ne0,\\quad2=2,\\quad3=3,\\quad4=4,\\quad5=5.$$ 只有余数 $1$ 不成立。",
+          "综合整数性、正数条件与六周期检验，全部解为 $$x\\in\\mathbb Z_{>0},\\qquad x\\not\\equiv1\\pmod6.$$"
+        ]
+      }
+    ]
+  },
+  "bmo1-2002-q4": {
+    "summary": "Twelve distinct people sit at fixed positions around a circular table. They are to form six disjoint pairs and each pair shakes hands across the table. How many pairings can be made so that no two pairs of arms cross? Each person may belong to only one handshake.",
+    "summaryZh": "十二名不同的人坐在圆桌周围的固定座位上。他们要组成六个互不相交的配对，每一对隔桌握手。若任意两对手臂都不能交叉，且每人只能参加一次握手，共有多少种配对方式？",
+    "answer": "$132$ pairings.",
+    "answerZh": "共有 $132$ 种配对方式。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Split at one handshake and use the Catalan recurrence",
+        "titleZh": "固定一次握手并使用卡特兰递推",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2001/02 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Catalan numbers", "zh": "卡特兰数"},
+          {"en": "Non-crossing matchings", "zh": "无交叉匹配"},
+          {"en": "Recurrence relations", "zh": "递推关系"}
+        ],
+        "steps": [
+          "Let $C_n$ be the number of non-crossing perfect matchings of $2n$ labelled points in circular order, and set $C_0=1$. Fix one point. Its partner must leave an even number of points on each side of their chord; otherwise one side could not be completely paired without crossing the chord.",
+          "If exactly $2k$ points lie on one side, the two sides may be matched independently in $C_k$ and $C_{n-1-k}$ ways. Summing over the possible partners gives $$C_n=\\sum_{k=0}^{n-1}C_kC_{n-1-k}.\\tag{1}$$",
+          "Starting with $C_0=1$, recurrence (1) gives $$C_1=1,\\quad C_2=2,\\quad C_3=5,\\quad C_4=14,\\quad C_5=42.$$",
+          "Finally, $$C_6=C_0C_5+C_1C_4+C_2C_3+C_3C_2+C_4C_1+C_5C_0=42+14+10+10+14+42=132.$$ Hence there are $132$ allowed handshake pairings."
+        ],
+        "stepsZh": [
+          "设 $C_n$ 为圆周上按顺序固定的 $2n$ 个标记点的无交叉完全匹配数，并约定 $C_0=1$。固定其中一点，它的配对点必须使连线两侧各有偶数个点，否则某一侧无法在不跨越该连线的情况下全部配对。",
+          "若一侧恰有 $2k$ 个点，则两侧可相互独立地分别用 $C_k$ 种与 $C_{n-1-k}$ 种方式配对。因此 $$C_n=\\sum_{k=0}^{n-1}C_kC_{n-1-k}.\\tag{1}$$",
+          "从 $C_0=1$ 出发，递推式 (1) 依次给出 $$C_1=1,\\quad C_2=2,\\quad C_3=5,\\quad C_4=14,\\quad C_5=42.$$",
+          "最后，$$C_6=C_0C_5+C_1C_4+C_2C_3+C_3C_2+C_4C_1+C_5C_0=42+14+10+10+14+42=132.$$ 所以共有 $132$ 种合格的握手配对。"
+        ]
+      }
+    ]
+  },
+  "bmo1-2002-q5": {
+    "summary": "Let $\\mathbb Z_+$ denote the non-negative integers. A function $f:\\mathbb Z_+\\to\\mathbb Z_+$ satisfies: (a) $f(n+1)>f(n)$ for every $n\\in\\mathbb Z_+$; and (b) $$f(n+f(m))=f(n)+m+1$$ for all $m,n\\in\\mathbb Z_+$. Find every possible value of $f(2001)$.",
+    "summaryZh": "记 $\\mathbb Z_+$ 为非负整数集。函数 $f:\\mathbb Z_+\\to\\mathbb Z_+$ 满足：(a) 对每个 $n\\in\\mathbb Z_+$，有 $f(n+1)>f(n)$；(b) 对所有 $m,n\\in\\mathbb Z_+$，$$f(n+f(m))=f(n)+m+1.$$ 求 $f(2001)$ 的所有可能值。",
+    "answer": "The only possible value is $f(2001)=2002$.",
+    "answerZh": "唯一可能值为 $f(2001)=2002$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2002.pdf#page=1",
+    "methods": [
+      {
+        "title": "Determine $f(0)$ from the unit increment",
+        "titleZh": "利用单位增量确定 $f(0)$",
+        "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2001/02 problem; original bilingual exposition by DR.WANG.",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Monotonicity", "zh": "单调性"},
+          {"en": "Mathematical induction", "zh": "数学归纳法"}
+        ],
+        "steps": [
+          "Condition (a) says that $f$ is strictly increasing and integer-valued. Put $m=0$ in (b), and write $c=f(0)$. Then for every $n\\ge0$, $$f(n+c)=f(n)+1.\\tag{1}$$",
+          "We cannot have $c=0$, because (1) would read $f(n)=f(n)+1$. Nor can $c\\ge2$: then $n<n+1<n+c$, so strict increase would give $$f(n)<f(n+1)<f(n+c)=f(n)+1,$$ placing the integer $f(n+1)$ strictly between two consecutive integers. Therefore $c=1$.",
+          "With $f(0)=1$, equation (1) becomes $f(n+1)=f(n)+1$. Induction now yields $$f(n)=n+1\\qquad(n\\in\\mathbb Z_+).\\tag{2}$$",
+          "It remains to verify existence. The function in (2) is strictly increasing, and $$f(n+f(m))=f(n+m+1)=n+m+2=f(n)+m+1.$$ Hence it satisfies both conditions and is the unique possible function. Consequently $f(2001)=2002$."
+        ],
+        "stepsZh": [
+          "条件 (a) 表明 $f$ 是严格递增的整数值函数。在条件 (b) 中令 $m=0$，并记 $c=f(0)$，则对每个 $n\\ge0$，$$f(n+c)=f(n)+1.\\tag{1}$$",
+          "$c$ 不可能为 $0$，否则式 (1) 成为 $f(n)=f(n)+1$。也不可能有 $c\\ge2$：此时 $n<n+1<n+c$，严格递增性给出 $$f(n)<f(n+1)<f(n+c)=f(n)+1,$$ 这要求整数 $f(n+1)$ 严格位于两个相邻整数之间，矛盾。因此 $c=1$。",
+          "代入 $f(0)=1$ 后，式 (1) 变为 $f(n+1)=f(n)+1$。由归纳法，$$f(n)=n+1\\qquad(n\\in\\mathbb Z_+).\\tag{2}$$",
+          "最后验证存在性。式 (2) 给出的函数严格递增，并且 $$f(n+f(m))=f(n+m+1)=n+m+2=f(n)+m+1.$$ 因而它满足两个原条件，且是唯一可能的函数。所以 $f(2001)=2002$。"
+        ]
+      }
+    ]
+  }
+}
