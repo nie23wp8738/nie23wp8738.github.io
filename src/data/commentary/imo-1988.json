@@ -1,0 +1,166 @@
+{
+  "imo-1988-q1": {
+    "summary": "Two concentric coplanar circles have radii $R>r$ and common center $O$. A fixed point $P$ lies on the smaller circle, while $B$ varies on the larger circle. The line $BP$ meets the larger circle again at $C$, and the perpendicular to $BP$ through $P$ meets the smaller circle again at $A$ (with $A=P$ in the tangent case). (i) Find all values of $BC^2+CA^2+AB^2$. (ii) Find the locus of the midpoint of $BC$.",
+    "summaryZh": "平面内两个同心圆的半径为 $R>r$，公共圆心为 $O$。定点 $P$ 位于小圆上，点 $B$ 在大圆上移动。直线 $BP$ 再次交大圆于 $C$；过 $P$ 作 $BP$ 的垂线，它再次交小圆于 $A$（若该直线在 $P$ 处与小圆相切，则规定 $A=P$）。（i）求 $BC^2+CA^2+AB^2$ 的所有可能值。（ii）求线段 $BC$ 中点的轨迹。",
+    "answer": "(i) The only value is $6R^2+2r^2$. (ii) The locus is the entire circle with diameter $OP$, including $O$ and $P$.",
+    "answerZh": "（i）唯一可能值为 $6R^2+2r^2$。（ii）轨迹是以 $OP$ 为直径的整个圆，包括端点 $O,P$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1988/1988_eng.pdf#page=1",
+    "methods": [{
+      "title": "Coordinates along the moving chord",
+      "titleZh": "沿移动弦建立坐标系",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Circle geometry","zh":"圆几何"},{"en":"Geometric loci","zh":"几何轨迹"}],
+      "steps": [
+        "For a fixed position of $B$, put $P=(0,0)$ and take $BP$ as the $x$-axis. Write $O=(u,v)$. Since $OP=r$, $$u^2+v^2=r^2.$$ The two intersections of the $x$-axis with the larger circle are $$B=(u+d,0),\\quad C=(u-d,0),\\qquad d=\\sqrt{R^2-v^2}>0.$$",
+        "The perpendicular through $P$ is the $y$-axis. Its intersections with the smaller circle satisfy $u^2+(y-v)^2=r^2=u^2+v^2$, hence $y(y-2v)=0$. Therefore $A=(0,2v)$; this also gives $A=P$ when $v=0$.",
+        "Now $$\\begin{aligned}BC^2+CA^2+AB^2&=4d^2+(u-d)^2+4v^2+(u+d)^2+4v^2\\\\&=6d^2+2u^2+8v^2\\\\&=6R^2+2(u^2+v^2)=6R^2+2r^2.\\end{aligned}$$ Thus part (i) has exactly one value.",
+        "Let $M$ be the midpoint of $BC$. A circle center is projected orthogonally onto every chord at the chord's midpoint, so $OM\\perp BC=PM$. Hence $\\angle OMP=90^\\circ$, and Thales' theorem puts $M$ on the circle with diameter $OP$.",
+        "Conversely, if $X$ is any point of that circle other than $O,P$, then $OX\\perp PX$; the line $PX$ cuts the larger circle in a chord whose midpoint is $X$. The lines $OP$ and the line through $P$ perpendicular to $OP$ yield the endpoints $O$ and $P$. Therefore every point of the stated circle occurs."
+      ],
+      "stepsZh": [
+        "固定 $B$ 的一个位置，令 $P=(0,0)$，并取 $BP$ 为 $x$ 轴。设 $O=(u,v)$。由 $OP=r$，有 $$u^2+v^2=r^2$$。$x$ 轴与大圆的两个交点可写为 $$B=(u+d,0),\\quad C=(u-d,0),\\qquad d=\\sqrt{R^2-v^2}>0$$。",
+        "过 $P$ 的垂线是 $y$ 轴。它与小圆的交点满足 $u^2+(y-v)^2=r^2=u^2+v^2$，故 $y(y-2v)=0$。因此 $A=(0,2v)$；当 $v=0$ 时也确实得到 $A=P$。",
+        "于是 $$\\begin{aligned}BC^2+CA^2+AB^2&=4d^2+(u-d)^2+4v^2+(u+d)^2+4v^2\\\\&=6d^2+2u^2+8v^2\\\\&=6R^2+2(u^2+v^2)=6R^2+2r^2.\\end{aligned}$$ 所以第（i）问只有这一个值。",
+        "设 $M$ 为 $BC$ 的中点。圆心到弦的垂线必平分该弦，因此 $OM\\perp BC=PM$。于是 $\\angle OMP=90^\\circ$，由泰勒斯定理，$M$ 位于以 $OP$ 为直径的圆上。",
+        "反之，取该圆上不同于 $O,P$ 的任一点 $X$，则 $OX\\perp PX$；直线 $PX$ 与大圆所截得弦的中点正是 $X$。分别取直线 $OP$ 以及过 $P$ 且垂直于 $OP$ 的直线，还可得到端点 $O,P$。故所述圆上的每一点都能取到。"
+      ]
+    }]
+  },
+  "imo-1988-q2": {
+    "summary": "Let $n$ be a positive integer and let $A_1,\\ldots,A_{2n+1}$ be subsets of a set $B$. Each $A_i$ has $2n$ elements; every pair $A_i,A_j$ has exactly one common element; and every element of $B$ belongs to at least two of the sets. Determine all $n$ for which every element of $B$ can be assigned $0$ or $1$ so that each $A_i$ contains exactly $n$ elements assigned $0$.",
+    "summaryZh": "设 $n$ 为正整数，$A_1,\\ldots,A_{2n+1}$ 是集合 $B$ 的子集。每个 $A_i$ 恰有 $2n$ 个元素；任意两个不同的 $A_i,A_j$ 恰有一个公共元素；且 $B$ 的每个元素至少属于其中两个集合。求所有这样的 $n$：可以给 $B$ 的每个元素标记 $0$ 或 $1$，使每个 $A_i$ 中恰有 $n$ 个元素被标记为 $0$。",
+    "answer": "Exactly the positive even integers $n$.",
+    "answerZh": "恰好是所有正偶数 $n$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1988/1988_eng.pdf#page=1",
+    "methods": [{
+      "title": "Turn the set system into a complete graph",
+      "titleZh": "把集合系统转化为完全图",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Graph coloring","zh":"图染色"},{"en":"Parity","zh":"奇偶性"}],
+      "steps": [
+        "For $x\\in B$, let $r(x)$ be the number of sets containing $x$. Fix $i$ and count pairs $(x,j)$ with $x\\in A_i\\cap A_j$ and $j\\ne i$: $$\\sum_{x\\in A_i}(r(x)-1)=\\sum_{j\\ne i}|A_i\\cap A_j|=2n.$$ There are $2n$ summands and each is at least $1$, so every one equals $1$.",
+        "Thus every element of $B$ lies in exactly two sets. If $b_{ij}$ is the unique element of $A_i\\cap A_j$, then distinct unordered pairs $\\{i,j\\}$ give distinct elements and $$A_i=\\{b_{ij}:j\\ne i\\}.$$ The problem is therefore an edge-coloring of the complete graph on $2n+1$ vertices.",
+        "If an assignment exists and $Z$ is the set of elements colored $0$, count incidences of $Z$ with the sets: $$(2n+1)n=\\sum_i|Z\\cap A_i|=2|Z|.$$ Hence $(2n+1)n$ is even. Since $2n+1$ is odd, $n$ must be even.",
+        "Conversely, let $n=2k$ and put $m=2n+1=4k+1$. Number the indices cyclically modulo $m$. Color $b_{ij}$ by $0$ exactly when $$j-i\\equiv\\pm1,\\pm2,\\ldots,\\pm k\\pmod m,$$ and color every other element by $1$. The rule is symmetric in $i,j$, so it is well-defined.",
+        "At each fixed vertex $i$, precisely the $2k=n$ edges with offsets $\\pm1,\\ldots,\\pm k$ receive color $0$. Hence every $A_i$ has exactly $n$ zeros, proving that every positive even $n$ works."
+      ],
+      "stepsZh": [
+        "对 $x\\in B$，令 $r(x)$ 表示包含 $x$ 的集合个数。固定 $i$，双重计算满足 $x\\in A_i\\cap A_j$、$j\\ne i$ 的有序对 $(x,j)$：$$\\sum_{x\\in A_i}(r(x)-1)=\\sum_{j\\ne i}|A_i\\cap A_j|=2n$$。左边有 $2n$ 项，且每项至少为 $1$，故每项都等于 $1$。",
+        "因此 $B$ 的每个元素恰好属于两个集合。记 $b_{ij}$ 为 $A_i\\cap A_j$ 中的唯一元素，则不同无序对 $\\{i,j\\}$ 对应不同元素，并且 $$A_i=\\{b_{ij}:j\\ne i\\}$$。问题等价于给 $2n+1$ 个顶点的完全图的边染两种颜色。",
+        "若所求标记存在，设 $Z$ 为标记为 $0$ 的元素集合。计算 $Z$ 与各 $A_i$ 的关联次数：$$(2n+1)n=\\sum_i|Z\\cap A_i|=2|Z|$$。所以 $(2n+1)n$ 为偶数。由于 $2n+1$ 为奇数，$n$ 必须为偶数。",
+        "反之，设 $n=2k$，并令 $m=2n+1=4k+1$。把指标视为模 $m$ 的循环指标。当且仅当 $$j-i\\equiv\\pm1,\\pm2,\\ldots,\\pm k\\pmod m$$ 时，把 $b_{ij}$ 标记为 $0$；其余元素标记为 $1$。该规则关于 $i,j$ 对称，因此定义良好。",
+        "对每个固定指标 $i$，偏移量为 $\\pm1,\\ldots,\\pm k$ 的 $2k=n$ 条边恰好被标记为 $0$。所以每个 $A_i$ 中恰有 $n$ 个零，从而所有正偶数 $n$ 都满足要求。"
+      ]
+    }]
+  },
+  "imo-1988-q3": {
+    "summary": "A function $f$ on the positive integers is defined by $$f(1)=1,\\quad f(3)=3,$$ $$f(2n)=f(n),\\quad f(4n+1)=2f(2n+1)-f(n),\\quad f(4n+3)=3f(2n+1)-2f(n)$$ for every positive integer $n$. Determine how many positive integers $n\\le1988$ satisfy $f(n)=n$.",
+    "summaryZh": "正整数上的函数 $f$ 由下列递推关系定义：$$f(1)=1,\\quad f(3)=3,$$ $$f(2n)=f(n),\\quad f(4n+1)=2f(2n+1)-f(n),\\quad f(4n+3)=3f(2n+1)-2f(n)$$，其中 $n$ 为任意正整数。求满足 $n\\le1988$ 且 $f(n)=n$ 的正整数 $n$ 的个数。",
+    "answer": "$92$.",
+    "answerZh": "$92$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1988/1988_eng.pdf#page=1",
+    "methods": [{
+      "title": "Recognize binary digit reversal",
+      "titleZh": "识别二进制数位反转",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Recurrence relations","zh":"递推关系"},{"en":"Binary representation","zh":"二进制表示"},{"en":"Palindromes","zh":"回文数"}],
+      "steps": [
+        "Let $r(n)$ be obtained by reversing the binary digits of $n$ and discarding leading zeros after the reversal. If $n$ has $\\ell$ binary digits, then $$r(2n)=r(n),\\qquad r(2n+1)=2^\\ell+r(n).$$",
+        "Appending $01$ or $11$ to the binary word for $n$ gives $$r(4n+1)=2^{\\ell+1}+r(n)=2r(2n+1)-r(n),$$ $$r(4n+3)=3\\cdot2^\\ell+r(n)=3r(2n+1)-2r(n).$$ Together with $r(1)=1,r(3)=3$, these are exactly the defining relations for $f$.",
+        "The relations determine $f$ uniquely by strong induction, because every right-hand argument is smaller than the odd argument being defined. Hence $f(n)=r(n)$ for all positive integers $n$.",
+        "The reversed value is always odd. Thus a fixed point must be odd, and for odd $n$ no terminal zero is lost. Therefore $f(n)=n$ exactly when the binary expansion of $n$ is a palindrome.",
+        "An $\\ell$-digit binary palindrome is determined by its first $\\lceil\\ell/2\\rceil$ digits, with leading digit $1$, so there are $2^{\\lceil\\ell/2\\rceil-1}$ of them. Up to $11$ digits the total is $$\\sum_{\\ell=1}^{11}2^{\\lceil\\ell/2\\rceil-1}=2(1+2+4+8+16)+32=94.$$",
+        "Since $2^{10}\\le1988<2^{11}$, only eleven-digit palindromes may need removal. The two beginning with five $1$s are $(11111011111)_2=2015$ and $(11111111111)_2=2047$; every other eleven-digit palindrome is at most $(11110111111)_2=1983$. Hence the required number is $94-2=92$."
+      ],
+      "stepsZh": [
+        "令 $r(n)$ 表示把 $n$ 的二进制数位逆序后所得的整数，并删去逆序后开头的零。若 $n$ 的二进制表示有 $\\ell$ 位，则 $$r(2n)=r(n),\\qquad r(2n+1)=2^\\ell+r(n)$$。",
+        "在 $n$ 的二进制串末尾分别接上 $01$ 或 $11$，得到 $$r(4n+1)=2^{\\ell+1}+r(n)=2r(2n+1)-r(n),$$ $$r(4n+3)=3\\cdot2^\\ell+r(n)=3r(2n+1)-2r(n)$$。再结合 $r(1)=1,r(3)=3$，这些关系与 $f$ 的定义完全相同。",
+        "利用强归纳法，这些关系唯一确定 $f$，因为定义每个较大奇数时，右边出现的自变量都更小。因此对每个正整数 $n$，都有 $f(n)=r(n)$。",
+        "逆序后的数总是奇数，所以不动点必须为奇数；而奇数的二进制末位为 $1$，逆序时不会丢失位数。因此 $f(n)=n$ 当且仅当 $n$ 的二进制表示为回文串。",
+        "一个 $\\ell$ 位二进制回文数由前 $\\lceil\\ell/2\\rceil$ 位唯一确定，首位必须为 $1$，所以共有 $2^{\\lceil\\ell/2\\rceil-1}$ 个。位数不超过 $11$ 的总数为 $$\\sum_{\\ell=1}^{11}2^{\\lceil\\ell/2\\rceil-1}=2(1+2+4+8+16)+32=94$$。",
+        "由于 $2^{10}\\le1988<2^{11}$，只需剔除过大的 $11$ 位回文数。前五位全为 $1$ 的两个数是 $(11111011111)_2=2015$ 与 $(11111111111)_2=2047$；其余 $11$ 位回文数不超过 $(11110111111)_2=1983$。故答案为 $94-2=92$。"
+      ]
+    }]
+  },
+  "imo-1988-q4": {
+    "summary": "Show that the set of real numbers $x$ satisfying $$\\sum_{k=1}^{70}\\frac{k}{x-k}\\ge\\frac54$$ is a union of disjoint intervals whose total length is $1988$.",
+    "summaryZh": "证明：满足 $$\\sum_{k=1}^{70}\\frac{k}{x-k}\\ge\\frac54$$ 的实数 $x$ 所组成的集合是若干个互不相交区间的并，且这些区间的长度之和为 $1988$。",
+    "answer": "The solution set is $\\bigcup_{j=1}^{70}(j,\\alpha_j]$, where $\\alpha_j$ is the unique root of $\\sum_{k=1}^{70}k/(x-k)=5/4$ in $(j,j+1)$ for $j<70$, and $\\alpha_{70}>70$. Its total length is $1988$.",
+    "answerZh": "解集为 $\\bigcup_{j=1}^{70}(j,\\alpha_j]$，其中当 $j<70$ 时，$\\alpha_j$ 是方程 $\\sum_{k=1}^{70}k/(x-k)=5/4$ 在 $(j,j+1)$ 内的唯一根，而 $\\alpha_{70}>70$。这些区间总长度为 $1988$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1988/1988_eng.pdf#page=2",
+    "methods": [{
+      "title": "Locate the intervals, then use Vieta's formula",
+      "titleZh": "先确定区间，再用韦达定理",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Rational functions","zh":"有理函数"},{"en":"Monotonicity","zh":"单调性"},{"en":"Vieta's formulas","zh":"韦达定理"}],
+      "steps": [
+        "Define $F(x)=\\sum_{k=1}^{70}k/(x-k)$ away from its poles. On every pole-free interval, $F$ is strictly decreasing: for $x<y$ in the same interval, $$\\frac{k}{x-k}-\\frac{k}{y-k}=\\frac{k(y-x)}{(x-k)(y-k)}>0.$$",
+        "For $j=1,\\ldots,69$, the limits at the ends of $(j,j+1)$ are $+\\infty$ and $-\\infty$. Thus there is a unique $\\alpha_j\\in(j,j+1)$ with $F(\\alpha_j)=5/4$, and the solutions there are $(j,\\alpha_j]$. Similarly there is a unique $\\alpha_{70}>70$, giving $(70,\\alpha_{70}]$. For $x<1$, every summand is negative.",
+        "Consequently the solution set is the disjoint union $$\\bigcup_{j=1}^{70}(j,\\alpha_j].$$ Put $S=\\sum_{k=1}^{70}k=2485$ and clear denominators in $F(x)=5/4$ by defining $$Q(x)=5\\prod_{k=1}^{70}(x-k)-4\\sum_{k=1}^{70}k\\!\\prod_{m\\ne k}(x-m).$$",
+        "The polynomial $Q$ has degree $70$, leading coefficient $5$, and its $70$ distinct roots are exactly $\\alpha_1,\\ldots,\\alpha_{70}$. The coefficient of $x^{69}$ is $-5S-4S=-9S$. Comparing it with $$Q(x)=5\\prod_{j=1}^{70}(x-\\alpha_j)$$ gives $\\sum_j\\alpha_j=9S/5$.",
+        "Therefore the sum of the interval lengths is $$\\sum_{j=1}^{70}(\\alpha_j-j)=\\frac95S-S=\\frac45\\cdot2485=1988,$$ as required."
+      ],
+      "stepsZh": [
+        "在各极点之外定义 $F(x)=\\sum_{k=1}^{70}k/(x-k)$。在每个不含极点的区间内，$F$ 严格递减：若 $x<y$ 位于同一区间，则 $$\\frac{k}{x-k}-\\frac{k}{y-k}=\\frac{k(y-x)}{(x-k)(y-k)}>0$$。",
+        "对 $j=1,\\ldots,69$，$F$ 在区间 $(j,j+1)$ 两端的极限分别为 $+\\infty$ 与 $-\\infty$。因此存在唯一的 $\\alpha_j\\in(j,j+1)$ 使 $F(\\alpha_j)=5/4$，该区间内的解为 $(j,\\alpha_j]$。同理，存在唯一的 $\\alpha_{70}>70$，相应解为 $(70,\\alpha_{70}]$。当 $x<1$ 时，每一项均为负数。",
+        "所以解集是不交并 $$\\bigcup_{j=1}^{70}(j,\\alpha_j]$$。令 $S=\\sum_{k=1}^{70}k=2485$，并把方程 $F(x)=5/4$ 清去分母，定义 $$Q(x)=5\\prod_{k=1}^{70}(x-k)-4\\sum_{k=1}^{70}k\\!\\prod_{m\\ne k}(x-m)$$。",
+        "多项式 $Q$ 的次数为 $70$、首项系数为 $5$，且它的 $70$ 个不同实根恰为 $\\alpha_1,\\ldots,\\alpha_{70}$。$x^{69}$ 的系数是 $-5S-4S=-9S$。与 $$Q(x)=5\\prod_{j=1}^{70}(x-\\alpha_j)$$ 比较可得 $\\sum_j\\alpha_j=9S/5$。",
+        "因此所有区间的长度之和为 $$\\sum_{j=1}^{70}(\\alpha_j-j)=\\frac95S-S=\\frac45\\cdot2485=1988$$，结论成立。"
+      ]
+    }]
+  },
+  "imo-1988-q5": {
+    "summary": "Triangle $ABC$ is right-angled at $A$, and $D$ is the foot of the altitude from $A$ to $BC$. The line joining the incenters of triangles $ABD$ and $ACD$ meets $AB$ and $AC$ at $K$ and $L$, respectively. If $S=[ABC]$ and $T=[AKL]$, prove that $S\\ge2T$.",
+    "summaryZh": "三角形 $ABC$ 在 $A$ 处为直角，$D$ 是从 $A$ 向 $BC$ 所作高的垂足。连接三角形 $ABD$ 与 $ACD$ 的内心，该直线分别交 $AB,AC$ 于 $K,L$。若 $S=[ABC]$、$T=[AKL]$，证明 $S\\ge2T$。",
+    "answer": "$S\\ge2T$, with equality exactly when $AB=AC$.",
+    "answerZh": "$S\\ge2T$，且等号当且仅当 $AB=AC$ 时成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1988/1988_eng.pdf#page=2",
+    "methods": [{
+      "title": "Find the incenter line in leg coordinates",
+      "titleZh": "在两直角边坐标系中确定内心连线",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Incenters","zh":"内心"},{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Area inequalities","zh":"面积不等式"}],
+      "steps": [
+        "Write $AB=b$, $AC=c$, $BC=a=\\sqrt{b^2+c^2}$ and $AD=h$. Comparing the two area formulas for $ABC$ gives $$h=\\frac{bc}{a}.$$ Choose coordinates $A=(0,0)$, $B=(b,0)$ and $C=(0,c)$.",
+        "Let $I$ be the incenter of $ABD$ and let its inradius be $r$. At the right angle $D$, the two tangency radii form a square, so the tangent length from $D$ along $AD$ is $r$. Equal tangents from $A$ then give the tangent length along $AB$ as $h-r$. Since $I$ is distance $r$ above $AB$, $$I=(h-r,r).$$",
+        "Likewise, if $J$ is the incenter of $ACD$ with inradius $s$, then $$J=(s,h-s).$$ Both points satisfy $x+y=h$, so their joining line is $x+y=h$. Hence $$K=(h,0),\\qquad L=(0,h).$$",
+        "Thus $$T=\\frac{h^2}{2}=\\frac{b^2c^2}{2(b^2+c^2)},\\qquad S=\\frac{bc}{2}.$$ Therefore $$S-2T=\\frac{bc}{2}-\\frac{b^2c^2}{b^2+c^2}=\\frac{bc(b-c)^2}{2(b^2+c^2)}\\ge0.$$",
+        "This proves $S\\ge2T$. The last expression vanishes exactly when $b=c$, so equality holds precisely for an isosceles right triangle at $A$."
+      ],
+      "stepsZh": [
+        "记 $AB=b$、$AC=c$、$BC=a=\\sqrt{b^2+c^2}$、$AD=h$。用两种方式计算 $ABC$ 的面积，得到 $$h=\\frac{bc}{a}$$。取坐标 $A=(0,0)$、$B=(b,0)$、$C=(0,c)$。",
+        "设 $I$ 是 $ABD$ 的内心，内切圆半径为 $r$。在直角顶点 $D$ 处，两条切点半径构成正方形，所以从 $D$ 沿 $AD$ 的切线段长为 $r$。再由从 $A$ 引出的两条切线段相等，沿 $AB$ 的切线段长为 $h-r$。又因 $I$ 到 $AB$ 的距离为 $r$，故 $$I=(h-r,r)$$。",
+        "同理，若 $J$ 是 $ACD$ 的内心、内切圆半径为 $s$，则 $$J=(s,h-s)$$。两点都满足 $x+y=h$，所以它们的连线就是 $x+y=h$。因此 $$K=(h,0),\\qquad L=(0,h)$$。",
+        "于是 $$T=\\frac{h^2}{2}=\\frac{b^2c^2}{2(b^2+c^2)},\\qquad S=\\frac{bc}{2}$$。从而 $$S-2T=\\frac{bc}{2}-\\frac{b^2c^2}{b^2+c^2}=\\frac{bc(b-c)^2}{2(b^2+c^2)}\\ge0$$。",
+        "所以 $S\\ge2T$。最后一个表达式当且仅当 $b=c$ 时等于零，故等号恰在 $ABC$ 为以 $A$ 为直角顶点的等腰直角三角形时成立。"
+      ]
+    }]
+  },
+  "imo-1988-q6": {
+    "summary": "Let $a,b$ be positive integers such that $ab+1$ divides $a^2+b^2$. Prove that $$(a^2+b^2)/(ab+1)$$ is the square of an integer.",
+    "summaryZh": "设 $a,b$ 为正整数，且 $ab+1$ 整除 $a^2+b^2$。证明 $$(a^2+b^2)/(ab+1)$$ 是某个整数的平方。",
+    "answer": "The quotient is always a perfect square.",
+    "answerZh": "该商必为完全平方数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1988/1988_eng.pdf#page=2",
+    "methods": [{
+      "title": "Vieta jumping with a minimal positive solution",
+      "titleZh": "对最小正整数解作韦达跳跃",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the John Scholes solution archive via EulerSolve",
+      "topics": [{"en":"Vieta jumping","zh":"韦达跳跃"},{"en":"Diophantine equations","zh":"丢番图方程"},{"en":"Infinite descent","zh":"无穷递降"}],
+      "steps": [
+        "Set $$k=\\frac{a^2+b^2}{ab+1}\\in\\mathbb Z_{>0}.$$ Among all positive integer solutions of $$x^2+y^2=k(xy+1),\\tag{1}$$ choose one minimizing $x+y$, and assume by symmetry that $x\\ge y$.",
+        "Regard (1) as a quadratic in $x$. The other root is the integer $$z=ky-x.$$ Using (1), $$xz=kxy-x^2=y^2-k,$$ and direct substitution gives $$y^2+z^2=k(yz+1).\\tag{2}$$ Thus $(y,z)$ satisfies the same equation whenever $z$ is positive.",
+        "We must have $z\\ge0$. Otherwise the integer $z\\le-1$, so $yz+1\\le0$; the right side of (2) would be nonpositive while its left side is strictly positive, a contradiction.",
+        "Moreover, $$z=\\frac{y^2-k}{x}<\\frac{y^2}{x}\\le y.$$ If $z>0$, then $(y,z)$ is another positive solution and $y+z<y+x$, contradicting the minimal choice of $(x,y)$.",
+        "Hence $z=0$. Equation (2) becomes $y^2=k$. Therefore the original quotient $k=(a^2+b^2)/(ab+1)$ is the square of the integer $y$."
+      ],
+      "stepsZh": [
+        "令 $$k=\\frac{a^2+b^2}{ab+1}\\in\\mathbb Z_{>0}$$。在方程 $$x^2+y^2=k(xy+1)\\tag{1}$$ 的所有正整数解中，取使 $x+y$ 最小的一组；由对称性可设 $x\\ge y$。",
+        "把式 (1) 看成关于 $x$ 的二次方程，另一个根是整数 $$z=ky-x$$。利用式 (1)，有 $$xz=kxy-x^2=y^2-k$$；直接代入又得 $$y^2+z^2=k(yz+1)\\tag{2}$$。因此只要 $z>0$，$(y,z)$ 就是同一方程的另一组正整数解。",
+        "必须有 $z\\ge0$。否则整数 $z\\le-1$，于是 $yz+1\\le0$；式 (2) 右边非正，而左边严格为正，矛盾。",
+        "此外 $$z=\\frac{y^2-k}{x}<\\frac{y^2}{x}\\le y$$。若 $z>0$，则 $(y,z)$ 是另一组正整数解，并且 $y+z<y+x$，与 $(x,y)$ 的最小性矛盾。",
+        "因此只能有 $z=0$。式 (2) 化为 $y^2=k$。所以原商 $k=(a^2+b^2)/(ab+1)$ 必为整数 $y$ 的平方。"
+      ]
+    }]
+  }
+}
