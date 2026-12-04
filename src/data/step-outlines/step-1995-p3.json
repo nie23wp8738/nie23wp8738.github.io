@@ -1,0 +1,167 @@
+{
+  "step-1995-p3-q1": {
+    "summary": "Solve, for every pair of real parameters $a,b$, the simultaneous equations $a^2x+ay+z=a^2$, $ax+y+bz=1$, and $a^2bx+y+bz=b$. State separately all parameter values giving a unique solution, no solution, a line of solutions, or a plane of solutions.",
+    "summaryZh": "对任意实参数 $a,b$，求联立方程 $a^2x+ay+z=a^2$、$ax+y+bz=1$、$a^2bx+y+bz=b$ 的全部解。分别说明何时有唯一解、无解、一条直线上的无穷多解或一个平面上的无穷多解。",
+    "answer": "The determinant is $a(ab-1)^2$. If $a\\ne0$ and $ab\\ne1$, the unique solution is $x=(1-b)/[a(1-ab)]$, $y=b(1-a^2)/(1-ab)$, $z=a(a-1)/(1-ab)$. If $(a,b)=(0,1)$, the solutions are $(\\lambda,1,0)$. If $(a,b)=(1,1)$, they are $(\\lambda,\\mu,1-\\lambda-\\mu)$. If $a=0,b\\ne1$, or $ab=1,a\\ne1$, there is no solution.",
+    "answerZh": "系数行列式为 $a(ab-1)^2$。当 $a\\ne0$ 且 $ab\\ne1$ 时，唯一解为 $x=(1-b)/[a(1-ab)]$、$y=b(1-a^2)/(1-ab)$、$z=a(a-1)/(1-ab)$。当 $(a,b)=(0,1)$ 时，解为 $(\\lambda,1,0)$；当 $(a,b)=(1,1)$ 时，解为 $(\\lambda,\\mu,1-\\lambda-\\mu)$。当 $a=0,b\\ne1$，或 $ab=1,a\\ne1$ 时无解。",
+    "topics": [
+      {"en": "Simultaneous linear equations", "zh": "联立线性方程"},
+      {"en": "Determinants and rank", "zh": "行列式与秩"},
+      {"en": "Exceptional parameter cases", "zh": "参数例外情形"}
+    ]
+  },
+  "step-1995-p3-q2": {
+    "summary": "For $a>0$ and integers $n\\ge0$, define $I_n=\\int_0^a x^{n+1/2}(a-x)^{1/2}\\,dx$. Show that $I_0=\\pi a^2/8$. Prove the reduction formula $(2n+4)I_n=(2n+1)aI_{n-1}$ for $n\\ge1$, and hence obtain a closed expression for $I_n$.",
+    "summaryZh": "设 $a>0$，整数 $n\\ge0$，定义 $I_n=\\int_0^a x^{n+1/2}(a-x)^{1/2}\\,dx$。证明 $I_0=\\pi a^2/8$；再证明当 $n\\ge1$ 时有递推式 $(2n+4)I_n=(2n+1)aI_{n-1}$，并由此求出 $I_n$ 的闭式。",
+    "answer": "$I_0=\\pi a^2/8$. Repeated use of the reduction formula gives $I_n=\\pi a^{n+2}(2n+1)!/[4^{n+1}n!(n+2)!]$ for $n\\ge0$.",
+    "answerZh": "$I_0=\\pi a^2/8$。反复使用递推式可得，对所有 $n\\ge0$，$I_n=\\pi a^{n+2}(2n+1)!/[4^{n+1}n!(n+2)!]$。",
+    "topics": [
+      {"en": "Integration by parts", "zh": "分部积分"},
+      {"en": "Reduction formulae", "zh": "积分递推公式"},
+      {"en": "Trigonometric substitution", "zh": "三角代换"},
+      {"en": "Factorial products", "zh": "阶乘乘积"}
+    ]
+  },
+  "step-1995-p3-q3": {
+    "summary": "Find the general solution of $x''+2kx'+x=0$ in each case (i) $k>1$, (ii) $k=1$, and (iii) $0<k<1$. In case (iii), impose $x(0)=0$ and let $x_1,x_2,\\ldots$ be the successive alternating maxima and minima. Prove that $|x_{n+1}/x_n|=\\alpha$ is independent of $n$, and establish $k^2=(\\ln\\alpha)^2/[\\pi^2+(\\ln\\alpha)^2]$.",
+    "summaryZh": "分别在 (i) $k>1$、(ii) $k=1$、(iii) $0<k<1$ 三种情况下求微分方程 $x''+2kx'+x=0$ 的通解。在 (iii) 中再设 $x(0)=0$，以 $x_1,x_2,\\ldots$ 表示依次交替出现的极大值与极小值。证明 $|x_{n+1}/x_n|=\\alpha$ 与 $n$ 无关，并推出 $k^2=(\\ln\\alpha)^2/[\\pi^2+(\\ln\\alpha)^2]$。",
+    "answer": "For $k>1$, $x=Ae^{(-k+\\sqrt{k^2-1})t}+Be^{(-k-\\sqrt{k^2-1})t}$. For $k=1$, $x=(A+Bt)e^{-t}$. For $0<k<1$, with $\\omega=\\sqrt{1-k^2}$, $x=e^{-kt}(A\\cos\\omega t+B\\sin\\omega t)$. Under $x(0)=0$, successive extrema satisfy $x_{n+1}=-e^{-k\\pi/\\omega}x_n$, so $\\alpha=e^{-k\\pi/\\sqrt{1-k^2}}$ and the stated formula for $k^2$ follows.",
+    "answerZh": "当 $k>1$ 时，$x=Ae^{(-k+\\sqrt{k^2-1})t}+Be^{(-k-\\sqrt{k^2-1})t}$；当 $k=1$ 时，$x=(A+Bt)e^{-t}$；当 $0<k<1$ 时，令 $\\omega=\\sqrt{1-k^2}$，则 $x=e^{-kt}(A\\cos\\omega t+B\\sin\\omega t)$。在 $x(0)=0$ 下，相邻极值满足 $x_{n+1}=-e^{-k\\pi/\\omega}x_n$，故 $\\alpha=e^{-k\\pi/\\sqrt{1-k^2}}$，进而得到题设的 $k^2$ 公式。",
+    "topics": [
+      {"en": "Second-order differential equations", "zh": "二阶微分方程"},
+      {"en": "Damped harmonic motion", "zh": "阻尼简谐运动"},
+      {"en": "Characteristic roots", "zh": "特征根"},
+      {"en": "Successive extrema", "zh": "相邻极值"}
+    ]
+  },
+  "step-1995-p3-q4": {
+    "summary": "For a positive integer $n$ and $0<\\theta<2\\pi$, let $C_n(\\theta)=\\sum_{k=0}^n\\cos(k\\theta)$ and $S_n(\\theta)=\\sum_{k=0}^n\\sin(k\\theta)$. Prove the stated product form for $C_n$, obtain the corresponding expression for $S_n$, and deduce a uniform bound for $|C_n(\\theta)-1/2|$.",
+    "summaryZh": "对正整数 $n$ 与 $0<\\theta<2\\pi$，令 $C_n(\\theta)=\\sum_{k=0}^n\\cos(k\\theta)$、$S_n(\\theta)=\\sum_{k=0}^n\\sin(k\\theta)$。证明 $C_n$ 的题设乘积形式，求出 $S_n$ 的对应表达式，并推出 $|C_n(\\theta)-1/2|$ 的一致上界。",
+    "answer": "$C_n(\\theta)=\\cos(n\\theta/2)\\sin((n+1)\\theta/2)/\\sin(\\theta/2)$ and $S_n(\\theta)=\\sin(n\\theta/2)\\sin((n+1)\\theta/2)/\\sin(\\theta/2)$. Also $C_n-1/2=\\sin((2n+1)\\theta/2)/[2\\sin(\\theta/2)]$, hence $|C_n-1/2|\\le1/[2\\sin(\\theta/2)]$.",
+    "answerZh": "$C_n(\\theta)=\\cos(n\\theta/2)\\sin((n+1)\\theta/2)/\\sin(\\theta/2)$，且 $S_n(\\theta)=\\sin(n\\theta/2)\\sin((n+1)\\theta/2)/\\sin(\\theta/2)$。又 $C_n-1/2=\\sin((2n+1)\\theta/2)/[2\\sin(\\theta/2)]$，故 $|C_n-1/2|\\le1/[2\\sin(\\theta/2)]$。",
+    "topics": [
+      {"en": "Finite trigonometric sums", "zh": "有限三角和"},
+      {"en": "Sum-to-product identities", "zh": "和差化积公式"},
+      {"en": "Uniform bounds", "zh": "一致估计"}
+    ]
+  },
+  "step-1995-p3-q5": {
+    "summary": "Let $y=\\sin^2(m\\sin^{-1}x)$. Prove $(1-x^2)y''=xy'+2m^2(1-2y)$. By differentiating, deduce for every $n\\ge1$ that $(1-x^2)y^{(n+2)}=(2n+1)xy^{(n+1)}+(n^2-4m^2)y^{(n)}$. Use the recurrence at $x=0$ to derive the Maclaurin series, explicitly identifying its general term.",
+    "summaryZh": "令 $y=\\sin^2(m\\sin^{-1}x)$。证明 $(1-x^2)y''=xy'+2m^2(1-2y)$。进一步通过求导推出，对每个 $n\\ge1$，$(1-x^2)y^{(n+2)}=(2n+1)xy^{(n+1)}+(n^2-4m^2)y^{(n)}$。最后在 $x=0$ 处使用递推关系，推导麦克劳林级数并明确写出通项。",
+    "answer": "All odd derivatives at $0$ vanish, while $y^{(2)}(0)=2m^2$ and $y^{(2j+2)}(0)=-4(m^2-j^2)y^{(2j)}(0)$. Hence $$y=\\sum_{k=1}^{\\infty}\\frac{(-1)^{k-1}2^{2k-1}m^2\\prod_{j=1}^{k-1}(m^2-j^2)}{(2k)!}x^{2k}.$$ If $m$ is an integer, the series terminates after $k=|m|$.",
+    "answerZh": "所有奇阶导数在 $0$ 处均为零，且 $y^{(2)}(0)=2m^2$、$y^{(2j+2)}(0)=-4(m^2-j^2)y^{(2j)}(0)$。因此 $$y=\\sum_{k=1}^{\\infty}\\frac{(-1)^{k-1}2^{2k-1}m^2\\prod_{j=1}^{k-1}(m^2-j^2)}{(2k)!}x^{2k}.$$ 若 $m$ 为整数，级数在 $k=|m|$ 后终止。",
+    "topics": [
+      {"en": "Maclaurin series", "zh": "麦克劳林级数"},
+      {"en": "Derivative recurrences", "zh": "导数递推"},
+      {"en": "Inverse trigonometric functions", "zh": "反三角函数"},
+      {"en": "Chebyshev-type polynomials", "zh": "切比雪夫型多项式"}
+    ]
+  },
+  "step-1995-p3-q6": {
+    "summary": "A nonzero complex number $z$ satisfies $|z-i|=1$. If $\\arg z=\\theta$, find $|z|$, then find the modulus and argument of $1/z$ in terms of $\\theta$. Describe and sketch both loci in the Argand plane. Finally determine the locus $C$ consisting exactly of the nonzero complex numbers $w$ for which $\\operatorname{Re}(1/w)=-1$.",
+    "summaryZh": "非零复数 $z$ 满足 $|z-i|=1$。若 $\\arg z=\\theta$，求 $|z|$，再用 $\\theta$ 表示 $1/z$ 的模与辐角，并在阿根图中描述、画出 $z$ 与 $1/z$ 的轨迹。最后求恰由满足 $\\operatorname{Re}(1/w)=-1$ 的非零复数 $w$ 构成的轨迹 $C$。",
+    "answer": "$0<\\theta<\\pi$ and $|z|=2\\sin\\theta$. Also $|1/z|=1/(2\\sin\\theta)$ and $\\arg(1/z)=-\\theta$, with $1/z=\\tfrac12\\cot\\theta-\\tfrac12 i$. Thus $z$ traces $|z-i|=1$ without the origin, while $1/z$ traces the whole line $\\operatorname{Im}u=-1/2$. Finally $C$ is $|w+1/2|=1/2$ with $w=0$ removed.",
+    "answerZh": "$0<\\theta<\\pi$，且 $|z|=2\\sin\\theta$。同时 $|1/z|=1/(2\\sin\\theta)$、$\\arg(1/z)=-\\theta$，并有 $1/z=\\tfrac12\\cot\\theta-\\tfrac12 i$。因此 $z$ 的轨迹是去掉原点的圆 $|z-i|=1$，$1/z$ 的轨迹是整条直线 $\\operatorname{Im}u=-1/2$。最后，$C$ 为去掉 $w=0$ 的圆 $|w+1/2|=1/2$。",
+    "topics": [
+      {"en": "Complex loci", "zh": "复数轨迹"},
+      {"en": "Modulus and argument", "zh": "模与辐角"},
+      {"en": "Complex inversion", "zh": "复数反演"},
+      {"en": "Argand diagrams", "zh": "阿根图"}
+    ]
+  },
+  "step-1995-p3-q7": {
+    "summary": "Using the appropriate multiplication in each case, decide with reasons whether each set is a group: (i) complex numbers of unit modulus; (ii) all integers modulo $4$; (iii) rotation matrices $M(\\theta)$ for $0\\le\\theta<2\\pi$; (iv) $1,3,5,7$ modulo $8$; (v) all $2\\times2$ integer matrices; (vi) $1,2,3,4$ modulo $5$. For every pair among the sets that are groups, decide whether the pair is isomorphic and justify the answer.",
+    "summaryZh": "在每一项中采用相应的通常乘法，判断下列集合是否构成群并说明理由：(i) 模为 $1$ 的复数；(ii) 模 $4$ 的全部整数；(iii) $0\\le\\theta<2\\pi$ 的旋转矩阵 $M(\\theta)$；(iv) 模 $8$ 的 $1,3,5,7$；(v) 全部 $2\\times2$ 整数矩阵；(vi) 模 $5$ 的 $1,2,3,4$。对其中任意两个确为群的集合，判断它们是否同构并给出理由。",
+    "answer": "The groups are (i), (iii), (iv), and (vi); (ii) fails because $0$ has no multiplicative inverse, and (v) fails because not every integer matrix has an integer inverse. The only isomorphic pair is (i) with (iii), via $e^{i\\theta}\\mapsto M(\\theta)$. The infinite groups cannot be isomorphic to the finite ones, and (iv) is the Klein four-group whereas (vi) is cyclic of order $4$.",
+    "answerZh": "构成群的是 (i)、(iii)、(iv)、(vi)；(ii) 中 $0$ 没有乘法逆元，(v) 中并非每个整数矩阵都有整数逆矩阵。唯一同构的一对是 (i) 与 (iii)，同构可写为 $e^{i\\theta}\\mapsto M(\\theta)$。无限群不可能与有限群同构；(iv) 是克莱因四元群，而 (vi) 是四阶循环群。",
+    "topics": [
+      {"en": "Group axioms", "zh": "群公理"},
+      {"en": "Modular multiplication", "zh": "模乘法"},
+      {"en": "Group isomorphisms", "zh": "群同构"},
+      {"en": "Orders of elements", "zh": "元素的阶"}
+    ]
+  },
+  "step-1995-p3-q8": {
+    "summary": "A plane $\\pi$ has equation $\\mathbf r\\cdot\\mathbf n=p$, where $\\mathbf n$ is a unit vector and $p\\ge0$. For a point with position vector $\\mathbf x$, find the normal line through it and its perpendicular distance from $\\pi$. Unit circles $C_i$ with centres $\\mathbf r_i$ lie in planes $\\pi_i: \\mathbf r\\cdot\\mathbf n_i=p_i$. Prove that a sphere can contain both circles only if some real $\\lambda$ satisfies $\\mathbf r_1+\\lambda\\mathbf n_1=\\mathbf r_2\\pm\\lambda\\mathbf n_2$. Deduce the two stated scalar necessary conditions and interpret each geometrically.",
+    "summaryZh": "平面 $\\pi$ 的方程为 $\\mathbf r\\cdot\\mathbf n=p$，其中 $\\mathbf n$ 是单位向量、$p\\ge0$。对位置向量为 $\\mathbf x$ 的点，求经过该点的法线方程以及该点到 $\\pi$ 的垂直距离。单位圆 $C_i$ 的圆心为 $\\mathbf r_i$，并位于平面 $\\pi_i:\\mathbf r\\cdot\\mathbf n_i=p_i$ 内。证明：若存在一个球面同时包含两圆，则必有实数 $\\lambda$ 使 $\\mathbf r_1+\\lambda\\mathbf n_1=\\mathbf r_2\\pm\\lambda\\mathbf n_2$。由此推出题设两个标量必要条件，并分别作几何解释。",
+    "answer": "The normal is $\\mathbf r=\\mathbf x+t\\mathbf n$ and the distance is $|\\mathbf x\\cdot\\mathbf n-p|$. A containing sphere has centre on both circle-centre normals, at equal absolute normal displacement, giving the stated $\\lambda$ equation. Hence $(\\mathbf r_1-\\mathbf r_2)\\cdot(\\mathbf n_1\\times\\mathbf n_2)=0$ and $(p_1-\\mathbf n_1\\cdot\\mathbf r_2)^2=(p_2-\\mathbf n_2\\cdot\\mathbf r_1)^2$. Geometrically, the two normal lines are coplanar rather than skew, and each circle centre is equally distant from the other circle's plane.",
+    "answerZh": "法线为 $\\mathbf r=\\mathbf x+t\\mathbf n$，距离为 $|\\mathbf x\\cdot\\mathbf n-p|$。包含该圆的球心必须位于圆心法线上；对两个单位圆，球心沿两条法线的位移绝对值相等，从而得到题设的 $\\lambda$ 方程。因此 $(\\mathbf r_1-\\mathbf r_2)\\cdot(\\mathbf n_1\\times\\mathbf n_2)=0$，且 $(p_1-\\mathbf n_1\\cdot\\mathbf r_2)^2=(p_2-\\mathbf n_2\\cdot\\mathbf r_1)^2$。几何上，第一式说明两条圆心法线共面而非异面；第二式说明每个圆心到另一个圆所在平面的距离相等。",
+    "topics": [
+      {"en": "Vector equations of planes", "zh": "平面的向量方程"},
+      {"en": "Sphere-circle intersections", "zh": "球面与圆的交"},
+      {"en": "Scalar triple products", "zh": "标量三重积"},
+      {"en": "Perpendicular distance", "zh": "垂直距离"}
+    ]
+  },
+  "step-1995-p3-q9": {
+    "summary": "A thin circular disc of mass $m$ and radius $r$ pivots freely in a vertical plane about a horizontal axis through a rim point $O$. A particle of mass $m$ is attached at a rim point $P$ with $\\angle OCP=2\\alpha$, where $\\alpha\\le\\pi/2$. (i) If $OC$ makes angle $\\beta$ with the vertical in stable equilibrium, prove the stated formula for $\\tan\\beta$. (ii) The disc's area density at distance $x$ from its centre is $\\rho x/r$; compute its moment of inertia about the axis through $O$. (iii) The system is released from rest with the midpoint $Q$ of $CP$ horizontally level with $O$ and $C$ below $P$. Find the speed of $C$ when $P$ first passes vertically below $O$, and maximise its square over $\\alpha$.",
+    "summaryZh": "质量为 $m$、半径为 $r$ 的薄圆盘可在竖直平面内绕过圆周点 $O$ 的固定水平轴自由转动。圆周点 $P$ 处另附一质量为 $m$ 的质点，且 $\\angle OCP=2\\alpha$，其中 $\\alpha\\le\\pi/2$。(i) 稳定平衡时 $OC$ 与竖直方向夹角为 $\\beta$，证明题设的 $\\tan\\beta$ 公式。(ii) 圆盘上距圆心 $x$ 处的面密度为 $\\rho x/r$，求圆盘对过 $O$ 转轴的转动惯量。(iii) 令 $Q$ 为 $CP$ 中点；系统从静止释放，初始时 $OQ$ 水平且 $C$ 低于 $P$。求 $P$ 首次竖直经过 $O$ 下方时圆心 $C$ 的速率，并在 $\\alpha$ 变化时求其平方的最大值。",
+    "answer": "Stable equilibrium puts the combined centre of mass $Q$ below $O$, giving $\\tan\\beta=\\sin2\\alpha/(2-\\cos2\\alpha)$. The disc has $I_C=3mr^2/5$ and hence $I_O=8mr^2/5$. Energy conservation gives $v^2=15gr\\sin\\alpha/[2(2+5\\sin^2\\alpha)]$. Its maximum is $(3\\sqrt{10}/8)gr$, attained when $\\sin\\alpha=\\sqrt{2/5}$.",
+    "answerZh": "稳定平衡时，系统质心 $Q$ 位于 $O$ 的正下方，故 $\\tan\\beta=\\sin2\\alpha/(2-\\cos2\\alpha)$。圆盘有 $I_C=3mr^2/5$，由平行轴定理得 $I_O=8mr^2/5$。能量守恒给出 $v^2=15gr\\sin\\alpha/[2(2+5\\sin^2\\alpha)]$；当 $\\sin\\alpha=\\sqrt{2/5}$ 时取最大值 $(3\\sqrt{10}/8)gr$。",
+    "topics": [
+      {"en": "Centre of mass", "zh": "质心"},
+      {"en": "Moment of inertia", "zh": "转动惯量"},
+      {"en": "Parallel axis theorem", "zh": "平行轴定理"},
+      {"en": "Energy in rotational motion", "zh": "转动中的能量守恒"}
+    ]
+  },
+  "step-1995-p3-q10": {
+    "summary": "A cannon at the foot of a plane inclined at angle $\\beta$ to the horizontal fires a small ball with speed $u$. Ignoring air resistance, determine the firing direction that maximises the distance travelled up the plane, and prove the stated formula for that maximum distance.",
+    "summaryZh": "一门大炮位于与水平面成 $\\beta$ 角的斜面底端，以初速 $u$ 发射一个小球。忽略空气阻力，确定使小球沿斜面上行距离最大的发射方向，并证明该最大距离的题设公式。",
+    "answer": "If $\\alpha$ is the launch angle above the plane, the range is $R=2u^2\\sin\\alpha\\cos(\\alpha+\\beta)/(g\\cos^2\\beta)$. It is maximised when $2\\alpha+\\beta=\\pi/2$. Thus the launch angle above the horizontal is $\\pi/4+\\beta/2$, and $R_{\\max}=u^2/[g(1+\\sin\\beta)]$.",
+    "answerZh": "若 $\\alpha$ 为发射方向与斜面的夹角，则射程为 $R=2u^2\\sin\\alpha\\cos(\\alpha+\\beta)/(g\\cos^2\\beta)$。当 $2\\alpha+\\beta=\\pi/2$ 时取最大值。因此相对水平面的最佳发射角为 $\\pi/4+\\beta/2$，且 $R_{\\max}=u^2/[g(1+\\sin\\beta)]$。",
+    "topics": [
+      {"en": "Projectile motion", "zh": "抛体运动"},
+      {"en": "Motion on inclined axes", "zh": "斜坐标方向运动"},
+      {"en": "Trigonometric optimisation", "zh": "三角函数最优化"}
+    ]
+  },
+  "step-1995-p3-q11": {
+    "summary": "A ship sails due west at $V$ knots. A plane of airspeed $kV$ knots, where $k>\\sqrt2$, patrols along the north-west line from the ship and returns to it every thirty minutes. First the wind blows due south at $V$ knots: find the duration of the outward leg. If the maximum separation is then $d_w$, repeat the analysis in dead calm to obtain the new maximum $d_c$, and prove the stated ratio $d_w/d_c$.",
+    "summaryZh": "一艘船以 $V$ 节速度向正西航行。一架空速为 $kV$ 节的飞机（$k>\\sqrt2$）始终沿船的西北方向巡航，并按命令每三十分钟返回船上。先设风以 $V$ 节从北向南吹，求外飞阶段持续时间。若此时飞机与船的最大距离为 $d_w$；再在无风情况下求新的最大距离 $d_c$，并证明题设的比值 $d_w/d_c$。",
+    "answer": "In the ship frame the wind case has outward and return speeds $(k-\\sqrt2)V$ and $(k+\\sqrt2)V$. Thus the outward leg lasts $15(1+\\sqrt2/k)$ minutes and $d_w=(k^2-2)V/(4k)$. In calm air, $d_c=V(k^2-1)/[4\\sqrt{k^2-1/2}]$. Therefore $$\\frac{d_w}{d_c}=\\frac{k^2-2}{2k(k^2-1)}\\sqrt{4k^2-2}. $$",
+    "answerZh": "在随船参考系中，有风时外飞与返航速度分别为 $(k-\\sqrt2)V$、$(k+\\sqrt2)V$。故外飞用时为 $15(1+\\sqrt2/k)$ 分钟，且 $d_w=(k^2-2)V/(4k)$。无风时 $d_c=V(k^2-1)/[4\\sqrt{k^2-1/2}]$。因此 $$\\frac{d_w}{d_c}=\\frac{k^2-2}{2k(k^2-1)}\\sqrt{4k^2-2}.$$",
+    "topics": [
+      {"en": "Relative velocity", "zh": "相对速度"},
+      {"en": "Vector decomposition", "zh": "向量分解"},
+      {"en": "Out-and-back motion", "zh": "往返运动"},
+      {"en": "Moving reference frames", "zh": "运动参考系"}
+    ]
+  },
+  "step-1995-p3-q12": {
+    "summary": "Independent standard normal variables $X,Y$ are given. Derive their joint density and explain radial symmetry geometrically. More generally, suppose $U,V$ have a radially symmetric joint density. By dividing the plane with the line $U=kV$, prove $P(U/V<k)=2P(U<kV,V>0)$ and hence derive the density of the ratio $U/V$ on the whole real line.",
+    "summaryZh": "设 $X,Y$ 为相互独立的标准正态变量。推导其联合密度，并从几何角度解释径向对称。更一般地，设 $U,V$ 的联合密度径向对称。利用直线 $U=kV$ 对平面的分割，证明 $P(U/V<k)=2P(U<kV,V>0)$，并由此求出比值 $U/V$ 在整个实数轴上的密度。",
+    "answer": "$f(x,y)=(2\\pi)^{-1}e^{-(x^2+y^2)/2}$, which depends only on distance from the origin. Radial symmetry makes direction uniform, so $G(k)=P(U/V<k)=1/2+\\pi^{-1}\\arctan k$. Differentiating gives the standard Cauchy density $g(k)=1/[\\pi(1+k^2)]$ for $-\\infty<k<\\infty$.",
+    "answerZh": "$f(x,y)=(2\\pi)^{-1}e^{-(x^2+y^2)/2}$，它只依赖点到原点的距离。径向对称意味着方向角均匀，故 $G(k)=P(U/V<k)=1/2+\\pi^{-1}\\arctan k$。求导得到标准柯西密度 $g(k)=1/[\\pi(1+k^2)]$，其中 $-\\infty<k<\\infty$。",
+    "topics": [
+      {"en": "Joint probability densities", "zh": "联合概率密度"},
+      {"en": "Radial symmetry", "zh": "径向对称"},
+      {"en": "Polar coordinates", "zh": "极坐标"},
+      {"en": "Cauchy distribution", "zh": "柯西分布"}
+    ]
+  },
+  "step-1995-p3-q13": {
+    "summary": "A message of $10^k$ independent binary digits is sent through a cable. A sent $0$ is received correctly with probability $p_0$, a sent $1$ with probability $p_1$, and a source digit is $1$ with probability $\\alpha$. Find the probability that the whole message is correct. Find the received proportion $\\beta$ of ones and characterise exactly when $\\beta=\\alpha$. Under that condition, find the conditional probability that an all-zero received message is correct. Next take $q_0=q_1=q$ and $\\alpha=1/2$: approximate the $q$ giving a fifty-fifty chance that a million-bit message is entirely correct. Finally, if $q$ is proportional to cable length squared, find the new success probability when a midpoint booster retransmits the received message, neglecting terms of order $q^2$.",
+    "summaryZh": "一条含 $10^k$ 个相互独立二进制位的消息通过光纤传送。发送的 $0$ 以概率 $p_0$ 被正确接收，发送的 $1$ 以概率 $p_1$ 被正确接收，而源消息中每一位为 $1$ 的概率是 $\\alpha$。求整条消息完全正确的概率；求接收位为 $1$ 的概率 $\\beta$，并精确刻画何时 $\\beta=\\alpha$。在该条件下，若接收到全零消息，求它确实完全正确的条件概率。再令 $q_0=q_1=q$、$\\alpha=1/2$，近似求使一百万位消息完全正确概率为 $1/2$ 的 $q$。最后，若误码率与光纤长度平方成正比，在中点安装转发器并忽略 $q^2$ 阶项后，求新的成功概率。",
+    "answer": "The whole-message success probability is $[(1-\\alpha)p_0+\\alpha p_1]^{10^k}$. Also $\\beta=\\alpha p_1+(1-\\alpha)q_0$, and, apart from the perfect-channel degeneracy, $\\beta=\\alpha$ exactly when $\\alpha=q_0/(q_0+q_1)$. Given an all-zero received message under this balance, the correctness probability is $p_0^{10^k}$. For a million bits, $q\\approx(\\ln2)/10^6\\approx6.93\\times10^{-7}$. The midpoint booster raises the success probability from $1/2$ to approximately $1/\\sqrt2\\approx0.707$.",
+    "answerZh": "整条消息完全正确的概率为 $[(1-\\alpha)p_0+\\alpha p_1]^{10^k}$。又 $\\beta=\\alpha p_1+(1-\\alpha)q_0$；除去完美信道的退化情形，$\\beta=\\alpha$ 当且仅当 $\\alpha=q_0/(q_0+q_1)$。在这一平衡条件下，接收到全零消息时，其完全正确的条件概率为 $p_0^{10^k}$。对一百万位，$q\\approx(\\ln2)/10^6\\approx6.93\\times10^{-7}$。中点转发器把成功概率从 $1/2$ 提高到约 $1/\\sqrt2\\approx0.707$。",
+    "topics": [
+      {"en": "Binary communication channels", "zh": "二元通信信道"},
+      {"en": "Conditional probability", "zh": "条件概率"},
+      {"en": "Bayes' theorem", "zh": "贝叶斯定理"},
+      {"en": "Small-error approximations", "zh": "小误差近似"}
+    ]
+  },
+  "step-1995-p3-q14": {
+    "summary": "The time $T$ to finish one examination question has density $f(t)=te^{-t}$ for $t\\ge0$, independently from question to question. Find the moment generating function of $T$. Use it to find the moment generating function of the total time $U$ for two questions and prove that $U$ has density $g(u)=u^3e^{-u}/6$ for $u\\ge0$. Generalise to the total time for $n$ questions.",
+    "summaryZh": "完成一道试题所需时间 $T$ 的密度为 $f(t)=te^{-t}$（$t\\ge0$），且各题所需时间相互独立。求 $T$ 的矩生成函数；由此求两道题总用时 $U$ 的矩生成函数，并证明 $U$ 的密度为 $g(u)=u^3e^{-u}/6$（$u\\ge0$）。最后推广到 $n$ 道题的总用时。",
+    "answer": "$M_T(\\theta)=(1-\\theta)^{-2}$ for $\\theta<1$. Hence $M_U(\\theta)=(1-\\theta)^{-4}$ and $g(u)=u^3e^{-u}/3!=u^3e^{-u}/6$. For $n$ questions, the MGF is $(1-\\theta)^{-2n}$ and the density is $h_n(u)=u^{2n-1}e^{-u}/(2n-1)!$ for $u\\ge0$.",
+    "answerZh": "当 $\\theta<1$ 时，$M_T(\\theta)=(1-\\theta)^{-2}$。因此 $M_U(\\theta)=(1-\\theta)^{-4}$，且 $g(u)=u^3e^{-u}/3!=u^3e^{-u}/6$。对 $n$ 道题，总用时的矩生成函数为 $(1-\\theta)^{-2n}$，密度为 $h_n(u)=u^{2n-1}e^{-u}/(2n-1)!$（$u\\ge0$）。",
+    "topics": [
+      {"en": "Moment generating functions", "zh": "矩生成函数"},
+      {"en": "Sums of independent variables", "zh": "独立变量之和"},
+      {"en": "Gamma distributions", "zh": "伽马分布"},
+      {"en": "Convolution", "zh": "卷积"}
+    ]
+  }
+}
