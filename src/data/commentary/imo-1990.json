@@ -1,0 +1,166 @@
+{
+  "imo-1990-q1": {
+    "summary": "Chords $AB$ and $CD$ of a circle meet at an interior point $E$. Let $M$ lie inside segment $EB$. The tangent at $E$ to the circle through $D,E,M$ meets the lines $BC$ and $AC$ at $F$ and $G$, respectively. If $AM/AB=t$, determine $EG/EF$ in terms of $t$.",
+    "summaryZh": "圆的两条弦 $AB,CD$ 相交于圆内一点 $E$。点 $M$ 位于线段 $EB$ 内部。过 $D,E,M$ 三点的圆在 $E$ 点的切线分别与直线 $BC,AC$ 交于 $F,G$。若 $AM/AB=t$，求用 $t$ 表示的 $EG/EF$。",
+    "answer": "$\\displaystyle \\frac{EG}{EF}=\\frac{t}{1-t}$.",
+    "answerZh": "$\\displaystyle \\frac{EG}{EF}=\\frac{t}{1-t}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1990/1990_eng.pdf#page=1",
+    "methods": [{
+      "title": "Introduce a cyclic auxiliary point and use similarity",
+      "titleZh": "引入辅助共圆点并利用相似三角形",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Power of a point","zh":"点幂"},{"en":"Tangent-chord theorem","zh":"切线弦定理"},{"en":"Similar triangles","zh":"相似三角形"}],
+      "steps": [
+        "Write $EA=a$, $EB=b$, and $EM=m$. Let the circle through $C,D,M$ meet line $AB$ again at $P$. Applying power of $E$ first to the original circle and then to this auxiliary circle gives $$EA\\cdot EB=EC\\cdot ED=EM\\cdot EP.$$ Hence $EP=ab/m$. Since $0<m<b$, the order on the line is $P,A,E,M,B$.",
+        "Let $\\ell$ be the tangent at $E$ to the circle through $D,E,M$. The tangent-chord theorem gives $\\angle(\\ell,ED)=\\angle EMD$. Because $E,M,P$ are collinear and $C,D,M,P$ are cyclic, $\\angle EMD=\\angle PMD=\\angle PCD$. As $C,D,E$ are collinear, it follows that $\\ell\\parallel PC$.",
+        "Now $E,P,A,B$ are collinear, $F,B,C$ are collinear, $G,A,C$ are collinear, and $EF,EG\\parallel PC$. Therefore the relevant similar triangles give $$\\frac{EF}{PC}=\\frac{EB}{PB},\\qquad \\frac{EG}{PC}=\\frac{EA}{PA}.$$",
+        "From the order of the points, $$PB=EP+EB=\\frac{b(a+m)}m,\\qquad PA=EP-EA=\\frac{a(b-m)}m.$$ Consequently $$\\frac{EG}{EF}=\\frac{EA}{PA}\\frac{PB}{EB}=\\frac{a+m}{b-m}=\\frac{AM}{MB}.$$",
+        "Finally $AM/AB=t$ and $MB=AB-AM=(1-t)AB$, so $$\\boxed{\\frac{EG}{EF}=\\frac{t}{1-t}}.$$"
+      ],
+      "stepsZh": [
+        "记 $EA=a$、$EB=b$、$EM=m$。过 $C,D,M$ 的圆再次交直线 $AB$ 于 $P$。先后对原圆和这个辅助圆使用点 $E$ 的幂，得到 $$EA\\cdot EB=EC\\cdot ED=EM\\cdot EP.$$ 因而 $EP=ab/m$。由于 $0<m<b$，直线上各点的顺序为 $P,A,E,M,B$。",
+        "设 $\\ell$ 是过 $D,E,M$ 的圆在 $E$ 点的切线。由切线弦定理，$\\angle(\\ell,ED)=\\angle EMD$。又因 $E,M,P$ 共线且 $C,D,M,P$ 共圆，故 $\\angle EMD=\\angle PMD=\\angle PCD$。再由 $C,D,E$ 共线可知 $\\ell\\parallel PC$。",
+        "此时 $E,P,A,B$ 共线，$F,B,C$ 共线，$G,A,C$ 共线，并且 $EF,EG\\parallel PC$。由相似三角形可得 $$\\frac{EF}{PC}=\\frac{EB}{PB},\\qquad \\frac{EG}{PC}=\\frac{EA}{PA}$$。",
+        "根据各点顺序，$$PB=EP+EB=\\frac{b(a+m)}m,\\qquad PA=EP-EA=\\frac{a(b-m)}m.$$ 所以 $$\\frac{EG}{EF}=\\frac{EA}{PA}\\frac{PB}{EB}=\\frac{a+m}{b-m}=\\frac{AM}{MB}$$。",
+        "最后，$AM/AB=t$，而 $MB=AB-AM=(1-t)AB$，故 $$\\boxed{\\frac{EG}{EF}=\\frac{t}{1-t}}$$。"
+      ]
+    }]
+  },
+  "imo-1990-q2": {
+    "summary": "Let $n\\ge3$ and let $E$ consist of $2n-1$ distinct points on a circle. Exactly $k$ points are colored black. The coloring is good if two black points bound an arc whose interior contains exactly $n$ points of $E$. Find the least $k$ for which every coloring is good.",
+    "summaryZh": "设 $n\\ge3$，集合 $E$ 由圆周上 $2n-1$ 个不同的点组成，其中恰有 $k$ 个点染成黑色。若存在两个黑点，使它们之间某一段弧的内部恰含 $E$ 中的 $n$ 个点，则称该染色为“好的”。求保证任意染色都是好的最小 $k$。",
+    "answer": "$k_{\\min}=n-1$ when $n\\equiv2\\pmod3$, and $k_{\\min}=n$ otherwise.",
+    "answerZh": "当 $n\\equiv2\\pmod3$ 时，$k_{\\min}=n-1$；其余情形下，$k_{\\min}=n$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1990/1990_eng.pdf#page=1",
+    "methods": [{
+      "title": "Convert the forbidden pairs into odd cycles",
+      "titleZh": "把禁配关系转化为奇圈",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Graph coloring","zh":"图染色"},{"en":"Cyclic permutations","zh":"循环置换"},{"en":"Independent sets in cycles","zh":"圈图中的独立集"}],
+      "steps": [
+        "Label the points $0,1,\\ldots,2n-2$ clockwise, with indices modulo $N=2n-1$. The clockwise arc from $i$ to $i+n+1$ has exactly $n$ labeled points in its interior. Thus a coloring is not good precisely when no two black vertices are joined by an edge $i\\sim i+n+1$.",
+        "Consider the permutation $T(i)=i+n+1\\pmod N$. Its cycles are exactly the connected components of this graph. Their number is $$d=\\gcd(N,n+1)=\\gcd(2n-1,n+1)=\\gcd(3,n+1),$$ so $d$ is either $1$ or $3$. Every component has length $L=N/d$, which is odd.",
+        "A set containing no adjacent vertices in an odd cycle of length $L$ has at most $(L-1)/2$ vertices, and this bound is attained by taking alternating vertices and omitting one at the closing edge. Hence the largest possible number of black points in a coloring that is not good is $$d\\frac{L-1}{2}=\\frac{N-d}{2}.$$",
+        "Therefore the least number that forces a good coloring is $$k_{\\min}=\\frac{N-d}{2}+1.$$ If $n\\equiv2\\pmod3$, then $d=3$ and this equals $n-1$; otherwise $d=1$ and it equals $n$.",
+        "The alternating constructions in every component contain exactly $(N-d)/2$ black points and have no forbidden pair, so the lower bounds are genuine. This proves both minimality and sufficiency."
+      ],
+      "stepsZh": [
+        "按顺时针把各点编号为 $0,1,\\ldots,2n-2$，下标按 $N=2n-1$ 取模。从 $i$ 到 $i+n+1$ 的顺时针弧内部恰有 $n$ 个已编号点。因此，染色不是“好的”当且仅当任意两个黑点都不形成边 $i\\sim i+n+1$。",
+        "考虑置换 $T(i)=i+n+1\\pmod N$。它的各个循环恰好是上述图的连通分支。循环数为 $$d=\\gcd(N,n+1)=\\gcd(2n-1,n+1)=\\gcd(3,n+1),$$ 所以 $d$ 只能是 $1$ 或 $3$。每个循环的长度为 $L=N/d$，且 $L$ 为奇数。",
+        "在长度为奇数 $L$ 的圈上，不含相邻顶点的集合至多有 $(L-1)/2$ 个顶点；交替选点并在闭合处少选一个即可达到该上界。因此，不是“好的”染色中黑点数的最大值为 $$d\\frac{L-1}{2}=\\frac{N-d}{2}$$。",
+        "故迫使染色为“好的”的最小黑点数是 $$k_{\\min}=\\frac{N-d}{2}+1.$$ 当 $n\\equiv2\\pmod3$ 时，$d=3$，上式等于 $n-1$；否则 $d=1$，上式等于 $n$。",
+        "在每个循环中交替取点的构造恰含 $(N-d)/2$ 个黑点，而且不存在禁配黑点对，因此上述下界确实可以达到。由此同时证明了充分性与最小性。"
+      ]
+    }]
+  },
+  "imo-1990-q3": {
+    "summary": "Determine all integers $n>1$ for which $(2^n+1)/n^2$ is an integer.",
+    "summaryZh": "求所有满足 $(2^n+1)/n^2$ 为整数的整数 $n>1$。",
+    "answer": "$n=3$.",
+    "answerZh": "$n=3$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1990/1990_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use the least prime divisor and a 3-adic valuation",
+      "titleZh": "利用最小素因子与 3-adic 估值",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Multiplicative order","zh":"乘法阶"},{"en":"Prime valuations","zh":"素数估值"},{"en":"Infinite descent on prime divisors","zh":"素因子递降"}],
+      "steps": [
+        "Suppose $n^2\\mid2^n+1$. Then $n$ is odd, since the numerator is odd. Let $p$ be the least prime divisor of $n$. Because $2^n\\equiv-1\\pmod p$, the order of $2$ modulo $p$ is even, say $2d$, with $d\\mid n$ and $2^d\\equiv-1\\pmod p$. Also $2d\\mid p-1$, so $d<p$.",
+        "Every prime divisor of $d$ is a prime divisor of the odd integer $n$, and hence is at least $p$. Since $d<p$, this forces $d=1$. Thus $p\\mid2^1+1=3$, and the least prime divisor of $n$ is $p=3$.",
+        "Write $n=3^a u$, where $a\\ge1$, $u$ is odd, and $3\\nmid u$. Since every such $u$ is congruent to $1,5,$ or $7$ modulo $9$, one checks that $v_3(2^u+1)=1$. Repeatedly using $x^3+1=(x+1)(x^2-x+1)$, whose second factor has 3-adic valuation $1$ when $3\\mid x+1$, gives $$v_3(2^{3^a u}+1)=a+1.$$",
+        "The divisibility by $n^2$ requires $2a\\le a+1$, hence $a=1$. Therefore $n=3u$ with $3\\nmid u$.",
+        "If $u>1$, let $q$ be its least prime divisor. Apply the order argument to $q$: there is a positive divisor $d$ of $n$ with $d<q$ and $q\\mid2^d+1$. All prime factors of $u$ are at least $q$, while $n=3u$, so $d<q$ and $d\\mid n$ imply $d=1$ or $d=3$. This would make $q$ divide $3$ or $9$, impossible because $q\\ge5$. Hence $u=1$ and $n=3$.",
+        "Conversely, $(2^3+1)/3^2=1$, so $n=3$ indeed works and is the unique solution."
+      ],
+      "stepsZh": [
+        "设 $n^2\\mid2^n+1$。由于分子为奇数，$n$ 必为奇数。令 $p$ 为 $n$ 的最小素因子。由 $2^n\\equiv-1\\pmod p$，$2$ 模 $p$ 的阶为偶数，记为 $2d$；于是 $d\\mid n$ 且 $2^d\\equiv-1\\pmod p$。又 $2d\\mid p-1$，故 $d<p$。",
+        "$d$ 的每个素因子也是奇数 $n$ 的素因子，因而不小于 $p$。但 $d<p$，所以只能有 $d=1$。于是 $p\\mid2^1+1=3$，从而 $n$ 的最小素因子为 $p=3$。",
+        "写成 $n=3^a u$，其中 $a\\ge1$，$u$ 为奇数且 $3\\nmid u$。这样的 $u$ 模 $9$ 只能为 $1,5,7$，直接检验得 $v_3(2^u+1)=1$。反复使用 $x^3+1=(x+1)(x^2-x+1)$；当 $3\\mid x+1$ 时，第二个因子的 3-adic 估值为 $1$，故 $$v_3(2^{3^a u}+1)=a+1$$。",
+        "$n^2$ 整除分子要求 $2a\\le a+1$，所以 $a=1$。因此 $n=3u$ 且 $3\\nmid u$。",
+        "若 $u>1$，设 $q$ 为 $u$ 的最小素因子。对 $q$ 重复乘法阶论证，存在 $n$ 的正因子 $d<q$，使 $q\\mid2^d+1$。$u$ 的所有素因子都不小于 $q$，而 $n=3u$，所以 $d<q$ 且 $d\\mid n$ 迫使 $d=1$ 或 $d=3$。于是 $q$ 将整除 $3$ 或 $9$，但 $q\\ge5$，矛盾。因此 $u=1$，即 $n=3$。",
+        "反之，$(2^3+1)/3^2=1$，所以 $n=3$ 确实满足条件，并且是唯一解。"
+      ]
+    }]
+  },
+  "imo-1990-q4": {
+    "summary": "Let $\\mathbb Q_+$ be the positive rational numbers. Construct a function $f:\\mathbb Q_+\\to\\mathbb Q_+$ such that $$f(xf(y))=\\frac{f(x)}y$$ for all $x,y\\in\\mathbb Q_+$.",
+    "summaryZh": "设 $\\mathbb Q_+$ 为正有理数集。构造函数 $f:\\mathbb Q_+\\to\\mathbb Q_+$，使对任意 $x,y\\in\\mathbb Q_+$ 都有 $$f(xf(y))=\\frac{f(x)}y$$。",
+    "answer": "Such a function exists; pair the primes and rotate every pair of prime exponents by $90^\\circ$.",
+    "answerZh": "这样的函数存在；把素数两两配对，并把每一对素因子指数作 $90^\\circ$ 旋转即可。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1990/1990_eng.pdf#page=2",
+    "methods": [{
+      "title": "Pair primes and rotate exponent vectors",
+      "titleZh": "素数配对并旋转指数向量",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Prime factorization","zh":"素因数分解"},{"en":"Group homomorphisms","zh":"群同态"}],
+      "steps": [
+        "List the primes as $p_1,p_2,p_3,p_4,\\ldots$ and pair them as $(p_1,p_2),(p_3,p_4),\\ldots$. Every positive rational has a unique expression $$x=\\prod_{j\\ge1}p_{2j-1}^{a_j}p_{2j}^{b_j},$$ where $a_j,b_j\\in\\mathbb Z$ and only finitely many are nonzero.",
+        "Define $$f(x)=\\prod_{j\\ge1}p_{2j-1}^{-b_j}p_{2j}^{a_j}.$$ This is again a positive rational. On every exponent pair the map is $(a_j,b_j)\\mapsto(-b_j,a_j)$.",
+        "Adding exponent vectors shows that $f$ is multiplicative: $f(xz)=f(x)f(z)$. Applying the quarter-turn twice sends $(a_j,b_j)$ to $(-a_j,-b_j)$, so $$f(f(y))=y^{-1}.$$",
+        "Therefore, for all positive rationals $x,y$, $$f(xf(y))=f(x)f(f(y))=f(x)y^{-1}=\\frac{f(x)}y.$$ Thus the displayed construction satisfies the required equation."
+      ],
+      "stepsZh": [
+        "把所有素数依次记为 $p_1,p_2,p_3,p_4,\\ldots$，并配成 $(p_1,p_2),(p_3,p_4),\\ldots$。每个正有理数都有唯一表示 $$x=\\prod_{j\\ge1}p_{2j-1}^{a_j}p_{2j}^{b_j},$$ 其中 $a_j,b_j\\in\\mathbb Z$，且只有有限多个指数非零。",
+        "定义 $$f(x)=\\prod_{j\\ge1}p_{2j-1}^{-b_j}p_{2j}^{a_j}.$$ 这仍是正有理数。在每一对指数上，该映射就是 $(a_j,b_j)\\mapsto(-b_j,a_j)$。",
+        "指数向量相加说明 $f$ 具有乘法性：$f(xz)=f(x)f(z)$。连续作两次四分之一圈旋转，会把 $(a_j,b_j)$ 变成 $(-a_j,-b_j)$，所以 $$f(f(y))=y^{-1}$$。",
+        "于是对任意正有理数 $x,y$，$$f(xf(y))=f(x)f(f(y))=f(x)y^{-1}=\\frac{f(x)}y.$$ 因此上述构造满足题目要求。"
+      ]
+    }]
+  },
+  "imo-1990-q5": {
+    "summary": "Starting from an integer $n_0>1$, players $A,B$ alternately choose $n_1,n_2,\\ldots$. From $n_{2k}$, $A$ chooses $n_{2k+1}$ with $n_{2k}\\le n_{2k+1}\\le n_{2k}^2$; from $n_{2k+1}$, $B$ chooses $n_{2k+2}$ so that $n_{2k+1}/n_{2k+2}$ is a positive power of a prime. $A$ wins by choosing $1990$, and $B$ by choosing $1$. Classify the initial values for which (a) $A$ can force a win, (b) $B$ can force a win, or (c) neither can force a win.",
+    "summaryZh": "从整数 $n_0>1$ 开始，玩家 $A,B$ 交替选择 $n_1,n_2,\\ldots$。已知 $n_{2k}$ 时，$A$ 选择满足 $n_{2k}\\le n_{2k+1}\\le n_{2k}^2$ 的整数；已知 $n_{2k+1}$ 时，$B$ 选择 $n_{2k+2}$，使 $n_{2k+1}/n_{2k+2}$ 是某个素数的正整数次幂。$A$ 选到 $1990$ 即获胜，$B$ 选到 $1$ 即获胜。分别求：（a）$A$ 有必胜策略；（b）$B$ 有必胜策略；（c）双方都没有必胜策略时的初值。",
+    "answer": "(a) $n_0\\ge8$; (b) $n_0\\in\\{2,3,4,5\\}$; (c) $n_0\\in\\{6,7\\}$.",
+    "answerZh": "（a）$n_0\\ge8$；（b）$n_0\\in\\{2,3,4,5\\}$；（c）$n_0\\in\\{6,7\\}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1990/1990_eng.pdf#page=2",
+    "methods": [{
+      "title": "Build forcing intervals and two drawing strategies",
+      "titleZh": "构造迫使区间与两种保和策略",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Combinatorial games","zh":"组合博弈"},{"en":"Strategy construction","zh":"策略构造"},{"en":"Prime-power divisors","zh":"素数幂因子"}],
+      "steps": [
+        "First suppose $8\\le n\\le1990$. Player $A$ uses the following target according to the current even-indexed value: $$\\begin{array}{c|ccccc}n&8\text{--}10&11\text{--}14&15\text{--}20&21\text{--}44&45\text{--}1990\\\\ \\hline A\text{'s choice}&60&105&210&420&1990.\\end{array}$$ Every choice lies between $n$ and $n^2$.",
+        "After the choices $60,105,210,420$, every legal reply by $B$ is respectively among $$\\{12,15,20,30\\},\\quad\\{15,21,35\\},\\quad\\{30,42,70,105\\},\\quad\\{60,84,105,140,210\\}.$$ Each reply belongs to a later interval of the table, so repeated play reaches the last interval and then $A$ chooses $1990$.",
+        "For $n>1990$, let $A$ choose $m=60\\lceil n/60\\rceil$. Then $n\\le m<n+60<2n\\le n^2$. Whatever prime power $B$ removes, the reply is divisible by $15$ if the prime is $2$, by $20$ if it is $3$, by $12$ if it is $5$, and by $60$ otherwise. It is at least $12$ and at most $m/2<n$. Repeating decreases the current value until it is at most $1990$ but at least $8$, where the table wins. Hence $A$ wins for every $n_0\\ge8$.",
+        "Now let $2\\le n\\le5$. Player $A$ can choose only $m\\le n^2\\le25$, and such an $m$ has at most two distinct prime divisors. If $m$ is a prime power, $B$ divides by all of it and chooses $1$. Otherwise write $m=p^a q^b$ and let $B$ remove the larger of $p^a,q^b$; the remaining one is at most $\\sqrt m\\le n$. Unless it is $1$, the same argument repeats at a nonincreasing smaller state, and $B$ eventually chooses $1$. Thus $B$ wins exactly for $n_0\\in\\{2,3,4,5\\}$.",
+        "For $n_0=6$ or $7$, $A$ can prevent $B$ from forcing $1$: choose $30$ initially and whenever the current value is $6,10,$ or $15$. From $30$, every legal reply that is not $1$ can be kept among $6,10,15$, and choosing $30$ is always legal. Thus $B$ has no winning strategy.",
+        "Conversely, $B$ can prevent $A$ from forcing $1990$ by keeping every even-indexed value at most $7$. When $A$ chooses $m\\le49$ with at most two distinct prime divisors, remove one whole prime-power factor so that the remainder is at most $\\sqrt m\\le7$. The only numbers at most $49$ with at least three distinct prime divisors are $30$ and $42$; removing $5$ or $7$ leaves $6$. Hence $A$ has no winning strategy either. Therefore $6$ and $7$ are precisely the drawing initial values."
+      ],
+      "stepsZh": [
+        "先设 $8\\le n\\le1990$。玩家 $A$ 根据当前偶数步的数值采用下表目标：$$\\begin{array}{c|ccccc}n&8\text{--}10&11\text{--}14&15\text{--}20&21\text{--}44&45\text{--}1990\\\\ \\hline A&60&105&210&420&1990.\\end{array}$$ 每个选择都位于 $n$ 与 $n^2$ 之间。",
+        "当 $A$ 分别选择 $60,105,210,420$ 时，$B$ 的所有合法回复依次属于 $$\\{12,15,20,30\\},\\quad\\{15,21,35\\},\\quad\\{30,42,70,105\\},\\quad\\{60,84,105,140,210\\}.$$ 每个回复都进入表中更靠后的区间，所以重复操作后必到达最后一个区间，此时 $A$ 选择 $1990$。",
+        "若 $n>1990$，令 $A$ 选择 $m=60\\lceil n/60\\rceil$。则 $n\\le m<n+60<2n\\le n^2$。不论 $B$ 除去哪个素数幂，回复在该素数为 $2,3,5$ 时分别仍被 $15,20,12$ 整除，其他情形下仍被 $60$ 整除。因此回复至少为 $12$，且至多为 $m/2<n$。反复操作会把当前值降到 $8$ 至 $1990$ 之间，再由上表获胜。因此对所有 $n_0\\ge8$，$A$ 均有必胜策略。",
+        "再设 $2\\le n\\le5$。此时 $A$ 只能选择 $m\\le n^2\\le25$，而这样的 $m$ 至多有两个不同素因子。若 $m$ 是素数幂，$B$ 除去整个 $m$ 而选到 $1$。否则写成 $m=p^a q^b$，$B$ 除去 $p^a,q^b$ 中较大的一个，留下的数不超过 $\\sqrt m\\le n$。若尚未得到 $1$，就在不增且最终严格下降的状态重复此策略，故 $B$ 终将选到 $1$。所以 $B$ 恰在 $n_0\\in\\{2,3,4,5\\}$ 时必胜。",
+        "当 $n_0=6$ 或 $7$ 时，$A$ 可以阻止 $B$ 强制得到 $1$：先选 $30$，此后每当当前值为 $6,10,15$ 时仍选 $30$。从 $30$ 出发，所有不为 $1$ 的合法回复可保持在 $6,10,15$ 中，而选择 $30$ 始终合法。因此 $B$ 没有必胜策略。",
+        "反过来，$B$ 也能阻止 $A$ 强制得到 $1990$，方法是让每个偶数步的数都不超过 $7$。若 $A$ 选择的 $m\\le49$ 至多含两个不同素因子，$B$ 除去一个完整素数幂因子，使余数不超过 $\\sqrt m\\le7$。不超过 $49$ 且含至少三个不同素因子的数只有 $30,42$；分别除去 $5$ 或 $7$ 后都留下 $6$。所以 $A$ 也没有必胜策略。故恰有初值 $6,7$ 属于双方均无必胜策略的情形。"
+      ]
+    }]
+  },
+  "imo-1990-q6": {
+    "summary": "Prove that there is a convex equiangular $1990$-gon whose side lengths, in some order, are $1^2,2^2,\\ldots,1990^2$.",
+    "summaryZh": "证明：存在一个凸的等角 $1990$ 边形，其 $1990$ 条边的长度按某种顺序恰为 $1^2,2^2,\\ldots,1990^2$。",
+    "answer": "Such a polygon exists; the proof explicitly assigns the squared lengths to the $1990$ equally spaced directions.",
+    "answerZh": "这样的多边形存在；证明给出了把这些平方长度分配到 $1990$ 个等间隔方向的显式方法。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1990/1990_eng.pdf#page=2",
+    "methods": [{
+      "title": "Cancel paired vectors with fifth and 199th roots of unity",
+      "titleZh": "用五次与 199 次单位根消去配对向量",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Roots of unity","zh":"单位根"},{"en":"Vector polygons","zh":"向量多边形"},{"en":"Convexity by turning angles","zh":"由转角判定凸性"}],
+      "steps": [
+        "Put $\\alpha=e^{2\\pi i/5}$ and $\\beta=e^{2\\pi i/199}$. For $0\\le p<5$ and $0\\le q<199$, set $r=199p+q+1$ and $u_{p,q}=\\alpha^p\\beta^q$. Assign to direction $u_{p,q}$ the vector $r^2u_{p,q}$ and to the opposite direction the vector $-(1991-r)^2u_{p,q}$. As $r$ runs from $1$ to $995$, the vector lengths are exactly $1^2,2^2,\\ldots,1990^2$.",
+        "The sum of the paired vectors is $$\\sum_{p,q}\\bigl(r^2-(1991-r)^2\\bigr)u_{p,q}=1991\\sum_{p,q}(398p+2q-1989)\\alpha^p\\beta^q.$$ Each term separates into a product containing one of $$\\sum_{p=0}^4\\alpha^p,\\quad \\sum_{p=0}^4p\\alpha^p,\\quad \\sum_{q=0}^{198}\\beta^q,\\quad \\sum_{q=0}^{198}q\\beta^q,$$ and in every case the other factor is a zero unweighted root sum. Hence the total vector sum is zero.",
+        "Because $5$ and $199$ are coprime, the $995$ numbers $u_{p,q}$ are precisely the $995$th roots of unity. Since $995$ is odd, these directions together with their opposites are precisely the $1990$ equally spaced directions. Arrange the constructed vectors in increasing direction. Their zero sum makes them close to a $1990$-gon, and consecutive side directions turn through exactly $2\\pi/1990$, so all interior angles are equal.",
+        "It remains to justify convexity despite the unequal lengths. Write the ordered sides as $v_j=\\ell_j e^{2\\pi i j/1990}$ with every $\\ell_j>0$. Fix a side direction and rotate it to the positive real axis. For a vertex reached after $s$ subsequent edges, its signed height is $$H_s=\\sum_{j=0}^{s-1}\\ell_j\\sin\\frac{2\\pi j}{1990}.$$",
+        "For $2\\le s\\le995$, every nonzero sine in this sum is positive, so $H_s>0$. For $996\\le s\\le1989$, use closure to write $H_s=-\\sum_{j=s}^{1989}\\ell_j\\sin(2\\pi j/1990)>0$, because every sine in the remaining range is negative. Thus every nonadjacent vertex lies strictly on the same side of each side-line. The closed equiangular polygon is therefore strictly convex, completing the construction."
+      ],
+      "stepsZh": [
+        "令 $\\alpha=e^{2\\pi i/5}$、$\\beta=e^{2\\pi i/199}$。对 $0\\le p<5$、$0\\le q<199$，置 $r=199p+q+1$、$u_{p,q}=\\alpha^p\\beta^q$。在方向 $u_{p,q}$ 上放置向量 $r^2u_{p,q}$，在相反方向放置向量 $-(1991-r)^2u_{p,q}$。当 $r$ 遍历 $1$ 到 $995$ 时，所有向量长度恰为 $1^2,2^2,\\ldots,1990^2$。",
+        "每对向量之和的总和为 $$\\sum_{p,q}\\bigl(r^2-(1991-r)^2\\bigr)u_{p,q}=1991\\sum_{p,q}(398p+2q-1989)\\alpha^p\\beta^q.$$ 展开后，每项都可分离成含有下列某个和的乘积：$$\\sum_{p=0}^4\\alpha^p,\\quad \\sum_{p=0}^4p\\alpha^p,\\quad \\sum_{q=0}^{198}\\beta^q,\\quad \\sum_{q=0}^{198}q\\beta^q.$$ 而每项的另一个因子总含有一个等于零的不加权单位根和。因此全部向量之和为零。",
+        "因为 $5$ 与 $199$ 互素，$995$ 个数 $u_{p,q}$ 恰为全部 $995$ 次单位根。又因 $995$ 为奇数，这些方向与其反方向合起来恰是 $1990$ 个等间隔方向。按方向递增排列上述向量；向量总和为零，所以它们首尾相接形成 $1990$ 边形。相邻边方向的转角恒为 $2\\pi/1990$，故所有内角相等。",
+        "还需证明边长不等时所得多边形仍然凸。把有序边写成 $v_j=\\ell_j e^{2\\pi i j/1990}$，其中每个 $\\ell_j>0$。固定一条边并旋转，使其方向成为正实轴。沿后续边到达第 $s$ 个顶点时，其相对该边直线的有向高度为 $$H_s=\\sum_{j=0}^{s-1}\\ell_j\\sin\\frac{2\\pi j}{1990}$$。",
+        "当 $2\\le s\\le995$ 时，上式中所有非零正弦均为正，故 $H_s>0$。当 $996\\le s\\le1989$ 时，利用闭合条件改写为 $H_s=-\\sum_{j=s}^{1989}\\ell_j\\sin(2\\pi j/1990)>0$，因为余下范围内的正弦全部为负。因此，对每条边而言，所有非相邻顶点都严格位于其支撑直线的同一侧。故这个闭合等角多边形严格凸，构造完成。"
+      ]
+    }]
+  }
+}
