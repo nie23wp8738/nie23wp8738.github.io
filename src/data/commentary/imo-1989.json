@@ -1,0 +1,158 @@
+{
+  "imo-1989-q1": {
+    "summary": "Prove that $\\{1,2,\\ldots,1989\\}$ can be partitioned into $117$ pairwise disjoint sets $A_1,\\ldots,A_{117}$ such that every $A_i$ has $17$ elements and all $117$ sets have the same sum.",
+    "summaryZh": "证明：集合 $\\{1,2,\\ldots,1989\\}$ 可以分成 $117$ 个两两不交的集合 $A_1,\\ldots,A_{117}$，使每个 $A_i$ 都含有 $17$ 个元素，并且这 $117$ 个集合中的元素和全部相等。",
+    "answer": "Such a partition exists; each set may be constructed to have sum $16915$.",
+    "answerZh": "这样的划分存在；可以构造出每组元素和均为 $16915$ 的划分。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1989/1989_eng.pdf#page=1",
+    "methods": [{
+      "title": "Build equal-sum triples and complementary pairs",
+      "titleZh": "构造等和三元组与互补数对",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Constructive combinatorics","zh":"构造组合"},{"en":"Set partitions","zh":"集合划分"},{"en":"Arithmetic progressions","zh":"等差数列"}],
+      "steps": [
+        "First partition $\\{1,\\ldots,351\\}$ into $117$ triples of sum $528$. For $1\\le i\\le59$ put $$B_i=\\{2i-1,235-i,294-i\\},$$ and for $1\\le i\\le58$ put $$C_i=\\{2i,176-i,352-i\\}.$$ In both formulas the three entries add to $528$.",
+        "These triples are disjoint and exhaustive. Their first entries are respectively the odd and even integers from $1$ to $117$; their second entries cover $176,\\ldots,234$ and $118,\\ldots,175$; their third entries cover $235,\\ldots,293$ and $294,\\ldots,351$.",
+        "Pair the remaining integers by $$\\{352+j,1989-j\\},\\qquad j=0,1,\\ldots,818.$$ The first coordinates cover $352,\\ldots,1170$, the second cover $1171,\\ldots,1989$, and every pair has sum $2341$.",
+        "There are $819=7\\cdot117$ such pairs. Divide them arbitrarily into $117$ batches of seven pairs, and adjoin one batch to each of the $117$ triples.",
+        "Every resulting set contains $3+7\\cdot2=17$ integers and has sum $$528+7\\cdot2341=16915.$$ The sets are disjoint and exhaust all integers from $1$ through $1989$, proving the claim."
+      ],
+      "stepsZh": [
+        "先把 $\\{1,\\ldots,351\\}$ 分成 $117$ 个和为 $528$ 的三元组。对 $1\\le i\\le59$，令 $$B_i=\\{2i-1,235-i,294-i\\};$$ 对 $1\\le i\\le58$，令 $$C_i=\\{2i,176-i,352-i\\}.$$ 两类三元组的三个数之和都等于 $528$。",
+        "这些三元组两两不交且恰好覆盖 $1$ 到 $351$。第一项分别遍历 $1$ 到 $117$ 的奇数和偶数；第二项分别覆盖 $176,\\ldots,234$ 与 $118,\\ldots,175$；第三项分别覆盖 $235,\\ldots,293$ 与 $294,\\ldots,351$。",
+        "把其余整数配成 $$\\{352+j,1989-j\\},\\qquad j=0,1,\\ldots,818.$$ 每对的第一项覆盖 $352,\\ldots,1170$，第二项覆盖 $1171,\\ldots,1989$，且每一对的和都是 $2341$。",
+        "这样的数对共有 $819=7\\cdot117$ 个。把它们分成 $117$ 批，每批含七对，再把每批分别并入一个三元组。",
+        "所得每个集合含有 $3+7\\cdot2=17$ 个整数，并且元素和为 $$528+7\\cdot2341=16915.$$ 它们两两不交并覆盖 $1$ 到 $1989$ 的全部整数，构造完成。"
+      ]
+    }]
+  },
+  "imo-1989-q2": {
+    "summary": "Let $ABC$ be an acute triangle. The internal bisector of $\\angle A$ meets its circumcircle again at $A_1$; define $B_1,C_1$ cyclically. The line $AA_1$ meets the external bisectors of $\\angle B$ and $\\angle C$ at $A_0$; define $B_0,C_0$ cyclically. Prove (i) $[A_0B_0C_0]=2[AC_1BA_1CB_1]$, and (ii) $[A_0B_0C_0]\\ge4[ABC]$.",
+    "summaryZh": "设 $ABC$ 为锐角三角形。$\\angle A$ 的内角平分线再次交外接圆于 $A_1$，循环定义 $B_1,C_1$。直线 $AA_1$ 与 $\\angle B,\\angle C$ 的外角平分线交于 $A_0$，循环定义 $B_0,C_0$。证明：（i）$[A_0B_0C_0]=2[AC_1BA_1CB_1]$；（ii）$[A_0B_0C_0]\\ge4[ABC]$。",
+    "answer": "Both assertions hold; equality in (ii) occurs exactly when $ABC$ is equilateral.",
+    "answerZh": "两条结论均成立；第（ii）问等号当且仅当 $ABC$ 为正三角形时成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1989/1989_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use the excentral triangle and area decomposition",
+      "titleZh": "利用旁心三角形与面积分割",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Angle bisectors and excentres","zh":"角平分线与旁心"},{"en":"Area decomposition","zh":"面积分割"},{"en":"AM-GM inequality","zh":"均值不等式"}],
+      "steps": [
+        "Let $I$ be the incentre of $ABC$. By their definitions, $A_0,B_0,C_0$ are the excentres opposite $A,B,C$. The six points on the circumcircle occur in the order $A,C_1,B,A_1,C,B_1$, so the corresponding convex hexagon contains $ABC$ and hence $I$.",
+        "The standard in/excentre midpoint relation gives $C_1$ as the midpoint of $IC_0$, and cyclically $A_1$ and $B_1$ are the midpoints of $IA_0$ and $IB_0$. Therefore, for example, $$[IAC_1]=\\tfrac12[IAC_0],\\qquad [IC_1B]=\\tfrac12[IC_0B].$$",
+        "Join $I$ to all six vertices of the hexagon and add the six resulting midpoint identities. The six doubled triangles exactly partition the excentral triangle $A_0B_0C_0$. Hence $$[AC_1BA_1CB_1]=\\tfrac12[A_0B_0C_0],$$ proving (i).",
+        "For (ii), write $a=BC,b=CA,c=AB$, $s=(a+b+c)/2$, and $\\Delta=[ABC]$. If $r_a$ is the distance from $A_0$ to each side-line of $ABC$, then comparing the areas on the two sides of $A_0$ gives $$(b+c-a)r_a=2\\Delta,$$ so $$r_a=\\frac{\\Delta}{s-a},$$ and cyclically $r_b=\\Delta/(s-b)$ and $r_c=\\Delta/(s-c)$.",
+        "The excentral triangle consists of $ABC$ and the three triangles on its sides, so $$\\frac{[A_0B_0C_0]}{\\Delta}=1+\\frac12\\left(\\frac a{s-a}+\\frac b{s-b}+\\frac c{s-c}\\right).$$ Put $x=s-a,y=s-b,z=s-c>0$. Since $a=y+z$ and cyclically, the right side becomes $$1+\\frac12\\left(\\frac xy+\\frac yx+\\frac yz+\\frac zy+\\frac zx+\\frac xz\\right)\\ge4.$$ Equality holds exactly when $x=y=z$, equivalently $a=b=c$."
+      ],
+      "stepsZh": [
+        "设 $I$ 为 $ABC$ 的内心。根据定义，$A_0,B_0,C_0$ 分别是 $A,B,C$ 所对的旁心。六点在外接圆上的顺序为 $A,C_1,B,A_1,C,B_1$，所以相应凸六边形包含 $ABC$，从而也包含 $I$。",
+        "内心与旁心的标准中点关系说明 $C_1$ 是 $IC_0$ 的中点；循环地，$A_1,B_1$ 分别是 $IA_0,IB_0$ 的中点。因此例如 $$[IAC_1]=\\tfrac12[IAC_0],\\qquad [IC_1B]=\\tfrac12[IC_0B]$$。",
+        "连接 $I$ 与六边形的六个顶点，并把六个中点面积关系相加。放大后的六个小三角形恰好分割旁心三角形 $A_0B_0C_0$，故 $$[AC_1BA_1CB_1]=\\tfrac12[A_0B_0C_0]$$，第（i）问得证。",
+        "对第（ii）问，记 $a=BC,b=CA,c=AB$、$s=(a+b+c)/2$、$\\Delta=[ABC]$。若 $r_a$ 是 $A_0$ 到 $ABC$ 三条边所在直线的距离，则比较 $A_0$ 两侧的面积可得 $$(b+c-a)r_a=2\\Delta,$$ 因而 $$r_a=\\frac{\\Delta}{s-a}$$。循环地，$r_b=\\Delta/(s-b)$、$r_c=\\Delta/(s-c)$。",
+        "旁心三角形由 $ABC$ 及三条边外侧的三个三角形组成，所以 $$\\frac{[A_0B_0C_0]}{\\Delta}=1+\\frac12\\left(\\frac a{s-a}+\\frac b{s-b}+\\frac c{s-c}\\right).$$ 令 $x=s-a,y=s-b,z=s-c>0$。由 $a=y+z$ 及其循环式，右边等于 $$1+\\frac12\\left(\\frac xy+\\frac yx+\\frac yz+\\frac zy+\\frac zx+\\frac xz\\right)\\ge4$$。等号当且仅当 $x=y=z$，即 $a=b=c$。"
+      ]
+    }]
+  },
+  "imo-1989-q3": {
+    "summary": "Let $S$ be a set of $n$ points in the plane, with no three collinear. Suppose that for every $P\\in S$ there are at least $k$ points of $S$ that are all at the same distance from $P$. Prove $$k<\\frac12+\\sqrt{2n}.$$",
+    "summaryZh": "设 $S$ 是平面上的 $n$ 个点，任意三点不共线。假设对每个 $P\\in S$，集合 $S$ 中至少有 $k$ 个点到 $P$ 的距离彼此相等。证明 $$k<\\frac12+\\sqrt{2n}$$。",
+    "answer": "$k<\\frac12+\\sqrt{2n}$.",
+    "answerZh": "$k<\\frac12+\\sqrt{2n}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1989/1989_eng.pdf#page=1",
+    "methods": [{
+      "title": "Double-count isosceles configurations",
+      "titleZh": "双重计数等腰三角形构型",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Perpendicular bisectors","zh":"垂直平分线"},{"en":"Geometric incidence bounds","zh":"几何关联上界"}],
+      "steps": [
+        "For $k=1$ the claim is immediate, so assume $k\\ge2$. Count triples $(P,\\{Q,R\\})$ with distinct $P,Q,R\\in S$, an unordered pair $\\{Q,R\\}$, and $PQ=PR$. Call their number $N$.",
+        "For each $P$, choose the promised $k$ points lying on one circle centered at $P$. Every pair among them produces a counted configuration, hence $$N\\ge n\\binom{k}{2}.$$",
+        "For a fixed pair $\\{Q,R\\}$, every possible $P$ lies on the perpendicular bisector of $QR$. Since no three points of $S$ are collinear, that line contains at most two points of $S$. Therefore $$N\\le2\\binom n2.$$",
+        "Combining the bounds gives $$\\frac{k(k-1)}2\\le n-1.$$ Consequently $$\\left(k-\\frac12\\right)^2=k(k-1)+\\frac14\\le2n-\\frac74<2n.$$ Since $k-1/2>0$, taking square roots yields the required strict inequality."
+      ],
+      "stepsZh": [
+        "$k=1$ 时结论显然，以下设 $k\\ge2$。计数构型 $(P,\\{Q,R\\})$：其中 $P,Q,R\\in S$ 两两不同，$\\{Q,R\\}$ 为无序对，且 $PQ=PR$。记构型总数为 $N$。",
+        "对每个 $P$，取题设保证的、位于以 $P$ 为圆心同一圆周上的 $k$ 个点。任取其中两点都给出一个构型，因此 $$N\\ge n\\binom{k}{2}$$。",
+        "固定一对 $\\{Q,R\\}$，所有满足条件的 $P$ 都位于 $QR$ 的垂直平分线上。由于 $S$ 中任意三点不共线，这条直线上至多有两个 $S$ 中的点。因此 $$N\\le2\\binom n2$$。",
+        "合并上下界得 $$\\frac{k(k-1)}2\\le n-1$$。于是 $$\\left(k-\\frac12\\right)^2=k(k-1)+\\frac14\\le2n-\\frac74<2n$$。由于 $k-1/2>0$，两边开平方即得所要求的严格不等式。"
+      ]
+    }]
+  },
+  "imo-1989-q4": {
+    "summary": "Let $ABCD$ be a convex quadrilateral with $AB=AD+BC$. A point $P$ inside it is at distance $h$ from the line $CD$ and satisfies $AP=h+AD$ and $BP=h+BC$. Prove $$\\frac1{\\sqrt h}\\ge\\frac1{\\sqrt{AD}}+\\frac1{\\sqrt{BC}}.$$",
+    "summaryZh": "设 $ABCD$ 为凸四边形，且 $AB=AD+BC$。四边形内部一点 $P$ 到直线 $CD$ 的距离为 $h$，并满足 $AP=h+AD$、$BP=h+BC$。证明 $$\\frac1{\\sqrt h}\\ge\\frac1{\\sqrt{AD}}+\\frac1{\\sqrt{BC}}$$。",
+    "answer": "The stated inequality always holds.",
+    "answerZh": "题述不等式恒成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1989/1989_eng.pdf#page=2",
+    "methods": [{
+      "title": "Trap an inner disk with a supporting line",
+      "titleZh": "用支撑直线限制内切圆盘",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Supporting lines","zh":"支撑直线"},{"en":"Geometric inequalities","zh":"几何不等式"}],
+      "steps": [
+        "Put $a=AD$, $b=BC$, and $s=a+b=AB$. The closed disk $K$ centered at $P$ with radius $h$ lies inside the quadrilateral. Indeed, the disks centered at $A,B$ with radii $a,b$ cover respectively $AD,BC$ and together cover $AB$; the triangle inequality and $PA=a+h$, $PB=b+h$ show that their union avoids the open disk centered at $P$ of radius $h$. The line $CD$ also avoids that disk by the definition of $h$, so convexity forces $K$ inside the quadrilateral.",
+        "Choose $A=(0,0)$, $B=(s,0)$ and $P=(x,y)$ with $y>0$. From $$x^2+y^2=(a+h)^2,\\qquad(s-x)^2+y^2=(b+h)^2,$$ subtraction and substitution give $$x=a+\\frac{(a-b)h}{s},\\qquad y=\\frac{2\\sqrt{ab}}s\\sqrt{h(s+h)}.\\tag{1}$$",
+        "Consider $$\\ell:(a-b)u+2\\sqrt{ab}v=as.$$ Its normal has length $s$; the distances from $A$ and $B$ to $\\ell$ are $a$ and $b$. Thus the two disks just used, hence all four vertices and the entire convex quadrilateral, lie in the half-plane $(a-b)u+2\\sqrt{ab}v\\le as$.",
+        "Since the radius-$h$ disk about $P$ lies in that half-plane, the distance from $P$ to $\\ell$ is at least $h$. Therefore $$(a-b)x+2\\sqrt{ab}y+sh\\le as.$$ Substituting (1) and simplifying yields $$(a^2+b^2)h+2ab\\sqrt{h(s+h)}\\le a b s.$$",
+        "Divide by $abh>0$ and set $t=\\sqrt{(s+h)/h}>1$. Since $s/h=t^2-1$, the resulting inequality is $$(t-1)^2\\ge\\frac{a^2+b^2}{ab}+2=\\frac{s^2}{ab}.$$ Hence $t\\ge1+s/\\sqrt{ab}$, and so $$\\frac1h\\ge\\frac{s}{ab}+\\frac2{\\sqrt{ab}}=\\left(\\frac1{\\sqrt a}+\\frac1{\\sqrt b}\\right)^2.$$ Taking positive square roots proves the result."
+      ],
+      "stepsZh": [
+        "令 $a=AD$、$b=BC$、$s=a+b=AB$。以 $P$ 为圆心、$h$ 为半径的闭圆盘 $K$ 位于四边形内。事实上，以 $A,B$ 为圆心、$a,b$ 为半径的圆盘分别覆盖 $AD,BC$，且二者共同覆盖 $AB$；由三角不等式以及 $PA=a+h$、$PB=b+h$，这两个圆盘的并不与以 $P$ 为圆心、$h$ 为半径的开圆盘相交。直线 $CD$ 由 $h$ 的定义也不与该开圆盘相交，结合凸性即知 $K$ 位于四边形内。",
+        "取 $A=(0,0)$、$B=(s,0)$、$P=(x,y)$，其中 $y>0$。由 $$x^2+y^2=(a+h)^2,\\qquad(s-x)^2+y^2=(b+h)^2,$$ 两式相减并代回可得 $$x=a+\\frac{(a-b)h}{s},\\qquad y=\\frac{2\\sqrt{ab}}s\\sqrt{h(s+h)}.\\tag{1}$$",
+        "考虑直线 $$\\ell:(a-b)u+2\\sqrt{ab}v=as.$$ 其法向量长度为 $s$，而 $A,B$ 到 $\\ell$ 的距离分别为 $a,b$。因此前述两个圆盘，从而四个顶点以及整个凸四边形，都位于半平面 $(a-b)u+2\\sqrt{ab}v\\le as$ 内。",
+        "半径为 $h$、圆心为 $P$ 的圆盘也位于该半平面，所以 $P$ 到 $\\ell$ 的距离至少为 $h$。于是 $$(a-b)x+2\\sqrt{ab}y+sh\\le as.$$ 代入（1）并化简得 $$(a^2+b^2)h+2ab\\sqrt{h(s+h)}\\le a b s$$。",
+        "除以 $abh>0$，并令 $t=\\sqrt{(s+h)/h}>1$。由于 $s/h=t^2-1$，所得不等式化为 $$(t-1)^2\\ge\\frac{a^2+b^2}{ab}+2=\\frac{s^2}{ab}.$$ 因而 $t\\ge1+s/\\sqrt{ab}$，进而 $$\\frac1h\\ge\\frac{s}{ab}+\\frac2{\\sqrt{ab}}=\\left(\\frac1{\\sqrt a}+\\frac1{\\sqrt b}\\right)^2$$。两边取正平方根即得结论。"
+      ]
+    }]
+  },
+  "imo-1989-q5": {
+    "summary": "Prove that for every positive integer $n$ there exist $n$ consecutive positive integers, none of which is an integral power of a prime.",
+    "summaryZh": "证明：对每个正整数 $n$，都存在 $n$ 个连续正整数，其中没有任何一个数是某个素数的整数次幂。",
+    "answer": "Such a block always exists; one example is $(n+1)!^2+2,\\ldots,(n+1)!^2+n+1$.",
+    "answerZh": "这样的连续整数段总是存在；例如可取 $(n+1)!^2+2,\\ldots,(n+1)!^2+n+1$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1989/1989_eng.pdf#page=2",
+    "methods": [{
+      "title": "Force two coprime nontrivial factors",
+      "titleZh": "强制产生两个互素的非平凡因子",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Factorials","zh":"阶乘"},{"en":"Coprimality","zh":"互素性"},{"en":"Prime powers","zh":"素数幂"}],
+      "steps": [
+        "Fix $n$ and put $F=(n+1)!$. Consider the $n$ consecutive integers $$F^2+2,F^2+3,\\ldots,F^2+n+1.$$",
+        "For $2\\le k\\le n+1$, write $F=kr$ because $k\\mid F$. Then $$F^2+k=k(kr^2+1).$$ Both factors are greater than $1$.",
+        "Moreover, $$\\gcd(k,kr^2+1)=1,$$ since every common divisor divides $(kr^2+1)-r^2k=1$.",
+        "Thus the two factors have distinct prime divisors. Hence $F^2+k$ has at least two distinct prime divisors and cannot equal a power of a single prime. This holds for every $k=2,\\ldots,n+1$, completing the proof."
+      ],
+      "stepsZh": [
+        "固定 $n$，令 $F=(n+1)!$。考虑连续的 $n$ 个整数 $$F^2+2,F^2+3,\\ldots,F^2+n+1$$。",
+        "对 $2\\le k\\le n+1$，由于 $k\\mid F$，可写成 $F=kr$。于是 $$F^2+k=k(kr^2+1)$$，且两个因子都大于 $1$。",
+        "此外 $$\\gcd(k,kr^2+1)=1$$，因为任意公因子都整除 $(kr^2+1)-r^2k=1$。",
+        "所以这两个因子分别含有不同的素因子，$F^2+k$ 至少有两个不同素因子，不可能是单个素数的幂。该结论对所有 $k=2,\\ldots,n+1$ 成立，证明完成。"
+      ]
+    }]
+  },
+  "imo-1989-q6": {
+    "summary": "A permutation $(x_1,\\ldots,x_{2n})$ of $\\{1,2,\\ldots,2n\\}$ has property $P$ if $|x_i-x_{i+1}|=n$ for at least one $i\\in\\{1,\\ldots,2n-1\\}$. Prove that, for every positive integer $n$, more permutations have property $P$ than do not.",
+    "summaryZh": "若集合 $\\{1,2,\\ldots,2n\\}$ 的一个排列 $(x_1,\\ldots,x_{2n})$ 至少存在一个 $i\\in\\{1,\\ldots,2n-1\\}$ 使 $|x_i-x_{i+1}|=n$，则称它具有性质 $P$。证明：对每个正整数 $n$，具有性质 $P$ 的排列比不具有性质 $P$ 的排列多。",
+    "answer": "More than $(2n)!/2$ permutations have property $P$.",
+    "answerZh": "具有性质 $P$ 的排列数严格大于 $(2n)!/2$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1989/1989_eng.pdf#page=2",
+    "methods": [{
+      "title": "Two-term inclusion-exclusion on adjacent pairs",
+      "titleZh": "对相邻数对使用两项容斥",
+      "credit": "Original bilingual exposition by DR.WANG, checked against the official IMO paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Inclusion-exclusion","zh":"容斥原理"},{"en":"Permutations with blocks","zh":"排列中的整体法"},{"en":"Bonferroni inequalities","zh":"邦弗伦尼不等式"}],
+      "steps": [
+        "For $n=1$, both permutations have property $P$. Assume $n\\ge2$. For $j=1,\\ldots,n$, let $A_j$ be the set of permutations in which $j$ and $j+n$ are adjacent. Property $P$ is exactly membership in $A_1\\cup\\cdots\\cup A_n$.",
+        "Treating $j,j+n$ as a single block, with two internal orders, gives $$|A_j|=2(2n-1)!.$$ For distinct $j,k$, the two pairs are disjoint, so treating both as blocks gives $$|A_j\\cap A_k|=4(2n-2)!.$$",
+        "The first Bonferroni inequality gives $$\\left|\\bigcup_{j=1}^nA_j\\right|\\ge\\sum_j|A_j|-\\sum_{j<k}|A_j\\cap A_k|.$$ Indeed, an object lying in exactly $r$ sets contributes $r-\\binom r2\\le1$ to the right side, and contributes $1$ to the union when $r\\ge1$.",
+        "Therefore $$\\begin{aligned}\\left|\\bigcup_jA_j\\right|&\\ge2n(2n-1)!-4\\binom n2(2n-2)!\\\\&=\\frac{n}{2n-1}(2n)!>\\frac12(2n)! .\\end{aligned}$$ Thus more than half of all permutations have property $P$, as required."
+      ],
+      "stepsZh": [
+        "$n=1$ 时两个排列都具有性质 $P$。以下设 $n\\ge2$。对 $j=1,\\ldots,n$，令 $A_j$ 为 $j$ 与 $j+n$ 相邻的排列集合。具有性质 $P$ 等价于属于 $A_1\\cup\\cdots\\cup A_n$。",
+        "把 $j,j+n$ 视为一个整体，并考虑内部的两种顺序，得到 $$|A_j|=2(2n-1)!$$。若 $j\\ne k$，两对元素互不相交，把两对都视为整体可得 $$|A_j\\cap A_k|=4(2n-2)!$$。",
+        "容斥原理的前两项给出 $$\\left|\\bigcup_{j=1}^nA_j\\right|\\ge\\sum_j|A_j|-\\sum_{j<k}|A_j\\cap A_k|$$。确实，一个恰好属于 $r$ 个集合的排列对右边贡献 $r-\\binom r2\\le1$，而当 $r\\ge1$ 时它对并集贡献 $1$。",
+        "因此 $$\\begin{aligned}\\left|\\bigcup_jA_j\\right|&\\ge2n(2n-1)!-4\\binom n2(2n-2)!\\\\&=\\frac{n}{2n-1}(2n)!>\\frac12(2n)! .\\end{aligned}$$ 所以具有性质 $P$ 的排列严格超过全部排列的一半，结论得证。"
+      ]
+    }]
+  }
+}
