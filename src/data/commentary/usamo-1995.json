@@ -1,0 +1,167 @@
+{
+  "usamo-1995-q1": {
+    "summary": "Let $p$ be an odd prime. Set $a_0=0,a_1=1,\\ldots,a_{p-2}=p-2$. For $n\\ge p-1$, let $a_n$ be the least positive integer that does not form a length-$p$ arithmetic progression together with preceding terms. Prove that $a_n$ is obtained by writing $n$ in base $p-1$ and reading the same digits in base $p$.",
+    "summaryZh": "设 $p$ 为奇素数，且 $a_0=0,a_1=1,\\ldots,a_{p-2}=p-2$。当 $n\\ge p-1$ 时，令 $a_n$ 为不会与此前各项组成长度为 $p$ 的等差数列的最小正整数。证明：把 $n$ 写成 $p-1$ 进制，再把同一串数字按 $p$ 进制读取，所得数正是 $a_n$。",
+    "answer": "The stated base-conversion rule generates the sequence: if $n=\\sum_j d_j(p-1)^j$ with $0\\le d_j\\le p-2$, then $a_n=\\sum_j d_jp^j$.",
+    "answerZh": "题述进制转换规则确实生成该序列：若 $n=\\sum_j d_j(p-1)^j$，其中 $0\\le d_j\\le p-2$，则 $a_n=\\sum_j d_jp^j$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1995_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Characterize the greedy set by forbidden base-$p$ digits",
+        "titleZh": "用禁用的 $p$ 进制数字刻画贪心集合",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the 1995 USAMO paper and the independent John Scholes solution archive.",
+        "topics": [
+          { "en": "Arithmetic progressions", "zh": "等差数列" },
+          { "en": "Base representation", "zh": "进位制表示" },
+          { "en": "Greedy construction", "zh": "贪心构造" }
+        ],
+        "steps": [
+          "Let $B$ be the set of nonnegative integers whose base-$p$ expansion uses only the digits $0,1,\\ldots,p-2$. In increasing order its elements are exactly $b_n=\\sum_jd_jp^j$, where $n=\\sum_jd_j(p-1)^j$. Thus it remains to prove that the greedy rule selects precisely the elements of $B$.",
+          "First, $B$ contains no nonconstant arithmetic progression of length $p$. Suppose $x,x+r,\\ldots,x+(p-1)r$ were such a progression, and let $p^s$ be the exact power of $p$ dividing $r$. At digit position $s$, adding $r$ changes the digit by a nonzero residue modulo $p$. As the multiplier runs from $0$ to $p-1$, those digits run through every residue modulo $p$, so one term has digit $p-1$, contradicting membership in $B$.",
+          "Now assume greedily that $b_0,\\ldots,b_{n-1}$ have already been selected. The candidate $b_n$ is admissible by the preceding paragraph. Consider any positive integer $m<b_n$ not among the earlier $b_i$. Its base-$p$ expansion has at least one digit $p-1$.",
+          "For $j=1,2,\\ldots,p-1$, form $m_j$ by subtracting $j$ from every digit of $m$ that equals $p-1$, leaving all other digits unchanged. No borrowing occurs. Every digit of $m_j$ lies in $0,\\ldots,p-2$, so $m_j\\in B$; moreover $m_j<m<b_n$, hence each $m_j$ is one of the already selected terms.",
+          "If $D$ is the sum of the place values at which $m$ has digit $p-1$, then $m_j=m-jD$. Consequently $m_{p-1},m_{p-2},\\ldots,m_1,m$ is a length-$p$ arithmetic progression. Thus every omitted $m<b_n$ is rejected, while $b_n$ is accepted. Induction proves $a_n=b_n$ for every $n$."
+        ],
+        "stepsZh": [
+          "令 $B$ 为所有 $p$ 进制展开只使用数字 $0,1,\\ldots,p-2$ 的非负整数所成的集合。按递增顺序排列时，其第 $n$ 项恰为 $b_n=\\sum_jd_jp^j$，其中 $n=\\sum_jd_j(p-1)^j$。因此只需证明题目的贪心规则恰好依次选出 $B$ 中各数。",
+          "先证 $B$ 中不存在长度为 $p$ 的非常值等差数列。若 $x,x+r,\\ldots,x+(p-1)r$ 是这样的数列，设 $p^s$ 恰好整除 $r$。在第 $s$ 位上，每次加 $r$ 都使该位数字模 $p$ 增加一个非零剩余。倍数从 $0$ 到 $p-1$ 变化时，这一位遍历模 $p$ 的全部剩余，故某一项的该位必为 $p-1$，与其属于 $B$ 矛盾。",
+          "现归纳假设贪心过程已经选出 $b_0,\\ldots,b_{n-1}$。由上一段，候选数 $b_n$ 不会补成禁用的等差数列，因而可以选取。再考察任意不属于此前各项且满足 $0<m<b_n$ 的整数 $m$；它的 $p$ 进制展开必至少有一位等于 $p-1$。",
+          "对 $j=1,2,\\ldots,p-1$，把 $m$ 中所有等于 $p-1$ 的数位同时减去 $j$，其他位不变，所得数记为 $m_j$。这一操作不发生借位。$m_j$ 的每一位都在 $0,\\ldots,p-2$ 中，故 $m_j\\in B$；且 $m_j<m<b_n$，所以每个 $m_j$ 都是已经出现的项。",
+          "设 $D$ 为 $m$ 中所有数字 $p-1$ 所在位的位权之和，则 $m_j=m-jD$。于是 $m_{p-1},m_{p-2},\\ldots,m_1,m$ 构成长度为 $p$ 的等差数列。因此所有小于 $b_n$ 的漏选整数都会被拒绝，而 $b_n$ 会被接受。归纳即得对所有 $n$ 都有 $a_n=b_n$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1995-q2": {
+    "summary": "A calculator initially displays $0$ and has only the six buttons $\\sin,\\cos,\\tan,\\arcsin,\\arccos,\\arctan$; angles are in radians and computations are exact. Prove that every positive rational number can be displayed after finitely many button presses.",
+    "summaryZh": "一台计算器初始显示 $0$，且只有 $\\sin,\\cos,\\tan,\\arcsin,\\arccos,\\arctan$ 六个按键；角度采用弧度制，计算完全精确。证明任意正有理数都能经过有限次按键得到。",
+    "answer": "Every positive rational number is reachable from $0$.",
+    "answerZh": "任意正有理数都可由 $0$ 经有限次操作得到。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1995_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Simulate reciprocal and continued-fraction operations",
+        "titleZh": "模拟取倒数与连分数运算",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the independent John Scholes solution archive.",
+        "topics": [
+          { "en": "Inverse trigonometric functions", "zh": "反三角函数" },
+          { "en": "Continued fractions", "zh": "连分数" },
+          { "en": "Constructive algorithms", "zh": "构造算法" }
+        ],
+        "steps": [
+          "For $x>0$, define the allowed composition $$I(x)=\\tan\\!\\left(\\arccos\\!\\left(\\sin(\\arctan x)\\right)\\right).$$ Since $0<\\arctan x<\\pi/2$, the principal branches give $\\arccos(\\sin(\\arctan x))=\\pi/2-\\arctan x$. Hence $I(x)=1/x$.",
+          "Next define $S(x)=I(\\cos(\\arctan x))$. Because $\\cos(\\arctan x)=1/\\sqrt{1+x^2}$, we have $S(x)=\\sqrt{1+x^2}$. Both $I$ and $S$ are finite compositions of available buttons, and every intermediate value lies in the required domain.",
+          "Think of a displayed nonnegative number as $\\sqrt r$. The operation $S$ replaces it by $\\sqrt{r+1}$, while $I$ replaces it, when positive, by $\\sqrt{1/r}$. Thus at the radicand level we can perform the two operations $r\\mapsto r+1$ and $r\\mapsto1/r$.",
+          "Every positive rational $r$ has a finite simple continued fraction. Starting with $0$, first build the final integer of that continued fraction by repeated increments, then alternate reciprocal and the required number of increments while reading the continued fraction from the inside outward. Therefore the two radicand operations construct every positive rational $r$ in finitely many steps.",
+          "Given the target rational $q>0$, apply the construction to the rational radicand $r=q^2$. The displayed value is then $\\sqrt{q^2}=q$. This supplies an explicit finite sequence of the six permitted buttons."
+        ],
+        "stepsZh": [
+          "对 $x>0$，定义由允许按键组成的复合操作 $$I(x)=\\tan\\!\\left(\\arccos\\!\\left(\\sin(\\arctan x)\\right)\\right).$$ 因 $0<\\arctan x<\\pi/2$，按反三角函数主值有 $\\arccos(\\sin(\\arctan x))=\\pi/2-\\arctan x$，从而 $I(x)=1/x$。",
+          "再定义 $S(x)=I(\\cos(\\arctan x))$。由于 $\\cos(\\arctan x)=1/\\sqrt{1+x^2}$，故 $S(x)=\\sqrt{1+x^2}$。$I,S$ 都是题给按键的有限复合，而且各中间值均处在相应函数的定义域内。",
+          "把当前显示的非负数看成 $\\sqrt r$。操作 $S$ 把它变为 $\\sqrt{r+1}$；当它为正时，操作 $I$ 把它变为 $\\sqrt{1/r}$。所以在根号内，我们可以实现 $r\\mapsto r+1$ 与 $r\\mapsto1/r$ 两种操作。",
+          "每个正有理数 $r$ 都有有限简单连分数。由 $0$ 出发，先反复加 $1$ 构造连分数最内层的整数，再从内向外交替执行取倒数和所需次数的加 $1$，即可在有限步内构造任意正有理数 $r$。",
+          "给定目标正有理数 $q$，对有理数 $r=q^2$ 执行上述构造。最后显示的数就是 $\\sqrt{q^2}=q$，因而得到了一串明确且有限的合法按键操作。"
+        ]
+      }
+    ]
+  },
+  "usamo-1995-q3": {
+    "summary": "In triangle $ABC$, the circumcenter $O$ lies on no side or median. Let $L,M,N$ be the midpoints of $BC,CA,AB$. Points $P,Q,R$ lie respectively on rays $OL,OM,ON$ and satisfy $\\angle OPA=\\angle OAL$, $\\angle OQB=\\angle OBM$, and $\\angle ORC=\\angle OCN$. Prove that $AP,BQ,CR$ are concurrent.",
+    "summaryZh": "在三角形 $ABC$ 中，外心 $O$ 不在任何边或中线上。设 $L,M,N$ 分别为 $BC,CA,AB$ 的中点。点 $P,Q,R$ 分别位于射线 $OL,OM,ON$ 上，并满足 $\\angle OPA=\\angle OAL$、$\\angle OQB=\\angle OBM$、$\\angle ORC=\\angle OCN$。证明 $AP,BQ,CR$ 共点。",
+    "answer": "The three lines $AP,BQ,CR$ are concurrent.",
+    "answerZh": "三条直线 $AP,BQ,CR$ 共点。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1995_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Identify a tangential triangle and apply Ceva",
+        "titleZh": "识别外切三角形并应用 Ceva 定理",
+        "credit": "Original bilingual coordinate exposition by DR.WANG, with the tangential-triangle idea checked against the independent John Scholes solution archive.",
+        "topics": [
+          { "en": "Tangents to a circle", "zh": "圆的切线" },
+          { "en": "Coordinate geometry", "zh": "解析几何" },
+          { "en": "Ceva's theorem", "zh": "塞瓦定理" }
+        ],
+        "steps": [
+          "Let the circumradius be $\\rho$. We first identify $P$. Choose coordinates with $O=(0,0)$ and line $OL$ as the $x$-axis. Since $L$ is the midpoint of chord $BC$, write $B=(u,v)$, $C=(u,-v)$, and $L=(u,0)$, where $u\\ne0$ and $u^2+v^2=\\rho^2$.",
+          "The tangents to the circumcircle at $B$ and $C$ have equations $ux+vy=\\rho^2$ and $ux-vy=\\rho^2$. They meet at $P'=(\\rho^2/u,0)$ on ray $OL$. Write $A=(x,y)$, with $x^2+y^2=\\rho^2$. A dot-and-cross-product calculation gives $$\\tan\\angle OP'A=\\frac{|uy|}{\\rho^2-ux}=\\tan\\angle OAL.$$ The nondegeneracy assumptions select the indicated angles, so $\\angle OP'A=\\angle OAL$.",
+          "The same formula also shows uniqueness on ray $OL$: if $X=(t,0)$ on that ray satisfies the angle condition, comparing the two tangents forces $t=\\rho^2/u$. Hence the point specified in the problem is $P=P'$, the intersection of the tangents at $B$ and $C$.",
+          "Cyclically, $Q$ is the intersection of the tangents at $C,A$, and $R$ is the intersection of the tangents at $A,B$. Therefore $PQ,QR,RP$ are tangent to the circumcircle at $C,A,B$, respectively. In triangle $PQR$, the points $A,B,C$ lie on sides $QR,RP,PQ$.",
+          "Equal tangent lengths from a common external point give $PB=PC$, $QC=QA$, and $RA=RB$. Thus $$\\frac{QA}{AR}\\cdot\\frac{RB}{BP}\\cdot\\frac{PC}{CQ}=1.$$ By Ceva's theorem in triangle $PQR$, the cevians $PA,QB,RC$ are concurrent, as required."
+        ],
+        "stepsZh": [
+          "设外接圆半径为 $\\rho$。先识别点 $P$。取坐标使 $O=(0,0)$、直线 $OL$ 为 $x$ 轴。由于 $L$ 是弦 $BC$ 的中点，可写成 $B=(u,v)$、$C=(u,-v)$、$L=(u,0)$，其中 $u\\ne0$ 且 $u^2+v^2=\\rho^2$。",
+          "外接圆在 $B,C$ 处的切线方程分别为 $ux+vy=\\rho^2$ 与 $ux-vy=\\rho^2$，二者交于射线 $OL$ 上的 $P'=(\\rho^2/u,0)$。写 $A=(x,y)$，其中 $x^2+y^2=\\rho^2$。用向量点积与叉积计算可得 $$\\tan\\angle OP'A=\\frac{|uy|}{\\rho^2-ux}=\\tan\\angle OAL.$$ 题目的非退化条件保证取到指定角，故 $\\angle OP'A=\\angle OAL$。",
+          "同一公式还给出射线 $OL$ 上的唯一性：若 $X=(t,0)$ 满足该角度条件，比较两边的正切值便强制得到 $t=\\rho^2/u$。所以题目定义的点 $P$ 就是 $P'$，即 $B,C$ 两点处切线的交点。",
+          "循环同理，$Q$ 是 $C,A$ 两点处切线的交点，$R$ 是 $A,B$ 两点处切线的交点。因此 $PQ,QR,RP$ 分别在 $C,A,B$ 处与外接圆相切；在三角形 $PQR$ 中，$A,B,C$ 分别位于边 $QR,RP,PQ$ 上。",
+          "由同一点引圆的两条切线等长，有 $PB=PC$、$QC=QA$、$RA=RB$。于是 $$\\frac{QA}{AR}\\cdot\\frac{RB}{BP}\\cdot\\frac{PC}{CQ}=1.$$ 在三角形 $PQR$ 中应用 Ceva 定理，即得 $PA,QB,RC$ 共点。"
+        ]
+      }
+    ]
+  },
+  "usamo-1995-q4": {
+    "summary": "Let $(a_n)_{n\\ge0}$ be an integer sequence such that $n-m$ divides $a_n-a_m$ whenever $n\\ne m$. Suppose some polynomial $P$ satisfies $|a_n|<P(n)$ for every $n\\ge0$. Prove that there is a polynomial $Q$ such that $Q(n)=a_n$ for every nonnegative integer $n$.",
+    "summaryZh": "设整数序列 $(a_n)_{n\\ge0}$ 满足：任意 $n\\ne m$ 时，$n-m$ 都整除 $a_n-a_m$。又设存在多项式 $P$，使每个 $n\\ge0$ 都满足 $|a_n|<P(n)$。证明存在一个多项式 $Q$，使所有非负整数 $n$ 都有 $Q(n)=a_n$。",
+    "answer": "Such an interpolating polynomial $Q$ exists and agrees with the sequence at every nonnegative integer.",
+    "answerZh": "确实存在这样的插值多项式 $Q$，且它在每个非负整数处都与该序列一致。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1995_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Combine interpolation with a growing least common multiple",
+        "titleZh": "结合多项式插值与最小公倍数增长",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the independent John Scholes solution archive.",
+        "topics": [
+          { "en": "Polynomial interpolation", "zh": "多项式插值" },
+          { "en": "Divisibility", "zh": "整除性" },
+          { "en": "Least common multiples", "zh": "最小公倍数" }
+        ],
+        "steps": [
+          "Choose an integer $N$ strictly larger than $\\deg P$. Interpolate the $N+1$ values $a_0,a_1,\\ldots,a_N$ by a polynomial $Q$ of degree at most $N$. Because both the nodes and the values are integers, $Q$ has rational coefficients. Choose a positive integer $D$ clearing all their denominators, so $DQ(x)\\in\\mathbb Z[x]$.",
+          "Fix $m>N$ and put $L_m=\\operatorname{lcm}(m,m-1,\\ldots,m-N)$. For each $0\\le i\\le N$, the hypothesis gives $(m-i)\\mid(a_m-a_i)$. Since $DQ$ has integer coefficients, $(m-i)\\mid D(Q(m)-Q(i))$ as well. Using $Q(i)=a_i$ and subtracting, we obtain $L_m\\mid D(Q(m)-a_m)$.",
+          "The least common multiple grows one degree faster than the quantities being compared. Indeed, the elementary prime-exponent estimate $$L_m\\ge\\frac{\\prod_{i=0}^N(m-i)}{\\prod_{0\\le i<j\\le N}\\gcd(m-i,m-j)}$$ applies. Each denominator factor divides $j-i$ and is at most $N$, so for fixed $N$ there is $c_N>0$ with $L_m\\ge c_Nm^{N+1}$ for all sufficiently large $m$.",
+          "Meanwhile $Q(m)=O(m^N)$, and $a_m=O(m^{\\deg P})=O(m^N)$. Hence for all sufficiently large $m$, $$|D(Q(m)-a_m)|<L_m.$$ The left side is divisible by $L_m$, so it must be $0$. Therefore $Q(m)=a_m$ for every sufficiently large $m$, as well as for $0\\le m\\le N$ by construction.",
+          "Only finitely many middle indices remain. Fix one such index $r$, and choose an arbitrarily large $s$ for which $Q(s)=a_s$. The hypotheses and the integer coefficients of $DQ$ show that $s-r$ divides both $D(a_s-a_r)$ and $D(Q(s)-Q(r))$. Since $a_s=Q(s)$, it follows that $s-r\\mid D(Q(r)-a_r)$. Taking $s-r>|D(Q(r)-a_r)|$ forces this fixed integer to be $0$. Thus $Q(r)=a_r$ for every remaining $r$, completing the proof."
+        ],
+        "stepsZh": [
+          "取整数 $N>\\deg P$。用次数不超过 $N$ 的多项式 $Q$ 插值 $N+1$ 个值 $a_0,a_1,\\ldots,a_N$。由于节点与函数值都是整数，$Q$ 的系数均为有理数。取正整数 $D$ 消去这些系数的全部分母，则 $DQ(x)\\in\\mathbb Z[x]$。",
+          "固定 $m>N$，并记 $L_m=\\operatorname{lcm}(m,m-1,\\ldots,m-N)$。对每个 $0\\le i\\le N$，题设给出 $(m-i)\\mid(a_m-a_i)$。又因 $DQ$ 具有整数系数，亦有 $(m-i)\\mid D(Q(m)-Q(i))$。利用 $Q(i)=a_i$ 并作差，得到 $L_m\\mid D(Q(m)-a_m)$。",
+          "这个最小公倍数比被比较的量多增长一次。事实上，由逐个比较素因子指数可得基本估计 $$L_m\\ge\\frac{\\prod_{i=0}^N(m-i)}{\\prod_{0\\le i<j\\le N}\\gcd(m-i,m-j)}.$$ 每个分母因子都整除 $j-i$，因而不超过 $N$。所以在固定 $N$ 后，存在 $c_N>0$，使充分大的 $m$ 都满足 $L_m\\ge c_Nm^{N+1}$。",
+          "另一方面，$Q(m)=O(m^N)$，而 $a_m=O(m^{\\deg P})=O(m^N)$。所以当 $m$ 充分大时，$$|D(Q(m)-a_m)|<L_m.$$ 左边又能被 $L_m$ 整除，只能等于 $0$。故所有充分大的 $m$ 都有 $Q(m)=a_m$；而 $0\\le m\\le N$ 时该等式由插值构造成立。",
+          "只剩有限多个中间下标。固定其中一个 $r$，选取任意大的、已经满足 $Q(s)=a_s$ 的下标 $s$。由题设及 $DQ$ 的整数系数，$s-r$ 同时整除 $D(a_s-a_r)$ 与 $D(Q(s)-Q(r))$。结合 $a_s=Q(s)$，可知 $s-r\\mid D(Q(r)-a_r)$。取 $s-r>|D(Q(r)-a_r)|$，便迫使这个固定整数为 $0$。于是所有剩余的 $r$ 也满足 $Q(r)=a_r$，证明完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-1995-q5": {
+    "summary": "A simple graph has $n$ vertices and $k$ edges and contains no triangle. Prove that some vertex $P$ has the following property: among the vertices not adjacent to $P$, there are at most $k\\left(1-4k/n^2\\right)$ edges.",
+    "summaryZh": "一个简单图有 $n$ 个顶点、$k$ 条边，且不含三角形。证明存在顶点 $P$，使得在所有不与 $P$ 相邻的顶点所诱导的子图中，边数不超过 $k\\left(1-4k/n^2\\right)$。",
+    "answer": "Such a vertex $P$ always exists.",
+    "answerZh": "这样的顶点 $P$ 必然存在。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1995_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Average the degree sums over all neighborhoods",
+        "titleZh": "对所有邻域的度数和取平均",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the independent John Scholes solution archive.",
+        "topics": [
+          { "en": "Triangle-free graphs", "zh": "无三角形图" },
+          { "en": "Double counting", "zh": "双重计数" },
+          { "en": "Cauchy-Schwarz inequality", "zh": "柯西—施瓦茨不等式" }
+        ],
+        "steps": [
+          "For a vertex $P$, let $N(P)$ be its neighborhood and set $S_P=\\sum_{Q\\in N(P)}\\deg Q$. Because the graph is triangle-free, no two vertices of $N(P)$ are adjacent.",
+          "Therefore $S_P$ counts exactly the edges that do not lie wholly among vertices nonadjacent to $P$: an edge incident with $P$ is counted at its other endpoint, and an edge from $N(P)$ to a nonneighbor is also counted once. There are no edges inside $N(P)$ to be counted twice. Hence the number $e_P$ of edges among nonneighbors of $P$ is $$e_P=k-S_P.$$",
+          "Sum $S_P$ over every vertex $P$. A fixed vertex $Q$ contributes $\\deg Q$ once for each of its $\\deg Q$ neighbors, so $$\\sum_P S_P=\\sum_Q(\\deg Q)^2.$$",
+          "By Cauchy-Schwarz and the handshaking lemma, $$\\sum_Q(\\deg Q)^2\\ge\\frac{(\\sum_Q\\deg Q)^2}{n}=\\frac{(2k)^2}{n}=\\frac{4k^2}{n}.$$ Thus the average value of $S_P$ is at least $4k^2/n^2$.",
+          "Choose $P$ with $S_P\\ge4k^2/n^2$. Then $$e_P=k-S_P\\le k-\\frac{4k^2}{n^2}=k\\left(1-\\frac{4k}{n^2}\\right),$$ which is exactly the required bound."
+        ],
+        "stepsZh": [
+          "对顶点 $P$，记其邻点集为 $N(P)$，并令 $S_P=\\sum_{Q\\in N(P)}\\deg Q$。由于图中没有三角形，$N(P)$ 中任意两点之间都没有边。",
+          "$S_P$ 因而恰好数出了所有不完全位于 $P$ 的非邻点之间的边：与 $P$ 相连的边在其另一个端点处计数一次，从 $N(P)$ 连到非邻点的边也计数一次；而 $N(P)$ 内无边，所以不会重复计数。若 $e_P$ 表示 $P$ 的非邻点之间的边数，则 $$e_P=k-S_P.$$",
+          "对所有顶点 $P$ 求和。固定顶点 $Q$ 会在它的每个邻点所对应的和中贡献一次 $\\deg Q$，共有 $\\deg Q$ 次，所以 $$\\sum_P S_P=\\sum_Q(\\deg Q)^2.$$",
+          "由 Cauchy--Schwarz 不等式及握手定理，$$\\sum_Q(\\deg Q)^2\\ge\\frac{(\\sum_Q\\deg Q)^2}{n}=\\frac{(2k)^2}{n}=\\frac{4k^2}{n}.$$ 因此 $S_P$ 的平均值至少为 $4k^2/n^2$。",
+          "选取满足 $S_P\\ge4k^2/n^2$ 的顶点 $P$。于是 $$e_P=k-S_P\\le k-\\frac{4k^2}{n^2}=k\\left(1-\\frac{4k}{n^2}\\right),$$ 正是所需结论。"
+        ]
+      }
+    ]
+  }
+}
