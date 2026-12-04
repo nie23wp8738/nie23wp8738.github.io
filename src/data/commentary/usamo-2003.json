@@ -1,0 +1,203 @@
+{
+  "usamo-2003-q1": {
+    "summary": "Prove that for every positive integer $n$ there is an $n$-digit positive integer, all of whose decimal digits are odd, that is divisible by $5^n$.",
+    "summaryZh": "证明：对每个正整数 $n$，都存在一个十进制下恰有 $n$ 位、每一位数字均为奇数且能被 $5^n$ 整除的正整数。",
+    "answer": "Such a number exists for every positive integer $n$.",
+    "answerZh": "对每个正整数 $n$，这样的数都存在。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2003-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Add one odd leading digit by induction",
+        "titleZh": "归纳添加一个奇数首位",
+        "credit": "DR.WANG original bilingual exposition, checked against Evan Chen's USAMO 2003 Solution Notes.",
+        "topics": [
+          {"en": "Mathematical induction", "zh": "数学归纳法"},
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Decimal digits", "zh": "十进制数位"}
+        ],
+        "steps": [
+          "For $n=1$, the one-digit number $5$ has an odd digit and is divisible by $5$.",
+          "Assume that an $n$-digit number $M$ with only odd digits is divisible by $5^n$. For each $d\\in\\{1,3,5,7,9\\}$, form $N_d=d\\cdot10^n+M$. Every $N_d$ has $n+1$ digits and all of its digits are odd.",
+          "Write $M=5^nq$. Then $$\\frac{N_d}{5^n}=q+d2^n.$$ Because $2^n$ is invertible modulo $5$, and the five values of $d$ represent all residue classes modulo $5$, exactly one of these five quotients is congruent to $0$ modulo $5$.",
+          "For that unique choice of $d$, the integer $N_d$ is divisible by $5^{n+1}$. Thus a valid $n$-digit number always produces a valid $(n+1)$-digit number.",
+          "The base case and induction step prove the assertion for every positive integer $n$."
+        ],
+        "stepsZh": [
+          "当 $n=1$ 时，一位数 $5$ 的数字为奇数，且能被 $5$ 整除。",
+          "假设存在一个仅含奇数数字的 $n$ 位数 $M$，并且 $5^n\\mid M$。对每个 $d\\in\\{1,3,5,7,9\\}$，构造 $N_d=d\\cdot10^n+M$。每个 $N_d$ 都是 $n+1$ 位数，且所有数字仍为奇数。",
+          "写成 $M=5^nq$，则 $$\\frac{N_d}{5^n}=q+d2^n.$$ 因为 $2^n$ 在模 $5$ 意义下可逆，而五个 $d$ 恰好代表模 $5$ 的全部剩余类，所以五个商中恰有一个模 $5$ 为 $0$。",
+          "对这个唯一的 $d$，整数 $N_d$ 能被 $5^{n+1}$ 整除。因此，每个合格的 $n$ 位数都能产生一个合格的 $n+1$ 位数。",
+          "结合基础情形与归纳步骤，命题对所有正整数 $n$ 成立。"
+        ]
+      }
+    ]
+  },
+  "usamo-2003-q2": {
+    "summary": "A convex polygon $\\mathcal P$ is divided into smaller convex polygons by drawing all of its diagonals. Every side and every diagonal of $\\mathcal P$ has rational length. Prove that every side of every smaller polygon in the dissection also has rational length.",
+    "summaryZh": "在一个凸多边形 $\\mathcal P$ 中画出全部对角线，从而把它分割成若干较小的凸多边形。已知 $\\mathcal P$ 的所有边和所有对角线长度均为有理数。证明分割所得每个小多边形的每条边长度也都是有理数。",
+    "answer": "Every segment into which the diagonals are divided has rational length.",
+    "answerZh": "各条对角线被交点分成的每一小段长度均为有理数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2003-notes.pdf#page=4",
+    "methods": [
+      {
+        "title": "Show all relevant sine ratios are rational",
+        "titleZh": "证明所有相关正弦比均为有理数",
+        "credit": "DR.WANG original bilingual exposition, following the trigonometric idea in Evan Chen's USAMO 2003 Solution Notes.",
+        "topics": [
+          {"en": "Law of sines", "zh": "正弦定理"},
+          {"en": "Law of cosines", "zh": "余弦定理"},
+          {"en": "Diagonal intersections", "zh": "对角线交点"},
+          {"en": "Rational lengths", "zh": "有理长度"}
+        ],
+        "steps": [
+          "It is enough to consider any four original vertices $A,B,C,D$ and the intersection $P=AC\\cap BD$. Once $AP,PC,BP,PD$ are rational for every such crossing, every side of a small cell is a difference of rational sublengths on one original side or diagonal.",
+          "Every triangle formed by three original vertices has rational side lengths. Hence the cosine of each of its angles is rational by the law of cosines, and the ratio of the sines of any two angles in the same triangle is rational by the law of sines.",
+          "We also need to compare adjacent angles at one original vertex. If $\\alpha,\\beta$ and $\\alpha+\\beta$ are angles determined by three rays to other vertices, then all three cosines are rational. From $$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$$ we get $\\sin\\alpha\\sin\\beta\\in\\mathbb Q$. Since $\\sin^2\\beta=1-\\cos^2\\beta\\in\\mathbb Q$, the ratio $\\sin\\alpha/\\sin\\beta$ is rational. Repeating this comparison connects all angles determined by the four vertices.",
+          "In triangle $ABP$, the law of sines gives $AP/BP=\\sin\\angle ABP/\\sin\\angle BAP\\in\\mathbb Q$. In triangle $BCP$, it similarly gives $PC/BP\\in\\mathbb Q$. Therefore $AP/PC\\in\\mathbb Q$.",
+          "Since $AP+PC=AC$ and $AC$ is rational, both $AP$ and $PC$ are rational. The same argument on diagonal $BD$ gives rational $BP$ and $PD$. Thus every diagonal intersection divides each diagonal into rational pieces, and all sides in the dissection have rational length."
+        ],
+        "stepsZh": [
+          "只需任取四个原多边形顶点 $A,B,C,D$，考察交点 $P=AC\\cap BD$。如果每个这样的交点都使 $AP,PC,BP,PD$ 为有理数，那么每个小区域的边都可表示为原边或原对角线上若干有理小段之差。",
+          "任取三个原顶点组成的三角形，其三边长度均为有理数。因此由余弦定理，每个角的余弦为有理数；由正弦定理，同一三角形内任意两个角的正弦之比也是有理数。",
+          "还需比较同一原顶点处的相邻角。若 $\\alpha,\\beta,\\alpha+\\beta$ 都由指向其他顶点的射线组成，则三者余弦均为有理数。由 $$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$$ 可得 $\\sin\\alpha\\sin\\beta\\in\\mathbb Q$；又因 $\\sin^2\\beta=1-\\cos^2\\beta\\in\\mathbb Q$，所以 $\\sin\\alpha/\\sin\\beta$ 为有理数。反复使用这一比较即可把四个顶点确定的所有角连通起来。",
+          "在三角形 $ABP$ 中，正弦定理给出 $AP/BP=\\sin\\angle ABP/\\sin\\angle BAP\\in\\mathbb Q$；在三角形 $BCP$ 中同理得到 $PC/BP\\in\\mathbb Q$。于是 $AP/PC\\in\\mathbb Q$。",
+          "由于 $AP+PC=AC$ 且 $AC$ 为有理数，故 $AP,PC$ 均为有理数。对对角线 $BD$ 作同样论证，得到 $BP,PD$ 也为有理数。因此每个交点都把对角线分成有理长度的小段，分割中所有小多边形的边长均为有理数。"
+        ]
+      }
+    ]
+  },
+  "usamo-2003-q3": {
+    "summary": "Let $n$ be a positive integer and let $A=(a_0,a_1,\\ldots,a_n)$ satisfy $0\\le a_i\\le i$. Define $t(A)=(t(a_0),\\ldots,t(a_n))$, where $t(a_i)$ is the number of earlier terms of $A$ that differ from $a_i$. Prove that, from every such $A$, fewer than $n$ applications of $t$ lead to a sequence $B$ satisfying $t(B)=B$.",
+    "summaryZh": "设 $n$ 为正整数，序列 $A=(a_0,a_1,\\ldots,a_n)$ 满足 $0\\le a_i\\le i$。定义 $t(A)=(t(a_0),\\ldots,t(a_n))$，其中 $t(a_i)$ 表示 $A$ 中位于 $a_i$ 之前且不等于 $a_i$ 的项数。证明：从任意这样的 $A$ 出发，施行变换 $t$ 少于 $n$ 次后，必得到满足 $t(B)=B$ 的序列 $B$。",
+    "answer": "Every admissible sequence reaches a fixed point of $t$ in fewer than $n$ iterations.",
+    "answerZh": "每个合格序列都在少于 $n$ 次迭代后到达 $t$ 的不动点。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2003-notes.pdf#page=6",
+    "methods": [
+      {
+        "title": "Strong induction after removing a forced prefix",
+        "titleZh": "删去被迫前缀后作强归纳",
+        "credit": "DR.WANG expanded bilingual proof, checked against Evan Chen's USAMO 2003 Solution Notes.",
+        "topics": [
+          {"en": "Strong induction", "zh": "强归纳法"},
+          {"en": "Discrete dynamical systems", "zh": "离散动力系统"},
+          {"en": "Invariant prefixes", "zh": "不变前缀"}
+        ],
+        "steps": [
+          "Use strong induction on $n$; the cases $n=1,2$ are checked directly. Always $a_0=0$. The transformation again produces an admissible sequence because $t(a_i)$ counts at most the $i$ earlier positions.",
+          "First suppose $(a_0,a_1)=(0,1)$. For every $i\\ge1$, the initial $0$ differs from $a_i$ unless $a_i=0$, while the entry $1$ at position $1$ supplies the complementary case; consequently $1\\le t(a_i)\\le i$. After one application, delete the initial $0$ and subtract $1$ from every remaining entry. The resulting length-$n$ sequence is admissible, and further applications of $t$ commute with restoring the deleted $0$ and adding $1$.",
+          "By induction, that reduced sequence reaches a fixed point in fewer than $n-1$ more applications. Including the first application gives fewer than $n$ applications in total, and restoring the prefix produces a fixed point of the original transformation.",
+          "Otherwise, let $k\\ge2$ be the first index with $a_k\\ne0$; if no such index exists, the all-zero sequence is already fixed. For every $i\\ge k$, the first $k$ zero entries show that $t(a_i)>0$. After a second application, every such tail entry is at least $k$, because it differs from each of the first $k$ transformed zeros.",
+          "Delete the first $k$ entries of $t^2(A)$ and subtract $k$ from the tail. This gives an admissible sequence indexed from $0$ to $n-k$. By induction it needs fewer than $n-k$ additional transformations. Restoring the $k$-zero prefix and adding $k$ commutes with $t$, so the resulting full sequence is fixed. The total number of applications is less than $2+(n-k)\\le n$, completing the induction."
+        ],
+        "stepsZh": [
+          "对 $n$ 作强归纳；$n=1,2$ 可直接检验。始终有 $a_0=0$。变换后的序列仍满足限制，因为 $t(a_i)$ 至多只计入前面的 $i$ 个位置。",
+          "先设 $(a_0,a_1)=(0,1)$。对每个 $i\\ge1$，初始的 $0$ 在 $a_i\\ne0$ 时与 $a_i$ 不同，而位置 $1$ 的数字 $1$ 补足 $a_i=0$ 的情形，因此 $1\\le t(a_i)\\le i$。施行一次变换后，删去开头的 $0$，并把其余每项减去 $1$，所得长度为 $n$ 的序列仍合格；继续施行 $t$ 与重新补回首项 $0$、其余项加 $1$ 相容。",
+          "由归纳假设，缩短后的序列再用少于 $n-1$ 次变换即可到达不动点。连同最初的一次，总次数少于 $n$；恢复前缀后得到原变换的不动点。",
+          "否则，令 $k\\ge2$ 为第一个满足 $a_k\\ne0$ 的下标；若不存在这样的下标，则全零序列本身已是不动点。对每个 $i\\ge k$，前 $k$ 个零保证 $t(a_i)>0$。再施行一次变换时，这些尾项都与前 $k$ 个变换后的零不同，所以 $t(t(a_i))\\ge k$。",
+          "从 $t^2(A)$ 中删去前 $k$ 项，并把尾部每项减去 $k$，便得到一个下标从 $0$ 到 $n-k$ 的合格序列。由归纳假设，它还需少于 $n-k$ 次变换。补回 $k$ 个零并给尾项加 $k$ 与变换 $t$ 相容，因此恢复后的完整序列为不动点。总次数小于 $2+(n-k)\\le n$，归纳完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-2003-q4": {
+    "summary": "In triangle $ABC$, a circle through $A,B$ meets segments $AC,BC$ again at $D,E$. Let $F=AB\\cap DE$ and $M=BD\\cap CF$. Prove that $MF=MC$ if and only if $MB\\cdot MD=MC^2$.",
+    "summaryZh": "在三角形 $ABC$ 中，一圆经过 $A,B$，并分别再次交线段 $AC,BC$ 于 $D,E$。设 $F=AB\\cap DE$，$M=BD\\cap CF$。证明 $MF=MC$ 当且仅当 $MB\\cdot MD=MC^2$。",
+    "answer": "$MF=MC\\iff FC\\parallel AE\\iff\\angle MCD=\\angle CBD\\iff MB\\cdot MD=MC^2$.",
+    "answerZh": "$MF=MC\\iff FC\\parallel AE\\iff\\angle MCD=\\angle CBD\\iff MB\\cdot MD=MC^2$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2003-notes.pdf#page=7",
+    "methods": [
+      {
+        "title": "Link Ceva, parallel lines, and triangle similarity",
+        "titleZh": "串联塞瓦定理、平行线与三角形相似",
+        "credit": "DR.WANG expanded bilingual proof, following the Ceva-and-similarity route in Evan Chen's USAMO 2003 Solution Notes.",
+        "topics": [
+          {"en": "Ceva's theorem", "zh": "塞瓦定理"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Similar triangles", "zh": "相似三角形"},
+          {"en": "Directed angles", "zh": "有向角"}
+        ],
+        "steps": [
+          "Work with directed ratios and angles. In triangle $BCF$, the three cevians $CA,FE,BM$ concur at $D$. Ceva's theorem gives $$\\frac{BA}{AF}\\cdot\\frac{FM}{MC}\\cdot\\frac{CE}{EB}=1.$$ Therefore $FM=MC$ exactly when $BA/AF=EB/CE$.",
+          "Because $A$ lies on $BF$ and $E$ lies on $BC$, the intercept theorem in triangle $BFC$ says $$\\frac{BA}{AF}=\\frac{BE}{EC}\\quad\\Longleftrightarrow\\quad AE\\parallel FC.$$ Hence $FM=MC\\iff AE\\parallel FC$.",
+          "The points $A,B,D,E$ are concyclic, while $D$ lies on $AC$ and $E$ lies on $BC$. Thus $$\\angle CBD=\\angle EBD=\\angle EAD=\\angle EAC.$$ Since $C,M,F$ are collinear and $C,D,A$ are collinear, the condition $AE\\parallel FC$ is equivalent to $\\angle MCD=\\angle CBD$.",
+          "If $\\angle MCD=\\angle CBD$, then $B,M,D$ are collinear and the triangles $MCD$ and $MBC$ have two equal angles. They are similar, so $$\\frac{MD}{MC}=\\frac{MC}{MB},$$ which is exactly $MB\\cdot MD=MC^2$.",
+          "Conversely, if $MB\\cdot MD=MC^2$, then $MD/MC=MC/MB$. Together with the common directed angle at $M$, the two triangles are similar by SAS, giving $\\angle MCD=\\angle CBD$. Reversing the previous equivalences yields $AE\\parallel FC$ and then $MF=MC$."
+        ],
+        "stepsZh": [
+          "采用有向线段比和有向角。在三角形 $BCF$ 中，三条线 $CA,FE,BM$ 共点于 $D$。由塞瓦定理，$$\\frac{BA}{AF}\\cdot\\frac{FM}{MC}\\cdot\\frac{CE}{EB}=1.$$ 因此 $FM=MC$ 当且仅当 $BA/AF=EB/CE$。",
+          "由于 $A$ 在线段所在直线 $BF$ 上，$E$ 在线段所在直线 $BC$ 上，三角形 $BFC$ 中的截比定理给出 $$\\frac{BA}{AF}=\\frac{BE}{EC}\\quad\\Longleftrightarrow\\quad AE\\parallel FC.$$ 所以 $FM=MC\\iff AE\\parallel FC$。",
+          "点 $A,B,D,E$ 共圆，且 $D$ 在 $AC$ 上、$E$ 在 $BC$ 上，因此 $$\\angle CBD=\\angle EBD=\\angle EAD=\\angle EAC.$$ 又因 $C,M,F$ 共线且 $C,D,A$ 共线，条件 $AE\\parallel FC$ 等价于 $\\angle MCD=\\angle CBD$。",
+          "若 $\\angle MCD=\\angle CBD$，再利用 $B,M,D$ 共线可知三角形 $MCD$ 与 $MBC$ 有两组对应角相等，故两三角形相似。于是 $$\\frac{MD}{MC}=\\frac{MC}{MB},$$ 即 $MB\\cdot MD=MC^2$。",
+          "反之，若 $MB\\cdot MD=MC^2$，则 $MD/MC=MC/MB$。结合点 $M$ 处的公共有向角，由边角边可得两三角形相似，从而 $\\angle MCD=\\angle CBD$。依次反推即可得到 $AE\\parallel FC$，进而 $MF=MC$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2003-q5": {
+    "summary": "For positive real numbers $a,b,c$, prove $$\\frac{(2a+b+c)^2}{2a^2+(b+c)^2}+\\frac{(2b+c+a)^2}{2b^2+(c+a)^2}+\\frac{(2c+a+b)^2}{2c^2+(a+b)^2}\\le 8.$$",
+    "summaryZh": "设 $a,b,c$ 为正实数。证明 $$\\frac{(2a+b+c)^2}{2a^2+(b+c)^2}+\\frac{(2b+c+a)^2}{2b^2+(c+a)^2}+\\frac{(2c+a+b)^2}{2c^2+(a+b)^2}\\le 8$$。",
+    "answer": "The sum is at most $8$, with equality at $a=b=c$.",
+    "answerZh": "该和式至多为 $8$，且在 $a=b=c$ 时取等。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2003-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Normalize and majorize each summand by a tangent line",
+        "titleZh": "归一化后用切线逐项控制",
+        "credit": "DR.WANG original bilingual exposition, checked against Evan Chen's USAMO 2003 Solution Notes.",
+        "topics": [
+          {"en": "Homogeneous inequalities", "zh": "齐次不等式"},
+          {"en": "Tangent-line bounds", "zh": "切线估计"},
+          {"en": "Factorization", "zh": "因式分解"}
+        ],
+        "steps": [
+          "The expression is homogeneous of degree $0$, so scale the variables until $a+b+c=3$. Then $b+c=3-a$ and $2a+b+c=a+3$, with cyclic analogues.",
+          "Define $$f(x)=\\frac{(x+3)^2}{2x^2+(3-x)^2}\\qquad(0<x<3).$$ The required inequality becomes $f(a)+f(b)+f(c)\\le8$.",
+          "For every positive $x$, compare $f(x)$ with the line through the equality point $x=1$: $$f(x)\\le\\frac{4x+4}{3}.$$ Multiplying by the positive denominator reduces this to a polynomial inequality.",
+          "Indeed, direct expansion gives $$\\frac{4x+4}{3}\\bigl(2x^2+(3-x)^2\\bigr)-(x+3)^2=(x-1)^2(4x+3)\\ge0.$$ Hence the stated pointwise bound is valid.",
+          "Summing it at $x=a,b,c$ yields $$\\sum f(a)\\le\\frac{4(a+b+c)+12}{3}=8.$$ Equality forces $a=b=c=1$ under the normalization, so in the original variables equality occurs exactly when $a=b=c$."
+        ],
+        "stepsZh": [
+          "原式是零次齐次式，可把变量同时缩放至 $a+b+c=3$。此时 $b+c=3-a$ 且 $2a+b+c=a+3$，其余两项循环同理。",
+          "定义 $$f(x)=\\frac{(x+3)^2}{2x^2+(3-x)^2}\\qquad(0<x<3).$$ 所证不等式化为 $f(a)+f(b)+f(c)\\le8$。",
+          "对每个正数 $x$，用经过取等点 $x=1$ 的直线估计：$$f(x)\\le\\frac{4x+4}{3}.$$ 由于分母为正，乘去分母后只需验证一个多项式不等式。",
+          "直接展开可得 $$\\frac{4x+4}{3}\\bigl(2x^2+(3-x)^2\\bigr)-(x+3)^2=(x-1)^2(4x+3)\\ge0.$$ 因而上述逐点估计成立。",
+          "分别对 $x=a,b,c$ 求和，得到 $$\\sum f(a)\\le\\frac{4(a+b+c)+12}{3}=8.$$ 归一化后取等必须有 $a=b=c=1$，故原变量中恰在 $a=b=c$ 时取等。"
+        ]
+      }
+    ]
+  },
+  "usamo-2003-q6": {
+    "summary": "Six nonnegative integers with sum $2003^{2003}$ are written at the vertices of a regular hexagon. A move replaces the number at one vertex by the absolute difference of the numbers at its two neighboring vertices. Prove that a sequence of moves can make all six numbers equal to $0$.",
+    "summaryZh": "在正六边形的六个顶点上分别写有一个非负整数，其总和为 $2003^{2003}$。每一步可以选择一个顶点，并把该点的数字替换为相邻两个顶点数字之差的绝对值。证明可以经过有限步操作使六个顶点上的数字全部变为 $0$。",
+    "answer": "A winning sequence always exists; one first reaches an alternating-parity 'great' configuration and then descends on the sum of its three odd entries.",
+    "answerZh": "总能构造出获胜操作序列：先到达奇偶交替的“良好”构型，再对其中三个奇数之和作递降。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2003-notes.pdf#page=9",
+    "methods": [
+      {
+        "title": "Reach a great configuration and descend",
+        "titleZh": "到达良好构型并作递降",
+        "credit": "DR.WANG expanded bilingual proof, following Evan Chen's USAMO 2003 Solution Notes and making the parity and five-move descent explicit.",
+        "topics": [
+          {"en": "Parity dynamics", "zh": "奇偶动力过程"},
+          {"en": "Infinite descent", "zh": "无穷递降"},
+          {"en": "Constructive algorithms", "zh": "构造算法"},
+          {"en": "Regular hexagons", "zh": "正六边形"}
+        ],
+        "steps": [
+          "Reduce the configuration modulo $2$. A move at position $i$ replaces its bit by the XOR of the two neighboring bits. Since the initial sum is odd, the parity word has odd weight. Up to rotation and reflection, the five possibilities are $000001,000111,001011,010101,011111$. They reach the alternating word $010101$ by the following position sequences: $000001\\xrightarrow{1,2,1,3,4,3}010101$, $000111\\xrightarrow{1,2,1,5}010101$, $001011\\xrightarrow{1,6}101010$, $010101$ already works, and $011111\\xrightarrow{3,5}010101$. Each arrow is checked by the XOR rule, so an alternating-parity configuration is always reachable.",
+          "Let the three odd entries in alternating positions be $a\\le b\\le c$. Replace each intervening even entry by the absolute difference of its two odd neighbors. The result, up to rotation or reflection, is $$G(a,b,c)=(a,b-a,b,c-b,c,c-a).$$ Call this a great configuration.",
+          "If $a=b=c$, then $G(a,a,a)=(a,0,a,0,a,0)$. Each nonzero entry has two zero neighbors, so three further moves replace the three copies of $a$ by $0$.",
+          "Otherwise put $d=|c-2a|$. Starting from the displayed order for $G(a,b,c)$, perform moves at positions $5,4,5,4,6$. The successive replacements are $c\\mapsto b-a$, $c-b\\mapsto a$, $b-a\\mapsto d$, $a\\mapsto|b-d|$, and $c-a\\mapsto|d-a|$. The final configuration is another great configuration, now with alternating odd entries $a,b,d$.",
+          "Because $a<c$ in the nonconstant case, $d=|c-2a|<c$. Hence the sum of the three odd entries strictly decreases from $a+b+c$ to $a+b+d$, while remaining a positive odd integer. Repeating the reduction must terminate at the equal case, which the previous step reduces to all zeros. Therefore Bert can always win."
+        ],
+        "stepsZh": [
+          "先把构型模 $2$ 化。对位置 $i$ 的一次操作，会把该位替换为相邻两位的异或。由于初始总和为奇数，奇偶串中 $1$ 的个数为奇数。除去旋转和反射，只有五类：$000001,000111,001011,010101,011111$。按异或规则直接检验可得：$000001\\xrightarrow{1,2,1,3,4,3}010101$，$000111\\xrightarrow{1,2,1,5}010101$，$001011\\xrightarrow{1,6}101010$，$010101$ 已满足要求，而 $011111\\xrightarrow{3,5}010101$。因此总能到达六个位置奇偶交替的构型。",
+          "把交替位置上的三个奇数记为 $a\\le b\\le c$。依次把每个夹在两个奇数之间的偶数替换为相邻两个奇数之差的绝对值。所得构型在旋转或反射意义下为 $$G(a,b,c)=(a,b-a,b,c-b,c,c-a).$$ 称其为良好构型。",
+          "若 $a=b=c$，则 $G(a,a,a)=(a,0,a,0,a,0)$。每个非零项的两个邻点均为 $0$，再对这三个位置各操作一次即可全部变成 $0$。",
+          "否则令 $d=|c-2a|$。从上述顺序的 $G(a,b,c)$ 出发，依次操作位置 $5,4,5,4,6$。五次替换依次为 $c\\mapsto b-a$、$c-b\\mapsto a$、$b-a\\mapsto d$、$a\\mapsto|b-d|$、$c-a\\mapsto|d-a|$。最终仍是一个良好构型，其交替位置上的三个奇数变为 $a,b,d$。",
+          "在非常值情形中有 $a<c$，故 $d=|c-2a|<c$。于是三个奇数之和从 $a+b+c$ 严格下降为 $a+b+d$，并始终保持为正奇数。不断重复这一递降过程，最终必到达三数相等的情形，再由上一步化为全零。因此总存在获胜操作序列。"
+        ]
+      }
+    ]
+  }
+}
