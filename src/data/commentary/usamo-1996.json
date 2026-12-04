@@ -1,0 +1,194 @@
+{
+  "usamo-1996-q1": {
+    "summary": "Prove that the average of the numbers $n\\sin n^\\circ$ for $n=2,4,6,\\ldots,180$ is $\\cot 1^\\circ$.",
+    "summaryZh": "证明：当 $n=2,4,6,\\ldots,180$ 时，所有数 $n\\sin n^\\circ$ 的平均值等于 $\\cot 1^\\circ$。",
+    "answer": "The average is $\\cot 1^\\circ$.",
+    "answerZh": "平均值为 $\\cot 1^\\circ$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1996_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Pair supplementary angles and sum a sine progression",
+        "titleZh": "配对互补角并求正弦等差和",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the 1996 USAMO paper and Evan Chen's 1996 USAMO solution notes.",
+        "topics": [
+          { "en": "Trigonometric sums", "zh": "三角函数求和" },
+          { "en": "Supplementary angles", "zh": "互补角" },
+          { "en": "Finite arithmetic progressions", "zh": "有限等差数列" }
+        ],
+        "steps": [
+          "Let $T=\\sum_{k=1}^{90}(2k)\\sin(2k)^\\circ$. Adding the zero term for $k=0$ does not change $T$. Replacing $2k$ by $180-2k$ permutes the even angles from $0^\\circ$ to $180^\\circ$, and $\\sin(180^\\circ-x)=\\sin x$. Therefore $T=\\sum_{k=0}^{90}(180-2k)\\sin(2k)^\\circ$.",
+          "Add the two expressions for $T$: $2T=180\\sum_{k=0}^{90}\\sin(2k)^\\circ$. Since the required average has $90$ terms, it equals $T/90=\\sum_{k=0}^{90}\\sin(2k)^\\circ$.",
+          "The endpoint terms vanish, so use $\\sum_{k=1}^{m}\\sin(kx)=\\dfrac{\\sin(mx/2)\\sin((m+1)x/2)}{\\sin(x/2)}$ with $m=89$ and $x=2^\\circ$. This gives $\\sum_{k=0}^{90}\\sin(2k)^\\circ=\\dfrac{\\sin89^\\circ\\sin90^\\circ}{\\sin1^\\circ}$.",
+          "Finally $\\sin89^\\circ=\\cos1^\\circ$ and $\\sin90^\\circ=1$, so the average is $\\cos1^\\circ/\\sin1^\\circ=\\cot1^\\circ$, as required."
+        ],
+        "stepsZh": [
+          "令 $T=\\sum_{k=1}^{90}(2k)\\sin(2k)^\\circ$。补入 $k=0$ 的零项不改变 $T$。把 $2k$ 换成 $180-2k$ 只是在 $0^\\circ$ 到 $180^\\circ$ 的偶数角之间重新排列，且 $\\sin(180^\\circ-x)=\\sin x$，故 $T=\\sum_{k=0}^{90}(180-2k)\\sin(2k)^\\circ$。",
+          "把 $T$ 的两个表达式相加，得 $2T=180\\sum_{k=0}^{90}\\sin(2k)^\\circ$。原平均数共有 $90$ 项，因此它等于 $T/90=\\sum_{k=0}^{90}\\sin(2k)^\\circ$。",
+          "首尾两项均为零。对恒等式 $\\sum_{k=1}^{m}\\sin(kx)=\\dfrac{\\sin(mx/2)\\sin((m+1)x/2)}{\\sin(x/2)}$ 取 $m=89$、$x=2^\\circ$，得到 $\\sum_{k=0}^{90}\\sin(2k)^\\circ=\\dfrac{\\sin89^\\circ\\sin90^\\circ}{\\sin1^\\circ}$。",
+          "最后利用 $\\sin89^\\circ=\\cos1^\\circ$ 及 $\\sin90^\\circ=1$，平均数就是 $\\cos1^\\circ/\\sin1^\\circ=\\cot1^\\circ$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1996-q2": {
+    "summary": "For a nonempty set $S$ of real numbers, let $\\sigma(S)$ be the sum of its elements. Given a set $A$ of $n$ positive integers, prove that all distinct nonempty subset sums $\\sigma(S)$ can be partitioned into $n$ classes such that, within each class, the largest sum is at most twice the smallest.",
+    "summaryZh": "对非空实数集合 $S$，记 $\\sigma(S)$ 为其元素之和。给定由 $n$ 个正整数组成的集合 $A$，证明：所有互不相同的非空子集和 $\\sigma(S)$ 可以分成 $n$ 类，并使每一类中的最大值不超过最小值的两倍。",
+    "answer": "Such a partition always exists; an induction separates subset sums using the largest $k$ elements into $k$ dyadic intervals and applies the hypothesis to the remaining elements.",
+    "answerZh": "这样的划分总是存在：归纳地把含前 $k$ 个最大元素的子集和放入 $k$ 个二倍区间，再对剩余元素使用归纳假设。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1996_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Induction with dyadic sum intervals",
+        "titleZh": "用二倍区间作归纳划分",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the 1996 USAMO paper and Evan Chen's 1996 USAMO solution notes.",
+        "topics": [
+          { "en": "Induction", "zh": "数学归纳法" },
+          { "en": "Subset sums", "zh": "子集和" },
+          { "en": "Dyadic partition", "zh": "二倍区间划分" }
+        ],
+        "steps": [
+          "Proceed by induction on $n$. For $n=1$ there is only one nonempty subset sum, so one class suffices. Assume the result for sets with fewer than $n$ elements, and write $A=\\{a_1>a_2>\\cdots>a_n\\}$ with total sum $T=\\sigma(A)$.",
+          "There is an index $k$ such that $a_k>T/2^k$. Otherwise $a_i\\le T/2^i$ for every $i$, which would imply $T=\\sum_{i=1}^n a_i\\le T\\sum_{i=1}^n2^{-i}=T(1-2^{-n})<T$, a contradiction.",
+          "Group the relevant sums by the dyadic intervals $(T/2,T]$, $(T/2^2,T/2]$, $\\ldots$, $(T/2^k,T/2^{k-1}]$, discarding empty groups. This makes at most $k$ classes, and within any one class the largest number is at most twice the smallest.",
+          "Every subset sum using at least one of $a_1,\\ldots,a_k$ is greater than or equal to $a_k>T/2^k$ and at most $T$, so it belongs to exactly one of those $k$ classes. The subset sums not yet assigned are precisely the nonempty subset sums of the tail set $\\{a_{k+1},\\ldots,a_n\\}$.",
+          "By the induction hypothesis, those remaining sums can be partitioned into $n-k$ classes with the same factor-$2$ property. Thus we have at most $n$ classes. There are at least $n$ distinct sums, namely the $n$ singleton sums $a_1,\\ldots,a_n$; if fewer than $n$ classes were used, some class has at least two members and may be split. Repeating this produces exactly $n$ classes without harming the ratio condition."
+        ],
+        "stepsZh": [
+          "对 $n$ 作归纳。$n=1$ 时只有一个非空子集和，一类即可。假设结论对元素个数小于 $n$ 的集合成立，并写成 $A=\\{a_1>a_2>\\cdots>a_n\\}$，总和记为 $T=\\sigma(A)$。",
+          "必存在某个 $k$ 使 $a_k>T/2^k$。否则对所有 $i$ 都有 $a_i\\le T/2^i$，于是 $T=\\sum_{i=1}^n a_i\\le T\\sum_{i=1}^n2^{-i}=T(1-2^{-n})<T$，矛盾。",
+          "按照二倍区间 $(T/2,T]$、$(T/2^2,T/2]$、$\\ldots$、$(T/2^k,T/2^{k-1}]$ 对有关子集和分组，并舍去空组。这样至多得到 $k$ 类，且同一类中的最大数至多是最小数的两倍。",
+          "凡使用了 $a_1,\\ldots,a_k$ 中至少一个元素的子集和，都不小于 $a_k>T/2^k$ 且不大于 $T$，故恰好落入上述某一类。尚未分配的和，正是尾部集合 $\\{a_{k+1},\\ldots,a_n\\}$ 的所有非空子集和。",
+          "由归纳假设，剩余子集和可以再分成 $n-k$ 类，并满足同样的二倍性质。因此目前至多有 $n$ 类。全部子集和至少包含 $n$ 个互不相同的单元素和 $a_1,\\ldots,a_n$；若当前少于 $n$ 类，就必有一类含至少两个数，把它拆开即可。反复拆分便恰好得到 $n$ 类，且二倍性质不受影响。"
+        ]
+      }
+    ]
+  },
+  "usamo-1996-q3": {
+    "summary": "Let $ABC$ be a triangle. Prove that there is a line $\\ell$ in its plane such that the overlap of the interior of $ABC$ with the interior of its reflection $A'B'C'$ across $\\ell$ has area greater than $\\frac23[ABC]$.",
+    "summaryZh": "设 $ABC$ 为一个三角形。证明：在其所在平面内存在一条直线 $\\ell$，使 $ABC$ 的内部与它关于 $\\ell$ 的反射三角形 $A'B'C'$ 的内部之交的面积大于 $\\frac23[ABC]$。",
+    "answer": "Choose the angle bisector at the vertex adjacent to the middle and largest side lengths; reflection across it gives an overlap of area $2[ABD]>\\frac23[ABC]$.",
+    "answerZh": "取夹着中边与最长边的顶点处角平分线；关于它反射后，重叠面积为 $2[ABD]>\\frac23[ABC]$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1996_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Reflect across a carefully chosen angle bisector",
+        "titleZh": "关于适当选取的角平分线反射",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the 1996 USAMO paper and Evan Chen's 1996 USAMO solution notes.",
+        "topics": [
+          { "en": "Reflection", "zh": "轴对称" },
+          { "en": "Angle-bisector theorem", "zh": "角平分线定理" },
+          { "en": "Area ratios", "zh": "面积比" }
+        ],
+        "steps": [
+          "If the triangle is isosceles, reflection across its symmetry axis fixes the whole triangle, so the overlap is $[ABC]>2[ABC]/3$. It remains to treat a scalene triangle. Order its side lengths as $x<y<z$, choose the vertex $A$ so that $AB=y$ and $AC=z$, and let the internal bisector of $\\angle A$ meet $BC$ at $D$. Take this bisector as $\\ell$.",
+          "Because $y<z$, the reflection $B'$ of $B$ lies on segment $AC$, while the reflection $C'$ of $C$ lies on ray $AB$ beyond $B$. The sides $BC$ and $B'C'$ meet on the symmetry axis at $D$. Hence the common region is the kite $ABDB'$, the union of the congruent triangles $ABD$ and $AB'D$; its area is $2[ABD]$.",
+          "By the angle-bisector theorem, $BD/DC=AB/AC=y/z$. Therefore $[ABD]/[ABC]=BD/BC=y/(y+z)$, and the overlap ratio is $2y/(y+z)$.",
+          "The triangle inequality gives $x+y>z$, and since $x<y$ we obtain $2y>z$, or $y/z>1/2$. Consequently $2y/(y+z)>2/3$. Thus the chosen line produces the required strictly larger overlap."
+        ],
+        "stepsZh": [
+          "若三角形是等腰三角形，关于其对称轴反射后整个三角形保持不变，重叠面积为 $[ABC]>2[ABC]/3$。以下只需处理不等边三角形。把其三边长记为 $x<y<z$，选取顶点 $A$ 使 $AB=y$、$AC=z$；令 $\\angle A$ 的内角平分线交 $BC$ 于 $D$，并取这条角平分线为 $\\ell$。",
+          "由于 $y<z$，点 $B$ 的反射点 $B'$ 落在线段 $AC$ 上，而点 $C$ 的反射点 $C'$ 落在射线 $AB$ 上且越过 $B$。直线 $BC$ 与 $B'C'$ 在对称轴上的 $D$ 点相交。因此公共区域是风筝形 $ABDB'$，它由全等三角形 $ABD$ 与 $AB'D$ 组成，面积为 $2[ABD]$。",
+          "由角平分线定理，$BD/DC=AB/AC=y/z$。所以 $[ABD]/[ABC]=BD/BC=y/(y+z)$，重叠面积与原三角形面积之比为 $2y/(y+z)$。",
+          "三角形不等式给出 $x+y>z$；又因 $x<y$，故 $2y>z$，即 $y/z>1/2$。于是 $2y/(y+z)>2/3$，所选直线满足要求。"
+        ]
+      }
+    ]
+  },
+  "usamo-1996-q4": {
+    "summary": "Let $a_n$ be the number of length-$n$ binary sequences containing no consecutive pattern $010$. Let $b_n$ be the number of length-$n$ binary sequences containing neither $0011$ nor $1100$. Prove that $b_{n+1}=2a_n$ for every positive integer $n$.",
+    "summaryZh": "设 $a_n$ 为不含连续模式 $010$ 的长度为 $n$ 的二进制序列数，$b_n$ 为既不含 $0011$ 也不含 $1100$ 的长度为 $n$ 的二进制序列数。证明对每个正整数 $n$ 都有 $b_{n+1}=2a_n$。",
+    "answer": "$b_{n+1}=2a_n$; the adjacent-difference map modulo $2$ is a two-to-one correspondence between the two families.",
+    "answerZh": "$b_{n+1}=2a_n$；模 $2$ 的相邻差分映射在两类序列之间构成二对一对应。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1996_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "A two-to-one adjacent-difference map",
+        "titleZh": "相邻差分的二对一映射",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the 1996 USAMO paper and Evan Chen's 1996 USAMO solution notes.",
+        "topics": [
+          { "en": "Bijections", "zh": "组合对应" },
+          { "en": "Binary sequences", "zh": "二进制序列" },
+          { "en": "Modulo-2 differences", "zh": "模 $2$ 差分" }
+        ],
+        "steps": [
+          "For a binary sequence $y=(y_1,\\ldots,y_{n+1})$, define a length-$n$ sequence $x$ by $x_i=y_i\\oplus y_{i+1}$, where $\\oplus$ denotes addition modulo $2$.",
+          "A block $x_ix_{i+1}x_{i+2}=010$ means $y_i=y_{i+1}$, then the bit changes, and then it stays fixed. Thus the corresponding four-bit block of $y$ is either $0011$ or $1100$. Conversely either forbidden four-bit block in $y$ produces $010$ in $x$.",
+          "Therefore $y$ avoids both $0011$ and $1100$ exactly when its image $x$ avoids $010$. It remains only to count the fibers of the map.",
+          "Given any $x$, choosing $y_1$ determines all later bits recursively by $y_{i+1}=y_i\\oplus x_i$. There are exactly two choices for $y_1$, and the two resulting sequences are complements of one another. Hence every admissible $x$ has exactly two admissible preimages $y$, proving $b_{n+1}=2a_n$."
+        ],
+        "stepsZh": [
+          "对二进制序列 $y=(y_1,\\ldots,y_{n+1})$，定义长度为 $n$ 的序列 $x$：$x_i=y_i\\oplus y_{i+1}$，其中 $\\oplus$ 表示模 $2$ 加法。",
+          "若 $x_ix_{i+1}x_{i+2}=010$，则 $y_i=y_{i+1}$，随后比特翻转，再保持不变。因此 $y$ 中对应的四位块必为 $0011$ 或 $1100$。反过来，$y$ 中任一这样的禁用四位块都会在 $x$ 中产生 $010$。",
+          "所以，$y$ 同时避开 $0011$ 与 $1100$，当且仅当其像 $x$ 避开 $010$。现在只需计算该映射每个纤维的大小。",
+          "给定任意 $x$，一旦选择 $y_1$，递推式 $y_{i+1}=y_i\\oplus x_i$ 就唯一确定之后所有位。$y_1$ 恰有两种选择，所得两个序列互为逐位取反。因此每个合格的 $x$ 恰有两个合格原像，故 $b_{n+1}=2a_n$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1996-q5": {
+    "summary": "Let $M$ be an interior point of triangle $ABC$ such that $\\angle MAB=10^\\circ$, $\\angle MBA=20^\\circ$, $\\angle MAC=40^\\circ$, and $\\angle MCA=30^\\circ$. Prove that $ABC$ is isosceles.",
+    "summaryZh": "设 $M$ 是三角形 $ABC$ 的内点，且 $\\angle MAB=10^\\circ$、$\\angle MBA=20^\\circ$、$\\angle MAC=40^\\circ$、$\\angle MCA=30^\\circ$。证明 $ABC$ 是等腰三角形。",
+    "answer": "$\\angle A=\\angle C=50^\\circ$ and $\\angle B=80^\\circ$, so $AB=BC$.",
+    "answerZh": "$\\angle A=\\angle C=50^\\circ$、$\\angle B=80^\\circ$，因此 $AB=BC$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1996_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Trigonometric Ceva determines the missing angle",
+        "titleZh": "用三角形 Ceva 定理确定未知角",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the 1996 USAMO paper and Evan Chen's 1996 USAMO solution notes.",
+        "topics": [
+          { "en": "Trigonometric Ceva", "zh": "三角形 Ceva 定理" },
+          { "en": "Angle chasing", "zh": "角度追踪" },
+          { "en": "Trigonometric identities", "zh": "三角恒等式" }
+        ],
+        "steps": [
+          "Set $\\theta=\\angle MBC$. Since $M$ is interior, $0^\\circ<\\theta<80^\\circ$. We have $\\angle A=10^\\circ+40^\\circ=50^\\circ$, $\\angle B=20^\\circ+\\theta$, and therefore $\\angle MCB=80^\\circ-\\theta$.",
+          "Apply trigonometric Ceva to the concurrent cevians $AM,BM,CM$: $\\dfrac{\\sin10^\\circ}{\\sin40^\\circ}\\cdot\\dfrac{\\sin\\theta}{\\sin20^\\circ}\\cdot\\dfrac{\\sin30^\\circ}{\\sin(80^\\circ-\\theta)}=1$. Rearranging gives $\\sin\\theta=4\\sin(80^\\circ-\\theta)\\sin40^\\circ\\cos10^\\circ$.",
+          "On $0^\\circ<\\theta<80^\\circ$, the left side is strictly increasing while the right side is strictly decreasing, so the equation has at most one solution. We now verify that $\\theta=60^\\circ$ is a solution.",
+          "Indeed, $4\\sin20^\\circ\\sin40^\\circ\\cos10^\\circ=2(\\cos20^\\circ-\\cos60^\\circ)\\cos10^\\circ=2\\cos20^\\circ\\cos10^\\circ-\\cos10^\\circ$. Since $2\\cos20^\\circ\\cos10^\\circ=\\cos30^\\circ+\\cos10^\\circ$, this equals $\\cos30^\\circ=\\sin60^\\circ$.",
+          "Thus $\\theta=60^\\circ$. Hence $\\angle B=80^\\circ$ and $\\angle C=180^\\circ-50^\\circ-80^\\circ=50^\\circ$. Therefore $\\angle A=\\angle C$, so their opposite sides are equal: $BC=AB$."
+        ],
+        "stepsZh": [
+          "令 $\\theta=\\angle MBC$。因 $M$ 为内点，$0^\\circ<\\theta<80^\\circ$。又有 $\\angle A=10^\\circ+40^\\circ=50^\\circ$、$\\angle B=20^\\circ+\\theta$，从而 $\\angle MCB=80^\\circ-\\theta$。",
+          "对共点线 $AM,BM,CM$ 使用三角形 Ceva 定理：$\\dfrac{\\sin10^\\circ}{\\sin40^\\circ}\\cdot\\dfrac{\\sin\\theta}{\\sin20^\\circ}\\cdot\\dfrac{\\sin30^\\circ}{\\sin(80^\\circ-\\theta)}=1$。整理得 $\\sin\\theta=4\\sin(80^\\circ-\\theta)\\sin40^\\circ\\cos10^\\circ$。",
+          "在 $0^\\circ<\\theta<80^\\circ$ 上，左边严格递增，而右边严格递减，所以方程至多有一个解。下面验证 $\\theta=60^\\circ$ 确为一个解。",
+          "事实上，$4\\sin20^\\circ\\sin40^\\circ\\cos10^\\circ=2(\\cos20^\\circ-\\cos60^\\circ)\\cos10^\\circ=2\\cos20^\\circ\\cos10^\\circ-\\cos10^\\circ$。又由 $2\\cos20^\\circ\\cos10^\\circ=\\cos30^\\circ+\\cos10^\\circ$，上式等于 $\\cos30^\\circ=\\sin60^\\circ$。",
+          "故 $\\theta=60^\\circ$。于是 $\\angle B=80^\\circ$，且 $\\angle C=180^\\circ-50^\\circ-80^\\circ=50^\\circ$。所以 $\\angle A=\\angle C$，其对边相等，即 $BC=AB$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1996-q6": {
+    "summary": "Determine, with proof, whether there exists a subset $X\\subseteq\\mathbb Z$ such that for every integer $n$, the equation $a+2b=n$ has exactly one solution with $a,b\\in X$.",
+    "summaryZh": "判断是否存在集合 $X\\subseteq\\mathbb Z$，使对每个整数 $n$，方程 $a+2b=n$ 在 $a,b\\in X$ 中恰有一组解，并给出证明。",
+    "answer": "Yes. One may take $X=\\{\\sum_{k=0}^m\\varepsilon_k(-4)^k: m\\ge0,\\ \\varepsilon_k\\in\\{0,1\\}\\}$.",
+    "answerZh": "存在。可取 $X=\\{\\sum_{k=0}^m\\varepsilon_k(-4)^k: m\\ge0,\\ \\varepsilon_k\\in\\{0,1\\}\\}$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1996_USAMO_Problems/Problem_6",
+    "methods": [
+      {
+        "title": "Unique base-$-4$ representation",
+        "titleZh": "负四进制的唯一表示",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the 1996 USAMO paper and Evan Chen's 1996 USAMO solution notes.",
+        "topics": [
+          { "en": "Negative-base representation", "zh": "负进制表示" },
+          { "en": "Constructive existence", "zh": "构造性存在证明" },
+          { "en": "Uniqueness by residues", "zh": "用余数证明唯一性" }
+        ],
+        "steps": [
+          "Every integer $n$ has a unique finite base-$-4$ expansion $n=\\sum_{k=0}^m d_k(-4)^k$ with digits $d_k\\in\\{0,1,2,3\\}$. To construct it, choose the unique residue $d_0\\in\\{0,1,2,3\\}$ congruent to $n$ modulo $4$, write $n=(-4)q+d_0$, and repeat with $q$. The absolute value eventually decreases to zero, so the process terminates.",
+          "Uniqueness follows from the same division. Reducing an expansion modulo $4$ uniquely determines $d_0$; subtracting $d_0$ and dividing by $-4$ then determines the next digit, and induction determines all digits.",
+          "Define $X$ to be the set of integers having a finite base-$-4$ expansion using only digits $0$ and $1$: $X=\\{\\sum_k\\varepsilon_k(-4)^k: \\varepsilon_k\\in\\{0,1\\},\\text{ finitely many nonzero}\\}$.",
+          "For the unique digits $d_k$ of any integer $n$, write each digit uniquely as $d_k=\\varepsilon_k+2\\eta_k$ with $\\varepsilon_k,\\eta_k\\in\\{0,1\\}$. Then $a=\\sum_k\\varepsilon_k(-4)^k$ and $b=\\sum_k\\eta_k(-4)^k$ both belong to $X$, and $n=a+2b$. Thus a solution always exists.",
+          "If also $n=a'+2b'$ with $a',b'\\in X$, their base-$-4$ digits combine position by position into digits $\\varepsilon'_k+2\\eta'_k\\in\\{0,1,2,3\\}$. The uniqueness of the base-$-4$ expansion gives $\\varepsilon'_k=\\varepsilon_k$ and $\\eta'_k=\\eta_k$ for every $k$. Hence $a'=a$ and $b'=b$, proving the required uniqueness."
+        ],
+        "stepsZh": [
+          "每个整数 $n$ 都有唯一的有限负四进制展开 $n=\\sum_{k=0}^m d_k(-4)^k$，其中 $d_k\\in\\{0,1,2,3\\}$。构造时，先取唯一的 $d_0\\in\\{0,1,2,3\\}$ 使 $d_0\\equiv n\\pmod4$，写成 $n=(-4)q+d_0$，再对 $q$ 重复。绝对值最终会减小到零，因此过程终止。",
+          "同样的除法也给出唯一性。对任一展开模 $4$ 取余可唯一确定 $d_0$；减去 $d_0$ 后除以 $-4$，再依次确定下一位，归纳即可确定全部数位。",
+          "定义 $X$ 为所有负四进制展开仅使用数字 $0,1$ 的整数：$X=\\{\\sum_k\\varepsilon_k(-4)^k: \\varepsilon_k\\in\\{0,1\\},\\text{ 仅有限项非零}\\}$。",
+          "对任意整数 $n$ 的唯一数位 $d_k$，把每一位唯一写成 $d_k=\\varepsilon_k+2\\eta_k$，其中 $\\varepsilon_k,\\eta_k\\in\\{0,1\\}$。令 $a=\\sum_k\\varepsilon_k(-4)^k$、$b=\\sum_k\\eta_k(-4)^k$，则 $a,b\\in X$ 且 $n=a+2b$，故解总是存在。",
+          "若另有 $n=a'+2b'$ 且 $a',b'\\in X$，则二者的负四进制数位逐位合成为 $\\varepsilon'_k+2\\eta'_k\\in\\{0,1,2,3\\}$。由负四进制展开的唯一性，必有 $\\varepsilon'_k=\\varepsilon_k$、$\\eta'_k=\\eta_k$ 对每个 $k$ 成立。因此 $a'=a$、$b'=b$，唯一性得证。"
+        ]
+      }
+    ]
+  }
+}
