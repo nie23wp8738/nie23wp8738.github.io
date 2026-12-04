@@ -1,0 +1,116 @@
+{
+  "bmo2-2003-q1": {
+    "summary": "For each integer $n>1$, let $p(n)$ be its largest prime factor. Determine all ordered triples $(x,y,z)$ of distinct positive integers that form an arithmetic progression and satisfy $p(xyz)\\le3$.",
+    "summaryZh": "对每个整数 $n>1$，以 $p(n)$ 表示 $n$ 的最大素因子。求所有由互不相同正整数组成的有序三元组 $(x,y,z)$，使其构成等差数列且满足 $p(xyz)\\le3$。",
+    "answer": "For $g=2^r3^s$ with $r,s\\ge0$, the increasing triples are $g(1,2,3)$, $g(2,3,4)$ and $g(2,9,16)$; their reversals give all decreasing triples.",
+    "answerZh": "设 $g=2^r3^s$，其中 $r,s\\ge0$。所有递增三元组为 $g(1,2,3)$、$g(2,3,4)$、$g(2,9,16)$；将三元组倒序即得到全部递减情形。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2003.pdf#page=1",
+    "methods": [{
+      "title": "Reduce to a primitive progression and split by parity",
+      "titleZh": "约化为本原等差数列并按奇偶性分类",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2002/03 problem; original bilingual exposition by DR.WANG, independently recomputed and checked against Ziyao Wang's BMO2 2003 notes.",
+      "topics": [{"en":"Smooth numbers","zh":"光滑数"},{"en":"Primitive arithmetic progressions","zh":"本原等差数列"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Reverse the triple if necessary and write $x<y<z$. Let $g=\\gcd(x,y,z)$. Every prime factor of $g$ is $2$ or $3$, so $g=2^r3^s$. After dividing by $g$, it is enough to classify primitive progressions with $\\gcd(x,y,z)=1$; multiplying them by any such $g$ will recover all solutions.",
+        "Put $d=y-x=z-y$. If $d$ were even, primitiveness would force $x,y,z$ all to be odd, hence all to be powers of $3$. Three distinct powers of $3$ cannot form an arithmetic progression: after dividing $3^a+3^c=2\\cdot3^b$ by the smallest power, reduction modulo $3$ gives a contradiction. Thus $d$ is odd.",
+        "Suppose first that $x$ is even. Then $y$ is odd, so $y=3^b$, while $x,z$ are even. If $x\\ge4$, exactly one of $x,z$ is divisible by $4$ because $z-x=2d\\equiv2\\pmod4$. The endpoint having only one factor of $2$ must also have a factor of $3$; reducing $x+z=2y$ modulo $3$ then forces the other endpoint to have a factor of $3$ as well. All three terms would be divisible by $3$, contradicting primitiveness. Hence $x=2$.",
+        "If $x$ is odd, then $x,z$ are powers of $3$ and $y$ is even. If $x\\ge3$, both endpoints are divisible by $3$, so primitiveness forces $y$ to be a pure power of $2$. But $x+z=2y$ would then have a left side divisible by $3$ and a right side not divisible by $3$. Therefore $x=1$. We have proved that a primitive increasing progression starts with $1$ or $2$.",
+        "Take $x=1$. Then $z=3^c$ and $y=2^u3^v$. From $1+3^c=2y$, the case $u\\ge2$ would give $3^c\\equiv7\\pmod8$, impossible because powers of $3$ are $1$ or $3$ modulo $8$. Thus $u=1$. If $v\\ge1$, the equation $1+3^c=4\\cdot3^v$ fails modulo $3$; hence $v=0$ and $(x,y,z)=(1,2,3)$.",
+        "Take $x=2$. Now $y=3^b$ and $z=2(3^b-1)$. Since $3^b-1$ is not divisible by $3$ and $z$ has no prime factor above $3$, write $3^b-1=2^m$. If $b$ is odd, reduction modulo $8$ gives $m=1$ and then $b=1$, producing $(2,3,4)$. If $b=2w$ is even, $$(3^w-1)(3^w+1)=2^m.$$ The two factors are powers of $2$ differing by $2$, so they must be $2$ and $4$. Hence $w=1$, giving $(2,9,16)$.",
+        "Each of the three primitive triples is indeed an arithmetic progression and uses only the primes $2$ and $3$. Multiplication by $g=2^r3^s$ preserves both properties, and reversing gives every decreasing progression. This proves the classification."
+      ],
+      "stepsZh": [
+        "必要时把三元组倒序，设 $x<y<z$。令 $g=\\gcd(x,y,z)$。$g$ 的素因子只能是 $2,3$，故 $g=2^r3^s$。除以 $g$ 后，只需分类满足 $\\gcd(x,y,z)=1$ 的本原等差数列；最后乘回任意这样的 $g$ 即可得到全部解。",
+        "令 $d=y-x=z-y$。若 $d$ 为偶数，则由本原性可知 $x,y,z$ 全为奇数，因而全是 $3$ 的幂。三个互不相同的 $3$ 的幂不可能成等差数列：把 $3^a+3^c=2\\cdot3^b$ 除以其中最小的 $3$ 的幂后，再模 $3$ 即得矛盾。因此 $d$ 必为奇数。",
+        "先设 $x$ 为偶数。此时 $y$ 为奇数，所以 $y=3^b$，而 $x,z$ 均为偶数。若 $x\\ge4$，由 $z-x=2d\\equiv2\\pmod4$ 可知 $x,z$ 中恰有一个被 $4$ 整除。另一个端点仅含一个因子 $2$，并且还必须含因子 $3$；再把 $x+z=2y$ 模 $3$，可知另一个端点也含因子 $3$。于是三项都被 $3$ 整除，与本原性矛盾。故只能有 $x=2$。",
+        "若 $x$ 为奇数，则 $x,z$ 都是 $3$ 的幂，而 $y$ 为偶数。若 $x\\ge3$，两个端点都被 $3$ 整除；由本原性，$y$ 只能是纯粹的 $2$ 的幂。但在 $x+z=2y$ 中，左边被 $3$ 整除而右边不被 $3$ 整除，矛盾。因此 $x=1$。所以本原递增等差数列的首项只能是 $1$ 或 $2$。",
+        "令 $x=1$。此时 $z=3^c$，并可写 $y=2^u3^v$。由 $1+3^c=2y$，若 $u\\ge2$，则 $3^c\\equiv7\\pmod8$，但 $3$ 的幂模 $8$ 只能为 $1$ 或 $3$，不可能。故 $u=1$。若 $v\\ge1$，等式 $1+3^c=4\\cdot3^v$ 模 $3$ 不成立；所以 $v=0$，得到 $(x,y,z)=(1,2,3)$。",
+        "令 $x=2$。此时 $y=3^b$，且 $z=2(3^b-1)$。由于 $3^b-1$ 不被 $3$ 整除，而 $z$ 又不能含大于 $3$ 的素因子，故可写 $3^b-1=2^m$。若 $b$ 为奇数，模 $8$ 得 $m=1$，继而 $b=1$，得到 $(2,3,4)$。若 $b=2w$ 为偶数，则 $$(3^w-1)(3^w+1)=2^m.$$ 两个因子都是相差 $2$ 的 $2$ 的幂，所以只能分别为 $2,4$。于是 $w=1$，得到 $(2,9,16)$。",
+        "上述三个本原三元组确实都是等差数列，且仅含素因子 $2,3$。乘以 $g=2^r3^s$ 后两项性质都保持不变，再倒序即可得到全部递减数列。因此分类完整。"
+      ]
+    }]
+  },
+  "bmo2-2003-q2": {
+    "summary": "In triangle $ABC$, point $D$ lies on $AB$ and satisfies $4AD=AB$. From $D$, draw a ray on the same side of $AB$ as $C$ making angle $\\angle ACB$ with $DA$. If the ray meets the circumcircle of $ABC$ at $P$, prove that $PB=2PD$.",
+    "summaryZh": "在三角形 $ABC$ 中，点 $D$ 位于线段 $AB$ 上且满足 $4AD=AB$。从 $D$ 作一条与 $C$ 位于直线 $AB$ 同侧的射线，使其与 $DA$ 的夹角等于 $\\angle ACB$。若该射线与 $ABC$ 的外接圆交于 $P$，证明 $PB=2PD$。",
+    "answer": "$PB=2PD$.",
+    "answerZh": "$PB=2PD$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2003.pdf#page=1",
+    "methods": [{
+      "title": "Read two ratios from one similarity",
+      "titleZh": "由一组相似三角形同时读出两个比例",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2002/03 problem; original bilingual exposition by DR.WANG, checked against the similarity route in Ziyao Wang's BMO2 2003 notes.",
+      "topics": [{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Similar triangles","zh":"相似三角形"},{"en":"Length ratios","zh":"长度比例"}],
+      "steps": [
+        "Because $A,B,C,P$ are concyclic and $C,P$ lie on the same side of chord $AB$, the angles subtending $AB$ are equal: $$\\angle APB=\\angle ACB.$$ By the construction of the ray, $\\angle ADP=\\angle ACB$, so $\\angle ADP=\\angle APB$.",
+        "Since $A,D,B$ are collinear, $\\angle DAP=\\angle BAP$. Therefore $$\\triangle ADP\\sim\\triangle APB,$$ with the correspondence $A\\leftrightarrow A$, $D\\leftrightarrow P$, and $P\\leftrightarrow B$.",
+        "The similarity gives $$\\frac{AD}{AP}=\\frac{AP}{AB}=\\frac{PD}{PB}.$$ In particular, $AP^2=AD\\cdot AB$.",
+        "Using $AD=AB/4$, we obtain $AP^2=AB^2/4$, hence $AP/AB=1/2$. The same similarity ratio now yields $PD/PB=1/2$, or equivalently $PB=2PD$."
+      ],
+      "stepsZh": [
+        "由于 $A,B,C,P$ 四点共圆，且 $C,P$ 位于弦 $AB$ 的同侧，所对弦同为 $AB$ 的圆周角相等：$$\\angle APB=\\angle ACB.$$ 又由射线的作法，$\\angle ADP=\\angle ACB$，所以 $\\angle ADP=\\angle APB$。",
+        "因为 $A,D,B$ 共线，故 $\\angle DAP=\\angle BAP$。因此 $$\\triangle ADP\\sim\\triangle APB,$$ 对应关系为 $A\\leftrightarrow A$、$D\\leftrightarrow P$、$P\\leftrightarrow B$。",
+        "由相似关系得到 $$\\frac{AD}{AP}=\\frac{AP}{AB}=\\frac{PD}{PB}.$$ 特别地，$AP^2=AD\\cdot AB$。",
+        "代入 $AD=AB/4$，得到 $AP^2=AB^2/4$，从而 $AP/AB=1/2$。再利用同一相似比可得 $PD/PB=1/2$，即 $PB=2PD$。"
+      ]
+    }]
+  },
+  "bmo2-2003-q3": {
+    "summary": "Let $f:\\mathbb N\\to\\mathbb N$ be a permutation of the positive integers. (i) Prove that some three-term arithmetic progression $a,a+d,a+2d$ with $d>0$ satisfies $f(a)<f(a+d)<f(a+2d)$. (ii) Decide whether every such permutation must contain a $2004$-term arithmetic progression $a,a+d,\\ldots,a+2003d$ on which the values of $f$ are strictly increasing.",
+    "summaryZh": "设 $f:\\mathbb N\\to\\mathbb N$ 是正整数集的一个排列。（i）证明存在三项等差数列 $a,a+d,a+2d$（$d>0$），使 $f(a)<f(a+d)<f(a+2d)$。（ii）判断是否每个这样的排列都必然存在一个 $2004$ 项等差数列 $a,a+d,\\ldots,a+2003d$，使其上的函数值严格递增。",
+    "answer": "(i) Such a three-term progression always exists. (ii) No; reversing each block $[3^k,3^{k+1})$ gives a permutation with no increasing four-term arithmetic progression.",
+    "answerZh": "（i）这样的三项等差数列一定存在。（ii）不一定；把每个区间 $[3^k,3^{k+1})$ 内的整数倒序排列，可得到连四项严格递增等差数列都不存在的排列。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2003.pdf#page=1",
+    "methods": [{
+      "title": "Use the minimum tail value, then reverse tripling blocks",
+      "titleZh": "利用尾部最小值，再反序三倍增长的分块",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2002/03 problem; original bilingual exposition by DR.WANG, checked against the block-reversal construction reported in Ziyao Wang's BMO2 2003 notes and the School Exercise Books solution archive.",
+      "topics": [{"en":"Permutations of the positive integers","zh":"正整数排列"},{"en":"Extremal choice","zh":"极端选择"},{"en":"Block constructions","zh":"分块构造"}],
+      "steps": [
+        "For part (i), let $a$ be the unique index with $f(a)=1$. Among the infinitely many values $f(n)$ with $n>a$, choose the least one, say $k$, and write its position as $a+d$. Then $d>0$.",
+        "The index $a+2d$ also lies beyond $a$. Its value is different from $k$ because $f$ is injective, and it cannot be smaller than $k$ by the choice of $k$. Thus $$f(a)=1<f(a+d)=k<f(a+2d),$$ which proves part (i).",
+        "For part (ii), define a permutation by reversing every block $$B_k=\\{3^k,3^k+1,\\ldots,3^{k+1}-1\\},\\qquad k=0,1,2,\\ldots.$$ Explicitly, for $n\\in B_k$, put $$f(n)=3^k+3^{k+1}-1-n.$$ Each block is mapped bijectively to itself, so together these rules define a permutation of $\\mathbb N$.",
+        "Within each block, $f$ is strictly decreasing. Hence, if four terms $a,a+d,a+2d,a+3d$ had strictly increasing images, no two of the four terms could lie in the same block. Their block indices would therefore be four distinct increasing integers.",
+        "Suppose $a+d\\in B_k$. Then $a<3^k$, while the next two terms must lie in two distinct later blocks; consequently $a+3d\\ge3^{k+2}$. It follows that $$2d=(a+3d)-(a+d)>3^{k+2}-3^{k+1}=2\\cdot3^{k+1},$$ so $d>3^{k+1}$. On the other hand, $d=(a+d)-a<a+d<3^{k+1}$, a contradiction.",
+        "Thus this permutation has no four-term arithmetic progression on which $f$ increases strictly. In particular it cannot have one of length $2004$, so the answer to part (ii) is no."
+      ],
+      "stepsZh": [
+        "对第（i）问，令 $a$ 为满足 $f(a)=1$ 的唯一指标。在所有 $n>a$ 的函数值 $f(n)$ 中取最小者 $k$，并把它所在的位置写成 $a+d$。显然 $d>0$。",
+        "指标 $a+2d$ 也大于 $a$。由于 $f$ 为单射，$f(a+2d)\\ne k$；又根据 $k$ 的最小性，$f(a+2d)$ 不可能小于 $k$。因此 $$f(a)=1<f(a+d)=k<f(a+2d),$$ 第（i）问得证。",
+        "对第（ii）问，把正整数分块为 $$B_k=\\{3^k,3^k+1,\\ldots,3^{k+1}-1\\},\\qquad k=0,1,2,\\ldots,$$ 并把每一块内部的次序倒转。具体地，对 $n\\in B_k$ 定义 $$f(n)=3^k+3^{k+1}-1-n.$$ 每一块都双射到自身，所以这些规则共同定义了 $\\mathbb N$ 的一个排列。",
+        "在每一块内部，$f$ 严格递减。因此，若四项 $a,a+d,a+2d,a+3d$ 的函数值严格递增，则其中任意两项都不能位于同一块。故这四项所在分块的指标必须是四个严格递增的整数。",
+        "设 $a+d\\in B_k$。那么 $a<3^k$；后面两项必须落入两个互不相同的更后分块，所以 $a+3d\\ge3^{k+2}$。于是 $$2d=(a+3d)-(a+d)>3^{k+2}-3^{k+1}=2\\cdot3^{k+1},$$ 从而 $d>3^{k+1}$。但另一方面，$d=(a+d)-a<a+d<3^{k+1}$，矛盾。",
+        "所以这个排列上不存在函数值严格递增的四项等差数列，更不可能存在长度为 $2004$ 的此类数列。因此第（ii）问的答案是否定的。"
+      ]
+    }]
+  },
+  "bmo2-2003-q4": {
+    "summary": "A function $f$ maps the nonnegative integers to themselves and, for every $n\\ge0$, satisfies $f(2n+1)^2-f(2n)^2=6f(n)+1$ and $f(2n)\\ge f(n)$. How many integers below $2003$ occur in the image of $f$?",
+    "summaryZh": "函数 $f$ 把非负整数集映射到自身，并对每个 $n\\ge0$ 满足 $f(2n+1)^2-f(2n)^2=6f(n)+1$ 以及 $f(2n)\\ge f(n)$。问 $f$ 的值域中有多少个小于 $2003$ 的整数。",
+    "answer": "$128$.",
+    "answerZh": "$128$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2003.pdf#page=1",
+    "methods": [{
+      "title": "Force a binary-to-ternary digit map",
+      "titleZh": "推出从二进制数字到三进制数字的唯一映射",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2002/03 problem; original bilingual exposition by DR.WANG, independently checked against Ziyao Wang's BMO2 2003 notes and the published 128 count in the School Exercise Books solution archive.",
+      "topics": [{"en":"Functional recurrences","zh":"函数递推"},{"en":"Parity and bounds","zh":"奇偶性与界"},{"en":"Binary and ternary representations","zh":"二进制与三进制表示"}],
+      "steps": [
+        "Fix $n\\ge0$ and write $A=f(2n)$, $B=f(2n+1)$ and $u=f(n)$. The first condition gives $B^2-A^2=6u+1>0$, so $B>A$.",
+        "Because $A\\ge u$, $$(A+3)^2=A^2+6A+9\\ge A^2+6u+9>B^2.$$ Hence $A<B<A+3$, and the positive integer $B-A$ is either $1$ or $2$.",
+        "But $$(B-A)(B+A)=6u+1$$ is odd. Both factors are therefore odd, so $B-A$ is odd and must equal $1$. Substitution gives $2A+1=6u+1$, hence $$f(2n)=3f(n),\\qquad f(2n+1)=3f(n)+1.\\tag{1}$$ At $n=0$, the first formula forces $f(0)=0$.",
+        "If $n=\\sum_{j=0}^t\\varepsilon_j2^j$ is the binary expansion of $n$, where each $\\varepsilon_j$ is $0$ or $1$, repeated use of (1) gives $$f(n)=\\sum_{j=0}^t\\varepsilon_j3^j.$$ Thus $f(n)$ is obtained by reading the binary digits of $n$ as ternary digits.",
+        "This formula is strictly increasing in $n$: at the highest binary place where $m<n$ differ, $n$ contributes $3^j$, while the total possible contribution from all lower places is only $1+3+\\cdots+3^{j-1}=(3^j-1)/2$.",
+        "Now $$f(127)=1+3+\\cdots+3^6=1093<2003,$$ whereas $$f(128)=3^7=2187>2003.$$ Strict increase shows that precisely the $128$ distinct values $f(0),f(1),\\ldots,f(127)$ lie below $2003$."
+      ],
+      "stepsZh": [
+        "固定 $n\\ge0$，记 $A=f(2n)$、$B=f(2n+1)$、$u=f(n)$。由第一个条件，$B^2-A^2=6u+1>0$，所以 $B>A$。",
+        "又因为 $A\\ge u$，$$(A+3)^2=A^2+6A+9\\ge A^2+6u+9>B^2.$$ 因而 $A<B<A+3$，正整数 $B-A$ 只能是 $1$ 或 $2$。",
+        "但是 $$(B-A)(B+A)=6u+1$$ 为奇数，所以两个因子都为奇数，进而 $B-A$ 为奇数，只能等于 $1$。代回得到 $2A+1=6u+1$，故 $$f(2n)=3f(n),\\qquad f(2n+1)=3f(n)+1.\\tag{1}$$ 令 $n=0$，第一个递推式又强制给出 $f(0)=0$。",
+        "若 $n=\\sum_{j=0}^t\\varepsilon_j2^j$ 是 $n$ 的二进制展开，其中每个 $\\varepsilon_j$ 均为 $0$ 或 $1$，反复使用（1）可得 $$f(n)=\\sum_{j=0}^t\\varepsilon_j3^j.$$ 也就是说，把 $n$ 的二进制数字原样视为三进制数字，就得到 $f(n)$。",
+        "该公式说明 $f(n)$ 随 $n$ 严格递增：若 $m<n$，在二进制最高的不同位 $j$ 上，$n$ 比 $m$ 多出 $3^j$；而所有更低位的最大总贡献仅为 $1+3+\\cdots+3^{j-1}=(3^j-1)/2$。",
+        "最后，$$f(127)=1+3+\\cdots+3^6=1093<2003,$$ 而 $$f(128)=3^7=2187>2003.$$ 由严格单调性，恰有 $f(0),f(1),\\ldots,f(127)$ 这 $128$ 个互不相同的值小于 $2003$。"
+      ]
+    }]
+  }
+}
