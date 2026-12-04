@@ -1,0 +1,184 @@
+{
+  "imo-1992-q1": {
+    "summary": "Find all integers $1<a<b<c$ such that $(a-1)(b-1)(c-1)$ divides $abc-1$.",
+    "summaryZh": "求所有满足 $1<a<b<c$ 且 $(a-1)(b-1)(c-1)\\mid abc-1$ 的整数三元组 $(a,b,c)$。",
+    "answer": "$(a,b,c)=(2,4,8)$ or $(3,5,15)$.",
+    "answerZh": "$(a,b,c)=(2,4,8)$ 或 $(3,5,15)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1992/1992_eng.pdf#page=1",
+    "methods": [{
+      "title": "Bound the quotient and factor the two remaining cases",
+      "titleZh": "限制商的大小并分解余下两种情形",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Divisibility", "zh": "整除性"},
+        {"en": "Bounding", "zh": "估界"},
+        {"en": "Integer factorization", "zh": "整数分解"}
+      ],
+      "steps": [
+        "Put $$k=\\frac{abc-1}{(a-1)(b-1)(c-1)}.$$ It is an integer greater than $1$, and $$k<\\frac a{a-1}\\frac b{b-1}\\frac c{c-1}.$$ If $a\\ge4$, then $b\\ge5,c\\ge6$, so the right side is at most $(4/3)(5/4)(6/5)=2$, impossible. Hence $a=2$ or $a=3$.",
+        "If $a=2$, then $b\\ge3,c\\ge4$, and the bound gives $1<k<4$, so $k=2$ or $3$. The defining equation shows $k>2$ because $2bc-1>2(b-1)(c-1)$; hence $k=3$. Rearranging gives $$(b-3)(c-3)=5.$$ Since $b<c$, the positive factor pair is $(1,5)$, yielding $(b,c)=(4,8)$.",
+        "If $a=3$, then $b\\ge4,c\\ge5$, so $1<k<5/2$ and therefore $k=2$. Rearrangement now gives $$(b-4)(c-4)=11,$$ whence $(b,c)=(5,15)$.",
+        "Direct substitution verifies both triples: the relevant quotients are $3$ for $(2,4,8)$ and $2$ for $(3,5,15)$. Thus the list is complete."
+      ],
+      "stepsZh": [
+        "令 $$k=\\frac{abc-1}{(a-1)(b-1)(c-1)}.$$ 则 $k$ 是大于 $1$ 的整数，并且 $$k<\\frac a{a-1}\\frac b{b-1}\\frac c{c-1}.$$ 若 $a\\ge4$，则 $b\\ge5,c\\ge6$，右端至多为 $(4/3)(5/4)(6/5)=2$，与 $k>1$ 为整数矛盾。因此 $a=2$ 或 $3$。",
+        "若 $a=2$，则 $b\\ge3,c\\ge4$，上述估计给出 $1<k<4$，所以 $k=2$ 或 $3$。又因 $2bc-1>2(b-1)(c-1)$，定义式说明 $k>2$，故 $k=3$。整理得到 $$(b-3)(c-3)=5.$$ 由 $b<c$，正因子对只能是 $(1,5)$，从而 $(b,c)=(4,8)$。",
+        "若 $a=3$，则 $b\\ge4,c\\ge5$，故 $1<k<5/2$，只能有 $k=2$。整理得到 $$(b-4)(c-4)=11,$$ 因而 $(b,c)=(5,15)$。",
+        "直接代入可验证两个三元组：$(2,4,8)$ 对应的商为 $3$，$(3,5,15)$ 对应的商为 $2$。所以答案完整。"
+      ]
+    }]
+  },
+  "imo-1992-q2": {
+    "summary": "Find all functions $f:\\mathbb R\\to\\mathbb R$ satisfying $$f\\bigl(x^2+f(y)\\bigr)=y+f(x)^2$$ for all real $x,y$.",
+    "summaryZh": "求所有函数 $f:\\mathbb R\\to\\mathbb R$，使得对任意实数 $x,y$ 都有 $$f\\bigl(x^2+f(y)\\bigr)=y+f(x)^2.$$",
+    "answer": "$f(x)=x$ for every real $x$.",
+    "answerZh": "对所有实数 $x$，$f(x)=x$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1992/1992_eng.pdf#page=1",
+    "methods": [{
+      "title": "Force the constant term to vanish, then obtain additivity",
+      "titleZh": "先证明常数项为零，再推出可加性",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Functional equations", "zh": "函数方程"},
+        {"en": "Additive functions", "zh": "可加函数"},
+        {"en": "Monotonicity", "zh": "单调性"}
+      ],
+      "steps": [
+        "Write the assertion as $P(x,y)$ and set $t=f(0)$. From $P(0,0)$, $P(x,0)$ and $P(0,y)$ we obtain respectively $$f(t)=t^2,\\qquad f(x^2+t)=f(x)^2,\\qquad f(f(y))=y+t^2.$$",
+        "The same input can now be evaluated twice. Using $P(f(1),t)$ and the preceding identities gives $$f\\bigl(f(1)^2+t^2\\bigr)=t+(1+t^2)^2.$$ On the other hand, $P(1,0)$ says $f(1+t)=f(1)^2$, so $P(t,1+t)$ gives $$f\\bigl(t^2+f(1)^2\\bigr)=1+t+t^4.$$ Equality of the right sides yields $2t^2=0$, hence $t=0$.",
+        "Consequently $$f(f(y))=y,\\qquad f(x^2)=f(x)^2.$$ In particular, $f$ is bijective. Replace $y$ in the original equation by $f(z)$. Since $f(f(z))=z$, we get $$f(x^2+z)=f(x^2)+f(z).$$ Thus $f(u+z)=f(u)+f(z)$ whenever $u\\ge0$ and $z\\in\\mathbb R$.",
+        "Taking $u=-z\\ge0$ when $z<0$ shows $f(-z)=-f(z)$. If $u<0$, apply the established identity to $-u\\ge0$ and $u+z$ to obtain $f(z)=f(-u)+f(u+z)$, hence again $f(u+z)=f(u)+f(z)$. Therefore $f$ is additive on all of $\\mathbb R$.",
+        "For $x>0$, write $x=s^2$; then $f(x)=f(s)^2\\ge0$. Hence the additive function $f$ is nondecreasing. Also $f(1)=f(1)^2$, while bijectivity excludes $f(1)=0$, so $f(1)=1$. Thus $f(q)=q$ for every rational $q$, and monotonicity together with rational approximation gives $f(x)=x$ for every real $x$. Direct substitution verifies this function."
+      ],
+      "stepsZh": [
+        "把题设记为 $P(x,y)$，并令 $t=f(0)$。分别代入 $P(0,0)$、$P(x,0)$、$P(0,y)$，得到 $$f(t)=t^2,\\qquad f(x^2+t)=f(x)^2,\\qquad f(f(y))=y+t^2.$$",
+        "现在用两种方式计算同一个函数值。由 $P(f(1),t)$ 及上述恒等式，$$f\\bigl(f(1)^2+t^2\\bigr)=t+(1+t^2)^2.$$ 另一方面，$P(1,0)$ 给出 $f(1+t)=f(1)^2$，再由 $P(t,1+t)$ 得 $$f\\bigl(t^2+f(1)^2\\bigr)=1+t+t^4.$$ 两个右端相等，故 $2t^2=0$，即 $t=0$。",
+        "于是 $$f(f(y))=y,\\qquad f(x^2)=f(x)^2.$$ 特别地，$f$ 为双射。将原方程中的 $y$ 换成 $f(z)$，利用 $f(f(z))=z$ 可得 $$f(x^2+z)=f(x^2)+f(z).$$ 因此只要 $u\\ge0$ 且 $z\\in\\mathbb R$，就有 $f(u+z)=f(u)+f(z)$。",
+        "当 $z<0$ 时取 $u=-z\\ge0$，可得 $f(-z)=-f(z)$。若 $u<0$，对非负数 $-u$ 与实数 $u+z$ 使用已证等式，得到 $f(z)=f(-u)+f(u+z)$，从而仍有 $f(u+z)=f(u)+f(z)$。所以 $f$ 在整个实数域上可加。",
+        "对 $x>0$，写成 $x=s^2$，便有 $f(x)=f(s)^2\\ge0$，因此可加函数 $f$ 单调不减。又 $f(1)=f(1)^2$，而双射性排除 $f(1)=0$，故 $f(1)=1$。于是对所有有理数 $q$ 都有 $f(q)=q$；再利用单调性与有理数逼近，得到对所有实数 $x$ 都有 $f(x)=x$。代回原式可直接验证。"
+      ]
+    }]
+  },
+  "imo-1992-q3": {
+    "summary": "Nine points in space are given, no four coplanar. Every pair is joined, and each edge is red, blue, or uncolored. Find the least $n$ such that any coloring with exactly $n$ colored edges must contain a triangle whose three edges have one color.",
+    "summaryZh": "空间中给定九个点，任意四点不共面。每对点都以线段相连，每条边染成红色、蓝色或不染色。求最小整数 $n$，使恰有 $n$ 条边被染色时，必存在三条边同色的三角形。",
+    "answer": "$\\boxed{33}$.",
+    "answerZh": "$\\boxed{33}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1992/1992_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use the six-vertex Ramsey argument and a blown-up pentagon",
+      "titleZh": "使用六点 Ramsey 论证与五边形扩点反例",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Ramsey theory", "zh": "Ramsey 理论"},
+        {"en": "Extremal coloring", "zh": "极值染色"},
+        {"en": "Graph construction", "zh": "图构造"}
+      ],
+      "steps": [
+        "There are $\\binom92=36$ edges. Suppose $33$ are colored, so only three are uncolored. From each uncolored edge choose one endpoint and delete the chosen vertices. At most three vertices are deleted, leaving at least six vertices between which every edge is colored.",
+        "Choose six such vertices and fix one vertex $P$. Among the five edges from $P$, at least three have one color, say the red edges $PA,PB,PC$. If one of $AB,BC,CA$ is red, it forms a red triangle with $P$; if none is red, then all three are blue and $ABC$ is a blue triangle. Hence $33$ colored edges always suffice.",
+        "To show that $32$ do not suffice, split the nine vertices into five groups $V_0,V_1,V_2,V_3,V_4$ of sizes $2,2,2,2,1$. Leave the single edge inside each two-vertex group uncolored. Between distinct groups, color an edge red when their indices differ by $\\pm1\\pmod5$, and blue when they differ by $\\pm2\\pmod5$. Exactly four edges are uncolored, so $32$ are colored.",
+        "A fully colored triangle must use three distinct groups. But on the five group indices the red edges form a $5$-cycle and the blue edges form its complementary $5$-cycle; neither contains a triangle. More explicitly, two red neighbors $i-1,i+1$ of $i$ are joined blue, while two blue neighbors $i-2,i+2$ are joined red. Thus this $32$-edge coloring has no monochromatic triangle, proving the minimum is $33$.",
+        "The geometric condition causes no degeneracy: if three of the nine points were collinear, those three together with any fourth point would be coplanar. Hence every graph-theoretic triangle above is a genuine spatial triangle."
+      ],
+      "stepsZh": [
+        "总边数为 $\\binom92=36$。若其中 $33$ 条被染色，则仅有三条未染色边。对每条未染色边任选一个端点并删去，至多删掉三个顶点，因此至少留下六个顶点，且它们之间的所有边都已染色。",
+        "从中取六个顶点并固定一点 $P$。从 $P$ 出发的五条边中，至少三条同色，不妨设 $PA,PB,PC$ 为红色。若 $AB,BC,CA$ 中有一条为红色，它与 $P$ 构成红色三角形；若三条都不是红色，则它们全为蓝色，$ABC$ 为蓝色三角形。因此 $33$ 条染色边必然足够。",
+        "为说明 $32$ 条不够，把九个顶点分成 $V_0,V_1,V_2,V_3,V_4$ 五组，大小依次为 $2,2,2,2,1$。每个二元组内部的唯一边不染色。不同组之间，若下标之差为 $\\pm1\\pmod5$ 就染红色，若为 $\\pm2\\pmod5$ 就染蓝色。恰有四条边未染色，所以共有 $32$ 条染色边。",
+        "三条边都染色的三角形必须从三个不同组中各取一个顶点。但在五个组下标上，红边组成一个五边形，蓝边组成其补五边形，两种颜色都没有三角形。具体而言，$i$ 的两个红色邻点 $i-1,i+1$ 之间是蓝边，而两个蓝色邻点 $i-2,i+2$ 之间是红边。因此该 $32$ 边染色不含单色三角形，最小值为 $33$。",
+        "题目的空间条件保证不存在退化情形：若三个给定点共线，则它们与任意第四点都会共面，与题设矛盾。因此上述图论三角形都是真正的空间三角形。"
+      ]
+    }]
+  },
+  "imo-1992-q4": {
+    "summary": "A circle $C$ is tangent to a line $L$, and $M$ is a point of $L$. Find the locus of points $P$ for which there are $Q,R\\in L$ such that $M$ is the midpoint of $QR$ and $C$ is the incircle of triangle $PQR$.",
+    "summaryZh": "圆 $C$ 与直线 $L$ 相切，点 $M$ 位于 $L$ 上。求点 $P$ 的轨迹，使得存在 $Q,R\\in L$，其中 $M$ 是 $QR$ 的中点，且 $C$ 是三角形 $PQR$ 的内切圆。",
+    "answer": "Let $T$ be the tangency point, $O$ the center of $C$, and $N$ the point of $C$ opposite $T$. The locus is the open ray $$\\{P:\\overrightarrow{NP}=s\\,\\overrightarrow{MO},\\ s>0\\}.$$",
+    "answerZh": "设 $T$ 为切点，$O$ 为圆心，$N$ 为圆上与 $T$ 对径的点。轨迹是开射线 $$\\{P:\\overrightarrow{NP}=s\\,\\overrightarrow{MO},\\ s>0\\}.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1992/1992_eng.pdf#page=2",
+    "methods": [{
+      "title": "Coordinate the tangent lengths and prove the converse",
+      "titleZh": "用坐标表示切线长并证明逆向构造",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Incircle geometry", "zh": "内切圆几何"},
+        {"en": "Tangent lengths", "zh": "切线长"},
+        {"en": "Locus", "zh": "轨迹"},
+        {"en": "Coordinate geometry", "zh": "解析几何"}
+      ],
+      "steps": [
+        "Choose coordinates $L:y=0$, let the tangency point be $T=(0,0)$, and write the circle as having center $O=(0,r)$ and radius $r$. Put $M=(m,0)$, so the point opposite $T$ is $N=(0,2r)$. Write $Q=(m-d,0)$, $R=(m+d,0)$ with $d>|m|$, and $P=(x,h)$.",
+        "Let $a=PQ$ and $b=PR$. Equal tangent lengths from $Q$ and $R$ give $a-b=-2m$. Meanwhile, subtracting the squared-distance formulas gives $$a^2-b^2=4d(x-m).$$ Hence $$x=m-\\frac{m(a+b)}{2d}.$$",
+        "The area of the triangle is $dh$, while its semiperimeter is $d+(a+b)/2$. Because its inradius is $r$, $$dh=r\\left(d+\\frac{a+b}{2}\\right),\\qquad h=r\\left(1+\\frac{a+b}{2d}\\right).$$ The whole circle lies strictly below the vertex, so $h>2r$. Combining the two displayed formulas yields $$x=-m\\frac{h-2r}{r}.$$",
+        "Set $s=(h-2r)/r>0$. Then $P=(-ms,r(2+s))$, exactly $$P=N+s(O-M).$$ Thus every admissible point lies on the stated open ray.",
+        "Conversely, take any $P=(-ms,r(2+s))$ with $s>0$ and draw the two nonhorizontal tangents from $P$ to $C$; let their intersections with $L$ be $Q=(q_1,0)$ and $R=(q_2,0)$. A line through $P=(x,h)$ and $(q,0)$ is tangent to $C$ exactly when $$(h-2r)q^2+2rxq-r^2h=0.$$ Therefore the two roots satisfy $$q_1+q_2=-\\frac{2rx}{h-2r}=2m.$$ Their midpoint is $M$. Together with $L$, the two tangent lines bound a triangle containing $C$, so $C$ is its incircle. This proves the converse and excludes only the endpoint $N$."
+      ],
+      "stepsZh": [
+        "取坐标 $L:y=0$，令切点 $T=(0,0)$，圆心 $O=(0,r)$、半径为 $r$。设 $M=(m,0)$，则 $T$ 的对径点为 $N=(0,2r)$。写成 $Q=(m-d,0)$、$R=(m+d,0)$，其中 $d>|m|$，并设 $P=(x,h)$。",
+        "令 $a=PQ,b=PR$。由同一点引圆的切线段相等，可得 $a-b=-2m$。另一方面，两条距离平方公式相减得到 $$a^2-b^2=4d(x-m).$$ 因而 $$x=m-\\frac{m(a+b)}{2d}.$$",
+        "三角形面积为 $dh$，半周长为 $d+(a+b)/2$。因为内切圆半径为 $r$，所以 $$dh=r\\left(d+\\frac{a+b}{2}\\right),\\qquad h=r\\left(1+\\frac{a+b}{2d}\\right).$$ 整个圆严格位于顶点下方，故 $h>2r$。合并两个公式得到 $$x=-m\\frac{h-2r}{r}.$$",
+        "令 $s=(h-2r)/r>0$，则 $P=(-ms,r(2+s))$，也就是 $$P=N+s(O-M).$$ 因此每个满足条件的点都位于所述开射线上。",
+        "反过来，任取 $P=(-ms,r(2+s))$，其中 $s>0$。从 $P$ 向圆作两条非水平切线，令它们与 $L$ 分别交于 $Q=(q_1,0)$、$R=(q_2,0)$。经过 $P=(x,h)$ 与 $(q,0)$ 的直线和圆相切，当且仅当 $$(h-2r)q^2+2rxq-r^2h=0.$$ 因此两根满足 $$q_1+q_2=-\\frac{2rx}{h-2r}=2m.$$ 所以 $QR$ 的中点正是 $M$。这两条切线与 $L$ 围成含圆 $C$ 的三角形，$C$ 即其内切圆。逆向得证，且端点 $N$ 必须排除。"
+      ]
+    }]
+  },
+  "imo-1992-q5": {
+    "summary": "Let $S$ be a finite set of points $(x,y,z)$ in three-dimensional space. Let $S_x,S_y,S_z$ be its orthogonal projections onto the $yz,zx,xy$ planes. Prove $$|S|^2\\le |S_x|\\,|S_y|\\,|S_z|.$$",
+    "summaryZh": "设 $S$ 是三维空间中点 $(x,y,z)$ 的有限集合，$S_x,S_y,S_z$ 分别是它在 $yz,zx,xy$ 平面上的正交投影。证明 $$|S|^2\\le |S_x|\\,|S_y|\\,|S_z|.$$",
+    "answer": "The stated projection inequality holds.",
+    "answerZh": "所述投影不等式成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1992/1992_eng.pdf#page=2",
+    "methods": [{
+      "title": "Count fibers and apply Cauchy-Schwarz",
+      "titleZh": "计数纤维并使用柯西不等式",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Cauchy-Schwarz inequality", "zh": "柯西不等式"},
+        {"en": "Projection counting", "zh": "投影计数"},
+        {"en": "Fibers", "zh": "纤维"}
+      ],
+      "steps": [
+        "Let $X$ and $Y$ be the sets of first and second coordinates occurring in $S$. For $x\\in X$, let $a_x$ be the number of distinct $z$ for which $(x,y,z)\\in S$ for some $y$. Then $$\\sum_{x\\in X}a_x=|S_y|.$$ Similarly, if $b_y$ counts the distinct $z$ paired with a fixed $y$, then $$\\sum_{y\\in Y}b_y=|S_x|.$$",
+        "For each pair $(x,y)$ let $n_{xy}$ be the number of $z$ with $(x,y,z)\\in S$, and put $P=\\{(x,y):n_{xy}>0\\}$. Then $$|P|=|S_z|,\\qquad \\sum_{(x,y)\\in P}n_{xy}=|S|.$$",
+        "For a fixed $(x,y)\\in P$, its $n_{xy}$ different $z$-values are included among the $a_x$ values associated with $x$ and also among the $b_y$ values associated with $y$. Hence $n_{xy}\\le\\min(a_x,b_y)$ and therefore $$n_{xy}^2\\le a_xb_y.$$",
+        "Cauchy-Schwarz and the preceding bound give $$|S|^2\\le |P|\\sum_{(x,y)\\in P}n_{xy}^2\\le |S_z|\\sum_{(x,y)\\in P}a_xb_y.$$ Finally, enlarging $P$ to $X\\times Y$ yields $$\\sum_{(x,y)\\in P}a_xb_y\\le\\left(\\sum_xa_x\\right)\\left(\\sum_yb_y\\right)=|S_y||S_x|,$$ which proves the result."
+      ],
+      "stepsZh": [
+        "设 $X,Y$ 分别为 $S$ 中实际出现的第一、第二坐标集合。对 $x\\in X$，令 $a_x$ 表示存在某个 $y$ 使 $(x,y,z)\\in S$ 的不同 $z$ 的个数，则 $$\\sum_{x\\in X}a_x=|S_y|.$$ 类似地，若 $b_y$ 表示与固定 $y$ 配对的不同 $z$ 的个数，则 $$\\sum_{y\\in Y}b_y=|S_x|.$$",
+        "对每一对 $(x,y)$，令 $n_{xy}$ 为满足 $(x,y,z)\\in S$ 的 $z$ 的个数，并记 $P=\\{(x,y):n_{xy}>0\\}$。于是 $$|P|=|S_z|,\\qquad \\sum_{(x,y)\\in P}n_{xy}=|S|.$$",
+        "固定 $(x,y)\\in P$。这 $n_{xy}$ 个不同的 $z$ 既属于与 $x$ 配对的 $a_x$ 个取值，也属于与 $y$ 配对的 $b_y$ 个取值。因此 $n_{xy}\\le\\min(a_x,b_y)$，从而 $$n_{xy}^2\\le a_xb_y.$$",
+        "由柯西不等式及上述估计，$$|S|^2\\le |P|\\sum_{(x,y)\\in P}n_{xy}^2\\le |S_z|\\sum_{(x,y)\\in P}a_xb_y.$$ 最后把求和范围扩大到 $X\\times Y$，得到 $$\\sum_{(x,y)\\in P}a_xb_y\\le\\left(\\sum_xa_x\\right)\\left(\\sum_yb_y\\right)=|S_y||S_x|,$$ 即证。"
+      ]
+    }]
+  },
+  "imo-1992-q6": {
+    "summary": "For each positive integer $n$, let $S(n)$ be the greatest integer such that, for every positive $k\\le S(n)$, the number $n^2$ is a sum of $k$ positive integer squares. (a) Prove $S(n)\\le n^2-14$ for $n\\ge4$. (b) Find an $n$ for which equality holds. (c) Prove that equality holds for infinitely many $n$.",
+    "summaryZh": "对每个正整数 $n$，令 $S(n)$ 为满足下述性质的最大整数：对每个正整数 $k\\le S(n)$，$n^2$ 都能表示成 $k$ 个正整数平方之和。(a) 证明当 $n\\ge4$ 时 $S(n)\\le n^2-14$；(b) 找到一个取等号的 $n$；(c) 证明有无穷多个 $n$ 取等号。",
+    "answer": "(a) The upper bound is $n^2-14$. (b) One example is $n=13$. (c) In fact every $n=13\\cdot2^t$ with $t\\ge0$ satisfies $S(n)=n^2-14$.",
+    "answerZh": "(a) 上界为 $n^2-14$。(b) 可取 $n=13$。(c) 实际上对每个 $t\\ge0$，$n=13\\cdot2^t$ 都满足 $S(n)=n^2-14$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1992/1992_eng.pdf#page=2",
+    "methods": [{
+      "title": "Use the excess over ones, a representation lemma, and doubling",
+      "titleZh": "利用超出全一平方和的增量、表示引理与倍增",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve solution archive. The finite base table was independently verified term by term.",
+      "topics": [
+        {"en": "Sums of squares", "zh": "平方和"},
+        {"en": "Constructive number theory", "zh": "构造性数论"},
+        {"en": "Congruences", "zh": "同余"},
+        {"en": "Induction by doubling", "zh": "倍增归纳"}
+      ],
+      "steps": [
+        "For part (a), suppose $n^2$ were a sum of $n^2-13$ positive squares. Subtracting $1$ from each square would express $13$ as a sum of numbers of the form $u^2-1$, namely $0,3,8,15,\\ldots$. Since terms from $15$ onward are too large, this would require $13=3a+8b$ for nonnegative integers $a,b$, which is impossible. Thus $k=n^2-13$ always fails, and $S(n)\\le n^2-14$.",
+        "We use the following lemma. If positive integers $N,k$ satisfy $$N-k\\ge14,\\qquad 9k\\ge N+35,$$ then $N$ is a sum of exactly $k$ positive squares. Put $d=N-k$. Choose $a\\in\\{0,1,\\ldots,7\\}$ with $3a\\equiv d\\pmod8$, and write $d=3a+8b$. We have $b\\ge0$, for otherwise $d\\le21-8=13$. Moreover $$a+b=\\frac{d+5a}{8}\\le\\frac{N-k+35}{8}\\le k.$$ Hence take $a$ copies of $2^2$, $b$ copies of $3^2$, and $k-a-b$ copies of $1^2$; their sum is $k+3a+8b=N$.",
+        "Now take $n=13$, so $N=169$. The lemma covers every $23\\le k\\le155$, because $169-k\\ge14$ and $9k\\ge204$. For $1\\le k\\le22$, the following table gives explicit decompositions; $r\\cdot u^2$ means $r$ copies of $u^2$: $$\\begin{array}{c|l|c|l}1&13^2&2&12^2+5^2\\\\3&12^2+4^2+3^2&4&11^2+3\\cdot4^2\\\\5&12^2+4^2+2\\cdot2^2+1^2&6&12^2+3^2+4\\cdot2^2\\\\7&12^2+2\\cdot3^2+2^2+3\\cdot1^2&8&12^2+4^2+2^2+5\\cdot1^2\\\\9&12^2+3^2+3\\cdot2^2+4\\cdot1^2&10&12^2+2\\cdot3^2+7\\cdot1^2\\\\11&12^2+4^2+9\\cdot1^2&12&12^2+3^2+2\\cdot2^2+7\\cdot1^2\\\\13&11^2+5^2+4\\cdot2^2+7\\cdot1^2&14&12^2+4\\cdot2^2+9\\cdot1^2\\\\15&12^2+3^2+2^2+12\\cdot1^2&16&11^2+5^2+3\\cdot2^2+11\\cdot1^2\\\\17&12^2+3\\cdot2^2+13\\cdot1^2&18&12^2+3^2+16\\cdot1^2\\\\19&11^2+5^2+2\\cdot2^2+15\\cdot1^2&20&12^2+2\\cdot2^2+17\\cdot1^2\\\\21&11^2+2\\cdot3^2+4\\cdot2^2+14\\cdot1^2&22&11^2+5^2+2^2+19\\cdot1^2\\end{array}$$ Each row sums to $169$ and has the stated number of terms. Thus every $k\\le155=13^2-14$ works, while part (a) shows $156$ fails; hence $S(13)=155$.",
+        "Finally suppose $n\\ge13$ satisfies $S(n)=n^2-14$. For every $k\\le n^2-14$, multiply every summand in a representation of $n^2$ by $2$ to represent $(2n)^2$ with the same $k$ terms. For $$n^2-13\\le k\\le4n^2-14,$$ apply the lemma to $N=4n^2$: the first condition is immediate, and the second follows from $$9(n^2-13)\\ge4n^2+35$$ because $5n^2\\ge152$. Therefore all $k\\le(2n)^2-14$ work, and part (a) gives equality. Starting from $13$ and repeatedly doubling proves that every $13\\cdot2^t$ works."
+      ],
+      "stepsZh": [
+        "先证明 (a)。若 $n^2$ 能表示成 $n^2-13$ 个正整数平方之和，那么从每个平方中减去 $1$，就会把 $13$ 表示成若干个 $u^2-1$ 之和，而这些数依次为 $0,3,8,15,\\ldots$。因为从 $15$ 起已经太大，只能要求 $13=3a+8b$，其中 $a,b$ 为非负整数；这不可能。因此 $k=n^2-13$ 必定失败，故 $S(n)\\le n^2-14$。",
+        "下面使用一个引理。若正整数 $N,k$ 满足 $$N-k\\ge14,\\qquad 9k\\ge N+35,$$ 则 $N$ 可表示成恰好 $k$ 个正整数平方之和。令 $d=N-k$。在 $\\{0,1,\\ldots,7\\}$ 中选取 $a$ 使 $3a\\equiv d\\pmod8$，并写成 $d=3a+8b$。必有 $b\\ge0$，否则 $d\\le21-8=13$。又有 $$a+b=\\frac{d+5a}{8}\\le\\frac{N-k+35}{8}\\le k.$$ 于是取 $a$ 个 $2^2$、$b$ 个 $3^2$ 和 $k-a-b$ 个 $1^2$，总和为 $k+3a+8b=N$。",
+        "现在取 $n=13$，即 $N=169$。当 $23\\le k\\le155$ 时，$169-k\\ge14$ 且 $9k\\ge204$，所以引理全部适用。对 $1\\le k\\le22$，下表给出显式分解；$r\\cdot u^2$ 表示 $r$ 个 $u^2$：$$\\begin{array}{c|l|c|l}1&13^2&2&12^2+5^2\\\\3&12^2+4^2+3^2&4&11^2+3\\cdot4^2\\\\5&12^2+4^2+2\\cdot2^2+1^2&6&12^2+3^2+4\\cdot2^2\\\\7&12^2+2\\cdot3^2+2^2+3\\cdot1^2&8&12^2+4^2+2^2+5\\cdot1^2\\\\9&12^2+3^2+3\\cdot2^2+4\\cdot1^2&10&12^2+2\\cdot3^2+7\\cdot1^2\\\\11&12^2+4^2+9\\cdot1^2&12&12^2+3^2+2\\cdot2^2+7\\cdot1^2\\\\13&11^2+5^2+4\\cdot2^2+7\\cdot1^2&14&12^2+4\\cdot2^2+9\\cdot1^2\\\\15&12^2+3^2+2^2+12\\cdot1^2&16&11^2+5^2+3\\cdot2^2+11\\cdot1^2\\\\17&12^2+3\\cdot2^2+13\\cdot1^2&18&12^2+3^2+16\\cdot1^2\\\\19&11^2+5^2+2\\cdot2^2+15\\cdot1^2&20&12^2+2\\cdot2^2+17\\cdot1^2\\\\21&11^2+2\\cdot3^2+4\\cdot2^2+14\\cdot1^2&22&11^2+5^2+2^2+19\\cdot1^2\\end{array}$$ 每个式子的总和都是 $169$，项数也正好等于左侧的 $k$。所以所有 $k\\le155=13^2-14$ 都可行，而 (a) 说明 $156$ 不可行，因此 $S(13)=155$。",
+        "最后设 $n\\ge13$ 满足 $S(n)=n^2-14$。对每个 $k\\le n^2-14$，把 $n^2$ 的一个 $k$ 项表示中的每个底数乘以 $2$，就得到 $(2n)^2$ 的同样 $k$ 项表示。对于 $$n^2-13\\le k\\le4n^2-14,$$ 对 $N=4n^2$ 使用引理：第一个条件显然成立，而第二个条件由 $$9(n^2-13)\\ge4n^2+35$$ 得到，因为 $5n^2\\ge152$。故所有 $k\\le(2n)^2-14$ 都可行，再由 (a) 得到等号。从 $13$ 出发反复倍增，便证明每个 $13\\cdot2^t$ 都满足要求。"
+      ]
+    }]
+  }
+}
