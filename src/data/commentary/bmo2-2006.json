@@ -1,0 +1,114 @@
+{
+  "bmo2-2006-q1": {
+    "summary": "Find the minimum possible value of $x^2+y^2$ over real numbers $x,y$ satisfying $x\\ne0$ and $xy(x^2-y^2)=x^2+y^2$.",
+    "summaryZh": "设实数 $x,y$ 满足 $x\\ne0$ 且 $xy(x^2-y^2)=x^2+y^2$。求 $x^2+y^2$ 的最小可能值。",
+    "answer": "$4$.",
+    "answerZh": "$4$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2006.pdf#page=1",
+    "methods": [{
+      "title": "Normalize by polar coordinates",
+      "titleZh": "利用极坐标归一化",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2005/06 problem; original bilingual exposition by DR.WANG, independently checked against the trigonometric route in Ziyao Wang's BMO2 2006 notes.",
+      "topics": [{"en":"Polar coordinates","zh":"极坐标"},{"en":"Double-angle identities","zh":"倍角公式"},{"en":"Extremal inequalities","zh":"极值不等式"}],
+      "steps": [
+        "The equation rules out $y=0$, and $r^2=x^2+y^2$ is positive. Write $x=r\\cos\\theta$ and $y=r\\sin\\theta$ for a suitable real angle $\\theta$.",
+        "Then $$xy(x^2-y^2)=r^4\\sin\\theta\\cos\\theta(\\cos^2\\theta-\\sin^2\\theta)=\\frac{r^4}{4}\\sin4\\theta.$$ The given equation is therefore $r^2\\sin4\\theta=4$.",
+        "Since $r^2>0$, this equality forces $\\sin4\\theta>0$. As $\\sin4\\theta\\le1$, we obtain $$r^2=\\frac4{\\sin4\\theta}\\ge4.$$",
+        "Equality is attainable: choose $\\theta=\\pi/8$ and $r=2$. Then $x=2\\cos(\\pi/8)=\\sqrt{2+\\sqrt2}$ and $y=2\\sin(\\pi/8)=\\sqrt{2-\\sqrt2}$ satisfy the equation.",
+        "Hence the minimum of $x^2+y^2=r^2$ is exactly $4$."
+      ],
+      "stepsZh": [
+        "原方程排除了 $y=0$，并且 $r^2=x^2+y^2>0$。取适当实数角 $\\theta$，令 $x=r\\cos\\theta$、$y=r\\sin\\theta$。",
+        "于是 $$xy(x^2-y^2)=r^4\\sin\\theta\\cos\\theta(\\cos^2\\theta-\\sin^2\\theta)=\\frac{r^4}{4}\\sin4\\theta.$$ 原方程等价于 $r^2\\sin4\\theta=4$。",
+        "因为 $r^2>0$，必有 $\\sin4\\theta>0$。再由 $\\sin4\\theta\\le1$，得到 $$r^2=\\frac4{\\sin4\\theta}\\ge4$$。",
+        "等号确实可以达到：取 $\\theta=\\pi/8$、$r=2$。此时 $x=2\\cos(\\pi/8)=\\sqrt{2+\\sqrt2}$、$y=2\\sin(\\pi/8)=\\sqrt{2-\\sqrt2}$，并满足原方程。",
+        "因此 $x^2+y^2=r^2$ 的最小值恰为 $4$。"
+      ]
+    }]
+  },
+  "bmo2-2006-q2": {
+    "summary": "Let $x,y$ be positive integers whose prime factors are all at most $5$. Find all pairs $(x,y)$ for which $x^2-y^2=2^k$ for some nonnegative integer $k$.",
+    "summaryZh": "设正整数 $x,y$ 的所有素因子均不超过 $5$。求所有满足 $x^2-y^2=2^k$（其中 $k$ 为非负整数）的有序对 $(x,y)$。",
+    "answer": "For odd $k\\ge3$, $(x,y)=(3\\cdot2^{(k-3)/2},\\,2^{(k-3)/2})$; for even $k\\ge4$, $(x,y)=(5\\cdot2^{(k-4)/2},\\,3\\cdot2^{(k-4)/2})$. There are no solutions for $k<3$.",
+    "answerZh": "当奇数 $k\\ge3$ 时，$(x,y)=(3\\cdot2^{(k-3)/2},\\,2^{(k-3)/2})$；当偶数 $k\\ge4$ 时，$(x,y)=(5\\cdot2^{(k-4)/2},\\,3\\cdot2^{(k-4)/2})$。$k<3$ 时无解。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2006.pdf#page=1",
+    "methods": [{
+      "title": "Factor the difference of squares and classify the gap",
+      "titleZh": "分解平方差并分类指数差",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2005/06 problem; original bilingual exposition by DR.WANG, with the classification independently recomputed and checked against Ziyao Wang's BMO2 2006 notes.",
+      "topics": [{"en":"Difference of squares","zh":"平方差"},{"en":"Smooth numbers","zh":"光滑数"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Because $x^2-y^2>0$, we have $x>y$. Both positive factors in $$(x-y)(x+y)=2^k$$ must be powers of $2$. Write $x-y=2^a$ and $x+y=2^b$, where $0\\le a<b$ and $a+b=k$.",
+        "The case $a=0$ would make $2x=1+2^b$ odd, so $a\\ge1$. Put $d=b-a\\ge1$. Then $$x=2^{a-1}(2^d+1),\\qquad y=2^{a-1}(2^d-1).$$ Thus both odd numbers $2^d-1$ and $2^d+1$ may contain only the primes $3$ and $5$.",
+        "If $d$ is odd, $2^d-1$ is not divisible by $3$, so it must be a power of $5$. For odd $d\\ge3$, however, $2^d-1\\equiv7\\pmod8$, while every power of $5$ is $1$ or $5\\pmod8$. Hence $d=1$.",
+        "If $d$ is even, $2^d+1$ is not divisible by $3$, so $2^d+1=5^v$. Modulo $3$ shows that $v$ is odd. Now $2^d=5^v-1=4(1+5+\\cdots+5^{v-1})$. The parenthesized sum is odd, but it must divide the power of $2$ on the left; hence it equals $1$, so $v=1$ and $d=2$.",
+        "For $d=1$, $k=2a+1$ and $(x,y)=(3\\cdot2^{a-1},2^{a-1})$, giving the stated odd-$k$ family. For $d=2$, $k=2a+2$ and $(x,y)=(5\\cdot2^{a-1},3\\cdot2^{a-1})$, giving the even-$k$ family. Direct substitution verifies every listed pair, and $a\\ge1$ gives the stated lower bounds on $k$."
+      ],
+      "stepsZh": [
+        "因为 $x^2-y^2>0$，所以 $x>y$。在 $$(x-y)(x+y)=2^k$$ 中两个正因子都必须是 $2$ 的幂。令 $x-y=2^a$、$x+y=2^b$，其中 $0\\le a<b$ 且 $a+b=k$。",
+        "若 $a=0$，则 $2x=1+2^b$ 为奇数，不可能。因此 $a\\ge1$。令 $d=b-a\\ge1$，则 $$x=2^{a-1}(2^d+1),\\qquad y=2^{a-1}(2^d-1).$$ 所以两个奇数 $2^d-1,2^d+1$ 的素因子都只能是 $3$ 或 $5$。",
+        "若 $d$ 为奇数，则 $2^d-1$ 不被 $3$ 整除，故它只能是 $5$ 的幂。但当奇数 $d\\ge3$ 时，$2^d-1\\equiv7\\pmod8$，而 $5$ 的幂模 $8$ 只能为 $1$ 或 $5$。故只能有 $d=1$。",
+        "若 $d$ 为偶数，则 $2^d+1$ 不被 $3$ 整除，故 $2^d+1=5^v$。模 $3$ 可知 $v$ 为奇数。又有 $2^d=5^v-1=4(1+5+\\cdots+5^{v-1})$。括号内之和为奇数，但又必须整除左边的 $2$ 的幂，所以它只能等于 $1$；于是 $v=1$、$d=2$。",
+        "当 $d=1$ 时，$k=2a+1$ 且 $(x,y)=(3\\cdot2^{a-1},2^{a-1})$，得到奇数 $k$ 的一族；当 $d=2$ 时，$k=2a+2$ 且 $(x,y)=(5\\cdot2^{a-1},3\\cdot2^{a-1})$，得到偶数 $k$ 的一族。逐一代入可验证这些数对都成立，而 $a\\ge1$ 给出题中所列的 $k$ 的下界。"
+      ]
+    }]
+  },
+  "bmo2-2006-q3": {
+    "summary": "In triangle $ABC$, suppose $AC>AB$. The point $X$ lies on $BA$ extended beyond $A$, and $Y$ lies on segment $CA$, with $BX=CA$ and $CY=BA$. The line $XY$ meets the perpendicular bisector of $BC$ at $P$. Prove that $\\angle BPC+\\angle BAC=180^\\circ$.",
+    "summaryZh": "在三角形 $ABC$ 中，设 $AC>AB$。点 $X$ 位于直线 $BA$ 经过 $A$ 的延长线上，点 $Y$ 位于线段 $CA$ 上，并满足 $BX=CA$、$CY=BA$。直线 $XY$ 与线段 $BC$ 的垂直平分线交于 $P$。证明 $\\angle BPC+\\angle BAC=180^\\circ$。",
+    "answer": "$\\angle BPC=180^\\circ-\\angle BAC$.",
+    "answerZh": "$\\angle BPC=180^\\circ-\\angle BAC$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2006.pdf#page=1",
+    "methods": [{
+      "title": "Build a parallelogram and identify an angle bisector",
+      "titleZh": "构造平行四边形并识别角平分线",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2005/06 problem; original bilingual exposition by DR.WANG, checked against the auxiliary-parallelogram route in Ziyao Wang's BMO2 2006 notes. The construction is fully described without relying on a diagram.",
+      "topics": [{"en":"Parallelograms","zh":"平行四边形"},{"en":"Angle bisectors","zh":"角平分线"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"}],
+      "steps": [
+        "Let $D$ be the point for which $ABDC$ is a parallelogram; thus $BD$ is parallel and equal to $AC$, while $CD$ is parallel and equal to $AB$. Since $BX=AC$, we have $BX=BD$.",
+        "Also $AX=BX-BA=AC-AB=AC-CY=AY$. Thus triangles $BXD$ and $AXY$ are isosceles, and the parallelism $BD\\parallel AY$ together with the collinearity of $B,A,X$ shows that their corresponding base directions coincide. Equivalently, $X,Y,D$ are collinear.",
+        "For a direct check of the last assertion, take $A$ as origin and write $B=c\\mathbf u$, $C=b\\mathbf v$, where $b=AC>c=AB$ and $\\mathbf u,\\mathbf v$ are unit vectors. Then $X=-(b-c)\\mathbf u$, $Y=(b-c)\\mathbf v$, and $D=c\\mathbf u+b\\mathbf v$; hence $D-X=\\frac b{b-c}(Y-X)$.",
+        "At $D$, the rays $DB$ and $DC$ point in the directions $-\\mathbf v$ and $-\\mathbf u$. The line $DX$, whose direction is $-(\\mathbf u+\\mathbf v)$, is therefore the internal angle bisector of $\\angle BDC$. Since $P$ lies on $XY=DX$, the line $DP$ bisects $\\angle BDC$.",
+        "Let this angle bisector meet the circumcircle of triangle $BCD$ again at $P'$. Equal angles $\\angle BDP'=\\angle P'DC$ subtend equal chords, so $P'B=P'C$; hence $P'$ lies on the perpendicular bisector of $BC$. Both defining lines meet at $P$, so $P'=P$ and $B,D,C,P$ are concyclic.",
+        "Opposite angles in this cyclic quadrilateral give $\\angle BPC+\\angle BDC=180^\\circ$. Finally $DB\\parallel AC$ and $DC\\parallel AB$, so $\\angle BDC=\\angle BAC$, proving the result."
+      ],
+      "stepsZh": [
+        "构造点 $D$，使四边形 $ABDC$ 为平行四边形。于是 $BD$ 与 $AC$ 平行且相等，$CD$ 与 $AB$ 平行且相等。由 $BX=AC$ 得 $BX=BD$。",
+        "又有 $AX=BX-BA=AC-AB=AC-CY=AY$。因此三角形 $BXD$ 与 $AXY$ 都是等腰三角形；结合 $BD\\parallel AY$ 以及 $B,A,X$ 共线，可知两者对应的底边方向相同，也就是 $X,Y,D$ 共线。",
+        "也可直接验证上一结论：以 $A$ 为原点，写成 $B=c\\mathbf u$、$C=b\\mathbf v$，其中 $b=AC>c=AB$，$\\mathbf u,\\mathbf v$ 为单位向量。则 $X=-(b-c)\\mathbf u$、$Y=(b-c)\\mathbf v$、$D=c\\mathbf u+b\\mathbf v$，从而 $D-X=\\frac b{b-c}(Y-X)$。",
+        "在点 $D$ 处，射线 $DB,DC$ 的方向分别为 $-\\mathbf v,-\\mathbf u$，而直线 $DX$ 的方向为 $-(\\mathbf u+\\mathbf v)$，所以 $DX$ 是 $\\angle BDC$ 的内角平分线。由于 $P$ 位于 $XY=DX$ 上，$DP$ 平分 $\\angle BDC$。",
+        "设该角平分线再次与三角形 $BCD$ 的外接圆交于 $P'$。相等的角 $\\angle BDP'=\\angle P'DC$ 所对弦相等，故 $P'B=P'C$；所以 $P'$ 位于 $BC$ 的垂直平分线上。两条定义直线的交点就是 $P$，故 $P'=P$，从而 $B,D,C,P$ 四点共圆。",
+        "圆内接四边形的对角互补，因此 $\\angle BPC+\\angle BDC=180^\\circ$。最后由 $DB\\parallel AC$、$DC\\parallel AB$ 得 $\\angle BDC=\\angle BAC$，结论成立。"
+      ]
+    }]
+  },
+  "bmo2-2006-q4": {
+    "summary": "An examination has six questions and is taken by $2006$ children; each answer is marked right or wrong. Among any three children, at least five different questions have been answered correctly by one or more of them. If $N$ is the total number of correct answers over all children, find the least possible value of $N$.",
+    "summaryZh": "一场考试有六道题，共有 $2006$ 名学生参加，每题只记答对或答错。任取三名学生，他们合起来至少答对过五道不同的题。设所有学生答对题数的总和为 $N$，求 $N$ 的最小可能值。",
+    "answer": "$N_{\\min}=10000$.",
+    "answerZh": "$N$ 的最小值为 $10000$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2006.pdf#page=1",
+    "methods": [{
+      "title": "Double-count containing four-question sets",
+      "titleZh": "双重计数包含答题集的四元集合",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO2 2005/06 problem; original bilingual exposition by DR.WANG. The lower bound is recast as a direct weighted double count and independently checked against the extremal value in The Mathematical Olympiad Companion route reported by Ziyao Wang.",
+      "topics": [{"en":"Double counting","zh":"双重计数"},{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Extremal set systems","zh":"极值集合系统"}],
+      "steps": [
+        "Represent each child by the subset $S$ of the six questions that the child answered correctly. Call a child low-scoring if $|S|\\le4$, and give that child deficit $5-|S|$ from a score of $5$.",
+        "Fix any four-question set $T$. At most two children can have $S\\subseteq T$: three such children would collectively have answered correctly only questions from $T$, contradicting the requirement that their union contain at least five questions.",
+        "A low-scoring set $S$ of size $s$ is contained in $\\binom{6-s}{4-s}$ four-question sets. Double-counting pairs $(S,T)$ with $S\\subseteq T$ gives $$\\sum_{|S_i|\\le4}\\binom{6-|S_i|}{4-|S_i|}\\le2\\binom64=30.$$",
+        "For $s=0,1,2,3,4$, the binomial weights are $15,10,6,3,1$, each at least the corresponding deficit $5-s=5,4,3,2,1$. Hence the total deficit below five is at most $30$.",
+        "Starting from five correct answers per child, we conclude $$N\\ge5\\cdot2006-30=10000.$$",
+        "The bound is attainable. For each of the $\\binom64=15$ four-question sets, take two children who solve exactly that set; let each of the remaining $1976$ children solve the same fixed five questions. Any triple containing a five-question child covers at least five questions, while any triple among the first $30$ contains two distinct four-sets and therefore also covers at least five. The total is $30\\cdot4+1976\\cdot5=10000$."
+      ],
+      "stepsZh": [
+        "用六道题的一个子集 $S$ 表示某名学生答对的题目。若 $|S|\\le4$，称其为低分学生，并把相对于答对五题的缺额定义为 $5-|S|$。",
+        "固定任意一个四题集合 $T$。至多有两名学生满足 $S\\subseteq T$；否则三名这样的学生合起来也只答对过 $T$ 中的四道题，与题设至少覆盖五题矛盾。",
+        "若低分学生答对 $s$ 题，则其答题集包含在 $\\binom{6-s}{4-s}$ 个四题集合中。对所有满足 $S\\subseteq T$ 的二元组进行双重计数，得到 $$\\sum_{|S_i|\\le4}\\binom{6-|S_i|}{4-|S_i|}\\le2\\binom64=30$$。",
+        "当 $s=0,1,2,3,4$ 时，上式中的权重依次为 $15,10,6,3,1$，分别不小于缺额 $5-s=5,4,3,2,1$。所以所有学生低于五题的总缺额至多为 $30$。",
+        "从每名学生答对五题的基准出发，得到 $$N\\ge5\\cdot2006-30=10000$$。",
+        "下面构造达到下界的情形。对 $\\binom64=15$ 个四题集合中的每一个，安排两名学生恰好答对这四题；其余 $1976$ 人都答对同一组固定的五道题。含有五题学生的任意三人显然覆盖至少五题；而前 $30$ 人中的任意三人必包含两个不同的四题集合，其并集也至少有五题。此时总数为 $30\\cdot4+1976\\cdot5=10000$。"
+      ]
+    }]
+  }
+}
