@@ -1,0 +1,197 @@
+{
+  "aime-2015ii-q1": {
+    "summary": "Let $N$ be the least positive integer that is $22\\%$ less than one integer and $16\\%$ greater than another integer. Find the remainder when $N$ is divided by $1000$.",
+    "summaryZh": "设 $N$ 是满足下列条件的最小正整数：它比某个整数少 $22\\%$，同时又比另一个整数多 $16\\%$。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "131", "answerZh": "131",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/1",
+    "methods": [{
+      "title": "Reduce the percentage conditions to divisibility", "titleZh": "把百分比条件化为整除条件",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Divisibility","zh":"整除性"},{"en":"Least common multiple","zh":"最小公倍数"}],
+      "steps": ["For integers $a,b$, the conditions are $N=\\frac{78}{100}a=\\frac{39}{50}a$ and $N=\\frac{116}{100}b=\\frac{29}{25}b$.", "Because $39$ is coprime to $50$, integrality of $N$ forces $50\\mid a$, hence $39\\mid N$. Similarly $25\\mid b$, hence $29\\mid N$.", "The two required divisors are coprime, so the least possible value is $N=39\\cdot29=1131$. It is attained by $a=1450$ and $b=975$.", "Thus $N\\equiv131\\pmod{1000}$."],
+      "stepsZh": ["设题中两个整数为 $a,b$，则 $N=\\frac{78}{100}a=\\frac{39}{50}a$，且 $N=\\frac{116}{100}b=\\frac{29}{25}b$。", "$39$ 与 $50$ 互素，而 $N$ 为整数，所以 $50\\mid a$，进而 $39\\mid N$。同理 $25\\mid b$，故 $29\\mid N$。", "所需两个因子互素，因此最小可能值为 $N=39\\cdot29=1131$；取 $a=1450,b=975$ 时确实达到。", "所以 $N\\equiv131\\pmod{1000}$。"]
+    }]
+  },
+  "aime-2015ii-q2": {
+    "summary": "At a school, $40\\%$ of students are freshmen, $30\\%$ sophomores, $20\\%$ juniors, and $10\\%$ seniors. The percentages in those classes taking Latin are respectively $100\\%,80\\%,50\\%,20\\%$. If a randomly chosen Latin student is a sophomore with probability $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "某校学生中，大一、大二、大三、大四学生分别占 $40\\%,30\\%,20\\%,10\\%$；各年级选修拉丁语的比例依次为 $100\\%,80\\%,50\\%,20\\%$。随机选一名拉丁语学生，其为大二学生的概率是最简分数 $m/n$，求 $m+n$。",
+    "answer": "025", "answerZh": "025",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/2",
+    "methods": [{
+      "title": "Count Latin students in a normalized population", "titleZh": "用标准化总人数计数",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Conditional probability","zh":"条件概率"},{"en":"Percentages","zh":"百分比"}],
+      "steps": ["Normalize the school size to $100$. The four classes contribute $40$, $30(0.8)=24$, $20(0.5)=10$, and $10(0.2)=2$ Latin students.", "There are $40+24+10+2=76$ Latin students in this model, of whom $24$ are sophomores.", "The conditional probability is $24/76=6/19$, so $m+n=25$, entered as $025$."],
+      "stepsZh": ["不妨把全校人数标准化为 $100$。四个年级分别贡献 $40$、$30(0.8)=24$、$20(0.5)=10$、$10(0.2)=2$ 名拉丁语学生。", "拉丁语学生总数为 $40+24+10+2=76$，其中大二学生有 $24$ 人。", "条件概率为 $24/76=6/19$，故 $m+n=25$，按三位数记作 $025$。"]
+    }]
+  },
+  "aime-2015ii-q3": {
+    "summary": "Let $m$ be the least positive multiple of $17$ whose decimal digits sum to $17$. Find $m$.",
+    "summaryZh": "设 $m$ 是十进制各位数字之和为 $17$ 的最小正整数，并且 $17\\mid m$。求 $m$。",
+    "answer": "476", "answerZh": "476",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/3",
+    "methods": [{
+      "title": "Use the digit-sum congruence", "titleZh": "利用数字和同余",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Digit sums","zh":"数字和"}],
+      "steps": ["Write $m=17k$. Since a number and its digit sum are congruent modulo $9$, $17k\\equiv17\\pmod9$.", "As $17\\equiv8\\pmod9$, this gives $k\\equiv1\\pmod9$.", "Test the possible $k$ in increasing order: $1,10,19,28$. The corresponding multiples are $17,170,323,476$; their digit sums are $8,8,8,17$.", "Therefore the first valid multiple is $m=476$."],
+      "stepsZh": ["令 $m=17k$。一个整数与其数字和模 $9$ 同余，因此 $17k\\equiv17\\pmod9$。", "因 $17\\equiv8\\pmod9$，可得 $k\\equiv1\\pmod9$。", "依次检查 $k=1,10,19,28$，相应倍数为 $17,170,323,476$，数字和分别为 $8,8,8,17$。", "所以第一个符合条件的倍数为 $m=476$。"]
+    }]
+  },
+  "aime-2015ii-q4": {
+    "summary": "An isosceles trapezoid has parallel bases of lengths $\\log 3$ and $\\log 192$, and altitude $\\log16$ (all logarithms use the same base). Its perimeter is $\\log(2^p3^q)$ for positive integers $p,q$. Find $p+q$.",
+    "summaryZh": "一个等腰梯形的两条平行底边长分别为 $\\log3$ 与 $\\log192$，高为 $\\log16$（对数底数相同）。其周长可写成 $\\log(2^p3^q)$，其中 $p,q$ 为正整数。求 $p+q$。",
+    "answer": "018", "answerZh": "018",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/4",
+    "methods": [{
+      "title": "Expose a logarithmic 3-4-5 triangle", "titleZh": "识别对数形式的 $3$-$4$-$5$ 三角形",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Pythagorean theorem","zh":"勾股定理"}],
+      "steps": ["Dropping perpendiculars from the shorter base gives each leg horizontal component $\\frac12\\log(192/3)=\\frac12\\log64=3\\log2$.", "The vertical component is $\\log16=4\\log2$, so each slanted leg is $5\\log2$.", "The bases sum to $\\log3+\\log192=\\log(2^6 3^2)$. Adding both legs gives perimeter $\\log(2^6 3^2)+10\\log2=\\log(2^{16}3^2)$.", "Hence $p+q=16+2=18$, recorded as $018$."],
+      "stepsZh": ["从短底两端向长底作垂线，每条腰的水平分量为 $\\frac12\\log(192/3)=\\frac12\\log64=3\\log2$。", "竖直分量为 $\\log16=4\\log2$，故由勾股定理，每条腰长为 $5\\log2$。", "两底之和为 $\\log3+\\log192=\\log(2^6 3^2)$；再加两腰，周长为 $\\log(2^6 3^2)+10\\log2=\\log(2^{16}3^2)$。", "所以 $p+q=18$，记作 $018$。"]
+    }]
+  },
+  "aime-2015ii-q5": {
+    "summary": "Two unit cells are chosen uniformly without replacement from an $n\\times n$ grid of unit squares. Find the least positive integer $n$ for which the probability that the two cells share a side is less than $1/2015$.",
+    "summaryZh": "从一个 $n\\times n$ 的单位方格阵中等可能且不放回地选两个单位格。求最小正整数 $n$，使两格共边的概率小于 $1/2015$。",
+    "answer": "090", "answerZh": "090",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/5",
+    "methods": [{
+      "title": "Count unordered adjacent pairs", "titleZh": "计数无序相邻格对",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Counting pairs","zh":"格对计数"},{"en":"Inequalities","zh":"不等式"}],
+      "steps": ["There are $n(n-1)$ horizontal and $n(n-1)$ vertical adjacent pairs, hence $2n(n-1)$ favorable pairs.", "Among all $\\binom{n^2}{2}$ pairs, the probability is $\\frac{2n(n-1)}{\\binom{n^2}{2}}=\\frac4{n(n+1)}$.", "Thus $n(n+1)>4\\cdot2015=8060$. Since $89\\cdot90=8010$ but $90\\cdot91=8190$, the least $n$ is $90$.", "The three-digit answer is $090$."],
+      "stepsZh": ["水平相邻格对有 $n(n-1)$ 个，竖直相邻格对也有 $n(n-1)$ 个，故有利格对共 $2n(n-1)$ 个。", "所有无序格对共有 $\\binom{n^2}{2}$ 个，所以概率为 $\\frac{2n(n-1)}{\\binom{n^2}{2}}=\\frac4{n(n+1)}$。", "需有 $n(n+1)>4\\cdot2015=8060$。而 $89\\cdot90=8010$，$90\\cdot91=8190$，故最小值为 $n=90$。", "三位数答案为 $090$。"]
+    }]
+  },
+  "aime-2015ii-q6": {
+    "summary": "A polynomial $P(x)=2x^3-2ax^2+(a^2-81)x-c$, with positive integers $a,c$, has three positive-integer roots. Initially more than one pair $(a,c)$ is possible. Even after $a$ is revealed, exactly two values of $c$ remain possible. Find the sum of those two values of $c$.",
+    "summaryZh": "多项式 $P(x)=2x^3-2ax^2+(a^2-81)x-c$ 的参数 $a,c$ 为正整数，三个根也都是正整数。起初可能的 $(a,c)$ 不止一组；即使告知 $a$ 后，$c$ 仍恰有两个可能值。求这两个 $c$ 之和。",
+    "answer": "440", "answerZh": "440",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/6",
+    "methods": [{
+      "title": "Classify integer roots by their squares", "titleZh": "按根的平方和分类",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Vieta's formulas","zh":"韦达定理"},{"en":"Case analysis","zh":"分类讨论"}],
+      "steps": ["Let the roots be $r\\le s\\le t$. Vieta gives $r+s+t=a$, $rs+rt+st=(a^2-81)/2$, and $rst=c/2$.", "Therefore $r^2+s^2+t^2=(r+s+t)^2-2(rs+rt+st)=81$.", "The positive integer triples with this square sum are $(1,4,8)$, $(4,4,7)$, and $(3,6,6)$, whose sums are $13,15,15$.", "Only $a=15$ leaves two possibilities. Their $c=2rst$ values are $224$ and $216$, whose sum is $440$."],
+      "stepsZh": ["设三根为 $r\\le s\\le t$。由韦达定理，$r+s+t=a$，$rs+rt+st=(a^2-81)/2$，且 $rst=c/2$。", "于是 $r^2+s^2+t^2=(r+s+t)^2-2(rs+rt+st)=81$。", "平方和为 $81$ 的正整数三元组只有 $(1,4,8)$、$(4,4,7)$、$(3,6,6)$，其元素和依次为 $13,15,15$。", "只有 $a=15$ 时仍有两个可能。相应 $c=2rst$ 分别为 $224$ 与 $216$，和为 $440$。"]
+    }]
+  },
+  "aime-2015ii-q7": {
+    "summary": "Triangle $ABC$ has $AB=12$, $BC=25$, and $CA=17$. A rectangle $PQRS$ is inscribed with $P$ on $AB$, $Q$ on $AC$, and $R,S$ on $BC$. If $PQ=w$ and its area is $\\alpha w-\\beta w^2$, write $\\beta=m/n$ in lowest terms and find $m+n$.",
+    "summaryZh": "三角形 $ABC$ 满足 $AB=12,BC=25,CA=17$。矩形 $PQRS$ 内接于该三角形，其中 $P$ 在 $AB$ 上，$Q$ 在 $AC$ 上，$R,S$ 在 $BC$ 上。若 $PQ=w$，矩形面积为 $\\alpha w-\\beta w^2$，把 $\\beta$ 写成最简分数 $m/n$，求 $m+n$。",
+    "answer": "161", "answerZh": "161",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/7",
+    "methods": [{
+      "title": "Combine Heron's formula with similarity", "titleZh": "海伦公式结合相似",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Heron's formula","zh":"海伦公式"},{"en":"Similar triangles","zh":"相似三角形"}],
+      "steps": ["The semiperimeter is $27$, so $[ABC]=\\sqrt{27\\cdot15\\cdot10\\cdot2}=90$. The altitude to $BC$ is $h=2(90)/25=36/5$.", "Because $PQ\\parallel BC$, triangles $APQ$ and $ABC$ are similar with scale $w/25$. Thus the distance from $A$ to $PQ$ is $(w/25)h$.", "The rectangle height is $h(1-w/25)$, so its area is $w\\cdot\\frac{36}{5}(1-w/25)=\\frac{36}{5}w-\\frac{36}{125}w^2$.", "Hence $\\beta=36/125$ and $m+n=161$."],
+      "stepsZh": ["半周长为 $27$，故 $[ABC]=\\sqrt{27\\cdot15\\cdot10\\cdot2}=90$。$BC$ 边上的高为 $h=2(90)/25=36/5$。", "因 $PQ\\parallel BC$，三角形 $APQ$ 与 $ABC$ 相似，相似比为 $w/25$，所以 $A$ 到 $PQ$ 的距离为 $(w/25)h$。", "矩形高为 $h(1-w/25)$，其面积为 $w\\cdot\\frac{36}{5}(1-w/25)=\\frac{36}{5}w-\\frac{36}{125}w^2$。", "因此 $\\beta=36/125$，$m+n=161$。"]
+    }]
+  },
+  "aime-2015ii-q8": {
+    "summary": "Positive integers $a,b$ satisfy $(ab+1)/(a+b)<3/2$. The maximum of $(a^3b^3+1)/(a^3+b^3)$ is $p/q$ in lowest terms. Find $p+q$.",
+    "summaryZh": "正整数 $a,b$ 满足 $(ab+1)/(a+b)<3/2$。若 $(a^3b^3+1)/(a^3+b^3)$ 的最大值为最简分数 $p/q$，求 $p+q$。",
+    "answer": "036", "answerZh": "036",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/8",
+    "methods": [{
+      "title": "Factor the constraint to reduce to small cases", "titleZh": "因式分解约束并化为小范围枚举",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Inequalities","zh":"不等式"},{"en":"Integer casework","zh":"整数分类"}],
+      "steps": ["If either variable is $1$, the target expression equals $1$. Hence assume $a,b\\ge2$.", "The constraint is $2ab+2<3a+3b$, equivalent to $(2a-3)(2b-3)<5$.", "Both factors are positive odd integers. Up to exchanging $a,b$, only $(a,b)=(2,2)$ and $(2,3)$ are possible.", "The target values are $65/16$ and $217/35=31/5$. The maximum is $31/5$, so $p+q=36$, recorded as $036$."],
+      "stepsZh": ["若某个变量为 $1$，目标式等于 $1$。以下设 $a,b\\ge2$。", "原约束等价于 $2ab+2<3a+3b$，整理并因式分解得 $(2a-3)(2b-3)<5$。", "两个因子都是正奇数。不计 $a,b$ 互换，只有 $(2,2)$ 和 $(2,3)$ 两种可能。", "目标式相应为 $65/16$ 与 $217/35=31/5$。最大值为 $31/5$，故 $p+q=36$，记作 $036$。"]
+    }]
+  },
+  "aime-2015ii-q9": {
+    "summary": "A vertical cylindrical barrel of radius $4$ feet and height $10$ feet is full of water. A solid cube of side $8$ feet is lowered as far as possible with one space diagonal coincident with the cylinder's vertical axis. If the displaced volume is $v$ cubic feet, find $v^2$. Equivalently, the horizontal rim plane cuts the three cube edges issuing from the lowest vertex at equal distances, and that cross-section lies in the radius-$4$ rim circle.",
+    "summaryZh": "一个竖直圆柱形桶半径为 $4$ 英尺、高为 $10$ 英尺，初始装满水。将棱长为 $8$ 英尺的实心正方体尽可能向下放入，使正方体的一条空间对角线与圆柱竖直轴重合。若排水体积为 $v$ 立方英尺，求 $v^2$。等价地，桶口的水平面等距截断正方体最低顶点引出的三条棱，所得截面位于半径为 $4$ 的桶口圆内。",
+    "answer": "384", "answerZh": "384",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/9",
+    "methods": [{
+      "title": "Identify the submerged corner tetrahedron", "titleZh": "识别浸没的顶角四面体",
+      "credit": "Problem used with MAA permission by LIVE; diagram replaced by an equivalent verbal description; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Solid geometry","zh":"立体几何"},{"en":"Tetrahedron volume","zh":"四面体体积"}],
+      "steps": ["By the symmetry about the body diagonal, the rim plane cuts the three mutually perpendicular edges from the lowest cube vertex at a common length $\\ell$. The submerged part is that right tetrahedron.", "Its rim cross-section is equilateral. An equilateral triangle with circumradius $4$ has side $4\\sqrt3$.", "Two cut points lie on perpendicular cube edges, so their distance is $\\ell\\sqrt2$. Thus $\\ell\\sqrt2=4\\sqrt3$ and $\\ell=2\\sqrt6$.", "The tetrahedron volume is $v=\\ell^3/6=8\\sqrt6$, hence $v^2=64\\cdot6=384$."],
+      "stepsZh": ["由空间对角线的对称性，桶口平面在距正方体最低顶点同为 $\\ell$ 处截断三条互相垂直的棱；浸没部分就是这个直角四面体。", "桶口截面为等边三角形。外接圆半径为 $4$ 的等边三角形边长是 $4\\sqrt3$。", "位于两条垂直棱上的截点距离为 $\\ell\\sqrt2$，故 $\\ell\\sqrt2=4\\sqrt3$，从而 $\\ell=2\\sqrt6$。", "四面体体积 $v=\\ell^3/6=8\\sqrt6$，所以 $v^2=64\\cdot6=384$。"]
+    }]
+  },
+  "aime-2015ii-q10": {
+    "summary": "A permutation $a_1,\\ldots,a_n$ of $1,\\ldots,n$ is called quasi-increasing if $a_k\\le a_{k+1}+2$ for every $1\\le k<n$. Find the number of quasi-increasing permutations of $1,2,\\ldots,7$.",
+    "summaryZh": "称 $1,\\ldots,n$ 的一个排列 $a_1,\\ldots,a_n$ 为“准递增”，若对每个 $1\\le k<n$ 都有 $a_k\\le a_{k+1}+2$。求 $1,2,\\ldots,7$ 的准递增排列数。",
+    "answer": "486", "answerZh": "486",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/10",
+    "methods": [{
+      "title": "Insert the largest entry recursively", "titleZh": "递归插入最大元素",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Recursive counting","zh":"递归计数"},{"en":"Permutations","zh":"排列"}],
+      "steps": ["Let $S_n$ be the desired number. Start with any valid permutation of $1,\\ldots,n-1$ and insert $n$.", "If $n$ is not last, the entry after it must be at least $n-2$. Hence $n$ can be inserted only immediately before $n-1$, immediately before $n-2$, or at the end; all three placements work.", "Conversely deleting $n$ preserves the condition, so this construction is bijective and $S_n=3S_{n-1}$ for $n\\ge3$.", "Since $S_2=2$, $S_7=2\\cdot3^5=486$."],
+      "stepsZh": ["设所求数为 $S_n$。从任一 $1,ldots,n-1$ 的合法排列出发插入 $n$。", "若 $n$ 不在末位，其后继必须至少为 $n-2$。因此 $n$ 只能放在 $n-1$ 前、$n-2$ 前或排列末尾；三种位置都合法。", "反之，从合法排列中删去 $n$ 仍保持条件，因此该构造为双射，$n\\ge3$ 时 $S_n=3S_{n-1}$。", "因 $S_2=2$，故 $S_7=2\\cdot3^5=486$。"]
+    }]
+  },
+  "aime-2015ii-q11": {
+    "summary": "The circumcircle of acute triangle $ABC$ has center $O$. The line through $O$ perpendicular to $OB$ meets lines $AB$ and $BC$ at $P$ and $Q$. Given $AB=5$, $BC=4$, and $BQ=4.5$, write $BP=m/n$ in lowest terms and find $m+n$.",
+    "summaryZh": "锐角三角形 $ABC$ 的外接圆圆心为 $O$。过 $O$ 且垂直于 $OB$ 的直线分别与直线 $AB,BC$ 交于 $P,Q$。已知 $AB=5,BC=4,BQ=4.5$。若 $BP=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "023", "answerZh": "023",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/11",
+    "methods": [{
+      "title": "Find a hidden similarity", "titleZh": "识别隐藏的相似三角形",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Circle angles","zh":"圆周角与圆心角"},{"en":"Similarity","zh":"相似"}],
+      "steps": ["Because $\\angle BOC=2\\angle A$ and $OB=OC$, the base angle $\\angle OBC=90^\\circ-\\angle A$.", "Also $OQ\\perp OB$. Hence in right triangle $OBQ$, $\\angle BQO=\\angle A$. Since $P,O,Q$ are collinear, $\\angle BQP=\\angle A$.", "Triangles $BQP$ and $BAC$ also share the angle at $B$, so they are similar. Thus $BP/BC=BQ/BA$.", "Therefore $BP=4(4.5)/5=18/5$, giving $m+n=23$, entered as $023$."],
+      "stepsZh": ["因 $\\angle BOC=2\\angle A$ 且 $OB=OC$，等腰三角形 $OBC$ 的底角 $\\angle OBC=90^\\circ-\\angle A$。", "又因 $OQ\\perp OB$，在直角三角形 $OBQ$ 中有 $\\angle BQO=\\angle A$。$P,O,Q$ 共线，故 $\\angle BQP=\\angle A$。", "三角形 $BQP$ 与 $BAC$ 还共有 $B$ 点的角，因此二者相似，得到 $BP/BC=BQ/BA$。", "所以 $BP=4(4.5)/5=18/5$，$m+n=23$，记作 $023$。"]
+    }]
+  },
+  "aime-2015ii-q12": {
+    "summary": "A length-$10$ string uses only the letters A and B. Find the number of such strings in which no run of identical adjacent letters has length greater than $3$.",
+    "summaryZh": "长度为 $10$ 的字符串只使用字母 A 和 B。求其中任意连续相同字母段的长度都不超过 $3$ 的字符串数。",
+    "answer": "548", "answerZh": "548",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/12",
+    "methods": [{
+      "title": "Count by the first run", "titleZh": "按首个连续段计数",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Recurrence relations","zh":"递推关系"},{"en":"Binary strings","zh":"二元字符串"}],
+      "steps": ["Let $s_n$ count valid length-$n$ strings beginning with A. By symmetry the total is $2s_n$.", "The first A-run has length $1$, $2$, or $3$; after it comes a valid string beginning with B. Thus $s_n=s_{n-1}+s_{n-2}+s_{n-3}$.", "Starting with $s_1=1,s_2=2,s_3=4$, the later values are $7,13,24,44,81,149,274$.", "Therefore $s_{10}=274$ and the answer is $2s_{10}=548$."],
+      "stepsZh": ["令 $s_n$ 表示以 A 开头的长度 $n$ 合法字符串数。由对称性，总数为 $2s_n$。", "开头的连续 A 段长度只能为 $1,2,3$，其后是以 B 开头的合法短串，因此 $s_n=s_{n-1}+s_{n-2}+s_{n-3}$。", "由 $s_1=1,s_2=2,s_3=4$ 出发，后续依次为 $7,13,24,44,81,149,274$。", "故 $s_{10}=274$，总数为 $2s_{10}=548$。"]
+    }]
+  },
+  "aime-2015ii-q13": {
+    "summary": "Define $a_n=\\sum_{k=1}^n\\sin k$, where all angles are in radians. Find the index $n$ of the $100$th term for which $a_n<0$.",
+    "summaryZh": "定义 $a_n=\\sum_{k=1}^n\\sin k$，其中角度均以弧度计。求第 $100$ 个满足 $a_n<0$ 的项的下标 $n$。",
+    "answer": "628", "answerZh": "628",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/13",
+    "methods": [{
+      "title": "Telescope a trigonometric sum", "titleZh": "用积化和差构造望远镜求和",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Trigonometric sums","zh":"三角函数求和"},{"en":"Floor function","zh":"取整函数"}],
+      "steps": ["Using $2\\sin k\\sin(1/2)=\\cos(k-1/2)-\\cos(k+1/2)$ and summing, $a_n=\\frac{\\cos(1/2)-\\cos(n+1/2)}{2\\sin(1/2)}$.", "Thus $a_n<0$ exactly when $\\cos(n+1/2)>\\cos(1/2)$, or equivalently $2\\pi j-1<n<2\\pi j$ for some positive integer $j$.", "Each interval has length $1$ and contains exactly the integer $\\lfloor2\\pi j\\rfloor$ (irrationality of $2\\pi j$ avoids an endpoint). Hence the $100$th such index is $\\lfloor200\\pi\\rfloor$.", "Since $628<200\\pi<629$, this index is $628$."],
+      "stepsZh": ["利用 $2\\sin k\\sin(1/2)=\\cos(k-1/2)-\\cos(k+1/2)$ 并求和，得到 $a_n=\\frac{\\cos(1/2)-\\cos(n+1/2)}{2\\sin(1/2)}$。", "所以 $a_n<0$ 等价于 $\\cos(n+1/2)>\\cos(1/2)$，也等价于存在正整数 $j$ 使 $2\\pi j-1<n<2\\pi j$。", "每个开区间长度为 $1$，且恰含整数 $\\lfloor2\\pi j\\rfloor$（$2\\pi j$ 为无理数，不会落在端点）。因此第 $100$ 个下标是 $\\lfloor200\\pi\\rfloor$。", "因 $628<200\\pi<629$，所求下标为 $628$。"]
+    }]
+  },
+  "aime-2015ii-q14": {
+    "summary": "Real numbers $x,y$ satisfy $x^4y^5+y^4x^5=810$ and $x^3y^6+y^3x^6=945$. Evaluate $2x^3+(xy)^3+2y^3$.",
+    "summaryZh": "实数 $x,y$ 满足 $x^4y^5+y^4x^5=810$ 与 $x^3y^6+y^3x^6=945$。求 $2x^3+(xy)^3+2y^3$。",
+    "answer": "089", "answerZh": "089",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/14",
+    "methods": [{
+      "title": "Use symmetric variables", "titleZh": "使用对称变量",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Symmetric polynomials","zh":"对称多项式"},{"en":"Substitution","zh":"代换"}],
+      "steps": ["Set $s=x+y$ and $p=xy$. Factoring the equations gives $p^4s=810$ and $p^3s(s^2-3p)=945$.", "Dividing yields $(s^2-3p)/p=7/6$, hence $6s^2=25p$.", "From $p^3(ps)=810$ and $p^3=\\frac6{25}(ps)^2$, obtain $(ps)^3=810(25/6)=15^3$. Thus $ps=15$, $p^3=54$, and $s^3=125/2$.", "The target is $2(x^3+y^3)+p^3=2(s^3-3ps)+p^3=2(125/2-45)+54=89$, entered as $089$."],
+      "stepsZh": ["令 $s=x+y,p=xy$。两式因式分解后成为 $p^4s=810$ 与 $p^3s(s^2-3p)=945$。", "两式相除得 $(s^2-3p)/p=7/6$，即 $6s^2=25p$。", "由 $p^3(ps)=810$ 以及 $p^3=\\frac6{25}(ps)^2$，可得 $(ps)^3=810(25/6)=15^3$。故 $ps=15,p^3=54,s^3=125/2$。", "目标式为 $2(x^3+y^3)+p^3=2(s^3-3ps)+p^3=2(125/2-45)+54=89$，记作 $089$。"]
+    }]
+  },
+  "aime-2015ii-q15": {
+    "summary": "Circles $\\mathcal P$ and $\\mathcal Q$ of radii $1$ and $4$ are externally tangent at $A$. A common external tangent touches them at $B$ and $C$, respectively. A line $\\ell$ through $A$ meets $\\mathcal P$ again at $D$ and $\\mathcal Q$ again at $E$; $B,C$ lie on the same side of $\\ell$. If triangles $DBA$ and $ACE$ have the same area $m/n$ in lowest terms, find $m+n$. (Thus $B,A,D$ lie on the small circle, $C,A,E$ on the large circle, and $A,D,E$ are collinear.)",
+    "summaryZh": "半径分别为 $1,4$ 的圆 $\\mathcal P,\\mathcal Q$ 在 $A$ 点外切；同一条外公切线分别切两圆于 $B,C$。过 $A$ 的直线 $\\ell$ 再次交小圆于 $D$、大圆于 $E$，且 $B,C$ 位于 $\\ell$ 同侧。若三角形 $DBA$ 与 $ACE$ 的公共面积为最简分数 $m/n$，求 $m+n$。（即 $B,A,D$ 在小圆上，$C,A,E$ 在大圆上，且 $A,D,E$ 共线。）",
+    "answer": "129", "answerZh": "129",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015II/problem/15",
+    "methods": [{
+      "title": "Use homothety and coordinates", "titleZh": "位似结合坐标法",
+      "credit": "Problem used with MAA permission by LIVE; diagram replaced by an equivalent verbal description; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Homothety","zh":"位似"},{"en":"Distance to a line","zh":"点到直线距离"},{"en":"Chord length","zh":"弦长"}],
+      "steps": ["Put the common tangent on the $x$-axis with $B=(0,0),C=(4,0)$ and centers $P=(0,1),Q=(4,4)$. Since $PQ=5$, the tangency point dividing $PQ$ in ratio $1:4$ is $A=(4/5,8/5)$.", "The homothety centered at $A$ sends the small circle to the large one with scale $-4$, so $AE=4AD$. Equal triangle areas therefore require $d(B,\\ell)=4d(C,\\ell)$; the same-side condition fixes the signs.", "Writing $\\ell$ through $A$ as $u(x-4/5)+v(y-8/5)=0$, the signed-distance equation gives $-(4u+8v)=4(16u-8v)$, so $v/u=17/6$. Thus $\\ell$ is $6x+17y=32$.", "Now $d(B,\\ell)=32/\\sqrt{325}$. The small-circle center is $15/\\sqrt{325}$ from $\\ell$, so its chord through $A,D$ has length $AD=2\\sqrt{1-225/325}=20/\\sqrt{325}$.", "The common area is $\\frac12 AD\\,d(B,\\ell)=\\frac12(20/\\sqrt{325})(32/\\sqrt{325})=64/65$. Hence $m+n=129$."],
+      "stepsZh": ["把公切线置于 $x$ 轴，取 $B=(0,0),C=(4,0)$，两圆心为 $P=(0,1),Q=(4,4)$。因 $PQ=5$，内分 $PQ$ 且比例为 $1:4$ 的切点为 $A=(4/5,8/5)$。", "以 $A$ 为中心、比为 $-4$ 的位似把小圆映到大圆，所以 $AE=4AD$。两三角形等面积等价于 $d(B,\\ell)=4d(C,\\ell)$；同侧条件确定了有向距离的符号。", "把过 $A$ 的直线写成 $u(x-4/5)+v(y-8/5)=0$。有向距离方程为 $-(4u+8v)=4(16u-8v)$，故 $v/u=17/6$，于是 $\\ell$ 为 $6x+17y=32$。", "$d(B,\\ell)=32/\\sqrt{325}$。小圆圆心到 $\\ell$ 的距离为 $15/\\sqrt{325}$，故过 $A,D$ 的弦长 $AD=2\\sqrt{1-225/325}=20/\\sqrt{325}$。", "公共面积为 $\\frac12AD\\,d(B,\\ell)=\\frac12(20/\\sqrt{325})(32/\\sqrt{325})=64/65$，所以 $m+n=129$。"]
+    }]
+  }
+}
