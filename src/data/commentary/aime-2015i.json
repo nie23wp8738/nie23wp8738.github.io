@@ -1,0 +1,377 @@
+{
+  "aime-2015i-q1": {
+    "summary": "Define $A=1\\times2+3\\times4+\\cdots+37\\times38+39$ and $B=1+2\\times3+4\\times5+\\cdots+36\\times37+38\\times39$, obtained by alternating multiplication and addition between the integers $1,2,\\ldots,39$. Find $|A-B|$.",
+    "summaryZh": "在整数 $1,2,\\ldots,39$ 之间交替放置乘号与加号，得到 $A=1\\times2+3\\times4+\\cdots+37\\times38+39$ 和 $B=1+2\\times3+4\\times5+\\cdots+36\\times37+38\\times39$。求 $|A-B|$。",
+    "answer": "722",
+    "answerZh": "722",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/1",
+    "methods": [{
+      "title": "Pair terms in the difference",
+      "titleZh": "在差式中配对",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Arithmetic series","zh":"等差数列求和"},{"en":"Pairing","zh":"配对消项"}],
+      "steps": [
+        "Subtract in the convenient order: $B-A=(1-39)+\\sum_{k=1}^{19}[(2k)(2k+1)-(2k-1)(2k)]$.",
+        "Each bracket equals $2k[(2k+1)-(2k-1)]=4k$.",
+        "Therefore $B-A=-38+4(1+2+\\cdots+19)=-38+4\\cdot190=722$.",
+        "The requested positive difference is $722$."
+      ],
+      "stepsZh": [
+        "按便于配对的次序相减：$B-A=(1-39)+\\sum_{k=1}^{19}[(2k)(2k+1)-(2k-1)(2k)]$。",
+        "每个括号等于 $2k[(2k+1)-(2k-1)]=4k$。",
+        "故 $B-A=-38+4(1+2+\\cdots+19)=-38+4\\cdot190=722$。",
+        "所求正差为 $722$。"
+      ]
+    }]
+  },
+  "aime-2015i-q2": {
+    "summary": "A conference has $2$ delegates from Mexico, $3$ from Canada, and $4$ from the United States. Three of the nine delegates are selected uniformly at random. If the probability that exactly two selected delegates come from the same country is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "某会议有墨西哥代表 $2$ 人、加拿大代表 $3$ 人、美国代表 $4$ 人。从九人中等可能地选出三人。若恰有两人来自同一国家的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "139",
+    "answerZh": "139",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/2",
+    "methods": [{
+      "title": "Count by the country supplying the pair",
+      "titleZh": "按同国二人组的国家分类",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Combinations","zh":"组合计数"},{"en":"Probability","zh":"概率"}],
+      "steps": [
+        "There are $\\binom93=84$ equally likely triples.",
+        "If the matching pair is American, Canadian, or Mexican, the numbers of choices are respectively $\\binom42(2+3)=30$, $\\binom32(2+4)=18$, and $\\binom22(3+4)=7$.",
+        "These cases are disjoint and exhaust the event, so the probability is $(30+18+7)/84=55/84$.",
+        "Thus $m+n=55+84=139$."
+      ],
+      "stepsZh": [
+        "所有三人组共有 $\\binom93=84$ 个，且等可能。",
+        "若同国二人组分别来自美国、加拿大、墨西哥，选择数依次为 $\\binom42(2+3)=30$、$\\binom32(2+4)=18$、$\\binom22(3+4)=7$。",
+        "三类互斥且穷尽所求事件，因此概率为 $(30+18+7)/84=55/84$。",
+        "所以 $m+n=55+84=139$。"
+      ]
+    }]
+  },
+  "aime-2015i-q3": {
+    "summary": "A prime $p$ has the property that $16p+1$ is the cube of a positive integer. Find $p$.",
+    "summaryZh": "素数 $p$ 满足 $16p+1$ 是某个正整数的立方。求 $p$。",
+    "answer": "307",
+    "answerZh": "307",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/3",
+    "methods": [{
+      "title": "Factor a difference of cubes",
+      "titleZh": "立方差分解",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Difference of cubes","zh":"立方差"},{"en":"Prime factorization","zh":"素数分解"}],
+      "steps": [
+        "Write $16p+1=n^3$. Then $16p=(n-1)(n^2+n+1)$.",
+        "$n$ is odd, hence $n^2+n+1$ is odd. Thus all four factors of $2$ in $16$ divide $n-1$; write $n-1=16k$.",
+        "Now $p=k(n^2+n+1)$. Since $p$ is prime and both factors are positive, $k=1$.",
+        "Hence $n=17$ and $p=17^2+17+1=307$, which is prime; indeed $16\\cdot307+1=17^3$."
+      ],
+      "stepsZh": [
+        "设 $16p+1=n^3$，则 $16p=(n-1)(n^2+n+1)$。",
+        "$n$ 为奇数，故 $n^2+n+1$ 为奇数。因此 $16$ 中的全部四个因子 $2$ 都必须整除 $n-1$；令 $n-1=16k$。",
+        "于是 $p=k(n^2+n+1)$。因 $p$ 为素数且两因子均为正整数，必有 $k=1$。",
+        "所以 $n=17$，$p=17^2+17+1=307$；它确为素数，且 $16\\cdot307+1=17^3$。"
+      ]
+    }]
+  },
+  "aime-2015i-q4": {
+    "summary": "Points $A,B,C$ are collinear in that order with $AB=16$ and $BC=4$. Equilateral triangles $ABD$ and $BCE$ are constructed on the same side of line $AC$. Let $M$ and $N$ be the midpoints of $AE$ and $CD$. If the area of triangle $BMN$ is $x$, find $x^2$.",
+    "summaryZh": "点 $A,B,C$ 依次共线，且 $AB=16,BC=4$。在线段 $AC$ 同侧分别作等边三角形 $ABD$ 与 $BCE$。令 $M,N$ 分别为 $AE,CD$ 的中点。若三角形 $BMN$ 的面积为 $x$，求 $x^2$。",
+    "answer": "507",
+    "answerZh": "507",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/4",
+    "methods": [{
+      "title": "Coordinates reveal an equilateral triangle",
+      "titleZh": "坐标法识别等边三角形",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Equilateral triangle","zh":"等边三角形"}],
+      "steps": [
+        "Set $B=(0,0)$, $A=(-16,0)$, and $C=(4,0)$. The equilateral apices are $D=(-8,8\\sqrt3)$ and $E=(2,2\\sqrt3)$.",
+        "Thus $M=(-7,\\sqrt3)$ and $N=(-2,4\\sqrt3)$.",
+        "Direct calculation gives $BM^2=49+3=52$, $BN^2=4+48=52$, and $MN^2=25+27=52$.",
+        "So $BMN$ is equilateral of side $\\sqrt{52}$. Its area is $x=(\\sqrt3/4)52=13\\sqrt3$, whence $x^2=507$."
+      ],
+      "stepsZh": [
+        "取 $B=(0,0),A=(-16,0),C=(4,0)$。两等边三角形的顶点为 $D=(-8,8\\sqrt3)$、$E=(2,2\\sqrt3)$。",
+        "于是 $M=(-7,\\sqrt3)$，$N=(-2,4\\sqrt3)$。",
+        "直接计算得 $BM^2=49+3=52$，$BN^2=4+48=52$，$MN^2=25+27=52$。",
+        "故 $BMN$ 为边长 $\\sqrt{52}$ 的等边三角形，其面积 $x=(\\sqrt3/4)52=13\\sqrt3$，所以 $x^2=507$。"
+      ]
+    }]
+  },
+  "aime-2015i-q5": {
+    "summary": "A drawer contains five differently colored pairs of socks. Sandy randomly draws two socks on Monday, two of the remaining eight on Tuesday, and two of the remaining six on Wednesday. If the probability that Wednesday is the first day on which the two socks match is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "抽屉中有五双颜色各不相同的袜子。Sandy 周一随机抽两只，周二从剩余八只中随机抽两只，周三从剩余六只中随机抽两只。若周三第一次抽到同色一双的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "341",
+    "answerZh": "341",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/5",
+    "methods": [{
+      "title": "Use day-exchange symmetry",
+      "titleZh": "利用日期交换对称性",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Sampling without replacement","zh":"不放回抽样"},{"en":"Symmetry","zh":"对称性"}],
+      "steps": [
+        "Imagine dealing all ten socks into five unordered daily pairs. Permuting day labels preserves the distribution, so $\\Pr(\\text{mismatch,mismatch,match})$ equals $\\Pr(\\text{match,mismatch,mismatch})$.",
+        "A Monday match has probability $1/9$. Four complete pairs then remain among eight socks, so Tuesday mismatches with probability $1-4/\\binom82=6/7$.",
+        "That mismatch breaks two pairs, leaving two complete pairs among six socks. Wednesday mismatches with probability $1-2/\\binom62=13/15$.",
+        "The desired probability is $(1/9)(6/7)(13/15)=26/315$, so $m+n=341$."
+      ],
+      "stepsZh": [
+        "把十只袜子想象成依次发成五个无序的“每日二只”。交换日期标签不改变分布，故“不同、不同、相同”的概率等于“相同、不同、不同”的概率。",
+        "周一成对的概率为 $1/9$。此后八只袜子中有四个完整配对，故周二不成对的概率为 $1-4/\\binom82=6/7$。",
+        "这次不成对会拆开两个配对，于是剩余六只中有两个完整配对；周三不成对的概率为 $1-2/\\binom62=13/15$。",
+        "所求概率为 $(1/9)(6/7)(13/15)=26/315$，所以 $m+n=341$。"
+      ]
+    }]
+  },
+  "aime-2015i-q6": {
+    "summary": "On one circle, $A,B,C,D,E$ occur in this order at equal arc intervals along a minor arc. On a second circle centered at $C$, the points $E,F,G,H,I,A$ occur in this order at equal arc intervals along a minor arc. Given $\\angle ABD-\\angle AHG=12^\\circ$, find $\\angle BAG$. This incidence and equal-arc description is equivalent to the original diagram.",
+    "summaryZh": "在第一个圆上，点 $A,B,C,D,E$ 沿一段小弧依次等距；在以 $C$ 为圆心的第二个圆上，点 $E,F,G,H,I,A$ 沿一段小弧依次等距。已知 $\\angle ABD-\\angle AHG=12^\\circ$，求 $\\angle BAG$。上述点序与等弧关系是原图的完整等价描述。",
+    "answer": "058",
+    "answerZh": "058",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/6",
+    "methods": [{
+      "title": "Express both circles through one central angle",
+      "titleZh": "用同一个圆心角表示两圆",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Inscribed angles","zh":"圆周角"},{"en":"Arc measures","zh":"弧度数"}],
+      "steps": [
+        "Let each equal central angle of the second circle be $\\alpha$. Then $\\angle ACE=5\\alpha$.",
+        "Because $C$ lies on the first circle, the first-circle arc $AE$ not containing $C$ is $10\\alpha$. Hence each of arcs $AB,BC,CD,DE$ is $90^\\circ-5\\alpha/2$.",
+        "The intercepted arcs give $\\angle ABD=45^\\circ+15\\alpha/4$ and $\\angle AHG=180^\\circ-3\\alpha/2$. Their difference is $12^\\circ$, so $21\\alpha/4-135^\\circ=12^\\circ$ and $\\alpha=28^\\circ$.",
+        "Now arc $BCDE$ gives $\\angle BAE=30^\\circ$, while arc $EFG$ on the second circle gives $\\angle EAG=28^\\circ$. Therefore $\\angle BAG=58^\\circ$, recorded as $058$."
+      ],
+      "stepsZh": [
+        "令第二个圆上的每个相等圆心角为 $\\alpha$，则 $\\angle ACE=5\\alpha$。",
+        "由于 $C$ 在第一个圆上，第一个圆中不含 $C$ 的弧 $AE$ 为 $10\\alpha$，故弧 $AB,BC,CD,DE$ 各为 $90^\\circ-5\\alpha/2$。",
+        "由所对弧得 $\\angle ABD=45^\\circ+15\\alpha/4$，$\\angle AHG=180^\\circ-3\\alpha/2$。两角之差为 $12^\\circ$，故 $21\\alpha/4-135^\\circ=12^\\circ$，从而 $\\alpha=28^\\circ$。",
+        "弧 $BCDE$ 给出 $\\angle BAE=30^\\circ$；第二个圆的弧 $EFG$ 给出 $\\angle EAG=28^\\circ$。所以 $\\angle BAG=58^\\circ$，记作 $058$。"
+      ]
+    }]
+  },
+  "aime-2015i-q7": {
+    "summary": "In square $ABCD$, $E$ is the midpoint of $AD$. Points $F,G$ lie on $CE$, and $H,J$ lie on $AB,BC$, so that $FGHJ$ is a square. Points $K,L$ lie on $GH$, and $M,N$ lie on $AD,AB$, so that $KLMN$ is a square. If the area of $KLMN$ is $99$, find the area of $FGHJ$. These incidences completely specify the original diagram.",
+    "summaryZh": "在正方形 $ABCD$ 中，$E$ 为 $AD$ 中点。点 $F,G$ 在 $CE$ 上，$H,J$ 分别在 $AB,BC$ 上，使 $FGHJ$ 为正方形。点 $K,L$ 在 $GH$ 上，$M,N$ 分别在 $AD,AB$ 上，使 $KLMN$ 为正方形。若 $KLMN$ 面积为 $99$，求 $FGHJ$ 的面积。上述共线与包含关系完整刻画原图。",
+    "answer": "539",
+    "answerZh": "539",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/7",
+    "methods": [{
+      "title": "Compare two repeated similar constructions",
+      "titleZh": "比较两次重复的相似构造",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Similarity","zh":"相似三角形"},{"en":"Area ratio","zh":"面积比"}],
+      "steps": [
+        "Let $AE=s$, so the large square has side $2s$. All right triangles cut off by the two tilted squares are similar to a right triangle with legs in ratio $1:2$.",
+        "If $x$ is the side of $FGHJ$, then along $BC$, $2s=x/\\sqrt5+x\\sqrt5/2=7x/(2\\sqrt5)$.",
+        "The first construction leaves $AH=2s-2x/\\sqrt5=6s/7$. If $y$ is the side of $KLMN$, the identical decomposition gives $6s/7=7y/(2\\sqrt5)$.",
+        "Dividing the two relations yields $x/y=7/3$. Thus the area ratio is $49/9$, and the required area is $99\\cdot49/9=539$."
+      ],
+      "stepsZh": [
+        "令 $AE=s$，则大正方形边长为 $2s$。两个倾斜正方形截出的直角三角形都相似，直角边之比为 $1:2$。",
+        "设 $FGHJ$ 边长为 $x$。沿 $BC$ 分解可得 $2s=x/\\sqrt5+x\\sqrt5/2=7x/(2\\sqrt5)$。",
+        "第一次构造后 $AH=2s-2x/\\sqrt5=6s/7$。若 $KLMN$ 边长为 $y$，相同的分解给出 $6s/7=7y/(2\\sqrt5)$。",
+        "两式相除得 $x/y=7/3$，故面积比为 $49/9$，所求面积为 $99\\cdot49/9=539$。"
+      ]
+    }]
+  },
+  "aime-2015i-q8": {
+    "summary": "For a positive integer $n$, let $s(n)$ be its digit sum. Find the least positive integer $n$ such that $s(n)=s(n+864)=20$.",
+    "summaryZh": "对正整数 $n$，令 $s(n)$ 表示其各位数字之和。求满足 $s(n)=s(n+864)=20$ 的最小正整数 $n$。",
+    "answer": "695",
+    "answerZh": "695",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/8",
+    "methods": [{
+      "title": "Count carries and minimize digits",
+      "titleZh": "计算进位并逐位最小化",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Digit sums","zh":"数字和"},{"en":"Carries","zh":"进位"}],
+      "steps": [
+        "Each carry lowers the digit sum of an addition by $9$. Since $s(864)=18$, the equality $20=20+18-9c$ forces exactly $c=2$ carries.",
+        "A number with digit sum $20$ cannot have fewer than three digits. For a three-digit candidate $n=100t+10u+v$, the hundreds place always carries because $t\\ge2$.",
+        "Exactly one of the other two places must carry. If units carry but tens do not, $u\\le2$, forcing $t\\ge9$ and giving no candidate below $900$. If tens carry but units do not, $v\\le5$; minimizing lexicographically gives $(t,u,v)=(6,9,5)$.",
+        "$n=695$ works because $695+864=1559$ and both digit sums are $20$. Therefore the least value is $695$."
+      ],
+      "stepsZh": [
+        "加法中的每次进位会使数字和减少 $9$。因 $s(864)=18$，等式 $20=20+18-9c$ 强制进位次数 $c=2$。",
+        "数字和为 $20$ 的正整数至少有三位。设三位候选数 $n=100t+10u+v$；因 $t\\ge2$，百位相加时一定进位。",
+        "个位与十位中恰有一处进位。若个位进位而十位不进位，则 $u\\le2$，进而 $t\\ge9$，候选数不小于 $900$。若十位进位而个位不进位，则 $v\\le5$；按数值依次最小化得到 $(t,u,v)=(6,9,5)$。",
+        "$695+864=1559$，两者数字和均为 $20$，故最小值为 $695$。"
+      ]
+    }]
+  },
+  "aime-2015i-q9": {
+    "summary": "For each ordered triple $(a_1,a_2,a_3)$ with $1\\le a_i\\le10$, define $a_n=a_{n-1}|a_{n-2}-a_{n-3}|$ for $n\\ge4$. How many of the $1000$ resulting sequences contain a zero term?",
+    "summaryZh": "对每个满足 $1\\le a_i\\le10$ 的有序三元组 $(a_1,a_2,a_3)$，递推定义 $a_n=a_{n-1}|a_{n-2}-a_{n-3}|$（$n\\ge4$）。在所得 $1000$ 个数列中，有多少个会出现零项？",
+    "answer": "494",
+    "answerZh": "494",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/9",
+    "methods": [{
+      "title": "Classify the small consecutive differences",
+      "titleZh": "按相邻小差值分类",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Recursion","zh":"递推"},{"en":"Inclusion-exclusion","zh":"容斥"}],
+      "steps": [
+        "If two consecutive terms are equal, a zero appears two steps later. If their difference is $1$, equality appears two steps later and then a zero. Thus triples with $a_1=a_2$, $a_2=a_3$, $|a_1-a_2|=1$, or $|a_2-a_3|=1$ all work.",
+        "The four types have raw total $100+100+2\\cdot90+2\\cdot90=560$. Correcting overlaps subtracts $10$ triples $(j,j,j)$, $54$ triples from six adjacent-overlap families, and $16$ monotone triples $(j,j\\pm1,j\\pm2)$, leaving $480$.",
+        "Also $(j,j\\pm2,1)$ produces $a_4=2$, then a consecutive difference $1$. Of the $16$ such triples, $2$ were already counted, so these add $14$.",
+        "No other triple works: when both initial consecutive differences are at least $2$ and $a_3\\ge2$, subsequent terms and differences remain at least $2$ and grow; the remaining $a_3=1$ cases with difference at least $3$ enter the same regime. The total is $480+14=494$."
+      ],
+      "stepsZh": [
+        "若相邻两项相等，则再过两步出现零；若相邻两项之差为 $1$，则两步后出现相等项，继而出现零。因此满足 $a_1=a_2$、$a_2=a_3$、$|a_1-a_2|=1$ 或 $|a_2-a_3|=1$ 的三元组均符合。",
+        "四类的原始总数为 $100+100+2\\cdot90+2\\cdot90=560$。修正重叠时，减去 $10$ 个 $(j,j,j)$、六类相邻重叠共 $54$ 个，以及 $16$ 个单调三元组 $(j,j\\pm1,j\\pm2)$，得 $480$。",
+        "此外，$(j,j\\pm2,1)$ 会产生 $a_4=2$，随后出现相邻差 $1$。这 $16$ 个中有 $2$ 个已计入，故新增 $14$ 个。",
+        "其余情形不会出现零：若两个初始相邻差都至少为 $2$ 且 $a_3\\ge2$，之后的项和相邻差始终至少为 $2$ 并持续增长；剩余 $a_3=1$ 且差至少为 $3$ 的情形也会进入同一增长状态。总数为 $480+14=494$。"
+      ]
+    }]
+  },
+  "aime-2015i-q10": {
+    "summary": "A cubic polynomial $f$ with real coefficients satisfies $|f(1)|=|f(2)|=|f(3)|=|f(5)|=|f(6)|=|f(7)|=12$. Find $|f(0)|$.",
+    "summaryZh": "实系数三次多项式 $f$ 满足 $|f(1)|=|f(2)|=|f(3)|=|f(5)|=|f(6)|=|f(7)|=12$。求 $|f(0)|$。",
+    "answer": "072",
+    "answerZh": "072",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/10",
+    "methods": [{
+      "title": "Partition the six roots by sign",
+      "titleZh": "按函数值符号划分六个根",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Polynomials","zh":"多项式"},{"en":"Vieta's formulas","zh":"韦达定理"}],
+      "steps": [
+        "Each of $f(x)-12$ and $f(x)+12$ is cubic, so each has three of the six listed integers as roots.",
+        "The two cubics differ only by $24$; therefore their $x^2$ and $x$ coefficients agree. Their root triples must have equal sums and equal pairwise-product sums.",
+        "The only suitable partition is $\\{2,3,7\\}$ and $\\{1,5,6\\}$: both sums are $12$ and both pairwise-product sums are $41$.",
+        "After possibly replacing $f$ by $-f$, write $f(x)=c(x-2)(x-3)(x-7)+12=c(x-1)(x-5)(x-6)-12$. At $x=0$, $-42c+12=-30c-12$, hence $c=2$ and $f(0)=-72$. Thus $|f(0)|=72$, recorded as $072$."
+      ],
+      "stepsZh": [
+        "$f(x)-12$ 与 $f(x)+12$ 都是三次多项式，所以给出的六个整数各有三个分别成为它们的根。",
+        "两多项式仅相差常数 $24$，故 $x^2$ 与 $x$ 的系数相同；两组根的和及两两乘积之和都必须相等。",
+        "唯一符合的划分是 $\\{2,3,7\\}$ 与 $\\{1,5,6\\}$：两组根的和均为 $12$，两两乘积和均为 $41$。",
+        "必要时把 $f$ 换成 $-f$，可写成 $f(x)=c(x-2)(x-3)(x-7)+12=c(x-1)(x-5)(x-6)-12$。令 $x=0$，得 $-42c+12=-30c-12$，故 $c=2$，$f(0)=-72$。所以答案为 $072$。"
+      ]
+    }]
+  },
+  "aime-2015i-q11": {
+    "summary": "Triangle $ABC$ has positive integer side lengths and $AB=AC$. Its incenter is $I$, and $BI=8$. Find the least possible perimeter of $ABC$.",
+    "summaryZh": "三角形 $ABC$ 的三边均为正整数，且 $AB=AC$。其内心为 $I$，已知 $BI=8$。求三角形 $ABC$ 的最小可能周长。",
+    "answer": "108",
+    "answerZh": "108",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/11",
+    "methods": [{
+      "title": "Use the half-angle in the symmetry section",
+      "titleZh": "在对称截面中使用半角关系",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Incenter","zh":"内心"},{"en":"Double-angle identity","zh":"倍角公式"},{"en":"Divisibility","zh":"整除"}],
+      "steps": [
+        "Let $M$ be the midpoint of $BC$. By symmetry $A,I,M$ are collinear and $AM\\perp BC$. Put $a=AB=AC$ and $b=BM$.",
+        "The right triangles give $\\cos\\angle ABM=b/a$ and $\\cos\\angle IBM=b/8$. Since $BI$ bisects $\\angle ABM$, the double-angle identity yields $b/a=2(b/8)^2-1$.",
+        "Thus $a=32b/(b^2-32)$. Writing $c=BC=2b$ gives $a=64c/(c^2-128)$.",
+        "We need $c^2>128$ and $b<8$, so the integer $c$ is one of $12,13,14,15$. Only $c=12$ makes $a$ an integer, giving $a=48$. The minimum—and indeed only feasible case in this range—has perimeter $48+48+12=108$."
+      ],
+      "stepsZh": [
+        "令 $M$ 为 $BC$ 中点。由对称性，$A,I,M$ 共线且 $AM\\perp BC$。记 $a=AB=AC$，$b=BM$。",
+        "两个直角三角形给出 $\\cos\\angle ABM=b/a$ 与 $\\cos\\angle IBM=b/8$。因 $BI$ 平分 $\\angle ABM$，倍角公式给出 $b/a=2(b/8)^2-1$。",
+        "所以 $a=32b/(b^2-32)$。令 $c=BC=2b$，则 $a=64c/(c^2-128)$。",
+        "必须有 $c^2>128$ 且 $b<8$，故整数 $c$ 只能是 $12,13,14,15$。逐一检验，只有 $c=12$ 使 $a$ 为整数，此时 $a=48$。最小周长为 $48+48+12=108$。"
+      ]
+    }]
+  },
+  "aime-2015i-q12": {
+    "summary": "For every $1000$-element subset of $\\{1,2,\\ldots,2015\\}$, take its least element. If the arithmetic mean of all these least elements is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "对 $\\{1,2,\\ldots,2015\\}$ 的每个 $1000$ 元子集，取其最小元素。若所有这些最小元素的算术平均数为最简分数 $p/q$，求 $p+q$。",
+    "answer": "431",
+    "answerZh": "431",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/12",
+    "methods": [{
+      "title": "Double-count by the second-smallest element",
+      "titleZh": "按次小元素双计数",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Combinations","zh":"组合计数"},{"en":"Double counting","zh":"双计数"}],
+      "steps": [
+        "A $1000$-subset has least element $j$ in exactly $\\binom{2015-j}{999}$ ways, so the mean is $\\sum_j j\\binom{2015-j}{999}/\\binom{2015}{1000}$.",
+        "Interpret the numerator using $1001$-subsets of $\\{0,1,\\ldots,2015\\}$. If the second-smallest element is $j$, there are $j$ choices for the smallest element and $\\binom{2015-j}{999}$ choices for the remaining larger elements.",
+        "Therefore $\\sum_j j\\binom{2015-j}{999}=\\binom{2016}{1001}$.",
+        "The mean is $\\binom{2016}{1001}/\\binom{2015}{1000}=2016/1001=288/143$. Thus $p+q=431$."
+      ],
+      "stepsZh": [
+        "最小元素为 $j$ 的 $1000$ 元子集恰有 $\\binom{2015-j}{999}$ 个，故平均数为 $\\sum_j j\\binom{2015-j}{999}/\\binom{2015}{1000}$。",
+        "用 $\\{0,1,\\ldots,2015\\}$ 的 $1001$ 元子集解释分子。若其次小元素为 $j$，最小元素有 $j$ 种选法，其余较大元素有 $\\binom{2015-j}{999}$ 种选法。",
+        "因此 $\\sum_j j\\binom{2015-j}{999}=\\binom{2016}{1001}$。",
+        "平均数为 $\\binom{2016}{1001}/\\binom{2015}{1000}=2016/1001=288/143$，所以 $p+q=431$。"
+      ]
+    }]
+  },
+  "aime-2015i-q13": {
+    "summary": "Angles are measured in degrees. If $\\prod_{k=1}^{45}\\csc^2(2k-1)^\\circ=m^n$ for integers $m,n>1$, find $m+n$.",
+    "summaryZh": "角度均以度为单位。若 $\\prod_{k=1}^{45}\\csc^2(2k-1)^\\circ=m^n$，其中整数 $m,n>1$，求 $m+n$。",
+    "answer": "091",
+    "answerZh": "091",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/13",
+    "methods": [{
+      "title": "Separate odd and even sine products",
+      "titleZh": "分离奇数角与偶数角正弦乘积",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Trigonometric products","zh":"三角函数乘积"},{"en":"Double-angle identity","zh":"倍角公式"}],
+      "steps": [
+        "Let $P=\\sin1^\\circ\\sin3^\\circ\\cdots\\sin89^\\circ$ and $Q=\\sin2^\\circ\\sin4^\\circ\\cdots\\sin88^\\circ$. The desired product is $1/P^2$.",
+        "Pairing $\\sin k^\\circ$ with $\\sin(90-k)^\\circ=\\cos k^\\circ$ gives $P^2Q^2=\\prod_{k=1}^{89}\\sin k^\\circ\\cos k^\\circ$.",
+        "Multiply by $2^{89}$ and use $2\\sin k^\\circ\\cos k^\\circ=\\sin2k^\\circ$. Reflection about $90^\\circ$ turns the resulting product into $Q^2$, so $2^{89}P^2Q^2=Q^2$ and $P^2=2^{-89}$.",
+        "Thus the required product is $2^{89}$. Since $89$ is prime, $m=2,n=89$, and $m+n=91$, recorded as $091$."
+      ],
+      "stepsZh": [
+        "令 $P=\\sin1^\\circ\\sin3^\\circ\\cdots\\sin89^\\circ$，$Q=\\sin2^\\circ\\sin4^\\circ\\cdots\\sin88^\\circ$。所求乘积为 $1/P^2$。",
+        "把 $\\sin k^\\circ$ 与 $\\sin(90-k)^\\circ=\\cos k^\\circ$ 配对，得到 $P^2Q^2=\\prod_{k=1}^{89}\\sin k^\\circ\\cos k^\\circ$。",
+        "两边乘 $2^{89}$，并用 $2\\sin k^\\circ\\cos k^\\circ=\\sin2k^\\circ$。关于 $90^\\circ$ 对称后，右边乘积恰为 $Q^2$，故 $2^{89}P^2Q^2=Q^2$，即 $P^2=2^{-89}$。",
+        "因此所求乘积为 $2^{89}$。因 $89$ 为素数，$m=2,n=89$，所以 $m+n=91$，记作 $091$。"
+      ]
+    }]
+  },
+  "aime-2015i-q14": {
+    "summary": "For an integer $n\\ge2$, let $A(n)$ be the area of the region $1\\le x<n$ and $0\\le y\\le x\\lfloor\\sqrt{x}\\rfloor$. How many integers $n$ with $2\\le n\\le1000$ make $A(n)$ an integer?",
+    "summaryZh": "对整数 $n\\ge2$，令 $A(n)$ 为区域 $1\\le x<n$、$0\\le y\\le x\\lfloor\\sqrt{x}\\rfloor$ 的面积。求 $2\\le n\\le1000$ 中使 $A(n)$ 为整数的整数 $n$ 的个数。",
+    "answer": "483",
+    "answerZh": "483",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/14",
+    "methods": [{
+      "title": "Track parity by square-root blocks",
+      "titleZh": "按平方根分块追踪奇偶性",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Floor function","zh":"取整函数"},{"en":"Parity","zh":"奇偶性"},{"en":"Block counting","zh":"分块计数"}],
+      "steps": [
+        "On $m\\le x<m+1$, put $k=\\lfloor\\sqrt m\\rfloor$. The added trapezoid has area $A(m+1)-A(m)=k(2m+1)/2$, an integer if $k$ is even and a half-integer if $k$ is odd.",
+        "Hence integrality stays unchanged through an even-$k$ step and flips through an odd-$k$ step. In the block $k^2<n\\le(k+1)^2$, the status of $A(k^2)$ is integral for $k\\equiv0,1\\pmod4$ and nonintegral for $k\\equiv2,3\\pmod4$.",
+        "For $k=4j-3,4j-2,4j-1,4j$, the block contributes respectively $4j-3,0,4j,8j+1$ integral values. For $j=1,\\ldots,7$ this totals $\\sum(16j-2)=434$, covering through $n=29^2$.",
+        "The $k=29$ block contributes $29$, the $k=30$ block contributes $0$, and $962\\le n\\le1000$ in the $k=31$ block contributes $20$. Total: $434+29+20=483$."
+      ],
+      "stepsZh": [
+        "在区间 $m\\le x<m+1$ 上令 $k=\\lfloor\\sqrt m\\rfloor$。新增梯形面积为 $A(m+1)-A(m)=k(2m+1)/2$；$k$ 为偶数时它是整数，$k$ 为奇数时是半整数。",
+        "因此，经过偶数 $k$ 的一步时整数性不变，经过奇数 $k$ 的一步时整数性翻转。在分块 $k^2<n\\le(k+1)^2$ 中，$A(k^2)$ 在 $k\\equiv0,1\\pmod4$ 时为整数，在 $k\\equiv2,3\\pmod4$ 时非整数。",
+        "当 $k=4j-3,4j-2,4j-1,4j$ 时，各分块的整数值个数依次为 $4j-3,0,4j,8j+1$。取 $j=1,\\ldots,7$，覆盖至 $n=29^2$，合计 $\\sum(16j-2)=434$。",
+        "$k=29$ 的分块贡献 $29$ 个，$k=30$ 贡献 $0$ 个，$k=31$ 中 $962\\le n\\le1000$ 贡献 $20$ 个。总数为 $434+29+20=483$。"
+      ]
+    }]
+  },
+  "aime-2015i-q15": {
+    "summary": "A right circular cylinder has radius $6$ and height $8$. Points $A,B$ lie on the rim of one circular face and subtend a $120^\\circ$ minor arc. A plane through $A,B$ and the center of the cylinder cuts the cylinder in half. If the area of either new planar face is $a\\pi+b\\sqrt c$, where $c$ is squarefree, find $a+b+c$.",
+    "summaryZh": "一个直圆柱的半径为 $6$、高为 $8$。点 $A,B$ 位于同一圆形底面的边缘，所对小弧为 $120^\\circ$。过 $A,B$ 与圆柱中心的平面将圆柱切成两半。若任一新平面的面积为 $a\\pi+b\\sqrt c$，其中 $c$ 无平方因子，求 $a+b+c$。",
+    "answer": "053",
+    "answerZh": "053",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2015I/problem/15",
+    "methods": [{
+      "title": "Project the oblique section onto the base",
+      "titleZh": "把斜截面投影到底面",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Orthogonal projection","zh":"正投影"},{"en":"Circular segments","zh":"圆弓形"},{"en":"Solid geometry","zh":"立体几何"}],
+      "steps": [
+        "Project the cut face vertically onto the base. The image is the disk minus two congruent $120^\\circ$ circular segments.",
+        "Each segment has area $(120/360)\\pi\\cdot6^2-\\tfrac12\\cdot6^2\\sin120^\\circ=12\\pi-9\\sqrt3$. Thus the projected area is $36\\pi-2(12\\pi-9\\sqrt3)=12\\pi+18\\sqrt3$.",
+        "Let $M$ be the midpoint of chord $AB$, $O'$ the base center, and $O$ the cylinder center. Then $O'M=6\\cos60^\\circ=3$ and $OO'=4$, so $OM=5$. If $\\theta$ is the tilt angle, $\\cos\\theta=O'M/OM=3/5$.",
+        "The actual area is the projected area divided by $\\cos\\theta$: $(5/3)(12\\pi+18\\sqrt3)=20\\pi+30\\sqrt3$. Hence $a+b+c=20+30+3=53$, recorded as $053$."
+      ],
+      "stepsZh": [
+        "把截面竖直投影到含 $A,B$ 的底面。投影区域等于圆盘减去两个全等的 $120^\\circ$ 圆弓形。",
+        "每个圆弓形面积为 $(120/360)\\pi\\cdot6^2-\\tfrac12\\cdot6^2\\sin120^\\circ=12\\pi-9\\sqrt3$，故投影面积为 $36\\pi-2(12\\pi-9\\sqrt3)=12\\pi+18\\sqrt3$。",
+        "令 $M$ 为弦 $AB$ 中点，$O'$ 为底面圆心，$O$ 为圆柱中心。则 $O'M=6\\cos60^\\circ=3$，$OO'=4$，所以 $OM=5$。若截面倾角为 $\\theta$，则 $\\cos\\theta=O'M/OM=3/5$。",
+        "真实面积为投影面积除以 $\\cos\\theta$：$(5/3)(12\\pi+18\\sqrt3)=20\\pi+30\\sqrt3$。所以 $a+b+c=20+30+3=53$，记作 $053$。"
+      ]
+    }]
+  }
+}
