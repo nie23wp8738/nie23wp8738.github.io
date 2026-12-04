@@ -1,0 +1,160 @@
+{
+  "imo-1991-q1": {
+    "summary": "In triangle $ABC$, let $I$ be the incentre. The internal angle bisectors of $A,B,C$ meet the opposite sides at $A',B',C'$, respectively. Prove that $$\\frac14<\\frac{AI\\cdot BI\\cdot CI}{AA'\\cdot BB'\\cdot CC'}\\le\\frac8{27}.$$",
+    "summaryZh": "在三角形 $ABC$ 中，设 $I$ 为内心。$A,B,C$ 的内角平分线分别交对边于 $A',B',C'$。证明 $$\\frac14<\\frac{AI\\cdot BI\\cdot CI}{AA'\\cdot BB'\\cdot CC'}\\le\\frac8{27}$$。",
+    "answer": "The double inequality holds; equality on the right occurs exactly for an equilateral triangle.",
+    "answerZh": "该双边不等式成立；右端等号当且仅当三角形为正三角形时成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1991/1991_eng.pdf#page=1",
+    "methods": [{
+      "title": "Express the three ratios and apply AM-GM",
+      "titleZh": "表示三个线段比并使用均值不等式",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Angle-bisector theorem","zh":"角平分线定理"},{"en":"AM-GM inequality","zh":"均值不等式"},{"en":"Semiperimeter substitution","zh":"半周长代换"}],
+      "steps": [
+        "Write $a=BC,b=CA,c=AB$ and $s=(a+b+c)/2$. The angle-bisector theorem gives $BA'=ac/(b+c)$. In triangle $ABA'$, the line $BI$ also bisects $\\angle ABA'$, so $$\\frac{AI}{IA'}=\\frac{AB}{BA'}=\\frac{b+c}{a},\\qquad \\frac{AI}{AA'}=\\frac{b+c}{2s}.$$",
+        "Cyclically, $$R:=\\frac{AI\\cdot BI\\cdot CI}{AA'\\cdot BB'\\cdot CC'}=\\frac{(b+c)(c+a)(a+b)}{8s^3}.$$ The three factors in the numerator have sum $4s$, so AM-GM gives $$R\\le\\frac{(4s/3)^3}{8s^3}=\\frac8{27}.$$ Equality requires $a=b=c$.",
+        "For the strict lower bound put $x=s-a,y=s-b,z=s-c$. The strict triangle inequalities give $x,y,z>0$ and $x+y+z=s$, while $b+c=s+x$, $c+a=s+y$, and $a+b=s+z$.",
+        "Expanding now yields $$R=\\frac{(s+x)(s+y)(s+z)}{8s^3}=\\frac14+\\frac{xy+yz+zx}{8s^2}+\\frac{xyz}{8s^3}>\\frac14.$$ This proves both bounds and the stated equality case."
+      ],
+      "stepsZh": [
+        "记 $a=BC,b=CA,c=AB$，并令 $s=(a+b+c)/2$。由角平分线定理，$BA'=ac/(b+c)$。在三角形 $ABA'$ 中，$BI$ 也平分 $\\angle ABA'$，所以 $$\\frac{AI}{IA'}=\\frac{AB}{BA'}=\\frac{b+c}{a},\\qquad \\frac{AI}{AA'}=\\frac{b+c}{2s}$$。",
+        "循环可得 $$R:=\\frac{AI\\cdot BI\\cdot CI}{AA'\\cdot BB'\\cdot CC'}=\\frac{(b+c)(c+a)(a+b)}{8s^3}.$$ 分子三个因子的和为 $4s$，由均值不等式，$$R\\le\\frac{(4s/3)^3}{8s^3}=\\frac8{27}.$$ 等号要求 $a=b=c$。",
+        "为证明严格下界，令 $x=s-a,y=s-b,z=s-c$。严格三角不等式给出 $x,y,z>0$ 且 $x+y+z=s$；同时 $b+c=s+x$、$c+a=s+y$、$a+b=s+z$。",
+        "展开即得 $$R=\\frac{(s+x)(s+y)(s+z)}{8s^3}=\\frac14+\\frac{xy+yz+zx}{8s^2}+\\frac{xyz}{8s^3}>\\frac14.$$ 由此证明了两端不等式及等号情形。"
+      ]
+    }]
+  },
+  "imo-1991-q2": {
+    "summary": "Let $n>6$, and let $a_1<a_2<\\cdots<a_k$ be all positive integers less than $n$ and relatively prime to $n$. If these numbers form an arithmetic progression with positive common difference, prove that $n$ is either prime or a power of $2$.",
+    "summaryZh": "设 $n>6$，并将所有小于 $n$ 且与 $n$ 互素的正整数依次记为 $a_1<a_2<\\cdots<a_k$。若这些数构成公差为正的等差数列，证明 $n$ 或为素数，或为 $2$ 的幂。",
+    "answer": "$n$ must be a prime or a power of $2$.",
+    "answerZh": "$n$ 必为素数或 $2$ 的幂。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1991/1991_eng.pdf#page=1",
+    "methods": [{
+      "title": "Force the common difference to be 1 or 2",
+      "titleZh": "迫使公差只能为 1 或 2",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Reduced residue systems","zh":"简化剩余系"},{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Prime divisors","zh":"素因子"}],
+      "steps": [
+        "Let $d$ be the common difference. Since $1$ and $n-1$ are in the list, every difference of two listed terms is divisible by $d$.",
+        "If $n$ is odd, both $1$ and $2$ are relatively prime to $n$, so $d\\mid1$ and $d=1$. Then every integer from $1$ to $n-1$ is relatively prime to $n$, which is possible only when $n$ is prime.",
+        "Now let $n=2m$. All listed numbers are odd, so $d$ is even. If $m$ is even, then $m-1$ and $m+1$ are both coprime to $2m$ and differ by $2$. If $m$ is odd, then $m\\ge5$, and the positive odd numbers $m-4,m-2$ are coprime to $2m$ because their gcds reduce to divisors of $8$ and $4$; they again differ by $2$.",
+        "Thus in either even case $d\\mid2$. Since $d$ is positive and even, $d=2$, so every odd integer below $n$ must be relatively prime to $n$.",
+        "If an odd prime $p$ divided $n$, then $1<p<n$ and $p$ would be one of those odd listed integers, contradicting $\\gcd(p,n)=p$. Therefore $2$ is the only prime divisor of $n$, and $n$ is a power of $2$."
+      ],
+      "stepsZh": [
+        "设等差数列的公差为 $d$。由于 $1$ 与 $n-1$ 都在数列中，任意两个数列项之差都被 $d$ 整除。",
+        "若 $n$ 为奇数，则 $1,2$ 都与 $n$ 互素，故 $d\\mid1$，即 $d=1$。于是 $1$ 到 $n-1$ 的每个整数都与 $n$ 互素，这只可能发生在 $n$ 为素数时。",
+        "现设 $n=2m$。数列中的数全部为奇数，故 $d$ 为偶数。若 $m$ 为偶数，则 $m-1,m+1$ 均与 $2m$ 互素且相差 $2$。若 $m$ 为奇数，则由 $n>6$ 得 $m\\ge5$；正奇数 $m-4,m-2$ 与 $2m$ 的最大公因数分别归结为 $8$ 与 $4$ 的因子，故都互素于 $2m$，并且仍相差 $2$。",
+        "所以在两种偶数情形中均有 $d\\mid2$。由于 $d$ 为正偶数，只能有 $d=2$；于是所有小于 $n$ 的奇数都必须与 $n$ 互素。",
+        "若某个奇素数 $p$ 整除 $n$，则 $1<p<n$，按上一步 $p$ 应与 $n$ 互素，但实际上 $\\gcd(p,n)=p$，矛盾。因此 $n$ 的唯一素因子是 $2$，所以 $n$ 为 $2$ 的幂。"
+      ]
+    }]
+  },
+  "imo-1991-q3": {
+    "summary": "Let $S=\\{1,2,\\ldots,280\\}$. Find the least integer $n$ such that every $n$-element subset of $S$ contains five numbers that are pairwise relatively prime.",
+    "summaryZh": "设 $S=\\{1,2,\\ldots,280\\}$。求最小整数 $n$，使 $S$ 的任意 $n$ 元子集都含有五个两两互素的数。",
+    "answer": "$\\boxed{217}$.",
+    "answerZh": "$\\boxed{217}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1991/1991_eng.pdf#page=1",
+    "methods": [{
+      "title": "Match the extremal set with six coprime blocks",
+      "titleZh": "用六个互素块匹配极值集合",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Extremal set theory","zh":"极值集合论"},{"en":"Inclusion-exclusion","zh":"容斥原理"},{"en":"Pairwise coprimality","zh":"两两互素"}],
+      "steps": [
+        "Let $F$ be the integers in $S$ divisible by at least one of $2,3,5,7$. Inclusion-exclusion gives $$|F|=(140+93+56+40)-(46+28+20+18+13+8)+(9+6+4+2)-1=216.$$ Among any five members of $F$, two share one of these four prime divisors. Thus $F$ contains no five pairwise coprime numbers, proving $n\\ge217$.",
+        "The composite integers in $S\\setminus F$ have all prime factors at least $11$. Since $11^3>280$ and $17^2>280$, they are exactly $$11^2,11\\cdot13,11\\cdot17,11\\cdot19,11\\cdot23,13^2,13\\cdot17,13\\cdot19.$$ The remaining members of $S\\setminus F$ are $1$ and all primes from $11$ to $280$.",
+        "Form six pairwise disjoint sets. Let $G_1$ contain $2,3,5,7$, together with $1$ and all primes from $11$ to $280$. For the other rows use $$\\begin{aligned}G_2&:\\ 2^2,3^2,5^2,7^2;\\ 11^2,13^2,\\\\G_3&:\\ 2^3,3^3,5^3,7\\cdot17;\\ 11\\cdot13,\\\\G_4&:\\ 2^4,3^4,5\\cdot23,7\\cdot29;\\ 11\\cdot17,13\\cdot19,\\\\G_5&:\\ 2^5,3^5,5\\cdot29,7\\cdot23;\\ 11\\cdot19,13\\cdot17,\\\\G_6&:\\ 2^6,3\\cdot13,5\\cdot17,7\\cdot19;\\ 11\\cdot23.\\end{aligned}$$ Semicolons only separate the four members of $F$ from the members of $S\\setminus F$. Within each $G_i$, all entries are pairwise coprime.",
+        "The union $U=G_1\\cup\\cdots\\cup G_6$ contains all of $S\\setminus F$ and exactly $24$ elements of $F$. Hence $|S\\setminus U|=216-24=192$.",
+        "If $A\\subseteq S$ contains no five pairwise coprime numbers, then $A$ contains at most four elements of each $G_i$. Therefore $$|A|\\le |S\\setminus U|+\\sum_{i=1}^6|A\\cap G_i|\\le192+6\\cdot4=216.$$ Every $217$-element subset works, and the example $F$ shows that $217$ is minimal."
+      ],
+      "stepsZh": [
+        "令 $F$ 为 $S$ 中至少被 $2,3,5,7$ 之一整除的整数集合。由容斥原理，$$|F|=(140+93+56+40)-(46+28+20+18+13+8)+(9+6+4+2)-1=216.$$ 任取 $F$ 中五个数，其中两个必共享这四个素因子之一，故不可能两两互素。因此 $n\\ge217$。",
+        "$S\\setminus F$ 中的合数，其全部素因子都至少为 $11$。因为 $11^3>280$ 且 $17^2>280$，这些合数恰为 $$11^2,11\\cdot13,11\\cdot17,11\\cdot19,11\\cdot23,13^2,13\\cdot17,13\\cdot19.$$ $S\\setminus F$ 的其余元素是 $1$ 以及 $11$ 到 $280$ 之间的全部素数。",
+        "构造六个两两不交的集合。$G_1$ 含 $2,3,5,7$，以及 $1$ 和 $11$ 到 $280$ 的全部素数。其余五行取 $$\\begin{aligned}G_2&:\\ 2^2,3^2,5^2,7^2;\\ 11^2,13^2,\\\\G_3&:\\ 2^3,3^3,5^3,7\\cdot17;\\ 11\\cdot13,\\\\G_4&:\\ 2^4,3^4,5\\cdot23,7\\cdot29;\\ 11\\cdot17,13\\cdot19,\\\\G_5&:\\ 2^5,3^5,5\\cdot29,7\\cdot23;\\ 11\\cdot19,13\\cdot17,\\\\G_6&:\\ 2^6,3\\cdot13,5\\cdot17,7\\cdot19;\\ 11\\cdot23.\\end{aligned}$$ 分号仅用于分开每行中属于 $F$ 的四个数与属于 $S\\setminus F$ 的数。每个 $G_i$ 内部的元素都两两互素。",
+        "并集 $U=G_1\\cup\\cdots\\cup G_6$ 覆盖 $S\\setminus F$ 的全部元素，同时恰含 $F$ 的 $24$ 个元素。因此 $|S\\setminus U|=216-24=192$。",
+        "若 $A\\subseteq S$ 不含五个两两互素的数，则每个 $G_i$ 中至多有四个元素属于 $A$。所以 $$|A|\\le |S\\setminus U|+\\sum_{i=1}^6|A\\cap G_i|\\le192+6\\cdot4=216.$$ 因此每个 $217$ 元子集均满足要求，而集合 $F$ 说明 $217$ 确为最小值。"
+      ]
+    }]
+  },
+  "imo-1991-q4": {
+    "summary": "A graph consists of vertices and edges joining certain pairs of distinct vertices, with at most one edge per pair; it is connected if every two vertices can be joined by an edge-path. Let $G$ be a connected graph with $k$ edges. Prove that its edges can be labeled $1,2,\\ldots,k$ so that, at every vertex incident with at least two edges, the gcd of all incident edge labels is $1$.",
+    "summaryZh": "图由顶点以及连接某些不同顶点对的边组成，每对顶点至多有一条边；若任意两顶点之间都有边路相连，则图是连通的。设连通图 $G$ 有 $k$ 条边。证明可以用 $1,2,\\ldots,k$ 标记这些边，使每个至少与两条边关联的顶点处，所有关联边标号的最大公因数均为 $1$。",
+    "answer": "Such a labeling always exists.",
+    "answerZh": "这样的标号总能构造出来。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1991/1991_eng.pdf#page=2",
+    "methods": [{
+      "title": "Label edges during a restartable walk",
+      "titleZh": "沿可重启的游走依次标边",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Graph traversal","zh":"图的遍历"},{"en":"Constructive labeling","zh":"构造性标号"},{"en":"Consecutive integers","zh":"连续整数"}],
+      "steps": [
+        "Choose a vertex $s$ incident with an edge and mark it visited. Starting at $s$, whenever the current vertex has an unlabelled incident edge, traverse any such edge, give it the next unused label $1,2,\\ldots,k$, and mark the new endpoint visited.",
+        "If the walk gets stuck while unlabelled edges remain, restart at any visited vertex having an unlabelled incident edge. Such a vertex must exist: otherwise there is no edge from the visited set to its complement, contradicting connectedness unless every vertex is already visited; but then no unlabelled edge could remain.",
+        "Thus every edge eventually receives exactly one label. Vertex $s$ is incident with the edge labeled $1$, so its incident-label gcd is $1$ whenever its degree is at least two.",
+        "Let $v\\ne s$ have degree at least two, and consider its first visit. It is reached along an edge labeled $m$. No edge incident with $v$ was previously labeled, because an endpoint of every labeled edge was already visited. Therefore at least one further incident edge is still unlabelled, and the rule immediately leaves $v$ along such an edge with label $m+1$.",
+        "Hence two incident labels at $v$ are consecutive. The gcd of all incident labels divides $\\gcd(m,m+1)=1$, so it equals $1$. This proves the construction."
+      ],
+      "stepsZh": [
+        "选一个与某条边关联的顶点 $s$，并把它标为已访问。从 $s$ 出发：每当当前顶点还有未标号的关联边，就沿任意一条这样的边前进，依次给该边标上尚未使用的 $1,2,\\ldots,k$，并把到达的端点标为已访问。",
+        "若游走无法继续但别处仍有未标号边，就从某个仍有关联未标号边的已访问顶点重新开始。这样的顶点必然存在：否则已访问集合与其补集之间没有边；由连通性，除非所有顶点均已访问，否则矛盾，而若所有顶点都已访问，则也不可能还剩未标号边。",
+        "因此每条边最终恰好得到一个标号。顶点 $s$ 与标号为 $1$ 的边关联，所以当其度数至少为二时，所有关联边标号的最大公因数为 $1$。",
+        "设 $v\\ne s$ 的度数至少为二，考察它第一次被访问的时刻。它沿标号为 $m$ 的边被到达。在此之前，$v$ 的任何关联边都没有标号，因为每条已标号边的两个端点都已经访问。因此到达时至少还有一条关联边未标号，规则会立即沿该边离开 $v$，并将其标为 $m+1$。",
+        "所以 $v$ 处至少有两条关联边的标号为连续整数。全部关联标号的最大公因数整除 $\\gcd(m,m+1)=1$，故只能等于 $1$，构造完成。"
+      ]
+    }]
+  },
+  "imo-1991-q5": {
+    "summary": "Let $ABC$ be a triangle and $P$ an interior point. Prove that at least one of $\\angle PAB,\\angle PBC,\\angle PCA$ is at most $30^\\circ$.",
+    "summaryZh": "设 $ABC$ 为三角形，$P$ 为其内部一点。证明 $\\angle PAB,\\angle PBC,\\angle PCA$ 中至少有一个不超过 $30^\\circ$。",
+    "answer": "$\\min\\{\\angle PAB,\\angle PBC,\\angle PCA\\}\\le30^\\circ$.",
+    "answerZh": "$\\min\\{\\angle PAB,\\angle PBC,\\angle PCA\\}\\le30^\\circ$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1991/1991_eng.pdf#page=2",
+    "methods": [{
+      "title": "Multiply three sine-rule identities",
+      "titleZh": "相乘三个正弦定理恒等式",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Sine rule","zh":"正弦定理"},{"en":"Trigonometric inequalities","zh":"三角不等式"},{"en":"Contradiction","zh":"反证法"}],
+      "steps": [
+        "Set $\\alpha=\\angle PAB$, $\\beta=\\angle PBC$, $\\gamma=\\angle PCA$, and $x=\\angle PAC$, $y=\\angle PBA$, $z=\\angle PCB$. These six positive angles sum to $180^\\circ$.",
+        "Applying the sine rule in triangles $APB,BPC,CPA$ and multiplying gives $$\\frac{PB}{PA}\\frac{PC}{PB}\\frac{PA}{PC}=\\frac{\\sin\\alpha}{\\sin y}\\frac{\\sin\\beta}{\\sin z}\\frac{\\sin\\gamma}{\\sin x},$$ hence $$\\sin\\alpha\\sin\\beta\\sin\\gamma=\\sin x\\sin y\\sin z.$$",
+        "Assume for contradiction that $\\alpha,\\beta,\\gamma>30^\\circ$. Their sum is below $180^\\circ$, so each is also below $120^\\circ$; consequently each sine exceeds $1/2$ and the left-hand product is greater than $1/8$.",
+        "But $x+y+z<90^\\circ$. Thus $\\cos(x+y)>\\sin z$. Using $\\sin x\\sin y=[\\cos(x-y)-\\cos(x+y)]/2$ gives $$\\sin x\\sin y\\sin z<\\frac{\\sin z}{2}(1-\\sin z)\\le\\frac18.$$",
+        "The two product estimates contradict the identity. Therefore at least one of $\\alpha,\\beta,\\gamma$ is at most $30^\\circ$."
+      ],
+      "stepsZh": [
+        "记 $\\alpha=\\angle PAB$、$\\beta=\\angle PBC$、$\\gamma=\\angle PCA$，并记 $x=\\angle PAC$、$y=\\angle PBA$、$z=\\angle PCB$。这六个正角之和为 $180^\\circ$。",
+        "分别在三角形 $APB,BPC,CPA$ 中使用正弦定理并相乘，得到 $$\\frac{PB}{PA}\\frac{PC}{PB}\\frac{PA}{PC}=\\frac{\\sin\\alpha}{\\sin y}\\frac{\\sin\\beta}{\\sin z}\\frac{\\sin\\gamma}{\\sin x},$$ 从而 $$\\sin\\alpha\\sin\\beta\\sin\\gamma=\\sin x\\sin y\\sin z$$。",
+        "反设 $\\alpha,\\beta,\\gamma$ 都大于 $30^\\circ$。它们的和小于 $180^\\circ$，所以每个角也都小于 $120^\\circ$；于是三个正弦都大于 $1/2$，左侧乘积大于 $1/8$。",
+        "另一方面，$x+y+z<90^\\circ$，故 $\\cos(x+y)>\\sin z$。利用 $\\sin x\\sin y=[\\cos(x-y)-\\cos(x+y)]/2$，可得 $$\\sin x\\sin y\\sin z<\\frac{\\sin z}{2}(1-\\sin z)\\le\\frac18$$。",
+        "这与乘积恒等式矛盾。因此 $\\alpha,\\beta,\\gamma$ 中至少有一个不超过 $30^\\circ$。"
+      ]
+    }]
+  },
+  "imo-1991-q6": {
+    "summary": "Given any real number $a>1$, construct a bounded infinite sequence $x_0,x_1,x_2,\\ldots$ such that $$|x_i-x_j|\\,|i-j|^a\\ge1$$ for every pair of distinct nonnegative integers $i,j$.",
+    "summaryZh": "给定任意实数 $a>1$，构造一个有界无穷实数列 $x_0,x_1,x_2,\\ldots$，使任意不同非负整数 $i,j$ 都满足 $$|x_i-x_j|\\,|i-j|^a\\ge1$$。",
+    "answer": "One valid construction is $x_n=4\\{n\\sqrt2\\}$, where $\\{t\\}=t-\\lfloor t\\rfloor$.",
+    "answerZh": "一个可行构造是 $x_n=4\\{n\\sqrt2\\}$，其中 $\\{t\\}=t-\\lfloor t\\rfloor$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1991/1991_eng.pdf#page=2",
+    "methods": [{
+      "title": "Use fractional parts of multiples of an irrational number",
+      "titleZh": "利用无理数倍数的小数部分",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive",
+      "topics": [{"en":"Diophantine approximation","zh":"丢番图逼近"},{"en":"Fractional parts","zh":"小数部分"},{"en":"Irrationality of square roots","zh":"平方根的无理性"}],
+      "steps": [
+        "Define $$x_n=4\\bigl(n\\sqrt2-\\lfloor n\\sqrt2\\rfloor\\bigr).$$ Since every fractional part lies in $[0,1)$, the sequence is bounded in $[0,4)$.",
+        "Take $i>j$, put $d=i-j\\ge1$, and let $m=\\lfloor i\\sqrt2\\rfloor-\\lfloor j\\sqrt2\\rfloor$. Then $$x_i-x_j=4(d\\sqrt2-m).$$ The floor bounds imply $0<d\\sqrt2+m<2d\\sqrt2+1<4d$.",
+        "The integer $2d^2-m^2$ is nonzero because $\\sqrt2$ is irrational, so its absolute value is at least $1$. Rationalizing gives $$|d\\sqrt2-m|=\\frac{|2d^2-m^2|}{d\\sqrt2+m}>\\frac1{4d}.$$",
+        "Therefore $$|x_i-x_j|\\,|i-j|^a=4|d\\sqrt2-m|d^a>d^{a-1}\\ge1,$$ since $d\\ge1$ and $a>1$. Thus the bounded sequence has the required separation."
+      ],
+      "stepsZh": [
+        "定义 $$x_n=4\\bigl(n\\sqrt2-\\lfloor n\\sqrt2\\rfloor\\bigr).$$ 因为任意小数部分都位于 $[0,1)$，所以该数列有界于 $[0,4)$。",
+        "取 $i>j$，令 $d=i-j\\ge1$，并令 $m=\\lfloor i\\sqrt2\\rfloor-\\lfloor j\\sqrt2\\rfloor$。则 $$x_i-x_j=4(d\\sqrt2-m).$$ 由取整函数的界可得 $0<d\\sqrt2+m<2d\\sqrt2+1<4d$。",
+        "由于 $\\sqrt2$ 为无理数，整数 $2d^2-m^2$ 非零，故其绝对值至少为 $1$。有理化后，$$|d\\sqrt2-m|=\\frac{|2d^2-m^2|}{d\\sqrt2+m}>\\frac1{4d}$$。",
+        "因此 $$|x_i-x_j|\\,|i-j|^a=4|d\\sqrt2-m|d^a>d^{a-1}\\ge1,$$ 其中使用了 $d\\ge1$ 与 $a>1$。所以该有界数列满足全部要求。"
+      ]
+    }]
+  }
+}
