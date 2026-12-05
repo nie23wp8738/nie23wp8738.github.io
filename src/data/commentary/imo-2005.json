@@ -1,0 +1,210 @@
+{
+  "imo-2005-q1": {
+    "summary": "Six points are chosen on the sides of an equilateral triangle $ABC$: $A_1,A_2$ on $BC$, $B_1,B_2$ on $CA$, and $C_1,C_2$ on $AB$. In this cyclic order they form a convex hexagon $A_1A_2B_1B_2C_1C_2$ whose six sides have equal length. Prove that the lines $A_1B_2$, $B_1C_2$, and $C_1A_2$ are concurrent.",
+    "summaryZh": "在等边三角形 $ABC$ 的三条边上分别取点：$A_1,A_2$ 在 $BC$ 上，$B_1,B_2$ 在 $CA$ 上，$C_1,C_2$ 在 $AB$ 上。它们按此顺序组成凸六边形 $A_1A_2B_1B_2C_1C_2$，且六条边等长。证明直线 $A_1B_2$、$B_1C_2$、$C_1A_2$ 共点。",
+    "answer": "The three lines concur at the circumcenter of the equilateral triangle $A_1B_1C_1$.",
+    "answerZh": "三条直线共点于等边三角形 $A_1B_1C_1$ 的外心。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2005/2005_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reveal a hidden equilateral triangle with vectors",
+        "titleZh": "用向量找出隐藏的等边三角形",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2005 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Vector geometry", "zh": "向量几何"},
+          {"en": "120-degree rotation", "zh": "$120^\\circ$ 旋转"},
+          {"en": "Perpendicular bisectors", "zh": "垂直平分线"},
+          {"en": "Concurrency", "zh": "共点"}
+        ],
+        "steps": [
+          "Let $s$ be the common side length and let $R$ denote counterclockwise rotation through $120^\\circ$. Traverse the convex hexagon counterclockwise and put $$u_1=\\overrightarrow{A_1A_2},\\quad u_2=\\overrightarrow{B_1B_2},\\quad u_3=\\overrightarrow{C_1C_2}.$$ These vectors lie successively along the three sides of the equilateral triangle and have equal length, so $u_2=Ru_1$, $u_3=R^2u_1$, and $u_1+u_2+u_3=0$.",
+          "Put $$v_1=\\overrightarrow{A_2B_1},\\quad v_2=\\overrightarrow{B_2C_1},\\quad v_3=\\overrightarrow{C_2A_1}.$$ The six side vectors sum to zero, hence $v_1+v_2+v_3=0$. Also $|v_1|=|v_2|=|v_3|=s$. Therefore $$s^2=|v_1+v_2|^2=2s^2+2v_1\\cdot v_2,$$ so $v_1\\cdot v_2=-s^2/2$; cyclically the same holds for every pair. Thus their directions differ by $120^\\circ$. Convexity fixes their cyclic order, giving $v_2=Rv_1$ and $v_3=R^2v_1$.",
+          "Now $$\\overrightarrow{A_1B_1}=u_1+v_1,$$ while $$\\overrightarrow{B_1C_1}=u_2+v_2=R(u_1+v_1),\\qquad \\overrightarrow{C_1A_1}=u_3+v_3=R^2(u_1+v_1).$$ Hence these three side vectors have equal lengths, so $A_1B_1C_1$ is an equilateral triangle.",
+          "Let $O$ be the circumcenter of $A_1B_1C_1$. Since the original hexagon is equilateral, $B_1B_2=B_2C_1$, so $B_2$ lies on the perpendicular bisector of $B_1C_1$. The point $A_1$ lies on the same perpendicular bisector because $A_1B_1=A_1C_1$. Thus $A_1B_2$ is that perpendicular bisector and passes through $O$.",
+          "Cyclically, $B_1C_2$ and $C_1A_2$ are the other two perpendicular bisectors of $A_1B_1C_1$. They therefore also pass through $O$, proving the required concurrency."
+        ],
+        "stepsZh": [
+          "设六边形公共边长为 $s$，用 $R$ 表示逆时针旋转 $120^\\circ$。沿凸六边形逆时针方向记 $$u_1=\\overrightarrow{A_1A_2},\\quad u_2=\\overrightarrow{B_1B_2},\\quad u_3=\\overrightarrow{C_1C_2}.$$ 这三个等长向量依次沿等边三角形的三条边，因此 $u_2=Ru_1$、$u_3=R^2u_1$，且 $u_1+u_2+u_3=0$。",
+          "再记 $$v_1=\\overrightarrow{A_2B_1},\\quad v_2=\\overrightarrow{B_2C_1},\\quad v_3=\\overrightarrow{C_2A_1}.$$ 六条边向量之和为零，所以 $v_1+v_2+v_3=0$；并且 $|v_1|=|v_2|=|v_3|=s$。于是 $$s^2=|v_1+v_2|^2=2s^2+2v_1\\cdot v_2,$$ 即 $v_1\\cdot v_2=-s^2/2$；循环地，任意一对都如此。因此三者方向两两相差 $120^\\circ$。由凸性确定其循环次序，故 $v_2=Rv_1,v_3=R^2v_1$。",
+          "现在 $$\\overrightarrow{A_1B_1}=u_1+v_1,$$ 而 $$\\overrightarrow{B_1C_1}=u_2+v_2=R(u_1+v_1),\\qquad \\overrightarrow{C_1A_1}=u_3+v_3=R^2(u_1+v_1).$$ 所以这三个边向量等长，三角形 $A_1B_1C_1$ 为等边三角形。",
+          "设 $O$ 为等边三角形 $A_1B_1C_1$ 的外心。由原六边形等边，$B_1B_2=B_2C_1$，故 $B_2$ 在 $B_1C_1$ 的垂直平分线上；又因 $A_1B_1=A_1C_1$，$A_1$ 也在该垂直平分线上。因此直线 $A_1B_2$ 就是这条垂直平分线，经过 $O$。",
+          "循环同理，$B_1C_2$ 与 $C_1A_2$ 分别是等边三角形另外两边的垂直平分线，也都经过 $O$。故三条直线共点。"
+        ]
+      }
+    ]
+  },
+  "imo-2005-q2": {
+    "summary": "Let $a_1,a_2,\\ldots$ be a sequence of integers containing infinitely many positive terms and infinitely many negative terms. For every positive integer $n$, suppose that $a_1,\\ldots,a_n$ give $n$ distinct remainders modulo $n$. Prove that every integer occurs exactly once in the sequence.",
+    "summaryZh": "设 $a_1,a_2,\\ldots$ 是一个整数数列，其中有无穷多个正项和无穷多个负项。对每个正整数 $n$，假设 $a_1,\\ldots,a_n$ 模 $n$ 的余数两两不同。证明每个整数都在该数列中恰好出现一次。",
+    "answer": "Every integer occurs exactly once; in fact, the first $n$ terms always form a set of $n$ consecutive integers.",
+    "answerZh": "每个整数恰好出现一次；事实上，前 $n$ 项总是由 $n$ 个连续整数组成。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2005/2005_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Bound pairwise differences and induct",
+        "titleZh": "控制两项之差并作归纳",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2005 paper and published solution notes.",
+        "topics": [
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Strong induction", "zh": "强归纳法"},
+          {"en": "Consecutive integers", "zh": "连续整数"},
+          {"en": "Unbounded sequences", "zh": "无界数列"}
+        ],
+        "steps": [
+          "For $i<j$, the first $j$ terms have distinct residues modulo $j$, so $a_i\\ne a_j$. We also claim that $$|a_i-a_j|<j.\\tag{1}$$ If $d=|a_i-a_j|\\ge j$, then both terms lie among the first $d$ terms and are congruent modulo $d$, contradicting the hypothesis for $n=d$.",
+          "We prove by induction that $\\{a_1,\\ldots,a_n\\}$ consists of $n$ consecutive integers. The assertion is clear for $n=1$. Suppose $$\\{a_1,\\ldots,a_{n-1}\\}=\\{L,L+1,\\ldots,R\\},\\qquad R-L=n-2.$$ Applying (1) to $a_n$ and the earlier terms equal to $L$ and $R$ gives $|a_n-L|\\le n-1$ and $|a_n-R|\\le n-1$.",
+          "These two bounds imply $$L-1=R-(n-1)\\le a_n\\le L+(n-1)=R+1.$$ Since all terms are distinct, $a_n$ cannot be any of $L,\\ldots,R$. Hence $a_n=L-1$ or $a_n=R+1$, so the first $n$ terms are again consecutive.",
+          "Distinctness together with infinitely many positive terms makes the sequence unbounded above; infinitely many negative terms make it unbounded below. Given an arbitrary integer $t$, choose indices $p,q$ with $a_p<t<a_q$. For $N=\\max(p,q)$, the first $N$ terms form a consecutive interval containing both endpoints, hence contain $t$.",
+          "Thus every integer occurs at least once. Since the terms were already shown to be distinct, each integer occurs exactly once."
+        ],
+        "stepsZh": [
+          "对 $i<j$，前 $j$ 项模 $j$ 余数互异，所以 $a_i\\ne a_j$。进一步有 $$|a_i-a_j|<j.\\tag{1}$$ 否则令 $d=|a_i-a_j|\\ge j$，则 $a_i,a_j$ 都属于前 $d$ 项且模 $d$ 同余，与 $n=d$ 时的条件矛盾。",
+          "用归纳法证明集合 $\\{a_1,\\ldots,a_n\\}$ 总由 $n$ 个连续整数组成。$n=1$ 显然。设 $$\\{a_1,\\ldots,a_{n-1}\\}=\\{L,L+1,\\ldots,R\\},\\qquad R-L=n-2.$$ 对 $a_n$ 与较早出现的 $L,R$ 使用 (1)，得到 $|a_n-L|\\le n-1$ 和 $|a_n-R|\\le n-1$。",
+          "两个不等式合起来给出 $$L-1=R-(n-1)\\le a_n\\le L+(n-1)=R+1.$$ 所有项互异，所以 $a_n$ 不可能等于 $L,\\ldots,R$ 中的任何一个；故 $a_n=L-1$ 或 $a_n=R+1$，归纳完成。",
+          "由于各项互异，无穷多个正项使数列向上无界，无穷多个负项使数列向下无界。任取整数 $t$，可选指标 $p,q$ 使 $a_p<t<a_q$。令 $N=\\max(p,q)$，前 $N$ 项构成包含 $a_p,a_q$ 的连续整数区间，因此也包含 $t$。",
+          "所以每个整数至少出现一次；结合各项互异，每个整数恰好出现一次。"
+        ]
+      }
+    ]
+  },
+  "imo-2005-q3": {
+    "summary": "Let $x,y,z$ be positive real numbers satisfying $xyz\\ge1$. Prove that $$\\frac{x^5-x^2}{x^5+y^2+z^2}+\\frac{y^5-y^2}{y^5+z^2+x^2}+\\frac{z^5-z^2}{z^5+x^2+y^2}\\ge0.$$",
+    "summaryZh": "设 $x,y,z$ 为正实数且 $xyz\\ge1$。证明 $$\\frac{x^5-x^2}{x^5+y^2+z^2}+\\frac{y^5-y^2}{y^5+z^2+x^2}+\\frac{z^5-z^2}{z^5+x^2+y^2}\\ge0.$$",
+    "answer": "The inequality holds, with equality exactly at $x=y=z=1$.",
+    "answerZh": "不等式成立，且等号恰在 $x=y=z=1$ 时成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2005/2005_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Compare each fraction with a common-denominator term",
+        "titleZh": "逐项放缩到同一公共分母",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2005 paper and published solution notes.",
+        "topics": [
+          {"en": "Cyclic inequalities", "zh": "轮换不等式"},
+          {"en": "Sum-of-squares identity", "zh": "平方和恒等式"},
+          {"en": "Symmetric inequalities", "zh": "对称不等式"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "Set $S=x^2+y^2+z^2$. Direct expansion gives the exact identity $$\\frac{x^5-x^2}{x^5+y^2+z^2}-\\frac{x^2-1/x}{S}=\\frac{(y^2+z^2)(x^3-1)^2}{xS(x^5+y^2+z^2)}\\ge0.$$ All denominators are positive.",
+          "Add this inequality and its two cyclic analogues. The required left side is at least $$\\frac{x^2+y^2+z^2-(1/x+1/y+1/z)}{S}.\\tag{1}$$",
+          "The product condition yields $$\\frac1x+\\frac1y+\\frac1z=\\frac{xy+yz+zx}{xyz}\\le xy+yz+zx.$$ Also $$xy+yz+zx\\le x^2+y^2+z^2=S,$$ because $$S-(xy+yz+zx)=\\frac12\\bigl((x-y)^2+(y-z)^2+(z-x)^2\\bigr)\\ge0.$$",
+          "Therefore the numerator in (1) is nonnegative, proving the inequality. Equality in the three first comparisons requires $x^3=y^3=z^3=1$; positivity then gives $x=y=z=1$, which indeed gives equality."
+        ],
+        "stepsZh": [
+          "令 $S=x^2+y^2+z^2$。直接通分展开可得恒等式 $$\\frac{x^5-x^2}{x^5+y^2+z^2}-\\frac{x^2-1/x}{S}=\\frac{(y^2+z^2)(x^3-1)^2}{xS(x^5+y^2+z^2)}\\ge0.$$ 所有分母均为正。",
+          "把该不等式及其两个轮换式相加，原式左端不小于 $$\\frac{x^2+y^2+z^2-(1/x+1/y+1/z)}{S}.\\tag{1}$$",
+          "由 $xyz\\ge1$，$$\\frac1x+\\frac1y+\\frac1z=\\frac{xy+yz+zx}{xyz}\\le xy+yz+zx.$$ 另一方面，$$xy+yz+zx\\le x^2+y^2+z^2=S,$$ 因为 $$S-(xy+yz+zx)=\\frac12\\bigl((x-y)^2+(y-z)^2+(z-x)^2\\bigr)\\ge0.$$",
+          "因此 (1) 的分子非负，原不等式得证。前三个逐项放缩同时取等要求 $x^3=y^3=z^3=1$；由正性可知 $x=y=z=1$，代入确实取等。"
+        ]
+      }
+    ]
+  },
+  "imo-2005-q4": {
+    "summary": "For $n=1,2,\\ldots$, define $$a_n=2^n+3^n+6^n-1.$$ Determine all positive integers that are relatively prime to every term of this sequence.",
+    "summaryZh": "对 $n=1,2,\\ldots$，定义 $$a_n=2^n+3^n+6^n-1.$$ 求所有与该数列每一项都互素的正整数。",
+    "answer": "The only such positive integer is $\\boxed{1}$.",
+    "answerZh": "唯一满足条件的正整数是 $\\boxed{1}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2005/2005_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Make every prime divide one sequence term",
+        "titleZh": "证明每个素数都整除数列某一项",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2005 paper and published solution notes.",
+        "topics": [
+          {"en": "Fermat's little theorem", "zh": "费马小定理"},
+          {"en": "Prime divisors", "zh": "素因子"},
+          {"en": "Coprimality", "zh": "互素"},
+          {"en": "Modular arithmetic", "zh": "模运算"}
+        ],
+        "steps": [
+          "It suffices to prove that every prime divides at least one term $a_n$. The small primes are immediate: $2\\mid a_1=10$ and $3\\mid a_2=48$.",
+          "Let $p>3$ be prime and choose the positive index $n=p-2$. Fermat's little theorem gives $$2^{p-1}\\equiv3^{p-1}\\equiv6^{p-1}\\equiv1\\pmod p.$$",
+          "Multiply the desired sequence term by $6$: $$\\begin{aligned}6a_{p-2}&=6\\cdot2^{p-2}+6\\cdot3^{p-2}+6\\cdot6^{p-2}-6\\\\&=3\\cdot2^{p-1}+2\\cdot3^{p-1}+6^{p-1}-6\\\\&\\equiv3+2+1-6=0\\pmod p.\\end{aligned}$$ Since $p$ is coprime to $6$, this implies $p\\mid a_{p-2}$.",
+          "Now let $m>1$ be any positive integer and choose a prime divisor $p$ of $m$. The preceding argument gives a term $a_n$ divisible by $p$, so $\\gcd(m,a_n)\\ge p>1$. Thus no $m>1$ is relatively prime to every term.",
+          "The integer $1$ is relatively prime to every integer, so $1$ is the unique answer."
+        ],
+        "stepsZh": [
+          "只需证明每个素数都整除至少一个数列项。小素数可直接处理：$2\\mid a_1=10$，$3\\mid a_2=48$。",
+          "设 $p>3$ 为素数，取正指标 $n=p-2$。由费马小定理，$$2^{p-1}\\equiv3^{p-1}\\equiv6^{p-1}\\equiv1\\pmod p.$$",
+          "把相应数列项乘以 $6$：$$\\begin{aligned}6a_{p-2}&=6\\cdot2^{p-2}+6\\cdot3^{p-2}+6\\cdot6^{p-2}-6\\\\&=3\\cdot2^{p-1}+2\\cdot3^{p-1}+6^{p-1}-6\\\\&\\equiv3+2+1-6=0\\pmod p.\\end{aligned}$$ 因为 $p$ 与 $6$ 互素，所以 $p\\mid a_{p-2}$。",
+          "任取正整数 $m>1$，并取其一个素因子 $p$。由上一步，某个 $a_n$ 被 $p$ 整除，因此 $\\gcd(m,a_n)\\ge p>1$。故任何 $m>1$ 都不满足条件。",
+          "$1$ 与所有整数都互素，所以唯一答案为 $1$。"
+        ]
+      }
+    ]
+  },
+  "imo-2005-q5": {
+    "summary": "Let $ABCD$ be a fixed convex quadrilateral with $BC=AD$ and $BC$ not parallel to $AD$. Variable points $E$ and $F$ lie in the interiors of $BC$ and $AD$, respectively, and satisfy $BE=DF$. Let $P=AC\\cap BD$, $Q=BD\\cap EF$, and $R=EF\\cap AC$. Prove that, as $E$ and $F$ vary, all circumcircles of $\\triangle PQR$ pass through one fixed point other than $P$.",
+    "summaryZh": "设 $ABCD$ 为固定凸四边形，满足 $BC=AD$ 且 $BC$ 不平行于 $AD$。动点 $E,F$ 分别位于边 $BC,AD$ 的内部，并满足 $BE=DF$。令 $P=AC\\cap BD$、$Q=BD\\cap EF$、$R=EF\\cap AC$。证明当 $E,F$ 变动时，所有三角形 $PQR$ 的外接圆都经过一个异于 $P$ 的固定点。",
+    "answer": "All the circles pass through the fixed point $X$ defined in the solution by $\\overrightarrow{PX}=\\Delta(T\\mathbf u+S\\mathbf v)/\\lVert T\\mathbf u+S\\mathbf v\\rVert^2$.",
+    "answerZh": "所有圆都经过解答中定义的固定点 $X$：$\\overrightarrow{PX}=\\Delta(T\\mathbf u+S\\mathbf v)/\\lVert T\\mathbf u+S\\mathbf v\\rVert^2$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2005/2005_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Parametrize the moving line and identify a fixed circle point",
+        "titleZh": "参数化动直线并找出定圆点",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2005 paper and published solution notes.",
+        "topics": [
+          {"en": "Vector geometry", "zh": "向量几何"},
+          {"en": "Parametric lines", "zh": "参数直线"},
+          {"en": "Circumcircle equations", "zh": "外接圆方程"},
+          {"en": "Fixed-point geometry", "zh": "定点几何"}
+        ],
+        "steps": [
+          "Take $P$ as the origin. Because $P$ is the intersection of the diagonals of a convex quadrilateral, there are positive $a,b,c,d$ and linearly independent unit vectors $\\mathbf u,\\mathbf v$ such that $$A=a\\mathbf u,\\quad C=-c\\mathbf u,\\quad B=b\\mathbf v,\\quad D=-d\\mathbf v.$$ Put $S=a+c$, $T=b+d$, and $\\Delta=ab-cd$.",
+          "We have $\\Delta\\ne0$. Indeed, if $ab=cd$, then $$\\overrightarrow{BC}=-c\\mathbf u-b\\mathbf v=-\\frac ca(a\\mathbf u+d\\mathbf v)=-\\frac ca\\overrightarrow{DA},$$ contradicting the assumption that $BC$ and $AD$ are not parallel.",
+          "Since $BC=AD$ and $BE=DF$, the same parameter $$t=\\frac{BE}{BC}=\\frac{DF}{AD},\\qquad 0<t<1,$$ locates both moving points. Thus $$E=-tc\\mathbf u+(1-t)b\\mathbf v,\\qquad F=ta\\mathbf u-(1-t)d\\mathbf v.$$ A point $E+\\lambda(F-E)$ of $EF$ equals $$t(-c+\\lambda S)\\mathbf u+(1-t)(b-\\lambda T)\\mathbf v.$$",
+          "At the intersection $Q$ with $BD$, the $\\mathbf u$ coefficient vanishes, so $\\lambda=c/S$; at the intersection $R$ with $AC$, the $\\mathbf v$ coefficient vanishes, so $\\lambda=b/T$. Hence $$Q=\\frac{(1-t)\\Delta}{S}\\mathbf v,\\qquad R=\\frac{t\\Delta}{T}\\mathbf u.\\tag{1}$$",
+          "Define the fixed vector $\\mathbf w=T\\mathbf u+S\\mathbf v$ and the fixed point $X$ by $$\\mathbf x=\\overrightarrow{PX}=\\frac{\\Delta}{\\lVert\\mathbf w\\rVert^2}\\mathbf w.\\tag{2}$$ Linear independence gives $\\mathbf w\\ne0$, and $\\Delta\\ne0$ gives $X\\ne P$.",
+          "Let $\\mathbf z_t$ be the center vector of the circumcircle of $PQR$. Because the circle passes through the origin, its radius is $|\\mathbf z_t|$. Expanding $|R-\\mathbf z_t|^2=|\\mathbf z_t|^2$ and $|Q-\\mathbf z_t|^2=|\\mathbf z_t|^2$, then using (1), gives $$2\\mathbf z_t\\cdot\\mathbf u=\\frac{t\\Delta}{T},\\qquad 2\\mathbf z_t\\cdot\\mathbf v=\\frac{(1-t)\\Delta}{S}.$$",
+          "Therefore $$2\\mathbf z_t\\cdot\\mathbf w=T\\frac{t\\Delta}{T}+S\\frac{(1-t)\\Delta}{S}=\\Delta.$$ By (2), $$2\\mathbf z_t\\cdot\\mathbf x=\\frac{\\Delta^2}{|\\mathbf w|^2}=|\\mathbf x|^2,$$ which is equivalent to $|\\mathbf x-\\mathbf z_t|^2=|\\mathbf z_t|^2$. Thus $X$ lies on every circumcircle, completing the proof."
+        ],
+        "stepsZh": [
+          "以 $P$ 为原点。由于 $P$ 是凸四边形两条对角线的交点，可取正数 $a,b,c,d$ 及线性无关的单位向量 $\\mathbf u,\\mathbf v$，使 $$A=a\\mathbf u,\\quad C=-c\\mathbf u,\\quad B=b\\mathbf v,\\quad D=-d\\mathbf v.$$ 记 $S=a+c$、$T=b+d$、$\\Delta=ab-cd$。",
+          "$\\Delta\\ne0$。否则 $ab=cd$，从而 $$\\overrightarrow{BC}=-c\\mathbf u-b\\mathbf v=-\\frac ca(a\\mathbf u+d\\mathbf v)=-\\frac ca\\overrightarrow{DA},$$ 这与 $BC$ 和 $AD$ 不平行矛盾。",
+          "由 $BC=AD$ 且 $BE=DF$，两个动点具有相同参数 $$t=\\frac{BE}{BC}=\\frac{DF}{AD},\\qquad0<t<1.$$ 因此 $$E=-tc\\mathbf u+(1-t)b\\mathbf v,\\qquad F=ta\\mathbf u-(1-t)d\\mathbf v.$$ 直线 $EF$ 上的一般点 $E+\\lambda(F-E)$ 可写为 $$t(-c+\\lambda S)\\mathbf u+(1-t)(b-\\lambda T)\\mathbf v$$。",
+          "与 $BD$ 相交于 $Q$ 时，$\\mathbf u$ 的系数为零，故 $\\lambda=c/S$；与 $AC$ 相交于 $R$ 时，$\\mathbf v$ 的系数为零，故 $\\lambda=b/T$。于是 $$Q=\\frac{(1-t)\\Delta}{S}\\mathbf v,\\qquad R=\\frac{t\\Delta}{T}\\mathbf u.\\tag{1}$$",
+          "定义固定向量 $\\mathbf w=T\\mathbf u+S\\mathbf v$，并定义固定点 $X$ 满足 $$\\mathbf x=\\overrightarrow{PX}=\\frac{\\Delta}{\\lVert\\mathbf w\\rVert^2}\\mathbf w.\\tag{2}$$ 线性无关保证 $\\mathbf w\\ne0$，而 $\\Delta\\ne0$ 保证 $X\\ne P$。",
+          "设三角形 $PQR$ 外接圆的圆心向量为 $\\mathbf z_t$。圆经过原点，故半径为 $|\\mathbf z_t|$。展开 $|R-\\mathbf z_t|^2=|\\mathbf z_t|^2$ 和 $|Q-\\mathbf z_t|^2=|\\mathbf z_t|^2$，再用 (1)，得到 $$2\\mathbf z_t\\cdot\\mathbf u=\\frac{t\\Delta}{T},\\qquad2\\mathbf z_t\\cdot\\mathbf v=\\frac{(1-t)\\Delta}{S}$$。",
+          "于是 $$2\\mathbf z_t\\cdot\\mathbf w=T\\frac{t\\Delta}{T}+S\\frac{(1-t)\\Delta}{S}=\\Delta.$$ 由 (2)，$$2\\mathbf z_t\\cdot\\mathbf x=\\frac{\\Delta^2}{|\\mathbf w|^2}=|\\mathbf x|^2,$$ 等价于 $|\\mathbf x-\\mathbf z_t|^2=|\\mathbf z_t|^2$。因此固定点 $X$ 位于每一个外接圆上，证毕。"
+        ]
+      }
+    ]
+  },
+  "imo-2005-q6": {
+    "summary": "A mathematical competition has six problems. Every pair of problems was solved together by more than $2/5$ of all contestants, and no contestant solved all six problems. Prove that at least two contestants each solved exactly five problems.",
+    "summaryZh": "一次数学竞赛共有六道题。任意两道题都被超过全体参赛者 $2/5$ 的人同时解出，并且没有人解出全部六题。证明至少有两名参赛者各自恰好解出五题。",
+    "answer": "At least two contestants solved exactly five problems.",
+    "answerZh": "至少有两名参赛者各自恰好解出五道题。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2005/2005_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Double-count solved problem pairs and use congruences",
+        "titleZh": "双重计数解出的题对并使用同余",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2005 paper and published solution notes.",
+        "topics": [
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Extremal combinatorics", "zh": "极值组合"},
+          {"en": "Congruences", "zh": "同余"},
+          {"en": "Contradiction", "zh": "反证法"}
+        ],
+        "steps": [
+          "Let $N$ be the number of contestants. For distinct problems $i,j$, let $a_{ij}$ be the number who solved both, and set $$m=\\min_{i<j}a_{ij},\\qquad T=\\sum_{i<j}a_{ij}.$$ The hypothesis gives $5m>2N$. Since all quantities are integers, $5m\\ge2N+1$, so $$T\\ge15m\\ge6N+3.\\tag{1}$$",
+          "A contestant who solved $r$ problems contributes $\\binom r2$ to $T$. Assume for contradiction that at most one contestant solved five problems. If there were none, every contestant would contribute at most $\\binom42=6$, giving $T\\le6N$, contrary to (1). Hence there is exactly one five-solver; call this contestant $A$.",
+          "Every other contestant solved at most four problems. If one of them solved at most three, then $$T\\le\\binom52+\\binom32+(N-2)\\binom42=10+3+6(N-2)=6N+1,$$ again contradicting (1). Therefore every contestant other than $A$ solved exactly four problems, and $$T=10+6(N-1)=6N+4.$$",
+          "Together with (1), this gives $6N+3\\le15m\\le6N+4$. Since $15m$ is divisible by $3$, necessarily $15m=6N+3$. Hence $$\\sum_{i<j}(a_{ij}-m)=T-15m=1.$$ Thus exactly one pair of problems has count $m+1$, while each of the other fourteen pairs has count $m$. Call it the exceptional pair.",
+          "For each problem $i$, define $$D_i=\\sum_{j\\ne i}a_{ij}.$$ If $A$ solved problem $i$, then $A$ contributes $4$ to $D_i$, while every other solver of $i$ contributes $3$ because that contestant solved four problems. Therefore $$D_i\\equiv1\\pmod3\\tag{2}$$ for every problem solved by $A$.",
+          "Contestant $A$ solved five of the six problems, so $A$ solved at least one problem $u$ from the exceptional pair and also at least one problem $v$ outside that pair. By the pair-count description, $D_u=5m+1$ while $D_v=5m$. Their difference is $1$, contradicting (2), which requires it to be divisible by $3$. Hence at least two contestants solved exactly five problems."
+        ],
+        "stepsZh": [
+          "设参赛者共有 $N$ 人。对不同题目 $i,j$，令 $a_{ij}$ 为同时解出二者的人数，并记 $$m=\\min_{i<j}a_{ij},\\qquad T=\\sum_{i<j}a_{ij}.$$ 条件给出 $5m>2N$。因各量为整数，$5m\\ge2N+1$，所以 $$T\\ge15m\\ge6N+3.\\tag{1}$$",
+          "解出 $r$ 道题的参赛者对 $T$ 贡献 $\\binom r2$。反设至多一人解出五题。若一人也没有，则每人至多贡献 $\\binom42=6$，得到 $T\\le6N$，与 (1) 矛盾。因此恰有一名五题解答者，记为 $A$。",
+          "其余每人至多解出四题。若其中有人至多解出三题，则 $$T\\le\\binom52+\\binom32+(N-2)\\binom42=10+3+6(N-2)=6N+1,$$ 仍与 (1) 矛盾。故除 $A$ 外每人恰解四题，从而 $$T=10+6(N-1)=6N+4$$。",
+          "结合 (1)，有 $6N+3\\le15m\\le6N+4$。由于 $15m$ 被 $3$ 整除，只能有 $15m=6N+3$。于是 $$\\sum_{i<j}(a_{ij}-m)=T-15m=1.$$ 因而恰有一对题的共同解答人数为 $m+1$，其余十四对都为 $m$；称前者为特殊题对。",
+          "对每道题 $i$，定义 $$D_i=\\sum_{j\\ne i}a_{ij}.$$ 若 $A$ 解出了题 $i$，则 $A$ 对 $D_i$ 贡献 $4$；其他解出题 $i$ 的人各贡献 $3$，因为他们都恰解四题。因此对 $A$ 解出的每一道题，$$D_i\\equiv1\\pmod3.\\tag{2}$$",
+          "$A$ 解出六题中的五题，所以特殊题对中至少有一道题 $u$ 被 $A$ 解出，特殊题对之外也至少有一道题 $v$ 被 $A$ 解出。按题对人数结构，$D_u=5m+1$、$D_v=5m$，二者之差为 $1$；但由 (2)，差应被 $3$ 整除，矛盾。因此至少有两人恰好解出五题。"
+        ]
+      }
+    ]
+  }
+}
