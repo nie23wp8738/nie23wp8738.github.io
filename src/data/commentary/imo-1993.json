@@ -1,0 +1,186 @@
+{
+  "imo-1993-q1": {
+    "summary": "Let $n>1$ be an integer and define $f(x)=x^n+5x^{n-1}+3$. Prove that $f$ is not a product of two nonconstant polynomials with integer coefficients.",
+    "summaryZh": "设整数 $n>1$，并定义 $f(x)=x^n+5x^{n-1}+3$。证明 $f$ 不能分解为两个非常数整系数多项式的乘积。",
+    "answer": "$f(x)$ is irreducible over $\\mathbb Z$.",
+    "answerZh": "$f(x)$ 在 $\\mathbb Z$ 上不可约。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1993/1993_eng.pdf#page=1",
+    "methods": [{
+      "title": "Reduce a hypothetical factorization modulo 3",
+      "titleZh": "将假设的分解模 3 约化",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Polynomial irreducibility", "zh": "多项式不可约性"},
+        {"en": "Reduction modulo a prime", "zh": "模素数约化"},
+        {"en": "Unique factorization", "zh": "唯一分解"}
+      ],
+      "steps": [
+        "Assume for contradiction that $f=gh$ with nonconstant $g,h\\in\\mathbb Z[x]$. Since the leading coefficients multiply to $1$, changing both signs if necessary lets us take $g$ and $h$ monic. Their constant terms satisfy $g(0)h(0)=3$; after interchanging the factors, assume $g(0)=\\pm1$.",
+        "Reduce coefficients modulo $3$. In $\\mathbb F_3[x]$, $$\\bar g(x)\\bar h(x)=x^n+2x^{n-1}=x^{n-1}(x-1).$$ Since $\\bar g(0)\\ne0$, the polynomial $\\bar g$ is relatively prime to $x^{n-1}$. Unique factorization therefore forces $\\bar g$ to divide $x-1$.",
+        "Because $g$ is monic, reduction modulo $3$ preserves its degree. Thus $\\bar g$ is a nonconstant monic divisor of $x-1$, so $\\bar g=x-1$ and $\\deg g=1$. Write $g=x+c$. Now $c=g(0)\\in\\{1,-1\\}$ and $c\\equiv-1\\pmod3$, whence $c=-1$.",
+        "It follows that $x-1$ divides $f$, but $$f(1)=1+5+3=9\\ne0,$$ a contradiction. Hence the required factorization does not exist."
+      ],
+      "stepsZh": [
+        "反设 $f=gh$，其中 $g,h\\in\\mathbb Z[x]$ 均为非常数多项式。两者首项系数之积为 $1$，必要时同时变号，可设 $g,h$ 都是首一的。常数项满足 $g(0)h(0)=3$；交换因式后，不妨设 $g(0)=\\pm1$。",
+        "将系数模 $3$ 约化。在 $\\mathbb F_3[x]$ 中，$$\\bar g(x)\\bar h(x)=x^n+2x^{n-1}=x^{n-1}(x-1).$$ 因为 $\\bar g(0)\\ne0$，所以 $\\bar g$ 与 $x^{n-1}$ 互素。由唯一分解，$\\bar g$ 必整除 $x-1$。",
+        "由于 $g$ 首一，模 $3$ 约化不改变次数。因此 $\\bar g$ 是 $x-1$ 的非常数首一因式，只能有 $\\bar g=x-1$ 且 $\\deg g=1$。写成 $g=x+c$，其中 $c=g(0)\\in\\{1,-1\\}$；又 $c\\equiv-1\\pmod3$，故 $c=-1$。",
+        "于是 $x-1$ 整除 $f$，但 $$f(1)=1+5+3=9\\ne0,$$ 矛盾。因此所述分解不存在。"
+      ]
+    }]
+  },
+  "imo-1993-q2": {
+    "summary": "Inside an acute triangle $ABC$, a point $D$ satisfies $\\angle ADB=\\angle ACB+\\pi/2$ and $AC\\cdot BD=AD\\cdot BC$. (a) Find $\\dfrac{AB\\cdot CD}{AC\\cdot BD}$. (b) Prove that the tangents at $C$ to the circumcircles of $ACD$ and $BCD$ are perpendicular.",
+    "summaryZh": "锐角三角形 $ABC$ 内一点 $D$ 满足 $\\angle ADB=\\angle ACB+\\pi/2$ 且 $AC\\cdot BD=AD\\cdot BC$。(a) 求 $\\dfrac{AB\\cdot CD}{AC\\cdot BD}$；(b) 证明三角形 $ACD$ 与 $BCD$ 的外接圆在 $C$ 点的切线互相垂直。",
+    "answer": "(a) $\\sqrt2$. (b) The two tangents are perpendicular.",
+    "answerZh": "(a) $\\sqrt2$；(b) 两条切线互相垂直。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1993/1993_eng.pdf#page=1",
+    "methods": [{
+      "title": "Rotate and dilate about $C$, then use the tangent-chord theorem",
+      "titleZh": "绕 $C$ 旋转并位似，再用切线弦定理",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Rotation and dilation", "zh": "旋转与位似"},
+        {"en": "Triangle similarity", "zh": "三角形相似"},
+        {"en": "Tangent-chord theorem", "zh": "切线弦定理"}
+      ],
+      "steps": [
+        "Put $\\gamma=\\angle ACB$, $\\alpha=\\angle CAD$, and $\\beta=\\angle CBD$. Because $D$ is inside $ABC$, $$\\alpha+\\beta=(\\angle CAB+\\angle ABC)-(\\angle DAB+\\angle ABD)=\\angle ADB-\\gamma=\\frac\\pi2.$$ Both $\\alpha$ and $\\beta$ are acute.",
+        "Rotate about $C$ through $\\gamma$, taking ray $CA$ to ray $CB$, and then dilate about $C$ by the factor $BC/AC$. This sends $A$ to $B$; let $D$ map to $E$. Similarity gives $$\\angle CBE=\\alpha,\\qquad BE=\\frac{BC}{AC}AD=BD.$$ The rays $BD$ and $BE$ lie on opposite sides of $BC$, so $\\angle DBE=\\beta+\\alpha=\\pi/2$. Thus $DBE$ is right isosceles and $DE=\\sqrt2\\,BD$.",
+        "The same transformation gives $CE/CD=CB/CA$ and $\\angle DCE=\\gamma=\\angle ACB$. Hence $CDE\\sim CAB$ by SAS, so $DE/AB=CD/AC$. Combining this with the preceding equality yields $$\\boxed{\\frac{AB\\cdot CD}{AC\\cdot BD}=\\frac{DE}{BD}=\\sqrt2}.$$",
+        "For part (b), take at $C$ the tangent ray to the circle $(ACD)$ lying opposite $A$ across $CD$. By the tangent-chord theorem, its acute angle with $CD$ is $\\angle CAD=\\alpha$. Likewise, the corresponding tangent ray to $(BCD)$ makes the acute angle $\\angle CBD=\\beta$ with $CD$.",
+        "Since $A$ and $B$ are on opposite sides of $CD$, the chosen tangent rays are also on opposite sides. Their angle is therefore $\\alpha+\\beta=\\pi/2$, proving that the two tangent lines are perpendicular."
+      ],
+      "stepsZh": [
+        "令 $\\gamma=\\angle ACB$、$\\alpha=\\angle CAD$、$\\beta=\\angle CBD$。因为 $D$ 位于 $ABC$ 内部，$$\\alpha+\\beta=(\\angle CAB+\\angle ABC)-(\\angle DAB+\\angle ABD)=\\angle ADB-\\gamma=\\frac\\pi2.$$ 且 $\\alpha,\\beta$ 都是锐角。",
+        "先绕 $C$ 旋转 $\\gamma$，使射线 $CA$ 转到 $CB$，再以 $C$ 为中心按 $BC/AC$ 位似。该变换把 $A$ 映到 $B$，设把 $D$ 映到 $E$。由相似，$$\\angle CBE=\\alpha,\\qquad BE=\\frac{BC}{AC}AD=BD.$$ 射线 $BD,BE$ 位于 $BC$ 两侧，故 $\\angle DBE=\\beta+\\alpha=\\pi/2$。于是 $DBE$ 是等腰直角三角形，$DE=\\sqrt2\\,BD$。",
+        "同一变换还给出 $CE/CD=CB/CA$ 以及 $\\angle DCE=\\gamma=\\angle ACB$。由边角边，$CDE\\sim CAB$，所以 $DE/AB=CD/AC$。与上式合并得到 $$\\boxed{\\frac{AB\\cdot CD}{AC\\cdot BD}=\\frac{DE}{BD}=\\sqrt2}.$$",
+        "对 (b)，在 $C$ 点取圆 $(ACD)$ 位于直线 $CD$ 关于 $A$ 另一侧的切线射线。由切线弦定理，它与 $CD$ 的锐角等于 $\\angle CAD=\\alpha$。同理，圆 $(BCD)$ 的相应切线射线与 $CD$ 的锐角等于 $\\angle CBD=\\beta$。",
+        "因为 $A,B$ 位于 $CD$ 两侧，所选两条切线射线也位于 $CD$ 两侧。因此它们的夹角为 $\\alpha+\\beta=\\pi/2$，两条切线互相垂直。"
+      ]
+    }]
+  },
+  "imo-1993-q3": {
+    "summary": "An $n\\times n$ block of an infinite chessboard initially has one piece on every square. A move jumps a piece horizontally or vertically over an adjacent occupied square into the next empty square, removing the jumped piece. Determine all $n$ for which play can finish with exactly one piece.",
+    "summaryZh": "在无限棋盘的一个 $n\\times n$ 相邻方格块中，每格初始放一个棋子。一步可让棋子沿水平或竖直方向越过相邻的一个棋子，落到紧接着的空格，并移除被越过的棋子。求所有能够最终只剩一个棋子的 $n$。",
+    "answer": "Exactly the positive integers $n$ not divisible by $3$.",
+    "answerZh": "恰为所有不被 $3$ 整除的正整数 $n$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1993/1993_eng.pdf#page=1",
+    "methods": [{
+      "title": "A three-colour parity invariant and constructive strip removal",
+      "titleZh": "三染色奇偶不变量与条带消去构造",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive. The coordinate construction replaces the customary diagram.",
+      "topics": [
+        {"en": "Invariants", "zh": "不变量"},
+        {"en": "Parity colouring", "zh": "奇偶染色"},
+        {"en": "Constructive induction", "zh": "构造性归纳"}
+      ],
+      "steps": [
+        "Identify squares with lattice points $(x,y)$ and colour a square by $x+y\\pmod3$. Every jump uses one square of each colour: two occupied squares are vacated and one empty square is occupied. Thus each move reverses the parity of all three colour counts. If $3\\mid n$, initially the three counts are equal, so their parities always agree; a one-piece position has parities $(1,0,0)$ in some order. Hence multiples of $3$ are impossible.",
+        "We need a local operation. Let $e,f$ be perpendicular unit lattice vectors. Suppose $A,A+e,A+2e$ and $B=A+f$ are occupied, while $C=A-f$ is empty. Perform $$B\\to C,\\qquad A+2e\\to A,\\qquad C\\to B.$$ The jumped squares are $A,A+e,A$ respectively. The three collinear pieces at $A,A+e,A+2e$ disappear, while the supporting piece at $B$ returns to its original square.",
+        "This operation removes any filled $3\\times h$ strip ($h\\ge3$) without changing other pieces, provided a supporting piece touches one lower corner and the adjacent exterior squares are empty. Remove the horizontal triples in rows $h-1,h-2,\\ldots,3$ from top to bottom. For the remaining $3\\times3$ block, remove its three vertical triples from left to right; each cleared column supplies the empty square required by the next operation.",
+        "For a full $N\\times N$ square with $N\\ge6$, first remove the leftmost three columns using the piece at $(3,0)$ as support. Rotate the procedure and remove the bottom three rows of the remaining rectangle. Exactly the full square $\\{3,4,\\ldots,N-1\\}^2$ remains. Therefore any solution of side $N-3$ yields one of side $N$.",
+        "It remains to treat $n=1,2,4,5$. The case $n=1$ is immediate. For $n=2$, use the legal jumps $$(0,0)\\to(2,0),\\quad(0,1)\\to(2,1),\\quad(2,0)\\to(2,2),$$ leaving one piece. For $n=4$ and $5$, apply the local three-piece operation to the triples carrying the same label in increasing label order in the following matrices; an arrow points toward the still-occupied supporting square, and $*$ is the survivor: $$\\begin{array}{c|c}n=4&\\begin{matrix}*&3^{\\downarrow}&3&3\\\\5^{\\uparrow}&5&5&4^{\\leftarrow}\\\\2^{\\uparrow}&2&2&4\\\\1^{\\uparrow}&1&1&4\\end{matrix}\\end{array}$$ $$\\begin{array}{c|c}n=5&\\begin{matrix}3&4&5^{\\downarrow}&5&5\\\\3&4&6^{\\downarrow}&6&6\\\\3^{\\rightarrow}&4^{\\rightarrow}&*&8^{\\leftarrow}&7\\\\2^{\\uparrow}&2&2&8&7\\\\1^{\\uparrow}&1&1&8&7^{\\leftarrow}\\end{matrix}\\end{array}$$ Every support has a larger label or $*$ and hence is present; the square on the opposite side is outside the board or has a smaller label and hence is empty. Thus these are legal reductions to one piece.",
+        "Every positive integer not divisible by $3$ reduces by repeated subtraction of $3$ to one of $1,2,4,5$. Combining the base constructions with strip removal proves sufficiency, completing the characterization."
+      ],
+      "stepsZh": [
+        "用格点 $(x,y)$ 表示方格，并按 $x+y\\pmod3$ 三染色。每次跳跃恰涉及三种颜色各一格：两个有棋子的格变空，一个空格变为有棋子，所以三种颜色的棋子数奇偶性同时反转。若 $3\\mid n$，初始三种颜色棋子数相等，因而奇偶性始终相同；而只剩一枚棋子时，三者奇偶性按某种顺序为 $(1,0,0)$。故 $3$ 的倍数不可能。",
+        "建立一个局部操作。设 $e,f$ 是互相垂直的单位格向量。若 $A,A+e,A+2e$ 与 $B=A+f$ 有棋子，而 $C=A-f$ 为空，依次执行 $$B\\to C,\\qquad A+2e\\to A,\\qquad C\\to B.$$ 三次被越过的格分别是 $A,A+e,A$。最后共线的三枚棋子消失，而支撑棋子回到 $B$。",
+        "用此操作可消去任意填满的 $3\\times h$ 条带（$h\\ge3$），且其他棋子不变：先从上到下依次消去第 $h-1,h-2,\\ldots,3$ 行的水平三连格；余下 $3\\times3$ 方块后，再从左到右消去三个竖直三连格。前一步清出的格恰好为下一步提供所需空格。",
+        "对 $N\\ge6$ 的满 $N\\times N$ 方块，先以 $(3,0)$ 的棋子为支撑消去最左三列，再将构造旋转，消去余下矩形最下三行。最后恰剩满方块 $\\{3,4,\\ldots,N-1\\}^2$。所以边长 $N-3$ 可解就推出边长 $N$ 可解。",
+        "只需验证 $n=1,2,4,5$。$n=1$ 显然；$n=2$ 时执行 $$(0,0)\\to(2,0),\\quad(0,1)\\to(2,1),\\quad(2,0)\\to(2,2),$$ 只剩一枚。对 $n=4,5$，按下列矩阵中标号从小到大的顺序，对同号三连格执行局部操作；箭头指向仍存在的支撑棋子，$*$ 表示最终保留的棋子：$$\\begin{array}{c|c}n=4&\\begin{matrix}*&3^{\\downarrow}&3&3\\\\5^{\\uparrow}&5&5&4^{\\leftarrow}\\\\2^{\\uparrow}&2&2&4\\\\1^{\\uparrow}&1&1&4\\end{matrix}\\end{array}$$ $$\\begin{array}{c|c}n=5&\\begin{matrix}3&4&5^{\\downarrow}&5&5\\\\3&4&6^{\\downarrow}&6&6\\\\3^{\\rightarrow}&4^{\\rightarrow}&*&8^{\\leftarrow}&7\\\\2^{\\uparrow}&2&2&8&7\\\\1^{\\uparrow}&1&1&8&7^{\\leftarrow}\\end{matrix}\\end{array}$$ 每个支撑格标号更大或为 $*$，故操作时仍有棋子；反方向所需空格在棋盘外或标号更小，故已为空。所有操作都合法。",
+        "每个不被 $3$ 整除的正整数反复减 $3$ 后都会落到 $1,2,4,5$ 之一。基础构造结合条带消去证明了充分性，结论得证。"
+      ]
+    }]
+  },
+  "imo-1993-q4": {
+    "summary": "For three planar points $P,Q,R$, let $m(PQR)$ be the shortest altitude of triangle $PQR$, with $m(PQR)=0$ when the points are collinear. Prove that for arbitrary planar points $A,B,C,X$, $$m(ABC)\\le m(ABX)+m(AXC)+m(XBC).$$",
+    "summaryZh": "对平面三点 $P,Q,R$，令 $m(PQR)$ 为三角形 $PQR$ 的最短高；若三点共线则规定 $m(PQR)=0$。证明任意平面点 $A,B,C,X$ 满足 $$m(ABC)\\le m(ABX)+m(AXC)+m(XBC).$$",
+    "answer": "The stated inequality always holds.",
+    "answerZh": "所述不等式恒成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1993/1993_eng.pdf#page=2",
+    "methods": [{
+      "title": "Relate the shortest altitude to area and use containment",
+      "titleZh": "用面积表示最短高并利用包含关系",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Geometric inequalities", "zh": "几何不等式"},
+        {"en": "Area decomposition", "zh": "面积分解"},
+        {"en": "Convexity and containment", "zh": "凸性与包含"}
+      ],
+      "steps": [
+        "If a nondegenerate triangle $T$ has area $[T]$ and longest side $L$, then its shortest altitude is $$m(T)=\\frac{2[T]}L.$$ We first prove a containment lemma: if $T\\subseteq T'$, then $m(T)\\le m(T')$.",
+        "Indeed, $T'$ lies in the strip between its longest side and the parallel line through the opposite vertex; the strip width is $m(T')$. Any triangle $PQR$ contained in a strip of width $w$ has $m(PQR)\\le w$: choose $P,R$ with extreme perpendicular coordinates, separated by $h\\le w$, and let the line through $Q$ parallel to the strip meet $PR$ at $S=(1-t)P+tR$. Then $2[PQR]=h\\,QS$ and $$QS\\le(1-t)QP+tQR\\le\\max(QP,QR),$$ so $m(PQR)\\le h\\le w$. Degenerate cases are immediate.",
+        "Let $ABC$ be nondegenerate and $L=\\max(AB,BC,CA)$. If $X$ lies in the closed triangle $ABC$, every side of each subtriangle is at most $L$; for example, from $X=\\alpha A+\\beta B+\\gamma C$ one gets $AX\\le\\beta AB+\\gamma AC\\le L$. Hence $$m(ABX)+m(AXC)+m(XBC)\\ge\\frac{2[ABX]+2[AXC]+2[XBC]}L=\\frac{2[ABC]}L=m(ABC).$$",
+        "Now let $X$ lie outside. If one of $A,B,C$ belongs to the triangle formed by the other three points, then $ABC$ is contained in one of $ABX,AXC,XBC$, and the containment lemma proves the result immediately.",
+        "Otherwise the four points form a convex quadrilateral. Relabel $A,B,C$ if necessary so its cyclic order is $A,B,X,C$, and let the diagonals $AX$ and $BC$ meet at $Y$. Applying the inside case to $Y\\in ABC$, and using $B,Y,C$ collinear, gives $$m(ABC)\\le m(ABY)+m(AYC).$$ Since $ABY\\subseteq ABX$ and $AYC\\subseteq AXC$, the containment lemma yields the required inequality. All configurations are covered."
+      ],
+      "stepsZh": [
+        "若非退化三角形 $T$ 的面积为 $[T]$、最长边为 $L$，则最短高为 $$m(T)=\\frac{2[T]}L.$$ 先证明包含引理：若 $T\\subseteq T'$，则 $m(T)\\le m(T')$。",
+        "事实上，$T'$ 位于以其最长边及过对顶点的平行线为边界的条带中，条带宽度正是 $m(T')$。任一位于宽度为 $w$ 的条带中的三角形 $PQR$ 都满足 $m(PQR)\\le w$：取垂直于条带方向坐标最小、最大的顶点 $P,R$，其间距为 $h\\le w$；过 $Q$ 作平行线交 $PR$ 于 $S=(1-t)P+tR$。则 $2[PQR]=h\\,QS$，并且 $$QS\\le(1-t)QP+tQR\\le\\max(QP,QR),$$ 故 $m(PQR)\\le h\\le w$。退化情形显然。",
+        "设 $ABC$ 非退化且 $L=\\max(AB,BC,CA)$。若 $X$ 位于闭三角形 $ABC$ 内，则三个小三角形的每条边都不超过 $L$；例如由 $X=\\alpha A+\\beta B+\\gamma C$ 得 $AX\\le\\beta AB+\\gamma AC\\le L$。因此 $$m(ABX)+m(AXC)+m(XBC)\\ge\\frac{2[ABX]+2[AXC]+2[XBC]}L=\\frac{2[ABC]}L=m(ABC).$$",
+        "若 $X$ 在外部，而 $A,B,C$ 中某一点位于其余三点组成的三角形内，则 $ABC$ 被 $ABX,AXC,XBC$ 中某一个包含，由包含引理立即得证。",
+        "否则四点构成凸四边形。必要时重标 $A,B,C$，使循环顺序为 $A,B,X,C$，令对角线 $AX$ 与 $BC$ 交于 $Y$。对 $Y\\in ABC$ 使用内部情形，且 $B,Y,C$ 共线，得到 $$m(ABC)\\le m(ABY)+m(AYC).$$ 又 $ABY\\subseteq ABX$、$AYC\\subseteq AXC$，由包含引理即得原不等式。所有情形均已覆盖。"
+      ]
+    }]
+  },
+  "imo-1993-q5": {
+    "summary": "Does there exist a strictly increasing function $f:\\mathbb N\\to\\mathbb N$ such that $f(1)=2$ and $f(f(n))=f(n)+n$ for every $n\\in\\mathbb N$?",
+    "summaryZh": "是否存在严格递增函数 $f:\\mathbb N\\to\\mathbb N$，使得 $f(1)=2$，并且对每个 $n\\in\\mathbb N$ 都有 $f(f(n))=f(n)+n$？",
+    "answer": "Yes. One example is $$f(n)=\\left\\lfloor\\frac{1+\\sqrt5}{2}n+\\frac12\\right\\rfloor.$$",
+    "answerZh": "存在。例如 $$f(n)=\\left\\lfloor\\frac{1+\\sqrt5}{2}n+\\frac12\\right\\rfloor.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1993/1993_eng.pdf#page=2",
+    "methods": [{
+      "title": "Round multiples of the golden ratio to the nearest integer",
+      "titleZh": "将黄金比例的倍数取最近整数",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Functional equations", "zh": "函数方程"},
+        {"en": "Golden ratio", "zh": "黄金比例"},
+        {"en": "Floor function", "zh": "下取整函数"}
+      ],
+      "steps": [
+        "Let $\\alpha=(1+\\sqrt5)/2$, so $\\alpha^2=\\alpha+1$ and $3/2<\\alpha<2$. Define $$f(n)=\\left\\lfloor\\alpha n+\\frac12\\right\\rfloor.$$ Then $f(n)\\in\\mathbb N$, and $f(1)=2$.",
+        "Because $\\alpha>1$, $$f(n+1)=\\left\\lfloor\\alpha n+\\frac12+\\alpha\\right\\rfloor\\ge\\left\\lfloor\\alpha n+\\frac12+1\\right\\rfloor=f(n)+1.$$ Thus $f$ is strictly increasing.",
+        "Fix $n$ and write $e=f(n)-\\alpha n$. From the definition, $-1/2<e\\le1/2$. Since $\\alpha(\\alpha-1)=1$, $$\\alpha f(n)-(f(n)+n)=(\\alpha-1)(\\alpha n+e)-n=(\\alpha-1)e.$$ Therefore its absolute value is less than $1/2$.",
+        "It follows that $$f(n)+n<\\alpha f(n)+\\frac12<f(n)+n+1.$$ Taking floors gives $$f(f(n))=\\left\\lfloor\\alpha f(n)+\\frac12\\right\\rfloor=f(n)+n.$$ Hence this explicit function meets every requirement."
+      ],
+      "stepsZh": [
+        "令 $\\alpha=(1+\\sqrt5)/2$，则 $\\alpha^2=\\alpha+1$ 且 $3/2<\\alpha<2$。定义 $$f(n)=\\left\\lfloor\\alpha n+\\frac12\\right\\rfloor.$$ 显然 $f(n)\\in\\mathbb N$，且 $f(1)=2$。",
+        "因为 $\\alpha>1$，$$f(n+1)=\\left\\lfloor\\alpha n+\\frac12+\\alpha\\right\\rfloor\\ge\\left\\lfloor\\alpha n+\\frac12+1\\right\\rfloor=f(n)+1.$$ 所以 $f$ 严格递增。",
+        "固定 $n$ 并令 $e=f(n)-\\alpha n$。由定义，$-1/2<e\\le1/2$。又因 $\\alpha(\\alpha-1)=1$，$$\\alpha f(n)-(f(n)+n)=(\\alpha-1)(\\alpha n+e)-n=(\\alpha-1)e.$$ 所以其绝对值小于 $1/2$。",
+        "因此 $$f(n)+n<\\alpha f(n)+\\frac12<f(n)+n+1.$$ 两边取下整得到 $$f(f(n))=\\left\\lfloor\\alpha f(n)+\\frac12\\right\\rfloor=f(n)+n.$$ 故该显式函数满足全部要求。"
+      ]
+    }]
+  },
+  "imo-1993-q6": {
+    "summary": "Arrange $n>1$ lamps $L_0,\\ldots,L_{n-1}$ cyclically, with $L_{n+k}=L_k$, initially all on. At step $s_i$, toggle $L_i$ exactly when $L_{i-1}$ is on. Prove: (a) after some positive $M(n)$ steps all lamps are on again; (b) for $n=2^k$, one may take $M(n)=n^2-1$; (c) for $n=2^k+1$, one may take $M(n)=n^2-n+1$.",
+    "summaryZh": "将 $n>1$ 盏灯 $L_0,\\ldots,L_{n-1}$ 排成圆环，并规定 $L_{n+k}=L_k$，初始全部点亮。在步骤 $s_i$，当且仅当 $L_{i-1}$ 亮着时切换 $L_i$ 的开关状态。证明：(a) 存在正整数 $M(n)$，使经过这些步骤后全部灯再次点亮；(b) 若 $n=2^k$，可取 $M(n)=n^2-1$；(c) 若 $n=2^k+1$，可取 $M(n)=n^2-n+1$。",
+    "answer": "Such an $M(n)$ always exists; the stated choices $n^2-1$ and $n^2-n+1$ work in cases (b) and (c), respectively.",
+    "answerZh": "$M(n)$ 总是存在；在 (b)、(c) 中分别可以取 $n^2-1$ 与 $n^2-n+1$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1993/1993_eng.pdf#page=2",
+    "methods": [{
+      "title": "Encode the process as an invertible linear map over $\\mathbb F_2$",
+      "titleZh": "把过程编码为 $\\mathbb F_2$ 上的可逆线性变换",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO problem paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Linear algebra over $\\mathbb F_2$", "zh": "$\\mathbb F_2$ 上的线性代数"},
+        {"en": "Finite-state dynamics", "zh": "有限状态动力系统"},
+        {"en": "Frobenius identity", "zh": "Frobenius 恒等式"}
+      ],
+      "steps": [
+        "Represent on/off by $1/0$ and calculate modulo $2$. Immediately before $s_t$, record the lamps in the rotating order $L_t,L_{t+1},\\ldots,L_{t+n-1}$. One step applies $$T(x_0,\\ldots,x_{n-1})=(x_1,\\ldots,x_{n-1},x_0+x_{n-1}).$$ Thus the state after $t$ steps is $T^t\\mathbf1$, where $\\mathbf1=(1,\\ldots,1)$.",
+        "The map is invertible, since $$T^{-1}(y_0,\\ldots,y_{n-1})=(y_{n-1}+y_{n-2},y_0,\\ldots,y_{n-2}).$$ Among the finitely many vectors, $T^a\\mathbf1=T^b\\mathbf1$ for some $0\\le a<b$. Applying $T^{-a}$ gives $T^{b-a}\\mathbf1=\\mathbf1$. This proves (a) with $M(n)=b-a>0$.",
+        "For any vector $v=(b_0,\\ldots,b_{n-1})$, extend the coordinates by $b_{r+n}=b_{r+n-1}+b_r$. Induction gives $T^rv=(b_r,\\ldots,b_{r+n-1})$, hence $$T^n=T^{n-1}+I.$$ Put $S=T^{-1}$; multiplying by $T^{-n}$ yields $$S^n=S+I.$$",
+        "Over characteristic $2$, $$(A+I)^{2^k}=A^{2^k}+I,$$ by repeated squaring. If $n=2^k$, then $$S^{n^2}=(S^n)^n=(S+I)^n=S^n+I=(S+I)+I=S.$$ Hence $S^{n^2-1}=I$, equivalently $T^{n^2-1}=I$, proving (b).",
+        "If $n=2^k+1$, put $q=2^k=n-1$. Then $$S^{nq}=(S^n)^q=(S+I)^q=S^q+I.$$ Multiplying by $S$ and using $q+1=n$ gives $$S^{nq+1}=S^{q+1}+S=S^n+S=(S+I)+S=I.$$ Therefore $T^{nq+1}=I$. Since $nq+1=n^2-n+1$, this proves (c)."
+      ],
+      "stepsZh": [
+        "用 $1/0$ 表示开/关，并模 $2$ 运算。在步骤 $s_t$ 之前按旋转顺序 $L_t,L_{t+1},\\ldots,L_{t+n-1}$ 记录状态。一步对应变换 $$T(x_0,\\ldots,x_{n-1})=(x_1,\\ldots,x_{n-1},x_0+x_{n-1}).$$ 所以经过 $t$ 步后的记录向量为 $T^t\\mathbf1$，其中 $\\mathbf1=(1,\\ldots,1)$。",
+        "该变换可逆，因为 $$T^{-1}(y_0,\\ldots,y_{n-1})=(y_{n-1}+y_{n-2},y_0,\\ldots,y_{n-2}).$$ 状态向量只有有限多个，故存在 $0\\le a<b$ 使 $T^a\\mathbf1=T^b\\mathbf1$。作用 $T^{-a}$ 得 $T^{b-a}\\mathbf1=\\mathbf1$。取 $M(n)=b-a>0$ 即证明 (a)。",
+        "对任意向量 $v=(b_0,\\ldots,b_{n-1})$，按 $b_{r+n}=b_{r+n-1}+b_r$ 延拓坐标。归纳得 $T^rv=(b_r,\\ldots,b_{r+n-1})$，于是 $$T^n=T^{n-1}+I.$$ 令 $S=T^{-1}$；两边乘 $T^{-n}$ 得 $$S^n=S+I.$$",
+        "在特征 $2$ 下，反复平方可得 $$(A+I)^{2^k}=A^{2^k}+I.$$ 若 $n=2^k$，则 $$S^{n^2}=(S^n)^n=(S+I)^n=S^n+I=(S+I)+I=S.$$ 故 $S^{n^2-1}=I$，等价地 $T^{n^2-1}=I$，证明 (b)。",
+        "若 $n=2^k+1$，令 $q=2^k=n-1$。则 $$S^{nq}=(S^n)^q=(S+I)^q=S^q+I.$$ 再乘 $S$ 并用 $q+1=n$，得到 $$S^{nq+1}=S^{q+1}+S=S^n+S=(S+I)+S=I.$$ 因而 $T^{nq+1}=I$。又 $nq+1=n^2-n+1$，故 (c) 成立。"
+      ]
+    }]
+  }
+}
