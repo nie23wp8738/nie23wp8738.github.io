@@ -1,0 +1,161 @@
+{
+  "usamo-1988-q1": {
+    "summary": "A rational number has a decimal expansion with at least one nonrepeating digit before its repeating block, written as $0.ab\\cdots k\\overline{pq\\cdots u}=m/n$ in lowest terms. Prove that $n$ is divisible by $2$ or $5$ (or both). For example, $0.011\\overline{36}=1/88$.",
+    "summaryZh": "一个有理数的小数展开在循环节之前至少有一位非循环数字，记为 $0.ab\\cdots k\\overline{pq\\cdots u}=m/n$，其中 $m,n$ 互素。证明 $n$ 能被 $2$ 或 $5$ 整除（也可能同时被二者整除）。例如 $0.011\\overline{36}=1/88$。",
+    "answer": "The reduced denominator $n$ has at least one factor $2$ or $5$.",
+    "answerZh": "约分后的分母 $n$ 至少含有因子 $2$ 或 $5$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1988_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Track the final digit before cancellation",
+        "titleZh": "追踪约分前分子的末位数字",
+        "credit": "Original bilingual exposition by DR.WANG, cross-checked against the AoPS/MAA problem archive and the John Scholes USAMO archive.",
+        "topics": [
+          {"en": "Repeating decimals", "zh": "循环小数"},
+          {"en": "Coprime reduction", "zh": "互素约分"},
+          {"en": "Modular arithmetic", "zh": "模运算"}
+        ],
+        "steps": [
+          "Let the nonrepeating prefix have $r\\ge1$ digits and value $A=ab\\cdots k$, and let the repeating block have $s\\ge1$ digits and value $B=pq\\cdots u$ (leading zeros are allowed). Then the decimal equals $$\\frac{A(10^s-1)+B}{10^r(10^s-1)}.$$",
+          "The displayed repeating block is assumed to begin at its first possible position. Consequently its final digit $u$ is different from the final prefix digit $k$: if $u=k$, the same periodic block could be shifted one place to the left, contradicting the chosen start of the repeating part.",
+          "Modulo $10$, the numerator is $$A(10^s-1)+B\\equiv -k+u\\not\\equiv0\\pmod {10}.$$ Thus the numerator is not divisible by $10$, whereas the denominator is divisible by $10$ because $r\\ge1$.",
+          "When the fraction is reduced, cancellation therefore cannot remove both a factor $2$ and a factor $5$ from the denominator: removing both would require the numerator to be divisible by $10$. Hence the reduced denominator $n$ is still divisible by $2$ or by $5$ (possibly by both)."
+        ],
+        "stepsZh": [
+          "设非循环前缀共有 $r\\ge1$ 位，对应整数 $A=ab\\cdots k$；循环节共有 $s\\ge1$ 位，对应整数 $B=pq\\cdots u$（允许前导零）。则该小数等于 $$\\frac{A(10^s-1)+B}{10^r(10^s-1)}.$$",
+          "题目所示循环节从最早可能的位置开始，因此循环节末位 $u$ 与非循环前缀末位 $k$ 不同；若 $u=k$，就可把同一周期向左移动一位，这与循环部分起点的选取矛盾。",
+          "对 $10$ 取模，分子满足 $$A(10^s-1)+B\\equiv-k+u\\not\\equiv0\\pmod {10}.$$ 所以分子不能被 $10$ 整除；另一方面，由于 $r\\ge1$，分母一定能被 $10$ 整除。",
+          "将分数约至最简时，不可能把分母中的一个因子 $2$ 和一个因子 $5$ 同时约掉；否则分子必须能被 $10$ 整除。因此最简分母 $n$ 中仍至少保留因子 $2$ 或因子 $5$，也可能二者都保留。"
+        ]
+      }
+    ]
+  },
+  "usamo-1988-q2": {
+    "summary": "The real cubic $x^3+ax^2+bx+c$ has three real roots $r\\ge s\\ge t$. Prove that $k=a^2-3b\\ge0$ and that $\\sqrt{k}\\le r-t$.",
+    "summaryZh": "实系数三次多项式 $x^3+ax^2+bx+c$ 有三个实根 $r\\ge s\\ge t$。证明 $k=a^2-3b\\ge0$，并且 $\\sqrt{k}\\le r-t$。",
+    "answer": "$k=\\tfrac12[(r-s)^2+(s-t)^2+(r-t)^2]\\ge0$, and $k\\le(r-t)^2$; hence $\\sqrt{k}\\le r-t$.",
+    "answerZh": "$k=\\tfrac12[(r-s)^2+(s-t)^2+(r-t)^2]\\ge0$，且 $k\\le(r-t)^2$，所以 $\\sqrt{k}\\le r-t$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1988_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Vieta and a factored remainder",
+        "titleZh": "利用韦达定理与余量因式分解",
+        "credit": "Original bilingual exposition by DR.WANG, cross-checked against the AoPS/MAA problem archive and the John Scholes USAMO archive.",
+        "topics": [
+          {"en": "Vieta's formulas", "zh": "韦达定理"},
+          {"en": "Polynomial roots", "zh": "多项式根"},
+          {"en": "Inequalities", "zh": "不等式"}
+        ],
+        "steps": [
+          "Vieta's formulas give $a=-(r+s+t)$ and $b=rs+st+tr$. Therefore $$k=(r+s+t)^2-3(rs+st+tr)=r^2+s^2+t^2-rs-st-tr.$$",
+          "Symmetrizing the last expression, $$k=\\frac12\\big((r-s)^2+(s-t)^2+(r-t)^2\\big)\\ge0.$$",
+          "To compare $k$ with the full spread, subtract: $$(r-t)^2-k=rs+st-rt-s^2=(r-s)(s-t).$$ Because $r\\ge s\\ge t$, both factors on the right are nonnegative, so $k\\le(r-t)^2$.",
+          "Both sides are nonnegative: $k\\ge0$ by the preceding identity and $r-t\\ge0$ by the ordering of the roots. Taking square roots gives $\\sqrt{k}\\le r-t$, as required."
+        ],
+        "stepsZh": [
+          "由韦达定理，$a=-(r+s+t)$ 且 $b=rs+st+tr$。因此 $$k=(r+s+t)^2-3(rs+st+tr)=r^2+s^2+t^2-rs-st-tr.$$",
+          "将上式对称化可得 $$k=\\frac12\\big((r-s)^2+(s-t)^2+(r-t)^2\\big)\\ge0.$$",
+          "再把 $k$ 与最大根、最小根之差的平方比较： $$(r-t)^2-k=rs+st-rt-s^2=(r-s)(s-t).$$ 因为 $r\\ge s\\ge t$，右侧两个因子都非负，所以 $k\\le(r-t)^2$。",
+          "前面已知 $k\\ge0$，根的次序又给出 $r-t\\ge0$。两边取非负平方根，得到 $\\sqrt{k}\\le r-t$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1988-q3": {
+    "summary": "Let $X=\\{1,2,\\ldots,20\\}$ and let $\\mathcal P$ be all $9$-element subsets of $X$. Prove that every map $f:\\mathcal P\\to X$ admits a $10$-element set $Y\\subset X$ such that $f(Y\\setminus\\{k\\})\\ne k$ for every $k\\in Y$.",
+    "summaryZh": "令 $X=\\{1,2,\\ldots,20\\}$，$\\mathcal P$ 为 $X$ 的所有 $9$ 元子集。证明：对任意映射 $f:\\mathcal P\\to X$，都存在一个 $10$ 元子集 $Y\\subset X$，使每个 $k\\in Y$ 都满足 $f(Y\\setminus\\{k\\})\\ne k$。",
+    "answer": "Such a set $Y$ always exists; otherwise the number of bad incidences would be at least $\\binom{20}{10}$ but at most $\\binom{20}{9}$, an impossibility.",
+    "answerZh": "这样的 $Y$ 必然存在；否则坏关联数至少为 $\\binom{20}{10}$，却又至多为 $\\binom{20}{9}$，产生矛盾。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1988_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Count bad incidences injectively",
+        "titleZh": "用单射计数坏关联",
+        "credit": "Original bilingual exposition by DR.WANG, cross-checked against the AoPS/MAA problem archive and the John Scholes USAMO archive.",
+        "topics": [
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Injective maps", "zh": "单射"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"}
+        ],
+        "steps": [
+          "Call an incidence $(Y,k)$ bad when $|Y|=10$, $k\\in Y$, and $f(Y\\setminus\\{k\\})=k$. We seek a set $Y$ having no bad incidence.",
+          "Map every bad incidence to the pair $$(S,k)=(Y\\setminus\\{k\\},k).$$ Here $S$ is a $9$-element subset, $k\\notin S$, and $f(S)=k$. This map is injective: from $(S,k)$ one recovers $Y=S\\cup\\{k\\}$.",
+          "For each $9$-element set $S$, the value $f(S)$ is fixed, so there is at most one pair $(S,k)$ of the required form. Hence the total number of bad incidences is at most $\\binom{20}{9}$.",
+          "If every $10$-element set $Y$ had a bad incidence, their total number would be at least the number of such sets, namely $\\binom{20}{10}$. But $$\\binom{20}{10}=\\frac{11}{10}\\binom{20}{9}>\\binom{20}{9},$$ a contradiction. Therefore some $Y$ has no bad incidence, which is exactly the claimed property."
+        ],
+        "stepsZh": [
+          "若 $|Y|=10$、$k\\in Y$ 且 $f(Y\\setminus\\{k\\})=k$，就把 $(Y,k)$ 称为一个坏关联。题目要找的正是一个不存在坏关联的集合 $Y$。",
+          "把每个坏关联映到 $$(S,k)=(Y\\setminus\\{k\\},k).$$ 此时 $S$ 是 $9$ 元子集，$k\\notin S$，并且 $f(S)=k$。这个映射是单射，因为由 $(S,k)$ 可唯一恢复 $Y=S\\cup\\{k\\}$。",
+          "对每个 $9$ 元集合 $S$，$f(S)$ 的值已经唯一确定，因此至多对应一个所需的 $(S,k)$。所以坏关联总数至多是 $\\binom{20}{9}$。",
+          "若每个 $10$ 元集合 $Y$ 都至少有一个坏关联，则坏关联总数至少为 $\\binom{20}{10}$。然而 $$\\binom{20}{10}=\\frac{11}{10}\\binom{20}{9}>\\binom{20}{9},$$ 矛盾。因此至少有一个 $Y$ 没有任何坏关联，也就满足题目要求。"
+        ]
+      }
+    ]
+  },
+  "usamo-1988-q4": {
+    "summary": "A triangle $ABC$ has incenter $I$. Prove that the circumcenters of triangles $IAB$, $IBC$, and $ICA$ lie on a circle centered at the circumcenter of $ABC$.",
+    "summaryZh": "三角形 $ABC$ 的内心为 $I$。证明：三角形 $IAB$、$IBC$、$ICA$ 的外心位于同一个圆上，并且该圆的圆心是三角形 $ABC$ 的外心。",
+    "answer": "The three circumcenters are the midpoints of the arcs $AB$, $BC$, and $CA$ not containing the opposite vertex; hence all lie on the circumcircle of $ABC$ itself.",
+    "answerZh": "这三个外心分别是外接圆上不含相对顶点的弧 $AB$、$BC$、$CA$ 的中点，因此它们都在 $ABC$ 自身的外接圆上。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1988_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Identify each center as an arc midpoint",
+        "titleZh": "把每个外心识别为弧中点",
+        "credit": "Original bilingual exposition by DR.WANG, cross-checked against the AoPS/MAA problem archive and the John Scholes USAMO archive; the equal-radius argument is supplied explicitly.",
+        "topics": [
+          {"en": "Incenter", "zh": "内心"},
+          {"en": "Circumcenter", "zh": "外心"},
+          {"en": "Arc midpoint", "zh": "弧中点"},
+          {"en": "Cyclic geometry", "zh": "圆几何"}
+        ],
+        "steps": [
+          "Let the internal angle bisector $AI$ meet the circumcircle of $ABC$ again at $A'$. Since $\\angle BAA'=\\angle A'AC$, the corresponding arcs $BA'$ and $A'C$ are equal. Thus $A'$ is the midpoint of the arc $BC$ not containing $A$, and in particular $A'B=A'C$.",
+          "We next prove $A'I=A'B$. Because $BI$ bisects angle $B$, $$\\angle A'BI=\\angle A'BC+\\angle CBI=\\frac A2+\\frac B2.$$ Also $A,I,A'$ are collinear, so $$\\angle BIA'=180^\\circ-\\angle BIA=180^\\circ-\\left(90^\\circ+\\frac C2\\right)=\\frac A2+\\frac B2.$$",
+          "Hence $\\angle A'BI=\\angle BIA'$, so triangle $A'BI$ is isosceles and $A'I=A'B$. Together with $A'B=A'C$, this gives $$A'I=A'B=A'C.$$ Therefore $A'$ is the circumcenter of triangle $IBC$.",
+          "Cyclically, the second intersections of $BI$ and $CI$ with the circumcircle are the circumcenters of $ICA$ and $IAB$, respectively. All three points lie on the circumcircle of $ABC$, whose center is the circumcenter of $ABC$. This very circumcircle is the required circle."
+        ],
+        "stepsZh": [
+          "令内角平分线 $AI$ 与三角形 $ABC$ 的外接圆再次相交于 $A'$。由于 $\\angle BAA'=\\angle A'AC$，它们所对的弧 $BA'$ 与 $A'C$ 相等。因此 $A'$ 是不含 $A$ 的弧 $BC$ 的中点，特别地 $A'B=A'C$。",
+          "下面证明 $A'I=A'B$。因为 $BI$ 平分角 $B$，所以 $$\\angle A'BI=\\angle A'BC+\\angle CBI=\\frac A2+\\frac B2.$$ 又因 $A,I,A'$ 共线，故 $$\\angle BIA'=180^\\circ-\\angle BIA=180^\\circ-\\left(90^\\circ+\\frac C2\\right)=\\frac A2+\\frac B2.$$",
+          "于是 $\\angle A'BI=\\angle BIA'$，三角形 $A'BI$ 为等腰三角形，从而 $A'I=A'B$。再结合 $A'B=A'C$，得到 $$A'I=A'B=A'C.$$ 所以 $A'$ 正是三角形 $IBC$ 的外心。",
+          "循环地，$BI$、$CI$ 与原外接圆的第二交点分别是三角形 $ICA$、$IAB$ 的外心。这三个点全都位于三角形 $ABC$ 的外接圆上，而该圆的圆心就是 $ABC$ 的外心。因此这个外接圆正是题目所要求的圆。"
+        ]
+      }
+    ]
+  },
+  "usamo-1988-q5": {
+    "summary": "Let $$p(x)=(1-x)^a(1-x^2)^b(1-x^3)^c\\cdots(1-x^{32})^k,$$ where the exponents are integers. The coefficient of $x$ is $-2$, while the coefficients of $x^2,x^3,\\ldots,x^{32}$ are all zero. Find the exponent $k$ of $(1-x^{32})$.",
+    "summaryZh": "设 $$p(x)=(1-x)^a(1-x^2)^b(1-x^3)^c\\cdots(1-x^{32})^k,$$ 其中各指数均为整数。展开后 $x$ 的系数为 $-2$，而 $x^2,x^3,\\ldots,x^{32}$ 的系数全为零。求 $(1-x^{32})$ 的指数 $k$。",
+    "answer": "$k=2^{27}-2^{11}$.",
+    "answerZh": "$k=2^{27}-2^{11}$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1988_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Take a formal logarithm and compare divisor sums",
+        "titleZh": "取形式对数并比较约数和",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the AoPS/MAA problem archive and the John Scholes USAMO archive.",
+        "topics": [
+          {"en": "Formal power series", "zh": "形式幂级数"},
+          {"en": "Generating functions", "zh": "生成函数"},
+          {"en": "Divisor sums", "zh": "约数和"},
+          {"en": "Coefficient comparison", "zh": "系数比较"}
+        ],
+        "steps": [
+          "Write the exponent of $(1-x^j)$ as $e_j$, so $e_1=a, e_2=b,\\ldots,e_{32}=k$. The coefficient conditions say $$p(x)=1-2x+O(x^{33}).$$ Since the constant term is $1$, formal logarithms are valid even when some integer exponents are negative.",
+          "Taking logarithms of the displayed approximation gives, through degree $32$, $$\\log p(x)=\\log(1-2x)+O(x^{33})=-\\sum_{n=1}^{32}\\frac{2^n}{n}x^n+O(x^{33}).$$",
+          "On the other hand, using $\\log(1-z)=-\\sum_{r\\ge1}z^r/r$, $$\\log p(x)=-\\sum_{j=1}^{32}e_j\\sum_{r\\ge1}\\frac{x^{jr}}r.$$ The coefficient of $x^n$ on this side is $$-\\frac1n\\sum_{j\\mid n}j e_j.$$",
+          "Comparing coefficients for every $1\\le n\\le32$ yields the divisor-sum relation $$\\sum_{j\\mid n}j e_j=2^n.$$",
+          "For $n=16$ this is $$e_1+2e_2+4e_4+8e_8+16e_{16}=2^{16},$$ while for $n=32$ it is the same left side plus $32e_{32}$, equal to $2^{32}$. Subtracting gives $$32k=32e_{32}=2^{32}-2^{16},$$ and therefore $$k=2^{27}-2^{11}.$$"
+        ],
+        "stepsZh": [
+          "把 $(1-x^j)$ 的指数记为 $e_j$，于是 $e_1=a,e_2=b,\\ldots,e_{32}=k$。题设系数条件等价于 $$p(x)=1-2x+O(x^{33}).$$ 因为常数项为 $1$，即使某些整数指数为负，也可以合法地使用形式幂级数的对数。",
+          "对上式取形式对数，并只保留到 $32$ 次项： $$\\log p(x)=\\log(1-2x)+O(x^{33})=-\\sum_{n=1}^{32}\\frac{2^n}{n}x^n+O(x^{33}).$$",
+          "另一方面，利用 $\\log(1-z)=-\\sum_{r\\ge1}z^r/r$，有 $$\\log p(x)=-\\sum_{j=1}^{32}e_j\\sum_{r\\ge1}\\frac{x^{jr}}r.$$ 这一表达式中 $x^n$ 的系数为 $$-\\frac1n\\sum_{j\\mid n}j e_j.$$",
+          "比较 $1\\le n\\le32$ 的各次系数，得到约数和关系 $$\\sum_{j\\mid n}j e_j=2^n.$$",
+          "取 $n=16$，得到 $$e_1+2e_2+4e_4+8e_8+16e_{16}=2^{16};$$ 取 $n=32$，左侧只比上式多一项 $32e_{32}$，并等于 $2^{32}$。两式相减： $$32k=32e_{32}=2^{32}-2^{16},$$ 因而 $$k=2^{27}-2^{11}.$$"
+        ]
+      }
+    ]
+  }
+}
