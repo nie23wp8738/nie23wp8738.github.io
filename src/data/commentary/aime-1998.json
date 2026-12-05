@@ -1,0 +1,107 @@
+{
+  "aime-1998-q1": {
+    "summary":"Determine the number of positive integers $k$ for which $12^{12}$ is the least common multiple of $6^6$, $8^8$, and $k$.",
+    "summaryZh":"求正整数 $k$ 的个数，使得 $6^6,8^8,k$ 的最小公倍数恰为 $12^{12}$。",
+    "answer":"025", "answerZh":"025",
+    "methods":[{"title":"Compare prime exponents","titleZh":"比较质因数指数","topics":[{"en":"Least common multiple","zh":"最小公倍数"},{"en":"Prime factorization","zh":"质因数分解"}],"steps":["Factor $12^{12}=2^{24}3^{12}$, $6^6=2^63^6$, and $8^8=2^{24}$. No prime other than $2$ or $3$ may divide $k$, so write $k=2^a3^b$.","The LCM has exponents $\\max(24,a)$ and $\\max(6,b)$. Equality with $2^{24}3^{12}$ requires $0\\le a\\le24$ and $b=12$.","There are $25$ choices for $a$ and one for $b$, hence $25$ values of $k$. In AIME format the answer is $025$."],"stepsZh":["分解得 $12^{12}=2^{24}3^{12}$、$6^6=2^63^6$、$8^8=2^{24}$。$k$ 不能含有 $2,3$ 以外的质因数，故设 $k=2^a3^b$。","最小公倍数中 $2,3$ 的指数分别为 $\\max(24,a)$ 与 $\\max(6,b)$。要等于 $2^{24}3^{12}$，必须有 $0\\le a\\le24$ 且 $b=12$。","$a$ 有 $25$ 种选择、$b$ 唯一，因此共有 $25$ 个 $k$；按 AIME 格式记为 $025$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/1"
+  },
+  "aime-1998-q2": {
+    "summary":"How many ordered pairs $(x,y)$ of positive integers satisfy both $x\\le2y\\le60$ and $y\\le2x\\le60$?",
+    "summaryZh":"有多少个正整数有序对 $(x,y)$ 同时满足 $x\\le2y\\le60$ 与 $y\\le2x\\le60$？",
+    "answer":"480", "answerZh":"480",
+    "methods":[{"title":"Complementary counting in a square","titleZh":"在正方形区域内补集计数","topics":[{"en":"Inequalities","zh":"不等式"},{"en":"Complementary counting","zh":"补集计数"},{"en":"Symmetry","zh":"对称性"}],"steps":["The upper bounds give $1\\le x,y\\le30$, so begin with the $30^2=900$ lattice points in that square.","The forbidden points with $y>2x$ number $\\sum_{x=1}^{14}(30-2x)=210$. By symmetry, another $210$ points satisfy $x>2y$.","The two forbidden sets are disjoint, since both strict inequalities cannot hold. Therefore the required count is $900-210-210=480$."],"stepsZh":["由上界可得 $1\\le x,y\\le30$，先取该正方形中的 $30^2=900$ 个整点。","满足 $y>2x$ 的禁区整点数为 $\\sum_{x=1}^{14}(30-2x)=210$。交换 $x,y$，满足 $x>2y$ 的也有 $210$ 个。","两个严格不等式不可能同时成立，所以两禁区不相交。所求为 $900-210-210=480$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/2"
+  },
+  "aime-1998-q3": {
+    "summary":"The curve $y^2+2xy+40|x|=400$ divides the plane into regions. Find the area of its bounded region.",
+    "summaryZh":"曲线 $y^2+2xy+40|x|=400$ 将平面分成若干区域，求其中有界区域的面积。",
+    "answer":"800", "answerZh":"800",
+    "methods":[{"title":"Resolve the absolute value into line segments","titleZh":"分段处理绝对值得到直线边界","topics":[{"en":"Absolute value","zh":"绝对值"},{"en":"Factoring","zh":"因式分解"},{"en":"Parallelogram area","zh":"平行四边形面积"}],"steps":["For $x\\ge0$, factor the equation as $(y+20)(y+2x-20)=0$. Thus the relevant rays lie on $y=-20$ and $y=20-2x$.","For $x\\le0$, it becomes $(y-20)(y+2x+20)=0$, giving rays on $y=20$ and $y=-20-2x$.","These four rays enclose a parallelogram whose horizontal base has length $20$ and whose vertical height is $40$. Its area is $20\\cdot40=800$."],"stepsZh":["当 $x\\ge0$ 时，方程可因式分解为 $(y+20)(y+2x-20)=0$，相应射线位于 $y=-20$ 与 $y=20-2x$ 上。","当 $x\\le0$ 时，方程化为 $(y-20)(y+2x+20)=0$，得到 $y=20$ 与 $y=-20-2x$ 上的射线。","四条射线围成一个平行四边形，水平底边长为 $20$，上下两边的距离为 $40$，故面积为 $20\\cdot40=800$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/3"
+  },
+  "aime-1998-q4": {
+    "summary":"Tiles numbered $1$ through $9$ are randomly dealt three apiece to three labelled players. If the probability that every player's three-number sum is odd is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh":"把编号 $1$ 至 $9$ 的九张牌随机分给三名有标号的玩家，每人三张。若三人的牌面和均为奇数的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer":"017", "answerZh":"017",
+    "methods":[{"title":"Distribute odd and even tiles","titleZh":"分别分配奇数牌与偶数牌","topics":[{"en":"Parity","zh":"奇偶性"},{"en":"Combinations","zh":"组合数"},{"en":"Probability","zh":"概率"}],"steps":["A three-tile sum is odd exactly when the hand contains one or three odd tiles. Since the deck has five odd tiles, their counts among the three players must be $3,1,1$.","Choose the player receiving three odd tiles, those three tiles, the assignment of the remaining odd tiles, and the two even tiles for one remaining player. This gives $3\\binom53\\cdot2\\binom42=360$ favourable deals.","There are $\\binom93\\binom63=1680$ labelled deals. Thus the probability is $360/1680=3/14$, and $m+n=17$, recorded as $017$."],"stepsZh":["三张牌之和为奇数，当且仅当手中有 $1$ 张或 $3$ 张奇数牌。九张牌中有五张奇数牌，所以三人的奇数牌数只能为 $3,1,1$。","依次选择拿三张奇数牌的玩家、其三张奇数牌、剩余两张奇数牌的分配方式，以及一名剩余玩家所得的两张偶数牌，共有 $3\\binom53\\cdot2\\binom42=360$ 种有利分法。","全部有标号分法为 $\\binom93\\binom63=1680$。概率为 $360/1680=3/14$，所以 $m+n=17$，记为 $017$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/4"
+  },
+  "aime-1998-q5": {
+    "summary":"For $A_k=\\dfrac{k(k-1)}2\\cos\\!\\left(\\dfrac{k(k-1)\\pi}{2}\\right)$, find $|A_{19}+A_{20}+\\cdots+A_{98}|$.",
+    "summaryZh":"定义 $A_k=\\dfrac{k(k-1)}2\\cos\\!\\left(\\dfrac{k(k-1)\\pi}{2}\\right)$，求 $|A_{19}+A_{20}+\\cdots+A_{98}|$。",
+    "answer":"040", "answerZh":"040",
+    "methods":[{"title":"Group four consecutive triangular numbers","titleZh":"按四个连续三角数分组","topics":[{"en":"Triangular numbers","zh":"三角数"},{"en":"Periodicity","zh":"周期性"},{"en":"Telescoping","zh":"裂项相消"}],"steps":["Let $T_k=k(k-1)/2$. Then $A_k=T_k(-1)^{T_k}$. The sign pattern by $k\\pmod4$ is $+,+,-,-$ for residues $0,1,2,3$.","Starting with $k\\equiv3\\pmod4$, a four-term block satisfies $A_k+A_{k+1}+A_{k+2}+A_{k+3}=(T_{k+1}-T_k)-(T_{k+3}-T_{k+2})=k-(k+2)=-2$.","The indices $19$ through $98$ form $80/4=20$ such blocks. The sum is $-40$, so its absolute value is $40$, recorded as $040$."],"stepsZh":["令 $T_k=k(k-1)/2$，则 $A_k=T_k(-1)^{T_k}$。按 $k\\pmod4$，符号在余数 $0,1,2,3$ 时依次为 $+,+,-,-$。","从 $k\\equiv3\\pmod4$ 开始的四项组满足 $A_k+A_{k+1}+A_{k+2}+A_{k+3}=(T_{k+1}-T_k)-(T_{k+3}-T_{k+2})=k-(k+2)=-2$。","$19$ 到 $98$ 共 $80$ 项，组成 $20$ 组，总和为 $-40$。取绝对值得 $40$，记为 $040$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/5"
+  },
+  "aime-1998-q6": {
+    "summary":"In parallelogram $ABCD$, extend $DA$ beyond $A$ to $P$. Line $PC$ meets $AB$ at $Q$ and diagonal $DB$ at $R$. Given $PQ=735$ and $QR=112$, find $RC$.",
+    "summaryZh":"在平行四边形 $ABCD$ 中，把 $DA$ 过 $A$ 延长至 $P$。直线 $PC$ 分别交 $AB$、对角线 $DB$ 于 $Q,R$。已知 $PQ=735,QR=112$，求 $RC$。",
+    "answer":"308", "answerZh":"308",
+    "methods":[{"title":"Use two similarity ratios","titleZh":"利用两组相似三角形","topics":[{"en":"Similar triangles","zh":"相似三角形"},{"en":"Parallelograms","zh":"平行四边形"},{"en":"Quadratic equations","zh":"二次方程"}],"steps":["Set $a=PA/AD$. From $AQ\\parallel DC$, triangles $PAQ$ and $PDC$ are similar, so $PQ/PC=a/(a+1)$.","Since $BC\\parallel PD$, triangles $RBC$ and $RDP$ are similar. Combining the corresponding ratios along $PC$ gives $PQ:QR:RC=a(a+2):1:(a+1)$.","Hence $a(a+2)=PQ/QR=735/112=105/16$. The positive root of $16a^2+32a-105=0$ is $a=7/4$.","Therefore $RC=(a+1)QR=(11/4)\\cdot112=308$."],"stepsZh":["设 $a=PA/AD$。由 $AQ\\parallel DC$，三角形 $PAQ$ 与 $PDC$ 相似，所以 $PQ/PC=a/(a+1)$。","又因 $BC\\parallel PD$，三角形 $RBC$ 与 $RDP$ 相似。把 $PC$ 上各段比例合并可得 $PQ:QR:RC=a(a+2):1:(a+1)$。","于是 $a(a+2)=PQ/QR=735/112=105/16$。方程 $16a^2+32a-105=0$ 的正根为 $a=7/4$。","故 $RC=(a+1)QR=(11/4)\\cdot112=308$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/6"
+  },
+  "aime-1998-q7": {
+    "summary":"Let $n$ be the number of ordered quadruples of positive odd integers $(x_1,x_2,x_3,x_4)$ whose sum is $98$. Find $n/100$.",
+    "summaryZh":"设 $n$ 为满足 $x_1+x_2+x_3+x_4=98$ 的正奇数有序四元组 $(x_1,x_2,x_3,x_4)$ 的个数，求 $n/100$。",
+    "answer":"196", "answerZh":"196",
+    "methods":[{"title":"Substitute and apply stars and bars","titleZh":"代换后使用隔板法","topics":[{"en":"Stars and bars","zh":"隔板法"},{"en":"Parity substitution","zh":"奇偶代换"}],"steps":["Write each positive odd integer as $x_i=2y_i-1$, where $y_i$ is a positive integer.","The equation becomes $2(y_1+y_2+y_3+y_4)-4=98$, or $y_1+y_2+y_3+y_4=51$.","Stars and bars gives $n=\\binom{50}{3}=19600$. Therefore $n/100=196$."],"stepsZh":["把每个正奇数写成 $x_i=2y_i-1$，其中 $y_i$ 为正整数。","原方程化为 $2(y_1+y_2+y_3+y_4)-4=98$，即 $y_1+y_2+y_3+y_4=51$。","由隔板法，$n=\\binom{50}{3}=19600$，所以 $n/100=196$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/7"
+  },
+  "aime-1998-q8": {
+    "summary":"A sequence begins $1000,x,1000-x,\\ldots$, and every later term equals the term two places earlier minus the preceding term. It stops at its first negative term. Find the positive integer $x$ that makes the sequence as long as possible.",
+    "summaryZh":"数列以 $1000,x,1000-x,\\ldots$ 开始，之后每项等于前两项中的较早一项减去紧邻前项；出现第一个负项时终止。求使数列长度最大的正整数 $x$。",
+    "answer":"618", "answerZh":"618",
+    "methods":[{"title":"Use Fibonacci coefficient bounds","titleZh":"利用斐波那契系数夹逼","topics":[{"en":"Linear recurrences","zh":"线性递推"},{"en":"Fibonacci numbers","zh":"斐波那契数列"},{"en":"Bounding","zh":"夹逼"}],"steps":["Successive terms are $1000-x,2x-1000,2000-3x,5x-3000,\\ldots$; their coefficients are Fibonacci numbers. With $F_1=F_2=1$, one obtains $a_{2k+1}=1000F_{2k-1}-xF_{2k}$ and $a_{2k+2}=xF_{2k+1}-1000F_{2k}$.","For both $a_{12}$ and $a_{13}$ to be nonnegative, $89x-55000\\ge0$ and $89000-144x\\ge0$. Thus $617.9\\ldots\\le x\\le618.05\\ldots$, whose only integer is $618$.","If $x\\le617$, $a_{12}<0$; if $x\\ge619$, $a_{13}<0$. For $x=618$ the sequence continues as $\\ldots,12,10,2,8,-6$, so no other positive integer lasts as long."],"stepsZh":["依次各项为 $1000-x,2x-1000,2000-3x,5x-3000,\\ldots$，其系数来自斐波那契数列。令 $F_1=F_2=1$，可得 $a_{2k+1}=1000F_{2k-1}-xF_{2k}$、$a_{2k+2}=xF_{2k+1}-1000F_{2k}$。","要使 $a_{12},a_{13}$ 均非负，需 $89x-55000\\ge0$ 且 $89000-144x\\ge0$，从而 $617.9\\ldots\\le x\\le618.05\\ldots$，区间内唯一整数为 $618$。","若 $x\\le617$，则 $a_{12}<0$；若 $x\\ge619$，则 $a_{13}<0$。当 $x=618$ 时末段为 $\\ldots,12,10,2,8,-6$，因此它确实给出最长数列。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/8"
+  },
+  "aime-1998-q9": {
+    "summary":"Two people independently arrive uniformly between 9 and 10 a.m. and each stays $m$ minutes. Their probability of meeting is $40\\%$. Write $m=a-b\\sqrt c$, where $a,b,c$ are positive integers and $c$ is square-free. Find $a+b+c$.",
+    "summaryZh":"两人独立地在上午 $9$ 点至 $10$ 点之间等可能到达，各停留 $m$ 分钟；两人相遇的概率为 $40\\%$。把 $m$ 写成 $a-b\\sqrt c$，其中 $a,b,c$ 为正整数且 $c$ 无平方因子，求 $a+b+c$。",
+    "answer":"087", "answerZh":"087",
+    "methods":[{"title":"Geometric probability in the arrival-time square","titleZh":"到达时刻正方形中的几何概率","topics":[{"en":"Geometric probability","zh":"几何概率"},{"en":"Complementary events","zh":"对立事件"}],"steps":["Let the arrival times be $x,y\\in[0,60]$. They meet exactly when $|x-y|<m$.","The non-meeting region comprises two right triangles with legs $60-m$, so its total area is $(60-m)^2$. Since non-meeting has probability $0.6$, $(60-m)^2=0.6\\cdot60^2=2160$.","Thus $60-m=12\\sqrt{15}$ and $m=60-12\\sqrt{15}$. Therefore $a+b+c=60+12+15=87$, recorded as $087$."],"stepsZh":["设两人的到达时刻分别为 $x,y\\in[0,60]$。两人相遇当且仅当 $|x-y|<m$。","不相遇区域由两个直角边长为 $60-m$ 的直角三角形组成，总面积为 $(60-m)^2$。不相遇概率为 $0.6$，故 $(60-m)^2=0.6\\cdot60^2=2160$。","因此 $60-m=12\\sqrt{15}$，即 $m=60-12\\sqrt{15}$。所以 $a+b+c=60+12+15=87$，记为 $087$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/9"
+  },
+  "aime-1998-q10": {
+    "summary":"Eight radius-$100$ spheres rest on a plane with centres at the vertices of a regular octagon, each tangent to its two neighbours. A ninth sphere rests on the plane at the centre and is tangent to all eight. If its radius is $a+b\\sqrt c$ with $c$ square-free, find $a+b+c$.",
+    "summaryZh":"八个半径为 $100$ 的球放在同一水平面上，其球心在正八边形的顶点，每球与相邻两球相切。第九个球也落在平面上，位于中央并与前八球都相切。若其半径为 $a+b\\sqrt c$，其中 $c$ 无平方因子，求 $a+b+c$。",
+    "answer":"152", "answerZh":"152",
+    "methods":[{"title":"Relate horizontal and vertical centre distances","titleZh":"分解球心距离的水平与竖直分量","topics":[{"en":"Sphere tangency","zh":"球的相切"},{"en":"Regular octagons","zh":"正八边形"},{"en":"Pythagorean theorem","zh":"勾股定理"}],"steps":["The octagon side is $200$. If its circumradius is $R$, then $200=2R\\sin22.5^\\circ$, so $R^2=20000(2+\\sqrt2)$.","If the central sphere has radius $r$, its centre is vertically $r-100$ from the other centres and horizontally $R$ from each. Tangency gives $R^2+(r-100)^2=(r+100)^2$.","Hence $R^2=400r$, so $r=50(2+\\sqrt2)=100+50\\sqrt2$. Therefore $a+b+c=100+50+2=152$."],"stepsZh":["正八边形边长为 $200$。设外接圆半径为 $R$，则 $200=2R\\sin22.5^\\circ$，从而 $R^2=20000(2+\\sqrt2)$。","设中央球半径为 $r$。其球心与其余球心的竖直距离为 $r-100$，水平距离为 $R$。相切条件给出 $R^2+(r-100)^2=(r+100)^2$。","故 $R^2=400r$，于是 $r=50(2+\\sqrt2)=100+50\\sqrt2$。所以 $a+b+c=152$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/10"
+  },
+  "aime-1998-q11": {
+    "summary":"In a cube, $AB,BC,CD$ are three consecutive mutually perpendicular edges and $AD$ is a space diagonal. Points $P\\in AB$, $Q\\in BC$, $R\\in CD$ satisfy $AP=5$, $PB=15$, $BQ=15$, and $CR=10$. Find the area of the polygon cut from the cube by plane $PQR$.",
+    "summaryZh":"在一个立方体中，$AB,BC,CD$ 是依次连接且两两垂直的三条棱，$AD$ 是体对角线。点 $P\\in AB,Q\\in BC,R\\in CD$ 满足 $AP=5,PB=15,BQ=15,CR=10$。求平面 $PQR$ 截立方体所得截面多边形的面积。",
+    "answer":"525", "answerZh":"525",
+    "methods":[{"title":"Project the plane section onto a coordinate face","titleZh":"把截面投影到坐标面","topics":[{"en":"Solid geometry","zh":"立体几何"},{"en":"Coordinate planes","zh":"空间坐标"},{"en":"Area projection","zh":"面积投影"}],"steps":["The cube side is $20$. Set $B=(0,0,0)$, $A=(20,0,0)$, $C=(0,20,0)$, $D=(0,20,20)$. Then $P=(15,0,0)$, $Q=(0,15,0)$, $R=(0,20,10)$.","Plane $PQR$ has equation $2x+2y-z=30$. The cube condition $0\\le z\\le20$ becomes $15\\le x+y\\le25$ in the $20\\times20$ projection square.","This projected strip has area $20^2-2\\cdot(15^2/2)=175$. A normal vector is $(2,2,-1)$, whose unit vertical component has magnitude $1/3$, so projection divides the true area by $3$.","The section area is therefore $3\\cdot175=525$."],"stepsZh":["立方体棱长为 $20$。取 $B=(0,0,0)$、$A=(20,0,0)$、$C=(0,20,0)$、$D=(0,20,20)$，则 $P=(15,0,0)$、$Q=(0,15,0)$、$R=(0,20,10)$。","平面 $PQR$ 的方程为 $2x+2y-z=30$。立方体中的限制 $0\\le z\\le20$ 投影到 $xy$ 平面后化为 $15\\le x+y\\le25$。","该投影带在 $20\\times20$ 正方形内的面积为 $20^2-2\\cdot(15^2/2)=175$。平面法向量可取 $(2,2,-1)$，其单位法向量的竖直分量绝对值为 $1/3$，故投影面积是真实面积的 $1/3$。","所以截面面积为 $3\\cdot175=525$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/11"
+  },
+  "aime-1998-q12": {
+    "summary":"In equilateral triangle $ABC$, let $D,E,F$ be the midpoints of $BC,CA,AB$. Points $P\\in DE$, $Q\\in EF$, $R\\in FD$ satisfy $P\\in CQ$, $Q\\in AR$, and $R\\in BP$. If $[ABC]/[PQR]=a+b\\sqrt c$ with $c$ square-free, find $a^2+b^2+c^2$.",
+    "summaryZh":"在等边三角形 $ABC$ 中，$D,E,F$ 分别为 $BC,CA,AB$ 的中点。点 $P\\in DE,Q\\in EF,R\\in FD$，且 $P\\in CQ,Q\\in AR,R\\in BP$。若 $[ABC]/[PQR]=a+b\\sqrt c$，其中 $c$ 无平方因子，求 $a^2+b^2+c^2$。",
+    "answer":"083", "answerZh":"083",
+    "methods":[{"title":"Parameterize the medial triangle","titleZh":"参数化中位三角形","topics":[{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Collinearity","zh":"共线"},{"en":"Area ratios","zh":"面积比"}],"steps":["Parameterize $P=D+x(E-D)$, $Q=E+y(F-E)$, and $R=F+z(D-F)$. The three collinearities yield $x(1+y)=1$, $y(1+z)=1$, and $z(1+x)=1$.","Substitution gives $x=(x+2)/(2x+3)$, hence $x^2+x-1=0$. Positivity and cyclic symmetry give $x=y=z=t=(\\sqrt5-1)/2$.","Thus $PQR$ is equilateral and has the same centre $G$ as $ABC$. In coordinates $A=(0,\\sqrt3)$, $B=(-1,0)$, $C=(1,0)$, direct calculation gives $GA^2=4/3$ and $GP^2=7/3-\\sqrt5$.","For concentric equilateral triangles the area ratio equals $GA^2/GP^2=7+3\\sqrt5$. Hence $(a,b,c)=(7,3,5)$ and $a^2+b^2+c^2=49+9+25=83$, recorded as $083$."],"stepsZh":["参数化 $P=D+x(E-D)$、$Q=E+y(F-E)$、$R=F+z(D-F)$。三个共线条件分别给出 $x(1+y)=1$、$y(1+z)=1$、$z(1+x)=1$。","连续代入得 $x=(x+2)/(2x+3)$，所以 $x^2+x-1=0$。由正性和循环对称性，$x=y=z=t=(\\sqrt5-1)/2$。","因此 $PQR$ 也是等边三角形，并与 $ABC$ 有共同中心 $G$。取 $A=(0,\\sqrt3)$、$B=(-1,0)$、$C=(1,0)$，直接计算得 $GA^2=4/3$、$GP^2=7/3-\\sqrt5$。","同心等边三角形的面积比等于相应中心距平方比，故 $[ABC]/[PQR]=GA^2/GP^2=7+3\\sqrt5$。于是 $(a,b,c)=(7,3,5)$，所求为 $49+9+25=83$，记为 $083$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/12"
+  },
+  "aime-1998-q13": {
+    "summary":"For an increasing finite set $\\{a_1<\\cdots<a_n\\}$, define its complex power sum as $a_1i+a_2i^2+\\cdots+a_ni^n$. Let $S_n$ be the sum of these quantities over all nonempty subsets of $\\{1,2,\\ldots,n\\}$. Given $S_8=-176-64i$ and $S_9=p+qi$, find $|p|+|q|$.",
+    "summaryZh":"对递增排列的有限集合 $\\{a_1<\\cdots<a_n\\}$，定义其复幂和为 $a_1i+a_2i^2+\\cdots+a_ni^n$。令 $S_n$ 为 $\\{1,2,\\ldots,n\\}$ 的所有非空子集的复幂和之总和。已知 $S_8=-176-64i$ 且 $S_9=p+qi$，求 $|p|+|q|$。",
+    "answer":"368", "answerZh":"368",
+    "methods":[{"title":"Split subsets according to whether they contain 9","titleZh":"按是否含有 9 分类子集","topics":[{"en":"Complex numbers","zh":"复数"},{"en":"Binomial theorem","zh":"二项式定理"},{"en":"Recurrences","zh":"递推"}],"steps":["Subsets not containing $9$ contribute $S_8$. A subset containing $9$ is $T\\cup\\{9\\}$ with $T\\subseteq\\{1,\\ldots,8\\}$; summing the contribution of its elements in $T$ gives another $S_8$.","If $|T|=k$, the last element $9$ contributes $9i^{k+1}$. Summing this over all $T$ gives $9i\\sum_{k=0}^8\\binom8k i^k=9i(1+i)^8$.","Since $(1+i)^8=16$, $S_9=2S_8+144i=2(-176-64i)+144i=-352+16i$. Thus $|p|+|q|=352+16=368$."],"stepsZh":["不含 $9$ 的子集贡献 $S_8$。含 $9$ 的子集可写成 $T\\cup\\{9\\}$，其中 $T\\subseteq\\{1,\\ldots,8\\}$；把这些子集内属于 $T$ 的各项相加，又得到一个 $S_8$。","若 $|T|=k$，末项 $9$ 的贡献为 $9i^{k+1}$。对所有 $T$ 求和得到 $9i\\sum_{k=0}^8\\binom8k i^k=9i(1+i)^8$。","由于 $(1+i)^8=16$，故 $S_9=2S_8+144i=2(-176-64i)+144i=-352+16i$。所以 $|p|+|q|=368$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/13"
+  },
+  "aime-1998-q14": {
+    "summary":"Positive integers $m\\le n\\le p$ satisfy $2mnp=(m+2)(n+2)(p+2)$. Find the largest possible value of $p$.",
+    "summaryZh":"正整数 $m\\le n\\le p$ 满足 $2mnp=(m+2)(n+2)(p+2)$，求 $p$ 的最大可能值。",
+    "answer":"130", "answerZh":"130",
+    "methods":[{"title":"Bound the smallest dimension and factor","titleZh":"限制最小维度并配方因式分解","topics":[{"en":"Diophantine equations","zh":"丢番图方程"},{"en":"Factoring","zh":"因式分解"},{"en":"Bounding","zh":"估界"}],"steps":["Dividing by $mnp$ gives $(1+2/m)(1+2/n)(1+2/p)=2$. The cases $m=1,2$ are impossible because the first factor is already at least $2$ while the other factors exceed $1$.","If $m\\ge5$, then $n\\ge5$ and the first two factors are at most $(7/5)^2=49/25$, forcing $1+2/p\\ge50/49$ and hence $p\\le98$. For $m=4$, rearrangement gives $(n-6)(p-6)=48$, so $p\\le54$.","For $m=3$, the equation becomes $6np=5(n+2)(p+2)$, equivalent to $(n-10)(p-10)=120$.","The largest $p$ occurs for the smallest positive factor $n-10=1$, giving $n=11$ and $p=130$. This exceeds all bounds from the other cases, and direct substitution verifies it."],"stepsZh":["两边除以 $mnp$ 得 $(1+2/m)(1+2/n)(1+2/p)=2$。当 $m=1,2$ 时，第一个因子已经不小于 $2$，而其余因子大于 $1$，故不可能。","若 $m\\ge5$，则 $n\\ge5$，前两个因子至多为 $(7/5)^2=49/25$，所以 $1+2/p\\ge50/49$，即 $p\\le98$。当 $m=4$ 时，整理得 $(n-6)(p-6)=48$，故 $p\\le54$。","当 $m=3$ 时，方程化为 $6np=5(n+2)(p+2)$，等价于 $(n-10)(p-10)=120$。","为了使 $p$ 最大，取最小正因子 $n-10=1$，得到 $n=11,p=130$。它超过其他情形的上界，且代回原式成立。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/14"
+  },
+  "aime-1998-q15": {
+    "summary":"A domino is an ordered pair $(i,j)$ of distinct positive integers. In a proper sequence, consecutive pairs link because the next first coordinate equals the previous second coordinate; no pair is repeated, and $(i,j)$ and $(j,i)$ may not both occur. Using only coordinates at most $40$, find the maximum possible sequence length.",
+    "summaryZh":"把不同正整数构成的有序对 $(i,j)$ 称为多米诺。一个合法序列要求相邻两对首尾相接，即后一对的第一坐标等于前一对的第二坐标；不得重复使用有序对，也不得同时使用 $(i,j)$ 与 $(j,i)$。若坐标均不超过 $40$，求合法序列的最大长度。",
+    "answer":"761", "answerZh":"761",
+    "methods":[{"title":"Delete a minimum parity-correcting matching","titleZh":"删去最小奇偶校正匹配","topics":[{"en":"Graph theory","zh":"图论"},{"en":"Euler trails","zh":"欧拉迹"},{"en":"Parity","zh":"奇偶性"}],"steps":["Ignore orientation temporarily. The available dominos correspond to the $\\binom{40}{2}=780$ edges of $K_{40}$, and a proper sequence is a trail using each undirected edge at most once.","A trail has at most two odd-degree vertices in its used-edge graph. Every vertex of $K_{40}$ has odd degree $39$, so the unused-edge graph must have at least $38$ odd-degree vertices. It therefore needs at least $38/2=19$ edges.","Hence at most $780-19=761$ edges can be used. To attain this, omit a matching of $19$ disjoint edges covering vertices $3$ through $40$.","The remaining graph is connected and has only vertices $1$ and $2$ of odd degree, so it has an Euler trail through all $761$ remaining edges. Orienting edges along that trail gives a proper domino sequence of length $761$."],"stepsZh":["先忽略方向。可用多米诺对应完全图 $K_{40}$ 的 $\\binom{40}{2}=780$ 条无向边，合法序列就是一条不重复用边的迹。","一条迹所用边构成的图至多有两个奇度顶点。$K_{40}$ 的每个顶点度数为奇数 $39$，因此未使用边构成的图至少要有 $38$ 个奇度顶点，从而至少含 $38/2=19$ 条边。","所以最多可使用 $780-19=761$ 条边。为达到上界，删去覆盖顶点 $3$ 到 $40$ 的 $19$ 条两两不相交边。","剩余图连通，且仅顶点 $1,2$ 为奇度顶点，因此存在经过全部 $761$ 条边的欧拉迹。沿欧拉迹方向给每条边定向，即得到长度 $761$ 的合法多米诺序列。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1998/problem/15"
+  }
+}
