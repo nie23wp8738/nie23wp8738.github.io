@@ -1,0 +1,236 @@
+{
+  "usamo-2004-q1": {
+    "summary": "A convex quadrilateral $ABCD$ is tangent to one circle, and every interior angle and exterior angle is at least $60^\\circ$. Prove $$\\frac13|AB^3-AD^3|\\le |BC^3-CD^3|\\le 3|AB^3-AD^3|,$$ and determine all equality cases.",
+    "summaryZh": "凸四边形 $ABCD$ 外切于同一个圆，并且每个内角和外角都不小于 $60^\\circ$。证明 $$\\frac13|AB^3-AD^3|\\le |BC^3-CD^3|\\le 3|AB^3-AD^3|,$$ 并确定全部等号情形。",
+    "answer": "Both bounds hold. Equality in either bound occurs exactly when $ABCD$ is a kite with $AB=AD$ and $BC=CD$; then both cubic differences are zero.",
+    "answerZh": "两个界都成立。任一侧取等当且仅当 $ABCD$ 为满足 $AB=AD$、$BC=CD$ 的筝形；此时两个三次差都为零。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2004-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Factor the cubic differences and compare the diagonal twice",
+        "titleZh": "分解三次差并从两侧比较对角线",
+        "credit": "Original bilingual teaching exposition by DR.WANG; the statement and equality case were checked against Evan Chen's published USAMO 2004 notes and the organizers' solution.",
+        "topics": [
+          {"en": "Tangential quadrilaterals", "zh": "外切四边形"},
+          {"en": "Law of cosines", "zh": "余弦定理"},
+          {"en": "Polynomial factorization", "zh": "多项式因式分解"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "Write $x=AB$, $y=AD$, $u=BC$, and $v=CD$. Equal tangent lengths from each vertex give Pitot's relation $x+v=u+y$, hence $$|x-y|=|u-v|.\\tag{1}$$ If this common difference is zero, then $x=y$ and $u=v$, so both sides of the desired inequality are zero. This is precisely the kite equality case.",
+          "Assume now that the common difference is nonzero. Factoring cubes and using (1), the lower estimate is equivalent to $$u^2+uv+v^2\\ge \\frac13(x^2+xy+y^2).\\tag{2}$$",
+          "The angle assumptions say $60^\\circ\\le \\angle BAD,\\angle BCD\\le120^\\circ$. Thus $\\cos\\angle BCD\\ge-1/2$ and the cosine rule gives $$u^2+uv+v^2\\ge u^2+v^2-2uv\\cos\\angle BCD=BD^2.$$",
+          "Applying the cosine rule in triangle $BAD$ and using $\\cos\\angle BAD\\le1/2$, $$BD^2=x^2+y^2-2xy\\cos\\angle BAD\\ge x^2+y^2-xy.$$ Finally, $$x^2+y^2-xy-\\frac13(x^2+xy+y^2)=\\frac23(x-y)^2\\ge0,$$ proving (2) and hence the lower bound.",
+          "Interchange the roles of the opposite vertices $A$ and $C$. The same lower estimate then reads $$\\frac13|BC^3-CD^3|\\le |AB^3-AD^3|,$$ which is exactly the upper bound in the original ordering.",
+          "If the common difference is nonzero, equality in the lower-bound chain would force $x=y$ in its final step, a contradiction. The same applies after interchanging $A$ and $C$. Consequently equality can occur only in the zero-difference case from Step 1, namely $AB=AD$ and $BC=CD$; every such kite does give equality in both bounds."
+        ],
+        "stepsZh": [
+          "记 $x=AB$、$y=AD$、$u=BC$、$v=CD$。由同一点引圆的两条切线等长，外切四边形满足 Pitot 关系 $x+v=u+y$，所以 $$|x-y|=|u-v|\\tag{1}$$ 若这个公共差为零，则 $x=y$ 且 $u=v$，目标不等式两边都为零。这正是筝形的等号情形。",
+          "以下设公共差非零。把三次差因式分解并使用 (1)，下界等价于 $$u^2+uv+v^2\\ge \\frac13(x^2+xy+y^2)\\tag{2}$$",
+          "角度条件给出 $60^\\circ\\le \\angle BAD,\\angle BCD\\le120^\\circ$。因此 $\\cos\\angle BCD\\ge-1/2$，由余弦定理，$$u^2+uv+v^2\\ge u^2+v^2-2uv\\cos\\angle BCD=BD^2$$",
+          "再在三角形 $BAD$ 中使用余弦定理，并利用 $\\cos\\angle BAD\\le1/2$，得到 $$BD^2=x^2+y^2-2xy\\cos\\angle BAD\\ge x^2+y^2-xy$$ 最后，$$x^2+y^2-xy-\\frac13(x^2+xy+y^2)=\\frac23(x-y)^2\\ge0,$$ 故 (2) 成立，从而得到下界。",
+          "交换对顶点 $A,C$ 的角色，完全相同的下界变成 $$\\frac13|BC^3-CD^3|\\le |AB^3-AD^3|,$$ 这恰好就是原顺序中的上界。",
+          "当公共差非零时，下界推导的最后一步若取等便要求 $x=y$，产生矛盾；交换 $A,C$ 后也一样。因此等号只能出现在第 1 步的零差情形，即 $AB=AD$ 且 $BC=CD$。反过来，每个这样的筝形确实使两侧同时取等。"
+        ]
+      }
+    ]
+  },
+  "usamo-2004-q2": {
+    "summary": "Integers $a_1,\\ldots,a_n$ have greatest common divisor $1$. A set $S$ of integers contains every $a_i$ and every difference $a_i-a_j$. It also has the rule: whenever $x,y,x+y\\in S$, one also has $x-y\\in S$. Prove that $S=\\mathbb Z$.",
+    "summaryZh": "整数 $a_1,\\ldots,a_n$ 的最大公因数为 $1$。整数集合 $S$ 包含每个 $a_i$ 以及每个差 $a_i-a_j$；并且只要 $x,y,x+y\\in S$，就有 $x-y\\in S$。证明 $S=\\mathbb Z$。",
+    "answer": "$S=\\mathbb Z$. In fact every integral linear combination of $a_1,\\ldots,a_n$ belongs to $S$, so Bezout gives $1\\in S$ and then every integer belongs to $S$.",
+    "answerZh": "$S=\\mathbb Z$。事实上，$a_1,\\ldots,a_n$ 的每个整系数线性组合都属于 $S$；由 Bézout 定理得到 $1\\in S$，进而所有整数都属于 $S$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2004-notes.pdf#page=4",
+    "methods": [
+      {
+        "title": "Build all integer combinations, then invoke Bezout",
+        "titleZh": "构造所有整系数组合，再使用 Bézout 定理",
+        "credit": "Original bilingual teaching exposition by DR.WANG; checked against the published organizer/Evan Chen argument, including its necessary parity step.",
+        "topics": [
+          {"en": "Bezout identity", "zh": "Bézout 恒等式"},
+          {"en": "Integer linear combinations", "zh": "整系数线性组合"},
+          {"en": "Induction", "zh": "归纳法"},
+          {"en": "Parity adjustment", "zh": "奇偶性调整"}
+        ],
+        "steps": [
+          "Taking $i=j$ in the difference condition gives $0\\in S$. If $s\\in S$, apply the closure rule to $x=0$, $y=s$, and $x+y=s$ to obtain $-s\\in S$. Thus $S$ is closed under changing signs.",
+          "First prove a two-generator lemma: for any indices $i,j$ and integers $c,d$, $$ca_i+da_j\\in S.\\tag{1}$$ The starting values $a_i,a_j,a_i-a_j$ are in $S$; using $x=a_i$, $y=-a_j$, and $x+y=a_i-a_j$ also gives $a_i+a_j\\in S$. Now induct on $|c|+|d|$. For example, when $c\\ge2$, the induction hypothesis contains $X=(c-1)a_i+da_j$, $-a_i$, and $X-a_i=(c-2)a_i+da_j$; applying the rule to $x=X$, $y=-a_i$, and $x+y=X-a_i$ gives $X+a_i=ca_i+da_j$. If $c$ is too small, use the identical reduction in $d$; sign changes from Step 1 handle negative coefficients. The cases with total coefficient size at most $2$ are exactly the elements already listed, so (1) follows.",
+          "We now induct on the number $m$ of nonzero terms to prove $$T=c_1a_{i_1}+\\cdots+c_ma_{i_m}\\in S.\\tag{2}$$ The cases $m\\le2$ are covered by (1). Suppose $m\\ge3$ and one coefficient, say $c_1$, is even. Define $$x=\\frac{c_1}{2}a_{i_1}+\\sum_{k=3}^m c_ka_{i_k},\\qquad y=-\\frac{c_1}{2}a_{i_1}-c_2a_{i_2}.$$ Each of $x,y$, and $$x+y=-c_2a_{i_2}+\\sum_{k=3}^m c_ka_{i_k}$$ uses at most $m-1$ nonzero generators, so all three are in $S$ by induction. The closure rule gives $x-y=T\\in S$.",
+          "It remains to remove the apparent obstruction when all $c_k$ are odd. Consider the first two represented integers and put $$g=\\gcd(a_{i_1},a_{i_2}),\\qquad u=a_{i_1}/g,\\quad v=a_{i_2}/g.$$ Since $\\gcd(u,v)=1$, at least one of $u,v$ is odd; relabel so that $u$ is odd. Adding the zero relation $va_{i_1}-ua_{i_2}=0$ rewrites the same target as $$(c_1+v)a_{i_1}+(c_2-u)a_{i_2}+\\sum_{k=3}^m c_ka_{i_k}.$$ The coefficient $c_2-u$ is even. If it is zero, the induction hypothesis already applies; otherwise the even-coefficient case from Step 3 applies. This completes (2).",
+          "By Bezout's identity there are integers $r_1,\\ldots,r_n$ such that $r_1a_1+\\cdots+r_na_n=1$. Step 4 therefore gives $1\\in S$. Applying the two-generator lemma to $1$ (or its one-generator specialization) gives every multiple $z\\cdot1\\in S$ for $z\\in\\mathbb Z$. Hence $S=\\mathbb Z$."
+        ],
+        "stepsZh": [
+          "在差条件中取 $i=j$，得到 $0\\in S$。若 $s\\in S$，对 $x=0$、$y=s$、$x+y=s$ 使用封闭规则，便得到 $-s\\in S$。所以 $S$ 对取相反数封闭。",
+          "先证明二生成元引理：任取指标 $i,j$ 和整数 $c,d$，都有 $$ca_i+da_j\\in S\\tag{1}$$ 起始元素 $a_i,a_j,a_i-a_j$ 都在 $S$ 中；再对 $x=a_i$、$y=-a_j$、$x+y=a_i-a_j$ 使用规则，可得 $a_i+a_j\\in S$。现在对 $|c|+|d|$ 归纳。例如当 $c\\ge2$ 时，归纳假设已给出 $X=(c-1)a_i+da_j$、$-a_i$ 和 $X-a_i=(c-2)a_i+da_j$；对 $x=X$、$y=-a_i$、$x+y=X-a_i$ 使用规则，得到 $X+a_i=ca_i+da_j$。若 $c$ 太小，就对 $d$ 作完全相同的约化；负系数由第 1 步的取相反数处理。系数绝对值之和不超过 $2$ 的基例正是前面已列出的元素，因此 (1) 成立。",
+          "现在对非零项个数 $m$ 归纳，证明 $$T=c_1a_{i_1}+\\cdots+c_ma_{i_m}\\in S\\tag{2}$$ 当 $m\\le2$ 时由 (1) 成立。设 $m\\ge3$，并且某个系数（不妨为 $c_1$）是偶数。令 $$x=\\frac{c_1}{2}a_{i_1}+\\sum_{k=3}^m c_ka_{i_k},\\qquad y=-\\frac{c_1}{2}a_{i_1}-c_2a_{i_2}$$ $x,y$ 以及 $$x+y=-c_2a_{i_2}+\\sum_{k=3}^m c_ka_{i_k}$$ 都至多使用 $m-1$ 个非零生成元，故由归纳假设均属于 $S$。封闭规则于是给出 $x-y=T\\in S$。",
+          "还需处理所有 $c_k$ 都是奇数的情形。考察前两个生成元，记 $$g=\\gcd(a_{i_1},a_{i_2}),\\qquad u=a_{i_1}/g,\\quad v=a_{i_2}/g$$ 因为 $\\gcd(u,v)=1$，$u,v$ 中至少一个是奇数；重编号后设 $u$ 为奇数。把零关系 $va_{i_1}-ua_{i_2}=0$ 加入原表示，同一目标可改写为 $$(c_1+v)a_{i_1}+(c_2-u)a_{i_2}+\\sum_{k=3}^m c_ka_{i_k}$$ 此时 $c_2-u$ 为偶数。若它为零，直接使用归纳假设；否则使用第 3 步的偶系数情形。于是 (2) 完全得证。",
+          "由 Bézout 恒等式，存在整数 $r_1,\\ldots,r_n$ 使 $r_1a_1+\\cdots+r_na_n=1$。第 4 步给出 $1\\in S$。再把二生成元引理用于 $1$（或使用其单生成元特例），可知任意 $z\\in\\mathbb Z$ 都满足 $z\\cdot1\\in S$。所以 $S=\\mathbb Z$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2004-q3": {
+    "summary": "Determine all real $k>0$ for which a $1\\times k$ rectangle can be cut into exactly two polygons that are similar but not congruent.",
+    "summaryZh": "求所有实数 $k>0$，使得一个 $1\\times k$ 的矩形能够恰好分割成两个相似但不全等的多边形。",
+    "answer": "The dissection is possible for every $k>0$ except $k=1$.",
+    "answerZh": "除 $k=1$ 外，每个 $k>0$ 都可以实现这种分割。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2004-notes.pdf#page=6",
+    "methods": [
+      {
+        "title": "A scalable staircase construction and a longest-side obstruction",
+        "titleZh": "可缩放阶梯构造与最长边障碍",
+        "credit": "Original bilingual teaching exposition by DR.WANG; checked against Ricky Liu's published construction and the organizer solution. The coordinate description below is an exact text replacement for the construction diagram.",
+        "topics": [
+          {"en": "Geometric dissection", "zh": "几何分割"},
+          {"en": "Similarity", "zh": "相似"},
+          {"en": "Continuity", "zh": "连续性"},
+          {"en": "Extremal side length", "zh": "极值边长"}
+        ],
+        "steps": [
+          "Rotating a rectangle replaces $k$ by $1/k$, so it is enough to construct every aspect ratio $k>1$. Fix an integer $n\\ge2$ and a scale $r>1$. Form an outer rectangle whose horizontal side is $$W=1+r^2+r^4+\\cdots+r^{2n}$$ and whose vertical side is $$H=r+r^3+\\cdots+r^{2n-1}.$$",
+          "Here is a coordinate-level description of the cut, serving in place of a picture. Start at the upper-right corner of the $W\\times H$ rectangle. Move left by $1$, down by $r$, left by $r^2$, down by $r^3$, and continue alternately with lengths $r^4,r^5,\\ldots,r^{2n-1}$ until the opposite side is reached. Together with the relevant outer boundary, this staircase separates the rectangle into two polygons. A rotation through $90^\\circ$ followed by dilation by $r$ carries the smaller staircase boundary pattern to the larger one, so the two polygons are similar with linear ratio $r$. Since $r>1$, they are not congruent.",
+          "The constructed outer rectangle has aspect ratio $$f_n(r)=\\frac{W}{H}=\\frac{1+r^2+\\cdots+r^{2n}}{r+r^3+\\cdots+r^{2n-1}}=r+\\frac1{r+r^3+\\cdots+r^{2n-1}}.$$ The function is continuous for $r>1$, with $$\\lim_{r\\to1^+}f_n(r)=1+\\frac1n,\\qquad \\lim_{r\\to\\infty}f_n(r)=\\infty.$$ Therefore it assumes every value greater than $1+1/n$.",
+          "Given any $k>1$, choose $n$ so large that $1+1/n<k$. By the intermediate value theorem some $r>1$ satisfies $f_n(r)=k$, and the staircase construction gives the desired dissection. If $0<k<1$, apply the construction to $1/k$ and rotate the completed rectangle.",
+          "It remains to rule out $k=1$. Suppose a square is split into two similar polygons $P,Q$, and let $\\Gamma$ be their common polygonal boundary. Counting the outer-boundary portions of $P$ and $Q$ shows that $\\Gamma$ joins two opposite sides of the square (endpoints at corners are allowed). Rotate the picture so it joins the top and bottom, with $P$ on the left and $Q$ on the right.",
+          "Let $s$ be the greatest length of a segment of $\\Gamma$. Every side of $P$ not in $\\Gamma$ lies on the left, top, or bottom side of the unit square, so its length is at most $1$; moreover the full left side of length $1$ belongs to $P$. Thus the longest side of $P$ has length $\\max(s,1)$. The identical argument on the right gives the same longest-side length for $Q$.",
+          "For similar polygons, the ratio of corresponding side lengths is their similarity ratio; in particular the ratio of their longest side lengths is that same ratio. Step 6 makes this ratio $1$, so $P$ and $Q$ are congruent, contrary to the requirement. Hence a square is impossible, completing the classification."
+        ],
+        "stepsZh": [
+          "把矩形旋转 $90^\\circ$ 会把 $k$ 替换成 $1/k$，因此只需构造所有 $k>1$。固定整数 $n\\ge2$ 和缩放因子 $r>1$。取外矩形的水平边长与竖直边长分别为 $$W=1+r^2+r^4+\\cdots+r^{2n},\\qquad H=r+r^3+\\cdots+r^{2n-1}$$",
+          "下面用坐标式描述代替图形。从 $W\\times H$ 矩形的右上角出发，依次向左走 $1$、向下走 $r$、向左走 $r^2$、向下走 $r^3$，并按水平、竖直交替继续使用长度 $r^4,r^5,\\ldots,r^{2n-1}$，直至到达对边。这条阶梯线与相应的外边界把矩形分成两个多边形。将较小阶梯图案旋转 $90^\\circ$ 后再放大 $r$ 倍，恰好得到较大阶梯图案，所以两个多边形相似，线性比为 $r$；因 $r>1$，它们不全等。",
+          "所构造外矩形的纵横比为 $$f_n(r)=\\frac{W}{H}=\\frac{1+r^2+\\cdots+r^{2n}}{r+r^3+\\cdots+r^{2n-1}}=r+\\frac1{r+r^3+\\cdots+r^{2n-1}}$$ $f_n$ 在 $r>1$ 上连续，并且 $$\\lim_{r\\to1^+}f_n(r)=1+\\frac1n,\\qquad \\lim_{r\\to\\infty}f_n(r)=\\infty$$ 因此它能取得每个大于 $1+1/n$ 的值。",
+          "给定任意 $k>1$，取足够大的 $n$ 使 $1+1/n<k$。由介值定理，存在 $r>1$ 使 $f_n(r)=k$，阶梯构造便给出所需分割。若 $0<k<1$，先对 $1/k$ 构造，再旋转整个矩形即可。",
+          "还需排除 $k=1$。设一个正方形被分成两个相似多边形 $P,Q$，公共折线边界为 $\\Gamma$。比较 $P,Q$ 各自在正方形外边界上占有的边段数，可知 $\\Gamma$ 必须连接正方形的一对对边（端点可以是顶点）。旋转图形后可设它连接上、下边，$P$ 在左，$Q$ 在右。",
+          "设 $s$ 为 $\\Gamma$ 上最长线段的长度。$P$ 中不属于 $\\Gamma$ 的边都在单位正方形的左、上、下边上，长度至多为 $1$；同时长度为 $1$ 的整条左边属于 $P$。故 $P$ 的最长边长为 $\\max(s,1)$。对右侧的 $Q$ 完全同理，其最长边长也为 $\\max(s,1)$。",
+          "相似多边形对应边长之比等于相似比，特别地，最长边长之比就是相似比。第 6 步表明该比值为 $1$，于是 $P,Q$ 全等，与题意矛盾。因此正方形不可能，分类完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-2004-q4": {
+    "summary": "Alice and Bob alternately place distinct rational numbers in the empty cells of a $6\\times6$ grid, with Alice first. After all cells are filled, the largest entry in each row marks one black cell. Alice wins if the black cells contain a top-to-bottom path, where cells sharing even a vertex are adjacent; otherwise Bob wins. Determine which player has a winning strategy and prove it.",
+    "summaryZh": "Alice 与 Bob 轮流在 $6\\times6$ 方格的空格中写入此前未出现的有理数，Alice 先手。全部填满后，每行最大数所在格涂黑。若黑格能组成从方格顶边到底边的路径，则 Alice 获胜；共用一个顶点的格子也视为相邻。否则 Bob 获胜。判断谁有必胜策略并证明。",
+    "answer": "Bob has a winning strategy. He pairs the cells in the top two rows with a three-column cyclic shift and forces the two row-maxima to be the paired, hence nonadjacent, cells.",
+    "answerZh": "Bob 有必胜策略。他把最上面两行的格子按横向循环错开三列配对，并保证这两行的最大值出现在一对互不相邻的配对格中。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2004-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Copy the rank order across two shifted rows",
+        "titleZh": "在错位的两行之间复制大小次序",
+        "credit": "Original bilingual teaching exposition by DR.WANG; checked against Melanie Wood's published pairing strategy and the organizer solution.",
+        "topics": [
+          {"en": "Combinatorial games", "zh": "组合博弈"},
+          {"en": "Pairing strategy", "zh": "配对策略"},
+          {"en": "Order preservation", "zh": "次序保持"},
+          {"en": "Grid connectivity", "zh": "方格连通性"}
+        ],
+        "steps": [
+          "Label the top row, from left to right, $a,b,c,d,e,f$, and the second row $d',e',f',a',b',c'$. Pair equally lettered cells: $(a,a'),(b,b'),\\ldots,(f,f')$. The members of every pair are three columns apart, so they do not share a side or a vertex.",
+          "Bob maintains the following invariant after each of his turns: among all completed pairs, the relative order of the unprimed entries is exactly the relative order of the corresponding primed entries. If Alice writes a rational $q$ in one member of a top-two-row pair, Bob immediately fills its mate. Because only finitely many numbers have been used and the rationals are dense, he can choose a fresh rational in the unique open interval that gives the mate the same rank among the already completed mates as $q$ has among their partners.",
+          "If Alice plays in one of rows $3$ through $6$, Bob plays any fresh rational in another empty cell among those four rows. This response is always possible until that $24$-cell region is full: those cells are consumed two at a time on every such round. Consequently Bob is never forced to disturb an unmatched pair in the top two rows.",
+          "At the end, all six pairs in the top two rows are complete and the two rows have identical order patterns under the pairing. Therefore the maximum in the first row and the maximum in the second row occupy the two cells of the same pair.",
+          "Those two black cells are three columns apart, hence are not adjacent even at a vertex. Any top-to-bottom black path must begin in the unique black cell of row 1 and then enter the unique black cell of row 2, which is impossible. Thus Alice has no top-to-bottom path and Bob wins."
+        ],
+        "stepsZh": [
+          "把第一行从左到右标为 $a,b,c,d,e,f$，第二行从左到右标为 $d',e',f',a',b',c'$。把同字母格配对：$(a,a'),(b,b'),\\ldots,(f,f')$。每对的两个格子横向相差三列，既不共边也不共顶点。",
+          "Bob 在每次自己走完后维持如下不变量：所有已完成配对中，未加撇元素的大小次序与对应加撇元素的大小次序完全相同。若 Alice 在前两行某一对的一个格子中写入有理数 $q$，Bob 立即填入它的配对格。由于已使用的数有限且有理数在实数中稠密，Bob 总能在唯一合适的开区间中选一个未出现的有理数，使新数在已完成配对一侧的排名与 $q$ 在另一侧的排名相同。",
+          "若 Alice 在第 $3$ 至第 $6$ 行落子，Bob 就在这四行的另一个空格中写入任意未用有理数。只要这 $24$ 个格子尚未填满，这种回应总能进行：每逢这种轮次，该区域恰好一次填入两个格子。因此 Bob 不会被迫破坏前两行尚未完成的配对。",
+          "游戏结束时，前两行的六对全部完成，而且两行在配对对应下具有完全相同的大小次序。因此第一行最大数与第二行最大数必定位于同一对格子中。",
+          "这一对黑格横向相差三列，即使按共顶点也不相邻。任何从顶到底的黑格路径都必须先从第一行唯一黑格进入第二行唯一黑格，但这一步无法完成。因此 Alice 不存在贯通路径，Bob 获胜。"
+        ]
+      }
+    ]
+  },
+  "usamo-2004-q5": {
+    "summary": "For positive real numbers $a,b,c$, prove $$\\bigl(a^5-a^2+3\\bigr)\\bigl(b^5-b^2+3\\bigr)\\bigl(c^5-c^2+3\\bigr)\\ge(a+b+c)^3.$$",
+    "summaryZh": "设 $a,b,c$ 为正实数。证明 $$\\bigl(a^5-a^2+3\\bigr)\\bigl(b^5-b^2+3\\bigr)\\bigl(c^5-c^2+3\\bigr)\\ge(a+b+c)^3$$",
+    "answer": "The inequality holds for all positive $a,b,c$, with equality exactly at $a=b=c=1$.",
+    "answerZh": "对所有正数 $a,b,c$ 不等式成立，且等号恰在 $a=b=c=1$ 时成立。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2004-notes.pdf#page=9",
+    "methods": [
+      {
+        "title": "One-variable factorization followed by Holder",
+        "titleZh": "一元因式分解结合 Hölder 不等式",
+        "credit": "Original bilingual teaching exposition by DR.WANG; checked against Titu Andreescu's published solution.",
+        "topics": [
+          {"en": "Holder inequality", "zh": "Hölder 不等式"},
+          {"en": "Factorization", "zh": "因式分解"},
+          {"en": "Product inequalities", "zh": "乘积不等式"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "For every $x>0$, the factors $x^3-1$ and $x^2-1$ have the same sign. Hence $$(x^3-1)(x^2-1)\\ge0,$$ which expands to $$x^5-x^2+3\\ge x^3+2.\\tag{1}$$ Equality in (1) requires $x=1$.",
+          "Apply (1) to $a,b,c$: $$\\prod_{\\rm cyc}(a^5-a^2+3)\\ge(a^3+2)(b^3+2)(c^3+2).\\tag{2}$$",
+          "Hölder's inequality in the three-column form gives $$(a^3+1+1)(1+b^3+1)(1+1+c^3)\\ge(a+b+c)^3.\\tag{3}$$ The left side of (3) is the right side of (2), so the desired inequality follows.",
+          "For equality in the original inequality, all three instances of (1) must be equalities, forcing $a=b=c=1$. These values also make Hölder an equality and satisfy the original equation, so the equality classification is exact."
+        ],
+        "stepsZh": [
+          "对任意 $x>0$，$x^3-1$ 与 $x^2-1$ 同号。因此 $$(x^3-1)(x^2-1)\\ge0,$$ 展开后得到 $$x^5-x^2+3\\ge x^3+2\\tag{1}$$ (1) 取等要求 $x=1$。",
+          "分别把 (1) 用于 $a,b,c$：$$\\prod_{\\rm cyc}(a^5-a^2+3)\\ge(a^3+2)(b^3+2)(c^3+2)\\tag{2}$$",
+          "三列形式的 Hölder 不等式给出 $$(a^3+1+1)(1+b^3+1)(1+1+c^3)\\ge(a+b+c)^3\\tag{3}$$ (3) 左端正是 (2) 右端，故目标不等式成立。",
+          "原不等式若取等，(1) 的三次应用都必须取等，所以 $a=b=c=1$。这组数也使 Hölder 取等，并确实满足原等式，因此等号情形完整。"
+        ]
+      },
+      {
+        "title": "A direct weighted AM-GM route",
+        "titleZh": "直接使用加权 AM-GM",
+        "credit": "Alternative original teaching presentation by DR.WANG, based on the same sharp one-variable reduction.",
+        "topics": [
+          {"en": "Weighted AM-GM", "zh": "加权算术—几何平均不等式"},
+          {"en": "Homogeneous inequalities", "zh": "齐次不等式"},
+          {"en": "Equality analysis", "zh": "等号分析"}
+        ],
+        "steps": [
+          "As in Method 1, $$x^5-x^2+3\\ge x^3+2$$ for every positive $x$. It remains only to prove $$(a^3+2)(b^3+2)(c^3+2)\\ge(a+b+c)^3.\\tag{4}$$",
+          "Apply the three-term AM-GM inequality separately to the products that arise when expanding the left side of (4), or equivalently use the elementary three-factor form $$(X_1+X_2+X_3)(Y_1+Y_2+Y_3)(Z_1+Z_2+Z_3)\\ge\\left(\\sqrt[3]{X_1Y_1Z_1}+\\sqrt[3]{X_2Y_2Z_2}+\\sqrt[3]{X_3Y_3Z_3}\\right)^3.$$",
+          "Substitute $$(X_1,X_2,X_3)=(a^3,1,1),\\quad(Y_1,Y_2,Y_3)=(1,b^3,1),\\quad(Z_1,Z_2,Z_3)=(1,1,c^3).$$ The right side becomes $(a+b+c)^3$, proving (4). This is the AM-GM proof underlying the Hölder line, written without naming Hölder.",
+          "Equality again requires $a=b=c=1$: the preliminary one-variable inequalities already force these values."
+        ],
+        "stepsZh": [
+          "与解法一相同，对每个正数 $x$ 有 $$x^5-x^2+3\\ge x^3+2$$ 因此只需证明 $$(a^3+2)(b^3+2)(c^3+2)\\ge(a+b+c)^3\\tag{4}$$",
+          "可以对 (4) 左端展开后出现的乘积逐组使用三项 AM-GM；等价地，使用基本的三因子形式 $$(X_1+X_2+X_3)(Y_1+Y_2+Y_3)(Z_1+Z_2+Z_3)\\ge\\left(\\sqrt[3]{X_1Y_1Z_1}+\\sqrt[3]{X_2Y_2Z_2}+\\sqrt[3]{X_3Y_3Z_3}\\right)^3$$",
+          "代入 $$(X_1,X_2,X_3)=(a^3,1,1),\\quad(Y_1,Y_2,Y_3)=(1,b^3,1),\\quad(Z_1,Z_2,Z_3)=(1,1,c^3)$$ 右端变成 $(a+b+c)^3$，从而得到 (4)。这就是 Hölder 那一步背后的 AM-GM 证明，只是不使用 Hölder 的名称。",
+          "等号仍要求 $a=b=c=1$，因为前面的三个一元不等式已经强制得到这组数值。"
+        ]
+      }
+    ]
+  },
+  "usamo-2004-q6": {
+    "summary": "A circle $\\omega$ with center $I$ is inscribed in quadrilateral $ABCD$. Suppose $$(AI+DI)^2+(BI+CI)^2=(AB+CD)^2.$$ Prove that $ABCD$ is an isosceles trapezoid.",
+    "summaryZh": "圆 $\\omega$ 内切于四边形 $ABCD$，圆心为 $I$。已知 $$(AI+DI)^2+(BI+CI)^2=(AB+CD)^2$$ 证明 $ABCD$ 是等腰梯形。",
+    "answer": "$AD\\parallel BC$ and $AB=CD$; hence $ABCD$ is an isosceles trapezoid.",
+    "answerZh": "$AD\\parallel BC$ 且 $AB=CD$，因此 $ABCD$ 是等腰梯形。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2004-notes.pdf#page=10",
+    "methods": [
+      {
+        "title": "Ptolemy lemma plus equality in two AM-GM bounds",
+        "titleZh": "Ptolemy 引理与两次 AM-GM 的等号条件",
+        "credit": "Original bilingual teaching exposition by DR.WANG; checked against Zuming Feng's problem and the published organizer solution.",
+        "topics": [
+          {"en": "Tangential quadrilaterals", "zh": "外切四边形"},
+          {"en": "Ptolemy theorem", "zh": "Ptolemy 定理"},
+          {"en": "AM-GM equality", "zh": "AM-GM 等号条件"},
+          {"en": "Isosceles trapezoids", "zh": "等腰梯形"}
+        ],
+        "steps": [
+          "Because $I$ is the incenter of each vertex angle, write $$\\angle DAI=\\angle IAB=\\alpha,\\quad \\angle ABI=\\angle IBC=\\beta,$$ $$\\angle BCI=\\angle ICD=\\gamma,\\quad \\angle CDI=\\angle IDA=\\delta.$$ Then $\\alpha+\\beta+\\gamma+\\delta=180^\\circ$.",
+          "We use the following lemma for a tangential quadrilateral: $$BI^2+\\frac{AI}{DI}\\,BI\\cdot CI=AB\\cdot BC.\\tag{L}$$ To verify it, construct $P$ outside the quadrilateral so that $\\triangle ABP\\sim\\triangle DCI$. The angle relations make $PAIB$ cyclic. Ptolemy in this cyclic quadrilateral gives $AI\\cdot BP+BI\\cdot AP=AB\\cdot IP$. The same angle relations yield $\\triangle AIP\\sim\\triangle ICB$ and $\\triangle BIP\\sim\\triangle IDA$, so $$\\frac{AI}{IP}=\\frac{CI}{CB},\\quad\\frac{AP}{IP}=\\frac{BI}{CB},\\quad BP=\\frac{AI}{DI}BI.$$ Substitution gives (L).",
+          "Applying the same lemma after rotating the labels gives $$CI^2+\\frac{DI}{AI}\\,BI\\cdot CI=CD\\cdot BC.\\tag{L'}$$ Add (L) and (L'): $$BC(AB+CD)=BI^2+CI^2+\\left(\\frac{AI}{DI}+\\frac{DI}{AI}\\right)BI\\cdot CI\\ge(BI+CI)^2.\\tag{1}$$ Equality in (1) occurs exactly when $AI=DI$.",
+          "By the same argument with the other pair of opposite vertices, $$AD(AB+CD)\\ge(AI+DI)^2,\\tag{2}$$ with equality exactly when $BI=CI$.",
+          "Equal tangent lengths give Pitot's relation $AD+BC=AB+CD$. Adding (1) and (2), $$(AI+DI)^2+(BI+CI)^2\\le(AD+BC)(AB+CD)=(AB+CD)^2.$$ The hypothesis says equality holds. Therefore equality holds separately in both (1) and (2), so $$AI=DI,\\qquad BI=CI.\\tag{3}$$",
+          "Triangles $AID$ and $BIC$ are isosceles by (3), so $\\alpha=\\delta$ and $\\beta=\\gamma$. Hence $\\alpha+\\beta=90^\\circ$, and $$\\angle DAB+\\angle ABC=2\\alpha+2\\beta=180^\\circ.$$ Thus $AD\\parallel BC$.",
+          "Finally, in triangles $AIB$ and $DIC$ we have $AI=DI$, $BI=CI$, and $$\\angle AIB=180^\\circ-\\alpha-\\beta=\\gamma+\\delta=\\angle DIC.$$ The triangles are congruent by SAS, so $AB=CD$. Together with $AD\\parallel BC$, this proves that $ABCD$ is an isosceles trapezoid."
+        ],
+        "stepsZh": [
+          "由于 $I$ 是四个顶角的角平分线交点，记 $$\\angle DAI=\\angle IAB=\\alpha,\\quad \\angle ABI=\\angle IBC=\\beta,$$ $$\\angle BCI=\\angle ICD=\\gamma,\\quad \\angle CDI=\\angle IDA=\\delta$$ 则 $\\alpha+\\beta+\\gamma+\\delta=180^\\circ$。",
+          "先证明外切四边形引理：$$BI^2+\\frac{AI}{DI}\\,BI\\cdot CI=AB\\cdot BC\\tag{L}$$ 在四边形外作点 $P$，使 $\\triangle ABP\\sim\\triangle DCI$。由上述角关系，$PAIB$ 共圆。对该圆内接四边形使用 Ptolemy 定理，得到 $AI\\cdot BP+BI\\cdot AP=AB\\cdot IP$。同样的角关系还给出 $\\triangle AIP\\sim\\triangle ICB$ 与 $\\triangle BIP\\sim\\triangle IDA$，所以 $$\\frac{AI}{IP}=\\frac{CI}{CB},\\quad\\frac{AP}{IP}=\\frac{BI}{CB},\\quad BP=\\frac{AI}{DI}BI$$ 代入即得 (L)。",
+          "循环轮换标号后，同一引理给出 $$CI^2+\\frac{DI}{AI}\\,BI\\cdot CI=CD\\cdot BC\\tag{L'}$$ 将 (L)、(L') 相加，$$BC(AB+CD)=BI^2+CI^2+\\left(\\frac{AI}{DI}+\\frac{DI}{AI}\\right)BI\\cdot CI\\ge(BI+CI)^2\\tag{1}$$ (1) 取等当且仅当 $AI=DI$。",
+          "对另一对对顶点完全同理，$$AD(AB+CD)\\ge(AI+DI)^2,\\tag{2}$$ 且取等当且仅当 $BI=CI$。",
+          "由同一点所引切线等长，外切四边形满足 Pitot 关系 $AD+BC=AB+CD$。把 (1)、(2) 相加，$$(AI+DI)^2+(BI+CI)^2\\le(AD+BC)(AB+CD)=(AB+CD)^2$$ 题设说明这里取等。因此 (1)、(2) 必须分别取等，从而 $$AI=DI,\\qquad BI=CI\\tag{3}$$",
+          "由 (3)，三角形 $AID$ 与 $BIC$ 都是等腰三角形，所以 $\\alpha=\\delta$、$\\beta=\\gamma$。于是 $\\alpha+\\beta=90^\\circ$，并且 $$\\angle DAB+\\angle ABC=2\\alpha+2\\beta=180^\\circ$$ 因此 $AD\\parallel BC$。",
+          "最后，在三角形 $AIB$ 与 $DIC$ 中，$AI=DI$、$BI=CI$，而且 $$\\angle AIB=180^\\circ-\\alpha-\\beta=\\gamma+\\delta=\\angle DIC$$ 两三角形由边角边全等，故 $AB=CD$。结合 $AD\\parallel BC$，可知 $ABCD$ 是等腰梯形。"
+        ]
+      }
+    ]
+  }
+}
