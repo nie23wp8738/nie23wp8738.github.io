@@ -1,0 +1,167 @@
+{
+  "usamo-1987-q1": {
+    "summary": "Determine all ordered pairs of nonzero integers $(a,b)$ satisfying $$(a^2+b)(a+b^2)=(a-b)^3.$$",
+    "summaryZh": "求所有满足 $$(a^2+b)(a+b^2)=(a-b)^3$$ 的非零整数有序对 $(a,b)$。",
+    "answer": "$(a,b)=(-1,-1),(8,-10),(9,-6),(9,-21)$.",
+    "answerZh": "$(a,b)=(-1,-1),(8,-10),(9,-6),(9,-21)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1987_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Turn the equation into a square-factor classification",
+        "titleZh": "化为平方因子分类",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Diophantine equations", "zh": "丢番图方程"},
+          {"en": "Quadratic discriminant", "zh": "二次方程判别式"},
+          {"en": "Difference of squares", "zh": "平方差"}
+        ],
+        "steps": [
+          "Expanding the equation and cancelling $a^3$ gives $$a^2b^2+ab+2b^3+3a^2b-3ab^2=0.$$ Since $b\\ne0$, division by $b$ turns this into a quadratic equation for $b$: $$2b^2+a(a-3)b+a(3a+1)=0.\\tag{1}$$",
+          "For an integral root $b$, the discriminant of (1) must be a nonnegative square. It factors completely as $$\\Delta=a^2(a-3)^2-8a(3a+1)=a(a-8)(a+1)^2.$$ If $a\\ne-1$, the integer $a(a-8)$ has a rational square root and hence an integer square root; for $a=-1$ it is already $9$. Thus in every case $$a(a-8)=r^2$$ for some integer $r$.",
+          "Complete the square: $$(a-4)^2-r^2=16,$$ so $$(a-4-r)(a-4+r)=16.\\tag{2}$$ The two factors in (2) have the same parity. Enumerating the same-parity factor pairs of $16$, including the negative pairs, yields only $$a=-1,\\ 0,\\ 8,\\ 9.$$ The value $a=0$ is excluded by the hypothesis.",
+          "Substitute the remaining values into (1). For $a=-1$ it becomes $2(b+1)^2=0$; for $a=8$ it becomes $2(b+10)^2=0$; and for $a=9$ it becomes $2(b+6)(b+21)=0$. Hence the only candidates are the four pairs stated in the answer.",
+          "Each of these four pairs has nonzero coordinates and direct substitution verifies the original equation. Therefore the list is both sufficient and exhaustive."
+        ],
+        "stepsZh": [
+          "展开原方程并消去 $a^3$，得到 $$a^2b^2+ab+2b^3+3a^2b-3ab^2=0.$$ 因为 $b\\ne0$，除以 $b$ 后可把它看成关于 $b$ 的二次方程： $$2b^2+a(a-3)b+a(3a+1)=0.\\tag{1}$$",
+          "若 (1) 有整数根 $b$，其判别式必须是非负完全平方数。判别式可完全分解为 $$\\Delta=a^2(a-3)^2-8a(3a+1)=a(a-8)(a+1)^2.$$ 当 $a\\ne-1$ 时，整数 $a(a-8)$ 的平方根是有理数，因而必为整数；当 $a=-1$ 时，它本身等于 $9$。所以总有整数 $r$ 使 $$a(a-8)=r^2.$$",
+          "配方得 $$(a-4)^2-r^2=16,$$ 即 $$(a-4-r)(a-4+r)=16.\\tag{2}$$ (2) 中两个因子奇偶性相同。枚举 $16$ 的同奇偶因子对（包括负因子对），只得到 $$a=-1,\\ 0,\\ 8,\\ 9.$$ 其中 $a=0$ 被题设排除。",
+          "把其余三个 $a$ 值代回 (1)。当 $a=-1$ 时得到 $2(b+1)^2=0$；当 $a=8$ 时得到 $2(b+10)^2=0$；当 $a=9$ 时得到 $2(b+6)(b+21)=0$。所以候选恰为答案中的四个有序对。",
+          "这四个有序对的两个分量均非零，直接代入原方程都成立。因此上述列表既充分又没有遗漏。"
+        ]
+      }
+    ]
+  },
+  "usamo-1987-q2": {
+    "summary": "In triangle $ABC$, the internal angle bisectors $AD,BE,CF$ meet the opposite sides at $D,E,F$, respectively. If $\\angle EDF=90^\\circ$, determine all possible values of $\\angle BAC$.",
+    "summaryZh": "在三角形 $ABC$ 中，内角平分线 $AD,BE,CF$ 分别交对边于 $D,E,F$。若 $\\angle EDF=90^\\circ$，求 $\\angle BAC$ 的所有可能值。",
+    "answer": "$\\angle BAC=120^\\circ$.",
+    "answerZh": "$\\angle BAC=120^\\circ$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1987_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Use angle-bisector coordinates and one dot product",
+        "titleZh": "用角平分线坐标与一次点积",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Angle-bisector theorem", "zh": "角平分线定理"},
+          {"en": "Vectors", "zh": "向量"},
+          {"en": "Law of cosines", "zh": "余弦定理"}
+        ],
+        "steps": [
+          "Use the standard side notation $a=BC$, $b=CA$, $c=AB$, and place $A$ at the origin. Let the position vectors of $B,C$ be $u,v$. Then $$u\\cdot u=c^2,\\qquad v\\cdot v=b^2,\\qquad u\\cdot v=bc\\cos A.$$",
+          "The angle-bisector theorem gives $$D=\\frac{b}{b+c}u+\\frac{c}{b+c}v,\\qquad E=\\frac{c}{a+c}v,\\qquad F=\\frac{b}{a+b}u.$$ These formulas retain every side-length condition and replace a diagram by exact coordinates.",
+          "The right-angle condition is $(E-D)\\cdot(F-D)=0$. Substitute the three vectors above, use the three scalar products from Step 1, and simplify. The numerator factors as $$-a^2bc\\bigl(a^2-b^2-bc-c^2\\bigr),$$ while the omitted denominator $(a+b)(a+c)(b+c)^2$ is positive. Therefore $$a^2=b^2+bc+c^2.\\tag{1}$$",
+          "The law of cosines at $A$ also says $$a^2=b^2+c^2-2bc\\cos A.$$ Comparing with (1) gives $-2bc\\cos A=bc$, so $\\cos A=-1/2$. Since $0^\\circ<A<180^\\circ$, this forces $A=120^\\circ$.",
+          "Conversely, if $A=120^\\circ$, the law of cosines gives (1), so the factored dot product vanishes and $\\angle EDF=90^\\circ$. Thus $120^\\circ$ is not only necessary but actually occurs."
+        ],
+        "stepsZh": [
+          "采用标准边长记号 $a=BC,b=CA,c=AB$，并把 $A$ 放在原点。设 $B,C$ 的位置向量分别为 $u,v$，则 $$u\\cdot u=c^2,\\qquad v\\cdot v=b^2,\\qquad u\\cdot v=bc\\cos A.$$",
+          "由角平分线定理， $$D=\\frac{b}{b+c}u+\\frac{c}{b+c}v,\\qquad E=\\frac{c}{a+c}v,\\qquad F=\\frac{b}{a+b}u.$$ 这些坐标完整保留了题目的边长条件，也给出了图形的等价精确描述。",
+          "直角条件等价于 $(E-D)\\cdot(F-D)=0$。代入上述三个向量，并使用第一步中的三个内积，整理后分子可分解为 $$-a^2bc\\bigl(a^2-b^2-bc-c^2\\bigr),$$ 而省略的分母 $(a+b)(a+c)(b+c)^2$ 为正。因此 $$a^2=b^2+bc+c^2.\\tag{1}$$",
+          "在顶点 $A$ 使用余弦定理，还有 $$a^2=b^2+c^2-2bc\\cos A.$$ 与 (1) 比较，得到 $-2bc\\cos A=bc$，即 $\\cos A=-1/2$。由于 $0^\\circ<A<180^\\circ$，必有 $A=120^\\circ$。",
+          "反过来，若 $A=120^\\circ$，余弦定理立即给出 (1)，从而上面的点积为零，确有 $\\angle EDF=90^\\circ$。所以 $120^\\circ$ 既是必要条件，也确实能够实现。"
+        ]
+      }
+    ]
+  },
+  "usamo-1987-q3": {
+    "summary": "Let $S$ be the smallest set of polynomials satisfying: (i) $x\\in S$; (ii) whenever $f(x)\\in S$, both $xf(x)$ and $x+(1-x)f(x)$ belong to $S$. Prove that two distinct polynomials in $S$ never have equal values at any real $x$ with $0<x<1$.",
+    "summaryZh": "令 $S$ 为满足下列规则的最小多项式集合：(i) $x\\in S$；(ii) 若 $f(x)\\in S$，则 $xf(x)$ 与 $x+(1-x)f(x)$ 也属于 $S$。证明：$S$ 中任意两个不同多项式在任何 $0<x<1$ 处的取值都不相等。",
+    "answer": "The construction tree is strictly ordered on $(0,1)$; hence distinct members of $S$ cannot intersect there.",
+    "answerZh": "该构造树在 $(0,1)$ 上存在严格次序，因此不同成员不可能在此区间相交。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1987_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Order the binary construction tree",
+        "titleZh": "给二叉构造树建立严格次序",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Polynomial recursion", "zh": "多项式递归"},
+          {"en": "Monotone maps", "zh": "单调映射"},
+          {"en": "Lexicographic order", "zh": "字典序"}
+        ],
+        "steps": [
+          "Fix a real number $x\\in(0,1)$ and write $$L(t)=xt,\\qquad R(t)=x+(1-x)t.$$ If $0<t<1$, then $$0<L(t)<x<R(t)<1.\\tag{1}$$ Both $L$ and $R$ are strictly increasing functions of $t$.",
+          "Starting from the root value $x$, every construction applies a finite word in the two operations $L,R$. Induction using (1) shows that every value produced by the tree remains strictly between $0$ and $1$.",
+          "Order the construction words recursively by declaring every word whose final operation is $L$ to be below the empty word, and every word whose final operation is $R$ to be above it. Inside the $L$ group and inside the $R$ group, delete the common final symbol and compare the parent words in the same way. Equivalently, read the operations backwards and use the alphabet $L<\\text{end}<R$.",
+          "This word order is reflected strictly by numerical values. Indeed, (1) separates the three top-level groups $L(\\cdot)$, the root $x$, and $R(\\cdot)$; within either child group, strict increase of $L$ or $R$ preserves the already established order of the parents. Induction on the longer word length proves that any two distinct construction words give different values at the fixed $x$.",
+          "The same argument also shows that two different words cannot represent the same polynomial: such polynomials would agree at every $x\\in(0,1)$, contradicting the strict comparison just proved. Therefore distinct polynomials in $S$ have distinct values at every point of $(0,1)$, as required."
+        ],
+        "stepsZh": [
+          "固定任意实数 $x\\in(0,1)$，记 $$L(t)=xt,\\qquad R(t)=x+(1-x)t.$$ 若 $0<t<1$，则 $$0<L(t)<x<R(t)<1.\\tag{1}$$ 而且 $L,R$ 都是关于 $t$ 的严格递增函数。",
+          "从根节点的值 $x$ 出发，每次构造都相当于施加由 $L,R$ 组成的一个有限操作串。利用 (1) 归纳可知，构造树中出现的每个值始终严格位于 $0$ 与 $1$ 之间。",
+          "递归地给操作串排序：末次操作为 $L$ 的所有串都排在空串之前，末次操作为 $R$ 的所有串都排在空串之后；在同属 $L$ 组或同属 $R$ 组时，删去共同的末次操作，再按同样规则比较父串。等价地，可倒序读取操作，并使用字母次序 $L<\\text{结束}<R$。",
+          "这个操作串次序会严格反映为数值次序。事实上，(1) 把顶层的 $L(\\cdot)$、根值 $x$、$R(\\cdot)$ 三组严格分开；在任一子组内部，$L$ 或 $R$ 的严格递增性会保持父节点已有的次序。对较长操作串的长度归纳，便知任意两个不同操作串在固定的 $x$ 处取值不同。",
+          "同一论证还说明不同操作串不可能表示同一个多项式；否则二者在所有 $x\\in(0,1)$ 上都相等，与刚证明的严格比较矛盾。因此 $S$ 中两个不同多项式在区间 $(0,1)$ 的任一点取值都不同。"
+        ]
+      }
+    ]
+  },
+  "usamo-1987-q4": {
+    "summary": "Circle $C_1$ has diameter $AB=1$. Circle $C_2$ is concentric with $C_1$ and has diameter $k$, where $1<k<3$. Circle $C_3$ is centered at $A$ and has diameter $2k$. A segment $XY$ contains $B$, with $X\\in C_2$ and $Y\\in C_3$. Among all such segments of minimum length, determine $XB/BY$.",
+    "summaryZh": "圆 $C_1$ 的直径为 $AB=1$。圆 $C_2$ 与 $C_1$ 同心，直径为 $k$，其中 $1<k<3$。圆 $C_3$ 以 $A$ 为圆心、直径为 $2k$。线段 $XY$ 经过点 $B$，且 $X\\in C_2,Y\\in C_3$。在长度最小的此类线段中，求 $XB/BY$。",
+    "answer": "$XB/BY=1$.",
+    "answerZh": "$XB/BY=1$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1987_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Reduce the geometry to a fixed product",
+        "titleZh": "把几何条件化为定积",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Circle geometry", "zh": "圆几何"},
+          {"en": "Law of cosines", "zh": "余弦定理"},
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"}
+        ],
+        "steps": [
+          "Put $x=XB>0$ and $y=BY>0$. Because $B$ lies on the segment, rays $BX$ and $BY$ are opposite. Let $O$ be the common center of $C_1,C_2$, and let $\\phi=\\angle OBX$. Then $OB=1/2$, $OX=k/2$, $AY=k$, and $AB=1$; these distances give an exact description of the diagram.",
+          "Apply the law of cosines in triangle $OBX$: $$\\frac{k^2}{4}=\\frac14+x^2-x\\cos\\phi,$$ hence $$\\cos\\phi=x-\\frac{k^2-1}{4x}.\\tag{1}$$ Since $BY$ is opposite $BX$, the angle between $BA$ and $BY$ is $180^\\circ-\\phi$. In triangle $ABY$, $$k^2=1+y^2+2y\\cos\\phi,$$ so $$\\cos\\phi=\\frac{k^2-1-y^2}{2y}.\\tag{2}$$",
+          "Equate (1) and (2), clear the positive denominator $4xy$, and factor the result. The common factor $2x+y$ is positive, leaving $$xy=\\frac{k^2-1}{2}.\\tag{3}$$ Thus every admissible segment has the same positive product of its two pieces.",
+          "The segment length is $XY=x+y$. By AM-GM and (3), $$x+y\\ge2\\sqrt{xy}=2\\sqrt{\\frac{k^2-1}{2}},$$ with equality exactly when $x=y$. Therefore every shortest segment satisfies $XB=BY$.",
+          "It remains to check attainability. At $x=y=\\sqrt{(k^2-1)/2}$, equation (1) gives $$\\cos\\phi=\\sqrt{\\frac{k^2-1}{8}}.$$ The assumption $1<k<3$ makes this number lie strictly between $0$ and $1$, so such a line exists and meets the stated circles in the required order. Hence the minimum is attained and $XB/BY=1$."
+        ],
+        "stepsZh": [
+          "令 $x=XB>0,y=BY>0$。因为 $B$ 在线段 $XY$ 上，射线 $BX$ 与 $BY$ 方向相反。设 $O$ 为圆 $C_1,C_2$ 的共同圆心，并令 $\\phi=\\angle OBX$。此时 $OB=1/2,OX=k/2,AY=k,AB=1$；这些距离已经精确描述了所需图形。",
+          "在三角形 $OBX$ 中使用余弦定理： $$\\frac{k^2}{4}=\\frac14+x^2-x\\cos\\phi,$$ 因而 $$\\cos\\phi=x-\\frac{k^2-1}{4x}.\\tag{1}$$ 又因 $BY$ 与 $BX$ 反向，$BA$ 与 $BY$ 的夹角为 $180^\\circ-\\phi$。在三角形 $ABY$ 中， $$k^2=1+y^2+2y\\cos\\phi,$$ 所以 $$\\cos\\phi=\\frac{k^2-1-y^2}{2y}.\\tag{2}$$",
+          "令 (1)、(2) 相等，乘去正分母 $4xy$ 并因式分解。公因子 $2x+y$ 为正，剩下 $$xy=\\frac{k^2-1}{2}.\\tag{3}$$ 因此每条合格线段的两部分长度之积都相同。",
+          "线段总长为 $XY=x+y$。由算术—几何平均不等式及 (3)， $$x+y\\ge2\\sqrt{xy}=2\\sqrt{\\frac{k^2-1}{2}},$$ 且等号成立当且仅当 $x=y$。所以最短线段必满足 $XB=BY$。",
+          "最后验证等号情形确实存在。取 $x=y=\\sqrt{(k^2-1)/2}$，由 (1) 得 $$\\cos\\phi=\\sqrt{\\frac{k^2-1}{8}}.$$ 条件 $1<k<3$ 使该数严格位于 $0$ 与 $1$ 之间，因而存在这样的直线，并按要求与两个圆相交。所以最小值能够取得，且 $XB/BY=1$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1987-q5": {
+    "summary": "For a binary sequence $(x_1,\\ldots,x_n)$, let $A$ be the number of triples $i<j<k$ for which $(x_i,x_j,x_k)$ is $010$ or $101$. For each $i$, let $d_i$ count indices $j<i$ with $x_j=x_i$ together with indices $j>i$ with $x_j\\ne x_i$. Prove $$A=\\binom n3-\\sum_{i=1}^n\\binom{d_i}{2},$$ and, when $n$ is odd, determine the maximum possible $A$.",
+    "summaryZh": "对二进制序列 $(x_1,\\ldots,x_n)$，令 $A$ 为满足 $i<j<k$ 且 $(x_i,x_j,x_k)$ 等于 $010$ 或 $101$ 的三元组数。对每个 $i$，令 $d_i$ 等于满足 $j<i,x_j=x_i$ 的指标数与满足 $j>i,x_j\\ne x_i$ 的指标数之和。证明 $$A=\\binom n3-\\sum_{i=1}^n\\binom{d_i}{2},$$ 并在 $n$ 为奇数时求 $A$ 的最大值。",
+    "answer": "For odd $n$, $$A_{\\max}=\\frac{n(n^2-1)}{24},$$ attained by either alternating sequence $0101\\cdots0$ or $1010\\cdots1$.",
+    "answerZh": "当 $n$ 为奇数时， $$A_{\\max}=\\frac{n(n^2-1)}{24},$$ 由交替序列 $0101\\cdots0$ 或 $1010\\cdots1$ 取得。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1987_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Assign nonalternating triples and balance the degrees",
+        "titleZh": "归属非交替三元组并平衡计数度数",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Convexity", "zh": "凸性"},
+          {"en": "Binary sequences", "zh": "二进制序列"}
+        ],
+        "steps": [
+          "For a fixed index $i$, form the set $$D_i=\\{j<i:x_j=x_i\\}\\cup\\{j>i:x_j\\ne x_i\\}.$$ It has size $d_i$. Choosing any two indices from $D_i$, together with $i$, produces a triple that is not alternating.",
+          "Conversely, every nonalternating triple $p<q<r$ is produced for exactly one of its three indices. It is enough to check the three complementary pattern pairs $000/111$, $001/110$, and $011/100$: their unique assigned indices are respectively $r,q,p$. Hence the number of nonalternating triples is $\\sum_i\\binom{d_i}{2}$, proving the required identity.",
+          "Count the sum of the $d_i$ by unordered pairs. For each pair $i<j$, if $x_i=x_j$ it contributes once to $d_j$; if $x_i\\ne x_j$ it contributes once to $d_i$. Therefore $$\\sum_{i=1}^n d_i=\\binom n2.\\tag{1}$$",
+          "Now let $n=2m+1$ be odd. The average of the integer values $d_i$ is, by (1), $$\\frac1n\\binom n2=\\frac{n-1}{2}=m.$$ Since $t\\mapsto\\binom t2$ is discretely convex, moving one unit from a value at least two above another decreases the sum. Thus $$\\sum_i\\binom{d_i}{2}\\ge n\\binom m2,$$ with equality only when all $d_i=m$.",
+          "The alternating sequences $0101\\cdots0$ and $1010\\cdots1$ have $d_i=m$ at every position, so equality is attainable. Substitution in the identity gives $$A_{\\max}=\\binom n3-n\\binom{(n-1)/2}{2}=\\frac{n(n-1)(n+1)}{24}=\\frac{n(n^2-1)}{24}.$$"
+        ],
+        "stepsZh": [
+          "对固定指标 $i$，定义 $$D_i=\\{j<i:x_j=x_i\\}\\cup\\{j>i:x_j\\ne x_i\\}.$$ 其大小就是 $d_i$。从 $D_i$ 任取两个指标，再与 $i$ 组成三元组，所得三元组一定不是交替型。",
+          "反过来，每个非交替三元组 $p<q<r$ 恰由其中一个指标生成。把互补的二进制模式视为同类，只需检查三类 $000/111,001/110,011/100$；它们唯一对应的指定指标分别为 $r,q,p$。因此非交替三元组总数为 $\\sum_i\\binom{d_i}{2}$，所要求的恒等式随即成立。",
+          "再按无序指标对计算 $d_i$ 之和。对每一对 $i<j$，若 $x_i=x_j$，它恰向 $d_j$ 贡献一次；若 $x_i\\ne x_j$，它恰向 $d_i$ 贡献一次。因此 $$\\sum_{i=1}^n d_i=\\binom n2.\\tag{1}$$",
+          "设奇数 $n=2m+1$。由 (1)，整数 $d_i$ 的平均值为 $$\\frac1n\\binom n2=\\frac{n-1}{2}=m.$$ 函数 $t\\mapsto\\binom t2$ 具有离散凸性：若两个数相差至少 $2$，从较大者向较小者移动 $1$ 会使总和下降。因此 $$\\sum_i\\binom{d_i}{2}\\ge n\\binom m2,$$ 且等号只可能在所有 $d_i=m$ 时成立。",
+          "交替序列 $0101\\cdots0$ 与 $1010\\cdots1$ 的每个位置都满足 $d_i=m$，所以等号可以达到。代回恒等式，得到 $$A_{\\max}=\\binom n3-n\\binom{(n-1)/2}{2}=\\frac{n(n-1)(n+1)}{24}=\\frac{n(n^2-1)}{24}.$$"
+        ]
+      }
+    ]
+  }
+}
