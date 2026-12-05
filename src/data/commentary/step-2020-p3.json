@@ -1,0 +1,664 @@
+{
+  "step-2020-p3-q1": {
+    "summary": "For non-negative integers $a,b$, define $I(a,b)=\\int_0^{\\pi/2}\\cos^a x\\cos(bx)\\,dx$. (i) For positive $a,b$, prove $I(a,b)=aI(a-1,b-1)/(a+b)$. (ii) By induction on $n$, prove that for non-negative integers $n,m$, $\\int_0^{\\pi/2}\\cos^n x\\cos((n+2m+1)x)\\,dx=(-1)^m2^n n!(2m)!(n+m)!/[m!(2n+2m+1)!]$.",
+    "summaryZh": "对非负整数 $a,b$，定义 $I(a,b)=\\int_0^{\\pi/2}\\cos^a x\\cos(bx)\\,dx$。(i) 当 $a,b$ 为正整数时，证明 $I(a,b)=aI(a-1,b-1)/(a+b)$。(ii) 对 $n$ 作数学归纳法，证明对非负整数 $n,m$，有 $\\int_0^{\\pi/2}\\cos^n x\\cos((n+2m+1)x)\\,dx=(-1)^m2^n n!(2m)!(n+m)!/[m!(2n+2m+1)!]$。",
+    "answer": "Integration by parts and the identity $\\sin x\\sin(bx)=\\cos((b-1)x)-\\cos x\\cos(bx)$ give the recurrence. The base case is $I(0,2m+1)=(-1)^m/(2m+1)$; one application of the recurrence advances $n$ and yields the stated closed form.",
+    "answerZh": "分部积分并使用恒等式 $\\sin x\\sin(bx)=\\cos((b-1)x)-\\cos x\\cos(bx)$ 可得递推式。归纳起点为 $I(0,2m+1)=(-1)^m/(2m+1)$；每使用一次递推式即把 $n$ 增加 1，从而得到题设闭式。",
+    "topics": [
+      {
+        "en": "Integration by parts",
+        "zh": "分部积分"
+      },
+      {
+        "en": "Trigonometric identities",
+        "zh": "三角恒等式"
+      },
+      {
+        "en": "Mathematical induction",
+        "zh": "数学归纳法"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Derive the recurrence and induct on the power",
+        "titleZh": "建立递推式并对幂次归纳",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Integration by parts",
+            "zh": "分部积分"
+          },
+          {
+            "en": "Trigonometric identities",
+            "zh": "三角恒等式"
+          },
+          {
+            "en": "Mathematical induction",
+            "zh": "数学归纳法"
+          }
+        ],
+        "steps": [
+          "Integrating $I(a,b)$ by parts with $u=\\cos^a x$ and $dv=\\cos(bx)dx$ gives $I(a,b)=\\frac ab\\int_0^{\\pi/2}\\cos^{a-1}x\\sin x\\sin(bx)dx$; the boundary term vanishes.",
+          "Use $\\sin x\\sin(bx)=\\cos((b-1)x)-\\cos x\\cos(bx)$. Then $I(a,b)=\\frac ab[I(a-1,b-1)-I(a,b)]$, so $(a+b)I(a,b)=aI(a-1,b-1)$.",
+          "For $n=0$, direct integration gives $I(0,2m+1)=\\sin((2m+1)\\pi/2)/(2m+1)=(-1)^m/(2m+1)$, which equals the proposed factorial expression.",
+          "Assume the formula at $n=k$. The recurrence with $(a,b)=(k+1,k+2m+2)$ multiplies the expression by $(k+1)/(2k+2m+3)$. Rewriting $2k+2m+2=2(k+m+1)$ converts the result exactly to the formula for $n=k+1$, completing the induction."
+        ],
+        "stepsZh": [
+          "在 $I(a,b)$ 中取 $u=\\cos^a x$、$dv=\\cos(bx)dx$ 作分部积分，端点项为零，得到 $I(a,b)=\\frac ab\\int_0^{\\pi/2}\\cos^{a-1}x\\sin x\\sin(bx)dx$。",
+          "使用 $\\sin x\\sin(bx)=\\cos((b-1)x)-\\cos x\\cos(bx)$，得 $I(a,b)=\\frac ab[I(a-1,b-1)-I(a,b)]$，整理即 $(a+b)I(a,b)=aI(a-1,b-1)$。",
+          "当 $n=0$ 时，直接积分得 $I(0,2m+1)=\\sin((2m+1)\\pi/2)/(2m+1)=(-1)^m/(2m+1)$，与题设阶乘式一致。",
+          "假设公式对 $n=k$ 成立。在递推式中取 $(a,b)=(k+1,k+2m+2)$，右端多出因子 $(k+1)/(2k+2m+3)$；再用 $2k+2m+2=2(k+m+1)$ 化简，恰得到 $n=k+1$ 的公式。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q2": {
+    "summary": "Let $k>0$ and let $C$ be the curve $\\sinh x+\\sinh y=2k$. (i) Prove that $C$ has no stationary points and that $d^2y/dx^2=0$ exactly when $1+\\sinh x\\sinh y=0$; find both inflection points in inverse-hyperbolic form. (ii) If $(x,y)$ also lies on $x+y=a$, prove $e^{2x}(1-e^{-a})-4ke^x+(e^a-1)=0$ and deduce $1<\\cosh a\\le2k^2+1$. (iii) Sketch $C$.",
+    "summaryZh": "设 $k>0$，曲线 $C$ 的方程为 $\\sinh x+\\sinh y=2k$。(i) 证明 $C$ 没有驻点，且 $d^2y/dx^2=0$ 当且仅当 $1+\\sinh x\\sinh y=0$；用反双曲函数写出两个拐点。(ii) 若 $(x,y)$ 同时位于直线 $x+y=a$ 上，证明 $e^{2x}(1-e^{-a})-4ke^x+(e^a-1)=0$，并推出 $1<\\cosh a\\le2k^2+1$。(iii) 画出 $C$ 的草图。",
+    "answer": "The inflection points are obtained by exchanging the coordinates in $(\\operatorname{arsinh}(k+\\sqrt{k^2+1}),\\operatorname{arsinh}(k-\\sqrt{k^2+1}))$. The curve is symmetric about $y=x$, strictly decreasing, crosses the axes at $\\operatorname{arsinh}(2k)$, and is tangent to $x+y=\\operatorname{arcosh}(2k^2+1)$ at its symmetric point; $x+y=0$ is the opposite asymptote.",
+    "answerZh": "两个拐点由 $(\\operatorname{arsinh}(k+\\sqrt{k^2+1}),\\operatorname{arsinh}(k-\\sqrt{k^2+1}))$ 交换坐标得到。曲线关于 $y=x$ 对称并严格递减，在两坐标轴上的截距均为 $\\operatorname{arsinh}(2k)$；它在对称点处与 $x+y=\\operatorname{arcosh}(2k^2+1)$ 相切，另一侧以 $x+y=0$ 为渐近线。",
+    "topics": [
+      {
+        "en": "Implicit differentiation",
+        "zh": "隐函数求导"
+      },
+      {
+        "en": "Hyperbolic functions",
+        "zh": "双曲函数"
+      },
+      {
+        "en": "Curve sketching",
+        "zh": "曲线描绘"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Differentiate implicitly, then control the level-line geometry",
+        "titleZh": "隐式求导并控制等和直线的几何位置",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Implicit differentiation",
+            "zh": "隐函数求导"
+          },
+          {
+            "en": "Hyperbolic functions",
+            "zh": "双曲函数"
+          },
+          {
+            "en": "Curve sketching",
+            "zh": "曲线描绘"
+          }
+        ],
+        "steps": [
+          "Implicit differentiation gives $y'=-\\cosh x/\\cosh y<0$, so there are no stationary points. Differentiating again and substituting $y'$ shows that $y''=0$ is equivalent to $\\cosh^2y\\sinh x+\\cosh^2x\\sinh y=0$, hence to $(\\sinh x+\\sinh y)(1+\\sinh x\\sinh y)=0$. Since the first factor is $2k>0$, the required condition follows.",
+          "At an inflection point let $u=\\sinh x$ and $v=\\sinh y$. Then $u+v=2k$ and $uv=-1$, so $u,v=k\\pm\\sqrt{k^2+1}$. Applying $\\operatorname{arsinh}$ and exchanging the two values gives the two stated points.",
+          "Put $y=a-x$ and write both hyperbolic sines exponentially. Multiplication by $2e^x$ gives $e^{2x}(1-e^{-a})-4ke^x+(e^a-1)=0$. Since this quadratic in $e^x$ has a real positive root, its discriminant is non-negative, yielding $\\cosh a\\le2k^2+1$. Equality $a=0$ would force $k=0$, so $\\cosh a>1$.",
+          "The equation is symmetric in $x,y$ and $y'<0$. It crosses the axes at $(\\operatorname{arsinh}(2k),0)$ and its transpose; the inflection points found above must be marked. The line $x+y=0$ is the lower asymptote, while the maximal permitted sum is $a_0=\\operatorname{arcosh}(2k^2+1)$.",
+          "On the symmetry line $x=y=\\operatorname{arsinh}k$, the tangent has slope $-1$, so it is exactly $x+y=a_0$ because $2\\operatorname{arsinh}k=\\operatorname{arcosh}(2k^2+1)$. These features determine the required decreasing symmetric sketch."
+        ],
+        "stepsZh": [
+          "隐式求导得 $y'=-\\cosh x/\\cosh y<0$，故没有驻点。再次求导并代入 $y'$，可将 $y''=0$ 化为 $\\cosh^2y\\sinh x+\\cosh^2x\\sinh y=0$，即 $(\\sinh x+\\sinh y)(1+\\sinh x\\sinh y)=0$。第一因子为 $2k>0$，故所求条件成立。",
+          "在拐点令 $u=\\sinh x,v=\\sinh y$，则 $u+v=2k$、$uv=-1$，所以 $u,v=k\\pm\\sqrt{k^2+1}$。分别取 $\\operatorname{arsinh}$ 并交换两坐标，即得两个拐点。",
+          "令 $y=a-x$，把双曲正弦写成指数形式，再乘以 $2e^x$，得到 $e^{2x}(1-e^{-a})-4ke^x+(e^a-1)=0$。这是关于 $e^x$ 的二次方程，判别式非负给出 $\\cosh a\\le2k^2+1$；若 $a=0$ 则会推出 $k=0$，所以 $\\cosh a>1$。",
+          "方程关于 $x,y$ 对称且曲线严格递减；两轴截距为 $(\\operatorname{arsinh}(2k),0)$ 及其对称点，并应标出前述两个拐点。下侧渐近线是 $x+y=0$，而可能达到的最大坐标和为 $a_0=\\operatorname{arcosh}(2k^2+1)$。",
+          "在对称点 $x=y=\\operatorname{arsinh}k$ 处斜率为 $-1$，且 $2\\operatorname{arsinh}k=\\operatorname{arcosh}(2k^2+1)$，故切线正是 $x+y=a_0$。这些要素唯一确定所需草图。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q3": {
+    "summary": "For distinct complex-plane points $A,B$, rotate $B$ clockwise through $\\pi/3$ about $A$ to obtain $K$, and let $G_{AB}$ be the centroid of $ABK$. Put $\\omega=e^{i\\pi/6}$. (i) Prove $g_{AB}=(\\omega a+\\omega^*b)/\\sqrt3$. (ii) If $Q_1$ has successive vertices $A,B,C,D$ and $Q_2$ has successive vertices $G_{AB},G_{BC},G_{CD},G_{DA}$, prove that $Q_1$ is a parallelogram exactly when $Q_2$ is. (iii) Prove that $G_{AB},G_{BC},G_{CA}$ always form an equilateral triangle.",
+    "summaryZh": "在复平面上取不同点 $A,B$，把 $B$ 绕 $A$ 顺时针旋转 $\\pi/3$ 得到 $K$，并令 $G_{AB}$ 为三角形 $ABK$ 的重心。记 $\\omega=e^{i\\pi/6}$。(i) 证明 $g_{AB}=(\\omega a+\\omega^*b)/\\sqrt3$。(ii) 四边形 $Q_1$ 的顶点依次为 $A,B,C,D$，$Q_2$ 的顶点依次为 $G_{AB},G_{BC},G_{CD},G_{DA}$；证明 $Q_1$ 为平行四边形当且仅当 $Q_2$ 为平行四边形。(iii) 证明 $G_{AB},G_{BC},G_{CA}$ 总构成等边三角形。",
+    "answer": "The centroid formula follows directly from the rotation multiplier $e^{-i\\pi/3}$. Opposite-side differences for $Q_2$ reduce to the corresponding differences for $Q_1$, multiplied by the nonzero factor $\\omega-\\omega^*$. For the triangle, consecutive side vectors differ by multiplication by $e^{i\\pi/3}$, so they have equal length and meet at $60^\\circ$.",
+    "answerZh": "由旋转乘子 $e^{-i\\pi/3}$ 可直接得到重心公式。$Q_2$ 的对边向量之差可化为 $Q_1$ 的相应向量之差乘以非零因子 $\\omega-\\omega^*$，故两者的平行四边形条件等价。对三角形而言，相邻边向量相差乘子 $e^{i\\pi/3}$，因此边长相等且夹角为 $60^\\circ$。",
+    "topics": [
+      {
+        "en": "Complex rotations",
+        "zh": "复数表示的旋转"
+      },
+      {
+        "en": "Centroids",
+        "zh": "重心"
+      },
+      {
+        "en": "Vector characterisations",
+        "zh": "向量判定"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Encode the rotation and compare complex side vectors",
+        "titleZh": "复数表示旋转并比较边向量",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Complex rotations",
+            "zh": "复数旋转"
+          },
+          {
+            "en": "Centroids",
+            "zh": "重心"
+          },
+          {
+            "en": "Vector characterisations",
+            "zh": "向量判定"
+          }
+        ],
+        "steps": [
+          "The rotated point is $k=a+(b-a)e^{-i\\pi/3}$. Hence $g_{AB}=(a+b+k)/3$. With $\\omega=e^{i\\pi/6}$ and $\\omega^*=e^{-i\\pi/6}$, simplifying the two coefficients gives $g_{AB}=(\\omega a+\\omega^*b)/\\sqrt3$.",
+          "A quadrilateral $ABCD$ in the stated order is a parallelogram exactly when $b-a=c-d$ (equivalently $c-b=d-a$). Substitution in $g_{BC}-g_{AB}$ then gives $g_{BC}-g_{AB}=g_{CD}-g_{DA}$, so $Q_2$ is a parallelogram.",
+          "Conversely, the parallelogram relation for $Q_2$ reduces to $(\\omega^*-\\omega)[(a-b)-(d-c)]=0$. Since $\\omega^*\\ne\\omega$, this forces the corresponding relation for $Q_1$.",
+          "For the triangle, calculate $g_{BC}-g_{AB}$ and $g_{CA}-g_{AB}$. Direct collection of the coefficients of $a,b,c$ gives $g_{CA}-g_{AB}=e^{i\\pi/3}(g_{BC}-g_{AB})$. Thus one side vector is obtained from the other by a $60^\\circ$ rotation without change of length, proving the triangle equilateral."
+        ],
+        "stepsZh": [
+          "旋转后的点为 $k=a+(b-a)e^{-i\\pi/3}$，故 $g_{AB}=(a+b+k)/3$。令 $\\omega=e^{i\\pi/6}$、$\\omega^*=e^{-i\\pi/6}$，化简两个系数便得 $g_{AB}=(\\omega a+\\omega^*b)/\\sqrt3$。",
+          "按给定顺序的四边形 $ABCD$ 为平行四边形当且仅当 $b-a=c-d$（等价地 $c-b=d-a$）。代入 $g_{BC}-g_{AB}$ 即得 $g_{BC}-g_{AB}=g_{CD}-g_{DA}$，所以 $Q_2$ 为平行四边形。",
+          "反过来，$Q_2$ 的平行四边形关系可化为 $(\\omega^*-\\omega)[(a-b)-(d-c)]=0$。由于 $\\omega^*\\ne\\omega$，必有 $Q_1$ 的相应边向量关系。",
+          "对三角形分别计算 $g_{BC}-g_{AB}$ 与 $g_{CA}-g_{AB}$。整理 $a,b,c$ 的系数可得 $g_{CA}-g_{AB}=e^{i\\pi/3}(g_{BC}-g_{AB})$。因此一条边向量是另一条旋转 $60^\\circ$ 后的结果且长度不变，三角形必为等边三角形。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q4": {
+    "summary": "Let $\\Pi$ be $\\mathbf r\\cdot\\mathbf n=0$, where $\\mathbf n$ is a unit vector, and let $P$ have position vector $\\mathbf x\\notin\\Pi$. Prove that $\\mathbf x-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$ is the foot of the perpendicular from $P$ to $\\Pi$. (i) For reflection $T$ in $ax+by+cz=0$, where $a^2+b^2+c^2=1$, find the images of the standard basis and its matrix $M$. (ii) Find the reflecting plane represented by $\\begin{pmatrix}.64&.48&.6\\\\.48&.36&-.8\\\\.6&-.8&0\\end{pmatrix}$. (iii) Find the matrix $N$ for rotation by $\\pi$ about the line in direction $(a,b,c)$. (iv) Identify the single transformation represented by $NM$.",
+    "summaryZh": "设平面 $\\Pi$ 的方程为 $\\mathbf r\\cdot\\mathbf n=0$，其中 $\\mathbf n$ 为单位向量，点 $P$ 的位置向量为 $\\mathbf x\\notin\\Pi$。证明 $\\mathbf x-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$ 是 $P$ 到 $\\Pi$ 的垂足。(i) 对平面 $ax+by+cz=0$（$a^2+b^2+c^2=1$）的反射变换 $T$，求标准基向量的像及矩阵 $M$。(ii) 求矩阵 $\\begin{pmatrix}.64&.48&.6\\\\.48&.36&-.8\\\\.6&-.8&0\\end{pmatrix}$ 所表示反射的平面。(iii) 求绕方向为 $(a,b,c)$ 的过原点直线旋转 $\\pi$ 的矩阵 $N$。(iv) 判断 $NM$ 表示的单一变换。",
+    "answer": "$M=I-2\\mathbf n\\mathbf n^{T}$ and $N=2\\mathbf n\\mathbf n^{T}-I=-M$. The numerical reflecting plane is $3x-4y-5z=0$. Hence $NM=-I$, the central inversion (an enlargement of scale factor $-1$ about the origin).",
+    "answerZh": "$M=I-2\\mathbf n\\mathbf n^{T}$，而 $N=2\\mathbf n\\mathbf n^{T}-I=-M$。数值矩阵所对应的反射平面为 $3x-4y-5z=0$。因此 $NM=-I$，即关于原点的中心反演（中心在原点、比例因子为 $-1$ 的位似）。",
+    "topics": [
+      {
+        "en": "Orthogonal projections",
+        "zh": "正交投影"
+      },
+      {
+        "en": "Reflection matrices",
+        "zh": "反射矩阵"
+      },
+      {
+        "en": "Half-turns in three dimensions",
+        "zh": "三维空间中的半周旋转"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Write projection, reflection and half-turn as dyadic matrices",
+        "titleZh": "用外积矩阵表示投影、反射与半周旋转",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Orthogonal projections",
+            "zh": "正交投影"
+          },
+          {
+            "en": "Reflection matrices",
+            "zh": "反射矩阵"
+          },
+          {
+            "en": "Half-turns in three dimensions",
+            "zh": "三维半周旋转"
+          }
+        ],
+        "steps": [
+          "For $\\mathbf q=\\mathbf x-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$, one has $\\mathbf q\\cdot\\mathbf n=0$, so $Q\\in\\Pi$. Also $\\overrightarrow{PQ}=-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$ is parallel to the normal, hence perpendicular to the plane.",
+          "Reflection reverses the normal component and preserves the plane component, so $T(\\mathbf x)=\\mathbf x-2(\\mathbf x\\cdot\\mathbf n)\\mathbf n$ and $M=I-2\\mathbf n\\mathbf n^T$. Applying this to $\\mathbf i,\\mathbf j,\\mathbf k$ gives the three requested columns, with first column $(b^2+c^2-a^2,-2ab,-2ac)^T$.",
+          "For the numerical matrix, an invariant point lies in the reflecting plane. Solving $M\\mathbf r=\\mathbf r$ gives $0.6x-0.8y=z$, hence the plane $3x-4y-5z=0$.",
+          "A half-turn about the unit direction $\\mathbf n$ preserves the component parallel to $\\mathbf n$ and reverses the perpendicular component. Thus $N=2\\mathbf n\\mathbf n^T-I=-M$, giving the stated entries such as $2a^2-1,2ab,2ac$.",
+          "Since a reflection is self-inverse, $M^2=I$. Therefore $NM=(-M)M=-I$, which maps every vector to its negative: central inversion, equivalently enlargement of scale factor $-1$ about the origin."
+        ],
+        "stepsZh": [
+          "令 $\\mathbf q=\\mathbf x-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$，则 $\\mathbf q\\cdot\\mathbf n=0$，故 $Q\\in\\Pi$；而 $\\overrightarrow{PQ}=-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$ 与法向量平行，所以垂直于平面。",
+          "关于平面的反射把法向分量变号而保留平面内分量，故 $T(\\mathbf x)=\\mathbf x-2(\\mathbf x\\cdot\\mathbf n)\\mathbf n$，即 $M=I-2\\mathbf n\\mathbf n^T$。分别作用于 $\\mathbf i,\\mathbf j,\\mathbf k$ 得三列；第一列为 $(b^2+c^2-a^2,-2ab,-2ac)^T$。",
+          "对数值矩阵，反射平面上的向量保持不变。解 $M\\mathbf r=\\mathbf r$，由最简分量式得 $0.6x-0.8y=z$，即平面 $3x-4y-5z=0$。",
+          "绕单位方向 $\\mathbf n$ 旋转 $\\pi$ 保留平行分量并把垂直分量变号，所以 $N=2\\mathbf n\\mathbf n^T-I=-M$，其元素包括 $2a^2-1,2ab,2ac$ 等。",
+          "反射满足 $M^2=I$，故 $NM=(-M)M=-I$。该变换把每个向量送到其相反向量，即关于原点的中心反演，也可称为以原点为中心、比例因子为 $-1$ 的伸缩。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q5": {
+    "summary": "First prove $x^n-y^n=(x-y)\\sum_{r=1}^n x^{n-r}y^{r-1}$. Let $F(x)=1/[x^n(x-k)]$ for a positive integer $n$ and nonzero $k$. (i) Starting from $F(x)=A/(x-k)+f(x)/x^n$, derive $f(x)=[1-(x/k)^n]/(x-k)$ and a finite partial-fraction sum for $F$. (ii) Differentiate $x^nF(x)$ to prove $$\\frac1{x^n(x-k)^2}=\\frac1{k^n(x-k)^2}-\\frac{n}{xk^n(x-k)}+\\sum_{r=1}^n\\frac{n-r}{k^{n+1-r}x^{r+1}}.$$ (iii) Hence evaluate $\\lim_{N\\to\\infty}\\int_2^N dx/[x^3(x-1)^2]$, with justification.",
+    "summaryZh": "先证明 $x^n-y^n=(x-y)\\sum_{r=1}^n x^{n-r}y^{r-1}$。设正整数 $n$、非零数 $k$，并令 $F(x)=1/[x^n(x-k)]$。(i) 从 $F(x)=A/(x-k)+f(x)/x^n$ 出发，推出 $f(x)=[1-(x/k)^n]/(x-k)$，并把 $F$ 写成有限部分分式之和。(ii) 对 $x^nF(x)$ 求导，证明 $$\\frac1{x^n(x-k)^2}=\\frac1{k^n(x-k)^2}-\\frac{n}{xk^n(x-k)}+\\sum_{r=1}^n\\frac{n-r}{k^{n+1-r}x^{r+1}}.$$ (iii) 据此求 $\\lim_{N\\to\\infty}\\int_2^N dx/[x^3(x-1)^2]$，并说明取极限的理由。",
+    "answer": "$F(x)=1/[k^n(x-k)]-(1/k)\\sum_{r=1}^n1/(k^{n-r}x^r)$. Differentiation gives the requested repeated-pole decomposition. With $n=3,k=1$, termwise integration yields $17/8-3\\ln2$.",
+    "answerZh": "$F(x)=1/[k^n(x-k)]-(1/k)\\sum_{r=1}^n1/(k^{n-r}x^r)$。对其适当形式求导即可得到含二重极点的分解。取 $n=3,k=1$ 后逐项积分，极限为 $17/8-3\\ln2$。",
+    "topics": [
+      {
+        "en": "Partial fractions",
+        "zh": "部分分式"
+      },
+      {
+        "en": "Differentiated identities",
+        "zh": "恒等式求导"
+      },
+      {
+        "en": "Improper integrals",
+        "zh": "反常积分"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Build and differentiate a finite partial-fraction identity",
+        "titleZh": "建立并求导有限部分分式恒等式",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Partial fractions",
+            "zh": "部分分式"
+          },
+          {
+            "en": "Differentiated identities",
+            "zh": "恒等式求导"
+          },
+          {
+            "en": "Improper integrals",
+            "zh": "反常积分"
+          }
+        ],
+        "steps": [
+          "Multiplying $(x-y)\\sum_{r=1}^nx^{n-r}y^{r-1}$ makes all middle terms cancel, leaving $x^n-y^n$. In $1=A x^n+(x-k)f(x)$, setting $x=k$ gives $A=k^{-n}$ and hence $f(x)=[1-(x/k)^n]/(x-k)$.",
+          "Use the difference-of-powers identity on $x^n-k^n$ to obtain $$F(x)=\\frac1{k^n(x-k)}-\\frac1k\\sum_{r=1}^n\\frac1{k^{n-r}x^r}.$$ This is valid away from $x=0,k$.",
+          "Multiply by $x^n$ and differentiate both sides. After multiplying the resulting equality by $-x^{-n}$ and collecting powers, one obtains exactly the repeated-pole formula required in part (ii).",
+          "Set $n=3,k=1$. The decomposition becomes an integrable sum of $3/x-3/(x-1)+1/(x-1)^2+2/x^2+1/x^3$. An antiderivative is $3\\ln(x/(x-1))-1/(x-1)-2/x-1/(2x^2)$.",
+          "At $x=N$, every rational term tends to $0$ and $\\ln(N/(N-1))\\to0$. At $x=2$ the antiderivative is $3\\ln2-17/8$, so the required limit is $17/8-3\\ln2$."
+        ],
+        "stepsZh": [
+          "展开 $(x-y)\\sum_{r=1}^nx^{n-r}y^{r-1}$ 后中间项两两抵消，只剩 $x^n-y^n$。在 $1=Ax^n+(x-k)f(x)$ 中令 $x=k$，得 $A=k^{-n}$，从而 $f(x)=[1-(x/k)^n]/(x-k)$。",
+          "对 $x^n-k^n$ 使用平方差推广恒等式，得到 $$F(x)=\\frac1{k^n(x-k)}-\\frac1k\\sum_{r=1}^n\\frac1{k^{n-r}x^r},$$ 其定义域排除 $x=0,k$。",
+          "先乘以 $x^n$，再对恒等式两边求导；随后乘以 $-x^{-n}$ 并整理各幂次，恰得到题目第二问的重极点分解式。",
+          "取 $n=3,k=1$，被积函数分解为 $3/x-3/(x-1)+1/(x-1)^2+2/x^2+1/x^3$。一个原函数是 $3\\ln(x/(x-1))-1/(x-1)-2/x-1/(2x^2)$。",
+          "令上限 $N\\to\\infty$，所有有理项趋于零且 $\\ln(N/(N-1))\\to0$。下限 $x=2$ 处原函数为 $3\\ln2-17/8$，所以极限为 $17/8-3\\ln2$。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q6": {
+    "summary": "(i) Sketch $y=\\cos x+\\sqrt{\\cos2x}$ for $-\\pi/4\\le x\\le\\pi/4$. (ii) Sketch the polar curve $C_1:r=\\cos\\theta+\\sqrt{\\cos2\\theta}$ on the same angular interval. (iii) For $C_2:r^2-2r\\cos\\theta+\\sin^2\\theta=0$, find $r$ at $\\theta=\\pm\\pi/4$, prove $r\\sim\\theta^2/2$ near the pole, and sketch both branches accurately near the pole and endpoints. Prove that the area enclosed by $C_2$ above $\\theta=0$ is $\\pi/(2\\sqrt2)$.",
+    "summaryZh": "(i) 在 $-\\pi/4\\le x\\le\\pi/4$ 上画出 $y=\\cos x+\\sqrt{\\cos2x}$。(ii) 在相同角度范围内画出极坐标曲线 $C_1:r=\\cos\\theta+\\sqrt{\\cos2\\theta}$。(iii) 对 $C_2:r^2-2r\\cos\\theta+\\sin^2\\theta=0$，求 $\\theta=\\pm\\pi/4$ 时的 $r$，证明在极点附近 $r\\sim\\theta^2/2$，并准确画出两支曲线在极点和端点附近的形状。证明 $C_2$ 在 $\\theta=0$ 上方所围面积为 $\\pi/(2\\sqrt2)$。",
+    "answer": "$C_2$ has branches $r=\\cos\\theta\\pm\\sqrt{\\cos2\\theta}$; $C_1$ is the plus branch. At both endpoints $r=1/\\sqrt2$, while the minus branch meets the pole with $r\\sim\\theta^2/2$. The enclosed upper area is the difference of the two polar-area integrals and equals $\\pi/(2\\sqrt2)$.",
+    "answerZh": "$C_2$ 的两支为 $r=\\cos\\theta\\pm\\sqrt{\\cos2\\theta}$，其中 $C_1$ 是正号分支。两端点处均有 $r=1/\\sqrt2$；负号分支在极点处满足 $r\\sim\\theta^2/2$。上方围成的面积是两支曲线极坐标面积积分之差，结果为 $\\pi/(2\\sqrt2)$。",
+    "topics": [
+      {
+        "en": "Polar curves",
+        "zh": "极坐标曲线"
+      },
+      {
+        "en": "Local approximation",
+        "zh": "局部近似"
+      },
+      {
+        "en": "Polar area",
+        "zh": "极坐标面积"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Solve the polar quadratic and compare its two branches",
+        "titleZh": "解极坐标二次式并比较两条分支",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Polar curves",
+            "zh": "极坐标曲线"
+          },
+          {
+            "en": "Local approximation",
+            "zh": "局部近似"
+          },
+          {
+            "en": "Polar area",
+            "zh": "极坐标面积"
+          }
+        ],
+        "steps": [
+          "The Cartesian graph in part (i) is even, has maximum $2$ at $x=0$, endpoint values $1/\\sqrt2$, horizontal tangent at the centre, and vertical limiting tangents at $x=\\pm\\pi/4$. It decreases on $(0,\\pi/4)$ and is reflected across the $y$-axis.",
+          "For $C_1$, the radius is positive and even in $\\theta$. It starts at radius $1/\\sqrt2$ on the ray $-\\pi/4$, reaches radius $2$ on the positive polar axis, and returns symmetrically to radius $1/\\sqrt2$ on the ray $\\pi/4$; this is the outer branch.",
+          "Complete the square in $r^2-2r\\cos\\theta+\\sin^2\\theta=0$ to get $(r-\\cos\\theta)^2=\\cos2\\theta$. Thus $r_\\pm=\\cos\\theta\\pm\\sqrt{\\cos2\\theta}$, and both equal $1/\\sqrt2$ at the endpoints. The plus branch is $C_1$; the minus branch meets the pole only at $\\theta=0$.",
+          "Near $\\theta=0$, $\\cos\\theta=1-\\theta^2/2+O(\\theta^4)$ and $\\sqrt{\\cos2\\theta}=1-\\theta^2+O(\\theta^4)$, so $r_-=\\theta^2/2+O(\\theta^4)$. Hence the inner branch forms a cusp tangent to the positive polar axis, while the two branches join at the endpoint radii.",
+          "The upper enclosed area is $\\frac12\\int_0^{\\pi/4}(r_+^2-r_-^2)d\\theta=2\\int_0^{\\pi/4}\\cos\\theta\\sqrt{\\cos2\\theta}\\,d\\theta$. With $\\sqrt2\\sin\\theta=\\sin u$, this equals $\\pi/(2\\sqrt2)$."
+        ],
+        "stepsZh": [
+          "第一问的直角坐标图像为偶函数，在 $x=0$ 取最大值 $2$，端点值为 $1/\\sqrt2$；中心切线水平，$x\\to\\pm\\pi/4$ 时切线趋于竖直。它在 $(0,\\pi/4)$ 上递减，左半部关于 $y$ 轴对称。",
+          "对 $C_1$，半径始终为正且关于 $\\theta$ 为偶函数。曲线从射线 $-\\pi/4$ 上半径 $1/\\sqrt2$ 处出发，在正极轴达到半径 $2$，再对称地回到射线 $\\pi/4$ 上半径 $1/\\sqrt2$ 处；这是外分支。",
+          "把方程配方为 $(r-\\cos\\theta)^2=\\cos2\\theta$，得 $r_\\pm=\\cos\\theta\\pm\\sqrt{\\cos2\\theta}$，两支在端点均为 $1/\\sqrt2$。正号分支即 $C_1$；负号分支只在 $\\theta=0$ 到达极点。",
+          "当 $\\theta$ 很小时，$\\cos\\theta=1-\\theta^2/2+O(\\theta^4)$，$\\sqrt{\\cos2\\theta}=1-\\theta^2+O(\\theta^4)$，故 $r_-=\\theta^2/2+O(\\theta^4)$。因此内分支在极点形成与正极轴相切的尖点，两分支在端点半径处连接。",
+          "上半部面积为 $\\frac12\\int_0^{\\pi/4}(r_+^2-r_-^2)d\\theta=2\\int_0^{\\pi/4}\\cos\\theta\\sqrt{\\cos2\\theta}\\,d\\theta$。令 $\\sqrt2\\sin\\theta=\\sin u$，积分化简为 $\\pi/(2\\sqrt2)$。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q7": {
+    "summary": "(i) Suppose $u'+f(x)u=h(x)$ and $y'+g(x)y=u$. Eliminate $u$ to prove $y''+(g+f)y'+(g'+fg)y=h$. (ii) Apply this factorisation to $y''+(1+4/x)y'+(2/x+2/x^2)y=4x+12$. Derive the first-order equation for $g$; if $g(x)=kx^n$, find a possible $n,k$. Hence solve the second-order equation subject to $y(1)=5$ and $y'(1)=-3$.",
+    "summaryZh": "(i) 设 $u'+f(x)u=h(x)$ 且 $y'+g(x)y=u$。消去 $u$，证明 $y''+(g+f)y'+(g'+fg)y=h$。(ii) 将这一分解用于 $y''+(1+4/x)y'+(2/x+2/x^2)y=4x+12$。推导 $g$ 满足的一阶方程；若 $g(x)=kx^n$，求一组可行的 $n,k$。进而求满足 $y(1)=5$、$y'(1)=-3$ 的解。",
+    "answer": "The power ansatz gives $n=-1,k=2$, so $g=2/x$ and $f=1+2/x$. Solving the two successive first-order equations gives $u=4x+3e^{1-x}/x^2$ and finally $y=x^2+7/x^2-3e^{1-x}/x^2$.",
+    "answerZh": "幂函数设定给出 $n=-1,k=2$，故 $g=2/x$、$f=1+2/x$。依次解两个一阶方程得到 $u=4x+3e^{1-x}/x^2$，最终 $y=x^2+7/x^2-3e^{1-x}/x^2$。",
+    "topics": [
+      {
+        "en": "Operator factorisation",
+        "zh": "微分算子分解"
+      },
+      {
+        "en": "Linear differential equations",
+        "zh": "线性微分方程"
+      },
+      {
+        "en": "Integrating factors",
+        "zh": "积分因子"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Factor the second-order operator into two first-order equations",
+        "titleZh": "把二阶算子分解为两个一阶方程",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Operator factorisation",
+            "zh": "算子分解"
+          },
+          {
+            "en": "Linear differential equations",
+            "zh": "线性微分方程"
+          },
+          {
+            "en": "Integrating factors",
+            "zh": "积分因子"
+          }
+        ],
+        "steps": [
+          "From $u=y'+gy$, differentiation gives $u'=y''+gy'+g'y$. Substituting in $u'+fu=h$ yields $y''+(g+f)y'+(g'+fg)y=h$.",
+          "Matching coefficients gives $f+g=1+4/x$ and $g'+(1+4/x-g)g=2/x+2/x^2$. For $g=kx^n$, comparison of powers leaves $n=-1,k=2$; hence $g=2/x$ and $f=1+2/x$.",
+          "First solve $u'+(1+2/x)u=4x+12$. The integrating factor is $x^2e^x$, so $x^2e^xu=4x^3e^x+C$. Since $u(1)=y'(1)+2y(1)=7$, $C=3e$, giving $u=4x+3e^{1-x}/x^2$.",
+          "Now solve $y'+2y/x=u$ with integrating factor $x^2$: $(x^2y)'=4x^3+3e^{1-x}$. Thus $x^2y=x^4-3e^{1-x}+C'$. The condition $y(1)=5$ gives $C'=7$, so $y=x^2+7/x^2-3e^{1-x}/x^2$."
+        ],
+        "stepsZh": [
+          "由 $u=y'+gy$ 得 $u'=y''+gy'+g'y$。代入 $u'+fu=h$，即得 $y''+(g+f)y'+(g'+fg)y=h$。",
+          "比较系数得 $f+g=1+4/x$ 与 $g'+(1+4/x-g)g=2/x+2/x^2$。令 $g=kx^n$ 后比较幂次，唯一可行的是 $n=-1,k=2$；故 $g=2/x$、$f=1+2/x$。",
+          "先解 $u'+(1+2/x)u=4x+12$。积分因子为 $x^2e^x$，所以 $x^2e^xu=4x^3e^x+C$。由 $u(1)=y'(1)+2y(1)=7$ 得 $C=3e$，故 $u=4x+3e^{1-x}/x^2$。",
+          "再解 $y'+2y/x=u$，积分因子为 $x^2$，于是 $(x^2y)'=4x^3+3e^{1-x}$。积分得 $x^2y=x^4-3e^{1-x}+C'$；由 $y(1)=5$ 得 $C'=7$，最终 $y=x^2+7/x^2-3e^{1-x}/x^2$。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q8": {
+    "summary": "Define positive integers $u_1=1$, $u_{2k}=u_k$ and $u_{2k+1}=u_k+u_{k+1}$ for $k\\ge1$. (i) Prove that, except for the first pair, the odd-indexed member of every consecutive pair is larger. (ii) Prove consecutive terms are coprime by descending to an earlier pair with the same common factor. (iii) Prove no ordered pair of positive integers occurs consecutively twice. (iv) For a missing coprime ordered pair $(a,b)$, reduce it to a missing coprime pair of smaller sum, treating $a>b$ and $a<b$. (v) For $f(n)=u_n/u_{n+1}$, prove that the range is all positive rationals and that $f$ is invertible.",
+    "summaryZh": "定义正整数数列 $u_1=1$、$u_{2k}=u_k$、$u_{2k+1}=u_k+u_{k+1}$（$k\\ge1$）。(i) 证明除第一对外，每对相邻项中奇数下标项较大。(ii) 通过下降到具有同一公因数的更早相邻项，证明任意相邻两项互素。(iii) 证明同一有序正整数对不可能在数列中相邻出现两次。(iv) 若互素有序对 $(a,b)$ 没有出现，根据 $a>b$ 或 $a<b$ 将其化为总和更小的缺失互素对。(v) 对 $f(n)=u_n/u_{n+1}$，证明其值域为全体正有理数，且 $f$ 有反函数。",
+    "answer": "The predecessor of a consecutive pair is $(a-b,b)$ when $a>b$, and $(a,b-a)$ when $a<b$; coprimality is preserved and the sum falls. Repeated descent reaches $(1,1)$, which does occur, so every coprime ordered pair occurs. Part (iii) makes that occurrence unique. Hence every positive rational in lowest terms occurs exactly once as $u_n/u_{n+1}$.",
+    "answerZh": "当 $a>b$ 时前驱对为 $(a-b,b)$，当 $a<b$ 时为 $(a,b-a)$；互素性保持而两数之和严格减小。反复下降必到 $(1,1)$，而该对确实出现，因此每个互素有序对都出现；第三问又保证其只出现一次。故每个既约正有理数都恰好一次表示为 $u_n/u_{n+1}$。",
+    "topics": [
+      {
+        "en": "Stern's diatomic sequence",
+        "zh": "Stern 二原子数列"
+      },
+      {
+        "en": "Infinite descent",
+        "zh": "无穷递降"
+      },
+      {
+        "en": "Enumeration of rationals",
+        "zh": "有理数枚举"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Use the unique parent pair and Euclidean descent",
+        "titleZh": "利用唯一前驱对与欧几里得下降",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Stern's diatomic sequence",
+            "zh": "Stern 二进序列"
+          },
+          {
+            "en": "Infinite descent",
+            "zh": "无限递降"
+          },
+          {
+            "en": "Enumeration of rationals",
+            "zh": "有理数枚举"
+          }
+        ],
+        "steps": [
+          "All terms are positive integers. Moreover $u_{2k+1}-u_{2k}=u_{k+1}>0$ and $u_{2k+1}-u_{2k+2}=u_k>0$, so after the initial pair the odd-indexed term is the larger member of either adjacent pair.",
+          "If an adjacent pair has a common divisor $d>1$, replace the larger odd-indexed term by its difference with its neighbour. The recurrence shows this produces an earlier adjacent pair with the same divisor. Repetition reaches $(u_1,u_2)=(1,1)$, a contradiction; hence every adjacent pair is coprime.",
+          "The inequality from part (i) identifies whether a pair comes from $(u_k,u_{k+1})$ as $(u_k,u_k+u_{k+1})$ or $(u_k+u_{k+1},u_{k+1})$. Therefore two repeated ordered adjacent pairs would have repeated parent pairs. Descending repeatedly reaches the first pair, where a later equal pair is impossible by part (i); uniqueness follows.",
+          "If a missing coprime pair is $(a,b)$ with $a>b$, then $(a-b,b)$ must also be missing; otherwise the recurrence would create $(a,b)$. If $a<b$, the missing predecessor is $(a,b-a)$. Coprimality is preserved and the sum strictly decreases in both cases.",
+          "Assume a coprime positive ordered pair is missing and repeat the descent. It must reach a missing pair of sum below $3$, but the only such pair is $(1,1)$, which occurs. Hence every reduced positive rational $a/b$ appears as $u_n/u_{n+1}$; part (iii) makes the index unique, so $f$ is onto and has an inverse."
+        ],
+        "stepsZh": [
+          "所有项均为正整数，且 $u_{2k+1}-u_{2k}=u_{k+1}>0$、$u_{2k+1}-u_{2k+2}=u_k>0$，因此除首对外，每一对相邻项中奇数下标项都较大。",
+          "若某相邻对有公因子 $d>1$，用较大的奇数下标项减去其相邻项。递推式表明所得是更早的一对相邻项，并保留同一公因子。不断重复最终到达 $(u_1,u_2)=(1,1)$，矛盾；故任意相邻两项互质。",
+          "第一问的不等式可判断一对是由 $(u_k,u_{k+1})$ 生成的 $(u_k,u_k+u_{k+1})$ 还是 $(u_k+u_{k+1},u_{k+1})$。若某有序相邻对重复，其前驱对也重复；反复下降至首对后与第一问矛盾，因此每个有序对至多出现一次。",
+          "若缺失的互质对 $(a,b)$ 满足 $a>b$，则 $(a-b,b)$ 也必须缺失，否则递推会生成 $(a,b)$；若 $a<b$，相应缺失前驱为 $(a,b-a)$。两种情形都保持互质且坐标和严格下降。",
+          "假设存在缺失的正互质有序对并不断下降，最终会得到坐标和小于 $3$ 的缺失对；但唯一可能是实际已经出现的 $(1,1)$，矛盾。故每个最简正有理数 $a/b$ 都等于某个 $u_n/u_{n+1}$；第三问保证该 $n$ 唯一，所以 $f$ 满射且存在逆函数。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q9": {
+    "summary": "Inclined planes $\\Pi_1,\\Pi_2$ meet along their common lowest horizontal line and make angles $\\alpha,\\beta$ with the horizontal, where $0<\\beta<\\alpha<\\pi/2$. A uniform rod $PQ$ of mass $m$ lies in the perpendicular vertical plane, with $P$ on $\\Pi_1$, $Q$ on $\\Pi_2$, and $P$ higher. (i) If both planes are smooth and the rod makes angle $\\theta$ with the horizontal, prove $2\\tan\\theta=\\cot\\beta-\\cot\\alpha$. (ii) Instead let $\\Pi_1$ be smooth and $\\Pi_2$ rough with coefficient $\\mu$. In limiting equilibrium, with $P$ about to slip down $\\Pi_1$, the rod makes angle $\\phi$. Prove $\\tan\\theta-\\tan\\phi=\\mu/[(\\mu+\\tan\\beta)\\sin2\\beta]$.",
+    "summaryZh": "斜面 $\\Pi_1,\\Pi_2$ 沿共同的最低水平线相交，与水平面的夹角分别为 $\\alpha,\\beta$，其中 $0<\\beta<\\alpha<\\pi/2$。质量为 $m$ 的均匀杆 $PQ$ 位于垂直于交线的竖直平面内，$P$ 在 $\\Pi_1$ 上、$Q$ 在 $\\Pi_2$ 上，且 $P$ 较高。(i) 若两斜面均光滑，杆与水平面夹角为 $\\theta$，证明 $2\\tan\\theta=\\cot\\beta-\\cot\\alpha$。(ii) 改设 $\\Pi_1$ 光滑、$\\Pi_2$ 粗糙且摩擦系数为 $\\mu$。杆处于极限平衡、$P$ 即将沿 $\\Pi_1$ 下滑，杆角为 $\\phi$。证明 $\\tan\\theta-\\tan\\phi=\\mu/[(\\mu+\\tan\\beta)\\sin2\\beta]$。",
+    "answer": "Resolve the two contact forces horizontally and vertically and take moments about $Q$. In the smooth case this eliminates the reactions to give $2\\tan\\theta=\\cot\\beta-\\cot\\alpha$. In the rough case the limiting friction is $\\mu$ times the normal reaction; the same elimination gives the stated difference formula.",
+    "answerZh": "分别沿水平和竖直方向分解两接触力，并对 $Q$ 点取矩。光滑情形中消去支持力即得 $2\\tan\\theta=\\cot\\beta-\\cot\\alpha$。粗糙情形的极限摩擦力等于法向力的 $\\mu$ 倍；以同样方式消元得到题设差值公式。",
+    "topics": [
+      {
+        "en": "Rigid-body equilibrium",
+        "zh": "刚体平衡"
+      },
+      {
+        "en": "Moments",
+        "zh": "力矩"
+      },
+      {
+        "en": "Limiting friction",
+        "zh": "极限摩擦"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Resolve the reactions and eliminate them with moments",
+        "titleZh": "分解支持力并用力矩消元",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Rigid-body equilibrium",
+            "zh": "刚体平衡"
+          },
+          {
+            "en": "Moments",
+            "zh": "力矩"
+          },
+          {
+            "en": "Limiting friction",
+            "zh": "临界摩擦"
+          }
+        ],
+        "steps": [
+          "In the smooth case let the normal reactions at $P,Q$ be $R,S$ and write the weight as $W=mg$. Vertical and horizontal equilibrium give $R\\cos\\alpha+S\\cos\\beta=W$ and $R\\sin\\alpha=S\\sin\\beta$.",
+          "Taking moments about $Q$ for rod length $2l$ gives $Wl\\cos\\theta=2Rl\\cos(\\alpha-\\theta)$. Eliminate $S,W$ using the two force equations, expand the cosine, and divide by $R\\sin\\alpha\\sin\\beta\\cos\\theta$ to obtain $2\\tan\\theta=\\cot\\beta-\\cot\\alpha$.",
+          "In the rough case limiting friction at $Q$ is $\\mu S$ and acts up the second plane. Hence $R\\cos\\alpha+S\\cos\\beta=W+\\mu S\\sin\\beta$ and $R\\sin\\alpha=S(\\sin\\beta+\\mu\\cos\\beta)$, while moments give $W\\cos\\phi=2R\\cos(\\alpha-\\phi)$.",
+          "Eliminating $R,S,W$ yields $2(\\tan\\theta-\\tan\\phi)(\\tan\\beta+\\mu)=\\mu(\\tan\\beta+\\cot\\beta)$. Since $\\tan\\beta+\\cot\\beta=1/(\\sin\\beta\\cos\\beta)$, the required formula follows."
+        ],
+        "stepsZh": [
+          "光滑情形下，设 $P,Q$ 处法向支持力为 $R,S$，重力为 $W=mg$。竖直、水平平衡分别给出 $R\\cos\\alpha+S\\cos\\beta=W$ 与 $R\\sin\\alpha=S\\sin\\beta$。",
+          "设杆长为 $2l$，对 $Q$ 点取矩得 $Wl\\cos\\theta=2Rl\\cos(\\alpha-\\theta)$。用两条力平衡式消去 $S,W$，展开余弦并除以 $R\\sin\\alpha\\sin\\beta\\cos\\theta$，即得 $2\\tan\\theta=\\cot\\beta-\\cot\\alpha$。",
+          "粗糙情形下，$Q$ 处临界摩擦力为 $\\mu S$ 且沿第二斜面向上。因此 $R\\cos\\alpha+S\\cos\\beta=W+\\mu S\\sin\\beta$，$R\\sin\\alpha=S(\\sin\\beta+\\mu\\cos\\beta)$；力矩式为 $W\\cos\\phi=2R\\cos(\\alpha-\\phi)$。",
+          "消去 $R,S,W$ 后得到 $2(\\tan\\theta-\\tan\\phi)(\\tan\\beta+\\mu)=\\mu(\\tan\\beta+\\cot\\beta)$。再用 $\\tan\\beta+\\cot\\beta=1/(\\sin\\beta\\cos\\beta)$，即得题设公式。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q10": {
+    "summary": "A vertical light elastic spring $AB$ has natural length $a$ and modulus $kmg$; $A$ is fixed and a mass $m$ is attached at $B$, held with $AB>a$ and released. Find its equation of motion, prove vertical SHM, and show that period $2\\pi/\\Omega$ implies $kg=a\\Omega^2$. The mass is then placed on a horizontal platform performing vertical SHM of amplitude $b$ and period $2\\pi/\\omega$; at the platform's lowest point it is distance $h$ below $A$. If $x$ is the mass's height above that lowest point, prove the contact force is $mg+m\\Omega^2(a+x-h)+m\\omega^2(b-x)$. Derive the condition for continuous contact when $\\omega<\\Omega$, the corresponding condition when $\\omega>\\Omega$, and the resulting necessary bound valid for every $\\omega$.",
+    "summaryZh": "竖直轻弹簧 $AB$ 的自然长为 $a$、弹性模量为 $kmg$；$A$ 固定，$B$ 端连接质量 $m$，质点在 $AB>a$ 处由静止释放。求运动方程，证明其作竖直简谐运动，并由周期 $2\\pi/\\Omega$ 证明 $kg=a\\Omega^2$。随后把质点放在作竖直简谐运动的水平平台上，平台振幅为 $b$、周期为 $2\\pi/\\omega$；最低点时平台在 $A$ 下方距离 $h$。若 $x$ 为质点高于平台最低点的距离，证明接触力为 $mg+m\\Omega^2(a+x-h)+m\\omega^2(b-x)$。分别求 $\\omega<\\Omega$ 与 $\\omega>\\Omega$ 时始终接触的条件，并推出对任意 $\\omega$ 均成立的必要上界。",
+    "answer": "Relative to equilibrium the free motion satisfies $\\ddot x=-(kg/a)x=-\\Omega^2x$. For platform contact, non-negativity of the reaction on $0\\le x\\le2b$ gives: if $\\omega<\\Omega$, $h\\le a(1+1/k)+\\omega^2b/\\Omega^2$; if $\\omega>\\Omega$, $h\\le a(1+1/k)-\\omega^2b/\\Omega^2+2b$. In every case it is necessary that $h\\le a(1+1/k)+b$.",
+    "answerZh": "以平衡位置为原点，自由运动满足 $\\ddot x=-(kg/a)x=-\\Omega^2x$。平台接触阶段要求 $0\\le x\\le2b$ 上支持力非负：若 $\\omega<\\Omega$，则 $h\\le a(1+1/k)+\\omega^2b/\\Omega^2$；若 $\\omega>\\Omega$，则 $h\\le a(1+1/k)-\\omega^2b/\\Omega^2+2b$。无论 $\\omega$ 取何值，必要条件均为 $h\\le a(1+1/k)+b$。",
+    "topics": [
+      {
+        "en": "Elastic springs",
+        "zh": "弹性弹簧"
+      },
+      {
+        "en": "Simple harmonic motion",
+        "zh": "简谐运动"
+      },
+      {
+        "en": "Contact forces",
+        "zh": "接触力"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Measure from equilibrium and minimise the contact reaction",
+        "titleZh": "以平衡位置计量并求接触力最小值",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Elastic springs",
+            "zh": "弹性弹簧"
+          },
+          {
+            "en": "Simple harmonic motion",
+            "zh": "简谐运动"
+          },
+          {
+            "en": "Contact forces",
+            "zh": "接触力"
+          }
+        ],
+        "steps": [
+          "At static equilibrium the extension $d$ satisfies $mg=kmgd/a$, so $d=a/k$. If $x$ is downward displacement from equilibrium, Newton's law gives $m\\ddot x=mg-kmg(d+x)/a=-(kmg/a)x$. Thus the motion is SHM and $\\Omega^2=kg/a$, i.e. $kg=a\\Omega^2$.",
+          "While the particle remains on the platform, its acceleration equals the platform acceleration. With $x$ measured upward from the platform's lowest position, that acceleration is $-\\omega^2(b-x)$ in the downward convention. Balancing weight, spring force and upward reaction gives $$R=mg+m\\Omega^2(a+x-h)+m\\omega^2(b-x).$$",
+          "For continuous contact require $R\\ge0$ for every $0\\le x\\le2b$. Write $R/m=g+\\Omega^2(a-h)+\\omega^2b+(\\Omega^2-\\omega^2)x$.",
+          "If $\\omega<\\Omega$, the minimum is at $x=0$, giving $h\\le a(1+1/k)+\\omega^2b/\\Omega^2$. If $\\omega>\\Omega$, the minimum is at $x=2b$, giving $h\\le a(1+1/k)-\\omega^2b/\\Omega^2+2b$.",
+          "In the first case $\\omega^2b/\\Omega^2<b$; in the second, $2b-\\omega^2b/\\Omega^2<b$. Equality $\\omega=\\Omega$ gives the same limiting bound. Hence in every case continuous contact requires $h\\le a(1+1/k)+b$."
+        ],
+        "stepsZh": [
+          "静态平衡伸长量 $d$ 满足 $mg=kmgd/a$，故 $d=a/k$。若 $x$ 表示相对平衡位置向下位移，则 $m\\ddot x=mg-kmg(d+x)/a=-(kmg/a)x$，所以运动为简谐运动，且 $\\Omega^2=kg/a$，即 $kg=a\\Omega^2$。",
+          "质点保持接触时，其加速度与平台相同。令 $x$ 为质点高于平台最低位置的高度，在向下为正的约定下加速度为 $-\\omega^2(b-x)$。平衡重力、弹簧力与向上支持力，得到 $$R=mg+m\\Omega^2(a+x-h)+m\\omega^2(b-x).$$",
+          "全程接触要求对每个 $0\\le x\\le2b$ 都有 $R\\ge0$。写成 $R/m=g+\\Omega^2(a-h)+\\omega^2b+(\\Omega^2-\\omega^2)x$。",
+          "若 $\\omega<\\Omega$，最小值在 $x=0$，得到 $h\\le a(1+1/k)+\\omega^2b/\\Omega^2$；若 $\\omega>\\Omega$，最小值在 $x=2b$，得到 $h\\le a(1+1/k)-\\omega^2b/\\Omega^2+2b$。",
+          "第一种情形有 $\\omega^2b/\\Omega^2<b$；第二种情形有 $2b-\\omega^2b/\\Omega^2<b$。当 $\\omega=\\Omega$ 时也得到同一极限界。因此无论 $\\omega$ 如何，全程接触都必须满足 $h\\le a(1+1/k)+b$。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q11": {
+    "summary": "Let $X$ be uniform on $[a,b]$, where $0<a<b$. (i) Let $f:[a,b]\\to[a,b]$ be strictly decreasing, with $f(a)=b$, $f(b)=a$, and $f=f^{-1}$, and put $Y=f(X)$. Prove $P(Y\\le y)=[b-f(y)]/(b-a)$, find the density, and show $E(Y^2)=-ab+\\int_a^b2xf(x)/(b-a)\\,dx$. (ii) Define $Z$ by $1/Z+1/X=1/c$, where $1/c=1/a+1/b$. By calculating $\\operatorname{Var}(Z)$, prove $\\ln[(b-c)/(a-c)]<(b-a)/c$.",
+    "summaryZh": "设 $X$ 在 $[a,b]$ 上均匀分布，其中 $0<a<b$。(i) 函数 $f:[a,b]\\to[a,b]$ 严格递减，满足 $f(a)=b$、$f(b)=a$ 且 $f=f^{-1}$，令 $Y=f(X)$。证明 $P(Y\\le y)=[b-f(y)]/(b-a)$，求概率密度，并证明 $E(Y^2)=-ab+\\int_a^b2xf(x)/(b-a)\\,dx$。(ii) 由 $1/Z+1/X=1/c$ 定义 $Z$，其中 $1/c=1/a+1/b$。通过计算 $\\operatorname{Var}(Z)$，证明 $\\ln[(b-c)/(a-c)]<(b-a)/c$。",
+    "answer": "The density of $Y$ is $-f'(y)/(b-a)$. Here $Z=cX/(X-c)$ is an involutive decreasing transform of the required type. Direct integration gives $\\operatorname{Var}(Z)=c^2-[c^2\\ln((b-c)/(a-c))/(b-a)]^2>0$, which yields the strict logarithmic inequality.",
+    "answerZh": "$Y$ 的密度为 $-f'(y)/(b-a)$。此处 $Z=cX/(X-c)$ 正是满足条件的严格递减对合变换。直接积分得到 $\\operatorname{Var}(Z)=c^2-[c^2\\ln((b-c)/(a-c))/(b-a)]^2>0$，从而推出严格的对数不等式。",
+    "topics": [
+      {
+        "en": "Transformations of random variables",
+        "zh": "随机变量变换"
+      },
+      {
+        "en": "Involutions",
+        "zh": "对合变换"
+      },
+      {
+        "en": "Variance inequalities",
+        "zh": "方差不等式"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Use the involution to obtain moments and a variance bound",
+        "titleZh": "利用对合变换求矩并由方差推出不等式",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Transformations of random variables",
+            "zh": "随机变量变换"
+          },
+          {
+            "en": "Involutions",
+            "zh": "对合"
+          },
+          {
+            "en": "Variance inequalities",
+            "zh": "方差不等式"
+          }
+        ],
+        "steps": [
+          "Because $f$ is decreasing, $f(X)\\le y$ exactly when $X\\ge f^{-1}(y)=f(y)$. Uniformity gives $P(Y\\le y)=[b-f(y)]/(b-a)$ and differentiation gives density $-f'(y)/(b-a)$.",
+          "Thus $E(Y^2)=\\int_a^by^2[-f'(y)]/(b-a)dy$. Integration by parts, using $f(a)=b,f(b)=a$, gives $E(Y^2)=-ab+\\int_a^b2yf(y)/(b-a)dy$.",
+          "Here $c=ab/(a+b)$ and $Z=cX/(X-c)$. This map exchanges $a,b$, is strictly decreasing and is its own inverse, so part (i) applies. Direct integration gives $$E(Z)=c+\\frac{c^2}{b-a}L,\\qquad E(Z^2)=2c^2+\\frac{2c^3}{b-a}L,$$ where $L=\\ln((b-c)/(a-c))$.",
+          "Since $a+b=ab/c$, subtraction yields $\\operatorname{Var}(Z)=c^2-[c^2L/(b-a)]^2$. The variable is not constant, so this is strictly positive. All quantities are positive; taking positive square roots gives $L<(b-a)/c$."
+        ],
+        "stepsZh": [
+          "由于 $f$ 严格递减，$f(X)\\le y$ 当且仅当 $X\\ge f^{-1}(y)=f(y)$。由均匀分布得 $P(Y\\le y)=[b-f(y)]/(b-a)$，求导得到密度 $-f'(y)/(b-a)$。",
+          "因此 $E(Y^2)=\\int_a^by^2[-f'(y)]/(b-a)dy$。分部积分并使用 $f(a)=b,f(b)=a$，得到 $E(Y^2)=-ab+\\int_a^b2yf(y)/(b-a)dy$。",
+          "此处 $c=ab/(a+b)$，且 $Z=cX/(X-c)$。该映射交换 $a,b$，严格递减并且是自身的逆，故可用第一问。直接积分得 $$E(Z)=c+\\frac{c^2}{b-a}L,\\qquad E(Z^2)=2c^2+\\frac{2c^3}{b-a}L,$$ 其中 $L=\\ln((b-c)/(a-c))$。",
+          "由 $a+b=ab/c$，相减化简得 $\\operatorname{Var}(Z)=c^2-[c^2L/(b-a)]^2$。$Z$ 不是常数，故方差严格为正；所有量均为正，取正平方根即得 $L<(b-a)/c$。"
+        ]
+      }
+    ]
+  },
+  "step-2020-p3-q12": {
+    "summary": "Two people independently toss the same coin with $P(H)=p$, $P(T)=q=1-p$. Let $X,Y$ be their respective waiting times for the first head, and define $S=X+Y$, $T=\\max(X,Y)$, $U=|X-Y|$, $W=\\min(X,Y)$. (i) Find $P(S=s)$ and prove $P(T=t)=pq^{t-1}(2-q^{t-1}-q^t)$. (ii) Find $P(U=u)$, including $u=0$, and $P(W=w)$. (iii) Prove $S,T$ are not independent using the stated event. (iv) Prove $U,W$ are independent and show that none of the other five pairs among $S,T,U,W$ is independent.",
+    "summaryZh": "两人独立投掷同一枚硬币，$P(H)=p$、$P(T)=q=1-p$。令 $X,Y$ 分别为两人首次出现正面所需的投掷次数，并定义 $S=X+Y$、$T=\\max(X,Y)$、$U=|X-Y|$、$W=\\min(X,Y)$。(i) 求 $P(S=s)$，并证明 $P(T=t)=pq^{t-1}(2-q^{t-1}-q^t)$。(ii) 求 $P(U=u)$（包括 $u=0$）以及 $P(W=w)$。(iii) 利用题设事件证明 $S,T$ 不独立。(iv) 证明 $U,W$ 独立，并说明 $S,T,U,W$ 的其余五对均不独立。",
+    "answer": "$P(S=s)=(s-1)p^2q^{s-2}$ for $s\\ge2$. For $u\\ge1$, $P(U=u)=2pq^u/(1+q)$, while $P(U=0)=p/(1+q)$; and $P(W=w)=p(1+q)q^{2w-2}$. Their joint law factors as $P(U=u,W=w)=P(U=u)P(W=w)$. Zero-probability intersections of positive-probability marginal events give counterexamples for every other pair.",
+    "answerZh": "当 $s\\ge2$ 时，$P(S=s)=(s-1)p^2q^{s-2}$。当 $u\\ge1$ 时，$P(U=u)=2pq^u/(1+q)$，而 $P(U=0)=p/(1+q)$；另有 $P(W=w)=p(1+q)q^{2w-2}$。联合分布满足 $P(U=u,W=w)=P(U=u)P(W=w)$。对其余各对，可选取边缘概率均为正但交事件概率为零的事件来否定独立性。",
+    "topics": [
+      {
+        "en": "Geometric distributions",
+        "zh": "几何分布"
+      },
+      {
+        "en": "Functions of random variables",
+        "zh": "随机变量的函数"
+      },
+      {
+        "en": "Independence",
+        "zh": "独立性"
+      }
+    ],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+    "methods": [
+      {
+        "title": "Derive the four distributions and test factorisation",
+        "titleZh": "推导四个分布并检验联合分布分解",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the University of Cambridge 2020 STEP 3 official paper and worked solutions.",
+        "topics": [
+          {
+            "en": "Geometric distributions",
+            "zh": "几何分布"
+          },
+          {
+            "en": "Functions of random variables",
+            "zh": "随机变量函数"
+          },
+          {
+            "en": "Independence",
+            "zh": "独立性"
+          }
+        ],
+        "steps": [
+          "Since $P(X=x)=P(Y=x)=pq^{x-1}$, summing over $x=1,\\ldots,s-1$ gives $P(S=s)=(s-1)p^2q^{s-2}$. For $T=t$, add the cases $X=t,Y\\le t$ and $Y=t,X\\le t$ and subtract $X=Y=t$; the geometric sum simplifies to $pq^{t-1}(2-q^{t-1}-q^t)$.",
+          "For $u\\ge1$, the two cases $(X,Y)=(x,x+u)$ and $(x+u,x)$ give $P(U=u)=2pq^u/(1+q)$ after summing over $x$. For $u=0$, sum $P(X=Y=x)$ to get $p/(1+q)$. Similarly, inclusion-exclusion for the minimum gives $P(W=w)=p(1+q)q^{2w-2}$.",
+          "The events $S=2$ and $T=3$ cannot occur together, whereas each has positive probability. Therefore $P(S=2,T=3)=0\\ne P(S=2)P(T=3)$, so $S,T$ are not independent.",
+          "If $u>0$, the joint event $(U,W)=(u,w)$ consists of $(w,w+u)$ and $(w+u,w)$, giving $2p^2q^{2w+u-2}$. This equals $P(U=u)P(W=w)$. For $u=0$, the joint probability is $p^2q^{2w-2}$, again equal to the product; hence $U,W$ are independent.",
+          "Every other pair is ruled out by incompatible positive-probability marginals: use $(S,U)=(2,3)$, $(S,W)=(2,3)$, $(T,U)=(1,1)$, and $(T,W)=(1,2)$, together with the already handled $(S,T)$. Each joint event is impossible while both marginal probabilities are positive."
+        ],
+        "stepsZh": [
+          "由于 $P(X=x)=P(Y=x)=pq^{x-1}$，对 $x=1,\\ldots,s-1$ 求和得 $P(S=s)=(s-1)p^2q^{s-2}$。对 $T=t$，把 $X=t,Y\\le t$ 与 $Y=t,X\\le t$ 相加，再减去重复计算的 $X=Y=t$；几何级数化简为 $pq^{t-1}(2-q^{t-1}-q^t)$。",
+          "当 $u\\ge1$ 时，两种情形为 $(X,Y)=(x,x+u)$ 与 $(x+u,x)$，对 $x$ 求和得 $P(U=u)=2pq^u/(1+q)$。当 $u=0$ 时，求和 $P(X=Y=x)$ 得 $p/(1+q)$。对最小值作同样的容斥，得到 $P(W=w)=p(1+q)q^{2w-2}$。",
+          "事件 $S=2$ 与 $T=3$ 不可能同时发生，但二者各自概率均为正。因此 $P(S=2,T=3)=0\\ne P(S=2)P(T=3)$，故 $S,T$ 不独立。",
+          "若 $u>0$，联合事件 $(U,W)=(u,w)$ 包含 $(w,w+u)$ 与 $(w+u,w)$ 两种情况，概率为 $2p^2q^{2w+u-2}$，恰等于 $P(U=u)P(W=w)$。当 $u=0$ 时，联合概率为 $p^2q^{2w-2}$，仍等于乘积；故 $U,W$ 独立。",
+          "其余各对可用边际事件概率为正但交集不可能的反例排除：依次取 $(S,U)=(2,3)$、$(S,W)=(2,3)$、$(T,U)=(1,1)$、$(T,W)=(1,2)$，再加上已处理的 $(S,T)$。"
+        ]
+      }
+    ]
+  }
+}
