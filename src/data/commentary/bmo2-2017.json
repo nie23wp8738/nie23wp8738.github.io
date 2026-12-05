@@ -1,0 +1,130 @@
+{
+  "bmo2-2017-q1": {
+    "summary": "A right isosceles triangle has all three vertices at lattice points. Determine how many positive integers $n<2017$ can occur as the total number of lattice points on its three sides, with the vertices included.",
+    "summaryZh": "一个直角等腰三角形的三个顶点都是整点。设其三条边上共有 $n$ 个整点（顶点计入），求小于 $2017$ 的正整数 $n$ 中有多少个能够出现。",
+    "answer": "$1008$ values of $n$ are possible: precisely the positive multiples of $3$ or $4$ below $2017$.",
+    "answerZh": "共有 $1008$ 个；恰好是小于 $2017$ 的所有正的 $3$ 的倍数或 $4$ 的倍数。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf#page=1",
+    "methods": [
+      {
+        "title": "Classify the boundary count by a primitive leg vector",
+        "titleZh": "用本原直角边向量分类边界整点数",
+        "topics": [
+          {"en": "Lattice geometry", "zh": "格点几何"},
+          {"en": "Greatest common divisor", "zh": "最大公因数"},
+          {"en": "Inclusion–exclusion", "zh": "容斥原理"}
+        ],
+        "steps": [
+          "Place the right-angle vertex at the origin. If one leg is the integer vector $(a,b)$, the other is obtained by a quarter-turn and may be taken as $(-b,a)$. Put $g=\\gcd(|a|,|b|)$ and write $(a,b)=g(p,q)$ with $\\gcd(|p|,|q|)=1$.",
+          "For a lattice segment with displacement $(u,v)$, the number of unit boundary intervals is $\\gcd(|u|,|v|)$. The two legs therefore contribute $g$ intervals each. The hypotenuse has displacement $(-a-b,a-b)$, so it contributes $$g\\gcd(|p+q|,|p-q|).$$",
+          "Because $p$ and $q$ are coprime, $\\gcd(|p+q|,|p-q|)$ is $1$ when $p,q$ have opposite parity and $2$ when both are odd. Thus the total number of boundary lattice points is either $3g$ or $4g$; for a closed lattice polygon, the number of boundary points equals the total number of boundary intervals.",
+          "Both forms occur. The vertices $(0,0),(g,0),(0,g)$ give $3g$ boundary points, while $(0,0),(g,g),(-g,g)$ give $4g$. Hence the possible $n$ are exactly the positive multiples of $3$ or $4$.",
+          "By inclusion–exclusion, their number below $2017$ is $$\\left\\lfloor\\frac{2016}{3}\\right\\rfloor+\\left\\lfloor\\frac{2016}{4}\\right\\rfloor-\\left\\lfloor\\frac{2016}{12}\\right\\rfloor=672+504-168=1008.$$"
+        ],
+        "stepsZh": [
+          "把直角顶点平移到原点。若一条直角边的整数向量为 $(a,b)$，则另一条边可取其旋转 $90^\\circ$ 后的向量 $(-b,a)$。令 $g=\\gcd(|a|,|b|)$，并写成 $(a,b)=g(p,q)$，其中 $\\gcd(|p|,|q|)=1$。",
+          "位移向量为 $(u,v)$ 的格点线段含有 $\\gcd(|u|,|v|)$ 个基本整点间隔。因此两条直角边各贡献 $g$ 个间隔。斜边的位移为 $(-a-b,a-b)$，故贡献 $$g\\gcd(|p+q|,|p-q|)$$ 个间隔。",
+          "由于 $p,q$ 互素，当二者一奇一偶时，$\\gcd(|p+q|,|p-q|)=1$；当二者均为奇数时，该最大公因数为 $2$。所以边界整点总数只能是 $3g$ 或 $4g$。对闭合格点多边形，边界整点数正好等于各边基本整点间隔数之和。",
+          "两类数都能实现。顶点 $(0,0),(g,0),(0,g)$ 给出 $3g$ 个边界整点；顶点 $(0,0),(g,g),(-g,g)$ 给出 $4g$ 个。因此可行的 $n$ 恰为正的 $3$ 的倍数或 $4$ 的倍数。",
+          "由容斥原理，小于 $2017$ 的可行数共有 $$\\left\\lfloor\\frac{2016}{3}\\right\\rfloor+\\left\\lfloor\\frac{2016}{4}\\right\\rfloor-\\left\\lfloor\\frac{2016}{12}\\right\\rfloor=672+504-168=1008.$$"
+        ]
+      }
+    ]
+  },
+  "bmo2-2017-q2": {
+    "summary": "For $n\\ge1$, define $$a_n=\\frac1n\\sum_{k=1}^{n}\\left\\lfloor\\frac nk\\right\\rfloor.$$ Prove that $a_{n+1}>a_n$ for infinitely many $n$, and decide whether $a_{n+1}<a_n$ also occurs infinitely often.",
+    "summaryZh": "对 $n\\ge1$，定义 $$a_n=\\frac1n\\sum_{k=1}^{n}\\left\\lfloor\\frac nk\\right\\rfloor.$$ 证明 $a_{n+1}>a_n$ 对无穷多个 $n$ 成立，并判断 $a_{n+1}<a_n$ 是否也会发生无穷多次。",
+    "answer": "Both inequalities occur for infinitely many $n$.",
+    "answerZh": "两种严格不等式都对无穷多个 $n$ 成立。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf#page=1",
+    "methods": [
+      {
+        "title": "Use the divisor summatory function at powers of two and before primes",
+        "titleZh": "在 2 的幂之前与素数之前考察约数求和函数",
+        "topics": [
+          {"en": "Divisor functions", "zh": "约数函数"},
+          {"en": "Harmonic sums", "zh": "调和和"},
+          {"en": "Prime numbers", "zh": "素数"}
+        ],
+        "steps": [
+          "Let $$D(n)=\\sum_{k=1}^{n}\\left\\lfloor\\frac nk\\right\\rfloor.$$ This counts ordered pairs of positive integers $(r,s)$ with $rs\\le n$. When $n$ increases to $n+1$, the new pairs are exactly the factor pairs of $n+1$, so $$D(n+1)=D(n)+d(n+1),$$ where $d(m)$ is the number of positive divisors of $m$.",
+          "Since $a_n=D(n)/n$, direct subtraction gives $$a_{n+1}-a_n=\\frac{n,d(n+1)-D(n)}{n(n+1)}.\\tag{1}$$ Thus the sign is determined by comparing $d(n+1)$ with $a_n$.",
+          "Take $n=2^m-1$ with $m\\ge2$. Because $D(n)\\le nH_n$ and $H_n<1+\\log n$, $$a_n<1+\\log(2^m)=1+m\\log2<m+1=d(2^m).$$ Equation (1) therefore gives $a_{n+1}>a_n$ for every such $m$, proving infinitely many increases.",
+          "Now let $n=p-1$, where $p$ is a prime larger than $49$. Then $d(n+1)=d(p)=2$. On the other hand, $$D(n)\\ge n+\\left\\lfloor\\frac n2\\right\\rfloor+\\left\\lfloor\\frac n3\\right\\rfloor+\\left\\lfloor\\frac n4\\right\\rfloor>\\frac{25n}{12}-4>2n.$$ Hence (1) gives $a_{n+1}<a_n$.",
+          "There are infinitely many primes and therefore infinitely many primes exceeding $49$. The decreases also occur infinitely often, completing both parts."
+        ],
+        "stepsZh": [
+          "令 $$D(n)=\\sum_{k=1}^{n}\\left\\lfloor\\frac nk\\right\\rfloor.$$ 它等于满足 $rs\\le n$ 的正整数有序对 $(r,s)$ 的个数。当 $n$ 增至 $n+1$ 时，新增的恰是 $rs=n+1$ 的因子对，因此 $$D(n+1)=D(n)+d(n+1),$$ 其中 $d(m)$ 表示 $m$ 的正因子个数。",
+          "由 $a_n=D(n)/n$，直接作差得到 $$a_{n+1}-a_n=\\frac{n,d(n+1)-D(n)}{n(n+1)}.\\tag{1}$$ 所以符号取决于 $d(n+1)$ 与 $a_n$ 的大小关系。",
+          "取 $n=2^m-1$，其中 $m\\ge2$。因为 $D(n)\\le nH_n$ 且 $H_n<1+\\log n$，所以 $$a_n<1+\\log(2^m)=1+m\\log2<m+1=d(2^m).$$ 由 (1)，每个这样的 $m$ 都满足 $a_{n+1}>a_n$，故上升发生无穷多次。",
+          "再取 $n=p-1$，其中 $p>49$ 为素数。此时 $d(n+1)=d(p)=2$。另一方面，$$D(n)\\ge n+\\left\\lfloor\\frac n2\\right\\rfloor+\\left\\lfloor\\frac n3\\right\\rfloor+\\left\\lfloor\\frac n4\\right\\rfloor>\\frac{25n}{12}-4>2n.$$ 因此由 (1) 得 $a_{n+1}<a_n$。",
+          "素数有无穷多个，所以大于 $49$ 的素数也有无穷多个；下降同样发生无穷多次。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2017-q3": {
+    "summary": "In cyclic quadrilateral $ABCD$, diagonals $AC$ and $BD$ meet at $P$, while rays $AD$ and $BC$ meet at $Q$. The internal bisector of $\\angle BQA$ meets $AC$ at $R$, and the internal bisector of $\\angle APD$ meets $AD$ at $S$. Prove that $RS\\parallel CD$.",
+    "summaryZh": "在圆内接四边形 $ABCD$ 中，对角线 $AC,BD$ 交于 $P$，射线 $AD,BC$ 交于 $Q$。$\\angle BQA$ 的内角平分线交 $AC$ 于 $R$，$\\angle APD$ 的内角平分线交 $AD$ 于 $S$。证明 $RS\\parallel CD$。",
+    "answer": "$RS$ is parallel to $CD$.",
+    "answerZh": "$RS\\parallel CD$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf#page=1",
+    "methods": [
+      {
+        "title": "Match two angle-bisector ratios through cyclic similarities",
+        "titleZh": "利用圆内接相似关系匹配两条角平分线的比例",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Angle-bisector theorem", "zh": "角平分线定理"},
+          {"en": "Similar triangles", "zh": "相似三角形"}
+        ],
+        "steps": [
+          "Since $Q,B,C$ are collinear on the same ray, $QR$ bisects $\\angle AQC$ in triangle $AQC$. The angle-bisector theorem gives $$\\frac{AR}{RC}=\\frac{AQ}{QC}.\\tag{1}$$ In triangle $APD$, the other angle bisector gives $$\\frac{AS}{SD}=\\frac{AP}{PD}.\\tag{2}$$",
+          "Triangles $QAB$ and $QCD$ are similar. They share the angle formed by the two secants through $Q$, and $\\angle QAB=\\angle QCD$ because these are the cyclic angles $\\angle DAB$ and $\\angle BCD$ standing on chord $DB$. Hence $$\\frac{AQ}{QC}=\\frac{AB}{CD}.\\tag{3}$$",
+          "Triangles $PAB$ and $PDC$ are also similar. Their angles at $P$ are vertical, while $\\angle PAB=\\angle PDC$ because $\\angle CAB=\\angle BDC$ subtend chord $BC$. Therefore $$\\frac{AP}{PD}=\\frac{AB}{CD}.\\tag{4}$$",
+          "Combining (1)–(4) yields $$\\frac{AR}{RC}=\\frac{AS}{SD}.$$ Points $R$ and $S$ lie on $AC$ and $AD$ respectively, so the converse of the basic proportionality theorem in triangle $ACD$ gives $RS\\parallel CD$."
+        ],
+        "stepsZh": [
+          "由于 $Q,B,C$ 位于同一条射线上，$QR$ 在三角形 $AQC$ 中平分 $\\angle AQC$。由角平分线定理，$$\\frac{AR}{RC}=\\frac{AQ}{QC}.\\tag{1}$$ 同理，在三角形 $APD$ 中，另一条角平分线给出 $$\\frac{AS}{SD}=\\frac{AP}{PD}.\\tag{2}$$",
+          "三角形 $QAB$ 与 $QCD$ 相似。它们在 $Q$ 处的角由同两条割线形成；又因 $ABCD$ 共圆，弦 $DB$ 所对圆周角满足 $\\angle QAB=\\angle QCD$。因此 $$\\frac{AQ}{QC}=\\frac{AB}{CD}.\\tag{3}$$",
+          "三角形 $PAB$ 与 $PDC$ 也相似。它们在 $P$ 处为对顶角；又因弦 $BC$ 所对圆周角相等，有 $\\angle PAB=\\angle PDC$。故 $$\\frac{AP}{PD}=\\frac{AB}{CD}.\\tag{4}$$",
+          "联立 (1)–(4)，得到 $$\\frac{AR}{RC}=\\frac{AS}{SD}.$$ 点 $R,S$ 分别位于三角形 $ACD$ 的边 $AC,AD$ 上，由基本比例定理的逆定理可知 $RS\\parallel CD$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2017-q4": {
+    "summary": "A secret three-digit code may begin with zero. A probe tests a proposed three-digit string and returns Fail exactly when none of its three digits is correct in its position; otherwise it returns Close. Find the least number of adaptive probe attempts that always determines the code.",
+    "summaryZh": "一个三位密码可以以 0 开头。探测器测试一个三位字符串：若三个位置均不正确，则返回 Fail；只要至少一个位置正确，就返回 Close。求采用自适应策略时，保证确定密码所需的最少测试次数。",
+    "answer": "$13$ attempts are necessary and sufficient.",
+    "answerZh": "至少且至多需要 $13$ 次。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf#page=1",
+    "methods": [
+      {
+        "title": "An adversarial lower bound and a thirteen-test strategy",
+        "titleZh": "对手式下界与十三次测试构造",
+        "topics": [
+          {"en": "Decision trees", "zh": "决策树"},
+          {"en": "Information bounds", "zh": "信息下界"},
+          {"en": "Adaptive strategies", "zh": "自适应策略"}
+        ],
+        "steps": [
+          "For a lower bound, answer Fail to each of the first six probes. In each position, at most six digits have then been excluded, so at least four digits remain possible independently in each position. Thus at least $4^3=64$ codes are still consistent.",
+          "Consider the seventh probe. If none, one, or two of its displayed digits belongs to the corresponding remaining digit sets, a Fail answer leaves respectively $64$, $3\\cdot4\\cdot4=48$, or $3\\cdot3\\cdot4=36$ codes. If all three displayed digits remain possible, a Close answer leaves $$64-3^3=37$$ codes. In every case an adversary can choose a reply leaving more than $32$ possibilities.",
+          "If only twelve probes were allowed, after the seventh reply only five binary replies would remain, distinguishing at most $2^5=32$ cases. Since more than $32$ codes remain, twelve probes cannot guarantee success. At least thirteen are necessary.",
+          "For an upper bound, first test $000,111,\\ldots,999$. The Close replies tell Alex exactly the set $S$ of distinct digits appearing in the code. This uses ten probes, and $1\\le|S|\\le3$.",
+          "Choose a filler digit $x\\notin S$. A query with a candidate digit in one chosen position and $x$ in the other two positions tests only whether that chosen position has the candidate digit. If $|S|=1$, the code is already known. If $|S|=2$, test the first position; within either branch, test the second and, only if needed, the third. The six non-constant strings are distinguished in at most three further probes.",
+          "If $|S|=3$, test whether the first digit is the first candidate. If not, test whether it is the second candidate; after the first digit is identified, one final positional test distinguishes the two possible orders of the remaining digits. Again at most three further probes suffice. Therefore thirteen attempts are sufficient, and the optimum is $13$."
+        ],
+        "stepsZh": [
+          "为证明下界，对前六次测试都回答 Fail。对每个位置而言，至多排除了六个数字，所以每个位置仍至少有四个数字可选；三个位置相互独立，因此至少还有 $4^3=64$ 个密码与这些回答相容。",
+          "考察第七次测试。若该测试中属于对应位置剩余集合的数字个数为 $0,1,2$，则回答 Fail 后分别还剩 $64$、$3\\cdot4\\cdot4=48$、$3\\cdot3\\cdot4=36$ 个密码。若三个数字都仍可能，则回答 Close 后还剩 $$64-3^3=37$$ 个密码。无论 Alex 如何测试，对手总能选择一个使剩余可能数超过 $32$ 的回答。",
+          "若总共只允许十二次测试，第七次回答后只剩五个二元回答，至多区分 $2^5=32$ 种情形；但此时仍有超过 $32$ 个密码，所以十二次不可能保证成功。故至少需要十三次。",
+          "下面构造上界。先依次测试 $000,111,\\ldots,999$。哪些测试返回 Close，恰好告诉 Alex 密码中出现过哪些不同数字；记该集合为 $S$。这使用十次测试，且 $1\\le|S|\\le3$。",
+          "取一个不属于 $S$ 的填充数字 $x$。在某个指定位置放入候选数字，而在另外两个位置放入 $x$，就能单独判断该位置是否为此候选数字。若 $|S|=1$，密码已确定。若 $|S|=2$，先判断第一位；在所得分支中判断第二位，并只在必要时再判断第三位。含两种数字的六个非常值字符串至多再用三次即可区分。",
+          "若 $|S|=3$，先判断第一位是否为第一个候选数字；若不是，再判断是否为第二个候选数字。第一位确定后，只需最后一次位置测试即可区分其余两个数字的排列。因此仍至多再用三次。总计十三次足够，最优值为 $13$。"
+        ]
+      }
+    ]
+  }
+}
