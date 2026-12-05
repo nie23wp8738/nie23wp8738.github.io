@@ -1,0 +1,372 @@
+{
+  "aime-1996-q1": {
+    "summary": "A $3\\times3$ magic square has the same sum in every row, column, and main diagonal. Its top row is $x,19,96$, and the left entry of the middle row is $1$. Find $x$.",
+    "summaryZh": "一个 $3\\times3$ 幻方的每一行、每一列及两条主对角线的元素和都相等。其第一行为 $x,19,96$，第二行最左格为 $1$。求 $x$。",
+    "answer": "200",
+    "answerZh": "200",
+    "methods": [
+      {
+        "title": "Use the centre symmetry of a magic square",
+        "titleZh": "利用幻方的中心对称关系",
+        "topics": [{"en":"Magic square","zh":"幻方"},{"en":"Systems of equations","zh":"方程组"}],
+        "steps": [
+          "Let the centre be $e$ and the common line sum be $S$. In a $3\\times3$ magic square, the two diagonals and the middle row imply $S=3e$, while entries opposite across the centre add to $2e$.",
+          "The bottom-left entry, opposite $96$, is therefore $2e-96$. Comparing the first column and the first row with $S=3e$ gives $x+1+2e-96=3e$ and $x+19+96=3e$.",
+          "The first equation yields $e=x-95$; substituting into the second gives $3(x-95)=x+115$. Hence $2x=400$ and $x=200$."
+        ],
+        "stepsZh": [
+          "设中心格为 $e$，公共和为 $S$。对 $3\\times3$ 幻方，由两条对角线与中间一行可得 $S=3e$，且关于中心相对的两格之和为 $2e$。",
+          "因此与 $96$ 相对的左下角为 $2e-96$。第一列及第一行分别给出 $x+1+2e-96=3e$ 与 $x+19+96=3e$。",
+          "第一式得 $e=x-95$；代入第二式得 $3(x-95)=x+115$，所以 $2x=400$，即 $x=200$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/1"
+  },
+  "aime-1996-q2": {
+    "summary": "How many positive integers $n<1000$ have $\\lfloor\\log_2 n\\rfloor$ equal to a positive even integer?",
+    "summaryZh": "有多少个正整数 $n<1000$，使得 $\\lfloor\\log_2 n\\rfloor$ 是正偶数？",
+    "answer": "340",
+    "answerZh": "340",
+    "methods": [
+      {
+        "title": "Count the power-of-two intervals",
+        "titleZh": "按二的幂区间计数",
+        "topics": [{"en":"Floor function","zh":"下取整函数"},{"en":"Logarithms","zh":"对数"},{"en":"Counting","zh":"计数"}],
+        "steps": [
+          "The equality $\\lfloor\\log_2 n\\rfloor=k$ is equivalent to $2^k\\le n<2^{k+1}$.",
+          "Below $1000$, the possible positive even values of $k$ are $2,4,6,8$; $k=10$ already requires $n\\ge1024$.",
+          "The four half-open intervals contain respectively $2^2,2^4,2^6,2^8$ integers. Their total is $4+16+64+256=340$."
+        ],
+        "stepsZh": [
+          "$\\lfloor\\log_2 n\\rfloor=k$ 等价于 $2^k\\le n<2^{k+1}$。",
+          "在 $n<1000$ 时，$k$ 的正偶数取值只能为 $2,4,6,8$；若 $k=10$，则已有 $n\\ge1024$。",
+          "这四个左闭右开区间分别含 $2^2,2^4,2^6,2^8$ 个整数，总数为 $4+16+64+256=340$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/2"
+  },
+  "aime-1996-q3": {
+    "summary": "Find the least positive integer $n$ such that, after collecting like terms, $(xy-3x+7y-21)^n$ has at least $1996$ terms.",
+    "summaryZh": "求最小正整数 $n$，使 $(xy-3x+7y-21)^n$ 合并同类项后至少含 $1996$ 项。",
+    "answer": "044",
+    "answerZh": "044",
+    "methods": [
+      {
+        "title": "Factor before expanding",
+        "titleZh": "先因式分解再计项",
+        "topics": [{"en":"Factoring","zh":"因式分解"},{"en":"Binomial theorem","zh":"二项式定理"},{"en":"Counting exponent pairs","zh":"指数对计数"}],
+        "steps": [
+          "Factor the base as $xy-3x+7y-21=(x+7)(y-3)$. Thus the power is $(x+7)^n(y-3)^n$.",
+          "The exponent of $x$ and the exponent of $y$ can each independently be any integer from $0$ to $n$. Every coefficient is nonzero, and distinct exponent pairs give unlike monomials.",
+          "There are therefore $(n+1)^2$ terms. Since $44^2<1996\\le45^2$, the least possible value is $n+1=45$, so $n=44$."
+        ],
+        "stepsZh": [
+          "先分解 $xy-3x+7y-21=(x+7)(y-3)$，故原式的 $n$ 次幂为 $(x+7)^n(y-3)^n$。",
+          "$x,y$ 的指数都可独立取 $0$ 到 $n$，所有系数均非零；不同指数对对应不同单项式，不能再合并。",
+          "项数为 $(n+1)^2$。因 $44^2<1996\\le45^2$，最小的 $n+1$ 为 $45$，所以 $n=44$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/3"
+  },
+  "aime-1996-q4": {
+    "summary": "A unit wooden cube rests on a horizontal plane. A point light is $x$ centimetres directly above one upper vertex. Excluding the unit square beneath the cube, the cube's shadow on the plane has area $48$. Find $\\lfloor1000x\\rfloor$.",
+    "summaryZh": "一个棱长为 $1$ 厘米的木立方体放在水平面上。点光源位于某个上顶点正上方 $x$ 厘米处。扣除立方体底面所占的单位正方形后，水平面上的阴影面积为 $48$。求 $\\lfloor1000x\\rfloor$。",
+    "answer": "166",
+    "answerZh": "166",
+    "methods": [
+      {
+        "title": "Project the top face by similar triangles",
+        "titleZh": "用相似三角形投影顶面",
+        "topics": [{"en":"Similarity","zh":"相似"},{"en":"Central projection","zh":"中心投影"},{"en":"Area","zh":"面积"}],
+        "steps": [
+          "The light is $x+1$ above the plane and $x$ above the cube's top face. Central projection therefore enlarges every top-face length by the factor $(x+1)/x$.",
+          "The projected top face is a square of side $(x+1)/x$. It contains the unit square directly below the cube, so $((x+1)/x)^2-1=48$.",
+          "The positive scale factor is $7$, hence $(x+1)/x=7$ and $x=1/6$. Thus $1000x=166\\frac23$, whose floor is $166$."
+        ],
+        "stepsZh": [
+          "光源到水平面的高度为 $x+1$，到立方体顶面的高度为 $x$，因此中心投影把顶面上的长度放大为原来的 $(x+1)/x$ 倍。",
+          "顶面的投影是边长 $(x+1)/x$ 的正方形，其中包含立方体正下方的单位正方形，故 $((x+1)/x)^2-1=48$。",
+          "正的放大倍数为 $7$，所以 $(x+1)/x=7$，得 $x=1/6$。于是 $1000x=166\\frac23$，下取整为 $166$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/4"
+  },
+  "aime-1996-q5": {
+    "summary": "Let $a,b,c$ be the roots of $x^3+3x^2+4x-11=0$. A monic cubic with roots $a+b,b+c,c+a$ is $x^3+rx^2+sx+t$. Find $t$.",
+    "summaryZh": "设 $a,b,c$ 是方程 $x^3+3x^2+4x-11=0$ 的根。以 $a+b,b+c,c+a$ 为根的首一三次多项式为 $x^3+rx^2+sx+t$。求 $t$。",
+    "answer": "023",
+    "answerZh": "023",
+    "methods": [
+      {
+        "title": "Rewrite the new root product symmetrically",
+        "titleZh": "把新根之积写成对称式",
+        "topics": [{"en":"Vieta's formulas","zh":"韦达定理"},{"en":"Symmetric polynomials","zh":"对称多项式"}],
+        "steps": [
+          "Vieta's formulas for the first cubic give $a+b+c=-3$, $ab+bc+ca=4$, and $abc=11$.",
+          "Use $(a+b)(b+c)(c+a)=(a+b+c)(ab+bc+ca)-abc$. The product of the three new roots is $(-3)(4)-11=-23$.",
+          "For a monic cubic, the constant term is the negative of the root product. Hence $t=-(-23)=23$."
+        ],
+        "stepsZh": [
+          "由原三次方程的韦达定理，$a+b+c=-3$、$ab+bc+ca=4$、$abc=11$。",
+          "利用 $(a+b)(b+c)(c+a)=(a+b+c)(ab+bc+ca)-abc$，新三根之积为 $(-3)(4)-11=-23$。",
+          "首一三次多项式的常数项等于根之积的相反数，因此 $t=23$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/5"
+  },
+  "aime-1996-q6": {
+    "summary": "Five teams play a round-robin tournament. Every game has two equally likely winners, independently. If the probability that there is neither an undefeated nor a winless team is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "五支球队进行单循环赛。每场比赛双方获胜概率相同，且各场结果独立。若既无全胜队也无全败队的概率化为最简分数 $m/n$，求 $m+n$。",
+    "answer": "049",
+    "answerZh": "049",
+    "methods": [
+      {
+        "title": "Apply inclusion-exclusion to extreme teams",
+        "titleZh": "对全胜队与全败队作容斥",
+        "topics": [{"en":"Inclusion-exclusion","zh":"容斥原理"},{"en":"Tournament graphs","zh":"竞赛图"},{"en":"Probability","zh":"概率"}],
+        "steps": [
+          "There are $\\binom52=10$ games and hence $2^{10}=1024$ equally likely complete outcomes.",
+          "Choosing an undefeated team fixes its four games and leaves six games free, giving $5\\cdot2^6=320$ outcomes. The same count holds for a winless team. Two undefeated teams or two winless teams are impossible.",
+          "For a specified ordered pair consisting of an undefeated and a distinct winless team, seven games are fixed and three remain free, giving $5\\cdot4\\cdot2^3=160$ intersections. Thus the desired count is $1024-320-320+160=544$.",
+          "The probability is $544/1024=17/32$, so $m+n=17+32=49$."
+        ],
+        "stepsZh": [
+          "共有 $\\binom52=10$ 场比赛，因此全部等可能结果数为 $2^{10}=1024$。",
+          "指定一支全胜队后，其四场比赛确定，其余六场任意，共 $5\\cdot2^6=320$ 种；全败队同理。两支全胜队或两支全败队不可能同时存在。",
+          "指定一支全胜队和另一支全败队时，共有七场结果被确定，余下三场任意，所以交集有 $5\\cdot4\\cdot2^3=160$ 种。所求结果数为 $1024-320-320+160=544$。",
+          "概率为 $544/1024=17/32$，故 $m+n=49$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/6"
+  },
+  "aime-1996-q7": {
+    "summary": "Exactly two squares of a $7\\times7$ board are yellow and the other squares are green. Two colourings are equivalent when one is a planar rotation of the other. How many inequivalent colourings are there?",
+    "summaryZh": "一个 $7\\times7$ 方格板恰有两格涂黄，其余涂绿。若两个染色可通过平面旋转互相得到，则视为等价。共有多少种不等价染色？",
+    "answer": "300",
+    "answerZh": "300",
+    "methods": [
+      {
+        "title": "Average fixed colourings with Burnside's lemma",
+        "titleZh": "用伯恩赛德引理平均不动染色",
+        "topics": [{"en":"Burnside's lemma","zh":"伯恩赛德引理"},{"en":"Rotational symmetry","zh":"旋转对称"},{"en":"Combinations","zh":"组合"}],
+        "steps": [
+          "The identity rotation fixes all $\\binom{49}{2}=1176$ choices of the two yellow squares.",
+          "A $90^\\circ$ or $270^\\circ$ rotation has one central fixed square and all other orbits of length $4$, so no two-square set is fixed. A $180^\\circ$ rotation fixes precisely the $24$ pairs of opposite noncentral squares.",
+          "Burnside's lemma gives $(1176+0+24+0)/4=300$ rotational equivalence classes."
+        ],
+        "stepsZh": [
+          "恒等旋转固定全部 $\\binom{49}{2}=1176$ 种黄色格选择。",
+          "$90^\\circ$ 或 $270^\\circ$ 旋转除中心格外的轨道长度均为 $4$，不可能固定仅含两格的集合；$180^\\circ$ 旋转恰固定 $24$ 对关于中心相对的非中心格。",
+          "由伯恩赛德引理，不等价染色数为 $(1176+0+24+0)/4=300$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/7"
+  },
+  "aime-1996-q8": {
+    "summary": "The harmonic mean of positive integers $x<y$ is $6^{20}$. How many ordered pairs $(x,y)$ satisfy this condition?",
+    "summaryZh": "正整数 $x<y$ 的调和平均数为 $6^{20}$。满足条件的有序对 $(x,y)$ 有多少个？",
+    "answer": "799",
+    "answerZh": "799",
+    "methods": [
+      {
+        "title": "Convert the mean equation to a divisor problem",
+        "titleZh": "把平均数方程化为因数计数",
+        "topics": [{"en":"Harmonic mean","zh":"调和平均数"},{"en":"Divisor counting","zh":"因数计数"},{"en":"Prime factorization","zh":"质因数分解"}],
+        "steps": [
+          "Write $N=6^{20}$. From $2xy/(x+y)=N$, completing a product gives $(2x-N)(2y-N)=N^2$.",
+          "Because $x<y$, the harmonic mean satisfies $x<N<y$, while $N<2x$; hence both factors are positive even integers. Conversely every even complementary factor pair $A<B$, $AB=N^2$, produces integers $x=(A+N)/2<y=(B+N)/2$.",
+          "Now $N^2=2^{40}3^{40}$. To make both $A$ and $N^2/A$ even, the exponent of $2$ in $A$ has $39$ choices, $1$ through $39$, while the exponent of $3$ has $41$ choices.",
+          "Thus there are $39\\cdot41=1599$ eligible divisors, one of which is the central divisor $A=N$. Removing it and pairing complementary divisors gives $(1599-1)/2=799$ pairs."
+        ],
+        "stepsZh": [
+          "记 $N=6^{20}$。由 $2xy/(x+y)=N$ 整理并配成乘积，得 $(2x-N)(2y-N)=N^2$。",
+          "因 $x<y$，调和平均数满足 $x<N<y$，且 $N<2x$，所以两个因数都是正偶数。反之，每组偶数互补因数 $A<B$、$AB=N^2$ 都给出整数 $x=(A+N)/2<y=(B+N)/2$。",
+          "$N^2=2^{40}3^{40}$。要使 $A$ 与 $N^2/A$ 都为偶数，$A$ 中 $2$ 的指数可取 $1$ 至 $39$，共 $39$ 种；$3$ 的指数有 $41$ 种。",
+          "合格因数共 $39\\cdot41=1599$ 个，其中包含中心因数 $A=N$。删去它并将互补因数配对，得到 $(1599-1)/2=799$ 对。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/8"
+  },
+  "aime-1996-q9": {
+    "summary": "Lockers $1$ through $1024$ are initially closed. Walking alternately left-to-right and right-to-left, a student opens the first closed locker encountered and thereafter alternates between skipping and opening the remaining closed lockers in that direction. The process continues until all are open. Which locker is opened last?",
+    "summaryZh": "编号 $1$ 至 $1024$ 的柜子起初全关闭。一名学生往返走过走廊；每一趟先打开遇到的第一个关闭柜，随后在该方向的关闭柜中交替执行“跳过、打开”，直至走到尽头。如此反复直到全部打开。最后打开的是几号柜？",
+    "answer": "342",
+    "answerZh": "342",
+    "methods": [
+      {
+        "title": "Track the arithmetic progression of closed lockers",
+        "titleZh": "追踪未开柜组成的等差数列",
+        "topics": [{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Process invariants","zh":"过程不变量"},{"en":"Binary pattern","zh":"二进制规律"}],
+        "steps": [
+          "After each trip, the closed lockers form an arithmetic progression. Listing its first term, common difference, and count after trips $1$ through $9$ gives $(2,2,512)$, $(2,4,256)$, $(6,8,128)$, $(6,16,64)$, $(22,32,32)$, $(22,64,16)$, $(86,128,8)$, $(86,256,4)$, and $(342,512,2)$.",
+          "Thus after trip $9$ only lockers $342$ and $854$ remain closed.",
+          "Trip $10$ travels from the right. It opens the first remaining locker encountered, $854$, skips $342$, and reaches the left end. Hence locker $342$ is the unique remaining locker and is opened last."
+        ],
+        "stepsZh": [
+          "每一趟结束后，未打开的柜号仍组成等差数列。第 $1$ 至 $9$ 趟后的“首项、公差、项数”依次为 $(2,2,512)$、$(2,4,256)$、$(6,8,128)$、$(6,16,64)$、$(22,32,32)$、$(22,64,16)$、$(86,128,8)$、$(86,256,4)$、$(342,512,2)$。",
+          "因此第 $9$ 趟后仅剩 $342$ 与 $854$ 号柜关闭。",
+          "第 $10$ 趟从右向左，先打开 $854$ 号，再跳过 $342$ 号并走到左端。于是 $342$ 号成为唯一未开柜，最终被最后打开。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/9"
+  },
+  "aime-1996-q10": {
+    "summary": "Find the least positive integer $x$ satisfying $\\tan(19x^\\circ)=\\dfrac{\\cos96^\\circ+\\sin96^\\circ}{\\cos96^\\circ-\\sin96^\\circ}$.",
+    "summaryZh": "求满足 $\\tan(19x^\\circ)=\\dfrac{\\cos96^\\circ+\\sin96^\\circ}{\\cos96^\\circ-\\sin96^\\circ}$ 的最小正整数 $x$。",
+    "answer": "159",
+    "answerZh": "159",
+    "methods": [
+      {
+        "title": "Turn the identity into a linear congruence",
+        "titleZh": "把三角恒等式化为线性同余",
+        "topics": [{"en":"Tangent addition","zh":"正切加法公式"},{"en":"Linear congruences","zh":"线性同余"}],
+        "steps": [
+          "Dividing numerator and denominator by $\\cos96^\\circ$ shows the right side is $(1+\\tan96^\\circ)/(1-\\tan96^\\circ)=\\tan(45^\\circ+96^\\circ)=\\tan141^\\circ$.",
+          "Tangent has period $180^\\circ$, so $19x\\equiv141\\pmod{180}$.",
+          "Since $19^2=361\\equiv1\\pmod{180}$, multiply by $19$ to obtain $x\\equiv19\\cdot141\\equiv159\\pmod{180}$. The least positive solution is $159$."
+        ],
+        "stepsZh": [
+          "分子、分母同除以 $\\cos96^\\circ$，右端变为 $(1+\\tan96^\\circ)/(1-\\tan96^\\circ)=\\tan(45^\\circ+96^\\circ)=\\tan141^\\circ$。",
+          "正切函数周期为 $180^\\circ$，所以 $19x\\equiv141\\pmod{180}$。",
+          "因 $19^2=361\\equiv1\\pmod{180}$，两边乘 $19$ 得 $x\\equiv19\\cdot141\\equiv159\\pmod{180}$。最小正整数解为 $159$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/10"
+  },
+  "aime-1996-q11": {
+    "summary": "Let $P$ be the product of the roots with positive imaginary part of $z^6+z^4+z^3+z^2+1=0$. If $P=r(\\cos\\theta^\\circ+i\\sin\\theta^\\circ)$ with $r>0$ and $0\\le\\theta<360$, find $\\theta$.",
+    "summaryZh": "设 $P$ 为方程 $z^6+z^4+z^3+z^2+1=0$ 中所有虚部为正的根之积。若 $P=r(\\cos\\theta^\\circ+i\\sin\\theta^\\circ)$，其中 $r>0$ 且 $0\\le\\theta<360$，求 $\\theta$。",
+    "answer": "276",
+    "answerZh": "276",
+    "methods": [
+      {
+        "title": "Factor into roots of unity",
+        "titleZh": "分解为单位根因式",
+        "topics": [{"en":"Complex roots","zh":"复根"},{"en":"Roots of unity","zh":"单位根"},{"en":"Arguments","zh":"辐角"}],
+        "steps": [
+          "Factor $z^6+z^4+z^3+z^2+1=(z^2-z+1)(z^4+z^3+z^2+z+1)$.",
+          "The first factor equals $(z^3+1)/(z+1)$ and contributes one upper-half-plane root with argument $60^\\circ$. The second equals $(z^5-1)/(z-1)$ and contributes upper-half-plane roots with arguments $72^\\circ$ and $144^\\circ$.",
+          "Arguments add under multiplication, so $\\arg P=60^\\circ+72^\\circ+144^\\circ=276^\\circ$, already in the required interval."
+        ],
+        "stepsZh": [
+          "因式分解得 $z^6+z^4+z^3+z^2+1=(z^2-z+1)(z^4+z^3+z^2+z+1)$。",
+          "第一因式等于 $(z^3+1)/(z+1)$，其上半平面根的辐角为 $60^\\circ$；第二因式等于 $(z^5-1)/(z-1)$，其上半平面根的辐角为 $72^\\circ$ 与 $144^\\circ$。",
+          "复数相乘时辐角相加，所以 $\\arg P=60^\\circ+72^\\circ+144^\\circ=276^\\circ$，已位于指定范围内。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/11"
+  },
+  "aime-1996-q12": {
+    "summary": "For every permutation $a_1,\\ldots,a_{10}$ of $1,\\ldots,10$, form $|a_1-a_2|+|a_3-a_4|+|a_5-a_6|+|a_7-a_8|+|a_9-a_{10}|$. If its average over all permutations is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "对 $1,\\ldots,10$ 的每个排列 $a_1,\\ldots,a_{10}$，计算 $|a_1-a_2|+|a_3-a_4|+|a_5-a_6|+|a_7-a_8|+|a_9-a_{10}|$。若所有排列上的平均值为最简分数 $p/q$，求 $p+q$。",
+    "answer": "058",
+    "answerZh": "058",
+    "methods": [
+      {
+        "title": "Use linearity of expectation",
+        "titleZh": "使用期望的线性性",
+        "topics": [{"en":"Expected value","zh":"期望"},{"en":"Linearity of expectation","zh":"期望线性性"},{"en":"Pair counting","zh":"数对计数"}],
+        "steps": [
+          "Each of the five paired absolute differences has the same distribution as the difference of a uniformly chosen unordered pair from $1,\\ldots,10$.",
+          "For $d=1,\\ldots,9$, exactly $10-d$ unordered pairs have difference $d$. Hence one pair contributes on average $\\frac{1}{\\binom{10}{2}}\\sum_{d=1}^9d(10-d)=\\frac{450-285}{45}=\\frac{11}{3}$.",
+          "By linearity, the five-pair sum has average $5\\cdot11/3=55/3$. Thus $p+q=55+3=58$."
+        ],
+        "stepsZh": [
+          "五个绝对差的分布相同，每一个都等价于从 $1,\\ldots,10$ 中均匀选取一个无序数对后求差。",
+          "对 $d=1,\\ldots,9$，差为 $d$ 的无序数对恰有 $10-d$ 个。因此单个数对的平均差为 $\\frac{1}{\\binom{10}{2}}\\sum_{d=1}^9d(10-d)=\\frac{450-285}{45}=\\frac{11}{3}$。",
+          "由期望线性性，五项之和的平均值为 $5\\cdot11/3=55/3$，故 $p+q=58$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/12"
+  },
+  "aime-1996-q13": {
+    "summary": "In $\\triangle ABC$, $AB=\\sqrt{30}$, $AC=\\sqrt6$, and $BC=\\sqrt{15}$. The line $AD$ passes through the midpoint of $BC$, and $\\angle ADB=90^\\circ$. If $[ADB]/[ABC]=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在 $\\triangle ABC$ 中，$AB=\\sqrt{30}$、$AC=\\sqrt6$、$BC=\\sqrt{15}$。直线 $AD$ 经过 $BC$ 的中点，且 $\\angle ADB=90^\\circ$。若 $[ADB]/[ABC]=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "065",
+    "answerZh": "065",
+    "methods": [
+      {
+        "title": "Locate the perpendicular foot on the median",
+        "titleZh": "在中线上定位垂足",
+        "topics": [{"en":"Median formula","zh":"中线公式"},{"en":"Pythagorean theorem","zh":"勾股定理"},{"en":"Area ratios","zh":"面积比"}],
+        "steps": [
+          "Let $E$ be the midpoint of $BC$, so $A,E,D$ are collinear and $BE^2=15/4$. Apollonius' median formula gives $AE^2=(2AB^2+2AC^2-BC^2)/4=57/4$.",
+          "Here $AB^2>AE^2+BE^2$, so $\\angle AEB$ is obtuse and the perpendicular foot $D$ lies beyond $E$ from $A$. Put $DE=d$. The right triangles $ABD$ and $EBD$ give $AB^2-BE^2=(AE+d)^2-d^2=AE^2+2AE\\,d$.",
+          "Substitution yields $30-15/4=57/4+2AE\\,d$, hence $d/AE=8/19$.",
+          "Triangles $ABE$ and $DBE$ share the altitude from $B$ to line $AD$, so $[DBE]/[ABE]=DE/AE=8/19$. Also $[ABC]=2[ABE]$ and $[ADB]=[ABE]+[DBE]$. Therefore $[ADB]/[ABC]=\\frac12(1+8/19)=27/38$, giving $m+n=65$."
+        ],
+        "stepsZh": [
+          "设 $E$ 为 $BC$ 中点，则 $A,E,D$ 共线，且 $BE^2=15/4$。由阿波罗尼斯中线公式，$AE^2=(2AB^2+2AC^2-BC^2)/4=57/4$。",
+          "因为 $AB^2>AE^2+BE^2$，$\\angle AEB$ 为钝角，垂足 $D$ 位于从 $A$ 经过 $E$ 的延长线上。令 $DE=d$。由直角三角形 $ABD,EBD$，$AB^2-BE^2=(AE+d)^2-d^2=AE^2+2AE\\,d$。",
+          "代入得 $30-15/4=57/4+2AE\\,d$，从而 $d/AE=8/19$。",
+          "$\\triangle ABE$ 与 $\\triangle DBE$ 对直线 $AD$ 具有相同高，故 $[DBE]/[ABE]=DE/AE=8/19$。又 $[ABC]=2[ABE]$、$[ADB]=[ABE]+[DBE]$，所以面积比为 $\\frac12(1+8/19)=27/38$，答案 $m+n=65$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/13"
+  },
+  "aime-1996-q14": {
+    "summary": "A $150\\times324\\times375$ rectangular solid is assembled from unit cubes. Through the interiors of how many unit cubes does a body diagonal pass?",
+    "summaryZh": "一个 $150\\times324\\times375$ 的长方体由单位立方体拼成。一条体对角线穿过多少个单位立方体的内部？",
+    "answer": "768",
+    "answerZh": "768",
+    "methods": [
+      {
+        "title": "Count grid-plane crossings by inclusion-exclusion",
+        "titleZh": "用容斥计算网格平面交点",
+        "topics": [{"en":"Three-dimensional grids","zh":"三维网格"},{"en":"Inclusion-exclusion","zh":"容斥原理"},{"en":"Greatest common divisor","zh":"最大公因数"}],
+        "steps": [
+          "For an $a\\times b\\times c$ box, the diagonal crosses $a-1$, $b-1$, and $c-1$ internal grid planes of the three orientations. Starting from one cube would therefore give $a+b+c-2$ visits if every crossing were separate.",
+          "Crossings of two orientations coincide $\\gcd(a,b)-1$, $\\gcd(a,c)-1$, and $\\gcd(b,c)-1$ times. Triple coincidences occur $\\gcd(a,b,c)-1$ times and must be restored once after pairwise subtraction.",
+          "The resulting formula is $a+b+c-\\gcd(a,b)-\\gcd(a,c)-\\gcd(b,c)+\\gcd(a,b,c)$.",
+          "For $(150,324,375)$ the relevant gcds are $6,75,3$, and $3$. The count is $150+324+375-6-75-3+3=768$."
+        ],
+        "stepsZh": [
+          "对 $a\\times b\\times c$ 长方体，体对角线分别穿过三类内部网格平面 $a-1,b-1,c-1$ 次。若交点均不同，从起始立方体计会得到 $a+b+c-2$ 次经过。",
+          "两类平面交点重合的次数分别为 $\\gcd(a,b)-1$、$\\gcd(a,c)-1$、$\\gcd(b,c)-1$；三类同时重合有 $\\gcd(a,b,c)-1$ 次，在扣除两两重合后需补回一次。",
+          "化简得到穿过立方体数公式 $a+b+c-\\gcd(a,b)-\\gcd(a,c)-\\gcd(b,c)+\\gcd(a,b,c)$。",
+          "对 $(150,324,375)$，相应最大公因数为 $6,75,3$ 及 $3$，故数量为 $150+324+375-6-75-3+3=768$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/14"
+  },
+  "aime-1996-q15": {
+    "summary": "In parallelogram $ABCD$, diagonals $AC$ and $BD$ meet at $O$. Both $\\angle CAB$ and $\\angle DBC$ are twice $\\angle DBA$. If $\\angle ACB=r\\angle AOB$, find $\\lfloor1000r\\rfloor$.",
+    "summaryZh": "在平行四边形 $ABCD$ 中，对角线 $AC,BD$ 交于 $O$。$\\angle CAB$ 与 $\\angle DBC$ 都等于 $2\\angle DBA$。若 $\\angle ACB=r\\angle AOB$，求 $\\lfloor1000r\\rfloor$。",
+    "answer": "777",
+    "answerZh": "777",
+    "methods": [
+      {
+        "title": "Determine the common angle with the sine rule",
+        "titleZh": "用正弦定理确定公共角",
+        "topics": [{"en":"Parallelograms","zh":"平行四边形"},{"en":"Sine rule","zh":"正弦定理"},{"en":"Multiple-angle identities","zh":"倍角恒等式"}],
+        "steps": [
+          "Set $\\angle DBA=\\alpha$. Then $\\angle DBC=\\angle CAB=2\\alpha$. Triangle $ABC$ has angles $2\\alpha,3\\alpha,180^\\circ-5\\alpha$, while $AD\\parallel BC$ makes the angles of triangle $ABD$ equal to $\\alpha,2\\alpha,180^\\circ-3\\alpha$.",
+          "Apply the sine rule in both triangles and use $AD=BC$: $AB/BC=\\sin5\\alpha/\\sin2\\alpha=\\sin2\\alpha/\\sin\\alpha$.",
+          "With $u=\\cos^2\\alpha$, this equation reduces to $16u^2-16u+1=0$. Since $5\\alpha<180^\\circ$, the admissible root is $u=(2+\\sqrt3)/4=\\cos^2 15^\\circ$, so $\\alpha=15^\\circ$.",
+          "Thus $\\angle ACB=180^\\circ-5\\alpha=105^\\circ$. In triangle $AOB$, the angles at $A$ and $B$ are $30^\\circ$ and $15^\\circ$, hence $\\angle AOB=135^\\circ$. Therefore $r=105/135=7/9$ and $\\lfloor1000r\\rfloor=777$."
+        ],
+        "stepsZh": [
+          "令 $\\angle DBA=\\alpha$，则 $\\angle DBC=\\angle CAB=2\\alpha$。$\\triangle ABC$ 三角为 $2\\alpha,3\\alpha,180^\\circ-5\\alpha$；又因 $AD\\parallel BC$，$\\triangle ABD$ 三角为 $\\alpha,2\\alpha,180^\\circ-3\\alpha$。",
+          "分别在两三角形中应用正弦定理，并用 $AD=BC$，得到 $AB/BC=\\sin5\\alpha/\\sin2\\alpha=\\sin2\\alpha/\\sin\\alpha$。",
+          "令 $u=\\cos^2\\alpha$，方程化为 $16u^2-16u+1=0$。由 $5\\alpha<180^\\circ$，合格根为 $u=(2+\\sqrt3)/4=\\cos^2 15^\\circ$，故 $\\alpha=15^\\circ$。",
+          "于是 $\\angle ACB=180^\\circ-5\\alpha=105^\\circ$。在 $\\triangle AOB$ 中，$A,B$ 两角分别为 $30^\\circ,15^\\circ$，所以 $\\angle AOB=135^\\circ$。故 $r=105/135=7/9$，$\\lfloor1000r\\rfloor=777$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1996/problem/15"
+  }
+}
