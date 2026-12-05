@@ -1,0 +1,107 @@
+{
+  "aime-1997-q1": {
+    "summary":"For how many integers $N$ with $1\\le N\\le1000$ do there exist nonnegative integers $a,b$ such that $N=a^2-b^2$?",
+    "summaryZh":"在 $1\\le N\\le1000$ 的整数中，有多少个可以写成两个非负整数平方之差 $N=a^2-b^2$？",
+    "answer":"750", "answerZh":"750",
+    "methods":[{"title":"Classify differences of two squares","titleZh":"刻画平方差","topics":[{"en":"Difference of squares","zh":"平方差"},{"en":"Parity","zh":"奇偶性"},{"en":"Counting","zh":"计数"}],"steps":["Factor $N=a^2-b^2=(a-b)(a+b)$. The two factors have the same parity, so $N$ is either odd or divisible by $4$; a number congruent to $2\\pmod4$ is impossible.","Conversely, every odd number $2k+1$ equals $(k+1)^2-k^2$, and every multiple $4k$ equals $(k+1)^2-(k-1)^2$. Here $k-1\\ge0$, so these are valid nonnegative squares, including the endpoint cases.","Among $1,\\ldots,1000$ there are $500$ odd numbers and $250$ multiples of $4$. The two classes are disjoint, hence the count is $500+250=750$."],"stepsZh":["分解 $N=a^2-b^2=(a-b)(a+b)$。两个因数奇偶性相同，因此 $N$ 必为奇数或 $4$ 的倍数；模 $4$ 余 $2$ 的数不可能出现。","反过来，任意奇数 $2k+1$ 可写成 $(k+1)^2-k^2$，任意 $4$ 的倍数 $4k$ 可写成 $(k+1)^2-(k-1)^2$。这里 $k-1\\ge0$，所以端点也符合非负整数条件。","$1$ 到 $1000$ 中有 $500$ 个奇数及 $250$ 个 $4$ 的倍数，两类不相交，因此共有 $750$ 个。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/1"
+  },
+  "aime-1997-q2": {
+    "summary":"An $8\\times8$ checkerboard contains $r$ axis-parallel rectangles and $s$ squares. If $s/r=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh":"在一个 $8\\times8$ 棋盘中，设边与棋盘边平行的矩形共有 $r$ 个，其中正方形共有 $s$ 个。若 $s/r=m/n$ 为最简分数，求 $m+n$。",
+    "answer":"125", "answerZh":"125",
+    "methods":[{"title":"Choose grid lines and sum square sizes","titleZh":"选网格线并按边长求和","topics":[{"en":"Combinatorial counting","zh":"组合计数"},{"en":"Finite sums","zh":"有限求和"}],"steps":["A rectangle is determined by choosing two of the $9$ vertical and two of the $9$ horizontal grid lines, so $r=\\binom92^2=1296$.","For side length $k$, an axis-parallel square has $(9-k)^2$ positions. Hence $s=\\sum_{k=1}^8(9-k)^2=1^2+\\cdots+8^2=204$.","Therefore $s/r=204/1296=17/108$, and $m+n=17+108=125$."],"stepsZh":["一个矩形由 $9$ 条竖网格线中选两条、$9$ 条横网格线中选两条确定，所以 $r=\\binom92^2=1296$。","边长为 $k$ 的正方形有 $(9-k)^2$ 个位置，故 $s=\\sum_{k=1}^8(9-k)^2=1^2+\\cdots+8^2=204$。","于是 $s/r=204/1296=17/108$，所以 $m+n=125$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/2"
+  },
+  "aime-1997-q3": {
+    "summary":"A two-digit positive integer $a$ is written immediately before a three-digit positive integer $b$, producing the five-digit integer $9ab$. Find $a+b$.",
+    "summaryZh":"把两位正整数 $a$ 与三位正整数 $b$ 依次拼接，所得五位数恰等于乘积 $9ab$。求 $a+b$。",
+    "answer":"126", "answerZh":"126",
+    "methods":[{"title":"Use divisibility after concatenation","titleZh":"利用拼接式的整除性","topics":[{"en":"Place value","zh":"位值制"},{"en":"Divisibility","zh":"整除性"},{"en":"Greatest common divisor","zh":"最大公因数"}],"steps":["Concatenation gives $1000a+b=9ab$, hence $b(9a-1)=1000a$.","Since $\\gcd(a,9a-1)=1$, the integer $9a-1$ must divide $1000$. Also $10\\le a\\le99$ and $100\\le b\\le999$, so $89\\le9a-1\\le890$.","The divisors of $1000$ in this interval are $100,125,200,250,500$. Only $125\\equiv-1\\pmod9$, giving $a=14$. Then $b=1000a/125=112$, so $a+b=126$."],"stepsZh":["拼接得到 $1000a+b=9ab$，即 $b(9a-1)=1000a$。","由于 $\\gcd(a,9a-1)=1$，整数 $9a-1$ 必须整除 $1000$。又 $10\\le a\\le99$，故 $89\\le9a-1\\le890$。","该范围内 $1000$ 的因数为 $100,125,200,250,500$，其中只有 $125\\equiv-1\\pmod9$。因此 $a=14$，再得 $b=1000a/125=112$，所以 $a+b=126$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/3"
+  },
+  "aime-1997-q4": {
+    "summary":"Four circles with radii $5,5,8$, and $m/n$ are mutually externally tangent, where $m/n$ is reduced. Find $m+n$.",
+    "summaryZh":"四个半径分别为 $5,5,8,m/n$ 的圆两两外切，其中 $m/n$ 为最简分数。求 $m+n$。",
+    "answer":"017", "answerZh":"017",
+    "methods":[{"title":"Place the equal circles symmetrically","titleZh":"对称放置两个等圆","topics":[{"en":"Circle tangency","zh":"圆的相切"},{"en":"Coordinate geometry","zh":"解析几何"}],"steps":["Put the radius-$5$ centres at $(-5,0)$ and $(5,0)$, and let $M$ be their midpoint. The other two centres lie on the perpendicular bisector.","The radius-$8$ centre is $13$ units from either radius-$5$ centre, so it is $\\sqrt{13^2-5^2}=12$ from $M$. If the fourth radius is $r$, its centre is $\\sqrt{(r+5)^2-25}=\\sqrt{r^2+10r}$ from $M$.","The two latter centres must be on the same side of $M$, with the small-circle centre between $M$ and the radius-$8$ centre. Their tangency therefore gives $12-\\sqrt{r^2+10r}=8+r$.","Thus $\\sqrt{r^2+10r}=4-r$. Squaring gives $r^2+10r=(4-r)^2$, so $18r=16$ and $r=8/9$. Hence $m+n=17$."],"stepsZh":["把两个半径为 $5$ 的圆心放在 $(-5,0),(5,0)$，其中点记为 $M$。另外两个圆心都在这条线段的垂直平分线上。","半径为 $8$ 的圆心到每个半径为 $5$ 的圆心距离为 $13$，故到 $M$ 的距离为 $\\sqrt{13^2-5^2}=12$。若第四个圆半径为 $r$，其圆心到 $M$ 的距离为 $\\sqrt{(r+5)^2-25}=\\sqrt{r^2+10r}$。","由各圆外切关系可排除圆心位于 $M$ 两侧或小圆圆心越过大圆圆心的情形；小圆圆心应位于 $M$ 与半径为 $8$ 的圆心之间。因此 $12-\\sqrt{r^2+10r}=8+r$。","于是 $\\sqrt{r^2+10r}=4-r$。平方得 $r^2+10r=(4-r)^2$，所以 $18r=16$、$r=8/9$，故 $m+n=17$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/4"
+  },
+  "aime-1997-q5": {
+    "summary":"Let $r=0.abcd$ be a decimal with exactly four digits after the point. Among all reduced positive fractions whose numerator is $1$ or $2$, the unique closest one to $r$ is $2/7$. How many values of $r$ are possible?",
+    "summaryZh":"设 $r=0.abcd$ 是保留四位小数的数。在所有分子为 $1$ 或 $2$ 的最简正分数中，$2/7$ 是唯一最接近 $r$ 的分数。这样的 $r$ 有多少个？",
+    "answer":"417", "answerZh":"417",
+    "methods":[{"title":"Locate the Voronoi interval around $2/7$","titleZh":"确定 $2/7$ 的最近邻区间","topics":[{"en":"Fractions","zh":"分数"},{"en":"Inequalities","zh":"不等式"},{"en":"Decimal counting","zh":"小数计数"}],"steps":["Among allowed fractions below $2/7$, the nearest is $1/4$; above it, the nearest is $1/3$. Any other numerator-$1$ or numerator-$2$ fraction lies farther away on the same side.","For $2/7$ to be uniquely closest, $r$ must lie strictly between the two midpoints: $\\frac12(1/4+2/7)=15/56<r<\\frac12(2/7+1/3)=13/42$.","The four-place decimals in this open interval run from $0.2679$ through $0.3095$. Their number is $3095-2679+1=417$."],"stepsZh":["在 $2/7$ 下方，允许分数中最近的是 $1/4$；在其上方最近的是 $1/3$。同侧的其他分子为 $1$ 或 $2$ 的分数都更远。","要使 $2/7$ 成为唯一最近者，必须严格满足 $\\frac12(1/4+2/7)=15/56<r<\\frac12(2/7+1/3)=13/42$。","其中四位小数从 $0.2679$ 到 $0.3095$，共有 $3095-2679+1=417$ 个。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/5"
+  },
+  "aime-1997-q6": {
+    "summary":"An equilateral triangle $A_1A_2B$ is erected outside a regular $n$-gon $A_1A_2\\cdots A_n$. The points $A_n,A_1,B$ are consecutive vertices of some regular polygon. Find the greatest possible $n$.",
+    "summaryZh":"在正 $n$ 边形 $A_1A_2\\cdots A_n$ 的外侧作等边三角形 $A_1A_2B$。若 $A_n,A_1,B$ 恰为另一个正多边形的三个连续顶点，求最大的 $n$。",
+    "answer":"042", "answerZh":"042",
+    "methods":[{"title":"Compare exterior angles","titleZh":"比较外角","topics":[{"en":"Regular polygons","zh":"正多边形"},{"en":"Exterior angles","zh":"外角"},{"en":"Divisibility","zh":"整除性"}],"steps":["Let the second regular polygon have $m$ sides. At $A_1$, the turn from $A_nA_1$ to $A_1A_2$ is $360^\\circ/n$, while the equilateral construction contributes a $60^\\circ$ turn on the exterior side.","Thus the exterior angle of the second polygon is $360^\\circ/m=60^\\circ-360^\\circ/n$, so $1/m=1/6-1/n$ and $m=6n/(n-6)=6+36/(n-6)$.","Therefore $n-6$ must divide $36$. The greatest choice is $n-6=36$, giving $n=42$ (and $m=7$). The recorded answer is $042$."],"stepsZh":["设第二个正多边形有 $m$ 条边。在 $A_1$ 处，正 $n$ 边形的转角为 $360^\\circ/n$，外侧等边三角形再给出 $60^\\circ$ 的方向关系。","因此第二个正多边形的外角满足 $360^\\circ/m=60^\\circ-360^\\circ/n$，即 $1/m=1/6-1/n$，从而 $m=6+36/(n-6)$。","故 $n-6$ 必须整除 $36$。取最大因数 $36$，得到 $n=42$（此时 $m=7$），记为 $042$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/6"
+  },
+  "aime-1997-q7": {
+    "summary":"A car starts at the origin and drives east at $2/3$ mile per minute. At the same instant, the centre of a circular storm of radius $51$ miles is $110$ miles north of the origin and moves southeast at $\\sqrt2/2$ mile per minute. If the car enters and exits the storm at times $t_1<t_2$, find $(t_1+t_2)/2$.",
+    "summaryZh":"一辆汽车从原点出发，以每分钟 $2/3$ 英里向东行驶。同一时刻，一个半径为 $51$ 英里的圆形风暴中心位于原点正北 $110$ 英里处，并以每分钟 $\\sqrt2/2$ 英里的速度向东南移动。汽车进入、离开风暴的时刻为 $t_1<t_2$，求 $(t_1+t_2)/2$。",
+    "answer":"198", "answerZh":"198",
+    "methods":[{"title":"Write the relative-distance quadratic","titleZh":"建立相对距离二次方程","topics":[{"en":"Relative motion","zh":"相对运动"},{"en":"Quadratic equations","zh":"二次方程"},{"en":"Vieta's formulas","zh":"韦达定理"}],"steps":["At time $t$, the car is at $(2t/3,0)$. Southeast motion has equal east and south components $1/2$, so the storm centre is at $(t/2,110-t/2)$.","At entry or exit their distance is $51$: $(2t/3-t/2)^2+(110-t/2)^2=51^2$. This reduces to $(5/18)t^2-110t+9499=0$.","By Vieta, $t_1+t_2=110/(5/18)=396$. Hence their average is $198$."],"stepsZh":["时刻 $t$，汽车坐标为 $(2t/3,0)$。东南方向速度的东、南分量均为 $1/2$，故风暴中心为 $(t/2,110-t/2)$。","进入或离开时两者距离为 $51$：$(2t/3-t/2)^2+(110-t/2)^2=51^2$，化简为 $(5/18)t^2-110t+9499=0$。","由韦达定理 $t_1+t_2=110/(5/18)=396$，所以平均值为 $198$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/7"
+  },
+  "aime-1997-q8": {
+    "summary":"How many $4\\times4$ arrays with entries $+1$ or $-1$ have sum $0$ in every row and every column?",
+    "summaryZh":"有多少个元素均为 $+1$ 或 $-1$ 的 $4\\times4$ 数组，使每一行、每一列的元素和都为 $0$？",
+    "answer":"090", "answerZh":"090",
+    "methods":[{"title":"Encode each row by its two positive positions","titleZh":"用每行两个正号的位置编码","topics":[{"en":"Casework","zh":"分类讨论"},{"en":"Binary matrices","zh":"二元矩阵"}],"steps":["Each row must contain exactly two $+1$ entries, so represent it by a two-element subset of the four columns. There are $\\binom42=6$ choices for the first row.","Fix the first row. If the second row is identical, the last two rows are forced as its complement, in either order only when counted as the same complement pair: there is $1$ ordered completion. If it is complementary, each of the last two rows may be any complementary pair, giving $6$ ordered completions.","If the first two row-subsets share exactly one column, there are $4$ choices for the second row. The column deficits force the last two rows, and they can be ordered in $2$ ways. Thus each fixed first row has $1+6+4\\cdot2=15$ completions.","The total is $6\\cdot15=90$, recorded as $090$."],"stepsZh":["每行必须恰有两个 $+1$，可用这两个正号所在列组成的二元子集表示。第一行有 $\\binom42=6$ 种。","固定第一行。若第二行相同，后两行必须都是其补集，只有 $1$ 种有序补全；若第二行与第一行互补，后两行可取任意一对互补子集，共 $6$ 种有序补全。","若前两行恰共享一列，第二行有 $4$ 种选择。各列尚缺的正号数决定后两行，而两行次序有 $2$ 种。因此每个固定首行共有 $1+6+4\\cdot2=15$ 种补全。","总数为 $6\\cdot15=90$，记为 $090$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/8"
+  },
+  "aime-1997-q9": {
+    "summary":"For positive $a$, let $\\langle x\\rangle$ denote the fractional part of $x$. Given $\\langle a^{-1}\\rangle=\\langle a^2\\rangle$ and $2<a^2<3$, find $a^{12}-144a^{-1}$.",
+    "summaryZh":"对正数 $a$，以 $\\langle x\\rangle$ 表示 $x$ 的小数部分。已知 $\\langle a^{-1}\\rangle=\\langle a^2\\rangle$ 且 $2<a^2<3$，求 $a^{12}-144a^{-1}$。",
+    "answer":"233", "answerZh":"233",
+    "methods":[{"title":"Identify the golden-ratio relation","titleZh":"得到黄金比关系","topics":[{"en":"Fractional parts","zh":"小数部分"},{"en":"Algebraic recurrence","zh":"代数递推"}],"steps":["Since $2<a^2<3$, we have $1<a<\\sqrt3$ and therefore $0<a^{-1}<1$. Equality of fractional parts gives $a^{-1}=a^2-2$.","Multiplying by $a$ yields $a^3-2a-1=0=(a+1)(a^2-a-1)$. Positivity gives $a^2=a+1$, so $a^{-1}=a-1$.","Repeated reduction by $a^2=a+1$ gives $a^{12}=144a+89$. Hence $a^{12}-144a^{-1}=144a+89-144(a-1)=233$."],"stepsZh":["由 $2<a^2<3$ 得 $1<a<\\sqrt3$，故 $0<a^{-1}<1$。小数部分相等给出 $a^{-1}=a^2-2$。","乘以 $a$ 得 $a^3-2a-1=0=(a+1)(a^2-a-1)$。因 $a>0$，所以 $a^2=a+1$，并且 $a^{-1}=a-1$。","利用 $a^2=a+1$ 递推化简，得到 $a^{12}=144a+89$。因此 $a^{12}-144a^{-1}=144a+89-144(a-1)=233$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/9"
+  },
+  "aime-1997-q10": {
+    "summary":"Each card in a deck has one of three shapes, one of three colours, and one of three shadings, with all $3^3=27$ combinations present once. A three-card set is complementary if, for each attribute, the three values are either all equal or all different. How many complementary sets are there?",
+    "summaryZh":"一副牌的每张牌具有三种形状之一、三种颜色之一和三种阴影之一，全部 $3^3=27$ 种组合各出现一次。若三张牌在每项属性上都满足“三者全同”或“三者全异”，则称其为互补组。共有多少个互补组？",
+    "answer":"117", "answerZh":"117",
+    "methods":[{"title":"Every pair determines a unique third card","titleZh":"任意两张牌唯一决定第三张","topics":[{"en":"Finite geometry","zh":"有限几何"},{"en":"Double counting","zh":"二重计数"}],"steps":["Choose any two distinct cards. For each attribute, if their values match, the third card must use that same value; if they differ, it must use the unique remaining value. Thus the pair determines exactly one third card and one complementary set.","There are $\\binom{27}{2}=351$ unordered pairs. Each complementary three-card set contains exactly $\\binom32=3$ pairs.","Double counting gives $351/3=117$ complementary sets."],"stepsZh":["任取两张不同的牌。对每项属性，若两张牌取值相同，第三张必须取同一值；若不同，第三张必须取唯一剩余值。因此每一对牌唯一决定一个互补组。","无序牌对共有 $\\binom{27}{2}=351$ 个；每个三张牌的互补组含 $\\binom32=3$ 个牌对。","二重计数得到互补组数为 $351/3=117$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/10"
+  },
+  "aime-1997-q11": {
+    "summary":"Let $x=\\dfrac{\\sum_{k=1}^{44}\\cos k^\\circ}{\\sum_{k=1}^{44}\\sin k^\\circ}$. Find $\\lfloor100x\\rfloor$.",
+    "summaryZh":"设 $x=\\dfrac{\\sum_{k=1}^{44}\\cos k^\\circ}{\\sum_{k=1}^{44}\\sin k^\\circ}$，求 $\\lfloor100x\\rfloor$。",
+    "answer":"241", "answerZh":"241",
+    "methods":[{"title":"Apply the finite sine-cosine sum formulas","titleZh":"应用有限三角和公式","topics":[{"en":"Trigonometric sums","zh":"三角函数求和"},{"en":"Half-angle identities","zh":"半角公式"}],"steps":["For $n=44$ and $\\theta=1^\\circ$, the standard finite sums are $\\sum_{k=1}^n\\cos(k\\theta)=\\dfrac{\\sin(n\\theta/2)\\cos((n+1)\\theta/2)}{\\sin(\\theta/2)}$ and $\\sum_{k=1}^n\\sin(k\\theta)=\\dfrac{\\sin(n\\theta/2)\\sin((n+1)\\theta/2)}{\\sin(\\theta/2)}$.","Their ratio is $x=\\cot(45^\\circ/2)=\\cot22.5^\\circ=1+\\sqrt2$.","Thus $100x=100+100\\sqrt2$, which lies between $241$ and $242$. Therefore $\\lfloor100x\\rfloor=241$."],"stepsZh":["对 $n=44,\\theta=1^\\circ$，有限和公式为 $\\sum_{k=1}^n\\cos(k\\theta)=\\dfrac{\\sin(n\\theta/2)\\cos((n+1)\\theta/2)}{\\sin(\\theta/2)}$，$\\sum_{k=1}^n\\sin(k\\theta)=\\dfrac{\\sin(n\\theta/2)\\sin((n+1)\\theta/2)}{\\sin(\\theta/2)}$。","两式相除得 $x=\\cot(45^\\circ/2)=\\cot22.5^\\circ=1+\\sqrt2$。","所以 $100x=100+100\\sqrt2$ 介于 $241$ 与 $242$ 之间，故所求为 $241$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/11"
+  },
+  "aime-1997-q12": {
+    "summary":"Let $f(x)=(ax+b)/(cx+d)$, where $a,b,c,d$ are nonzero real numbers. The only fixed points of $f$ are $19$ and $97$, and $f(f(x))=x$ wherever both sides are defined. Exactly one real number is not attained by $f$. Find it.",
+    "summaryZh":"设 $f(x)=(ax+b)/(cx+d)$，其中 $a,b,c,d$ 均为非零实数。$f$ 的不动点恰为 $19,97$，且在有定义处满足 $f(f(x))=x$。函数值域中恰缺少一个实数，求该数。",
+    "answer":"058", "answerZh":"058",
+    "methods":[{"title":"Use the involution matrix and fixed-point roots","titleZh":"利用对合矩阵与不动点根","topics":[{"en":"Möbius transformations","zh":"分式线性变换"},{"en":"Involutions","zh":"对合"},{"en":"Vieta's formulas","zh":"韦达定理"}],"steps":["A nonidentity Möbius involution has a representing matrix with trace zero, so after a common rescaling we have $d=-a$.","The fixed-point equation $x=(ax+b)/(cx-a)$ becomes $cx^2-2ax-b=0$. Its roots are $19$ and $97$, hence by Vieta $2a/c=19+97=116$, so $a/c=58$.","Solving $y=(ax+b)/(cx-a)$ for $x$ works for every real $y$ except $y=a/c$, the horizontal-asymptote value. Therefore the unique omitted value is $58$, recorded as $058$."],"stepsZh":["非恒等的分式线性对合可用迹为零的矩阵表示；整体倍乘不改变函数，所以可取 $d=-a$。","不动点方程 $x=(ax+b)/(cx-a)$ 化为 $cx^2-2ax-b=0$。其两根为 $19,97$，由韦达定理 $2a/c=19+97=116$，故 $a/c=58$。","由 $y=(ax+b)/(cx-a)$ 反解 $x$ 时，除 $y=a/c$ 外均有解；该值也是水平渐近线值。因此唯一缺失的实数是 $58$，记为 $058$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/12"
+  },
+  "aime-1997-q13": {
+    "summary":"In the coordinate plane, let $S$ be the locus $|||x|-2|-1|+|||y|-2|-1|=1$. If the total length of $S$ is $a\\sqrt b$, where $b$ is square-free, find $a+b$.",
+    "summaryZh":"在平面直角坐标系中，集合 $S$ 由方程 $|||x|-2|-1|+|||y|-2|-1|=1$ 确定。若 $S$ 的总长度为 $a\\sqrt b$，其中 $b$ 无平方因子，求 $a+b$。",
+    "answer":"066", "answerZh":"066",
+    "methods":[{"title":"Decompose the locus into taxicab diamonds","titleZh":"把轨迹分解为曼哈顿菱形","topics":[{"en":"Absolute values","zh":"绝对值"},{"en":"Loci","zh":"轨迹"},{"en":"Taxicab geometry","zh":"曼哈顿几何"}],"steps":["For a real $t$, $|||t|-2|-1|$ is the distance from $t$ to the nearest point of $\\{-3,-1,1,3\\}$. Therefore the displayed equation says that the sum of the horizontal and vertical distances to the nearest grid point in $\\{-3,-1,1,3\\}^2$ is $1$.","The locus is consequently the union of the boundaries $|x-u|+|y-v|=1$ for the $16$ centres $(u,v)$ in that grid. Each boundary is a diamond with four sides of Euclidean length $\\sqrt2$, hence perimeter $4\\sqrt2$.","Neighbouring diamonds meet only at isolated points, so no segment is counted twice and intersections add no length. The total is $16\\cdot4\\sqrt2=64\\sqrt2$, giving $a+b=64+2=66$."],"stepsZh":["对实数 $t$，$|||t|-2|-1|$ 等于 $t$ 到集合 $\\{-3,-1,1,3\\}$ 的最近距离。因此原方程表示：到网格 $\\{-3,-1,1,3\\}^2$ 中最近点的横、纵距离之和为 $1$。","轨迹就是以这 $16$ 个网格点 $(u,v)$ 为中心的边界 $|x-u|+|y-v|=1$ 的并。每个边界是四条边长均为 $\\sqrt2$ 的菱形，周长 $4\\sqrt2$。","相邻菱形只在孤立点相交，没有重合线段，而点不贡献长度。因此总长为 $16\\cdot4\\sqrt2=64\\sqrt2$，故 $a+b=66$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/13"
+  },
+  "aime-1997-q14": {
+    "summary":"Two distinct roots $v,w$ of $z^{1997}=1$ are chosen uniformly as an unordered pair. If $\\Pr(\\sqrt{2+\\sqrt3}\\le|v+w|)=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh":"从方程 $z^{1997}=1$ 的根中等概率选取两个不同根 $v,w$（不计次序）。若 $\\Pr(\\sqrt{2+\\sqrt3}\\le|v+w|)=m/n$ 为最简分数，求 $m+n$。",
+    "answer":"582", "answerZh":"582",
+    "methods":[{"title":"Count angular separations","titleZh":"按圆心角差计数","topics":[{"en":"Roots of unity","zh":"单位根"},{"en":"Complex modulus","zh":"复数模"},{"en":"Probability","zh":"概率"}],"steps":["By rotational symmetry fix $v=1$ and write $w=e^{2\\pi i k/1997}$, $1\\le k\\le1996$. Then $|v+w|=2|\\cos(\\pi k/1997)|$.","Since $\\sqrt{2+\\sqrt3}=2\\cos15^\\circ=2\\cos(\\pi/12)$, the inequality holds when $k/1997\\le1/12$ or $k/1997\\ge11/12$.","Thus $k=1,\\ldots,166$ or $k=1831,\\ldots,1996$, giving $332$ favourable separations out of $1996$. The probability is $332/1996=83/499$, so $m+n=582$."],"stepsZh":["由旋转对称性固定 $v=1$，写 $w=e^{2\\pi ik/1997}$，其中 $1\\le k\\le1996$。则 $|v+w|=2|\\cos(\\pi k/1997)|$。","因为 $\\sqrt{2+\\sqrt3}=2\\cos15^\\circ=2\\cos(\\pi/12)$，不等式成立当且仅当 $k/1997\\le1/12$ 或 $k/1997\\ge11/12$。","所以 $k=1,\\ldots,166$ 或 $1831,\\ldots,1996$，有利情形共 $332$ 个，总情形 $1996$ 个。概率为 $332/1996=83/499$，故 $m+n=582$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/14"
+  },
+  "aime-1997-q15": {
+    "summary":"An equilateral triangle is placed inside a $10\\times11$ rectangle. Its maximum possible area has the form $p\\sqrt q-r$, where $q$ is square-free. Find $p+q+r$.",
+    "summaryZh":"在一个 $10\\times11$ 的矩形内放置一个等边三角形。其最大可能面积可写成 $p\\sqrt q-r$，其中 $q$ 无平方因子。求 $p+q+r$。",
+    "answer":"554", "answerZh":"554",
+    "methods":[{"title":"Optimize the triangle's orientation","titleZh":"优化三角形方向","topics":[{"en":"Optimization","zh":"最优化"},{"en":"Trigonometry","zh":"三角学"},{"en":"Geometry in a rectangle","zh":"矩形内接几何"}],"steps":["By symmetry orient one side of the equilateral triangle at an angle $0\\le\\theta\\le30^\\circ$ to the rectangle's side of length $11$. If the triangle side is $s$, its horizontal and vertical spans are $s\\cos\\theta$ and $s\\sin(\\theta+60^\\circ)$.","Hence $s\\cos\\theta\\le11$ and $s\\sin(\\theta+60^\\circ)\\le10$. At the maximum both bounds are tight; otherwise the triangle can be enlarged or rotated slightly toward the limiting direction.","Dividing the equalities gives $11\\sin(\\theta+60^\\circ)=10\\cos\\theta$, so $\\tan\\theta=(20-11\\sqrt3)/11$. From $s\\cos\\theta=11$, $s^2=121(1+\\tan^2\\theta)=884-440\\sqrt3$.","The area is $\\frac{\\sqrt3}{4}s^2=221\\sqrt3-330$. Therefore $p=221,q=3,r=330$, and $p+q+r=554$."],"stepsZh":["由对称性，可令等边三角形的一边与矩形长为 $11$ 的边夹角为 $0\\le\\theta\\le30^\\circ$。若三角形边长为 $s$，其水平、竖直跨度分别为 $s\\cos\\theta$ 与 $s\\sin(\\theta+60^\\circ)$。","因此 $s\\cos\\theta\\le11$、$s\\sin(\\theta+60^\\circ)\\le10$。在最大情形两式都取等号；否则仍可放大或微调角度。","两式相除得 $11\\sin(\\theta+60^\\circ)=10\\cos\\theta$，所以 $\\tan\\theta=(20-11\\sqrt3)/11$。由 $s\\cos\\theta=11$ 得 $s^2=121(1+\\tan^2\\theta)=884-440\\sqrt3$。","面积为 $\\frac{\\sqrt3}{4}s^2=221\\sqrt3-330$。故 $p=221,q=3,r=330$，答案为 $554$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1997/problem/15"
+  }
+}
