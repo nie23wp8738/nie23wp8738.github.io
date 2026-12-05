@@ -1,0 +1,360 @@
+{
+  "aime-1995-q1": {
+    "summary": "Square $S_1$ has side length $1$. For every $i\\ge1$, square $S_{i+1}$ has half the side length of $S_i$. Two adjacent sides of $S_i$ are the perpendicular bisectors of two adjacent sides of $S_{i+1}$, and the other two sides of $S_{i+1}$ are the perpendicular bisectors of two adjacent sides of $S_{i+2}$. The area covered by at least one of $S_1,\\ldots,S_5$ is $m/n$ in lowest terms. Find $m-n$.",
+    "summaryZh": "正方形 $S_1$ 的边长为 $1$。对每个 $i\\ge1$，$S_{i+1}$ 的边长是 $S_i$ 的一半；$S_i$ 的两条相邻边分别是 $S_{i+1}$ 两条相邻边的垂直平分线，而 $S_{i+1}$ 的另外两条边分别是 $S_{i+2}$ 两条相邻边的垂直平分线。$S_1,\\ldots,S_5$ 至少覆盖一次的总面积为最简分数 $m/n$，求 $m-n$。",
+    "answer": "255",
+    "answerZh": "255",
+    "methods": [{
+      "title": "Add the square areas and subtract adjacent overlaps",
+      "titleZh": "累加正方形面积并扣除相邻重叠",
+      "topics": [{"en":"Geometric series","zh":"等比数列"},{"en":"Inclusion–exclusion","zh":"容斥原理"},{"en":"Area","zh":"面积"}],
+      "steps": [
+        "The five side lengths are $1,1/2,1/4,1/8,1/16$, so their areas sum to $1+1/4+1/16+1/64+1/256=1364/1024$.",
+        "The perpendicular-bisector placement makes each consecutive pair overlap in a square whose area is one fourth of the smaller square. These four overlaps are disjoint, and nonconsecutive square interiors do not overlap.",
+        "The overlap area is $1/16+1/64+1/256+1/1024=85/1024$. Hence the union area is $(1364-85)/1024=1279/1024$.",
+        "The fraction is already reduced, so $m-n=1279-1024=255$."
+      ],
+      "stepsZh": [
+        "五个正方形的边长依次为 $1,1/2,1/4,1/8,1/16$，故面积之和为 $1+1/4+1/16+1/64+1/256=1364/1024$。",
+        "由垂直平分线的放置方式，每一对相邻正方形的重叠面积都是较小正方形面积的四分之一；这四块重叠互不相交，且不相邻正方形的内部不重叠。",
+        "总重叠面积为 $1/16+1/64+1/256+1/1024=85/1024$，所以并集面积为 $(1364-85)/1024=1279/1024$。",
+        "该分数已最简，因此 $m-n=1279-1024=255$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/1"
+  },
+  "aime-1995-q2": {
+    "summary": "Find the remainder modulo $1000$ of the product of all positive roots of $\\sqrt{1995}\\,x^{\\log_{1995}x}=x^2$.",
+    "summaryZh": "求方程 $\\sqrt{1995}\\,x^{\\log_{1995}x}=x^2$ 的所有正根之积除以 $1000$ 的余数。",
+    "answer": "025",
+    "answerZh": "025",
+    "methods": [{
+      "title": "Convert the equation to a quadratic in the logarithm",
+      "titleZh": "把方程化为关于对数的二次方程",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Vieta’s formulas","zh":"韦达定理"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Set $y=\\log_{1995}x$, so $x=1995^y$. The equation becomes $1995^{1/2+y^2}=1995^{2y}$.",
+        "Thus $y^2-2y+1/2=0$. Its two roots have sum $2$, so the product of the corresponding positive values of $x$ is $1995^{y_1+y_2}=1995^2$.",
+        "Since $1995\\equiv-5\\pmod{1000}$, the product is congruent to $25$ modulo $1000$. Written as an AIME answer, it is $025$."
+      ],
+      "stepsZh": [
+        "令 $y=\\log_{1995}x$，则 $x=1995^y$。原方程化为 $1995^{1/2+y^2}=1995^{2y}$。",
+        "因此 $y^2-2y+1/2=0$。两根之和为 $2$，故对应的两个正根之积为 $1995^{y_1+y_2}=1995^2$。",
+        "因为 $1995\\equiv-5\\pmod{1000}$，该积模 $1000$ 为 $25$，按 AIME 三位格式写成 $025$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/2"
+  },
+  "aime-1995-q3": {
+    "summary": "A random walk starts at $(0,0)$. Each unit step is independently left, right, up, or down with equal probability. If $p$ is the probability of reaching $(2,2)$ within six steps and $p=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "一个随机游走从 $(0,0)$ 出发，每一步等概率地向左、右、上或下移动一个单位。若在不超过六步内到达 $(2,2)$ 的概率为最简分数 $p=m/n$，求 $m+n$。",
+    "answer": "067",
+    "answerZh": "067",
+    "methods": [{
+      "title": "Count first arrivals at steps four and six",
+      "titleZh": "分别计算第 4 步和第 6 步首次到达",
+      "topics": [{"en":"Random walks","zh":"随机游走"},{"en":"Complementary counting","zh":"补集计数"},{"en":"Probability","zh":"概率"}],
+      "steps": [
+        "Parity and distance show that the first arrival can occur only at step $4$ or step $6$. There are $\\binom42=6$ four-step paths, contributing $6/4^4$.",
+        "A six-step path ending at $(2,2)$ contains either three right, two up, one left, or two right, three up, one down. These give $6!/(3!2!)=60$ paths of each type, hence $120$ in total.",
+        "Among them, $6\\cdot4=24$ paths already reached the target at step $4$ and then made one of four two-step out-and-back moves. Thus $96$ paths first arrive at step $6$.",
+        "Therefore $p=6/4^4+96/4^6=3/64$, and $m+n=3+64=67$."
+      ],
+      "stepsZh": [
+        "由奇偶性及曼哈顿距离，首次到达只能发生在第 $4$ 步或第 $6$ 步。四步到达的路径有 $\\binom42=6$ 条，贡献 $6/4^4$。",
+        "六步后位于 $(2,2)$ 的路径，要么含三次向右、两次向上、一次向左，要么含两次向右、三次向上、一次向下；两类各有 $6!/(3!2!)=60$ 条，共 $120$ 条。",
+        "其中 $6\\cdot4=24$ 条在第 $4$ 步已经到达，随后做一次四种可能的往返。因此第 $6$ 步首次到达的有 $96$ 条。",
+        "所以 $p=6/4^4+96/4^6=3/64$，从而 $m+n=67$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/3"
+  },
+  "aime-1995-q4": {
+    "summary": "Circles of radii $3$ and $6$ are externally tangent to each other and internally tangent to a circle of radius $9$. A chord of the large circle is a common external tangent to both smaller circles. Find the square of the chord length.",
+    "summaryZh": "半径为 $3$ 与 $6$ 的两圆外切，并分别内切于一个半径为 $9$ 的大圆。大圆的一条弦同时是两个小圆的公外切线。求该弦长的平方。",
+    "answer": "224",
+    "answerZh": "224",
+    "methods": [{
+      "title": "Find the tangent line’s distance from the large centre",
+      "titleZh": "求公切线到大圆圆心的距离",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Signed distance","zh":"有向距离"},{"en":"Chord length","zh":"弦长"}],
+      "steps": [
+        "Let the large centre be the origin. The two smaller centres lie on a diameter and may be placed at $(-6,0)$ and $(3,0)$ because their distances from the large centre are $6$ and $3$ and their mutual distance is $9$.",
+        "Write the common external tangent as $\\mathbf n\\cdot(x,y)=c$, where $\\mathbf n$ is a unit normal. The signed distances of the two centres differ by the difference of the small radii, namely $3$, so $9n_x=3$ and $n_x=1/3$.",
+        "Using the distance $3$ from $(-6,0)$ to the line gives $|c+6n_x|=3$; the tangent lying across both circles has $|c|=5$.",
+        "A chord at distance $5$ from the centre of a radius-$9$ circle has squared length $4(9^2-5^2)=224$."
+      ],
+      "stepsZh": [
+        "把大圆圆心置于原点。两个小圆圆心在同一直径上，可取为 $(-6,0)$ 与 $(3,0)$；它们到大圆圆心的距离分别为 $6,3$，彼此距离为 $9$。",
+        "设公外切线为 $\\mathbf n\\cdot(x,y)=c$，其中 $\\mathbf n$ 是单位法向量。两小圆圆心到直线的有向距离之差等于半径差 $3$，故 $9n_x=3$，即 $n_x=1/3$。",
+        "再利用 $(-6,0)$ 到直线的距离为 $3$，对同时位于两小圆同侧的那条切线可得 $|c|=5$。",
+        "半径 $9$ 的圆中，距圆心 $5$ 的弦长平方为 $4(9^2-5^2)=224$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/4"
+  },
+  "aime-1995-q5": {
+    "summary": "A monic quartic with real coefficients has four non-real roots. The product of two roots is $13+i$, while the sum of the other two is $3+4i$. Find the coefficient of $x^2$.",
+    "summaryZh": "一个实系数首一四次多项式有四个非实根。其中两根之积为 $13+i$，另外两根之和为 $3+4i$。求该多项式的 $x^2$ 项系数。",
+    "answer": "051",
+    "answerZh": "051",
+    "methods": [{
+      "title": "Use conjugate pairs and Vieta’s formulas",
+      "titleZh": "利用共轭根与韦达定理",
+      "topics": [{"en":"Complex conjugates","zh":"复共轭"},{"en":"Vieta’s formulas","zh":"韦达定理"}],
+      "steps": [
+        "Let the two roots whose product is $13+i$ be $\\alpha,\\beta$. They cannot be conjugates because their product is non-real.",
+        "Real coefficients force the other roots to be $\\overline\\alpha,\\overline\\beta$. Their given sum is $3+4i$, so $\\alpha+\\beta=3-4i$, while $\\overline\\alpha\\,\\overline\\beta=13-i$.",
+        "The $x^2$ coefficient is the sum of all six pairwise root products. The two within-pair products contribute $(13+i)+(13-i)=26$; the four cross-products equal $(\\alpha+\\beta)(\\overline\\alpha+\\overline\\beta)=|3-4i|^2=25$.",
+        "Hence the coefficient is $26+25=51$."
+      ],
+      "stepsZh": [
+        "设乘积为 $13+i$ 的两根是 $\\alpha,\\beta$。因该乘积非实，它们不可能互为共轭。",
+        "实系数保证另外两根为 $\\overline\\alpha,\\overline\\beta$。由其和为 $3+4i$，得 $\\alpha+\\beta=3-4i$，且 $\\overline\\alpha\\,\\overline\\beta=13-i$。",
+        "$x^2$ 的系数等于六个两两乘积之和。两组内部乘积给出 $(13+i)+(13-i)=26$；四个交叉乘积之和为 $(\\alpha+\\beta)(\\overline\\alpha+\\overline\\beta)=|3-4i|^2=25$。",
+        "故所求系数为 $26+25=51$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/5"
+  },
+  "aime-1995-q6": {
+    "summary": "Let $n=2^{31}3^{19}$. How many positive divisors of $n^2$ are less than $n$ but do not divide $n$?",
+    "summaryZh": "设 $n=2^{31}3^{19}$。$n^2$ 有多少个小于 $n$、但不是 $n$ 的因数的正因数？",
+    "answer": "589",
+    "answerZh": "589",
+    "methods": [{
+      "title": "Pair divisors around the square root",
+      "titleZh": "以平方根为中心配对因数",
+      "topics": [{"en":"Divisor counting","zh":"因数计数"},{"en":"Pairing","zh":"配对法"},{"en":"Prime factorization","zh":"质因数分解"}],
+      "steps": [
+        "$n^2=2^{62}3^{38}$ has $(62+1)(38+1)=2457$ positive divisors.",
+        "The involution $d\\mapsto n^2/d$ pairs every divisor below $n$ with one above $n$, leaving only $n$ itself unpaired. Thus $(2457-1)/2=1228$ divisors of $n^2$ lie below $n$.",
+        "$n$ has $(31+1)(19+1)=640$ divisors, and exactly $639$ of them are below $n$.",
+        "Subtracting those gives $1228-639=589$."
+      ],
+      "stepsZh": [
+        "$n^2=2^{62}3^{38}$，其正因数个数为 $(62+1)(38+1)=2457$。",
+        "映射 $d\\mapsto n^2/d$ 把每个小于 $n$ 的因数与一个大于 $n$ 的因数配对，只有 $n$ 自身不配对。因此 $n^2$ 在 $n$ 以下有 $(2457-1)/2=1228$ 个因数。",
+        "$n$ 本身有 $(31+1)(19+1)=640$ 个因数，其中 $639$ 个小于 $n$。",
+        "故所求为 $1228-639=589$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/6"
+  },
+  "aime-1995-q7": {
+    "summary": "Suppose $(1+\\sin t)(1+\\cos t)=5/4$ and $(1-\\sin t)(1-\\cos t)=m/n-\\sqrt{k}$, where $k,m,n$ are positive integers and $m/n$ is reduced. Find $k+m+n$.",
+    "summaryZh": "已知 $(1+\\sin t)(1+\\cos t)=5/4$，且 $(1-\\sin t)(1-\\cos t)=m/n-\\sqrt{k}$，其中 $k,m,n$ 为正整数且 $m/n$ 最简。求 $k+m+n$。",
+    "answer": "027",
+    "answerZh": "027",
+    "methods": [{
+      "title": "Express both products through one symmetric variable",
+      "titleZh": "用一个对称变量表示两个乘积",
+      "topics": [{"en":"Trigonometric identities","zh":"三角恒等式"},{"en":"Symmetric expressions","zh":"对称式"},{"en":"Radicals","zh":"根式"}],
+      "steps": [
+        "Let $u=\\sin t+\\cos t$. Since $u^2=1+2\\sin t\\cos t$, we have $\\sin t\\cos t=(u^2-1)/2$.",
+        "Therefore $(1+\\sin t)(1+\\cos t)=(u+1)^2/2=5/4$. Because $u\\in[-\\sqrt2,\\sqrt2]$, the feasible sign gives $u+1=\\sqrt{5/2}$.",
+        "Similarly, $(1-\\sin t)(1-\\cos t)=(1-u)^2/2=13/4-\\sqrt{10}$.",
+        "Thus $(k,m,n)=(10,13,4)$ and $k+m+n=27$."
+      ],
+      "stepsZh": [
+        "令 $u=\\sin t+\\cos t$。由 $u^2=1+2\\sin t\\cos t$，得 $\\sin t\\cos t=(u^2-1)/2$。",
+        "于是 $(1+\\sin t)(1+\\cos t)=(u+1)^2/2=5/4$。又因 $u\\in[-\\sqrt2,\\sqrt2]$，可行符号给出 $u+1=\\sqrt{5/2}$。",
+        "同理 $(1-\\sin t)(1-\\cos t)=(1-u)^2/2=13/4-\\sqrt{10}$。",
+        "所以 $(k,m,n)=(10,13,4)$，答案为 $27$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/7"
+  },
+  "aime-1995-q8": {
+    "summary": "How many ordered pairs of positive integers $(x,y)$ with $y<x\\le100$ make both $x/y$ and $(x+1)/(y+1)$ integers?",
+    "summaryZh": "有多少个正整数有序对 $(x,y)$ 满足 $y<x\\le100$，且 $x/y$ 与 $(x+1)/(y+1)$ 都是整数？",
+    "answer": "085",
+    "answerZh": "085",
+    "methods": [{
+      "title": "Parameterize the two divisibility conditions",
+      "titleZh": "参数化两个整除条件",
+      "topics": [{"en":"Divisibility","zh":"整除"},{"en":"Floor sums","zh":"取整求和"},{"en":"Counting pairs","zh":"有序对计数"}],
+      "steps": [
+        "Write $x=ay$ with integer $a>1$. Modulo $y+1$, we have $y\\equiv-1$, so $y+1\\mid x+1$ exactly when $a\\equiv1\\pmod{y+1}$.",
+        "Thus $a=1+t(y+1)$ for an integer $t\\ge1$, and $x=y[1+t(y+1)]\\le100$ is equivalent to $t\\le\\lfloor(100-y)/(y(y+1))\\rfloor$.",
+        "Only $1\\le y\\le9$ yield positive bounds. The corresponding numbers of $t$ are $49,16,8,4,3,2,1,1,1$.",
+        "Their sum is $85$."
+      ],
+      "stepsZh": [
+        "写成 $x=ay$，其中整数 $a>1$。模 $y+1$ 有 $y\\equiv-1$，故 $y+1\\mid x+1$ 当且仅当 $a\\equiv1\\pmod{y+1}$。",
+        "因此 $a=1+t(y+1)$，其中 $t\\ge1$ 为整数；条件 $x=y[1+t(y+1)]\\le100$ 等价于 $t\\le\\lfloor(100-y)/(y(y+1))\\rfloor$。",
+        "只有 $1\\le y\\le9$ 时上界为正，对应的 $t$ 的个数依次为 $49,16,8,4,3,2,1,1,1$。",
+        "相加得到 $85$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/8"
+  },
+  "aime-1995-q9": {
+    "summary": "In isosceles triangle $ABC$, $AB=AC$ and the altitude from $A$ meets $BC$ at $M$, with $AM=11$. Point $D$ lies on $AM$, $AD=10$, and $\\angle BDC=3\\angle BAC$. If the perimeter is $a+\\sqrt b$ for integers $a,b$, find $a+b$.",
+    "summaryZh": "在等腰三角形 $ABC$ 中，$AB=AC$，从 $A$ 作到底边 $BC$ 的高交于 $M$，且 $AM=11$。点 $D$ 在 $AM$ 上，$AD=10$，并满足 $\\angle BDC=3\\angle BAC$。若三角形周长写成 $a+\\sqrt b$（$a,b$ 为整数），求 $a+b$。",
+    "answer": "616",
+    "answerZh": "616",
+    "methods": [{
+      "title": "Use symmetry and the tangent triple-angle identity",
+      "titleZh": "利用对称性与正切三倍角公式",
+      "topics": [{"en":"Isosceles triangles","zh":"等腰三角形"},{"en":"Triple-angle formula","zh":"三倍角公式"},{"en":"Right triangles","zh":"直角三角形"}],
+      "steps": [
+        "Let $BM=x$ and $\\alpha=\\angle BAM$. Then $\\tan\\alpha=x/11$. Since $DM=AM-AD=1$, symmetry about $AM$ gives $\\angle BDC=2\\arctan x$, while $\\angle BAC=2\\alpha$.",
+        "The angle condition therefore gives $\\arctan x=3\\alpha$, so $x=\\tan(3\\alpha)$. Put $t=\\tan\\alpha=x/11$.",
+        "Using $\\tan3\\alpha=(3t-t^3)/(1-3t^2)=11t$ and $t>0$ yields $t^2=1/4$. Hence $x=11/2$.",
+        "Thus $BC=2x=11$ and $AB=\\sqrt{11^2+(11/2)^2}=11\\sqrt5/2$. The perimeter is $11+11\\sqrt5=11+\\sqrt{605}$, so $a+b=616$."
+      ],
+      "stepsZh": [
+        "令 $BM=x$，$\\alpha=\\angle BAM$，则 $\\tan\\alpha=x/11$。因 $DM=AM-AD=1$，关于 $AM$ 的对称性给出 $\\angle BDC=2\\arctan x$，而 $\\angle BAC=2\\alpha$。",
+        "角条件化为 $\\arctan x=3\\alpha$，所以 $x=\\tan(3\\alpha)$。再令 $t=\\tan\\alpha=x/11$。",
+        "代入三倍角公式 $(3t-t^3)/(1-3t^2)=11t$，并用 $t>0$，得到 $t^2=1/4$，故 $x=11/2$。",
+        "于是 $BC=11$，$AB=\\sqrt{11^2+(11/2)^2}=11\\sqrt5/2$。周长为 $11+11\\sqrt5=11+\\sqrt{605}$，所以 $a+b=616$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/9"
+  },
+  "aime-1995-q10": {
+    "summary": "Find the largest positive integer that cannot be written as a positive multiple of $42$ plus a positive composite integer.",
+    "summaryZh": "求不能表示为“$42$ 的正整数倍与一个正合数之和”的最大正整数。",
+    "answer": "215",
+    "answerZh": "215",
+    "methods": [{
+      "title": "Find the first usable composite in each residue class",
+      "titleZh": "逐个剩余类寻找首个可用合数",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Composite numbers","zh":"合数"},{"en":"Extremal arguments","zh":"极值论证"}],
+      "steps": [
+        "For each residue $r$ modulo $42$, let $c_r$ be the least positive composite congruent to $r$. Every number $c_r+42q$ with $q\\ge1$ is representable.",
+        "For residues already represented by a positive composite below $42$, $c_r$ is immediate. For the remaining residues, the needed least composites are $42,85,44,45,215,49,95,55,143,145,65,155,115,121,125$ for residues $0,1,2,3,5,7,11,13,17,19,23,29,31,37,41$, respectively.",
+        "The largest threshold is $215$ in residue $5$. The numbers $215-42q$ for $q=1,2,3,4,5$ are $173,131,89,47,5$, all prime, so $215$ is not representable.",
+        "Every integer above $215$ lies beyond the first composite in its residue class and is representable. Hence the largest exception is $215$."
+      ],
+      "stepsZh": [
+        "对模 $42$ 的每个剩余类 $r$，设 $c_r$ 为该类中最小的正合数。则所有 $c_r+42q$（$q\\ge1$）都可表示。",
+        "对 $42$ 以下已经含合数的剩余类，$c_r$ 可直接得到；其余剩余类 $0,1,2,3,5,7,11,13,17,19,23,29,31,37,41$ 的最小合数依次为 $42,85,44,45,215,49,95,55,143,145,65,155,115,121,125$。",
+        "最大门槛是剩余类 $5$ 中的 $215$。而 $215-42q$（$q=1,2,3,4,5$）依次为 $173,131,89,47,5$，全是质数，因此 $215$ 不能表示。",
+        "每个大于 $215$ 的整数都已越过其剩余类中的首个合数门槛，故均可表示；答案为 $215$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/10"
+  },
+  "aime-1995-q11": {
+    "summary": "A rectangular prism has positive integer side lengths $a\\le b\\le c$. A plane parallel to a face cuts it into two nonzero-volume prisms, one similar to the original. Given $b=1995$, how many ordered triples $(a,b,c)$ are possible?",
+    "summaryZh": "一个长方体的三条棱长为正整数 $a\\le b\\le c$。用一个平行于某面的平面把它切成两个体积非零的长方体，其中一个与原长方体相似。已知 $b=1995$，求可能的有序三元组 $(a,b,c)$ 个数。",
+    "answer": "040",
+    "answerZh": "040",
+    "methods": [{
+      "title": "Translate self-similarity into a factor-pair equation",
+      "titleZh": "把自相似条件化为因数对方程",
+      "topics": [{"en":"Similarity","zh":"相似"},{"en":"Rectangular prisms","zh":"长方体"},{"en":"Divisor counting","zh":"因数计数"}],
+      "steps": [
+        "A cut parallel to a face changes only one side length. After sorting the smaller prism’s sides as $x\\le y\\le z$, comparison with $a\\le1995\\le c$ forces the unchanged dimensions to correspond as $y=a$ and $z=1995$.",
+        "The common similarity ratio then gives $x/a=a/1995=1995/c$. In particular, $ac=1995^2$. Conversely, every factor pair $a<c$ satisfying this equation yields a positive cut length and hence a valid prism.",
+        "$1995=3\\cdot5\\cdot7\\cdot19$, so $1995^2$ has $3^4=81$ positive divisors.",
+        "The central factor pair $a=c=1995$ gives no nontrivial cut. The remaining $80$ divisors form $40$ pairs with $a<c$, so there are $40$ triples."
+      ],
+      "stepsZh": [
+        "平行于某面的切割只改变一个棱长。把较小长方体的棱长排成 $x\\le y\\le z$，与 $a\\le1995\\le c$ 比较可知，不变的两条棱必须对应为 $y=a$、$z=1995$。",
+        "相似比给出 $x/a=a/1995=1995/c$，特别地有 $ac=1995^2$。反过来，每个满足该式且 $a<c$ 的因数对都给出正的切割长度，因而有效。",
+        "$1995=3\\cdot5\\cdot7\\cdot19$，故 $1995^2$ 有 $3^4=81$ 个正因数。",
+        "中心因数对 $a=c=1995$ 不能产生非平凡切割；其余 $80$ 个因数组成 $40$ 对 $a<c$，所以共有 $40$ 个三元组。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/11"
+  },
+  "aime-1995-q12": {
+    "summary": "Pyramid $OABCD$ has square base $ABCD$, equal lateral edges $OA=OB=OC=OD$, and $\\angle AOB=45^\\circ$. If $\\theta$ is the interior dihedral angle between faces $OAB$ and $OBC$ and $\\cos\\theta=m+\\sqrt n$ for integers $m,n$, find $m+n$.",
+    "summaryZh": "四棱锥 $OABCD$ 的底面 $ABCD$ 为正方形，侧棱 $OA=OB=OC=OD$，且 $\\angle AOB=45^\\circ$。设面 $OAB$ 与 $OBC$ 的内二面角为 $\\theta$，并有 $\\cos\\theta=m+\\sqrt n$（$m,n$ 为整数），求 $m+n$。",
+    "answer": "005",
+    "answerZh": "005",
+    "methods": [{
+      "title": "Use coordinates and face normals",
+      "titleZh": "用坐标与面法向量求二面角",
+      "topics": [{"en":"Three-dimensional coordinates","zh":"空间坐标"},{"en":"Dot products","zh":"点积"},{"en":"Dihedral angles","zh":"二面角"}],
+      "steps": [
+        "Scale the square so that $A=(1,1,0)$, $B=(-1,1,0)$, $C=(-1,-1,0)$ and put $O=(0,0,h)$. Equal lateral edges place the apex above the square centre.",
+        "The vectors $OA=(1,1,-h)$ and $OB=(-1,1,-h)$ have dot product $h^2$ and equal squared length $h^2+2$. Thus $h^2/(h^2+2)=\\cos45^\\circ=1/\\sqrt2$, giving $h^2=2+2\\sqrt2$.",
+        "Normals to faces $OAB$ and $OBC$ may be chosen as $(0,2h,2)$ and $(-2h,0,2)$. Their acute angle has cosine $1/(h^2+1)=3-2\\sqrt2$.",
+        "The interior dihedral angle is the supplement, so $\\cos\\theta=2\\sqrt2-3=-3+\\sqrt8$. Hence $m+n=-3+8=5$."
+      ],
+      "stepsZh": [
+        "适当缩放正方形，取 $A=(1,1,0)$、$B=(-1,1,0)$、$C=(-1,-1,0)$，并令 $O=(0,0,h)$。四条侧棱相等使顶点位于正方形中心正上方。",
+        "向量 $OA=(1,1,-h)$、$OB=(-1,1,-h)$ 的点积为 $h^2$，模长平方均为 $h^2+2$。故 $h^2/(h^2+2)=\\cos45^\\circ=1/\\sqrt2$，从而 $h^2=2+2\\sqrt2$。",
+        "面 $OAB$ 与 $OBC$ 的法向量可分别取 $(0,2h,2)$、$(-2h,0,2)$，两法向量锐角的余弦为 $1/(h^2+1)=3-2\\sqrt2$。",
+        "内二面角是该锐角的补角，所以 $\\cos\\theta=2\\sqrt2-3=-3+\\sqrt8$，答案 $m+n=5$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/12"
+  },
+  "aime-1995-q13": {
+    "summary": "Let $f(n)$ be the integer closest to $\\sqrt[4]{n}$. Evaluate $\\sum_{k=1}^{1995}1/f(k)$.",
+    "summaryZh": "令 $f(n)$ 为最接近 $\\sqrt[4]{n}$ 的整数，求 $\\sum_{k=1}^{1995}1/f(k)$。",
+    "answer": "400",
+    "answerZh": "400",
+    "methods": [{
+      "title": "Count the integers rounded to each fourth root",
+      "titleZh": "按四次方根的四舍五入值分组计数",
+      "topics": [{"en":"Rounding intervals","zh":"取整区间"},{"en":"Fourth powers","zh":"四次幂"},{"en":"Sum of squares","zh":"平方和"}],
+      "steps": [
+        "$f(n)=j$ precisely when $(j-1/2)^4<n<(j+1/2)^4$. The two endpoints have the same fractional part because odd fourth powers are $1$ modulo $16$.",
+        "Therefore the number of integers in this interval is exactly $(j+1/2)^4-(j-1/2)^4=4j^3+j$.",
+        "For $j=1,\\ldots,6$, these groups contain $\\sum(4j^3+j)=1785$ integers and contribute $\\sum(4j^3+j)/j=4\\sum_{j=1}^6j^2+6=370$.",
+        "The remaining $1995-1785=210$ integers have $f(n)=7$ and contribute $210/7=30$. The total is $400$."
+      ],
+      "stepsZh": [
+        "$f(n)=j$ 当且仅当 $(j-1/2)^4<n<(j+1/2)^4$。因奇数的四次幂模 $16$ 为 $1$，两个端点的小数部分相同。",
+        "所以该区间内整数的个数恰为 $(j+1/2)^4-(j-1/2)^4=4j^3+j$。",
+        "对 $j=1,\\ldots,6$，这些组共含 $\\sum(4j^3+j)=1785$ 个整数，对原和的贡献为 $\\sum(4j^3+j)/j=4\\sum_{j=1}^6j^2+6=370$。",
+        "剩余 $1995-1785=210$ 个整数均有 $f(n)=7$，贡献 $210/7=30$；总和为 $400$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/13"
+  },
+  "aime-1995-q14": {
+    "summary": "In a circle of radius $42$, two chords of length $78$ intersect at a point $18$ units from the centre. They divide the disk into four regions. Either region bordered by unequal chord segments has area $m\\pi-n\\sqrt d$, where $d$ is squarefree. Find $m+n+d$.",
+    "summaryZh": "在半径为 $42$ 的圆内，两条长为 $78$ 的弦相交于一点，该点到圆心的距离为 $18$。两弦把圆盘分成四个区域。由不等长弦段围成的两个区域中任意一个的面积可写成 $m\\pi-n\\sqrt d$，其中 $d$ 不含平方因子。求 $m+n+d$。",
+    "answer": "378",
+    "answerZh": "378",
+    "methods": [{
+      "title": "Determine the chord geometry and decompose the region",
+      "titleZh": "确定弦的几何位置并分解区域面积",
+      "topics": [{"en":"Chords","zh":"弦"},{"en":"Sectors","zh":"扇形"},{"en":"Coordinate geometry","zh":"坐标几何"}],
+      "steps": [
+        "A length-$78$ chord in a radius-$42$ circle lies $\\sqrt{42^2-39^2}=9\\sqrt3$ from the centre. Put the centre at $O=(0,0)$ and the chord intersection at $P=(18,0)$.",
+        "A line through $P$ at distance $9\\sqrt3$ from $O$ makes an angle of $60^\\circ$ or $120^\\circ$ with $OP$. Solving the line-circle intersection, or using power of $P$, gives the two segment lengths $30$ and $48$ on each chord.",
+        "The endpoints surrounding either unequal-segment region subtend $60^\\circ$ at $O$. Its area equals the $60^\\circ$ sector minus the central triangle, plus the triangle with sides $30$ and $48$ at angle $60^\\circ$.",
+        "Thus the area is $\\frac16\\pi(42)^2-\\frac12(42)^2\\sin60^\\circ+\\frac12(30)(48)\\sin60^\\circ=294\\pi-81\\sqrt3$. Therefore $m+n+d=294+81+3=378$."
+      ],
+      "stepsZh": [
+        "半径 $42$ 的圆中，长为 $78$ 的弦到圆心的距离为 $\\sqrt{42^2-39^2}=9\\sqrt3$。把圆心取为 $O=(0,0)$，两弦交点取为 $P=(18,0)$。",
+        "过 $P$ 且到 $O$ 距离为 $9\\sqrt3$ 的直线与 $OP$ 的夹角为 $60^\\circ$ 或 $120^\\circ$。联立直线与圆，或使用点 $P$ 的幂，可得每条弦被分成 $30$ 与 $48$ 两段。",
+        "围成任一不等长弦段区域的两个圆周端点在圆心处张角为 $60^\\circ$。区域面积等于 $60^\\circ$ 扇形减去圆心三角形，再加上夹角 $60^\\circ$、邻边为 $30,48$ 的三角形。",
+        "面积为 $\\frac16\\pi(42)^2-\\frac12(42)^2\\sin60^\\circ+\\frac12(30)(48)\\sin60^\\circ=294\\pi-81\\sqrt3$，所以 $m+n+d=378$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/14"
+  },
+  "aime-1995-q15": {
+    "summary": "A fair coin is flipped repeatedly until either five consecutive heads or two consecutive tails first appear. If $p$ is the probability that the head run appears first and $p=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "反复抛一枚均匀硬币，直到先出现连续五次正面或连续两次反面。若连续五次正面先出现的概率为最简分数 $p=m/n$，求 $m+n$。",
+    "answer": "037",
+    "answerZh": "037",
+    "methods": [{
+      "title": "Solve the finite-state probability recursion",
+      "titleZh": "求解有限状态概率递推",
+      "topics": [{"en":"Recursive probability","zh":"递推概率"},{"en":"Finite-state processes","zh":"有限状态过程"},{"en":"Conditional probability","zh":"条件概率"}],
+      "steps": [
+        "Let $q_i$ be the success probability when the current suffix consists of $i$ consecutive heads, for $0\\le i\\le4$. Let $t$ be the success probability after exactly one trailing tail.",
+        "Conditioning on the next flip gives $q_i=(q_{i+1}+t)/2$ for $0\\le i<4$, $q_4=(1+t)/2$, and $t=q_1/2$ because a second tail loses while a head moves to state $q_1$.",
+        "Working backward through the head states gives $q_1=(1+15t)/16$. Combining with $q_1=2t$ yields $t=1/17$ and $q_1=2/17$.",
+        "Initially, $q_0=(q_1+t)/2=3/34$. Thus $m+n=3+34=37$."
+      ],
+      "stepsZh": [
+        "令 $q_i$ 表示当前末尾恰有 $i$ 个连续正面时最终成功的概率，其中 $0\\le i\\le4$；令 $t$ 表示末尾恰有一个反面时的成功概率。",
+        "按下一次结果分类，有 $q_i=(q_{i+1}+t)/2$（$0\\le i<4$）、$q_4=(1+t)/2$；而在状态 $t$ 下，下一次反面立即失败、正面进入 $q_1$，故 $t=q_1/2$。",
+        "从 $q_4$ 向后递推得 $q_1=(1+15t)/16$。与 $q_1=2t$ 联立，得到 $t=1/17$、$q_1=2/17$。",
+        "初始概率 $q_0=(q_1+t)/2=3/34$，因此 $m+n=37$。"
+      ]
+    }],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1995/problem/15"
+  }
+}
