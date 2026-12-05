@@ -1,0 +1,190 @@
+{
+  "imo-1994-q1": {
+    "summary": "Let $m,n$ be positive integers and let $A=\\{a_1,\\ldots,a_m\\}$ be a set of distinct members of $\\{1,\\ldots,n\\}$. Assume that whenever $a_i+a_j\\le n$ (allowing $i=j$), the sum also belongs to $A$. Prove that the average of the elements of $A$ is at least $(n+1)/2$.",
+    "summaryZh": "设 $m,n$ 为正整数，$A=\\{a_1,\\ldots,a_m\\}$ 是 $\\{1,\\ldots,n\\}$ 的一个 $m$ 元子集。若只要 $a_i+a_j\\le n$（允许 $i=j$），该和就仍属于 $A$，证明 $A$ 中元素的平均数至少为 $(n+1)/2$。",
+    "answer": "$$\\frac{a_1+\\cdots+a_m}{m}\\ge\\frac{n+1}{2}.$$",
+    "answerZh": "$$\\frac{a_1+\\cdots+a_m}{m}\\ge\\frac{n+1}{2}.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1994/1994_eng.pdf#page=1",
+    "methods": [{
+      "title": "Partition into arithmetic progressions modulo the least element",
+      "titleZh": "按最小元的模类分成等差数列",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 1994 paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Additively closed sets", "zh": "加法封闭集合"},
+        {"en": "Residue classes", "zh": "剩余类"},
+        {"en": "Averages", "zh": "平均数"}
+      ],
+      "steps": [
+        "Let $d=\\min A$. The hypothesis gives the implication $$x\\in A,\\quad x+d\\le n\\quad\\Longrightarrow\\quad x+d\\in A.$$",
+        "Partition $A$ into its nonempty residue classes modulo $d$. If $b$ is the smallest element in one class, repeated use of the implication shows that this class is exactly $$b,b+d,\\ldots,b+qd,$$ where $q=\\lfloor(n-b)/d\\rfloor$.",
+        "Write $c=b+qd$ for the last element. Maximality gives $c+d>n$, hence $c\\ge n-d+1$; minimality of $d$ gives $b\\ge d$.",
+        "The class is an arithmetic progression, so its average is $$(b+c)/2\\ge[d+(n-d+1)]/2=(n+1)/2.$$ This also covers a one-element class.",
+        "Every residue class has average at least $(n+1)/2$. Taking the weighted average of the class averages yields $a_1+\\cdots+a_m\\ge m(n+1)/2$, as required."
+      ],
+      "stepsZh": [
+        "令 $d=\\min A$。由题设可得 $$x\\in A,\\quad x+d\\le n\\quad\\Longrightarrow\\quad x+d\\in A.$$",
+        "按模 $d$ 的非空剩余类划分 $A$。若某一类的最小元为 $b$，反复使用上述推论可知该类恰为 $$b,b+d,\\ldots,b+qd,$$ 其中 $q=\\lfloor(n-b)/d\\rfloor$。",
+        "记末项为 $c=b+qd$。由最大性 $c+d>n$，所以 $c\\ge n-d+1$；又因 $d$ 是 $A$ 的最小元，$b\\ge d$。",
+        "该类是等差数列，平均数为 $$(b+c)/2\\ge[d+(n-d+1)]/2=(n+1)/2.$$ 单元素类也满足同一结论。",
+        "每个剩余类的平均数都不小于 $(n+1)/2$。对各类平均数按元素个数加权，得到 $a_1+\\cdots+a_m\\ge m(n+1)/2$，结论成立。"
+      ]
+    }]
+  },
+  "imo-1994-q2": {
+    "summary": "In an isosceles triangle $ABC$ with $AB=AC$, let $M$ be the midpoint of $BC$. The point $O$ lies on line $AM$ and satisfies $OB\\perp AB$. A point $Q$ lies inside segment $BC$. A line through $Q$ meets lines $AB,AC$ at distinct points $E,F$. Prove that $OQ\\perp EF$ if and only if $QE=QF$.",
+    "summaryZh": "在等腰三角形 $ABC$ 中，$AB=AC$，$M$ 是 $BC$ 的中点。点 $O$ 位于直线 $AM$ 上且满足 $OB\\perp AB$。点 $Q$ 位于线段 $BC$ 内部，过 $Q$ 的直线分别交直线 $AB,AC$ 于互异点 $E,F$。证明 $OQ\\perp EF$ 当且仅当 $QE=QF$。",
+    "answer": "$OQ\\perp EF\\iff QE=QF$.",
+    "answerZh": "$OQ\\perp EF\\iff QE=QF$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1994/1994_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use symmetric coordinates and a direction vector through $Q$",
+      "titleZh": "使用对称坐标与过 $Q$ 的方向向量",
+      "credit": "Original bilingual coordinate exposition by DR.WANG; checked against the official IMO 1994 paper and the EulerSolve/John Scholes solution archive. The coordinates give a complete diagram-equivalent description.",
+      "topics": [
+        {"en": "Coordinate geometry", "zh": "解析几何"},
+        {"en": "Dot products", "zh": "点积"},
+        {"en": "Parametric lines", "zh": "参数直线"}
+      ],
+      "steps": [
+        "Scale and place $$B=(-1,0),\\quad C=(1,0),\\quad A=(0,a),\\quad a>0.$$ Then $M=(0,0)$. If $O=(0,o)$, the condition $OB\\perp AB$ gives $(1,o)\\cdot(1,a)=0$, so $$O=(0,-1/a).$$ Write $Q=(q,0)$ with $-1<q<1$.",
+        "Let $(u,v)\\ne(0,0)$ direct the line $EF$. Since $E,Q,F$ are distinct and collinear, write $$E=(q+su,sv),\\qquad F=(q+tu,tv)$$ for distinct nonzero $s,t$. The side lines have equations $x-y/a=-1$ and $x+y/a=1$.",
+        "Substitution gives $$s(u-v/a)=-(1+q),\\qquad t(u+v/a)=1-q.$$ Therefore $$s+t=\\frac{-2(qu+v/a)}{u^2-v^2/a^2},$$ and the denominator is nonzero because both displayed factors are nonzero.",
+        "The distances from $Q$ are $QE=|s|\\sqrt{u^2+v^2}$ and $QF=|t|\\sqrt{u^2+v^2}$. Since $s\\ne t$, equality holds exactly when $s=-t$, equivalently $qu+v/a=0$.",
+        "Finally, $\\overrightarrow{OQ}=(q,1/a)$, so $$OQ\\perp EF\\iff(q,1/a)\\cdot(u,v)=qu+v/a=0.$$ The two required conditions are therefore equivalent."
+      ],
+      "stepsZh": [
+        "适当缩放并建立坐标 $$B=(-1,0),\\quad C=(1,0),\\quad A=(0,a),\\quad a>0.$$ 则 $M=(0,0)$。若 $O=(0,o)$，由 $OB\\perp AB$ 得 $(1,o)\\cdot(1,a)=0$，故 $$O=(0,-1/a).$$ 设 $Q=(q,0)$，其中 $-1<q<1$。",
+        "取直线 $EF$ 的非零方向向量 $(u,v)$。因 $E,Q,F$ 互异且共线，可写成 $$E=(q+su,sv),\\qquad F=(q+tu,tv),$$ 其中 $s,t$ 非零且互异。两腰所在直线方程分别为 $x-y/a=-1$ 与 $x+y/a=1$。",
+        "代入得到 $$s(u-v/a)=-(1+q),\\qquad t(u+v/a)=1-q.$$ 因此 $$s+t=\\frac{-2(qu+v/a)}{u^2-v^2/a^2},$$ 且两个线性因子都不为零，所以分母不为零。",
+        "由参数表示，$QE=|s|\\sqrt{u^2+v^2}$、$QF=|t|\\sqrt{u^2+v^2}$。因为 $s\\ne t$，两长度相等当且仅当 $s=-t$，也就是 $qu+v/a=0$。",
+        "另一方面，$\\overrightarrow{OQ}=(q,1/a)$，所以 $$OQ\\perp EF\\iff(q,1/a)\\cdot(u,v)=qu+v/a=0.$$ 两个条件等价，命题得证。"
+      ]
+    }]
+  },
+  "imo-1994-q3": {
+    "summary": "For a positive integer $k$, let $f(k)$ count the integers in $\\{k+1,\\ldots,2k\\}$ whose binary expansion contains exactly three $1$s. (a) Prove that every positive integer occurs as some value $f(k)$. (b) Determine the positive integers $m$ for which exactly one $k$ satisfies $f(k)=m$.",
+    "summaryZh": "对正整数 $k$，令 $f(k)$ 表示 $\\{k+1,\\ldots,2k\\}$ 中二进制表示恰有三个 $1$ 的整数个数。(a) 证明每个正整数都能写成某个 $f(k)$；(b) 求所有使方程 $f(k)=m$ 恰有一个正整数解 $k$ 的正整数 $m$。",
+    "answer": "(a) Every positive integer is attained. (b) Exactly $$m=1+\\binom r2\\quad(r\\ge2),$$ and the unique corresponding $k$ is $2^r+2$.",
+    "answerZh": "(a) 每个正整数都能取到；(b) 恰为 $$m=1+\\binom r2\\quad(r\\ge2),$$ 对应的唯一 $k$ 为 $2^r+2$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1994/1994_eng.pdf#page=1",
+    "methods": [{
+      "title": "Track the change in $f$ and classify consecutive binary weights",
+      "titleZh": "追踪 $f$ 的增量并分类相邻二进制重量",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 1994 paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Binary representations", "zh": "二进制表示"},
+        {"en": "Combinatorial counting", "zh": "组合计数"},
+        {"en": "Discrete differences", "zh": "离散差分"}
+      ],
+      "steps": [
+        "Let $s(n)$ be the number of $1$s in the binary expansion of $n$. Passing from $\\{k+1,\\ldots,2k\\}$ to $\\{k+2,\\ldots,2k+2\\}$ removes $k+1$ and adds $2k+1,2k+2$. Since $s(2k+2)=s(k+1)$, these two contributions cancel; since $s(2k+1)=s(k)+1$, $$f(k+1)-f(k)=1$$ exactly when $s(k)=2$, and is $0$ otherwise.",
+        "As $f(1)=0$, summing the differences gives $$f(k)=\\#\\{n:1\\le n<k,\\ s(n)=2\\}.\\tag{1}$$ List the positive integers of binary weight $2$ as $a_1<a_2<\\cdots$. This list is infinite, and (1) gives $f(a_m+1)=m$. This proves (a).",
+        "Equation (1) also gives $$f(k)=m\\iff a_m<k\\le a_{m+1}.$$ Hence exactly one $k$ works precisely when $a_{m+1}=a_m+1$.",
+        "If consecutive integers $n,n+1$ both have binary weight $2$, then $n$ cannot be even, since adding $1$ would create a third $1$. Thus $n$ is odd and must be $2^r+1$. The case $r=1$ fails, while for every $r\\ge2$, both $2^r+1$ and $2^r+2$ have weight $2$. These are all possible consecutive pairs.",
+        "There are $\\binom r2$ weight-$2$ integers below $2^r$, by choosing two occupied positions among $0,\\ldots,r-1$. Thus $$a_{\\binom r2+1}=2^r+1.$$ The unique levels are therefore $m=1+\\binom r2$ for $r\\ge2$, and their single solution is $k=a_m+1=2^r+2$."
+      ],
+      "stepsZh": [
+        "令 $s(n)$ 为 $n$ 的二进制表示中 $1$ 的个数。从 $\\{k+1,\\ldots,2k\\}$ 变到 $\\{k+2,\\ldots,2k+2\\}$ 时，删去 $k+1$，加入 $2k+1,2k+2$。因 $s(2k+2)=s(k+1)$，二者贡献抵消；又 $s(2k+1)=s(k)+1$，故当且仅当 $s(k)=2$ 时 $$f(k+1)-f(k)=1,$$ 否则差为 $0$。",
+        "由 $f(1)=0$，累加差分得到 $$f(k)=\\#\\{n:1\\le n<k,\\ s(n)=2\\}.\\tag{1}$$ 将二进制重量为 $2$ 的正整数依次记为 $a_1<a_2<\\cdots$。该数列无限，而 (1) 给出 $f(a_m+1)=m$，从而证明 (a)。",
+        "公式 (1) 还说明 $$f(k)=m\\iff a_m<k\\le a_{m+1}.$$ 因此恰有一个 $k$ 的充要条件是 $a_{m+1}=a_m+1$。",
+        "若相邻整数 $n,n+1$ 的二进制重量都为 $2$，则 $n$ 不能为偶数，否则加 $1$ 会增加第三个 $1$。所以 $n$ 为奇数，必有 $n=2^r+1$。$r=1$ 时失败；而每个 $r\\ge2$ 都给出重量均为 $2$ 的相邻对 $2^r+1,2^r+2$。除此以外无其他可能。",
+        "$2^r$ 以下重量为 $2$ 的整数共有 $\\binom r2$ 个，因为可从第 $0,\\ldots,r-1$ 位中任选两个放置 $1$。故 $$a_{\\binom r2+1}=2^r+1.$$ 所以唯一层次恰为 $m=1+\\binom r2$（$r\\ge2$），相应唯一解为 $k=a_m+1=2^r+2$。"
+      ]
+    }]
+  },
+  "imo-1994-q4": {
+    "summary": "Determine all ordered pairs $(m,n)$ of positive integers for which $$(n^3+1)/(mn-1)$$ is an integer.",
+    "summaryZh": "求所有正整数有序对 $(m,n)$，使 $$(n^3+1)/(mn-1)$$ 为整数。",
+    "answer": "$$(m,n)\\in\\{(1,2),(1,3),(2,1),(2,2),(2,5),(3,1),(3,5),(5,2),(5,3)\\}.$$",
+    "answerZh": "$$(m,n)\\in\\{(1,2),(1,3),(2,1),(2,2),(2,5),(3,1),(3,5),(5,2),(5,3)\\}.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1994/1994_eng.pdf#page=1",
+    "methods": [{
+      "title": "Exploit symmetry and bound the symmetric quotient",
+      "titleZh": "利用对称性并估计对称商",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 1994 paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Divisibility", "zh": "整除性"},
+        {"en": "Symmetry", "zh": "对称性"},
+        {"en": "Congruences", "zh": "同余"}
+      ],
+      "steps": [
+        "Exclude $(1,1)$ because the denominator is zero and set $d=mn-1>0$ otherwise. The identity $$m^3(n^3+1)-(m^3+1)=(mn-1)(m^2n^2+mn+1)$$ shows that $d\\mid n^3+1$ if and only if $d\\mid m^3+1$. Thus the condition is symmetric, so assume $m\\le n$ and reverse pairs at the end.",
+        "If $m=1$, the symmetric condition is $n-1\\mid2$, giving $n=2,3$. If $m=2$, it is $2n-1\\mid9$; with $n\\ge2$, this gives $n=2,5$.",
+        "Now let $m\\ge3$ and define the positive integer $$q=\\frac{m^3+1}{mn-1}.$$ Reducing $q(mn-1)=m^3+1$ modulo $m$ gives $q\\equiv-1\\pmod m$.",
+        "Because $n\\ge m$, $$q\\le\\frac{m^3+1}{m^2-1}=m+\\frac1{m-1}<m+1.$$ Thus $1\\le q\\le m$, and the congruence forces $q=m-1$.",
+        "Substitution gives $$(m-1)(mn-1)=m^3+1,$$ hence $$(m-1)n=m^2+1=(m-1)(m+1)+2.$$ Therefore $m-1\\mid2$; with $m\\ge3$, we obtain $m=3,n=5$.",
+        "The five candidates with $m\\le n$ are $(1,2),(1,3),(2,2),(2,5),(3,5)$, and direct substitution verifies all of them. Adding their reversals yields exactly the nine listed pairs."
+      ],
+      "stepsZh": [
+        "$(1,1)$ 的分母为零，先排除；其余情形令 $d=mn-1>0$。恒等式 $$m^3(n^3+1)-(m^3+1)=(mn-1)(m^2n^2+mn+1)$$ 表明 $d\\mid n^3+1$ 当且仅当 $d\\mid m^3+1$。所以条件关于 $m,n$ 对称，可先设 $m\\le n$，最后补上逆序对。",
+        "若 $m=1$，对称条件为 $n-1\\mid2$，所以 $n=2,3$。若 $m=2$，则 $2n-1\\mid9$；结合 $n\\ge2$ 得 $n=2,5$。",
+        "现设 $m\\ge3$，并定义正整数 $$q=\\frac{m^3+1}{mn-1}.$$ 将 $q(mn-1)=m^3+1$ 模 $m$ 约化，得到 $q\\equiv-1\\pmod m$。",
+        "由 $n\\ge m$，有 $$q\\le\\frac{m^3+1}{m^2-1}=m+\\frac1{m-1}<m+1.$$ 因而 $1\\le q\\le m$，结合上述同余只能有 $q=m-1$。",
+        "代入可得 $$(m-1)(mn-1)=m^3+1,$$ 即 $$(m-1)n=m^2+1=(m-1)(m+1)+2.$$ 所以 $m-1\\mid2$；又 $m\\ge3$，故 $m=3,n=5$。",
+        "$m\\le n$ 时共有五个候选 $(1,2),(1,3),(2,2),(2,5),(3,5)$，直接代入均成立。再加入逆序对，恰得到答案中的九对。"
+      ]
+    }]
+  },
+  "imo-1994-q5": {
+    "summary": "Let $S=(-1,\\infty)$. Find all functions $f:S\\to S$ such that $$f(x+f(y)+xf(y))=y+f(x)+yf(x)$$ for all $x,y\\in S$, and such that $f(x)/x$ is strictly increasing separately on $(-1,0)$ and $(0,\\infty)$.",
+    "summaryZh": "令 $S=(-1,\\infty)$。求所有函数 $f:S\\to S$，使任意 $x,y\\in S$ 都满足 $$f(x+f(y)+xf(y))=y+f(x)+yf(x),$$ 且 $f(x)/x$ 在 $(-1,0)$ 与 $(0,\\infty)$ 上分别严格递增。",
+    "answer": "The unique solution is $$f(x)=-\\frac{x}{1+x}\\qquad(x>-1).$$",
+    "answerZh": "唯一解为 $$f(x)=-\\frac{x}{1+x}\\qquad(x>-1).$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1994/1994_eng.pdf#page=1",
+    "methods": [{
+      "title": "Eliminate nonzero fixed points, then force the formula",
+      "titleZh": "排除非零不动点，再逼出函数表达式",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 1994 paper and the EulerSolve solution archive.",
+      "topics": [
+        {"en": "Functional equations", "zh": "函数方程"},
+        {"en": "Monotonicity", "zh": "单调性"},
+        {"en": "Fixed points", "zh": "不动点"}
+      ],
+      "steps": [
+        "First suppose $f(a)=a$. Put $b=2a+a^2=(1+a)^2-1$, which still lies in $S$. Substituting $x=y=a$ gives $f(b)=b$.",
+        "If $a>0$, then $b>a>0$; if $-1<a<0$, then $-1<b<a<0$. Thus for $a\\ne0$, the distinct points $a,b$ lie in the same interval of strict increase, but $$f(a)/a=f(b)/b=1,$$ a contradiction. Therefore the only fixed point is $0$.",
+        "For arbitrary $x\\in S$, set $$z=x+f(x)+xf(x).$$ Since $1+z=(1+x)(1+f(x))>0$, we have $z\\in S$. Taking $y=x$ in the equation gives $f(z)=z$, hence $z=0$.",
+        "Therefore $x+(1+x)f(x)=0$, so every solution must be $$f(x)=-x/(1+x).$$ This maps $S$ into itself because $1+f(x)=1/(1+x)>0$.",
+        "For this function, $x+f(y)+xf(y)=(x-y)/(1+y)$, and direct substitution gives both sides equal to $(y-x)/(1+x)$. Also $$f(x)/x=-1/(1+x)$$ for $x\\ne0$, which is strictly increasing on both required intervals. Hence the displayed function is indeed the unique solution."
+      ],
+      "stepsZh": [
+        "先设 $f(a)=a$。令 $b=2a+a^2=(1+a)^2-1$，则 $b$ 仍属于 $S$。在方程中取 $x=y=a$，得到 $f(b)=b$。",
+        "若 $a>0$，则 $b>a>0$；若 $-1<a<0$，则 $-1<b<a<0$。所以当 $a\\ne0$ 时，互异点 $a,b$ 位于同一个严格递增区间内，却满足 $$f(a)/a=f(b)/b=1,$$ 矛盾。因此唯一不动点是 $0$。",
+        "对任意 $x\\in S$，令 $$z=x+f(x)+xf(x).$$ 因 $1+z=(1+x)(1+f(x))>0$，所以 $z\\in S$。在原方程中取 $y=x$ 得 $f(z)=z$，故 $z=0$。",
+        "于是 $x+(1+x)f(x)=0$，任何解都必须满足 $$f(x)=-x/(1+x).$$ 又 $1+f(x)=1/(1+x)>0$，所以它确实把 $S$ 映到 $S$。",
+        "对此函数，$x+f(y)+xf(y)=(x-y)/(1+y)$，直接代入可知等式两边均为 $(y-x)/(1+x)$。并且当 $x\\ne0$ 时 $$f(x)/x=-1/(1+x),$$ 它在两个指定区间上都严格递增。因此该函数是唯一解。"
+      ]
+    }]
+  },
+  "imo-1994-q6": {
+    "summary": "Prove that there is a set $A$ of positive integers such that, for every infinite set $S$ of primes, some $k\\ge2$ and two numbers $m\\in A$, $n\\notin A$ can be found, each being a product of exactly $k$ distinct primes from $S$.",
+    "summaryZh": "证明存在一个正整数集合 $A$，使得对于任意无限素数集合 $S$，都能找到某个 $k\\ge2$ 以及 $m\\in A$、$n\\notin A$，其中 $m,n$ 各自都是 $S$ 中恰好 $k$ 个互异素数的乘积。",
+    "answer": "One valid choice is $$A=\\{p_1\\cdots p_r:r\\ge2,\\ p_1<\\cdots<p_r\\text{ primes, and }p_1\\le r\\}.$$",
+    "answerZh": "一种可行构造是 $$A=\\{p_1\\cdots p_r:r\\ge2,\\ p_1<\\cdots<p_r\\text{ 为素数，且 }p_1\\le r\\}.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1994/1994_eng.pdf#page=1",
+    "methods": [{
+      "title": "Classify square-free products by their smallest prime factor",
+      "titleZh": "按最小素因子分类平方自由乘积",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 1994 paper and the EulerSolve/John Scholes solution archive.",
+      "topics": [
+        {"en": "Constructive existence", "zh": "构造性存在"},
+        {"en": "Prime factorization", "zh": "素因数分解"},
+        {"en": "Infinite sets", "zh": "无限集合"}
+      ],
+      "steps": [
+        "Define $$A=\\{p_1p_2\\cdots p_r:r\\ge2,\\ p_1<p_2<\\cdots<p_r\\text{ primes},\\ p_1\\le r\\}.$$ Unique factorization makes this membership rule unambiguous.",
+        "Let $S$ be any infinite set of primes and let $p$ be its least element. Because $S$ is infinite, choose further members $$p<q_1<q_2<\\cdots<q_p.$$",
+        "Set $$k=p,\\qquad m=pq_1q_2\\cdots q_{p-1},\\qquad n=q_1q_2\\cdots q_p.$$ Since every prime is at least $2$, we have $k=p\\ge2$, and both numbers are products of exactly $k$ distinct primes from $S$.",
+        "The least prime factor of $m$ is $p=k$, so the defining inequality holds and $m\\in A$. The least prime factor of $n$ is $q_1>p=k$, so the inequality fails and $n\\notin A$.",
+        "This construction works for every infinite prime set $S$, proving that the displayed set $A$ has the required property."
+      ],
+      "stepsZh": [
+        "定义 $$A=\\{p_1p_2\\cdots p_r:r\\ge2,\\ p_1<p_2<\\cdots<p_r\\text{ 为素数，且 }p_1\\le r\\}.$$ 由素因数分解唯一性，这一归属规则是明确的。",
+        "任取无限素数集合 $S$，令 $p$ 为其中最小的素数。因为 $S$ 无限，可再选出 $$p<q_1<q_2<\\cdots<q_p.$$",
+        "令 $$k=p,\\qquad m=pq_1q_2\\cdots q_{p-1},\\qquad n=q_1q_2\\cdots q_p.$$ 因素数至少为 $2$，有 $k=p\\ge2$；两数都是 $S$ 中恰好 $k$ 个互异素数的乘积。",
+        "$m$ 的最小素因子为 $p=k$，满足定义中的不等式，所以 $m\\in A$。$n$ 的最小素因子为 $q_1>p=k$，不满足该不等式，所以 $n\\notin A$。",
+        "此构造对任意无限素数集合 $S$ 都成立，因此所定义的 $A$ 具备题目要求的性质。"
+      ]
+    }]
+  }
+}
