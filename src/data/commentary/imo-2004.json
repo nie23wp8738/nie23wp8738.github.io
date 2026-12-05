@@ -1,0 +1,208 @@
+{
+  "imo-2004-q1": {
+    "summary": "Let $ABC$ be an acute triangle with $AB\\ne AC$. The circle with diameter $BC$ meets the sides $AB$ and $AC$ again at $M$ and $N$, respectively, and $O$ is the midpoint of $BC$. The internal bisectors of $\\angle BAC$ and $\\angle MON$ meet at $R$. Prove that the circumcircles of $BMR$ and $CNR$ have a common point on the side $BC$.",
+    "summaryZh": "设 $ABC$ 为锐角三角形，且 $AB\\ne AC$。以 $BC$ 为直径的圆分别再次交边 $AB,AC$ 于 $M,N$，$O$ 为 $BC$ 的中点。$\\angle BAC$ 与 $\\angle MON$ 的内角平分线交于 $R$。证明三角形 $BMR$ 与 $CNR$ 的外接圆在边 $BC$ 上有一个公共点。",
+    "answer": "If the bisector $AR$ meets $BC$ at $D$, then $D$ is the required common point.",
+    "answerZh": "若角平分线 $AR$ 交 $BC$ 于 $D$，则 $D$ 就是所求公共点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2004/2004_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Locate the common point by power of a point",
+        "titleZh": "用点幂确定公共点",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2004 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Angle bisectors", "zh": "角平分线"},
+          {"en": "Power of a point", "zh": "点幂"},
+          {"en": "Thales' theorem", "zh": "泰勒斯定理"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"}
+        ],
+        "steps": [
+          "Let $\\angle BAC=2\\alpha$, write $AC=b$ and $AB=c$, and let the internal angle bisector $AR$ meet $BC$ at $D$. By Thales' theorem, $CM\\perp AB$ and $BN\\perp AC$. Hence $$AM=b\\cos 2\\alpha,\\qquad AN=c\\cos 2\\alpha.$$ Since the triangle is acute and $b\\ne c$, we have $AM\\ne AN$.",
+          "Because $O$ is the center of the circle with diameter $BC$, $OM=ON$. Therefore the internal bisector of $\\angle MON$ is the perpendicular bisector of $MN$, and so $RM=RN$. Apply the cosine rule in triangles $AMR$ and $ANR$: $$RM^2=AM^2+AR^2-2AM\\cdot AR\\cos\\alpha,$$ $$RN^2=AN^2+AR^2-2AN\\cdot AR\\cos\\alpha.$$ Subtraction gives $$(AM-AN)(AM+AN-2AR\\cos\\alpha)=0.$$ The first factor is nonzero, so $$AR=\\frac{AM+AN}{2\\cos\\alpha}=\\frac{(b+c)\\cos2\\alpha}{2\\cos\\alpha}.\\tag{1}$$",
+          "The area of $ABC$ is also the sum of the areas of $ABD$ and $ACD$. Thus $$\\frac12bc\\sin2\\alpha=\\frac12c\\,AD\\sin\\alpha+\\frac12b\\,AD\\sin\\alpha,$$ and hence $$AD=\\frac{2bc\\cos\\alpha}{b+c}.\\tag{2}$$ Multiplying (1) and (2) yields $$AR\\cdot AD=bc\\cos2\\alpha=AB\\cdot AM=AC\\cdot AN.\\tag{3}$$",
+          "Let $\\omega_B$ be the circumcircle of $BMR$. The power of $A$ with respect to $\\omega_B$, computed on the secant $AB$, is $AB\\cdot AM$. Equation (3) says that this equals $AR\\cdot AD$. Since $R$ lies on $\\omega_B$ and $A,R,D$ are collinear, the second intersection of line $AR$ with $\\omega_B$ is exactly $D$. Thus $B,M,R,D$ are cyclic.",
+          "The same calculation for the circumcircle $\\omega_C$ of $CNR$ uses $AC\\cdot AN=AR\\cdot AD$ and shows that $C,N,R,D$ are cyclic. Therefore both circumcircles pass through $D$, which lies on the side $BC$, as required."
+        ],
+        "stepsZh": [
+          "令 $\\angle BAC=2\\alpha$，记 $AC=b,AB=c$，并令内角平分线 $AR$ 交 $BC$ 于 $D$。由泰勒斯定理，$CM\\perp AB$、$BN\\perp AC$，故 $$AM=b\\cos 2\\alpha,\\qquad AN=c\\cos 2\\alpha.$$ 因三角形为锐角且 $b\\ne c$，所以 $AM\\ne AN$。",
+          "由于 $O$ 是以 $BC$ 为直径的圆的圆心，$OM=ON$。因此 $\\angle MON$ 的内角平分线就是 $MN$ 的垂直平分线，从而 $RM=RN$。分别在三角形 $AMR,ANR$ 中使用余弦定理：$$RM^2=AM^2+AR^2-2AM\\cdot AR\\cos\\alpha,$$ $$RN^2=AN^2+AR^2-2AN\\cdot AR\\cos\\alpha.$$ 两式相减并因式分解得 $$(AM-AN)(AM+AN-2AR\\cos\\alpha)=0.$$ 第一因子非零，故 $$AR=\\frac{AM+AN}{2\\cos\\alpha}=\\frac{(b+c)\\cos2\\alpha}{2\\cos\\alpha}.\\tag{1}$$",
+          "另一方面，三角形 $ABC$ 的面积等于 $ABD$ 与 $ACD$ 的面积之和。因此 $$\\frac12bc\\sin2\\alpha=\\frac12c\\,AD\\sin\\alpha+\\frac12b\\,AD\\sin\\alpha,$$ 从而 $$AD=\\frac{2bc\\cos\\alpha}{b+c}.\\tag{2}$$ 将 (1)、(2) 相乘，得到 $$AR\\cdot AD=bc\\cos2\\alpha=AB\\cdot AM=AC\\cdot AN.\\tag{3}$$",
+          "设 $\\omega_B$ 为三角形 $BMR$ 的外接圆。沿割线 $AB$ 计算点 $A$ 对 $\\omega_B$ 的幂，得到 $AB\\cdot AM$。由 (3)，它等于 $AR\\cdot AD$。因为 $R$ 在 $\\omega_B$ 上且 $A,R,D$ 共线，直线 $AR$ 与 $\\omega_B$ 的另一个交点必为 $D$，所以 $B,M,R,D$ 共圆。",
+          "同理，对三角形 $CNR$ 的外接圆使用 $AC\\cdot AN=AR\\cdot AD$，可得 $C,N,R,D$ 共圆。因此两个外接圆都经过边 $BC$ 上的点 $D$，命题得证。"
+        ]
+      }
+    ]
+  },
+  "imo-2004-q2": {
+    "summary": "Find all polynomials $P$ with real coefficients such that, for all real numbers $a,b,c$ satisfying $ab+bc+ca=0$, $$P(a-b)+P(b-c)+P(c-a)=2P(a+b+c).$$",
+    "summaryZh": "求所有实系数多项式 $P$，使得对任意满足 $ab+bc+ca=0$ 的实数 $a,b,c$，均有 $$P(a-b)+P(b-c)+P(c-a)=2P(a+b+c).$$",
+    "answer": "Exactly $$\\boxed{P(x)=Ax^2+Bx^4}$$ for arbitrary real constants $A,B$.",
+    "answerZh": "全部解恰为 $$\\boxed{P(x)=Ax^2+Bx^4},$$ 其中 $A,B$ 为任意实常数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2004/2004_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Force the degree with a scaling identity",
+        "titleZh": "用伸缩恒等式限制次数",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2004 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Polynomial identities", "zh": "多项式恒等式"},
+          {"en": "Leading coefficients", "zh": "首项系数"},
+          {"en": "Symmetric identities", "zh": "对称恒等式"},
+          {"en": "Necessary and sufficient conditions", "zh": "充要条件"}
+        ],
+        "steps": [
+          "Put $a=b=c=0$. Then $3P(0)=2P(0)$, so $P(0)=0$. Next take $(a,b,c)=(t,0,0)$. The condition holds and gives $P(t)+P(-t)=2P(t)$; hence $P$ is even.",
+          "For any real $t$, choose $$a=(1+\\sqrt3)t,\\qquad b=(1-\\sqrt3)t,\\qquad c=t.$$ These values satisfy $ab+bc+ca=0$. Using the evenness of $P$, the equation becomes $$P(2\\sqrt3t)+2P(\\sqrt3t)=2P(3t).$$ After replacing $\\sqrt3t$ by $x$, $$P(2x)+2P(x)=2P(\\sqrt3x).\\tag{1}$$",
+          "If $P$ is nonzero, write $\\deg P=2r$ with $r\\ge1$. Comparing the leading coefficients in (1) gives $$4^r+2=2\\cdot3^r.\\tag{2}$$ For $r\\ge3$, $(4/3)^r\\ge64/27>2$, so $4^r>2\\cdot3^r$, contradicting (2). Hence $r\\le2$, and the even polynomial with zero constant term must have the form $P(x)=Ax^2+Bx^4$. The zero polynomial is included by $A=B=0$.",
+          "It remains to verify sufficiency. Put $x=a-b$, $y=b-c$, $z=c-a$, and $s=a+b+c$. Then $x+y+z=0$ and, using $ab+bc+ca=0$, $$x^2+y^2+z^2=2s^2,\\qquad xy+yz+zx=-s^2.$$ Therefore $$x^2y^2+y^2z^2+z^2x^2=(xy+yz+zx)^2=s^4,$$ and consequently $$x^4+y^4+z^4=(x^2+y^2+z^2)^2-2(x^2y^2+y^2z^2+z^2x^2)=2s^4.$$",
+          "Thus, for $P(x)=Ax^2+Bx^4$, $$P(x)+P(y)+P(z)=2As^2+2Bs^4=2P(s).$$ Every displayed polynomial works, completing the classification."
+        ],
+        "stepsZh": [
+          "令 $a=b=c=0$，得到 $3P(0)=2P(0)$，故 $P(0)=0$。再取 $(a,b,c)=(t,0,0)$，条件成立，并给出 $P(t)+P(-t)=2P(t)$；因此 $P$ 是偶多项式。",
+          "对任意实数 $t$，取 $$a=(1+\\sqrt3)t,\\qquad b=(1-\\sqrt3)t,\\qquad c=t.$$ 它们满足 $ab+bc+ca=0$。利用 $P$ 的偶性，原等式化为 $$P(2\\sqrt3t)+2P(\\sqrt3t)=2P(3t).$$ 以 $x$ 代替 $\\sqrt3t$，得到 $$P(2x)+2P(x)=2P(\\sqrt3x).\\tag{1}$$",
+          "若 $P$ 非零，记 $\\deg P=2r$，其中 $r\\ge1$。比较 (1) 两边首项系数，得到 $$4^r+2=2\\cdot3^r.\\tag{2}$$ 若 $r\\ge3$，则 $(4/3)^r\\ge64/27>2$，所以 $4^r>2\\cdot3^r$，与 (2) 矛盾。故 $r\\le2$。结合偶性和零常数项，必有 $P(x)=Ax^2+Bx^4$；零多项式对应 $A=B=0$。",
+          "还需验证充分性。令 $x=a-b,y=b-c,z=c-a,s=a+b+c$。则 $x+y+z=0$，并由 $ab+bc+ca=0$ 得 $$x^2+y^2+z^2=2s^2,\\qquad xy+yz+zx=-s^2.$$ 因而 $$x^2y^2+y^2z^2+z^2x^2=(xy+yz+zx)^2=s^4,$$ 进而 $$x^4+y^4+z^4=(x^2+y^2+z^2)^2-2(x^2y^2+y^2z^2+z^2x^2)=2s^4.$$",
+          "于是对 $P(x)=Ax^2+Bx^4$，有 $$P(x)+P(y)+P(z)=2As^2+2Bs^4=2P(s).$$ 所列多项式全部满足条件，分类完成。"
+        ]
+      }
+    ]
+  },
+  "imo-2004-q3": {
+    "summary": "A hook is the union of six unit grid squares whose occupied cells in a $3\\times3$ bounding box are $$\\{(0,0),(1,0),(2,0),(0,1),(2,1),(0,2)\\};$$ equivalently, its three rows are `XXX`, `X.X`, and `X..`. Rotations and reflections are also allowed. Determine all positive-integer rectangles $m\\times n$ that can be tiled by hooks without gaps or overlaps.",
+    "summaryZh": "一个“钩形块”由六个单位方格组成；在其 $3\\times3$ 外接方格中，占据的格点单元为 $$\\{(0,0),(1,0),(2,0),(0,1),(2,1),(0,2)\\},$$ 等价地，三行的占格模式依次为 `XXX`、`X.X`、`X..`。允许对该图形作旋转或反射。求所有能被钩形块无缝且无重叠铺满的正整数边长矩形 $m\\times n$。",
+    "answer": "Exactly those rectangles for which $$m,n\\notin\\{1,2,5\\},\\qquad (3\\mid m\\text{ or }3\\mid n),\\qquad (4\\mid m\\text{ or }4\\mid n).$$",
+    "answerZh": "恰好是满足 $$m,n\\notin\\{1,2,5\\},\\qquad (3\\mid m\\text{ 或 }3\\mid n),\\qquad (4\\mid m\\text{ 或 }4\\mid n)$$ 的矩形。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2004/2004_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Pair the hooks, then use boundary and matrix invariants",
+        "titleZh": "钩形块配对，再用边界与矩阵不变量",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2004 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Tilings", "zh": "铺砌"},
+          {"en": "Divisibility invariants", "zh": "整除不变量"},
+          {"en": "Boundary words", "zh": "边界字"},
+          {"en": "Constructive sufficiency", "zh": "构造性充分性"}
+        ],
+        "steps": [
+          "First pair the hooks. Every hook has a central missing cell adjacent to three of its squares. The hook covering that cell is forced to enter through one of its two end squares. Checking the four possible turns shows that one overlaps immediately, one traps a unit cell, and the remaining two configurations are possible. In each possible configuration the second hook's own central missing cell is covered by the first hook, so the pairing is mutual. Thus the hooks split into disjoint pairs, each pair being either a $3\\times4$ rectangle or a stepped $4\\times4$ figure with row lengths $3,3,3,3$ shifted by one cell after the second row. In particular, every pair has area $12$, so $$12\\mid mn.\\tag{1}$$",
+          "A boundary-layer lemma now controls the side lengths. Look at the paired pieces meeting the top side. A vertically oriented stepped pair would occupy two cells in the first row but four in the second, forcing the second-row total to exceed the width, so it cannot occur. Every remaining top piece has a first-row interval of length $3$ or $4$; its third-row interval has the same length and is either unshifted or shifted by one cell. The first-row intervals partition the width, and so do the third-row intervals. Their order cannot change because every interval has length at least $3$ but every shift has size at most $1$; the uniquely determined endpoints therefore force every shift to be zero. Hence the width is a sum of $3$'s and $4$'s. Rotating the argument gives the same conclusion for the height. A positive integer is a nonnegative sum of $3$ and $4$ exactly when it is not $1,2,$ or $5$, so $$m,n\\notin\\{1,2,5\\}.\\tag{2}$$",
+          "We next prove that one side is divisible by $4$. Assign matrices to unit boundary steps: $$X=\\begin{pmatrix}\\zeta&0\\\\0&\\zeta^{-1}\\end{pmatrix},\\qquad Y=\\frac1{\\sqrt2}\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix},\\qquad \\zeta=e^{\\pi i/4},$$ for right and down steps, and use $X^{-1},Y^{-1}$ for left and up steps. Direct multiplication gives $$X^4=Y^4=-I,\\qquad Y^2XY^{-2}=X^{-1},\\qquad X^2YX^{-2}=Y^{-1}.\\tag{3}$$",
+          "For the rectangular pair the boundary product is $X^3Y^4X^{-3}Y^{-4}=I$. For one orientation of the stepped pair it is $$X^3Y^2XY^2X^{-3}Y^{-2}X^{-1}Y^{-2}=I,$$ by (3); the same remains true after rotations or reflections. We use the standard boundary-word cancellation lemma: if every tile boundary has product $I$, then so does the outer boundary of any simply connected tiled region. Indeed, a smallest counterexample can be opened along a tile touching its boundary; after cancelling the shared edge, each resulting closed component contains fewer tiles and therefore has product $I$, a contradiction. Hence the outer $m\\times n$ rectangle has product $$X^mY^nX^{-m}Y^{-n}=I.$$ Thus $X^m$ and $Y^n$ commute. Comparing the upper-right entries gives $$(\\zeta^m-\\zeta^{-m})\\sin(n\\pi/4)=0.$$ For integer $m,n$, this is equivalent to $$4\\mid m\\quad\\text{or}\\quad4\\mid n.\\tag{4}$$ Together with (1), this also implies $3\\mid m$ or $3\\mid n$.",
+          "It remains to construct every rectangle satisfying the stated conditions. Two hooks tile a $3\\times4$ rectangle. If, after possibly interchanging $m,n$, we have $3\\mid m$ and $4\\mid n$, divide the rectangle directly into $3\\times4$ blocks. Otherwise one side, say $m$, is divisible by $12$, while the other side $n$ is divisible by neither $3$ nor $4$. By (2), $n\\ge7$, and every such integer can be written as $n=3a+4b$ with $a,b\\ge0$. Split the rectangle into strips of widths $3$ and $4$; since $12\\mid m$, every strip decomposes into $3\\times4$ blocks. Tiling each block with two hooks completes the construction and the proof."
+        ],
+        "stepsZh": [
+          "先把钩形块配对。每个钩形块有一个与其三个方格相邻的中心缺格。覆盖该缺格的另一个钩形块只能让自己的某个端格进入。检查端格之后的四种转向：一种立刻重叠，一种会围出无法覆盖的单位格，只有两种可行。在两种可行情形中，第二个钩形块的中心缺格又恰被第一个覆盖，因此配对是相互的。于是全部钩形块分成互不相交的二元组；每一组要么组成 $3\\times4$ 矩形，要么组成一个阶梯形 $4\\times4$ 图形，其四行长度均为 $3$，后两行相对前两行平移一格。每组面积均为 $12$，故 $$12\\mid mn.\\tag{1}$$",
+          "再用边界层引理控制边长。考察接触矩形上边界的配对块。竖直放置的阶梯形在第一行占 $2$ 格、第二行占 $4$ 格，会使第二行总占格超过矩形宽度，故不可能出现。其余每个顶部配对块在第一行占一个长度为 $3$ 或 $4$ 的区间；第三行对应区间长度相同，位置不变或平移一格。第一行与第三行的这些区间都各自无缝分割整条边。由于每段长度至少为 $3$、位移至多为 $1$，区间次序不可能交换；而给定有序长度后端点唯一，所以所有位移都只能为零。因此矩形宽度是若干个 $3$ 与 $4$ 之和。旋转后同理，高度也是如此。正整数能写成 $3,4$ 的非负整数线性组合，当且仅当它不是 $1,2,5$，故 $$m,n\\notin\\{1,2,5\\}.\\tag{2}$$",
+          "下面证明至少一条边被 $4$ 整除。给边界上的向右、向下单位步分别赋矩阵 $$X=\\begin{pmatrix}\\zeta&0\\\\0&\\zeta^{-1}\\end{pmatrix},\\qquad Y=\\frac1{\\sqrt2}\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix},\\qquad \\zeta=e^{\\pi i/4},$$ 向左、向上步则赋 $X^{-1},Y^{-1}$。直接相乘可得 $$X^4=Y^4=-I,\\qquad Y^2XY^{-2}=X^{-1},\\qquad X^2YX^{-2}=Y^{-1}.\\tag{3}$$",
+          "矩形配对块的边界乘积为 $X^3Y^4X^{-3}Y^{-4}=I$；阶梯形配对块取一个方向时，边界乘积为 $$X^3Y^2XY^2X^{-3}Y^{-2}X^{-1}Y^{-2}=I,$$ 这是 (3) 的直接推论；旋转或反射后仍成立。这里使用标准的边界字消去引理：若每个小块的边界乘积为 $I$，则任意单连通铺砌区域的外边界乘积也为 $I$。否则取所含小块最少的反例，沿一个接触外边界的小块打开区域并消去公共边；所得每个闭合分支所含小块更少，按极小性乘积均为 $I$，矛盾。因此外部 $m\\times n$ 矩形满足 $$X^mY^nX^{-m}Y^{-n}=I.$$ 因而 $X^m$ 与 $Y^n$ 可交换。比较乘积的右上角元素，得到 $$(\\zeta^m-\\zeta^{-m})\\sin(n\\pi/4)=0.$$ 对整数 $m,n$，这等价于 $$4\\mid m\\quad\\text{或}\\quad4\\mid n.\\tag{4}$$ 再结合 (1)，还可推出 $3\\mid m$ 或 $3\\mid n$。",
+          "最后证明充分性。两个钩形块可以拼成一个 $3\\times4$ 矩形。若适当交换 $m,n$ 后有 $3\\mid m$ 且 $4\\mid n$，直接把大矩形分成 $3\\times4$ 小矩形即可。否则某一边（不妨为 $m$）被 $12$ 整除，而另一边 $n$ 既不被 $3$ 也不被 $4$ 整除。由 (2)，$n\\ge7$；每个这样的整数都可写成 $n=3a+4b$，其中 $a,b\\ge0$。把大矩形按宽度 $3$ 和 $4$ 分条；因 $12\\mid m$，每条都可继续分成 $3\\times4$ 小矩形。每个小矩形用两个钩形块铺满，构造完成。"
+        ]
+      }
+    ]
+  },
+  "imo-2004-q4": {
+    "summary": "Let $n\\ge3$ and let $t_1,t_2,\\ldots,t_n$ be positive real numbers satisfying $$n^2+1>\\left(t_1+t_2+\\cdots+t_n\\right)\\left(\\frac1{t_1}+\\frac1{t_2}+\\cdots+\\frac1{t_n}\\right).$$ Prove that every three numbers $t_i,t_j,t_k$ are the side lengths of a nondegenerate triangle.",
+    "summaryZh": "设整数 $n\\ge3$，正实数 $t_1,t_2,\\ldots,t_n$ 满足 $$n^2+1>\\left(t_1+t_2+\\cdots+t_n\\right)\\left(\\frac1{t_1}+\\frac1{t_2}+\\cdots+\\frac1{t_n}\\right).$$ 证明任取三个数 $t_i,t_j,t_k$，它们都能作为一个非退化三角形的三边长。",
+    "answer": "Every triple satisfies all three strict triangle inequalities.",
+    "answerZh": "任意三个数都满足三条严格三角形不等式。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2004/2004_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Turn failure of a triangle inequality into a unit gap",
+        "titleZh": "把三角形不等式失败转化为至少为一的缺口",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2004 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Triangle inequalities", "zh": "三角形不等式"},
+          {"en": "Cauchy-Schwarz inequality", "zh": "柯西—施瓦茨不等式"},
+          {"en": "Sum-of-squares identity", "zh": "平方和恒等式"},
+          {"en": "Contradiction", "zh": "反证法"}
+        ],
+        "steps": [
+          "For positive $t_i$, expansion gives the exact identity $$\\left(\\sum_{i=1}^n t_i\\right)\\left(\\sum_{i=1}^n\\frac1{t_i}\\right)=n^2+\\sum_{1\\le i<j\\le n}\\frac{(t_i-t_j)^2}{t_it_j}.\\tag{1}$$ Thus the hypothesis is equivalent to $$\\sum_{i<j}\\frac{(t_i-t_j)^2}{t_it_j}<1.\\tag{2}$$",
+          "Suppose some triple fails to form a triangle. Relabel it $a,b,c$ so that $c\\ge a+b$. Put $s=a+b$ and $r=c/s\\ge1$. Since $ab\\le s^2/4$, $$\\frac1a+\\frac1b=\\frac{s}{ab}\\ge\\frac4s.$$ Therefore $$\\begin{aligned}(a+b+c)\\left(\\frac1a+\\frac1b+\\frac1c\\right)&\\ge(s+c)\\left(\\frac4s+\\frac1c\\right)\\\\&=(1+r)\\left(4+\\frac1r\\right)\\\\&=10+\\frac{(r-1)(4r-1)}r\\ge10.\\end{aligned}$$",
+          "Apply identity (1) to the three numbers $a,b,c$. It gives $$\\frac{(a-b)^2}{ab}+\\frac{(a-c)^2}{ac}+\\frac{(b-c)^2}{bc}=(a+b+c)\\left(\\frac1a+\\frac1b+\\frac1c\\right)-9\\ge1.$$ These are three terms of the nonnegative sum in (2), so the full sum is at least $1$, a contradiction.",
+          "Hence no triple can violate a triangle inequality. Because all $t_i$ are positive and the inequalities are strict, every triple is the set of side lengths of a nondegenerate triangle."
+        ],
+        "stepsZh": [
+          "对正数 $t_i$，直接展开可得恒等式 $$\\left(\\sum_{i=1}^n t_i\\right)\\left(\\sum_{i=1}^n\\frac1{t_i}\\right)=n^2+\\sum_{1\\le i<j\\le n}\\frac{(t_i-t_j)^2}{t_it_j}.\\tag{1}$$ 因此题设等价于 $$\\sum_{i<j}\\frac{(t_i-t_j)^2}{t_it_j}<1.\\tag{2}$$",
+          "反设某三个数不能构成三角形。重新记为 $a,b,c$，使 $c\\ge a+b$。令 $s=a+b$、$r=c/s\\ge1$。由 $ab\\le s^2/4$，有 $$\\frac1a+\\frac1b=\\frac{s}{ab}\\ge\\frac4s.$$ 因此 $$\\begin{aligned}(a+b+c)\\left(\\frac1a+\\frac1b+\\frac1c\\right)&\\ge(s+c)\\left(\\frac4s+\\frac1c\\right)\\\\&=(1+r)\\left(4+\\frac1r\\right)\\\\&=10+\\frac{(r-1)(4r-1)}r\\ge10.\\end{aligned}$$",
+          "对 $a,b,c$ 使用恒等式 (1)，得到 $$\\frac{(a-b)^2}{ab}+\\frac{(a-c)^2}{ac}+\\frac{(b-c)^2}{bc}=(a+b+c)\\left(\\frac1a+\\frac1b+\\frac1c\\right)-9\\ge1.$$ 这三项正是 (2) 中非负和式的三项，所以整个和式至少为 $1$，与 (2) 矛盾。",
+          "故任意三个数都不会违反三角形不等式。又因所有 $t_i$ 均为正且所得不等式严格，所以任意三者都能作为一个非退化三角形的三边。"
+        ]
+      }
+    ]
+  },
+  "imo-2004-q5": {
+    "summary": "In a convex quadrilateral $ABCD$, the diagonal $BD$ bisects neither $\\angle ABC$ nor $\\angle CDA$. A point $P$ lies inside $ABCD$ and satisfies $$\\angle PBC=\\angle DBA,\\qquad \\angle PDC=\\angle BDA.$$ Prove that $ABCD$ is cyclic if and only if $AP=CP$.",
+    "summaryZh": "在凸四边形 $ABCD$ 中，对角线 $BD$ 既不平分 $\\angle ABC$，也不平分 $\\angle CDA$。点 $P$ 位于四边形内部，并满足 $$\\angle PBC=\\angle DBA,\\qquad \\angle PDC=\\angle BDA.$$ 证明：$ABCD$ 为圆内接四边形，当且仅当 $AP=CP$。",
+    "answer": "The equivalence holds: $$ABCD\\text{ is cyclic}\\iff AP=CP.$$",
+    "answerZh": "所给条件确实等价：$$ABCD\\text{ 为圆内接四边形}\\iff AP=CP.$$",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2004/2004_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reduce both conditions to one sine identity",
+        "titleZh": "把两个条件化为同一个正弦恒等式",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2004 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Sine rule", "zh": "正弦定理"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Angle chasing", "zh": "角度追踪"},
+          {"en": "Trigonometric uniqueness", "zh": "三角函数唯一性"}
+        ],
+        "steps": [
+          "The given equalities also imply $\\angle PBA=\\angle DBC$ and $\\angle PDA=\\angle BDC$, so the situation is symmetric under interchanging $A$ and $C$. Also $P\\notin BD$, because otherwise $BD$ would bisect $\\angle ABC$. Interchanging $A,C$ if necessary, assume that $P$ lies inside triangle $ABD$.",
+          "Set $$\\alpha=\\angle ABD,\\quad \\beta=\\angle BDA,\\quad \\gamma=\\angle DBC,\\quad \\delta=\\angle BDC.$$ Then $$\\angle PBD=\\alpha-\\gamma>0,\\qquad \\angle PDB=\\beta-\\delta>0,$$ so $$0<\\gamma+\\delta<\\alpha+\\beta<\\pi.\\tag{1}$$",
+          "Define $$x=\\pi-\\angle BPA,\\quad y=\\pi-\\angle APD,\\quad u=\\angle CPD,\\quad v=\\angle BPC.$$ All four are positive and $$x+y=u+v=\\angle BPD=:S<\\pi.$$ Applying the sine rule successively in triangles $ABP,ADP,ABD,BCD,CDP,CBP$ yields $$\\frac{\\sin x}{\\sin y}=\\frac{AB\\sin\\gamma}{AD\\sin\\delta}=\\frac{\\sin\\beta\\sin\\gamma}{\\sin\\alpha\\sin\\delta}=\\frac{CD\\sin\\beta}{BC\\sin\\alpha}=\\frac{\\sin u}{\\sin v}.\\tag{2}$$",
+          "Since $y=S-x$ and $v=S-u$, equation (2) gives $$0=\\sin x\\sin(S-u)-\\sin u\\sin(S-x)=\\sin S\\sin(x-u).$$ Here $0<S<\\pi$ and $|x-u|<\\pi$, so $x=u$. Therefore $$\\sin\\angle BPA=\\sin x=\\sin u=\\sin\\angle CPD.\\tag{3}$$",
+          "Use the sine rule in triangles $ABP$ and $CDP$, together with (3): $$\\frac{AP}{CP}=\\frac{AB\\sin\\gamma}{CD\\sin\\beta}.$$ The sine rule in triangles $ABD$ and $BCD$ gives $$AB=\\frac{BD\\sin\\beta}{\\sin(\\alpha+\\beta)},\\qquad CD=\\frac{BD\\sin\\gamma}{\\sin(\\gamma+\\delta)}.$$ Hence $$\\frac{AP}{CP}=\\frac{\\sin(\\gamma+\\delta)}{\\sin(\\alpha+\\beta)}.\\tag{4}$$",
+          "By (1), the two angles in (4) are distinct and lie in $(0,\\pi)$. Their sines are equal exactly when their sum is $\\pi$. Thus $$AP=CP\\iff \\alpha+\\beta+\\gamma+\\delta=\\pi.$$ But $\\angle BAD=\\pi-(\\alpha+\\beta)$ and $\\angle BCD=\\pi-(\\gamma+\\delta)$, so the last condition is precisely $\\angle BAD+\\angle BCD=\\pi$, the cyclicity criterion for a convex quadrilateral. This proves both directions."
+        ],
+        "stepsZh": [
+          "题设还推出 $\\angle PBA=\\angle DBC$、$\\angle PDA=\\angle BDC$，所以交换 $A,C$ 后条件不变。又有 $P\\notin BD$，否则 $BD$ 会平分 $\\angle ABC$。必要时交换 $A,C$，可设 $P$ 位于三角形 $ABD$ 内部。",
+          "记 $$\\alpha=\\angle ABD,\\quad \\beta=\\angle BDA,\\quad \\gamma=\\angle DBC,\\quad \\delta=\\angle BDC.$$ 则 $$\\angle PBD=\\alpha-\\gamma>0,\\qquad \\angle PDB=\\beta-\\delta>0,$$ 因而 $$0<\\gamma+\\delta<\\alpha+\\beta<\\pi.\\tag{1}$$",
+          "定义 $$x=\\pi-\\angle BPA,\\quad y=\\pi-\\angle APD,\\quad u=\\angle CPD,\\quad v=\\angle BPC.$$ 四个角均为正，且 $$x+y=u+v=\\angle BPD=:S<\\pi.$$ 依次在三角形 $ABP,ADP,ABD,BCD,CDP,CBP$ 中使用正弦定理，得到 $$\\frac{\\sin x}{\\sin y}=\\frac{AB\\sin\\gamma}{AD\\sin\\delta}=\\frac{\\sin\\beta\\sin\\gamma}{\\sin\\alpha\\sin\\delta}=\\frac{CD\\sin\\beta}{BC\\sin\\alpha}=\\frac{\\sin u}{\\sin v}.\\tag{2}$$",
+          "因为 $y=S-x,v=S-u$，由 (2) 有 $$0=\\sin x\\sin(S-u)-\\sin u\\sin(S-x)=\\sin S\\sin(x-u).$$ 这里 $0<S<\\pi$ 且 $|x-u|<\\pi$，故 $x=u$。所以 $$\\sin\\angle BPA=\\sin x=\\sin u=\\sin\\angle CPD.\\tag{3}$$",
+          "在三角形 $ABP,CDP$ 中使用正弦定理，并结合 (3)，得到 $$\\frac{AP}{CP}=\\frac{AB\\sin\\gamma}{CD\\sin\\beta}.$$ 再在三角形 $ABD,BCD$ 中使用正弦定理：$$AB=\\frac{BD\\sin\\beta}{\\sin(\\alpha+\\beta)},\\qquad CD=\\frac{BD\\sin\\gamma}{\\sin(\\gamma+\\delta)}.$$ 因此 $$\\frac{AP}{CP}=\\frac{\\sin(\\gamma+\\delta)}{\\sin(\\alpha+\\beta)}.\\tag{4}$$",
+          "由 (1)，(4) 中两个角互不相等且均在 $(0,\\pi)$ 内；二者正弦相等，当且仅当二角之和为 $\\pi$。因此 $$AP=CP\\iff \\alpha+\\beta+\\gamma+\\delta=\\pi.$$ 又有 $\\angle BAD=\\pi-(\\alpha+\\beta)$、$\\angle BCD=\\pi-(\\gamma+\\delta)$，所以上式正好等价于 $\\angle BAD+\\angle BCD=\\pi$，即凸四边形圆内接的判据。两个方向同时得证。"
+        ]
+      }
+    ]
+  },
+  "imo-2004-q6": {
+    "summary": "A positive integer is called alternating if every two consecutive decimal digits have different parity. Determine all positive integers $n$ for which some positive multiple of $n$ is alternating.",
+    "summaryZh": "若一个正整数的十进制表示中任意两个相邻数字奇偶性不同，则称它为“奇偶交替数”。求所有正整数 $n$，使得 $n$ 的某个正倍数是奇偶交替数。",
+    "answer": "Exactly $$\\boxed{20\\nmid n}.$$",
+    "answerZh": "恰好为所有满足 $$\\boxed{20\\nmid n}$$ 的正整数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2004/2004_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Build power-of-2 or power-of-5 tails and repeat the block",
+        "titleZh": "构造二幂或五幂尾块，再重复拼接",
+        "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2004 paper and Evan Chen's published solution notes.",
+        "topics": [
+          {"en": "Decimal constructions", "zh": "十进制构造"},
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Powers of 2 and 5", "zh": "二与五的幂"}
+        ],
+        "steps": [
+          "Necessity is immediate. Every multiple of $20$ ends in $00,20,40,60$, or $80$; its final two digits are both even. Hence no multiple of a number divisible by $20$ can be alternating.",
+          "For sufficiency, define $$C=\\{5,6,7,8,9,15,16,17,18,19,25,26,27,28,29,35,36,37,38,39,45,46,47,48,49\\}.$$ For every $c\\in C$, the two-digit block $2c$ has an odd tens digit and an even units digit. Hence any concatenation of such blocks is alternating. Moreover, $C$ contains representatives of every residue modulo $4$ and every residue modulo $25$.",
+          "Fix $q\\in\\{4,25\\}$. We claim that for every $k\\ge0$ one can choose $c_0,\\ldots,c_{k-1}\\in C$ so that $$S_k=\\sum_{i=0}^{k-1}c_i100^i\\quad\\text{satisfies}\\quad q^k\\mid S_k.\\tag{1}$$ Start with $S_0=0$. If $S_k=q^ku$, then $$S_{k+1}=S_k+c_k100^k=q^k\\left(u+c_k(100/q)^k\\right).$$ Since $100/q$ is coprime to $q$ and $C$ represents every residue modulo $q$, choose $c_k$ so that the bracket is divisible by $q$. This proves (1) inductively.",
+          "For $k\\ge1$, $2S_k$ is the decimal concatenation of the blocks $2c_{k-1},\\ldots,2c_0$; there are no carries between blocks. It is alternating, has even length, begins with an odd digit, and ends with an even digit. With $q=4$, it is divisible by $2\\cdot4^k=2^{2k+1}$; with $q=25$, it is divisible by $2\\cdot25^k=2\\cdot5^{2k}$. Thus we can obtain an alternating even-length block $A$ divisible by any prescribed power $2^a$ when no factor $5$ is needed, or by $2^a5^b$ whenever $b>0$ and $a\\le1$.",
+          "Now let $20\\nmid n$ and write $$n=2^a5^bm,\\qquad \\gcd(m,10)=1.$$ If $b=0$, choose the $q=4$ construction with $2k+1\\ge a$. If $b>0$, then $20\\nmid n$ forces $a\\le1$; choose the $q=25$ construction with $2k\\ge b$. In either case obtain an alternating block $A$ of even length $L$, starting odd and ending even, such that $2^a5^b\\mid A$.",
+          "Put $B=10^L$ and $R_j=1+B+\\cdots+B^{j-1}$ for $j\\ge1$, with $R_0=0$. Among $R_0,R_1,\\ldots,R_m$, two are congruent modulo $m$. Thus for some $0\\le i<j\\le m$, $$m\\mid R_j-R_i=B^iR_{j-i}.$$ Since $\\gcd(B,m)=1$, we get $m\\mid R_{j-i}$. The number $AR_{j-i}$ is exactly $j-i$ copies of $A$ concatenated. It remains alternating across the joins because each copy ends even and the next begins odd, and it is divisible by $2^a5^bm=n$. Hence every $n$ not divisible by $20$ has an alternating multiple."
+        ],
+        "stepsZh": [
+          "必要性很直接。任意 $20$ 的倍数末两位只能是 $00,20,40,60,80$，这两个数字都是偶数。因此若 $20\\mid n$，则 $n$ 的任何倍数都不可能奇偶交替。",
+          "下面证明充分性。定义 $$C=\\{5,6,7,8,9,15,16,17,18,19,25,26,27,28,29,35,36,37,38,39,45,46,47,48,49\\}.$$ 对每个 $c\\in C$，两位数块 $2c$ 的十位为奇数、个位为偶数，所以任意多个这类两位块的拼接都是奇偶交替数。此外，$C$ 包含模 $4$ 的全部剩余类代表，也包含模 $25$ 的全部剩余类代表。",
+          "固定 $q\\in\\{4,25\\}$。断言：对每个 $k\\ge0$，都可选取 $c_0,\\ldots,c_{k-1}\\in C$，使 $$S_k=\\sum_{i=0}^{k-1}c_i100^i\\quad\\text{满足}\\quad q^k\\mid S_k.\\tag{1}$$ 从 $S_0=0$ 开始。若已构造 $S_k=q^ku$，则 $$S_{k+1}=S_k+c_k100^k=q^k\\left(u+c_k(100/q)^k\\right).$$ 因 $100/q$ 与 $q$ 互素，且 $C$ 覆盖模 $q$ 的全部剩余类，所以可选 $c_k$ 使括号内被 $q$ 整除。归纳即得 (1)。",
+          "当 $k\\ge1$ 时，$2S_k$ 正好是两位块 $2c_{k-1},\\ldots,2c_0$ 的十进制拼接，不会发生跨块进位。它是偶数位的奇偶交替数，以奇数数字开头、偶数数字结尾。取 $q=4$ 时，它被 $2\\cdot4^k=2^{2k+1}$ 整除；取 $q=25$ 时，它被 $2\\cdot25^k=2\\cdot5^{2k}$ 整除。因此，当不需要因子 $5$ 时，可以让块 $A$ 含任意指定的二幂因子；当需要五幂且二幂指数至多为 $1$ 时，也可令 $A$ 被指定的 $2^a5^b$ 整除。",
+          "现设 $20\\nmid n$，写成 $$n=2^a5^bm,\\qquad \\gcd(m,10)=1.$$ 若 $b=0$，使用 $q=4$ 的构造并取 $2k+1\\ge a$。若 $b>0$，则 $20\\nmid n$ 迫使 $a\\le1$；使用 $q=25$ 的构造并取 $2k\\ge b$。两种情形都能得到一个偶数位的奇偶交替块 $A$，它以奇数数字开头、偶数数字结尾，且 $2^a5^b\\mid A$。",
+          "令 $B=10^L$，其中 $L$ 为 $A$ 的位数，并定义 $R_j=1+B+\\cdots+B^{j-1}$（$j\\ge1$），$R_0=0$。在 $R_0,R_1,\\ldots,R_m$ 中，由抽屉原理有两个模 $m$ 同余。因此存在 $0\\le i<j\\le m$，使 $$m\\mid R_j-R_i=B^iR_{j-i}.$$ 因 $\\gcd(B,m)=1$，故 $m\\mid R_{j-i}$。而 $AR_{j-i}$ 正是把 $A$ 重复拼接 $j-i$ 次；每个 $A$ 以偶数数字结束、下一个以奇数数字开始，所以连接处仍奇偶交替。它又被 $2^a5^bm=n$ 整除。故每个不被 $20$ 整除的 $n$ 都有奇偶交替倍数。"
+        ]
+      }
+    ]
+  }
+}
