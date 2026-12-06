@@ -1,0 +1,188 @@
+{
+  "usamo-2023-q1": {
+    "summary": "Let $ABC$ be acute, let $M$ be the midpoint of $BC$, and let $P$ be the perpendicular projection of $C$ onto the median line $AM$. The circle through $A,B,P$ meets the line $BC$ again at $Q\\ne B$. If $N$ is the midpoint of $AQ$, prove that $NB=NC$.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，$M$ 是 $BC$ 的中点，$P$ 是点 $C$ 到中线 $AM$ 所在直线的垂足。过 $A,B,P$ 的圆与直线 $BC$ 除 $B$ 外再交于 $Q$。若 $N$ 是 $AQ$ 的中点，证明 $NB=NC$。",
+    "answer": "The midpoint $N$ lies on the perpendicular bisector of $BC$, so $NB=NC$.",
+    "answerZh": "中点 $N$ 位于 $BC$ 的垂直平分线上，因此 $NB=NC$。",
+    "methods": [
+      {
+        "title": "Coordinates and directed power",
+        "titleZh": "坐标与有向幂",
+        "credit": "Problem conditions checked against Evan Chen's public USAMO 2023 notes; this coordinate proof is rewritten and independently verified for this site.",
+        "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Power of a point","zh":"点幂"},{"en":"Perpendicular bisector","zh":"垂直平分线"}],
+        "steps": [
+          "Put $B=(-1,0)$, $M=(0,0)$, $C=(1,0)$ and $A=(u,v)$ with $v>0$. Thus the perpendicular bisector of $BC$ is the line $x=0$.",
+          "The line $AM$ has direction $(u,v)$. Projecting $C$ onto it gives $$P=\\left(\\frac{u^2}{u^2+v^2},\\frac{uv}{u^2+v^2}\\right)=\\frac{u}{u^2+v^2}A.$$",
+          "Let $Q=(q,0)$. Since $A,P,M$ are collinear and $A,B,P,Q$ are concyclic, directed power from $M$ gives $\\overline{MA}\\,\\overline{MP}=\\overline{MB}\\,\\overline{MQ}$. The left side equals $u$, while the right side equals $(-1)q$, so $q=-u$.",
+          "Hence $Q=(-u,0)$ and the midpoint of $A=(u,v)$ and $Q$ is $N=(0,v/2)$. Therefore $N$ lies on $x=0$, proving $NB=NC$."
+        ],
+        "stepsZh": [
+          "取坐标 $B=(-1,0),M=(0,0),C=(1,0),A=(u,v)$，其中 $v>0$。于是 $BC$ 的垂直平分线就是 $x=0$。",
+          "$AM$ 的方向向量为 $(u,v)$。把 $C$ 正交投影到该直线上，得到 $$P=\\left(\\frac{u^2}{u^2+v^2},\\frac{uv}{u^2+v^2}\\right)=\\frac{u}{u^2+v^2}A$$。",
+          "设 $Q=(q,0)$。由于 $A,P,M$ 共线且 $A,B,P,Q$ 共圆，从 $M$ 作有向点幂可得 $\\overline{MA}\\,\\overline{MP}=\\overline{MB}\\,\\overline{MQ}$。左边为 $u$，右边为 $(-1)q$，故 $q=-u$。",
+          "因此 $Q=(-u,0)$，而 $A$ 与 $Q$ 的中点为 $N=(0,v/2)$。所以 $N$ 在直线 $x=0$ 上，从而 $NB=NC$。"
+        ]
+      },
+      {
+        "title": "A synthetic similarity proof",
+        "titleZh": "相似三角形的纯几何证明",
+        "credit": "The similarity route is based on a public solution recorded in Evan Chen's USAMO 2023 notes and is re-expressed here with all correspondences stated.",
+        "topics": [{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Similarity","zh":"相似三角形"}],
+        "steps": [
+          "Because $A,B,P,Q$ are concyclic and $A,P,M$ as well as $B,Q,M$ are collinear, the angle equalities give $\\triangle BMP\\sim\\triangle AMQ$. Consequently $$\\frac{BM}{BP}=\\frac{AM}{AQ}.$$",
+          "Using $BC=2BM$ and $AN=AQ/2$, this becomes $$\\frac{BC}{BP}=\\frac{AM}{AN}.$$",
+          "Also $\\angle PBC=\\angle NAM$ by the same cyclic-angle relation. Hence $\\triangle PBC\\sim\\triangle NAM$ with opposite orientation.",
+          "Corresponding sides $PC$ and $NM$ make opposite directed angles with $AM$ and $BC$. Since $PC\\perp AM$, it follows that $NM\\perp BC$. As $M$ is the midpoint of $BC$, the line $MN$ is its perpendicular bisector, so $NB=NC$."
+        ],
+        "stepsZh": [
+        "由 $A,B,P,Q$ 共圆，并结合 $A,P,M$ 共线、$B,Q,M$ 共线，相应圆周角相等，得到 $\\triangle BMP\\sim\\triangle AMQ$，从而 $$\\frac{BM}{BP}=\\frac{AM}{AQ}$$。",
+        "利用 $BC=2BM$ 以及 $AN=AQ/2$，上式化为 $$\\frac{BC}{BP}=\\frac{AM}{AN}$$。",
+          "同一组圆周角还给出 $\\angle PBC=\\angle NAM$，所以 $\\triangle PBC$ 与 $\\triangle NAM$ 反向相似。",
+          "对应边 $PC$ 与 $NM$ 分别相对于 $AM$ 与 $BC$ 构成相反的有向角。因 $PC\\perp AM$，故 $NM\\perp BC$。又 $M$ 是 $BC$ 中点，所以 $MN$ 是 $BC$ 的垂直平分线，结论成立。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_USAMO_Problems/Problem_1"
+  },
+  "usamo-2023-q2": {
+    "summary": "Determine every function $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$ satisfying $$f(xy+f(x))=x f(y)+2$$ for all positive real $x,y$.",
+    "summaryZh": "求所有函数 $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$，使得对任意正实数 $x,y$ 都有 $$f(xy+f(x))=x f(y)+2$$。",
+    "answer": "$\\boxed{f(x)=x+1}$ for every $x>0$.",
+    "answerZh": "对所有 $x>0$，唯一解为 $\\boxed{f(x)=x+1}$。",
+    "methods": [{
+      "title": "Monotonicity, bounded error, and coefficient matching",
+      "titleZh": "单调性、有限误差与系数比较",
+      "credit": "Problem and main route checked against Evan Chen's public USAMO 2023 notes; the asymptotic argument and final coefficient check are expanded here.",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Monotonicity","zh":"单调性"},{"en":"Asymptotic linearity","zh":"渐近线性"}],
+      "steps": [
+        "Write $P(x,y)$ for the equation. First prove that $f$ is nondecreasing. If $a>b$ but $f(a)<f(b)$, then $$y=\\frac{f(b)-f(a)}{a-b}>0$$ makes $ay+f(a)=by+f(b)$. Applying $P(a,y)$ and $P(b,y)$ gives $af(y)+2=bf(y)+2$, impossible because $a\\ne b$ and $f(y)>0$.",
+        "Let $c=f(1)>0$. The case $x=1$ gives the exact translation law $$f(y+c)=f(y)+2.\\tag{1}$$ Iterating (1) and using monotonicity between consecutive multiples of $c$ shows $$f(t)=Kt+O(1)\\quad(t\\to\\infty),\\qquad K=\\frac2c>0.\\tag{2}$$ More explicitly, bounding $t$ between $mc$ and $(m+1)c$ leaves an error bounded independently of $t$.",
+        "Fix $y>0$ and let $x\\to\\infty$. Substitute (2) into both occurrences of $f$ in the original equation: $$K\\bigl(xy+Kx+O(1)\\bigr)+O(1)=x f(y)+2.$$ After division by $x$ and passage to the limit, $$f(y)=Ky+K^2$$ for every $y>0$.",
+        "Insert this exact affine form back into the equation. The coefficients of $xy$ and $x$ already agree, while the constants require $$K^3+K^2=2.$$ Since $K>0$ and $K^3+K^2$ is strictly increasing, $K=1$ is the unique solution. Therefore $f(y)=y+1$.",
+        "Finally, direct substitution gives $f(xy+f(x))=xy+x+2=x(y+1)+2$, so the displayed function indeed works."
+      ],
+      "stepsZh": [
+        "记原等式为 $P(x,y)$。先证 $f$ 单调不减。若 $a>b$ 而 $f(a)<f(b)$，则 $$y=\\frac{f(b)-f(a)}{a-b}>0$$ 使 $ay+f(a)=by+f(b)$。分别使用 $P(a,y)$ 与 $P(b,y)$ 得 $af(y)+2=bf(y)+2$，这与 $a\\ne b$、$f(y)>0$ 矛盾。",
+        "令 $c=f(1)>0$。取 $x=1$ 得到精确平移关系 $$f(y+c)=f(y)+2\\tag{1}$$。迭代 (1)，再用单调性夹住相邻的 $c$ 的倍数之间的函数值，得到 $$f(t)=Kt+O(1)\\quad(t\\to\\infty),\\qquad K=\\frac2c>0\\tag{2}$$，其中误差界与 $t$ 无关。",
+        "固定 $y>0$ 并令 $x\\to\\infty$。把 (2) 代入原方程中的两处 $f$：$$K\\bigl(xy+Kx+O(1)\\bigr)+O(1)=x f(y)+2$$。两边除以 $x$ 后取极限，得到对每个 $y>0$ 都有 $$f(y)=Ky+K^2$$。",
+        "把这个精确的一次式代回原方程。$xy$ 项与 $x$ 项自动相同，常数项要求 $$K^3+K^2=2$$。因 $K>0$ 且 $K^3+K^2$ 严格递增，唯一解为 $K=1$，故 $f(y)=y+1$。",
+        "直接验算：$f(xy+f(x))=xy+x+2=x(y+1)+2$，所以该函数确实满足条件。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_USAMO_Problems/Problem_2"
+  },
+  "usamo-2023-q3": {
+    "summary": "An odd $n\\times n$ board is tiled by $(n^2-1)/2$ nonoverlapping axis-aligned dominoes, leaving one square empty. A legal move slides, without rotating, a neighboring domino into the empty square, creating a new empty square. For a starting configuration $C$, let $k(C)$ be the number of distinct maximal configurations reachable by any sequence of legal slides. Determine all possible $k(C)$ in terms of $n$.",
+    "summaryZh": "在奇数阶 $n\\times n$ 方格板上放置 $(n^2-1)/2$ 块互不重叠且与网格对齐的骨牌，恰好留下一个空格。一次合法操作是不旋转骨牌，只把相邻骨牌沿其长边滑入空格，从而产生新的空格。对初始构型 $C$，记任意次合法滑动后能得到的不同极大构型数为 $k(C)$。求 $k(C)$ 的所有可能值。",
+    "answer": "$$\\boxed{\\{1,2,\\ldots,((n-1)/2)^2\\}\\cup\\{((n+1)/2)^2\\}}.$$",
+    "answerZh": "$$\\boxed{\\{1,2,\\ldots,((n-1)/2)^2\\}\\cup\\{((n+1)/2)^2\\}}$$。",
+    "methods": [{
+      "title": "Encode every slide by a directed forest",
+      "titleZh": "把骨牌滑动编码为有向森林",
+      "credit": "The special-square graph is based on the public USAMO 2023 solution recorded by Evan Chen. The diagram is replaced here by coordinates, a snake-order construction, and a complete bilingual argument.",
+      "topics": [{"en":"Domino tilings","zh":"骨牌铺砌"},{"en":"Directed trees","zh":"有向树"},{"en":"Planar parity","zh":"平面奇偶性"},{"en":"Constructive combinatorics","zh":"构造组合"}],
+      "steps": [
+        "Number rows and columns by $1,\\ldots,n$. Call a square special when both its coordinates have the same parities as the empty square. A domino covering a special square $s$ points across its other unit square toward a special square two units away; draw that directed edge when the latter square is on the board. The empty special square has no outgoing edge.",
+        "A legal slide reverses exactly the directed edge adjacent to the empty square. Let $T$ be the undirected component containing the empty square. The standard planar parity lemma says that every cycle in this special-square graph encloses an odd number of ordinary board squares: scan the region in pairs of rows, or equivalently apply Pick's formula to the lattice of special-square centres. Since all enclosed squares except the unique hole are paired by dominoes, every such cycle must enclose the hole.",
+        "Consequently $T$ has no cycle. Indeed, a cycle in $T$ would strictly enclose the hole, while a path in the same planar component from the hole to that cycle would have to cross it. Thus $T$ is a tree. Every orientation of this tree toward a chosen sink is attainable by reversing edges along the unique path from the old sink, and it determines one configuration. Hence $$k(C)=|V(T)|.\\tag{1}$$",
+        "If the empty square has odd-odd coordinates, there are $((n+1)/2)^2$ special squares and every nonempty special square has one outgoing edge. Thus the whole graph has one fewer edge than vertices. If it is connected, it is a spanning tree and (1) gives the exceptional value $((n+1)/2)^2$. A row-by-row snake of special squares, with every domino arrow directed toward the preceding snake vertex, realizes this value.",
+        "If the odd-odd graph is disconnected, its edge count forces another component to contain a cycle. That cycle encloses the hole and hence the entire component $T$ lies strictly inside it. In particular $T$ contains no special square on the outermost row or column, so $k(C)\\le((n-3)/2)^2$; these values will already be included below.",
+        "If the empty square has even-even coordinates, there are $m^2$ special squares, where $m=(n-1)/2$, so (1) gives $k(C)\\le m^2$. Every value occurs. List the even-even cells in a horizontal snake order. Leave the first selected cell empty and let the domino at each of the next $k-1$ selected cells point to its predecessor. In each successive $2\\times2$ block, the two possible parallel domino placements either continue this alternating snake or cap it; cap immediately after the $k$th special cell and cap every remaining block. The last row and column are paired along the boundary. Thus the hole component is exactly the first $k$ snake vertices, while all unused cells remain tiled.",
+        "For completeness, that construction may also be proved inductively. Passing from a $(2m-1)\\times(2m-1)$ board to a $(2m+1)\\times(2m+1)$ board adds a two-cell-wide frame with $2m-1$ new even-even vertices in snake order. Cap the frame to keep an old value $k\\le(m-1)^2$, or attach an initial segment of $r=1,\\ldots,2m-1$ frame vertices to an interior spanning snake to obtain $(m-1)^2+r$. This produces every $1\\le k\\le m^2$ and completes the classification."
+      ],
+      "stepsZh": [
+        "把行、列编号为 $1,\\ldots,n$。若一个方格的两个坐标分别与空格的两个坐标同奇偶，就称它为特殊格。覆盖特殊格 $s$ 的骨牌越过相邻单位格，指向同一直线上相距 $2$ 的另一个特殊格；若该格仍在棋盘内，就画出这条有向边。空特殊格没有出边。",
+        "一次合法滑动恰好把空格相邻的一条有向边反向。设 $T$ 是包含空格的无向连通分支。平面奇偶引理表明，特殊格图中的任一环都围住奇数个普通方格：可把区域逐对行扫描，也可对特殊格中心构成的格点多边形使用 Pick 公式。环内除唯一空格外的方格都由骨牌两两覆盖，因此每个环都必须围住空格。",
+        "所以 $T$ 不含环。否则 $T$ 中的某个环会把空格严格围在内部，而同一平面分支中从空格到该环的路径必然穿过环，矛盾。因此 $T$ 是树。把树上的边全部指向任取的汇点，就得到一种可达构型；沿旧汇点到新汇点的唯一道路依次反向边即可实现。于是 $$k(C)=|V(T)|\\tag{1}$$。",
+        "若空格坐标为奇—奇，共有 $((n+1)/2)^2$ 个特殊格，且除空格外每个特殊格都有一条出边，所以整张图的边数比顶点数少 $1$。若图连通，它就是生成树，由 (1) 得到特殊值 $((n+1)/2)^2$。把特殊格按逐行折返的蛇形顺序排列，并让每块骨牌指向蛇形中的前一个顶点，即可实现该值。",
+        "若奇—奇图不连通，边数关系迫使另一个分支含环。该环围住空格，因此整个 $T$ 都严格位于环内。特别地，$T$ 不含最外行或最外列的特殊格，故 $k(C)\\le((n-3)/2)^2$；这些值会包含在下一种情形中。",
+        "若空格坐标为偶—偶，特殊格共有 $m^2$ 个，其中 $m=(n-1)/2$，故由 (1) 有 $k(C)\\le m^2$。每个值都能构造：把偶—偶格按横向蛇形排序，令第一个选中格为空，并使随后 $k-1$ 个选中格上的骨牌依次指向前驱。在连续的每个 $2\\times2$ 小块中，两种平行铺法分别对应“继续蛇形链”和“封口”；在第 $k$ 个特殊格后立即封口，其余小块全部封口，最后一行与最后一列沿边界配对。于是空格分支恰好是蛇形前 $k$ 个顶点，其他方格仍被完整覆盖。",
+        "也可用归纳法严格检查该构造。从 $(2m-1)\\times(2m-1)$ 扩到 $(2m+1)\\times(2m+1)$ 时，新增的两格宽边框按蛇形次序带来 $2m-1$ 个偶—偶顶点。把边框封口可保留任意旧值 $k\\le(m-1)^2$；或把边框的前 $r=1,\\ldots,2m-1$ 个顶点接到内部生成蛇形上，得到 $(m-1)^2+r$。故 $1\\le k\\le m^2$ 全部可取，分类完成。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_USAMO_Problems/Problem_3"
+  },
+  "usamo-2023-q4": {
+    "summary": "Fix positive integers $a,N$ and place $N$ positive integers on a board. Alice moves first and replaces any entry $x$ by $x+a$; Bob then replaces any even entry $x$ by $x/2$. They alternate, and the game stops if Bob has no legal move. Bob knows that, against every strategy of Alice, he has some strategy forcing eventual termination. Prove that in fact every possible play terminates, regardless of either player's choices.",
+    "summaryZh": "固定正整数 $a,N$，并在黑板上写下 $N$ 个正整数。Alice 先手，每次把某个数 $x$ 替换为 $x+a$；Bob 每次把某个偶数 $x$ 替换为 $x/2$。双方交替行动；若轮到 Bob 时没有合法操作，游戏结束。已知无论 Alice 怎样行动，Bob 都有策略迫使游戏最终结束。证明事实上双方无论怎样选择，游戏都必然结束。",
+    "answer": "Every play terminates; the hypothesis forces all initial entries to have smaller $2$-adic valuation than $a$ (apart from the trivial one-entry case).",
+    "answerZh": "任意走法都会终止；除单个数的平凡情形外，题设迫使每个初始数的二进赋值都小于 $a$ 的二进赋值。",
+    "methods": [{
+      "title": "Classify the game by the 2-adic valuation",
+      "titleZh": "用二进赋值分类游戏",
+      "credit": "The valuation strategy is checked against Evan Chen's public USAMO 2023 notes and rewritten with the quantifiers in the hypothesis made explicit.",
+      "topics": [{"en":"2-adic valuation","zh":"二进赋值"},{"en":"Game invariants","zh":"博弈不变量"},{"en":"Contrapositive strategy","zh":"逆否策略"}],
+      "steps": [
+        "Write $v(x)=\\nu_2(x)$ and $r=\\nu_2(a)$. If $v(x)<r$, then $v(x+a)=v(x)$; if $v(x)=r$, then $v(x+a)>r$. Bob's move decreases the chosen positive valuation by exactly $1$.",
+        "Assume $N\\ge2$ and some board entry $x$ has $v(x)\\ge r$. Alice can keep one distinguished entry forever at valuation at least $r$: whenever its valuation equals $r$, she adds $a$ to that entry, raising its valuation above $r$; otherwise she adds $a$ to any of the other $N-1$ entries.",
+        "Immediately before each Bob turn the distinguished entry then has valuation $>r$, and after Bob's turn it still has valuation at least $r$ (whether or not Bob chose it). Hence it is always even and Bob always has a legal move. This Alice strategy prevents termination against every Bob strategy.",
+        "The stated hypothesis therefore implies $v(x)<r$ for every initial entry. Under this condition Alice's move preserves every valuation, whereas each Bob move lowers the sum $$V=\\sum_{x\\text{ on board}}v(x)$$ by exactly $1$. Bob has a move precisely while $V>0$, so after exactly the initial value of $V$ Bob-moves the game ends, independently of all choices.",
+        "When $N=1$, there is only one possible entry for either player to choose at each turn; thus if Bob can force termination, the unique play terminates. This covers the remaining case."
+      ],
+      "stepsZh": [
+        "记 $v(x)=\\nu_2(x)$，并令 $r=\\nu_2(a)$。若 $v(x)<r$，则 $v(x+a)=v(x)$；若 $v(x)=r$，则 $v(x+a)>r$。Bob 的除以 $2$ 操作会把所选正赋值恰好减 $1$。",
+        "设 $N\\ge2$，且黑板上存在某个数 $x$ 满足 $v(x)\\ge r$。Alice 可指定这一项并始终保持其赋值至少为 $r$：当它的赋值等于 $r$ 时，Alice 对它加 $a$，使赋值升到 $r$ 以上；其他时候，Alice 对另外 $N-1$ 项中的任意一项加 $a$。",
+        "于是每次轮到 Bob 前，指定项的赋值都大于 $r$；Bob 行动后，无论是否选择它，该项赋值仍至少为 $r$。它始终为偶数，所以 Bob 永远有合法操作。该 Alice 策略能对抗 Bob 的任何策略而使游戏不终止。",
+        "因此题设迫使所有初始项满足 $v(x)<r$。在此条件下，Alice 的操作保持每一项的赋值，而 Bob 每次操作把总量 $$V=\\sum_{x\\text{ 在黑板上}}v(x)$$ 恰好减 $1$。当且仅当 $V>0$ 时 Bob 有合法操作，所以经过初始 $V$ 次 Bob 操作后游戏必然结束，与双方选择无关。",
+        "若 $N=1$，双方每回合都只有唯一的一项可选；既然 Bob 能迫使结束，唯一可能的对局自然结束。至此覆盖全部情形。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_USAMO_Problems/Problem_4"
+  },
+  "usamo-2023-q5": {
+    "summary": "For $n\\ge3$, place $1,2,\\ldots,n^2$ in an $n\\times n$ table. Call an arrangement row-valid when each row can be reordered into an arithmetic progression, and column-valid when each column can be reordered into one. Determine those $n$ for which every row-valid arrangement can be made column-valid using only permutations within the individual rows.",
+    "summaryZh": "设 $n\\ge3$，把 $1,2,\\ldots,n^2$ 排入 $n\\times n$ 表格。若每一行中的数都可重排成等差数列，则称排列为行有效；列有效类似。求所有 $n$，使任意行有效排列都能仅通过各行内部的重排变成列有效排列。",
+    "answer": "Exactly the prime values of $n$.",
+    "answerZh": "当且仅当 $n$ 为素数。",
+    "methods": [{
+      "title": "Residues for primes and a composite counterexample",
+      "titleZh": "素数模剩余与合数反例",
+      "credit": "The prime-residue proof and Anton Trygub's composite construction are recorded in Evan Chen's public USAMO 2023 notes; the construction is corrected, expanded, and rewritten here.",
+      "topics": [{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Counterexample construction","zh":"反例构造"}],
+      "steps": [
+        "First let $n=p$ be prime. A $p$-term arithmetic progression either has common difference divisible by $p$, in which case all terms have the same residue modulo $p$, or has nonzero common difference modulo $p$, in which case its terms represent every residue exactly once.",
+        "There are exactly $p$ multiples of $p$ among $1,\\ldots,p^2$. Hence a row-valid table has only two patterns. If the multiples of $p$ all occur in one row, every other row contains none and therefore every row has constant residue modulo $p$. The $p$ rows are the $p$ residue classes; arrange one entry from each row so that column $j$ is the consecutive block $\\{(j-1)p+1,\\ldots,jp\\}$.",
+        "Otherwise each row contains exactly one multiple of $p$, so every row contains every residue once. Put in column $j$ the entry from each row congruent to $j\\pmod p$. That column is one complete residue class and therefore an arithmetic progression with difference $p$. Thus every row-valid table works when $p$ is prime.",
+        "Now let $n$ be composite and choose a prime divisor $p<n$. Build a row-valid table as follows: row 1 is $1,2,\\ldots,n$; rows $2$ through $p+1$ partition $n+1,\\ldots,n(p+1)$ by residue modulo $p$, so each is an arithmetic progression of difference $p$; all later rows contain the remaining numbers in consecutive blocks of length $n$.",
+        "Suppose row permutations made the columns arithmetic. In every column the smallest entry lies in $[1,n]$ and the largest in $[n^2-n+1,n^2]$. Their difference is a multiple of $n-1$. Therefore the column whose first-row entry is $2$ must end in $n^2-n+2$, and its common difference is exactly $n$.",
+        "That column would have to contain $2,n+2,2n+2,\\ldots,n^2-n+2$. But $p\\mid n$, so $n+2$ and $2n+2$ have the same residue modulo $p$ and were placed in the same one of rows $2,\\ldots,p+1$. A column cannot take both from one row. This contradiction supplies a row-valid counterexample for every composite $n$."
+      ],
+      "stepsZh": [
+        "先设 $n=p$ 为素数。一个含 $p$ 项的等差数列若公差被 $p$ 整除，则所有项模 $p$ 同余；若公差模 $p$ 非零，则 $p$ 项恰好遍历所有剩余类。",
+        "在 $1,\\ldots,p^2$ 中恰有 $p$ 个 $p$ 的倍数，因此行有效表只有两种模式。若这些倍数全在同一行，则其他行没有倍数，故每行都属于固定的模 $p$ 剩余类；$p$ 行正好对应全部 $p$ 个剩余类。可从每行取一个数，使第 $j$ 列成为连续整数块 $\\{(j-1)p+1,\\ldots,jp\\}$。",
+        "否则每行恰有一个 $p$ 的倍数，于是每行都恰含每个剩余类一次。把每行中模 $p$ 同余于 $j$ 的数放入第 $j$ 列，则该列是一个完整剩余类，按公差 $p$ 构成等差数列。因此 $p$ 为素数时任意行有效表都可行。",
+        "现设 $n$ 为合数，取素因子 $p<n$。构造如下行有效表：第一行为 $1,2,\\ldots,n$；第 $2$ 至第 $p+1$ 行把 $n+1,\\ldots,n(p+1)$ 按模 $p$ 的剩余类分组，每行是公差 $p$ 的等差数列；其余各行把剩余整数按连续的长度 $n$ 区间放置。",
+        "若能通过行内重排使各列成为等差数列，则每列最小数在 $[1,n]$，最大数在 $[n^2-n+1,n^2]$，二者之差被 $n-1$ 整除。因此第一行含 $2$ 的那一列只能以 $n^2-n+2$ 结尾，其公差必为 $n$。",
+        "该列必须包含 $2,n+2,2n+2,\\ldots,n^2-n+2$。但 $p\\mid n$，所以 $n+2$ 与 $2n+2$ 模 $p$ 同余，在构造中属于第 $2$ 至第 $p+1$ 行中的同一行；一列不可能从同一行取两个数，矛盾。故每个合数 $n$ 都存在反例。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_USAMO_Problems/Problem_5"
+  },
+  "usamo-2023-q6": {
+    "summary": "In triangle $ABC$, let $I$ be the incenter and $I_a,I_b,I_c$ the excenters opposite $A,B,C$. Choose $D$ on the circumcircle of $ABC$, with $D$ on none of $II_a$, $I_bI_c$, or $BC$. The circles through $D,I,I_a$ and through $D,I_b,I_c$ meet again at $F$. If $E=DF\\cap BC$, prove $\\angle BAD=\\angle EAC$.",
+    "summaryZh": "在三角形 $ABC$ 中，$I$ 为内心，$I_a,I_b,I_c$ 分别为 $A,B,C$ 对面的旁心。任取外接圆上的点 $D$，并要求 $D$ 不在 $II_a$、$I_bI_c$ 或 $BC$ 上。圆 $(DII_a)$ 与圆 $(DI_bI_c)$ 除 $D$ 外再交于 $F$。若 $E=DF\\cap BC$，证明 $\\angle BAD=\\angle EAC$。",
+    "answer": "$AE$ is the $A$-isogonal of $AD$, hence $\\angle BAD=\\angle EAC$.",
+    "answerZh": "$AE$ 是 $AD$ 关于 $A$ 角平分线的等角共轭线，因此 $\\angle BAD=\\angle EAC$。",
+    "methods": [{
+      "title": "Find the radical axis in barycentric coordinates",
+      "titleZh": "用重心坐标求两圆根轴",
+      "credit": "Carl Schildkraut's barycentric route is recorded in Evan Chen's public USAMO 2023 notes. The circle equations, radical-axis substitution, and isogonal conclusion are expanded and rewritten here.",
+      "topics": [{"en":"Barycentric coordinates","zh":"重心坐标"},{"en":"Radical axis","zh":"根轴"},{"en":"Isogonal lines","zh":"等角共轭线"}],
+      "steps": [
+        "Use barycentric coordinates with respect to $ABC$, and put $a=BC,b=CA,c=AB$ and $D=(r:s:t)$. Since $D$ is on the circumcircle, $$a^2st+b^2tr+c^2rs=0.\\tag{1}$$",
+        "The standard coordinates are $I=(a:b:c)$, $I_a=(-a:b:c)$, $I_b=(a:-b:c)$ and $I_c=(a:b:-c)$. Direct substitution into the general circumconic form gives the two circle equations $$0=-a^2yz-b^2zx-c^2xy+(x+y+z)\\left(bcx-\\frac{bcr}{cs-bt}(cy-bz)\\right),$$ $$0=-a^2yz-b^2zx-c^2xy+(x+y+z)\\left(-bcx+\\frac{bcr}{cs+bt}(cy+bz)\\right).$$ Relation (1) verifies that each expression vanishes at $D$; the displayed coordinates verify the other required three points. The exclusions in the problem keep the denominators nonzero.",
+        "Subtracting the common quadratic part shows that the radical axis $DF$ is the line $$bcx-\\frac{bcr}{cs-bt}(cy-bz)=-bcx+\\frac{bcr}{cs+bt}(cy+bz).\\tag{2}$$",
+        "Set $x=0$ because $E$ lies on $BC$. Substituting $$E=\\left(0:\\frac{b^2}{s}:\\frac{c^2}{t}\\right)=(0:b^2t:c^2s)$$ into (2) makes the two sides equal (after using (1)), so this point is precisely $DF\\cap BC$.",
+        "The cevian $AD$ meets $BC$ at $(0:s:t)$. In barycentric coordinates, the $A$-isogonal of a cevian through $(0:s:t)$ meets $BC$ at $(0:b^2/s:c^2/t)$. This is exactly $E$, so $AE$ and $AD$ are isogonal. Therefore $\\angle BAD=\\angle EAC$."
+      ],
+      "stepsZh": [
+        "以 $ABC$ 为参考三角形使用重心坐标，记 $a=BC,b=CA,c=AB$，并设 $D=(r:s:t)$。由于 $D$ 在外接圆上，$$a^2st+b^2tr+c^2rs=0\\tag{1}$$。",
+        "内心与旁心的标准坐标为 $I=(a:b:c)$、$I_a=(-a:b:c)$、$I_b=(a:-b:c)$、$I_c=(a:b:-c)$。把它们代入一般圆锥曲线方程，可得两圆方程 $$0=-a^2yz-b^2zx-c^2xy+(x+y+z)\\left(bcx-\\frac{bcr}{cs-bt}(cy-bz)\\right),$$ $$0=-a^2yz-b^2zx-c^2xy+(x+y+z)\\left(-bcx+\\frac{bcr}{cs+bt}(cy+bz)\\right)$$。关系 (1) 验证两式都经过 $D$；上述标准坐标验证其余三点。题设的排除条件保证分母不为零。",
+        "两式具有相同的二次部分，相减便得到根轴 $DF$：$$bcx-\\frac{bcr}{cs-bt}(cy-bz)=-bcx+\\frac{bcr}{cs+bt}(cy+bz)\\tag{2}$$。",
+        "因 $E\\in BC$，令 $x=0$。把 $$E=\\left(0:\\frac{b^2}{s}:\\frac{c^2}{t}\\right)=(0:b^2t:c^2s)$$ 代入 (2)，再用 (1)，两边相等。因此该点正是 $DF\\cap BC$。",
+        "直线 $AD$ 与 $BC$ 交于 $(0:s:t)$。在重心坐标中，过 $(0:s:t)$ 的 $A$-顶点线的等角共轭线与 $BC$ 交于 $(0:b^2/s:c^2/t)$。这正是 $E$，故 $AE$ 与 $AD$ 等角共轭，从而 $\\angle BAD=\\angle EAC$。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_USAMO_Problems/Problem_6"
+  }
+}
