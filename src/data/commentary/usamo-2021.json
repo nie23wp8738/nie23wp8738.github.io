@@ -1,0 +1,184 @@
+{
+  "usamo-2021-q1": {
+    "summary": "Rectangles $BCC_1B_2$, $CAA_1C_2$, and $ABB_1A_2$ are erected externally on the sides of an acute triangle $ABC$; the letters in each rectangle are in cyclic order. Suppose $$\\angle BC_1C+\\angle CA_1A+\\angle AB_1B=180^\\circ.$$ Prove that the three lines $B_1C_2$, $C_1A_2$, and $A_1B_2$ are concurrent.",
+    "summaryZh": "在锐角三角形 $ABC$ 的三边外侧分别作矩形 $BCC_1B_2$、$CAA_1C_2$、$ABB_1A_2$（每个矩形中的字母按顶点循环顺序排列）。已知 $$\\angle BC_1C+\\angle CA_1A+\\angle AB_1B=180^\\circ.$$ 证明三直线 $B_1C_2$、$C_1A_2$、$A_1B_2$ 共点。",
+    "answer": "The three lines are concurrent at the common point of the circumcircles of the three rectangles.",
+    "answerZh": "三直线共点于三个矩形外接圆的公共点。",
+    "methods": [{
+      "title": "Make the three rectangle circles meet",
+      "titleZh": "先证明三个矩形外接圆共点",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Evan Chen's 2021 USAMO solution notes. The configuration is specified completely in words, so no diagram is required.",
+      "topics": [
+        {"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},
+        {"en":"Rectangle circumcircles","zh":"矩形外接圆"},
+        {"en":"Angle chasing","zh":"角追"},
+        {"en":"Concurrence","zh":"共点"}
+      ],
+      "steps": [
+        "Let $P$ be the second intersection, other than $C$, of the circumcircles of rectangles $BCC_1B_2$ and $CAA_1C_2$. Put $x=\\angle BC_1C$, $y=\\angle CA_1A$, and $z=\\angle AB_1B$. Because opposite angles in a cyclic quadrilateral are supplementary, $$\\angle BPC=180^\\circ-x,\\qquad \\angle CPA=180^\\circ-y.$$",
+        "The three rays $PA,PB,PC$ surround $P$, so $$\\angle APB=360^\\circ-\\angle BPC-\\angle CPA=x+y=180^\\circ-z.$$ Hence $\\angle APB+\\angle AB_1B=180^\\circ$, which proves that $A,B,B_1,P$ are concyclic. Thus $P$ also lies on the circumcircle of rectangle $ABB_1A_2$.",
+        "In rectangle $CAA_1C_2$, the opposite vertices $C,A_1$ form a diameter of its circumcircle; hence $\\angle CPA_1=90^\\circ$. In rectangle $BCC_1B_2$, $C,B_2$ form a diameter, so $\\angle CPB_2=90^\\circ$. Therefore $PA_1$ and $PB_2$ are the same line, both perpendicular to $PC$, and $P\\in A_1B_2$.",
+        "The same argument at the other two vertices gives $P\\in B_1C_2$ and $P\\in C_1A_2$. Consequently all three required lines pass through $P$."
+      ],
+      "stepsZh": [
+        "令 $P$ 为矩形 $BCC_1B_2$ 与 $CAA_1C_2$ 的外接圆除 $C$ 外的另一个交点，并记 $x=\\angle BC_1C$、$y=\\angle CA_1A$、$z=\\angle AB_1B$。由圆内接四边形对角互补，$$\\angle BPC=180^\\circ-x,\\qquad \\angle CPA=180^\\circ-y.$$",
+        "射线 $PA,PB,PC$ 围绕点 $P$，所以 $$\\angle APB=360^\\circ-\\angle BPC-\\angle CPA=x+y=180^\\circ-z.$$ 因而 $\\angle APB+\\angle AB_1B=180^\\circ$，故 $A,B,B_1,P$ 共圆。于是 $P$ 也在矩形 $ABB_1A_2$ 的外接圆上。",
+        "在矩形 $CAA_1C_2$ 中，对顶点 $C,A_1$ 连成该外接圆的一条直径，所以 $\\angle CPA_1=90^\\circ$；在矩形 $BCC_1B_2$ 中，$C,B_2$ 连成直径，所以 $\\angle CPB_2=90^\\circ$。因此 $PA_1$ 与 $PB_2$ 都垂直于 $PC$，两者是同一直线，即 $P\\in A_1B_2$。",
+        "对另外两个顶点循环使用同一论证，得到 $P\\in B_1C_2$ 与 $P\\in C_1A_2$。故所求三直线都经过 $P$。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_1"
+  },
+  "usamo-2021-q2": {
+    "summary": "The Planar National Park is an undirected planar graph in which every vertex has degree $3$. A visitor starts along an edge and, on reaching successive vertices, alternately takes the left-hand and right-hand outgoing edge. She stops on first returning to her starting vertex. Over all planar cubic graphs and starting choices, what is the largest possible number of times she can enter one vertex during the walk?",
+    "summaryZh": "“平面国家公园”是一张无向平面图，每个顶点的度均为 $3$。游客从某顶点沿一条边出发；以后每到一个顶点，依次交替选择左转、右转的出边，并在第一次回到出发顶点时停止。在所有三正则平面图、嵌入方式与出发选择中，同一顶点最多可能被进入多少次？",
+    "answer": "$$\\boxed{3}.$$",
+    "answerZh": "$$\\boxed{3}$$",
+    "methods": [{
+      "title": "Pair the six directed turns at a cubic vertex",
+      "titleZh": "把三度顶点的六种有向转弯两两配对",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Evan Chen's 2021 USAMO notes and Danielle Wang's sharp example recorded there. The extremal drawing is replaced by an explicit planar rotation-system description.",
+      "topics": [
+        {"en":"Planar graphs","zh":"平面图"},
+        {"en":"Cubic graphs","zh":"三正则图"},
+        {"en":"Deterministic walks","zh":"确定性游走"},
+        {"en":"Extremal construction","zh":"极值构造"}
+      ],
+      "steps": [
+        "A turn is an ordered triple $a\\to b\\to c$: the visitor enters $b$ from neighbor $a$ and leaves toward the different neighbor $c$. Once one turn is known, the alternating rule and the planar cyclic orders determine both the next turn and the preceding turn. Thus the bi-infinite extension of the walk is periodic, and no directed turn can occur twice in one period.",
+        "At a fixed cubic vertex $b$ there are six possible directed turns. Pair each $a\\to b\\to c$ with its reversal $c\\to b\\to a$. The two members of a pair cannot belong to the same trajectory: extending one forward and the other backward under the alternating rule gives two reversed deterministic state sequences; if they met, uniqueness of both predecessor and successor would force a directed turn to equal its own reversal. Therefore at most one turn from each of the three pairs occurs, so the visitor enters $b$ at most three times.",
+        "The bound is attainable. Use vertices $A,B,C,D,E,F,G,H,I,J$ and edges $$AC,AH,AB,BD,BJ,CD,CE,DG,EF,FG,EH,FI,GJ,HI,IJ.$$ Give the vertices the following counterclockwise neighbor orders: $$A:(B,H,C),\\ H:(A,I,E),\\ I:(H,J,F),\\ F:(E,I,G),\\ G:(F,J,D),$$ $$D:(G,B,C),\\ B:(J,A,D),\\ E:(H,F,C),\\ J:(G,I,B),\\ C:(A,E,D).$$ The resulting rotation system has seven faces, so Euler's formula $10-15+7=2$ confirms a planar embedding. Reading the orders shows that the left/right choices along $$C-A-H-I-F-G-D-B-A-H-E-F-G-J-B-A-C$$ alternate exactly.",
+        "This closed walk enters $A$ three times before returning to $C$. Hence the upper bound is sharp, and the largest possible number is $3$."
+      ],
+      "stepsZh": [
+        "把一次转弯记为有序三元组 $a\\to b\\to c$：游客从邻点 $a$ 进入 $b$，再从另一条边走向邻点 $c$。一旦知道一个转弯，交替左右转的规则与平面嵌入中的循环次序就同时唯一确定下一转弯和上一转弯。因此把游走向两端延伸后得到周期序列，且一个周期内同一个有向转弯不会重复。",
+        "固定一个三度顶点 $b$，共有六种有向转弯。把 $a\\to b\\to c$ 与反向转弯 $c\\to b\\to a$ 配成一对；同一条轨迹不可能同时含有一对中的两项。否则从一项向前、从另一项向后按交替规则延伸，会得到两列互为反向的确定性状态；若二者相遇，前驱与后继的唯一性将迫使某个有向转弯等于自身的反向，不可能。因此三对中每对至多出现一个，游客进入 $b$ 至多三次。",
+        "下面给出达到上界的构造。取顶点 $A,B,C,D,E,F,G,H,I,J$，边集为 $$AC,AH,AB,BD,BJ,CD,CE,DG,EF,FG,EH,FI,GJ,HI,IJ.$$ 规定各顶点邻点的逆时针循环次序为 $$A:(B,H,C),\\ H:(A,I,E),\\ I:(H,J,F),\\ F:(E,I,G),\\ G:(F,J,D),$$ $$D:(G,B,C),\\ B:(J,A,D),\\ E:(H,F,C),\\ J:(G,I,B),\\ C:(A,E,D).$$ 这个旋转系统有七个面，由欧拉公式 $10-15+7=2$ 可知它给出平面嵌入。按这些循环次序检查，路线 $$C-A-H-I-F-G-D-B-A-H-E-F-G-J-B-A-C$$ 上的左、右转恰好交替。",
+        "这条闭合路线在回到起点 $C$ 前恰好三次进入 $A$。所以上界可以达到，答案为 $3$。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_2"
+  },
+  "usamo-2021-q3": {
+    "summary": "Let $n\\ge2$. An $n\\times n$ board is initially empty. A placement move puts stones into the three empty cells forming the fixed L-tromino consisting of the top-left, bottom-left, and bottom-right cells of a $2\\times2$ block; rotations are not allowed. A clearing move removes every stone from a completely filled row or column. For which $n$ can a nonempty sequence of legal moves return the board to empty?",
+    "summaryZh": "设 $n\\ge2$，一个 $n\\times n$ 棋盘初始为空。一次放置操作可在某个 $2\\times2$ 小方格的左上、左下、右下三个空格中各放一枚石子（即固定方向的 L 形三连格，不允许旋转）；一次清除操作可把一个已放满的整行或整列中的石子全部移除。问哪些 $n$ 允许经过非零次合法操作后棋盘重新变空？",
+    "answer": "Exactly the positive multiples of $3$: $$\\boxed{3\\mid n}.$$",
+    "answerZh": "恰为 $3$ 的正倍数：$$\\boxed{3\\mid n}$$",
+    "methods": [{
+      "title": "A 3-by-3 cycle and a roots-of-unity obstruction",
+      "titleZh": "三阶构造与单位根障碍",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against the polynomial solution in Evan Chen's 2021 USAMO notes. The tromino diagram is replaced by its exact three-cell description.",
+      "topics": [
+        {"en":"Tiling moves","zh":"铺砌操作"},
+        {"en":"Polynomial invariants","zh":"多项式不变量"},
+        {"en":"Roots of unity","zh":"单位根"},
+        {"en":"Grid construction","zh":"方格构造"}
+      ],
+      "steps": [
+        "For $n=3$, number rows and columns from top and left. Place L-trominoes in the cells $\\{(1,2),(2,2),(2,3)\\}$ and $\\{(2,1),(3,1),(3,2)\\}$; clear row $2$; place one in $\\{(1,1),(2,1),(2,2)\\}$; then clear columns $1$ and $2$. The board is empty again. If $n=3m$, partition it into $3\\times3$ blocks, perform each placement phase simultaneously in every block, and whenever the small construction clears a local row or column, clear the corresponding full board rows or columns. Hence every multiple of $3$ works.",
+        "For the converse, encode a cell $(i,j)$ by $x^iy^j$, where $0\\le i,j<n$. Let $$H_n(t)=1+t+\\cdots+t^{n-1}.$$ If a returning sequence exists, let $P(x,y)$ record, with their multiplicities, the lower-left positions of all placed L-trominoes. Then $P\\ne0$, $\\deg_xP,\\deg_yP\\le n-2$, and the net-zero condition in every cell says $$(1+x+y)P(x,y)\\in\\langle H_n(x),H_n(y)\\rangle.\\tag{1}$$ Row and column clearings give exactly the two generators on the right.",
+        "Let $z_1,z_2$ be nontrivial $n$th roots of unity. Evaluating (1) gives $$(1+z_1+z_2)P(z_1,z_2)=0.$$ Three unit complex numbers $1,z_1,z_2$ can sum to zero only when they are the three cube roots of unity. Thus if $3\\nmid n$, the first factor is never zero, and $P$ vanishes on all $(n-1)^2$ pairs of nontrivial $n$th roots.",
+        "Fixing $z_2$, the polynomial $P(x,z_2)$ has degree at most $n-2$ but has $n-1$ distinct zeros, so it is identically zero. Repeating in the other variable forces $P=0$, contradicting the presence of at least one placement. Therefore $3\\mid n$ is necessary as well as sufficient."
+      ],
+      "stepsZh": [
+        "先构造 $n=3$。把行、列分别从上到下、从左到右编号：在 $\\{(1,2),(2,2),(2,3)\\}$ 与 $\\{(2,1),(3,1),(3,2)\\}$ 各放一个 L 形；清除第 $2$ 行；再在 $\\{(1,1),(2,1),(2,2)\\}$ 放一个 L 形；最后依次清除第 $1,2$ 列，棋盘重新为空。若 $n=3m$，把大棋盘分成 $3\\times3$ 小块，在每块同步执行各次放置；小构造需要清某局部行或列时，就清除大棋盘中对应的整行或整列。因此所有 $3$ 的倍数都可行。",
+        "反过来，用单项式 $x^iy^j$ 表示格 $(i,j)$，其中 $0\\le i,j<n$，并令 $$H_n(t)=1+t+\\cdots+t^{n-1}.$$ 若存在回到空盘的操作序列，用 $P(x,y)$ 记录所有 L 形左下定位点及其放置次数。则 $P\\ne0$，$\\deg_xP,\\deg_yP\\le n-2$；逐格净变化为零等价于 $$(1+x+y)P(x,y)\\in\\langle H_n(x),H_n(y)\\rangle.\\tag{1}$$ 右侧两个生成元分别对应整列与整行清除。",
+        "任取非平凡的 $n$ 次单位根 $z_1,z_2$，在 (1) 中代入可得 $$(1+z_1+z_2)P(z_1,z_2)=0.$$ 三个模长为 $1$ 的复数 $1,z_1,z_2$ 之和为零，当且仅当它们是三个三次单位根。因此若 $3\\nmid n$，第一因子始终非零，$P$ 就在全部 $(n-1)^2$ 对非平凡 $n$ 次单位根上为零。",
+        "固定 $z_2$ 后，$P(x,z_2)$ 的次数至多为 $n-2$，却有 $n-1$ 个不同零点，所以恒为零；再对另一变量重复，即推出 $P=0$，与至少放置过一次矛盾。故 $3\\mid n$ 既必要又充分。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_3"
+  },
+  "usamo-2021-q4": {
+    "summary": "A finite set $S$ of positive integers has the following property: for every $s\\in S$ and every positive divisor $d$ of $s$, there is a unique $t\\in S$ such that $\\gcd(s,t)=d$ (possibly $s=t$). Determine all possible values of $|S|$.",
+    "summaryZh": "一个由正整数组成的有限集合 $S$ 满足：对任意 $s\\in S$ 及 $s$ 的任意正因数 $d$，都恰有一个 $t\\in S$ 使 $\\gcd(s,t)=d$（允许 $s=t$）。求 $|S|$ 的所有可能值。",
+    "answer": "$$\\boxed{|S|=0\\quad\\text{or}\\quad |S|=2^k\\;(k\\ge0)}.$$",
+    "answerZh": "$$\\boxed{|S|=0\\quad\\text{或}\\quad |S|=2^k\\;(k\\ge0)}$$",
+    "methods": [{
+      "title": "The gcd maps force every element to be squarefree",
+      "titleZh": "最大公因数映射迫使所有元素无平方因子",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against the proposer solution in Evan Chen's 2021 USAMO notes.",
+      "topics": [
+        {"en":"Greatest common divisors","zh":"最大公因数"},
+        {"en":"Divisor counting","zh":"因数计数"},
+        {"en":"Squarefree integers","zh":"无平方因子整数"},
+        {"en":"Extremal construction","zh":"构造"}
+      ],
+      "steps": [
+        "Fix $s\\in S$. By the stated existence and uniqueness, the map $$t\\longmapsto\\gcd(s,t)$$ is a bijection from $S$ to the set of positive divisors of $s$. Hence $$|S|=\\tau(s)\\tag{1}$$ for every $s\\in S$.",
+        "We show that every element of $S$ is squarefree. Suppose $p^e\\mid s$ but $p^{e+1}\\nmid s$ with $e\\ge2$. Under the bijection for $s$, the proportion of elements $t\\in S$ divisible by $p$ equals the proportion of divisors of $s$ divisible by $p$, namely $e/(e+1)$. The divisor $p$ of $s$ also produces an element $u\\in S$ with $\\gcd(s,u)=p$, so $\\nu_p(u)=1$. Applying the same count to $u$ says that exactly $1/2$ of $S$ is divisible by $p$. Thus $e/(e+1)=1/2$, impossible for $e\\ge2$.",
+        "Consequently every $s\\in S$ is squarefree. Equation (1) now gives $|S|=2^{\\omega(s)}$, a power of $2$. The empty set also satisfies the condition vacuously.",
+        "Conversely, for any $k\\ge0$, choose $2k$ distinct primes $p_1,q_1,\\ldots,p_k,q_k$ and let $$S=\\left\\{r_1r_2\\cdots r_k:r_i\\in\\{p_i,q_i\\}\\right\\}.$$ Then $|S|=2^k$. For a fixed $s$, every divisor of $s$ is obtained uniquely as a gcd by choosing, at each position, the same prime as $s$ if that prime is wanted in the divisor and the other prime otherwise. Hence every listed size occurs."
+      ],
+      "stepsZh": [
+        "固定 $s\\in S$。由题设的存在唯一性，映射 $$t\\longmapsto\\gcd(s,t)$$ 是从 $S$ 到 $s$ 的全体正因数集合的双射。因此对每个 $s\\in S$ 都有 $$|S|=\\tau(s).\\tag{1}$$",
+        "下面证明 $S$ 中每个数都无平方因子。若 $p^e\\mid s$、$p^{e+1}\\nmid s$ 且 $e\\ge2$，由针对 $s$ 的双射，$S$ 中能被 $p$ 整除的元素比例等于 $s$ 的因数中能被 $p$ 整除者的比例，即 $e/(e+1)$。另一方面，因数 $p$ 对应某个 $u\\in S$，满足 $\\gcd(s,u)=p$，故 $\\nu_p(u)=1$。对 $u$ 作同样计数，得到 $S$ 中恰有 $1/2$ 的元素被 $p$ 整除。因此 $e/(e+1)=1/2$，与 $e\\ge2$ 矛盾。",
+        "所以 $S$ 中每个元素都无平方因子。由 (1)，$|S|=2^{\\omega(s)}$，必为 $2$ 的幂。空集也真空地满足题设。",
+        "反之，任取 $k\\ge0$ 及 $2k$ 个互异素数 $p_1,q_1,\\ldots,p_k,q_k$，令 $$S=\\left\\{r_1r_2\\cdots r_k:r_i\\in\\{p_i,q_i\\}\\right\\}.$$ 则 $|S|=2^k$。固定 $s$ 后，要让最大公因数等于 $s$ 的某个指定因数，只需在希望保留的各位置选与 $s$ 相同的素数，其余位置选同对中的另一个素数；这种选法唯一。因此所有列出的大小都能实现。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_4"
+  },
+  "usamo-2021-q5": {
+    "summary": "Let $n\\ge4$. With indices read cyclically modulo $2n$, find all positive real solutions of $$a_{2k-1}=\\frac1{a_{2k-2}}+\\frac1{a_{2k}},\\qquad a_{2k}=a_{2k-1}+a_{2k+1}\\qquad(1\\le k\\le n).$$",
+    "summaryZh": "设 $n\\ge4$，下标按模 $2n$ 循环。求下列方程组的所有正实数解：$$a_{2k-1}=\\frac1{a_{2k-2}}+\\frac1{a_{2k}},\\qquad a_{2k}=a_{2k-1}+a_{2k+1}\\qquad(1\\le k\\le n).$$",
+    "answer": "The unique solution is $$\\boxed{(a_1,a_2,\\ldots,a_{2n})=(1,2,1,2,\\ldots,1,2)}.$$",
+    "answerZh": "唯一解为 $$\\boxed{(a_1,a_2,\\ldots,a_{2n})=(1,2,1,2,\\ldots,1,2)}$$",
+    "methods": [{
+      "title": "Eliminate the odd terms, then compare the minimum and maximum",
+      "titleZh": "消去奇数项，再比较最小值与最大值",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Andrew Gu's solution recorded in Evan Chen's 2021 USAMO notes.",
+      "topics": [
+        {"en":"Cyclic systems","zh":"循环方程组"},
+        {"en":"Extremal principle","zh":"极值原理"},
+        {"en":"Reciprocal inequalities","zh":"倒数不等式"},
+        {"en":"Uniqueness","zh":"唯一性"}
+      ],
+      "steps": [
+        "Substitute the two neighboring odd-index equations into $a_{2k}=a_{2k-1}+a_{2k+1}$. For every $k$ this gives $$a_{2k}=\\frac1{a_{2k-2}}+\\frac2{a_{2k}}+\\frac1{a_{2k+2}}.\\tag{1}$$ Thus only the cyclic sequence of even-indexed terms remains.",
+        "Let $m$ and $M$ be the minimum and maximum of the $n$ even terms. At an index where the minimum is attained, both neighboring even terms are at most $M$, so (1) gives $$m\\ge\\frac2m+\\frac2M.\\tag{2}$$ At an index where the maximum is attained, both neighbors are at least $m$, hence $$M\\le\\frac2M+\\frac2m.\\tag{3}$$ The right sides of (2) and (3) are equal, so $m\\ge M$. Since always $m\\le M$, all even terms are equal.",
+        "Write $a_{2k}=x$. Equation (1) becomes $x=4/x$, and positivity gives $x=2$. Each odd equation then gives $a_{2k-1}=1/2+1/2=1$.",
+        "The alternating sequence $(1,2,1,2,\\ldots,1,2)$ directly satisfies both families of equations, so it is the unique positive solution."
+      ],
+      "stepsZh": [
+        "把相邻两个奇数下标方程代入 $a_{2k}=a_{2k-1}+a_{2k+1}$。对每个 $k$ 都得到 $$a_{2k}=\\frac1{a_{2k-2}}+\\frac2{a_{2k}}+\\frac1{a_{2k+2}}.\\tag{1}$$ 这样只剩下偶数下标项组成的循环数列。",
+        "令 $m,M$ 分别为这 $n$ 个偶数项的最小值与最大值。在取得最小值的位置，两侧相邻项均不超过 $M$，由 (1) 得 $$m\\ge\\frac2m+\\frac2M.\\tag{2}$$ 在取得最大值的位置，两侧相邻项均不小于 $m$，故 $$M\\le\\frac2M+\\frac2m.\\tag{3}$$ (2)、(3) 的右端相同，因此 $m\\ge M$。而本来就有 $m\\le M$，所以所有偶数项相等。",
+        "设 $a_{2k}=x$。由 (1)，$x=4/x$，结合正性得 $x=2$。再由每个奇数项方程，$a_{2k-1}=1/2+1/2=1$。",
+        "交替数列 $(1,2,1,2,\\ldots,1,2)$ 直接满足两类方程，故它就是唯一的正实数解。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_5"
+  },
+  "usamo-2021-q6": {
+    "summary": "Let $ABCDEF$ be a convex hexagon such that $AB\\parallel DE$, $BC\\parallel EF$, $CD\\parallel FA$, and $$AB\\cdot DE=BC\\cdot EF=CD\\cdot FA.$$ Let $X,Y,Z$ be the midpoints of $AD,BE,CF$, respectively. Prove that the circumcenters of triangles $ACE$ and $BDF$ and the orthocenter of triangle $XYZ$ are collinear.",
+    "summaryZh": "设凸六边形 $ABCDEF$ 满足 $AB\\parallel DE$、$BC\\parallel EF$、$CD\\parallel FA$，且 $$AB\\cdot DE=BC\\cdot EF=CD\\cdot FA.$$ 分别令 $X,Y,Z$ 为 $AD,BE,CF$ 的中点。证明三角形 $ACE$ 的外心、三角形 $BDF$ 的外心与三角形 $XYZ$ 的垂心共线。",
+    "answer": "The orthocenter of $XYZ$ is the midpoint of the two stated circumcenters; hence the three points are collinear.",
+    "answerZh": "$XYZ$ 的垂心恰为题中两个外心的中点，因此三点共线。",
+    "methods": [{
+      "title": "Six parallelograms and two translated medial triangles",
+      "titleZh": "六个平行四边形与两组平移的中位三角形",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Eric Shen's contestant parallelogram solution and Evan Chen's 2021 USAMO notes. All six auxiliary points are defined by vectors, replacing the source diagram.",
+      "topics": [
+        {"en":"Vector geometry","zh":"向量几何"},
+        {"en":"Power of a point","zh":"点幂"},
+        {"en":"Circumcenter and orthocenter","zh":"外心与垂心"},
+        {"en":"Medial triangles","zh":"中位三角形"}
+      ],
+      "steps": [
+        "Use position vectors and complete the six parallelograms $FABA'$, $ABCB'$, $BCDC'$, $CDED'$, $DEFE'$, and $EFAF'$. Equivalently, $$A'=F+B-A,\\ B'=A+C-B,\\ C'=B+D-C,$$ $$D'=C+E-D,\\ E'=D+F-E,\\ F'=E+A-F.$$ Direct subtraction gives $$\\overrightarrow{D'B'}=\\overrightarrow{A'E'},\\qquad \\overrightarrow{B'F'}=\\overrightarrow{E'C'},\\qquad \\overrightarrow{F'D'}=\\overrightarrow{C'A'}.$$ Thus triangles $D'B'F'$ and $A'E'C'$ are translates, with correspondence $D'\\leftrightarrow A'$, $B'\\leftrightarrow E'$, $F'\\leftrightarrow C'$.",
+        "Let $k=AB\\cdot DE=BC\\cdot EF=CD\\cdot FA$, and let $\\Gamma_1$ be the circumcircle of $D'B'F'$. Since $B',A,F'$ are collinear and $AB'=BC$, $AF'=EF$, $$\\operatorname{Pow}_{\\Gamma_1}(A)=AB'\\cdot AF'=BC\\cdot EF=k.$$ Likewise, using the two relevant sides of the adjacent parallelograms, $$\\operatorname{Pow}_{\\Gamma_1}(C)=CD'\\cdot CB'=DE\\cdot AB=k,$$ $$\\operatorname{Pow}_{\\Gamma_1}(E)=EF'\\cdot ED'=FA\\cdot CD=k.$$ Equal powers mean that $A,C,E$ are equidistant from the center of $\\Gamma_1$; hence that center is the circumcenter $O_1$ of $ACE$.",
+        "The same argument for the circumcircle $\\Gamma_2$ of $A'E'C'$ gives equal powers $k$ at $B,D,F$. Therefore its center is the circumcenter $O_2$ of $BDF$.",
+        "Now form the medial triangle of $D'B'F'$: let $M_D,M_B,M_F$ be the midpoints of $B'F',F'D',D'B'$, respectively. Similarly let $M_A,M_E,M_C$ be the midpoints of $E'C',C'A',A'E'$. Because the two primed triangles are translates, these two medial triangles are translates as well. From the six displayed vector definitions, $$\\frac{M_D+M_A}{2}=\\frac{A+D}{2}=X,$$ $$\\frac{M_B+M_E}{2}=\\frac{B+E}{2}=Y,\\qquad \\frac{M_F+M_C}{2}=\\frac{C+F}{2}=Z.$$ Thus $XYZ$ is the triangle halfway between the two translated medial triangles.",
+        "The orthocenter of a triangle's medial triangle is the circumcenter of the original triangle, because its altitudes are the original side perpendicular bisectors. Hence the two medial triangles have orthocenters $O_1$ and $O_2$. Translation carries an orthocenter to the corresponding orthocenter, so the halfway triangle $XYZ$ has orthocenter $$H_{XYZ}=\\frac{O_1+O_2}{2}.$$ Therefore $H_{XYZ}$ is the midpoint of the two stated circumcenters, proving the required collinearity."
+      ],
+      "stepsZh": [
+        "使用位置向量，依次补出六个平行四边形 $FABA'$、$ABCB'$、$BCDC'$、$CDED'$、$DEFE'$、$EFAF'$。等价地，$$A'=F+B-A,\\ B'=A+C-B,\\ C'=B+D-C,$$ $$D'=C+E-D,\\ E'=D+F-E,\\ F'=E+A-F.$$ 直接相减得到 $$\\overrightarrow{D'B'}=\\overrightarrow{A'E'},\\qquad \\overrightarrow{B'F'}=\\overrightarrow{E'C'},\\qquad \\overrightarrow{F'D'}=\\overrightarrow{C'A'}.$$ 因而三角形 $D'B'F'$ 与 $A'E'C'$ 互为平移，对应关系为 $D'\\leftrightarrow A'$、$B'\\leftrightarrow E'$、$F'\\leftrightarrow C'$。",
+        "令 $k=AB\\cdot DE=BC\\cdot EF=CD\\cdot FA$，并设 $\\Gamma_1$ 为三角形 $D'B'F'$ 的外接圆。因为 $B',A,F'$ 共线，且 $AB'=BC$、$AF'=EF$，所以 $$\\operatorname{Pow}_{\\Gamma_1}(A)=AB'\\cdot AF'=BC\\cdot EF=k.$$ 同理，利用相邻平行四边形的两条对应边，$$\\operatorname{Pow}_{\\Gamma_1}(C)=CD'\\cdot CB'=DE\\cdot AB=k,$$ $$\\operatorname{Pow}_{\\Gamma_1}(E)=EF'\\cdot ED'=FA\\cdot CD=k.$$ 点幂相等说明 $A,C,E$ 到 $\\Gamma_1$ 圆心的距离相等，故该圆心就是三角形 $ACE$ 的外心 $O_1$。",
+        "对三角形 $A'E'C'$ 的外接圆 $\\Gamma_2$ 作完全相同的论证，得到 $B,D,F$ 对它的点幂都等于 $k$。因此 $\\Gamma_2$ 的圆心就是三角形 $BDF$ 的外心 $O_2$。",
+        "再取三角形 $D'B'F'$ 的中位三角形：分别以 $M_D,M_B,M_F$ 表示 $B'F',F'D',D'B'$ 的中点；类似地，以 $M_A,M_E,M_C$ 表示 $E'C',C'A',A'E'$ 的中点。因为两个带撇三角形互为平移，这两个中位三角形也互为平移。由六个辅助点的向量式直接计算，$$\\frac{M_D+M_A}{2}=\\frac{A+D}{2}=X,$$ $$\\frac{M_B+M_E}{2}=\\frac{B+E}{2}=Y,\\qquad \\frac{M_F+M_C}{2}=\\frac{C+F}{2}=Z.$$ 所以 $XYZ$ 正是位于这两个平移中位三角形正中间的三角形。",
+        "任意三角形的中位三角形的垂心就是原三角形的外心，因为其三条高分别落在原三角形三边的垂直平分线上。因此上述两个中位三角形的垂心分别为 $O_1,O_2$。平移把垂心同时平移到对应垂心，所以位于正中间的三角形 $XYZ$ 的垂心为 $$H_{XYZ}=\\frac{O_1+O_2}{2}.$$ 故 $H_{XYZ}$ 是题中两个外心的中点，三点共线。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2021_USAMO_Problems/Problem_6"
+  }
+}
