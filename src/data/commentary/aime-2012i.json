@@ -1,0 +1,538 @@
+{
+  "aime-2012i-q1": {
+    "summary": "Find the number of positive three-digit integers $abc$, with digits not necessarily distinct and $a\\ne0$, $c\\ne0$, for which both $abc$ and the reversed integer $cba$ are divisible by $4$.",
+    "summaryZh": "求满足下列条件的三位正整数 $abc$ 的个数：三个数字不必互异，$a\\ne0$、$c\\ne0$，并且 $abc$ 与倒序数 $cba$ 都能被 $4$ 整除。",
+    "answer": "040",
+    "answerZh": "040",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/1",
+    "methods": [
+      {
+        "title": "Use the last-two-digits test",
+        "titleZh": "使用末两位判别法",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Divisibility by 4",
+            "zh": "被 $4$ 整除"
+          },
+          {
+            "en": "Digit casework",
+            "zh": "数字分类计数"
+          }
+        ],
+        "steps": [
+          "Divisibility by $4$ depends on the last two digits, so $4\\mid(10b+c)$ and $4\\mid(10b+a)$. Thus $a,c$ are nonzero even digits and $a\\equiv c\\pmod4$.",
+          "Hence $(a,c)$ is an ordered pair chosen either from $\\{2,6\\}^2$ or from $\\{4,8\\}^2$. Each class supplies $4$ ordered pairs.",
+          "For $a,c\\in\\{2,6\\}$, the condition $2b+2\\equiv0\\pmod4$ makes $b$ odd, giving $5$ choices. For $a,c\\in\\{4,8\\}$, $b$ must be even, again giving $5$ choices.",
+          "The total is $4\\cdot5+4\\cdot5=40$, entered as $\\boxed{040}$."
+        ],
+        "stepsZh": [
+          "一个数能否被 $4$ 整除只取决于末两位，因此需有 $4\\mid(10b+c)$ 且 $4\\mid(10b+a)$。于是 $a,c$ 都是非零偶数，并且 $a\\equiv c\\pmod4$。",
+          "所以有序对 $(a,c)$ 只能来自 $\\{2,6\\}^2$ 或 $\\{4,8\\}^2$，每一类各有 $4$ 个有序对。",
+          "当 $a,c\\in\\{2,6\\}$ 时，$2b+2\\equiv0\\pmod4$，故 $b$ 为奇数，有 $5$ 种；当 $a,c\\in\\{4,8\\}$ 时，$b$ 为偶数，也有 $5$ 种。",
+          "总数为 $4\\cdot5+4\\cdot5=40$，三位答案为 $\\boxed{040}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q2": {
+    "summary": "The terms of an arithmetic sequence sum to $715$. Its first term is increased by $1$, its second by $3$, its third by $5$, and in general its $k$th term by the $k$th positive odd integer. The new terms sum to $836$. Find the sum of the first, last, and middle terms of the original sequence.",
+    "summaryZh": "一个等差数列各项之和为 $715$。把第一项增加 $1$，第二项增加 $3$，第三项增加 $5$，一般地把第 $k$ 项增加第 $k$ 个正奇数。新数列各项之和为 $836$。求原数列的首项、末项与中间项之和。",
+    "answer": "195",
+    "answerZh": "195",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/2",
+    "methods": [
+      {
+        "title": "Recover the number of terms",
+        "titleZh": "先求数列项数",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Arithmetic sequences",
+            "zh": "等差数列"
+          },
+          {
+            "en": "Sum of odd integers",
+            "zh": "连续奇数之和"
+          }
+        ],
+        "steps": [
+          "If there are $n$ terms, the total increment is $1+3+\\cdots+(2n-1)=n^2$. Hence $n^2=836-715=121$, so $n=11$.",
+          "The mean of the original sequence is $715/11=65$. Because there are $11$ terms, the middle term is $65$.",
+          "In an arithmetic sequence the first and last terms average to the middle term, so their sum is $130$. The requested total is $130+65=\\boxed{195}$."
+        ],
+        "stepsZh": [
+          "设共有 $n$ 项，增加量之和为 $1+3+\\cdots+(2n-1)=n^2$。所以 $n^2=836-715=121$，从而 $n=11$。",
+          "原数列平均数为 $715/11=65$。由于共有 $11$ 项，中间项就是 $65$。",
+          "等差数列首、末两项的平均数等于中间项，因此首末两项之和为 $130$。所求为 $130+65=\\boxed{195}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q3": {
+    "summary": "Nine diners choose among beef, chicken, and fish: three order each type. The waiter distributes the three meals of each type among the nine people. In how many distributions does exactly one diner receive the type of meal that diner ordered?",
+    "summaryZh": "九人用餐，牛肉、鸡肉、鱼肉三种餐各有三人点选。服务员把每种各三份餐分给九人。恰有一人拿到自己所点餐种的分配方式共有多少种？",
+    "answer": "216",
+    "answerZh": "216",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/3",
+    "methods": [
+      {
+        "title": "Condition on the unique correct diner",
+        "titleZh": "先固定唯一拿对餐的人",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Derangements",
+            "zh": "错排"
+          },
+          {
+            "en": "Casework",
+            "zh": "分类讨论"
+          }
+        ],
+        "steps": [
+          "Choose the sole correctly served diner in $9$ ways. By symmetry suppose this diner ordered beef. The remaining groups contain $2$ beef-orderers, $3$ chicken-orderers, and $3$ fish-orderers, and the remaining meals have the same multiplicities. No remaining diner may be matched.",
+          "Place the two remaining beef meals. If both go to chicken-orderers or both to fish-orderers, there are $2\\binom32=6$ placements, and all other meal types are then forced.",
+          "If one beef meal goes to each of those two groups, there are $3\\cdot3=9$ placements. The two remaining chicken-orderers must get fish and the two remaining fish-orderers must get chicken; the final chicken and fish meals can be assigned to the two beef-orderers in $2$ ways.",
+          "Therefore the count is $9\\bigl(6+9\\cdot2\\bigr)=\\boxed{216}$."
+        ],
+        "stepsZh": [
+          "先选唯一拿对餐的人，有 $9$ 种。由对称性，可设此人点的是牛肉。余下点餐者分别为 $2$ 名牛肉、$3$ 名鸡肉、$3$ 名鱼肉，余餐数量也相同，而且其余人都不能拿到所点餐种。",
+          "先放置两份牛肉餐。若两份都给点鸡肉者或都给点鱼肉者，共有 $2\\binom32=6$ 种放法，之后其余餐的去向全部被迫确定。",
+          "若两份牛肉餐分别给一名点鸡肉者和一名点鱼肉者，有 $3\\cdot3=9$ 种。余下两名点鸡肉者必须拿鱼肉，余下两名点鱼肉者必须拿鸡肉；最后一份鸡肉和一份鱼肉分给两名点牛肉者，有 $2$ 种。",
+          "故总数为 $9\\bigl(6+9\\cdot2\\bigr)=\\boxed{216}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q4": {
+    "summary": "Butch and Sundance travel away from Dodge using one horse and hitching posts one mile apart. Butch begins walking while Sundance rides. A rider leaves the horse at the next post and walks; the walker rides upon reaching it, passes the other traveler, leaves the horse at the following post, and the process repeats. The horse, Butch, and Sundance move at $6$, $4$, and $2.5$ miles per hour. The first time the two men meet at a milepost, they are $n$ miles from Dodge after $t$ minutes. Find $n+t$.",
+    "summaryZh": "Butch 与 Sundance 共用一匹马离开 Dodge，沿途每隔一英里有一个拴马柱。开始时 Butch 步行、Sundance 骑马；骑马者到下一柱后留下马改为步行，步行者到达后骑马追过另一人，再在下一柱留下马，如此反复。马、Butch、Sundance 的速度分别为每小时 $6,4,2.5$ 英里。两人第一次在某个英里柱相遇时，离 Dodge 为 $n$ 英里，已行进 $t$ 分钟。求 $n+t$。",
+    "answer": "279",
+    "answerZh": "279",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/4",
+    "methods": [
+      {
+        "title": "Track arrival-time differences at the posts",
+        "titleZh": "追踪各英里柱的到达时差",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Distance-rate-time",
+            "zh": "路程速度时间"
+          },
+          {
+            "en": "Integer recurrence",
+            "zh": "整数递推"
+          }
+        ],
+        "steps": [
+          "One mile takes the horse $10$ minutes, Butch $15$ minutes, and Sundance $24$ minutes. Let $D_k$ be Butch's arrival time minus Sundance's at milepost $k$. At the first post, $D_1=15-10=5$.",
+          "If $D_k>0$, Butch arrives later and rides the next mile while Sundance walks, so $D_{k+1}=D_k+10-24=D_k-14$. If $D_k<0$, Sundance rides next and $D_{k+1}=D_k+15-10=D_k+5$.",
+          "Starting at $5$, the successive differences are $5,-9,-4,1,-13,-8,-3,2,-12,-7,-2,3,-11,-6,-1,4,-10,-5,0$. Thus the first zero occurs at milepost $19$, so $n=19$.",
+          "By then Butch has walked $14$ miles and ridden $5$, taking $14\\cdot15+5\\cdot10=260$ minutes. Hence $n+t=19+260=\\boxed{279}$."
+        ],
+        "stepsZh": [
+          "马、Butch、Sundance 行一英里分别需 $10,15,24$ 分钟。令 $D_k$ 为两人到达第 $k$ 个英里柱时“ Butch 时刻减 Sundance 时刻”。第一个柱处 $D_1=15-10=5$。",
+          "若 $D_k>0$，Butch 后到并骑下一英里，Sundance 步行，故 $D_{k+1}=D_k+10-24=D_k-14$；若 $D_k<0$，则 Sundance 骑马，$D_{k+1}=D_k+15-10=D_k+5$。",
+          "从 $5$ 开始，时差依次为 $5,-9,-4,1,-13,-8,-3,2,-12,-7,-2,3,-11,-6,-1,4,-10,-5,0$。第一次为零发生在第 $19$ 个柱，所以 $n=19$。",
+          "此时 Butch 步行 $14$ 英里、骑马 $5$ 英里，共用 $14\\cdot15+5\\cdot10=260$ 分钟。因此 $n+t=19+260=\\boxed{279}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q5": {
+    "summary": "Let $B$ be the set of binary integers represented by exactly $13$ binary digits containing exactly five $0$s and eight $1$s; leading zeros are allowed. For every ordered subtraction of one element of $B$ from another, how many times is the result equal to $1$?",
+    "summaryZh": "集合 $B$ 由恰用 $13$ 个二进制数字写成、其中正好有五个 $0$ 和八个 $1$ 的二进制整数组成，允许前导零。把 $B$ 中一个元素减去另一个元素的所有有序减法都做一遍，结果等于 $1$ 的次数是多少？",
+    "answer": "330",
+    "answerZh": "330",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/5",
+    "methods": [
+      {
+        "title": "Analyze adding one in binary",
+        "titleZh": "分析二进制加一",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Binary representation",
+            "zh": "二进制表示"
+          },
+          {
+            "en": "Combinations",
+            "zh": "组合计数"
+          }
+        ],
+        "steps": [
+          "We count pairs $(m,m+1)$ for which both $13$-digit strings contain eight $1$s. Adding $1$ changes a terminal block $0\\underbrace{11\\cdots1}_{k}$ into $1\\underbrace{00\\cdots0}_{k}$, changing the number of $1$s by $1-k$.",
+          "The number of $1$s is unchanged only when $k=1$. Thus $m$ must end in $01$ and $m+1$ ends in $10$; their first $11$ digits agree.",
+          "Those first $11$ digits must contain the remaining seven $1$s and four $0$s. Leading zeros are permitted, so there are $\\binom{11}{4}=\\boxed{330}$ pairs, each producing the difference $1$ once."
+        ],
+        "stepsZh": [
+          "需计数满足 $m,m+1\\in B$ 的数对。二进制加一会把末尾形如 $0\\underbrace{11\\cdots1}_{k}$ 的部分变为 $1\\underbrace{00\\cdots0}_{k}$，其中 $1$ 的个数改变 $1-k$。",
+          "要保持八个 $1$ 不变，必须有 $k=1$。因此 $m$ 末两位为 $01$，$m+1$ 末两位为 $10$，前 $11$ 位完全相同。",
+          "前 $11$ 位需包含余下七个 $1$ 与四个 $0$。允许前导零，所以共有 $\\binom{11}{4}=\\boxed{330}$ 对，每对恰产生一次差为 $1$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q6": {
+    "summary": "Complex numbers $z$ and $w$ satisfy $z^{13}=w$ and $w^{11}=z$. The imaginary part of $z$ equals $\\sin\\left(\\frac{m\\pi}{n}\\right)$ for relatively prime positive integers $m<n$. Find $n$.",
+    "summaryZh": "复数 $z,w$ 满足 $z^{13}=w$、$w^{11}=z$。$z$ 的虚部为 $\\sin\\left(\\frac{m\\pi}{n}\\right)$，其中正整数 $m<n$ 且互质。求 $n$。",
+    "answer": "071",
+    "answerZh": "071",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/6",
+    "methods": [
+      {
+        "title": "Reduce to a root of unity",
+        "titleZh": "化为单位根问题",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Roots of unity",
+            "zh": "单位根"
+          },
+          {
+            "en": "Complex numbers",
+            "zh": "复数"
+          }
+        ],
+        "steps": [
+          "The stated sine is positive, so $z\\ne0$. Substitution gives $z=w^{11}=(z^{13})^{11}=z^{143}$, hence $z^{142}=1$.",
+          "Conversely every $142$nd root of unity works when $w=z^{13}$, because then $w^{11}=z^{143}=z$.",
+          "Write $z=e^{2\\pi ik/142}=e^{\\pi ik/71}$. A positive imaginary part allows $1\\le k\\le70$, and it equals $\\sin(k\\pi/71)$. Since $71$ is prime, $k/71$ is reduced. Therefore $n=\\boxed{071}$."
+        ],
+        "stepsZh": [
+          "题给正弦值为正，所以 $z\\ne0$。代入得 $z=w^{11}=(z^{13})^{11}=z^{143}$，从而 $z^{142}=1$。",
+          "反过来，任意 $142$ 次单位根 $z$ 配上 $w=z^{13}$ 都满足 $w^{11}=z^{143}=z$。",
+          "写成 $z=e^{2\\pi ik/142}=e^{\\pi ik/71}$。虚部为正时可取 $1\\le k\\le70$，其值为 $\\sin(k\\pi/71)$。由于 $71$ 是质数，该分数已最简，故 $n=\\boxed{071}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q7": {
+    "summary": "A network has vertices $C,I_i,M_i,O_i$ for $i$ modulo $5$: one center and three rings of five. For every $i$ its edges are $CI_i$, $I_iM_i$, $I_iM_{i-1}$, $M_iO_i$, $M_iO_{i-1}$, and $O_iO_{i+1}$; this fully specifies the original diagram. A student stands at each vertex, and $3360$ coins are distributed among them. Simultaneously each student gives all coins equally to that student's neighbors. Afterward everyone has the original number of coins. How many coins did the center student have?",
+    "summaryZh": "一个网络的顶点为 $C,I_i,M_i,O_i$（下标按模 $5$）：一个中心点及三圈各五点。对每个 $i$，边为 $CI_i$、$I_iM_i$、$I_iM_{i-1}$、$M_iO_i$、$M_iO_{i-1}$、$O_iO_{i+1}$；这些关系完整确定原图。每点站一名学生，共分配 $3360$ 枚硬币。所有人同时把自己的硬币平均分给相邻者，之后每人硬币数恢复原值。求中心学生原有硬币数。",
+    "answer": "280",
+    "answerZh": "280",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/7",
+    "methods": [
+      {
+        "title": "Balance total flow between the four layers",
+        "titleZh": "按四层平衡硬币流量",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Flow balance",
+            "zh": "流量平衡"
+          },
+          {
+            "en": "Linear equations",
+            "zh": "线性方程组"
+          }
+        ],
+        "steps": [
+          "Let the layer totals from the center outward be $p,q,r,s$; their vertex degrees are $5,3,4,4$. Summing the transfers received by each layer gives $p=q/3$, $q=p+r/2$, $r=2q/3+s/2$, and $s=r/2+s/2$.",
+          "Hence $q=3p$, $r=2(q-p)=4p$, and $s=r=4p$. Therefore $3360=p+q+r+s=12p$, so the center originally held $p=\\boxed{280}$ coins."
+        ],
+        "stepsZh": [
+          "设从中心向外四层的硬币总数为 $p,q,r,s$，对应顶点度数为 $5,3,4,4$。汇总各层收到的硬币，得到 $p=q/3$、$q=p+r/2$、$r=2q/3+s/2$、$s=r/2+s/2$。",
+          "由此 $q=3p$、$r=2(q-p)=4p$、$s=r=4p$。所以 $3360=p+q+r+s=12p$，中心原有 $p=\\boxed{280}$ 枚。"
+        ]
+      }
+    ],
+    "figure": {
+      "url": "/commentary-figures/aime-2012i-q7.svg",
+      "alt": "A four-layer network with one center vertex and three concentric rings of five vertices.",
+      "altZh": "一个四层网络：一个中心点及三圈各五个顶点。",
+      "printHeightPt": 120
+    }
+  },
+  "aime-2012i-q8": {
+    "summary": "Use the coordinate labeling of a unit cube $A=(0,0,0)$, $B=(1,0,0)$, $C=(1,1,0)$, $D=(0,1,0)$, $E=(0,0,1)$, $F=(1,0,1)$, $G=(1,1,1)$, $H=(0,1,1)$. Let $M$ and $N$ be the midpoints of $AB$ and $CG$. The plane through $D,M,N$ divides the cube into two solids. If the larger volume is $p/q$ in lowest terms, find $p+q$. This coordinate model is equivalent to the original labeled diagram.",
+    "summaryZh": "取单位立方体坐标标号 $A=(0,0,0)$、$B=(1,0,0)$、$C=(1,1,0)$、$D=(0,1,0)$、$E=(0,0,1)$、$F=(1,0,1)$、$G=(1,1,1)$、$H=(0,1,1)$。令 $M,N$ 分别为 $AB,CG$ 的中点。过 $D,M,N$ 的平面把立方体分成两部分。若较大部分体积为最简分数 $p/q$，求 $p+q$。此坐标模型与原标号图完全等价。",
+    "answer": "089",
+    "answerZh": "089",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/8",
+    "methods": [
+      {
+        "title": "Integrate below the cutting plane",
+        "titleZh": "对切平面下方区域积分",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Solid geometry",
+            "zh": "立体几何"
+          },
+          {
+            "en": "Double integration",
+            "zh": "二重积分"
+          }
+        ],
+        "steps": [
+          "The three points are $D=(0,1,0)$, $M=(1/2,0,0)$, and $N=(1,1,1/2)$. Their plane is $4z=2x+y-1$.",
+          "The smaller piece lies below this plane where $2x+y\\ge1$. For $0\\le x\\le1/2$, this means $1-2x\\le y\\le1$; for $1/2\\le x\\le1$, every $0\\le y\\le1$ is included.",
+          "Its volume is $\\int_0^{1/2}\\int_{1-2x}^1\\frac{2x+y-1}{4}\\,dy\\,dx+\\int_{1/2}^1\\int_0^1\\frac{2x+y-1}{4}\\,dy\\,dx=\\frac1{48}+\\frac18=\\frac7{48}$.",
+          "The larger volume is $1-7/48=41/48$. Hence $p+q=41+48=\\boxed{089}$."
+        ],
+        "stepsZh": [
+          "三点为 $D=(0,1,0)$、$M=(1/2,0,0)$、$N=(1,1,1/2)$，所确定平面方程为 $4z=2x+y-1$。",
+          "较小部分位于该平面下方且满足 $2x+y\\ge1$。当 $0\\le x\\le1/2$ 时，$1-2x\\le y\\le1$；当 $1/2\\le x\\le1$ 时，$0\\le y\\le1$ 全部计入。",
+          "体积为 $\\int_0^{1/2}\\int_{1-2x}^1\\frac{2x+y-1}{4}\\,dy\\,dx+\\int_{1/2}^1\\int_0^1\\frac{2x+y-1}{4}\\,dy\\,dx=\\frac1{48}+\\frac18=\\frac7{48}$。",
+          "较大部分体积为 $1-7/48=41/48$，故 $p+q=41+48=\\boxed{089}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q9": {
+    "summary": "Positive real numbers $x,y,z$ satisfy $2\\log_x(2y)=2\\log_{2x}(4z)=\\log_{2x^4}(8yz)\\ne0$. Express $xy^5z$ as $1/2^{p/q}$ with relatively prime positive integers $p,q$, and find $p+q$.",
+    "summaryZh": "正实数 $x,y,z$ 满足 $2\\log_x(2y)=2\\log_{2x}(4z)=\\log_{2x^4}(8yz)\\ne0$。若 $xy^5z=1/2^{p/q}$，其中正整数 $p,q$ 互质，求 $p+q$。",
+    "answer": "049",
+    "answerZh": "049",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/9",
+    "methods": [
+      {
+        "title": "Write every variable as a power of two",
+        "titleZh": "把各变量写成二的幂",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Logarithms",
+            "zh": "对数"
+          },
+          {
+            "en": "Exponent substitution",
+            "zh": "指数代换"
+          }
+        ],
+        "steps": [
+          "Set $x=2^a$, $y=2^b$, $z=2^c$. The three displayed quantities become $2(b+1)/a$, $2(c+2)/(a+1)$, and $(b+c+3)/(4a+1)$.",
+          "From $(b+1)/a=(c+2)/(a+1)$, their common ratio also equals $(b+c+3)/(2a+1)$. Comparing with the third expression and using the nonzero condition gives $2(4a+1)=2a+1$, so $a=-1/6$.",
+          "The first equality now yields $c+2=-5(b+1)$, or $5b+c=-7$. Therefore $xy^5z=2^{a+5b+c}=2^{-1/6-7}=2^{-43/6}$.",
+          "Thus $(p,q)=(43,6)$ and $p+q=\\boxed{049}$."
+        ],
+        "stepsZh": [
+          "设 $x=2^a$、$y=2^b$、$z=2^c$。题中三式依次化为 $2(b+1)/a$、$2(c+2)/(a+1)$、$(b+c+3)/(4a+1)$。",
+          "由 $(b+1)/a=(c+2)/(a+1)$，其共同值也等于 $(b+c+3)/(2a+1)$。再与第三式比较，并利用公共值非零，得 $2(4a+1)=2a+1$，所以 $a=-1/6$。",
+          "第一组相等关系又给出 $c+2=-5(b+1)$，即 $5b+c=-7$。于是 $xy^5z=2^{a+5b+c}=2^{-1/6-7}=2^{-43/6}$。",
+          "故 $(p,q)=(43,6)$，$p+q=\\boxed{049}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q10": {
+    "summary": "Let $\\mathcal S$ be the set of perfect squares whose last three decimal digits are $256$. Let $\\mathcal T=\\{(x-256)/1000:x\\in\\mathcal S\\}$, so the final three digits are removed. Find the remainder modulo $1000$ of the tenth smallest element of $\\mathcal T$.",
+    "summaryZh": "设 $\\mathcal S$ 为所有十进制末三位是 $256$ 的完全平方数所成集合，并令 $\\mathcal T=\\{(x-256)/1000:x\\in\\mathcal S\\}$，即删去末三位。求 $\\mathcal T$ 中第十小元素除以 $1000$ 的余数。",
+    "answer": "170",
+    "answerZh": "170",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/10",
+    "methods": [
+      {
+        "title": "Solve the square congruence modulo 1000",
+        "titleZh": "求解模 $1000$ 的平方同余",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Chinese remainder theorem",
+            "zh": "中国剩余定理"
+          },
+          {
+            "en": "Difference of squares",
+            "zh": "平方差"
+          }
+        ],
+        "steps": [
+          "We need $n^2\\equiv256\\pmod{1000}$. Modulo $8$, $n$ must be divisible by $4$. Modulo $125$, $(n-16)(n+16)$ is divisible by $125$; the factors differ by $32$, so all factors of $5$ lie in one factor and $n\\equiv\\pm16\\pmod{125}$.",
+          "Because $16$ is already divisible by $4$, the combined solutions are $n\\equiv\\pm16\\pmod{500}$. Positive roots in order are $16,484,516,984,1016,\\ldots$.",
+          "The tenth root is $5\\cdot500-16=2484$. Hence the tenth element of $\\mathcal T$ is $\\frac{2484^2-256}{1000}=\\frac{2468\\cdot2500}{1000}=6170$.",
+          "Its remainder modulo $1000$ is $\\boxed{170}$."
+        ],
+        "stepsZh": [
+          "需解 $n^2\\equiv256\\pmod{1000}$。模 $8$ 可知 $n$ 必为 $4$ 的倍数。模 $125$ 时，$(n-16)(n+16)$ 被 $125$ 整除；两因子相差 $32$，故全部因子 $5$ 只能集中在一个因子中，于是 $n\\equiv\\pm16\\pmod{125}$。",
+          "由于 $16$ 本身能被 $4$ 整除，合并得到 $n\\equiv\\pm16\\pmod{500}$。正平方根依次为 $16,484,516,984,1016,\\ldots$。",
+          "第十个根为 $5\\cdot500-16=2484$。对应的 $\\mathcal T$ 元素为 $\\frac{2484^2-256}{1000}=\\frac{2468\\cdot2500}{1000}=6170$。",
+          "其模 $1000$ 的余数为 $\\boxed{170}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q11": {
+    "summary": "A frog starts at $(0,0)$. From $(x,y)$ it may jump to $(x+7,y+2)$, $(x+2,y+7)$, $(x-5,y-10)$, or $(x-10,y-5)$. Let $M$ be the number of reachable points satisfying $|x|+|y|\\le100$. Find the remainder when $M$ is divided by $1000$.",
+    "summaryZh": "一只青蛙从 $(0,0)$ 出发。它从 $(x,y)$ 可跳到 $(x+7,y+2)$、$(x+2,y+7)$、$(x-5,y-10)$ 或 $(x-10,y-5)$。设满足 $|x|+|y|\\le100$ 的可达点共有 $M$ 个，求 $M$ 除以 $1000$ 的余数。",
+    "answer": "373",
+    "answerZh": "373",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/11",
+    "methods": [
+      {
+        "title": "Change to sum-and-difference coordinates",
+        "titleZh": "改用和差坐标",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Lattice points",
+            "zh": "格点"
+          },
+          {
+            "en": "Invariants",
+            "zh": "不变量"
+          }
+        ],
+        "steps": [
+          "Write $x+y=3j$ and $x-y=5k$. The four jumps change $(j,k)$ by $(3,1)$, $(3,-1)$, $(-5,1)$, or $(-5,-1)$. Hence every reachable pair has $j\\equiv k\\pmod2$.",
+          "Conversely, repeat a jump with the desired sign of $k$ to reach some point on every line $k=\\text{constant}$. Pairs of jumps give zero-$k$ shifts of $j$ by $6$ and $-10$; combinations $2(6)-10=2$ and $3(6)-2(10)=-2$ allow any $j$ of the required parity. Thus parity is the only restriction.",
+          "The identity $|x|+|y|=\\max(|x+y|,|x-y|)$ gives $|j|\\le33$ and $|k|\\le20$. There are $33$ even and $34$ odd values of $j$, and $21$ even and $20$ odd values of $k$.",
+          "Therefore $M=33\\cdot21+34\\cdot20=1373$, whose required remainder is $\\boxed{373}$."
+        ],
+        "stepsZh": [
+          "令 $x+y=3j$、$x-y=5k$。四种跳跃使 $(j,k)$ 分别增加 $(3,1)$、$(3,-1)$、$(-5,1)$、$(-5,-1)$，所以所有可达点都满足 $j\\equiv k\\pmod2$。",
+          "反过来，重复选取使 $k$ 朝所需方向变化的跳跃，可先到达每一条固定 $k$ 的直线。成对跳跃可在保持 $k$ 不变时使 $j$ 增加 $6$ 或减少 $10$；利用 $2(6)-10=2$ 与 $3(6)-2(10)=-2$，可取得同奇偶性的任意 $j$。故奇偶性是唯一限制。",
+          "由 $|x|+|y|=\\max(|x+y|,|x-y|)$，可得 $|j|\\le33$、$|k|\\le20$。$j$ 有 $33$ 个偶数值、$34$ 个奇数值；$k$ 有 $21$ 个偶数值、$20$ 个奇数值。",
+          "因此 $M=33\\cdot21+34\\cdot20=1373$，所求余数为 $\\boxed{373}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q12": {
+    "summary": "Right triangle $ABC$ has right angle at $C$. Points $D,E$ lie on $AB$, with $D$ between $A$ and $E$, and rays $CD,CE$ trisect angle $C$. If $DE/BE=8/15$, then $\\tan B=m\\sqrt p/n$, where $m,n$ are relatively prime positive integers and $p$ is squarefree. Find $m+n+p$.",
+    "summaryZh": "直角三角形 $ABC$ 在 $C$ 处为直角。点 $D,E$ 位于 $AB$ 上，且 $D$ 在 $A,E$ 之间；射线 $CD,CE$ 三等分角 $C$。若 $DE/BE=8/15$，且 $\\tan B=m\\sqrt p/n$，其中正整数 $m,n$ 互质、$p$ 无平方因子，求 $m+n+p$。",
+    "answer": "018",
+    "answerZh": "018",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/12",
+    "methods": [
+      {
+        "title": "Use an angle bisector inside triangle DCB",
+        "titleZh": "在三角形 $DCB$ 中使用角平分线定理",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Angle bisector theorem",
+            "zh": "角平分线定理"
+          },
+          {
+            "en": "Law of cosines",
+            "zh": "余弦定理"
+          }
+        ],
+        "steps": [
+          "The three angles at $C$ are $30^\\circ$. In triangle $DCB$, ray $CE$ bisects the $60^\\circ$ angle $DCB$, so the angle bisector theorem gives $CD/CB=DE/EB=8/15$. Scale so $CD=8$ and $CB=15$.",
+          "The included angle $DCB$ is $60^\\circ$, hence $BD^2=8^2+15^2-2(8)(15)\\cos60^\\circ=169$ and $BD=13$.",
+          "Applying the cosine law again, now opposite side $CD$, gives $8^2=13^2+15^2-2(13)(15)\\cos B$, so $\\cos B=11/13$.",
+          "Thus $\\sin B=4\\sqrt3/13$ and $\\tan B=4\\sqrt3/11$. Therefore $m+n+p=4+11+3=\\boxed{018}$."
+        ],
+        "stepsZh": [
+          "角 $C$ 被分成三个 $30^\\circ$ 角。在三角形 $DCB$ 中，$CE$ 平分 $60^\\circ$ 的角 $DCB$，由角平分线定理得 $CD/CB=DE/EB=8/15$。按比例取 $CD=8$、$CB=15$。",
+          "夹角 $DCB=60^\\circ$，故 $BD^2=8^2+15^2-2(8)(15)\\cos60^\\circ=169$，即 $BD=13$。",
+          "再次使用余弦定理，以 $CD$ 为角 $B$ 的对边：$8^2=13^2+15^2-2(13)(15)\\cos B$，得到 $\\cos B=11/13$。",
+          "于是 $\\sin B=4\\sqrt3/13$，$\\tan B=4\\sqrt3/11$。所以 $m+n+p=4+11+3=\\boxed{018}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q13": {
+    "summary": "Three concentric circles have radii $3,4,5$. An equilateral triangle has one vertex on each circle and side length $s$. Its largest possible area is $a+(b/c)\\sqrt d$, where $b,c$ are relatively prime positive integers and $d$ is squarefree. Find $a+b+c+d$.",
+    "summaryZh": "三个同心圆的半径分别为 $3,4,5$。一个等边三角形的三个顶点分别位于三个圆上，边长为 $s$。其最大可能面积写成 $a+(b/c)\\sqrt d$，其中正整数 $b,c$ 互质且 $d$ 无平方因子。求 $a+b+c+d$。",
+    "answer": "041",
+    "answerZh": "041",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/13",
+    "methods": [
+      {
+        "title": "Rotate one vertex by sixty degrees",
+        "titleZh": "把一个顶点旋转六十度",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Rotations",
+            "zh": "旋转"
+          },
+          {
+            "en": "Equilateral triangles",
+            "zh": "等边三角形"
+          }
+        ],
+        "steps": [
+          "Let the common center be $O$ and choose triangle vertices $A,B,C$ with $OA=3$, $OB=4$, $OC=5$. Rotate the plane $60^\\circ$ about $A$ so that $B$ maps to $C$, and let $P$ be the image of $O$.",
+          "Then $AOP$ is equilateral, so $AP=OP=3$, while $PC=OB=4$. Triangle $OPC$ has sides $3,4,5$, hence it is right at $P$.",
+          "Thus $\\angle APC$ can be $30^\\circ$ or $150^\\circ$; both configurations are attainable. The larger side $AC=s$ occurs for $150^\\circ$, giving $s^2=3^2+4^2-2(3)(4)\\cos150^\\circ=25+12\\sqrt3$.",
+          "The maximal area is $(\\sqrt3/4)s^2=9+(25/4)\\sqrt3$. Therefore $a+b+c+d=9+25+4+3=\\boxed{041}$."
+        ],
+        "stepsZh": [
+          "设同心圆圆心为 $O$，等边三角形顶点为 $A,B,C$，且 $OA=3$、$OB=4$、$OC=5$。绕 $A$ 旋转 $60^\\circ$，使 $B$ 映到 $C$，并记 $O$ 的像为 $P$。",
+          "则 $AOP$ 为等边三角形，所以 $AP=OP=3$；又因旋转保持距离，$PC=OB=4$。三角形 $OPC$ 的边长为 $3,4,5$，故在 $P$ 处为直角。",
+          "因此 $\\angle APC$ 可为 $30^\\circ$ 或 $150^\\circ$，两种构型都能实现。取 $150^\\circ$ 时 $AC=s$ 最大，且 $s^2=3^2+4^2-2(3)(4)\\cos150^\\circ=25+12\\sqrt3$。",
+          "最大面积为 $(\\sqrt3/4)s^2=9+(25/4)\\sqrt3$，所以 $a+b+c+d=9+25+4+3=\\boxed{041}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q14": {
+    "summary": "Complex numbers $a,b,c$ are the zeros of $P(z)=z^3+qz+r$, and $|a|^2+|b|^2+|c|^2=250$. Their points in the complex plane form a right triangle whose hypotenuse has length $h$. Find $h^2$.",
+    "summaryZh": "复数 $a,b,c$ 是多项式 $P(z)=z^3+qz+r$ 的三个零点，并且 $|a|^2+|b|^2+|c|^2=250$。它们在复平面上构成一直角三角形，斜边长为 $h$。求 $h^2$。",
+    "answer": "375",
+    "answerZh": "375",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/14",
+    "methods": [
+      {
+        "title": "Use the midpoint of the hypotenuse",
+        "titleZh": "利用斜边中点",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Vieta formulas",
+            "zh": "韦达定理"
+          },
+          {
+            "en": "Complex-plane geometry",
+            "zh": "复平面几何"
+          }
+        ],
+        "steps": [
+          "Because the $z^2$ coefficient is zero, $a+b+c=0$. Relabel so the right angle is at $b$; then the hypotenuse joins $a,c$, $h=|a-c|$, and $b=-(a+c)$.",
+          "Let $d=(a+c)/2$ be the hypotenuse midpoint. In a right triangle it is the circumcenter, so $|b-d|=h/2$. But $b-d=-3(a+c)/2$, hence $|a-c|=3|a+c|$.",
+          "The parallelogram identity gives $|a|^2+|c|^2=(|a-c|^2+|a+c|^2)/2$. Adding $|b|^2=|a+c|^2$ yields $250=(9+1)|a+c|^2/2+|a+c|^2=6|a+c|^2$.",
+          "Therefore $h^2=9|a+c|^2=9(250/6)=\\boxed{375}$."
+        ],
+        "stepsZh": [
+          "因 $z^2$ 项系数为零，由韦达定理 $a+b+c=0$。不妨重标号使直角在 $b$，则斜边连接 $a,c$，$h=|a-c|$，且 $b=-(a+c)$。",
+          "令 $d=(a+c)/2$ 为斜边中点。直角三角形中它是外心，所以 $|b-d|=h/2$。又 $b-d=-3(a+c)/2$，故 $|a-c|=3|a+c|$。",
+          "平行四边形恒等式给出 $|a|^2+|c|^2=(|a-c|^2+|a+c|^2)/2$。再加上 $|b|^2=|a+c|^2$，得到 $250=(9+1)|a+c|^2/2+|a+c|^2=6|a+c|^2$。",
+          "因此 $h^2=9|a+c|^2=9(250/6)=\\boxed{375}$。"
+        ]
+      }
+    ]
+  },
+  "aime-2012i-q15": {
+    "summary": "There are $n$ mathematicians around seats numbered $1,2,\\ldots,n$ cyclically. After a break, some positive integer $a$ sends the person formerly in seat $k$ to seat $ka$ modulo $n$. For every pair, each of the two directional counts of people between them after the break differs from both directional counts before the break. How many integers $n$ with $1<n<1000$ permit such an $a$?",
+    "summaryZh": "有 $n$ 名数学家围坐在按圆周编号 $1,2,\\ldots,n$ 的座位上。休息后存在正整数 $a$，使原坐在 $k$ 号位的人改坐到模 $n$ 意义下的 $ka$ 号位。对任意一对人，休息后顺、逆时针方向夹在两人之间的人数，都与休息前两个方向的相应人数不同。求 $1<n<1000$ 中满足条件的 $n$ 的个数。",
+    "answer": "332",
+    "answerZh": "332",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012I/problem/15",
+    "methods": [
+      {
+        "title": "Translate both conditions into coprimality",
+        "titleZh": "把两个条件化为互质条件",
+        "credit": "Problem used with official MAA permission by LIVE; bilingual statement and solution independently written and verified against the 2012 AIME I official solutions pamphlet.",
+        "topics": [
+          {
+            "en": "Modular arithmetic",
+            "zh": "模运算"
+          },
+          {
+            "en": "Coprimality",
+            "zh": "互质性"
+          }
+        ],
+        "steps": [
+          "The new seats are all distinct exactly when $\\gcd(a,n)=1$. For two original seats with nonzero difference $d$ modulo $n$, the directional gaps are represented by $\\pm d$ before and $\\pm ad$ after.",
+          "The second condition requires $ad\\not\\equiv d$ and $ad\\not\\equiv-d\\pmod n$ for every nonzero $d$. This is equivalent to $\\gcd(a-1,n)=\\gcd(a+1,n)=1$.",
+          "Thus we need $n$ coprime to $(a-1)a(a+1)$. Three consecutive integers always include a multiple of $2$ and a multiple of $3$, so no $a$ works if $2\\mid n$ or $3\\mid n$. Conversely, if $\\gcd(n,6)=1$, choose $a=3$; then $2,3,4$ are all coprime to $n$.",
+          "The valid $n$ are exactly $6k-1$ and $6k+1$ for $1\\le k\\le166$, giving $2\\cdot166=\\boxed{332}$."
+        ],
+        "stepsZh": [
+          "休息后所有座位互异当且仅当 $\\gcd(a,n)=1$。若两人原座位之差为模 $n$ 的非零数 $d$，则休息前两个方向的间隔由 $\\pm d$ 表示，休息后由 $\\pm ad$ 表示。",
+          "第二条件要求对每个非零 $d$ 都有 $ad\\not\\equiv d$ 且 $ad\\not\\equiv-d\\pmod n$，这等价于 $\\gcd(a-1,n)=\\gcd(a+1,n)=1$。",
+          "所以需使 $n$ 与 $(a-1)a(a+1)$ 互质。三个连续整数必含一个偶数和一个 $3$ 的倍数，因此若 $2\\mid n$ 或 $3\\mid n$，不可能成立。反之若 $\\gcd(n,6)=1$，取 $a=3$，则 $2,3,4$ 都与 $n$ 互质。",
+          "可行的 $n$ 恰为 $6k-1$ 与 $6k+1$（$1\\le k\\le166$），共有 $2\\cdot166=\\boxed{332}$ 个。"
+        ]
+      }
+    ]
+  }
+}
