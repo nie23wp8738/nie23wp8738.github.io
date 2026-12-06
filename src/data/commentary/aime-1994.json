@@ -1,0 +1,197 @@
+{
+  "aime-1994-q1": {
+    "summary": "List in increasing order all positive multiples of $3$ that are one less than a perfect square. The list begins $3,15,24,48,\\ldots$. Find the remainder when its $1994$th term is divided by $1000$.",
+    "summaryZh": "把所有“比某个完全平方数小 $1$”的正 $3$ 的倍数按递增顺序排列，所得数列开头为 $3,15,24,48,\\ldots$。求第 $1994$ 项除以 $1000$ 的余数。",
+    "answer": "063", "answerZh": "063",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/1",
+    "methods": [{
+      "title": "Index the admissible squares modulo three", "titleZh": "按模 $3$ 分类可用平方数",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Sequence indexing","zh":"数列编号"}],
+      "steps": ["A term has the form $k^2-1$ with $k\\ge2$. It is divisible by $3$ exactly when $k\\not\\equiv0\\pmod3$.", "Every block $3j-1,3j,3j+1$ therefore contributes the two eligible indices $3j-1$ and $3j+1$.", "Since $1994=2\\cdot997$, the required index is the second eligible index in the $997$th block: $k=3(997)+1=2992$.", "Modulo $1000$, $2992\\equiv-8$, so $k^2-1\\equiv64-1=63$. The AIME entry is $063$."],
+      "stepsZh": ["每一项可写成 $k^2-1$（$k\\ge2$）。它能被 $3$ 整除当且仅当 $k\\not\\equiv0\\pmod3$。", "因此每组 $3j-1,3j,3j+1$ 恰好贡献两个可用下标 $3j-1$ 与 $3j+1$。", "由于 $1994=2\\cdot997$，所求对应第 $997$ 组中的第二个可用下标，即 $k=3(997)+1=2992$。", "模 $1000$ 有 $2992\\equiv-8$，故 $k^2-1\\equiv64-1=63$，三位答案为 $063$。"]
+    }]
+  },
+  "aime-1994-q2": {
+    "summary": "A radius-$5$ circle with diameter $PQ=10$ is internally tangent at $P$ to a radius-$20$ circle. A square $ABCD$ has $A,B$ on the large circle and side $CD$ tangent to the small circle at $Q$, with the small circle outside the square. If $AB=m+\\sqrt n$ for integers $m,n$, find $m+n$.",
+    "summaryZh": "一个直径为 $PQ=10$ 的小圆在 $P$ 点内切于半径为 $20$ 的大圆。正方形 $ABCD$ 的顶点 $A,B$ 在大圆上，边 $CD$ 在 $Q$ 点与小圆相切，且小圆位于正方形外部。若 $AB=m+\\sqrt n$（$m,n$ 为整数），求 $m+n$。",
+    "answer": "312", "answerZh": "312",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/2",
+    "methods": [{
+      "title": "Turn the square side into a chord equation", "titleZh": "把正方形边长化为弦长方程",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Circle chords","zh":"圆的弦"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": ["Put the large-circle center at the origin and take the tangency endpoint $P=(20,0)$. Since $PQ=10$ is a diameter of the small circle, its other endpoint is $Q=(10,0)$ and its center is $(15,0)$.", "Let the square side be $s$. Because $CD$ is tangent at $Q$ and the small circle is outside the square, $CD$ lies on $x=10$ while the parallel chord $AB$ lies on $x=10-s$.", "A chord at distance $|10-s|$ from the center of a radius-$20$ circle has length $2\\sqrt{400-(10-s)^2}$. Hence $s=2\\sqrt{400-(10-s)^2}$.", "Squaring gives $s^2-16s-240=0$, whose positive root is $s=8+4\\sqrt{19}=8+\\sqrt{304}$. Thus $m+n=8+304=312$."],
+      "stepsZh": ["把大圆圆心置于原点，并取内切端点 $P=(20,0)$。由于 $PQ=10$ 是小圆直径，另一端点为 $Q=(10,0)$，小圆圆心为 $(15,0)$。", "设正方形边长为 $s$。因 $CD$ 在 $Q$ 点相切且小圆在正方形外，$CD$ 位于直线 $x=10$，平行弦 $AB$ 位于 $x=10-s$。", "半径为 $20$ 的圆中，距圆心 $|10-s|$ 的弦长为 $2\\sqrt{400-(10-s)^2}$，所以 $s=2\\sqrt{400-(10-s)^2}$。", "平方整理得 $s^2-16s-240=0$，正根为 $s=8+4\\sqrt{19}=8+\\sqrt{304}$，故 $m+n=312$。"]
+    }]
+  },
+  "aime-1994-q3": {
+    "summary": "A real-valued function satisfies $f(x)+f(x-1)=x^2$ for every real $x$. Given $f(19)=94$, find the remainder when $f(94)$ is divided by $1000$.",
+    "summaryZh": "实值函数 $f$ 对每个实数 $x$ 都满足 $f(x)+f(x-1)=x^2$。已知 $f(19)=94$，求 $f(94)$ 除以 $1000$ 的余数。",
+    "answer": "561", "answerZh": "561",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/3",
+    "methods": [{
+      "title": "Advance the recurrence two steps at a time", "titleZh": "每次跨两步递推",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Recurrence","zh":"递推"},{"en":"Arithmetic series","zh":"等差数列求和"}],
+      "steps": ["At $x=20$, $f(20)=20^2-f(19)=306$.", "Using the defining equation twice, $f(x)=x^2-f(x-1)=x^2-(x-1)^2+f(x-2)=2x-1+f(x-2)$.", "Apply this for the even arguments $22,24,\\ldots,94$: $f(94)=306+\\sum_{j=11}^{47}(4j-1)$.", "There are $37$ terms and $\\sum_{j=11}^{47}j=(11+47)37/2=1073$. Thus $f(94)=306+4(1073)-37=4561$, giving remainder $561$."],
+      "stepsZh": ["令 $x=20$，得到 $f(20)=20^2-f(19)=306$。", "连续使用两次函数方程：$f(x)=x^2-f(x-1)=x^2-(x-1)^2+f(x-2)=2x-1+f(x-2)$。", "对偶数 $22,24,\\ldots,94$ 依次递推，得 $f(94)=306+\\sum_{j=11}^{47}(4j-1)$。", "共有 $37$ 项，且 $\\sum_{j=11}^{47}j=(11+47)37/2=1073$，所以 $f(94)=306+4(1073)-37=4561$，余数为 $561$。"]
+    }]
+  },
+  "aime-1994-q4": {
+    "summary": "Find the positive integer $n$ such that $\\sum_{k=1}^{n}\\lfloor\\log_2 k\\rfloor=1994$.",
+    "summaryZh": "求满足 $\\sum_{k=1}^{n}\\lfloor\\log_2 k\\rfloor=1994$ 的正整数 $n$。",
+    "answer": "312", "answerZh": "312",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/4",
+    "methods": [{
+      "title": "Group integers between consecutive powers of two", "titleZh": "按相邻的二次幂分组",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Floor functions","zh":"取整函数"},{"en":"Powers of two","zh":"二次幂"}],
+      "steps": ["For $2^j\\le k<2^{j+1}$, the summand equals $j$, and there are $2^j$ such integers.", "Through $255=2^8-1$, the sum is $\\sum_{j=0}^{7}j2^j=(8-2)2^8+2=1538$.", "Every integer from $256$ onward initially contributes $8$. The remaining amount is $1994-1538=456=57\\cdot8$.", "Therefore we include $57$ further integers, from $256$ through $312$, and $n=255+57=312$."],
+      "stepsZh": ["当 $2^j\\le k<2^{j+1}$ 时，$\\lfloor\\log_2k\\rfloor=j$，这样的整数共有 $2^j$ 个。", "截至 $255=2^8-1$，总和为 $\\sum_{j=0}^{7}j2^j=(8-2)2^8+2=1538$。", "从 $256$ 开始，每个新整数暂时贡献 $8$；还差 $1994-1538=456=57\\cdot8$。", "因此再纳入 $57$ 个整数，即从 $256$ 到 $312$，故 $n=255+57=312$。"]
+    }]
+  },
+  "aime-1994-q5": {
+    "summary": "For a positive integer $n$, let $p(n)$ be the product of its nonzero decimal digits. If $S=\\sum_{n=1}^{999}p(n)$, find the largest prime factor of $S$.",
+    "summaryZh": "对正整数 $n$，令 $p(n)$ 为其十进制表示中所有非零数字的乘积。设 $S=\\sum_{n=1}^{999}p(n)$，求 $S$ 的最大质因数。",
+    "answer": "103", "answerZh": "103",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/5",
+    "methods": [{
+      "title": "Factor the digit sum by positions", "titleZh": "按数位分离求和",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Digit products","zh":"数字乘积"},{"en":"Prime factorization","zh":"质因数分解"}],
+      "steps": ["Write all integers from $000$ through $999$ using three digits and let a zero digit contribute the neutral factor $1$.", "For one digit position, the sum of possible effective factors is $1+1+2+\\cdots+9=46$. Independence of the three positions makes the total $46^3$.", "The artificial string $000$ contributes $1$ but is not in the required sum, so $S=46^3-1=45(46^2+46+1)=45\\cdot2163$.", "Now $2163=3\\cdot721=3\\cdot7\\cdot103$. Together with $45=3^2\\cdot5$, the largest prime factor is $103$."],
+      "stepsZh": ["把 $0$ 到 $999$ 都写成三位数 $000$ 到 $999$，并约定数字 $0$ 对乘积贡献单位因子 $1$。", "单个数位的有效因子之和为 $1+1+2+\\cdots+9=46$。三个数位相互独立，所以总和为 $46^3$。", "其中人为加入的 $000$ 贡献了 $1$，应删去，故 $S=46^3-1=45(46^2+46+1)=45\\cdot2163$。", "$2163=3\\cdot721=3\\cdot7\\cdot103$，再结合 $45=3^2\\cdot5$，最大质因数为 $103$。"]
+    }]
+  },
+  "aime-1994-q6": {
+    "summary": "For every integer $k$ from $-10$ through $10$, draw the three lines $y=k$, $y=\\sqrt3x+2k$, and $y=-\\sqrt3x+2k$. How many equilateral triangular cells of side $2/\\sqrt3$ are formed by these $63$ lines?",
+    "summaryZh": "对每个整数 $k=-10,-9,\\ldots,10$，画出三条直线 $y=k$、$y=\\sqrt3x+2k$ 与 $y=-\\sqrt3x+2k$。这 $63$ 条直线围成多少个边长为 $2/\\sqrt3$ 的等边三角形小格？",
+    "answer": "660", "answerZh": "660",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/6",
+    "methods": [{
+      "title": "Count cells by the three line indices", "titleZh": "用三族直线的编号计数",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Lattice counting","zh":"格点计数"},{"en":"Equilateral triangles","zh":"等边三角形"}],
+      "steps": ["Index the horizontal, positive-slope, and negative-slope lines by $i,j,k\\in[-10,10]$ respectively.", "A smallest triangular cell occurs exactly when its three boundary indices satisfy $i=j+k+1$ or $i=j+k-1$; the two signs give the two orientations.", "For the plus sign, $s=j+k$ must lie from $-11$ through $9$. For a fixed $s$, there are $21-|s|$ ordered pairs $(j,k)$, so the count is $\\sum_{s=-11}^{9}(21-|s|)=165+21+144=330$.", "Reflection symmetry gives another $330$ cells of the opposite orientation. The total is $660$."],
+      "stepsZh": ["分别用 $i,j,k\\in[-10,10]$ 给水平、正斜率、负斜率三族直线编号。", "一个最小三角形小格恰好满足三条边的编号关系 $i=j+k+1$ 或 $i=j+k-1$；两个符号对应两种朝向。", "对正号情形，令 $s=j+k$，则 $-11\\le s\\le9$。固定 $s$ 时有 $21-|s|$ 个有序对 $(j,k)$，总数为 $\\sum_{s=-11}^{9}(21-|s|)=165+21+144=330$。", "由反射对称性，另一朝向也有 $330$ 个，所以总数为 $660$。"]
+    }]
+  },
+  "aime-1994-q7": {
+    "summary": "For which ordered real pairs $(a,b)$ does the line $ax+by=1$ meet the circle $x^2+y^2=50$ only at integer-coordinate points, with at least one intersection? Count all such ordered pairs $(a,b)$.",
+    "summaryZh": "对哪些有序实数对 $(a,b)$，直线 $ax+by=1$ 与圆 $x^2+y^2=50$ 至少有一个交点，并且所有交点的坐标都是整数？求这样的有序对总数。",
+    "answer": "072", "answerZh": "072",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/7",
+    "methods": [{
+      "title": "Count secants and tangents through lattice points", "titleZh": "计数经过整点的割线与切线",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Lattice points","zh":"格点"},{"en":"Circle chords","zh":"圆的弦"}],
+      "steps": ["The integer points on the circle are the $12$ points obtained by independent sign choices from $(1,7)$, $(5,5)$, and $(7,1)$.", "A line meeting the circle in two lattice points is determined by a pair of these points. Exclude the $6$ antipodal pairs, since their lines pass through the origin and cannot be normalized as $ax+by=1$.", "Hence there are $\\binom{12}{2}-6=60$ admissible secants. There are also $12$ tangents, one at each lattice point; each tangent has that point as its sole intersection.", "Every such line has a unique normalization with constant term $1$, hence a unique ordered pair $(a,b)$. The total is $60+12=72$, entered as $072$."],
+      "stepsZh": ["圆上的整点共有 $12$ 个，来自 $(\\pm1,\\pm7)$、$(\\pm5,\\pm5)$ 与 $(\\pm7,\\pm1)$ 的所有符号和坐标排列。", "与圆交于两个整点的直线由一对整点唯一确定。需排除 $6$ 对对径点，因为相应直线经过原点，不能写成 $ax+by=1$。", "所以可用割线有 $\\binom{12}{2}-6=60$ 条。此外每个整点处有一条切线，共 $12$ 条，且切点是唯一交点。", "每条这样的直线都能唯一归一化为常数项为 $1$，从而唯一确定 $(a,b)$。总数为 $60+12=72$，答案写作 $072$。"]
+    }]
+  },
+  "aime-1994-q8": {
+    "summary": "The three points $(0,0)$, $(a,11)$, and $(b,37)$ are the vertices of an equilateral triangle. Find $ab$.",
+    "summaryZh": "三点 $(0,0)$、$(a,11)$、$(b,37)$ 构成一个等边三角形。求 $ab$。",
+    "answer": "315", "answerZh": "315",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/8",
+    "methods": [{
+      "title": "Rotate one side vector by sixty degrees", "titleZh": "把一条边向量旋转六十度",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Vector rotation","zh":"向量旋转"},{"en":"Coordinate geometry","zh":"坐标几何"}],
+      "steps": ["The vector $(b,37)$ is obtained by rotating $(a,11)$ through $60^\\circ$ or $-60^\\circ$.", "For the $60^\\circ$ orientation, the second coordinate gives $37=(\\sqrt3/2)a+11/2$, hence $a=21\\sqrt3$.", "The first coordinate is $b=a/2-11\\sqrt3/2=5\\sqrt3$.", "Thus $ab=(21\\sqrt3)(5\\sqrt3)=315$. The opposite orientation changes both signs and leaves the product unchanged."],
+      "stepsZh": ["向量 $(b,37)$ 是向量 $(a,11)$ 旋转 $60^\\circ$ 或 $-60^\\circ$ 后得到的。", "取 $60^\\circ$ 的方向，比较第二坐标：$37=(\\sqrt3/2)a+11/2$，故 $a=21\\sqrt3$。", "第一坐标为 $b=a/2-11\\sqrt3/2=5\\sqrt3$。", "所以 $ab=(21\\sqrt3)(5\\sqrt3)=315$。若取相反旋转方向，$a,b$ 同时变号，乘积不变。"]
+    }]
+  },
+  "aime-1994-q9": {
+    "summary": "A bag contains six distinct matching pairs of tiles. Tiles are drawn uniformly one at a time. A matching pair is removed as soon as both members are held. The game fails if the hand ever contains three mutually unmatched tiles; otherwise it succeeds when the bag is emptied. If the success probability is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "袋中有六种不同的配对牌，每种两张。逐张等可能抽牌；一旦手中出现一对相同牌，就立即把这一对移走。若手中曾同时出现三张互不配对的牌，则游戏失败；否则抽空袋子即成功。若成功概率为最简分数 $p/q$，求 $p+q$。",
+    "answer": "394", "answerZh": "394",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/9",
+    "methods": [{
+      "title": "Use a two-parameter state recursion", "titleZh": "建立双参数状态递推",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Recursive probability","zh":"递推概率"},{"en":"Sampling without replacement","zh":"不放回抽样"}],
+      "steps": ["Let $F(r,h)$ be the probability of eventual success when $r$ untouched pairs remain and the hand contains $h\\le2$ unmatched tiles. There are $2r+h$ tiles still to be drawn.", "Of these, $h$ close one of the open pairs and move to $(r,h-1)$; the other $2r$ open a new pair and move to $(r-1,h+1)$. When $h=2$, the latter outcome is immediate failure.", "Thus $F(r,h)=[hF(r,h-1)+2rF(r-1,h+1)]/(2r+h)$ for $h=0,1$, while $F(r,2)=2F(r,1)/(2r+2)$, with $F(0,h)=1$.", "Successive evaluation gives $F(r,0)=1,1,3/5,9/35,3/35,9/385$ for $r=1,2,\\ldots,6$. Hence $F(6,0)=9/385$ and $p+q=9+385=394$."],
+      "stepsZh": ["令 $F(r,h)$ 表示尚有 $r$ 种牌完全未出现、手中有 $h\\le2$ 张未配对牌时最终成功的概率。此时尚待抽取的牌有 $2r+h$ 张。", "其中 $h$ 张可与手牌配对，状态变为 $(r,h-1)$；另外 $2r$ 张会打开一个新牌种，状态变为 $(r-1,h+1)$。当 $h=2$ 时，后一种结果立即失败。", "因此对 $h=0,1$，$F(r,h)=[hF(r,h-1)+2rF(r-1,h+1)]/(2r+h)$；而 $F(r,2)=2F(r,1)/(2r+2)$，边界条件为 $F(0,h)=1$。", "逐层计算得到 $r=1,2,\\ldots,6$ 时 $F(r,0)$ 依次为 $1,1,3/5,9/35,3/35,9/385$。故成功概率为 $9/385$，$p+q=394$。"]
+    }]
+  },
+  "aime-1994-q10": {
+    "summary": "In right triangle $ABC$ with $\\angle C=90^\\circ$, the altitude from $C$ meets hypotenuse $AB$ at $D$. All three side lengths are integers, $BD=29^3$, and $\\cos B=m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "在直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，从 $C$ 向斜边 $AB$ 作高并交于 $D$。三边长均为整数，$BD=29^3$，且 $\\cos B=m/n$ 为最简分数。求 $m+n$。",
+    "answer": "450", "answerZh": "450",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/10",
+    "methods": [{
+      "title": "Combine the projection theorem with a primitive triple", "titleZh": "结合射影定理与本原勾股数组",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Right-triangle similarity","zh":"直角三角形相似"},{"en":"Pythagorean triples","zh":"勾股数组"}],
+      "steps": ["Since $\\cos B=BC/AB=m/n$ in lowest terms, write $BC=km$ and $AB=kn$.", "The projection theorem gives $BD=BC^2/AB=km^2/n=29^3$. Since $m$ and $n$ are coprime and the result is an integer, $n$ must divide $k$; put $k=nt$. Then $tm^2=29^3$.", "Thus $m=1$ or $29$. The case $m=1$ would require $n^2-1$ to be a positive square, impossible because $(n-u)(n+u)=1$ is degenerate. Hence $m=29$.", "If the other primitive leg is $u$, then $(n-u)(n+u)=n^2-u^2=29^2$. The nondegenerate factor pair $1,29^2$ gives $n=(1+841)/2=421$. Therefore $m+n=29+421=450$."],
+      "stepsZh": ["因为 $\\cos B=BC/AB=m/n$ 已最简，可写成 $BC=km,AB=kn$。", "由直角三角形射影定理，$BD=BC^2/AB=km^2/n=29^3$。因 $m,n$ 互素且结果为整数，$n$ 必须整除 $k$。令 $k=nt$，则 $tm^2=29^3$。", "所以 $m$ 只能为 $1$ 或 $29$。若 $m=1$，则需 $n^2-1$ 为正平方，即 $(n-u)(n+u)=1$，只能得到退化情形，故 $m=29$。", "设本原勾股数组的另一条直角边为 $u$，则 $(n-u)(n+u)=n^2-u^2=29^2$。非退化因子对为 $1,29^2$，故 $n=(1+841)/2=421$，从而 $m+n=450$。"]
+    }]
+  },
+  "aime-1994-q11": {
+    "summary": "Ninety-four identical $4\\times10\\times19$ inch bricks are stacked into a tower, one brick per level. Each brick may contribute $4$, $10$, or $19$ inches to the height. How many distinct total heights are possible?",
+    "summaryZh": "把 $94$ 块尺寸为 $4\\times10\\times19$ 英寸的相同砖逐层堆成塔。每块砖可选择让 $4$、$10$ 或 $19$ 英寸的一边作为竖直高度。总塔高共有多少种不同可能？",
+    "answer": "465", "answerZh": "465",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/11",
+    "methods": [{
+      "title": "Count attainable increments by parity intervals", "titleZh": "按奇偶区间计数可达增量",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Diophantine counting","zh":"不定方程计数"},{"en":"Parity","zh":"奇偶性"}],
+      "steps": ["Start from height $94\\cdot4=376$. If $b$ bricks contribute $10$ and $c$ contribute $19$, the height is $376+6b+15c=376+3v$, where $v=2b+5c$ and $b,c\\ge0$, $b+c\\le94$.", "For fixed $c$, $b=0,1,\\ldots,94-c$, so $v$ runs by twos from $5c$ through $188+3c$.", "Combining the even-$c$ intervals yields all even $v$ from $0$ to $464$ and also $470$, missing only $466,468$. The odd-$c$ intervals yield all odd $v$ from $5$ to $461$ and also $465,467$, missing $1,3,463,469$.", "Thus among the $471$ integers $0,1,\\ldots,470$, exactly six are unattainable. Hence there are $471-6=465$ distinct heights."],
+      "stepsZh": ["先令所有砖都贡献 $4$ 英寸，基准高度为 $94\\cdot4=376$。若有 $b$ 块贡献 $10$ 英寸、$c$ 块贡献 $19$ 英寸，则总高为 $376+6b+15c=376+3v$，其中 $v=2b+5c$，且 $b,c\\ge0,b+c\\le94$。", "固定 $c$ 后，$b=0,1,\\ldots,94-c$，故 $v$ 从 $5c$ 到 $188+3c$，每次增加 $2$。", "合并偶数 $c$ 的区间，可得到 $0$ 到 $464$ 的所有偶数以及 $470$，只缺 $466,468$；合并奇数 $c$ 的区间，可得到 $5$ 到 $461$ 的所有奇数以及 $465,467$，只缺 $1,3,463,469$。", "所以在 $0,1,\\ldots,470$ 共 $471$ 个整数中恰有六个不可达，不同塔高共有 $471-6=465$ 种。"]
+    }]
+  },
+  "aime-1994-q12": {
+    "summary": "A $24$ m by $52$ m rectangle is to be completely partitioned into congruent squares whose sides are parallel to the field edges. At most $1994$ m of internal fencing may be used. Find the largest possible number of square plots.",
+    "summaryZh": "把一个 $24$ 米乘 $52$ 米的长方形场地完整划分为全等正方形，正方形边与场地边平行，内部围栏总长不超过 $1994$ 米。求最多可划分出的正方形试验区数量。",
+    "answer": "702", "answerZh": "702",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/12",
+    "methods": [{
+      "title": "Parameterize every square grid", "titleZh": "参数化所有正方形网格",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Tiling","zh":"铺砌"},{"en":"Integer optimization","zh":"整数优化"}],
+      "steps": ["If the grid has $m$ rows along the $24$-meter side and $n$ columns along the $52$-meter side, equal square side lengths require $24/m=52/n$, so $m:n=6:13$.", "Write $m=6k,n=13k$. Each square then has side $4/k$.", "There are $m-1$ internal fences of length $52$ and $n-1$ of length $24$. Their total length is $52(6k-1)+24(13k-1)=624k-76$.", "The inequality $624k-76\\le1994$ gives $k\\le3$. At $k=3$, the number of plots is $(6k)(13k)=78k^2=702$."],
+      "stepsZh": ["若沿 $24$ 米边分成 $m$ 行、沿 $52$ 米边分成 $n$ 列，则正方形边长相等要求 $24/m=52/n$，所以 $m:n=6:13$。", "令 $m=6k,n=13k$，每个正方形边长为 $4/k$。", "内部共有 $m-1$ 条长 $52$ 米的围栏和 $n-1$ 条长 $24$ 米的围栏，总长为 $52(6k-1)+24(13k-1)=624k-76$。", "由 $624k-76\\le1994$ 得 $k\\le3$。取 $k=3$ 时小区数为 $(6k)(13k)=78k^2=702$。"]
+    }]
+  },
+  "aime-1994-q13": {
+    "summary": "The ten roots of $x^{10}+(13x-1)^{10}=0$ occur as five conjugate pairs $r_j,\\overline{r_j}$. Find $\\sum_{j=1}^{5}1/(r_j\\overline{r_j})$.",
+    "summaryZh": "方程 $x^{10}+(13x-1)^{10}=0$ 的十个根组成五对共轭复根 $r_j,\\overline{r_j}$。求 $\\sum_{j=1}^{5}1/(r_j\\overline{r_j})$。",
+    "answer": "850", "answerZh": "850",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/13",
+    "methods": [{
+      "title": "Transform the roots to the roots of $z^{10}+1$", "titleZh": "把根变换为 $z^{10}+1$ 的根",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Roots of unity","zh":"单位根"},{"en":"Complex modulus","zh":"复数模"}],
+      "steps": ["For a root $x$, set $\\zeta=x/(13x-1)$. The equation becomes $\\zeta^{10}=-1$, so the ten values of $\\zeta$ are exactly the roots of $z^{10}+1$ and satisfy $|\\zeta|=1$.", "Solving for $x$ gives $x=\\zeta/(13\\zeta-1)$ and $1/x=13-\\zeta^{-1}$.", "Therefore $1/|x|^2=|13-\\zeta^{-1}|^2=170-13(\\zeta+\\overline\\zeta)$.", "Summing one term for each conjugate pair is equivalent to taking half the sum over all ten $\\zeta$ values. Their sum is $0$, so the required sum is $5\\cdot170=850$."],
+      "stepsZh": ["对任一根 $x$，令 $\\zeta=x/(13x-1)$。原方程化为 $\\zeta^{10}=-1$，所以十个 $\\zeta$ 恰为 $z^{10}+1$ 的全部根，且 $|\\zeta|=1$。", "反解得到 $x=\\zeta/(13\\zeta-1)$，故 $1/x=13-\\zeta^{-1}$。", "于是 $1/|x|^2=|13-\\zeta^{-1}|^2=170-13(\\zeta+\\overline\\zeta)$。", "每对共轭根取一项，等于对十个 $\\zeta$ 全部求和后除以 $2$。这些根之和为 $0$，故所求为 $5\\cdot170=850$。"]
+    }]
+  },
+  "aime-1994-q14": {
+    "summary": "Segments $BA$ and $BC$ form an angle of $\\beta=1.994^\\circ$ at $B$ and have equal length. A light ray arrives at endpoint $C$ from outside the angle, making incidence angle $\\alpha=19.94^\\circ$ with $BC$, reflects into the angle, and thereafter reflects from the finite segments $AB$ and $BC$ with incidence angle equal to reflection angle. Count all bounces, including the first at $C$.",
+    "summaryZh": "线段 $BA$ 与 $BC$ 在 $B$ 点夹角为 $\\beta=1.994^\\circ$，且 $AB=BC$。一束光从夹角外射到端点 $C$，与 $BC$ 的入射角为 $\\alpha=19.94^\\circ$；光线反射进入夹角后，继续在有限线段 $AB,BC$ 上按“入射角等于反射角”反射。求总反射次数，包含在 $C$ 点的第一次反射。",
+    "answer": "071", "answerZh": "071",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/14",
+    "methods": [{
+      "title": "Unfold the reflected wedge", "titleZh": "展开反射后的角域",
+      "credit": "Problem used with MAA permission by LIVE; diagram replaced by an equivalent verbal description; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Reflection unfolding","zh":"反射展开"},{"en":"Angle inequalities","zh":"角度不等式"}],
+      "steps": ["Instead of reflecting the ray at each bounce, reflect the next copy of the two-segment angle. In this unfolded picture the ray is straight and crosses successive boundary rays.", "After $k$ reflections beyond the initial bounce at $C$, the relevant boundary ray has turned through $k\\beta$ from the original one.", "Because $AB=BC$, the crossing point remains on the finite segments exactly while $k\\beta\\le180^\\circ-2\\alpha=140.12^\\circ$.", "Now $70(1.994^\\circ)=139.58^\\circ$ but $71(1.994^\\circ)=141.574^\\circ$. Thus there are $70$ further bounces after the first, for a total of $71$, entered as $071$."],
+      "stepsZh": ["把每次反射后的角域镜像展开，而不让光线折转；在展开图中，光线成为一条直线，依次穿过各个边界射线。", "在 $C$ 点首次反射之后再发生 $k$ 次反射时，相应边界射线相对原边已经转过 $k\\beta$。", "由于 $AB=BC$，交点仍落在有限线段上的充要条件是 $k\\beta\\le180^\\circ-2\\alpha=140.12^\\circ$。", "$70(1.994^\\circ)=139.58^\\circ$，而 $71(1.994^\\circ)=141.574^\\circ$。所以首次反射后还能反射 $70$ 次，总数为 $71$，答案写作 $071$。"]
+    }]
+  },
+  "aime-1994-q15": {
+    "summary": "Point $P$ lies on or inside right triangle $ABC$, where $AB=36$, $AC=72$, and $\\angle B=90^\\circ$. Folding each vertex $A,B,C$ onto $P$ creates the perpendicular-bisector crease of that vertex and $P$. Call $P$ a fold point if the three creases have no intersection inside the paper. If the area of all fold points is $q\\pi-r\\sqrt s$, with $s$ squarefree, find $q+r+s$.",
+    "summaryZh": "点 $P$ 位于直角三角形纸片 $ABC$ 上或内部，其中 $AB=36,AC=72,\\angle B=90^\\circ$。把顶点 $A,B,C$ 分别折到 $P$ 时，每条折痕是相应顶点与 $P$ 连线的垂直平分线。若三条折痕在纸片内部互不相交，则称 $P$ 为折点。所有折点区域的面积为 $q\\pi-r\\sqrt s$，其中 $s$ 无平方因子，求 $q+r+s$。",
+    "answer": "597", "answerZh": "597",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1994/problem/15",
+    "methods": [{
+      "title": "Convert crease intersections to a two-disk lens", "titleZh": "把折痕交点条件化为两圆盘透镜",
+      "credit": "Problem used with MAA permission by LIVE; solution independently rewritten and verified for this site.",
+      "topics": [{"en":"Perpendicular bisectors","zh":"垂直平分线"},{"en":"Circular segments","zh":"圆弓形面积"}],
+      "steps": ["Two vertex-to-$P$ creases meet at the circumcenter of the triangle formed by those two vertices and $P$. Put $B=(0,0)$, $A=(36,0)$, and $C=(0,36\\sqrt3)$, since $BC=\\sqrt{72^2-36^2}=36\\sqrt3$.", "For the pair $A,B$, their two creases meet outside the paper exactly when $P$ lies inside the disk with diameter $AB$; the same coordinate calculation for $B,C$ gives the disk with diameter $BC$. The disk with diameter $AC$ contains the whole right triangle, and its corresponding intersection lies across $AC$, so it adds no further restriction.", "Hence the fold-point set is the lens common to the two disks. Their radii are $18$ and $18\\sqrt3$, their centers are $36$ apart, and the lens is made of circular segments with central angles $120^\\circ$ and $60^\\circ$.", "Its area is $[(\\pi/3)18^2-\\tfrac12 18^2\\sin120^\\circ]+[(\\pi/6)(18\\sqrt3)^2-\\tfrac12(18\\sqrt3)^2\\sin60^\\circ]=270\\pi-324\\sqrt3$.", "Thus $(q,r,s)=(270,324,3)$ and $q+r+s=597$."],
+      "stepsZh": ["任意两个“顶点折到 $P$”的折痕交于由这两个顶点和 $P$ 构成的三角形的外心。取 $B=(0,0)$、$A=(36,0)$、$C=(0,36\\sqrt3)$，因为 $BC=\\sqrt{72^2-36^2}=36\\sqrt3$。", "对顶点对 $A,B$，坐标计算表明两条折痕的交点位于纸片外，当且仅当 $P$ 位于以 $AB$ 为直径的圆盘内；对 $B,C$ 同理，得到以 $BC$ 为直径的圆盘。以 $AC$ 为直径的圆盘包含整个直角三角形，相应交点在 $AC$ 另一侧，不再增加限制。", "因此折点集合就是上述两个圆盘的交叠透镜。两圆半径分别为 $18$ 与 $18\\sqrt3$，圆心距为 $36$；透镜由圆心角 $120^\\circ$ 与 $60^\\circ$ 的两个圆弓形组成。", "其面积为 $[(\\pi/3)18^2-\\tfrac12 18^2\\sin120^\\circ]+[(\\pi/6)(18\\sqrt3)^2-\\tfrac12(18\\sqrt3)^2\\sin60^\\circ]=270\\pi-324\\sqrt3$。", "故 $(q,r,s)=(270,324,3)$，$q+r+s=597$。"]
+    }]
+  }
+}
