@@ -1,0 +1,130 @@
+{
+  "bmo2-2016-q1": {
+    "summary": "Three circles with radii $r_1,r_2,r_3$ are pairwise externally tangent and touch the same straight line at $A,B,C$, respectively, with $B$ between $A$ and $C$. Prove that $$16(r_1+r_2+r_3)\\ge 9(AB+BC+CA).$$",
+    "summaryZh": "三个半径分别为 $r_1,r_2,r_3$ 的圆两两外切，并分别在 $A,B,C$ 三点与同一直线相切，其中 $B$ 位于 $A,C$ 之间。证明 $$16(r_1+r_2+r_3)\\ge 9(AB+BC+CA).$$",
+    "answer": "The inequality holds, with equality exactly when $r_1=r_3=4r_2$.",
+    "answerZh": "不等式成立；等号恰在 $r_1=r_3=4r_2$ 时取得。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2016.pdf#page=1",
+    "methods": [
+      {
+        "title": "Translate the tangencies into one quadratic inequality",
+        "titleZh": "把相切条件化为一个二次不等式",
+        "topics": [
+          {"en": "Tangent circles", "zh": "相切圆"},
+          {"en": "Algebraic inequalities", "zh": "代数不等式"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "If two circles of radii $r_i,r_j$ touch each other and the same line, the distance between their points of contact with the line is $2\\sqrt{r_ir_j}$. Put $x=\\sqrt{r_1}$, $y=\\sqrt{r_2}$ and $z=\\sqrt{r_3}$. Then $$AB=2xy,\\qquad BC=2yz,\\qquad CA=2xz.$$",
+          "Because $B$ lies between $A$ and $C$, $CA=AB+BC$. Hence $$xz=y(x+z).\\tag{1}$$ Also $AB+BC+CA=4xz=4y(x+z)$ by (1). The required inequality is therefore equivalent to $$4(x^2+y^2+z^2)\\ge9y(x+z).\\tag{2}$$",
+          "Let $s=x+z$ and $t=xz/s^2$. Since $(x-z)^2\\ge0$, we have $0<t\\le1/4$. Equation (1) gives $y=ts$, while $x^2+z^2=s^2-2xz=s^2(1-2t)$. After division by $s^2$, inequality (2) becomes $$4(1-2t+t^2)\\ge9t.$$",
+          "The difference factors as $$4t^2-17t+4=(4t-1)(t-4).$$ Both factors are non-positive for $0<t\\le1/4$, so their product is non-negative. This proves the inequality.",
+          "Equality requires $t=1/4$, hence $x=z$ and $y=xz/(x+z)=x/2$. Consequently $r_1=r_3=x^2=4y^2=4r_2$. Conversely these ratios satisfy all the equalities, so the equality condition is exact."
+        ],
+        "stepsZh": [
+          "若半径为 $r_i,r_j$ 的两个圆彼此外切且都与同一直线相切，则它们在该直线上的切点距离为 $2\\sqrt{r_ir_j}$。令 $x=\\sqrt{r_1}$、$y=\\sqrt{r_2}$、$z=\\sqrt{r_3}$，于是 $$AB=2xy,\\qquad BC=2yz,\\qquad CA=2xz.$$",
+          "由于 $B$ 位于 $A,C$ 之间，$CA=AB+BC$，从而 $$xz=y(x+z).\\tag{1}$$ 再由 (1) 得 $AB+BC+CA=4xz=4y(x+z)$。原不等式等价于 $$4(x^2+y^2+z^2)\\ge9y(x+z).\\tag{2}$$",
+          "令 $s=x+z$，$t=xz/s^2$。由 $(x-z)^2\\ge0$ 可知 $0<t\\le1/4$。式 (1) 给出 $y=ts$，并且 $x^2+z^2=s^2-2xz=s^2(1-2t)$。将 (2) 除以 $s^2$，只需证明 $$4(1-2t+t^2)\\ge9t.$$",
+          "两边之差可因式分解为 $$4t^2-17t+4=(4t-1)(t-4).$$ 当 $0<t\\le1/4$ 时，两个因子都不大于零，故乘积非负，不等式得证。",
+          "等号要求 $t=1/4$，所以 $x=z$，且 $y=xz/(x+z)=x/2$。因此 $r_1=r_3=x^2=4y^2=4r_2$。反过来，这一半径比例确实使上述各步取等，故等号条件完整。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2016-q2": {
+    "summary": "Alison has secretly ranked $20$ hockey teams. In one query Benjamin names three teams; Alison chooses to identify either the strongest or the weakest of those three, stating which kind of extreme she has identified. Benjamin may make arbitrarily many queries. Find the largest $N$ for which he can always certify a sequence $T_1,T_2,\\ldots,T_N$ with each $T_i$ stronger than $T_{i+1}$ in Alison's ranking.",
+    "summaryZh": "Alison 暗中把 $20$ 支冰球队按强弱排成一列。每次 Benjamin 指出三队，Alison 可以选择说明其中最强的一队或最弱的一队，并说明她给出的是哪一种极值。Benjamin 可询问任意多次。求最大的 $N$，使他总能确认一个序列 $T_1,T_2,\\ldots,T_N$，且在 Alison 的排序中每个 $T_i$ 都强于 $T_{i+1}$。",
+    "answer": "$N=10$.",
+    "answerZh": "$N=10$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2016.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reduce the unknown-comparison graph to a matching",
+        "titleZh": "把未知比较图降为一个匹配",
+        "topics": [
+          {"en": "Graph invariants", "zh": "图不变量"},
+          {"en": "Adversarial strategies", "zh": "对手策略"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"}
+        ],
+        "steps": [
+          "Join two teams by an edge whenever Benjamin does not yet know which of them is stronger. Suppose a vertex $U$ has two neighbours $V,W$. Benjamin queries $U,V,W$. If Alison names $U$ as an extreme, both $UV$ and $UW$ become known; if she names $V$ or $W$, at least the edge joining that named team to $U$ becomes known. Thus every such query removes at least one of the two chosen unknown edges and never creates a new one.",
+          "Benjamin repeats this operation while some vertex has degree at least $2$. There are only finitely many edges, so eventually every vertex has degree at most $1$. Every component of the remaining unknown-comparison graph then has one or two vertices.",
+          "There are therefore at least $10$ components. Choose one team from each of ten components. No two selected teams are joined by an unknown edge, so Benjamin knows the result of every pairwise comparison among them. Since all answers come from one total ranking, he can put these ten teams in a completely certified strongest-to-weakest order. Hence $N\\ge10$.",
+          "For the reverse bound, Alison may arrange the teams in ten adjacent pairs in her secret order: ranks $(1,2),(3,4),\\ldots,(19,20)$. She answers so that the two members of every pair remain indistinguishable. If a query contains both members of one pair, its third team lies wholly above or wholly below that adjacent pair, so Alison names the third team as the strongest or weakest. If the three teams come from three different pairs, she names the member belonging to the highest or lowest of those three pairs.",
+          "Every reply remains valid if the two members of any adjacent pair are interchanged. Therefore Benjamin can never certify which member of a pair is stronger. Any sequence of $11$ teams contains two from the same one of the ten pairs; a certified chain would, by transitivity, certify their relative order, which is impossible under the two indistinguishable rankings. Thus $N\\le10$, and the optimum is $10$."
+        ],
+        "stepsZh": [
+          "若 Benjamin 还不知道两队中哪一队更强，就在对应的两个顶点之间连边。假设顶点 $U$ 有两个邻点 $V,W$，Benjamin 就询问 $U,V,W$。若 Alison 把 $U$ 说成一个极值，则 $UV,UW$ 两条边都变成已知；若她指出 $V$ 或 $W$，至少能确定该队与 $U$ 的强弱。因此每次这样的询问都至少删去所选的两条未知边之一，而且不会产生新的未知边。",
+          "只要还有顶点的度数至少为 $2$，Benjamin 就重复上述操作。边数有限，所以过程最终停止；此时每个顶点的度数至多为 $1$。于是未知比较图的每个连通分量只含一个或两个顶点。",
+          "因此至少有 $10$ 个连通分量。从其中十个分量各选一队，任意两支入选队之间都没有未知边，所以 Benjamin 知道它们之间的每一次两两比较。所有回答都来自同一个全序，故他能把这十队排成一个完全确认的由强到弱序列。因此 $N\\ge10$。",
+          "为证明不能保证更多，Alison 可以在秘密排序中把队伍分成十个相邻对：名次 $(1,2),(3,4),\\ldots,(19,20)$，并始终让每对内部两队不可区分。若一次询问包含同一对的两队，则第三队必定同时强于二者或同时弱于二者，Alison 就把第三队说成最强或最弱；若三队来自三个不同的对，她就指出所属相邻对最高或最低的那一队。",
+          "把任意一个相邻对的两个成员交换后，所有这些回答仍然正确，所以 Benjamin 永远无法确认该对内部的强弱。任取 $11$ 支队，由抽屉原理，其中两队必属于同一相邻对；若这 $11$ 队构成一条已确认的链，则由传递性也会确认这两队的相对次序，与不可区分性矛盾。因此 $N\\le10$，最优值为 $10$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2016-q3": {
+    "summary": "Let $ABCD$ be a cyclic quadrilateral. Its diagonals $AC$ and $BD$ meet at $P$, while the extended lines $DA$ and $CB$ meet at $Q$. Let $E$ be the midpoint of $AB$. Prove that if $PQ\\perp AC$, then $PE\\perp BC$.",
+    "summaryZh": "设 $ABCD$ 为圆内接四边形，对角线 $AC,BD$ 交于 $P$，直线 $DA,CB$ 延长后交于 $Q$，且 $E$ 是 $AB$ 的中点。证明：若 $PQ\\perp AC$，则 $PE\\perp BC$。",
+    "answer": "$PE\\perp BC$.",
+    "answerZh": "$PE\\perp BC$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2016.pdf#page=1",
+    "methods": [
+      {
+        "title": "Use directed coordinates on the two diagonals",
+        "titleZh": "在两条对角线上使用有向坐标",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Directed coordinates", "zh": "有向坐标"},
+          {"en": "Dot products", "zh": "点积"}
+        ],
+        "steps": [
+          "Take $P$ as the origin, $AC$ as the $x$-axis, and $PQ$ as the $y$-axis. Using signed coordinates along the two diagonals, write $$A=(a,0),\\quad C=(c,0),\\quad B=(b,mb),\\quad D=(d,md),$$ where the line $BD$ has slope $m$.",
+          "The line $AD$ meets the $y$-axis at height $mad/(a-d)$, while $BC$ meets it at height $mbc/(c-b)$. Since both intersections are $Q$, $$\\frac{ad}{a-d}=\\frac{bc}{c-b}.$$ Rearranging gives $$d\\bigl(c(a+b)-ab\\bigr)=abc.\\tag{1}$$",
+          "Because $A,B,C,D$ are concyclic, the intersecting-chords theorem at $P$, interpreted with directed lengths, gives $$ac=(1+m^2)bd.\\tag{2}$$ The factor $1+m^2$ appears because $(b,mb)$ has distance parameter $b\\sqrt{1+m^2}$ along $BD$.",
+          "The midpoint is $E=((a+b)/2,mb/2)$, and a direction vector for $BC$ is $(c-b,-mb)$. Twice their dot product is $$2\\overrightarrow{PE}\\cdot\\overrightarrow{BC}=(a+b)(c-b)-m^2b^2.$$",
+          "From (2), $m^2b^2=acb/d-b^2$. Hence the last expression equals $$c(a+b)-ab-\\frac{acb}{d}=\\frac{d(c(a+b)-ab)-abc}{d}=0$$ by (1). Therefore the direction vectors of $PE$ and $BC$ have zero dot product, proving $PE\\perp BC$."
+        ],
+        "stepsZh": [
+          "以 $P$ 为原点，以 $AC$ 为 $x$ 轴；由于 $PQ\\perp AC$，可把 $PQ$ 取为 $y$ 轴。沿两条对角线使用有向坐标，写成 $$A=(a,0),\\quad C=(c,0),\\quad B=(b,mb),\\quad D=(d,md),$$ 其中直线 $BD$ 的斜率为 $m$。",
+          "直线 $AD$ 与 $y$ 轴交点的纵坐标是 $mad/(a-d)$，直线 $BC$ 与 $y$ 轴交点的纵坐标是 $mbc/(c-b)$。二者都是点 $Q$，所以 $$\\frac{ad}{a-d}=\\frac{bc}{c-b}.$$ 整理得 $$d\\bigl(c(a+b)-ab\\bigr)=abc.\\tag{1}$$",
+          "因为 $A,B,C,D$ 共圆，在 $P$ 点使用带方向的相交弦定理可得 $$ac=(1+m^2)bd.\\tag{2}$$ 这里出现因子 $1+m^2$，是因为点 $(b,mb)$ 在直线 $BD$ 上对应的有向长度为 $b\\sqrt{1+m^2}$。",
+          "中点 $E=((a+b)/2,mb/2)$，而 $BC$ 的一个方向向量为 $(c-b,-mb)$。二者点积的两倍为 $$2\\overrightarrow{PE}\\cdot\\overrightarrow{BC}=(a+b)(c-b)-m^2b^2.$$",
+          "由 (2)，$m^2b^2=acb/d-b^2$。因此上式等于 $$c(a+b)-ab-\\frac{acb}{d}=\\frac{d(c(a+b)-ab)-abc}{d}=0,$$ 最后一步使用了 (1)。所以 $PE$ 与 $BC$ 的方向向量点积为零，即 $PE\\perp BC$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2016-q4": {
+    "summary": "Let $p$ be a prime and let $u,v$ be distinct positive integers such that $p^2$ is the arithmetic mean of $u^2$ and $v^2$. Prove that $2p-u-v$ is either a perfect square or twice a perfect square.",
+    "summaryZh": "设 $p$ 为素数，$u,v$ 为不同的正整数，且 $p^2$ 是 $u^2,v^2$ 的算术平均数。证明 $2p-u-v$ 是一个完全平方数或一个完全平方数的两倍。",
+    "answer": "$2p-u-v$ is a positive square or twice a positive square.",
+    "answerZh": "$2p-u-v$ 是一个正的完全平方数或正的完全平方数的两倍。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2016.pdf#page=1",
+    "methods": [
+      {
+        "title": "Convert the mean condition into a primitive Pythagorean triple",
+        "titleZh": "把平均数条件转化为本原勾股数组",
+        "topics": [
+          {"en": "Primitive Pythagorean triples", "zh": "本原勾股数组"},
+          {"en": "Parity", "zh": "奇偶性"},
+          {"en": "Prime numbers", "zh": "素数"}
+        ],
+        "steps": [
+          "The hypothesis is $$u^2+v^2=2p^2.\\tag{1}$$ The case $p=2$ would give $u^2+v^2=8$, whose only positive solution is $u=v=2$, contrary to distinctness. Hence $p$ is odd. Reducing (1) modulo $4$ then shows that both $u$ and $v$ are odd.",
+          "Set $$x=\\frac{u+v}{2},\\qquad y=\\frac{|u-v|}{2}.$$ These are positive integers, and the identity $(u+v)^2+(u-v)^2=2(u^2+v^2)$ gives $$x^2+y^2=p^2.\\tag{2}$$ Moreover $\\gcd(x,y)$ divides $p$. It cannot equal $p$, since then positive $x,y$ would make $x^2+y^2\\ge2p^2$. Thus $\\gcd(x,y)=1$.",
+          "Equation (2) is therefore a primitive Pythagorean triple with prime hypotenuse. There exist coprime integers $m>n>0$ of opposite parity such that $p=m^2+n^2$, and the two legs $x,y$ are $m^2-n^2$ and $2mn$ in some order.",
+          "Since $u+v=2x$, the desired number is $$2p-u-v=2(p-x).\\tag{3}$$ If $x=m^2-n^2$, then (3) is $$2\\bigl(m^2+n^2-(m^2-n^2)\\bigr)=4n^2=(2n)^2,$$ a square.",
+          "If instead $x=2mn$, then (3) is $$2(m^2+n^2-2mn)=2(m-n)^2,$$ twice a square. These are the only two possibilities, so the assertion follows."
+        ],
+        "stepsZh": [
+          "题设等价于 $$u^2+v^2=2p^2.\\tag{1}$$ 若 $p=2$，则 $u^2+v^2=8$，其正整数解只有 $u=v=2$，与二者不同矛盾。因此 $p$ 为奇素数。再把 (1) 对 $4$ 取模，可知 $u,v$ 都是奇数。",
+          "令 $$x=\\frac{u+v}{2},\\qquad y=\\frac{|u-v|}{2}.$$ 它们都是正整数。由恒等式 $(u+v)^2+(u-v)^2=2(u^2+v^2)$ 得 $$x^2+y^2=p^2.\\tag{2}$$ 此外，$\\gcd(x,y)$ 必整除 $p$；它不可能等于 $p$，否则正整数 $x,y$ 会使 $x^2+y^2\\ge2p^2$。故 $\\gcd(x,y)=1$。",
+          "所以 (2) 给出一个斜边为素数的本原勾股数组。存在互素且奇偶性相反的整数 $m>n>0$，使得 $p=m^2+n^2$，而两条直角边 $x,y$ 按某种次序分别为 $m^2-n^2$ 与 $2mn$。",
+          "因为 $u+v=2x$，所求整数为 $$2p-u-v=2(p-x).\\tag{3}$$ 若 $x=m^2-n^2$，则 (3) 等于 $$2\\bigl(m^2+n^2-(m^2-n^2)\\bigr)=4n^2=(2n)^2,$$ 是完全平方数。",
+          "若 $x=2mn$，则 (3) 等于 $$2(m^2+n^2-2mn)=2(m-n)^2,$$ 是完全平方数的两倍。两种情形已经穷尽，结论得证。"
+        ]
+      }
+    ]
+  }
+}
