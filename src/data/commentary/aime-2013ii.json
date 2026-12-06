@@ -1,0 +1,352 @@
+{
+  "aime-2013ii-q1": {
+    "summary": "A proposed metric clock divides a day into 10 hours of 100 minutes each. Thus midnight is 0:00 and ordinary 6:00 PM is metric 7:50. What three-digit display $A:BC$ represents ordinary 6:36 AM? Report $100A+10B+C$.",
+    "summaryZh": "一种公制时钟把一天分成 10 小时、每小时 100 分钟；午夜为 0:00，普通时间下午 6:00 对应公制 7:50。普通时间上午 6:36 对应的显示为 $A:BC$，求 $100A+10B+C$。",
+    "answer": "275",
+    "answerZh": "275",
+    "methods": [
+      {
+        "title": "Convert the fraction of a day",
+        "titleZh": "按一天所占比例换算",
+        "topics": [{"en": "Unit conversion", "zh": "单位换算"}, {"en": "Ratios", "zh": "比例"}],
+        "steps": [
+          "Ordinary 6:36 AM is $6\\cdot60+36=396$ minutes after midnight, while an ordinary day has $1440$ minutes.",
+          "A metric day has $1000$ metric minutes, so the new time is $1000(396/1440)=275$ metric minutes, displayed as $2:75$. Hence the requested number is $275$."
+        ],
+        "stepsZh": [
+          "普通时间上午 6:36 距午夜 $6\\cdot60+36=396$ 分钟，而一天共有 $1440$ 分钟。",
+          "公制一天共有 $1000$ 分钟，因此对应 $1000(396/1440)=275$ 公制分钟，即显示为 $2:75$。所求为 $275$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/1"
+  },
+  "aime-2013ii-q2": {
+    "summary": "Positive integers $a,b$ satisfy $\\log_2\\!\\left(\\log_{2^a}\\!\\left(\\log_{2^b}(2^{1000})\\right)\\right)=0$. Find the sum of every possible value of $a+b$.",
+    "summaryZh": "正整数 $a,b$ 满足 $\\log_2\\!\\left(\\log_{2^a}\\!\\left(\\log_{2^b}(2^{1000})\\right)\\right)=0$。求所有可能的 $a+b$ 之和。",
+    "answer": "881",
+    "answerZh": "881",
+    "methods": [
+      {
+        "title": "Undo the logarithms",
+        "titleZh": "逐层还原对数",
+        "topics": [{"en": "Logarithms", "zh": "对数"}, {"en": "Prime factorization", "zh": "质因数分解"}],
+        "steps": [
+          "The outer logarithm being zero makes the next expression equal to $1$. Therefore $\\log_{2^b}(2^{1000})=2^a$, so $b2^a=1000=2^3\\cdot125$.",
+          "Because $a,b$ are positive integers, $a=1,2,3$, giving $b=500,250,125$. The sum is $(1+500)+(2+250)+(3+125)=881$."
+        ],
+        "stepsZh": [
+          "最外层对数为零，故其真数为 $1$。于是 $\\log_{2^b}(2^{1000})=2^a$，从而 $b2^a=1000=2^3\\cdot125$。",
+          "因 $a,b$ 均为正整数，只能有 $a=1,2,3$，相应 $b=500,250,125$。总和为 $(1+500)+(2+250)+(3+125)=881$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/2"
+  },
+  "aime-2013ii-q3": {
+    "summary": "A 119-cm candle needs $10k$ seconds to burn its $k$th centimeter from the top. If its total burning time is $T$, its height after $T/2$ seconds is $h$ centimeters. Find $10h$.",
+    "summaryZh": "一支高 119 厘米的蜡烛从顶端起燃烧第 $k$ 厘米需要 $10k$ 秒。若全部燃尽需 $T$ 秒，燃烧 $T/2$ 秒后高度为 $h$ 厘米，求 $10h$。",
+    "answer": "350",
+    "answerZh": "350",
+    "methods": [
+      {
+        "title": "Sum the arithmetic progression",
+        "titleZh": "求等差数列之和",
+        "topics": [{"en": "Arithmetic series", "zh": "等差数列求和"}, {"en": "Quadratic equations", "zh": "二次方程"}],
+        "steps": [
+          "Burning the first $x$ centimeters takes $10(1+\\cdots+x)=5x(x+1)$ seconds. Hence $T=5\\cdot119\\cdot120=71400$.",
+          "At half time, $5x(x+1)=35700$, so $x(x+1)=7140=84\\cdot85$ and $x=84$. The remaining height is $h=119-84=35$, giving $10h=350$."
+        ],
+        "stepsZh": [
+          "燃烧前 $x$ 厘米需要 $10(1+\\cdots+x)=5x(x+1)$ 秒，因此 $T=5\\cdot119\\cdot120=71400$。",
+          "半程时 $5x(x+1)=35700$，即 $x(x+1)=7140=84\\cdot85$，所以已燃烧 $84$ 厘米。剩余 $h=119-84=35$，故 $10h=350$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/3"
+  },
+  "aime-2013ii-q4": {
+    "summary": "In the plane, $A=(1,0)$ and $B=(2,2\\sqrt3)$. Equilateral triangle $ABC$ is chosen with $C$ in the first quadrant. If its center is $P=(x,y)$ and $xy=p\\sqrt q/r$ in lowest radical form, find $p+q+r$.",
+    "summaryZh": "平面上 $A=(1,0),B=(2,2\\sqrt3)$。作等边三角形 $ABC$，且 $C$ 位于第一象限。若其中心 $P=(x,y)$ 且 $xy=p\\sqrt q/r$ 为最简根式，求 $p+q+r$。",
+    "answer": "040",
+    "answerZh": "040",
+    "methods": [
+      {
+        "title": "Rotate the side vector",
+        "titleZh": "旋转边向量",
+        "topics": [{"en": "Coordinate geometry", "zh": "解析几何"}, {"en": "Centroid", "zh": "重心"}],
+        "steps": [
+          "The midpoint of $AB$ is $(3/2,\\sqrt3)$. A perpendicular displacement of length $\\sqrt3|AB|/2$ equals $\\frac{\\sqrt3}{2}(2\\sqrt3,-1)$ for the first-quadrant choice, so $C=(9/2,\\sqrt3/2)$.",
+          "The center is the centroid: $P=((1+2+9/2)/3,(0+2\\sqrt3+\\sqrt3/2)/3)=(5/2,5\\sqrt3/6)$. Thus $xy=25\\sqrt3/12$ and $p+q+r=25+3+12=40$."
+        ],
+        "stepsZh": [
+          "$AB$ 的中点为 $(3/2,\\sqrt3)$。取指向第一象限的垂直位移 $\\frac{\\sqrt3}{2}(2\\sqrt3,-1)$，得到 $C=(9/2,\\sqrt3/2)$。",
+          "等边三角形中心即重心，故 $P=((1+2+9/2)/3,(0+2\\sqrt3+\\sqrt3/2)/3)=(5/2,5\\sqrt3/6)$。于是 $xy=25\\sqrt3/12$，答案为 $25+3+12=40$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/4"
+  },
+  "aime-2013ii-q5": {
+    "summary": "In equilateral triangle $ABC$, points $D,E$ trisect $BC$ in the order $B,D,E,C$. Write $\\sin\\angle DAE=a\\sqrt b/c$ in lowest radical form and find $a+b+c$.",
+    "summaryZh": "在等边三角形 $ABC$ 中，$D,E$ 按 $B,D,E,C$ 的顺序三等分 $BC$。将 $\\sin\\angle DAE$ 写成最简根式 $a\\sqrt b/c$，求 $a+b+c$。",
+    "answer": "020",
+    "answerZh": "020",
+    "methods": [
+      {
+        "title": "Compare areas",
+        "titleZh": "比较面积",
+        "topics": [{"en": "Law of cosines", "zh": "余弦定理"}, {"en": "Triangle area", "zh": "三角形面积"}],
+        "steps": [
+          "Scale the side to $6$. The law of cosines in $AEC$ gives $AE^2=6^2+2^2-24\\cos60^\\circ=28$; symmetry gives $AD=AE=2\\sqrt7$.",
+          "Because $DE/BC=1/3$, $[ADE]=[ABC]/3=3\\sqrt3$. Also $[ADE]=\\frac12(2\\sqrt7)^2\\sin\\angle DAE=14\\sin\\angle DAE$. Thus the sine is $3\\sqrt3/14$, and $a+b+c=20$."
+        ],
+        "stepsZh": [
+          "不妨令边长为 $6$。在 $AEC$ 中用余弦定理：$AE^2=6^2+2^2-24\\cos60^\\circ=28$；由对称性 $AD=AE=2\\sqrt7$。",
+          "因 $DE/BC=1/3$，有 $[ADE]=[ABC]/3=3\\sqrt3$。另一方面 $[ADE]=\\frac12(2\\sqrt7)^2\\sin\\angle DAE=14\\sin\\angle DAE$。故正弦值为 $3\\sqrt3/14$，答案为 $20$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/5"
+  },
+  "aime-2013ii-q6": {
+    "summary": "Find the least positive integer $N$ for which none of the 1000 consecutive integers $1000N,1000N+1,\\ldots,1000N+999$ is a perfect square.",
+    "summaryZh": "求最小正整数 $N$，使连续整数 $1000N,1000N+1,\\ldots,1000N+999$ 中没有完全平方数。",
+    "answer": "282",
+    "answerZh": "282",
+    "methods": [
+      {
+        "title": "Locate the first gap between squares",
+        "titleZh": "寻找平方数间的第一个空档",
+        "topics": [{"en": "Perfect squares", "zh": "完全平方数"}, {"en": "Bounding", "zh": "界估计"}],
+        "steps": [
+          "Consecutive squares differ by $2x+1$; a whole block of length $1000$ can first be skipped only for $x\\ge500$. Put $x=500+a$. Then $x^2=1000(250+a)+a^2$.",
+          "For $0\\le a\\le31$, these squares occupy blocks $250$ through $281$. At $a=31$, $531^2=281961$ and $532^2=283024$, so block $282000$ through $282999$ is skipped.",
+          "For $a\\le30$, $a^2+2a<999$, so the next square still enters the following block. Therefore no earlier block is empty and $N=282$."
+        ],
+        "stepsZh": [
+          "相邻平方数之差为 $2x+1$；只有 $x\\ge500$ 时才可能跨过整段 1000 个数。令 $x=500+a$，则 $x^2=1000(250+a)+a^2$。",
+          "当 $0\\le a\\le31$ 时，这些平方数依次占据编号 $250$ 至 $281$ 的区间。取 $a=31$，有 $531^2=281961$、$532^2=283024$，恰好跨过 $282000$ 至 $282999$。",
+          "对 $a\\le30$，有 $a^2+2a<999$，下一个平方数仍落入紧接的区间。因此此前没有空区间，最小 $N=282$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/6"
+  },
+  "aime-2013ii-q7": {
+    "summary": "Some clerks sort 1775 files at 30 files per clerk-hour. After each of the first three hours, the same number of remaining clerks leaves. The work ends after 3 hours 10 minutes. How many files were sorted in the first 1.5 hours?",
+    "summaryZh": "若干职员整理 1775 份文件，每人每小时整理 30 份。第 1、2、3 小时结束时均有相同人数离开，全部工作在 3 小时 10 分钟后完成。求前 1.5 小时整理的文件数。",
+    "answer": "945",
+    "answerZh": "945",
+    "methods": [
+      {
+        "title": "Solve the staffing equation",
+        "titleZh": "建立人数方程",
+        "topics": [{"en": "Diophantine equations", "zh": "丢番图方程"}, {"en": "Rates", "zh": "工程速率"}],
+        "steps": [
+          "Let $n$ clerks start and let $k$ leave each hour. Total output is $30n+30(n-k)+30(n-2k)+5(n-3k)=1775$, so $19n-21k=355$.",
+          "Modulo $19$, $k\\equiv3\\pmod{19}$. The feasible solution is $k=3,n=22$; the next value $k=22$ would make $n-3k<0$.",
+          "The first hour produces $30\\cdot22=660$ files and the next half-hour produces $15\\cdot19=285$, totaling $945$."
+        ],
+        "stepsZh": [
+          "设初始有 $n$ 人，每小时末离开 $k$ 人。总工作量满足 $30n+30(n-k)+30(n-2k)+5(n-3k)=1775$，即 $19n-21k=355$。",
+          "模 $19$ 得 $k\\equiv3\\pmod{19}$。可行解为 $k=3,n=22$；下一个 $k=22$ 会使 $n-3k<0$。",
+          "第一小时完成 $30\\cdot22=660$ 份，随后半小时完成 $15\\cdot19=285$ 份，共 $945$ 份。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/7"
+  },
+  "aime-2013ii-q8": {
+    "summary": "A cyclic hexagon has consecutive side lengths $22,22,20,22,22,20$. Its circumradius is $p+\\sqrt q$, where $p,q$ are positive integers. Find $p+q$.",
+    "summaryZh": "一个圆内接六边形的连续边长为 $22,22,20,22,22,20$。其外接圆半径为 $p+\\sqrt q$，其中 $p,q$ 为正整数。求 $p+q$。",
+    "answer": "272",
+    "answerZh": "272",
+    "methods": [
+      {
+        "title": "Use central angles",
+        "titleZh": "利用圆心角",
+        "topics": [{"en": "Chords", "zh": "弦"}, {"en": "Trigonometry", "zh": "三角函数"}],
+        "steps": [
+          "Let the central angles subtending chords $22$ and $20$ be $\\alpha$ and $\\beta$. Then $4\\alpha+2\\beta=360^\\circ$, hence $\\cos\\alpha=\\sin(\\beta/2)$.",
+          "If the radius is $r$, the half-chord formula gives $\\sin(\\beta/2)=10/r$. For chord $22$, the law of cosines gives $22^2=2r^2(1-\\cos\\alpha)$.",
+          "Thus $1-242/r^2=10/r$, or $r^2-10r-242=0$. The positive root is $r=5+\\sqrt{267}$, so $p+q=272$."
+        ],
+        "stepsZh": [
+          "设长度为 $22,20$ 的弦所对圆心角分别为 $\\alpha,\\beta$。由 $4\\alpha+2\\beta=360^\\circ$ 得 $\\cos\\alpha=\\sin(\\beta/2)$。",
+          "若半径为 $r$，半弦公式给出 $\\sin(\\beta/2)=10/r$。对弦 $22$ 用余弦定理得 $22^2=2r^2(1-\\cos\\alpha)$。",
+          "因此 $1-242/r^2=10/r$，即 $r^2-10r-242=0$。取正根 $r=5+\\sqrt{267}$，故 $p+q=272$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/8"
+  },
+  "aime-2013ii-q9": {
+    "summary": "A $7\\times1$ board is tiled by contiguous $m\\times1$ tiles of arbitrary positive integer lengths, each colored red, blue, or green. Count tilings that use all three colors, distinguishing a long tile from adjacent shorter tiles of the same color. Find the count modulo $1000$.",
+    "summaryZh": "用任意正整数长度的连续 $m\\times1$ 彩色砖完全覆盖 $7\\times1$ 棋盘，每块为红、蓝或绿；同色长砖与若干相邻短砖视为不同铺法。求三种颜色均出现的铺法数模 $1000$ 的余数。",
+    "answer": "106",
+    "answerZh": "106",
+    "methods": [
+      {
+        "title": "Inclusion-exclusion by colors",
+        "titleZh": "按颜色容斥",
+        "topics": [{"en": "Inclusion-exclusion", "zh": "容斥原理"}, {"en": "Compositions", "zh": "整数分拆"}],
+        "steps": [
+          "With $k$ available colors, choose the first tile's color in $k$ ways. At each of the next six boundaries, either extend the current tile or start a tile of one of $k$ colors, giving $k(k+1)^6$ tilings.",
+          "By inclusion-exclusion, the number using all three colors is $3\\cdot4^6-3(2\\cdot3^6)+3(1\\cdot2^6)=8106$.",
+          "Therefore the requested remainder is $106$."
+        ],
+        "stepsZh": [
+          "若可用 $k$ 种颜色，第一块砖的颜色有 $k$ 种选择；之后六个格间位置各可延长当前砖，或以 $k$ 种颜色之一新开一块，共有 $k(k+1)^6$ 种铺法。",
+          "容斥得三色均出现的铺法数为 $3\\cdot4^6-3(2\\cdot3^6)+3(1\\cdot2^6)=8106$。",
+          "所以模 $1000$ 的余数为 $106$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/9"
+  },
+  "aime-2013ii-q10": {
+    "summary": "A circle has center $O$ and radius $\\sqrt{13}$. Point $A$ satisfies $OA=4+\\sqrt{13}$, and $B$ is the circle point nearest $A$. A variable line through $A$ meets the circle at $K,L$. Express the maximum of $[BKL]$ as $(a-b\\sqrt c)/d$ in lowest form and find $a+b+c+d$.",
+    "summaryZh": "圆心为 $O$、半径为 $\\sqrt{13}$ 的圆外有点 $A$，且 $OA=4+\\sqrt{13}$；$B$ 为圆上离 $A$ 最近的点。过 $A$ 的动直线交圆于 $K,L$。将三角形 $BKL$ 的最大面积写成最简形式 $(a-b\\sqrt c)/d$，求 $a+b+c+d$。",
+    "answer": "146",
+    "answerZh": "146",
+    "methods": [
+      {
+        "title": "Scale from a central triangle",
+        "titleZh": "与圆心三角形比较",
+        "topics": [{"en": "Area ratios", "zh": "面积比"}, {"en": "Optimization", "zh": "最值"}],
+        "steps": [
+          "For any line through $A$, the perpendicular distances from $B$ and $O$ to that line are in the ratio $AB:AO=4:(4+\\sqrt{13})$. Hence $[BKL]/[OKL]=4/(4+\\sqrt{13})$.",
+          "Since $OK=OL=\\sqrt{13}$, $[OKL]=(13/2)\\sin\\angle KOL\\le13/2$. A perpendicular pair of radii realizes equality and its chord line can pass through the exterior point $A$.",
+          "The maximum is $\\frac{13}{2}\\frac4{4+\\sqrt{13}}=\\frac{104-26\\sqrt{13}}3$. Thus $a+b+c+d=104+26+13+3=146$."
+        ],
+        "stepsZh": [
+          "对任一过 $A$ 的直线，点 $B,O$ 到该直线的距离之比为 $AB:AO=4:(4+\\sqrt{13})$，所以 $[BKL]/[OKL]=4/(4+\\sqrt{13})$。",
+          "因 $OK=OL=\\sqrt{13}$，有 $[OKL]=(13/2)\\sin\\angle KOL\\le13/2$。取两条半径垂直时可以达到等号，相应弦所在直线可以延伸经过圆外点 $A$。",
+          "最大面积为 $\\frac{13}{2}\\frac4{4+\\sqrt{13}}=\\frac{104-26\\sqrt{13}}3$，故答案为 $104+26+13+3=146$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/10"
+  },
+  "aime-2013ii-q11": {
+    "summary": "Let $A=\\{1,2,3,4,5,6,7\\}$. Count functions $f:A\\to A$ for which $f(f(x))$ has the same value for every $x\\in A$, and find the count modulo $1000$.",
+    "summaryZh": "设 $A=\\{1,2,3,4,5,6,7\\}$。求满足 $f(f(x))$ 对所有 $x\\in A$ 都取同一值的函数 $f:A\\to A$ 的数量，并给出其模 $1000$ 的余数。",
+    "answer": "399",
+    "answerZh": "399",
+    "methods": [
+      {
+        "title": "Classify the image set",
+        "titleZh": "按原像集合分类",
+        "topics": [{"en": "Functions", "zh": "函数"}, {"en": "Combinatorial counting", "zh": "组合计数"}],
+        "steps": [
+          "Suppose $f(f(x))=a$ and put $S=f^{-1}(a)$. Then $a\\in S$, every value of $f$ lies in $S$, and each $x\\notin S$ must map into $S\\setminus\\{a\\}$. These conditions are also sufficient.",
+          "For $|S|=k$, choose $a$ in $7$ ways, the other members of $S$ in $\\binom6{k-1}$ ways, and images of the $7-k$ outside elements in $(k-1)^{7-k}$ ways.",
+          "Thus $N=7\\sum_{k=1}^7\\binom6{k-1}(k-1)^{7-k}=7(1057)=7399$, whose last three digits are $399$."
+        ],
+        "stepsZh": [
+          "设 $f(f(x))=a$，并令 $S=f^{-1}(a)$。则 $a\\in S$，$f$ 的所有函数值都在 $S$ 中，且每个 $x\\notin S$ 必须映到 $S\\setminus\\{a\\}$；反之这些条件也足够。",
+          "若 $|S|=k$，先有 $7$ 种方式选 $a$，再有 $\\binom6{k-1}$ 种方式选 $S$ 的其余元素；$S$ 外的 $7-k$ 个元素各有 $k-1$ 个像可选。",
+          "故 $N=7\\sum_{k=1}^7\\binom6{k-1}(k-1)^{7-k}=7(1057)=7399$，模 $1000$ 余 $399$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/11"
+  },
+  "aime-2013ii-q12": {
+    "summary": "Let $S$ contain all monic cubics $z^3+az^2+bz+c$ with integer coefficients. How many such polynomials have every root on one of the two circles $|z|=20$ or $|z|=13$?",
+    "summaryZh": "设 $S$ 为所有整系数首一三次多项式 $z^3+az^2+bz+c$ 的集合。求其中所有根都位于圆 $|z|=20$ 或 $|z|=13$ 上的多项式个数。",
+    "answer": "540",
+    "answerZh": "540",
+    "methods": [
+      {
+        "title": "Separate real and nonreal roots",
+        "titleZh": "区分实根与非实根",
+        "topics": [{"en": "Complex conjugate roots", "zh": "共轭复根"}, {"en": "Integer polynomials", "zh": "整系数多项式"}],
+        "steps": [
+          "If all roots are real, each is one of $\\pm20,\\pm13$. Choosing a multiset of three from four values gives $\\binom63=20$ polynomials.",
+          "Otherwise the roots are $k\\in\\{\\pm20,\\pm13\\}$ and $r\\pm si$, where $r^2+s^2$ is $400$ or $169$. Expansion shows all coefficients are integral exactly when $2r$ is an integer.",
+          "For radius $20$, the nonreal condition allows $2r=-39,-38,\\ldots,39$, giving $79$ choices; for radius $13$ it gives $51$. With four choices for $k$, this contributes $4(79+51)=520$. Total: $20+520=540$."
+        ],
+        "stepsZh": [
+          "若三根全为实数，每根只能是 $\\pm20,\\pm13$。从四个值中可重复选三个，得到 $\\binom63=20$ 个多项式。",
+          "否则根为 $k\\in\\{\\pm20,\\pm13\\}$ 与共轭对 $r\\pm si$，其中 $r^2+s^2$ 为 $400$ 或 $169$。展开可知系数全为整数当且仅当 $2r$ 为整数。",
+          "半径 $20$ 时非实条件给出 $2r=-39,-38,\\ldots,39$，共 $79$ 种；半径 $13$ 时有 $51$ 种。再乘实根 $k$ 的四种选择，共 $4(79+51)=520$ 个，总数为 $20+520=540$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/12"
+  },
+  "aime-2013ii-q13": {
+    "summary": "In isosceles triangle $ABC$, $AC=BC$. Point $D$ lies on $BC$ with $CD=3BD$, and $E$ is the midpoint of $AD$. Given $CE=\\sqrt7$ and $BE=3$, write $[ABC]=m\\sqrt n$ with squarefree $n$ and find $m+n$.",
+    "summaryZh": "在等腰三角形 $ABC$ 中，$AC=BC$。点 $D$ 在 $BC$ 上且 $CD=3BD$，$E$ 为 $AD$ 的中点。已知 $CE=\\sqrt7,BE=3$，将面积写成 $[ABC]=m\\sqrt n$（$n$ 无平方因子），求 $m+n$。",
+    "answer": "010",
+    "answerZh": "010",
+    "methods": [
+      {
+        "title": "Apply Apollonius' theorem twice",
+        "titleZh": "两次使用中线公式",
+        "topics": [{"en": "Median formula", "zh": "中线公式"}, {"en": "Isosceles triangles", "zh": "等腰三角形"}],
+        "steps": [
+          "Write $AB=2x$ and $AC=BC=y$. Then $BD=y/4$, $CD=3y/4$, and $\\cos B=x/y$. The law of cosines in $ABD$ gives $AD^2=3x^2+y^2/16$.",
+          "Since $E$ is the midpoint of $AD$, the median formula in $ACD$ and $ABD$ yields $28=49y^2/16-3x^2$ and $36=5x^2+y^2/16$.",
+          "Solving gives $x^2=7,y^2=16$. The altitude from $C$ is $\\sqrt{y^2-x^2}=3$, so $[ABC]=\\frac12(2x)(3)=3\\sqrt7$ and $m+n=10$."
+        ],
+        "stepsZh": [
+          "令 $AB=2x,AC=BC=y$，则 $BD=y/4,CD=3y/4$，且 $\\cos B=x/y$。在 $ABD$ 中用余弦定理得 $AD^2=3x^2+y^2/16$。",
+          "因 $E$ 为 $AD$ 中点，分别在 $ACD$ 与 $ABD$ 中使用中线公式，得到 $28=49y^2/16-3x^2$ 与 $36=5x^2+y^2/16$。",
+          "解得 $x^2=7,y^2=16$。从 $C$ 引到底边的高为 $\\sqrt{y^2-x^2}=3$，故 $[ABC]=\\frac12(2x)(3)=3\\sqrt7$，答案为 $10$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/13"
+  },
+  "aime-2013ii-q14": {
+    "summary": "For positive integers $n,k$, let $f(n,k)$ be the remainder when $n$ is divided by $k$. For $n>1$, define $F(n)=\\max_{1\\le k\\le n/2}f(n,k)$. Find $\\sum_{n=20}^{100}F(n)$ modulo $1000$.",
+    "summaryZh": "对正整数 $n,k$，令 $f(n,k)$ 为 $n$ 除以 $k$ 的余数。对 $n>1$ 定义 $F(n)=\\max_{1\\le k\\le n/2}f(n,k)$。求 $\\sum_{n=20}^{100}F(n)$ 模 $1000$ 的余数。",
+    "answer": "512",
+    "answerZh": "512",
+    "methods": [
+      {
+        "title": "Determine the maximum remainder by residue class",
+        "titleZh": "按模 3 分类求最大余数",
+        "topics": [{"en": "Remainders", "zh": "余数"}, {"en": "Summation", "zh": "求和"}],
+        "steps": [
+          "Write $n=3m+r$, $r=0,1,2$. For any admissible $k$, the quotient is at least $2$, so $f(n,k)\\le\\min(k-1,n-2k)$. Testing $k=m+1$ and checking the boundary $k=m$ gives $F(3m)=m-2$, $F(3m+1)=m-1$, and $F(3m+2)=m$.",
+          "Group $n=20,\\ldots,100$ as $(3m-1,3m,3m+1)$ for $m=7,\\ldots,33$. Each group contributes $(m-1)+(m-2)+(m-1)=3m-4$.",
+          "Therefore the sum is $\\sum_{m=7}^{33}(3m-4)=1512$, whose remainder modulo $1000$ is $512$."
+        ],
+        "stepsZh": [
+          "写成 $n=3m+r$，其中 $r=0,1,2$。任意允许的 $k$ 对应商至少为 $2$，所以 $f(n,k)\\le\\min(k-1,n-2k)$。考察 $k=m+1$ 并检查边界 $k=m$，可得 $F(3m)=m-2$、$F(3m+1)=m-1$、$F(3m+2)=m$。",
+          "把 $n=20,\\ldots,100$ 分成 $(3m-1,3m,3m+1)$，其中 $m=7,\\ldots,33$。每组三项之和为 $(m-1)+(m-2)+(m-1)=3m-4$。",
+          "故总和为 $\\sum_{m=7}^{33}(3m-4)=1512$，模 $1000$ 的余数为 $512$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/14"
+  },
+  "aime-2013ii-q15": {
+    "summary": "Triangle angles $A,C$ are acute and $B$ is obtuse. They satisfy $\\cos^2A+\\cos^2B+2\\sin A\\sin B\\cos C=15/8$ and $\\cos^2B+\\cos^2C+2\\sin B\\sin C\\cos A=14/9$. Write $\\cos^2C+\\cos^2A+2\\sin C\\sin A\\cos B=p-q\\sqrt r/s$ in the specified lowest radical form and find $p+q+r+s$.",
+    "summaryZh": "三角形中 $A,C$ 为锐角、$B$ 为钝角，并满足 $\\cos^2A+\\cos^2B+2\\sin A\\sin B\\cos C=15/8$ 与 $\\cos^2B+\\cos^2C+2\\sin B\\sin C\\cos A=14/9$。把 $\\cos^2C+\\cos^2A+2\\sin C\\sin A\\cos B$ 写成规定的最简根式 $p-q\\sqrt r/s$，求 $p+q+r+s$。",
+    "answer": "222",
+    "answerZh": "222",
+    "methods": [
+      {
+        "title": "Convert the cyclic expressions to squared sines",
+        "titleZh": "把循环式化为正弦平方",
+        "topics": [{"en": "Law of sines and cosines", "zh": "正弦定理与余弦定理"}, {"en": "Angle addition", "zh": "和角公式"}],
+        "steps": [
+          "Using $\\cos^2X=1-\\sin^2X$ and the sine and cosine laws, $\\sin^2A+\\sin^2B-2\\sin A\\sin B\\cos C=\\sin^2C$. Thus the first condition gives $\\sin^2C=1/8$; cyclically the second gives $\\sin^2A=4/9$, and the requested expression is $2-\\sin^2B$.",
+          "Since $A,C$ are acute, $\\sin A=2/3$, $\\cos A=\\sqrt5/3$, $\\sin C=\\sqrt2/4$, and $\\cos C=\\sqrt{14}/4$. Because $B=\\pi-(A+C)$, $\\sin B=\\sin(A+C)=(2\\sqrt{14}+\\sqrt{10})/12$.",
+          "Hence $\\sin^2B=(33+4\\sqrt{35})/72$, so the target equals $(111-4\\sqrt{35})/72$. Therefore $p+q+r+s=111+4+35+72=222$."
+        ],
+        "stepsZh": [
+          "利用 $\\cos^2X=1-\\sin^2X$ 以及正弦、余弦定理，有 $\\sin^2A+\\sin^2B-2\\sin A\\sin B\\cos C=\\sin^2C$。故第一式给出 $\\sin^2C=1/8$；循环使用同一恒等式，第二式给出 $\\sin^2A=4/9$，而所求式等于 $2-\\sin^2B$。",
+          "因 $A,C$ 为锐角，$\\sin A=2/3,\\cos A=\\sqrt5/3,\\sin C=\\sqrt2/4,\\cos C=\\sqrt{14}/4$。又 $B=\\pi-(A+C)$，故 $\\sin B=\\sin(A+C)=(2\\sqrt{14}+\\sqrt{10})/12$。",
+          "于是 $\\sin^2B=(33+4\\sqrt{35})/72$，所求为 $(111-4\\sqrt{35})/72$。答案是 $111+4+35+72=222$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2013II/problem/15"
+  }
+}
