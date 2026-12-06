@@ -1,0 +1,202 @@
+{
+  "imo-2006-q1": {
+    "summary": "Let $ABC$ be a triangle with incenter $I$. A point $P$ in the interior of the triangle satisfies $$\\angle PBA+\\angle PCA=\\angle PBC+\\angle PCB.$$ Prove that $AP\\ge AI$, with equality if and only if $P=I$.",
+    "summaryZh": "设 $I$ 为三角形 $ABC$ 的内心，点 $P$ 位于三角形内部，并满足 $$\\angle PBA+\\angle PCA=\\angle PBC+\\angle PCB.$$ 证明 $AP\\ge AI$，且等号成立当且仅当 $P=I$。",
+    "answer": "$AP\\ge AI$, and equality occurs exactly when $P=I$.",
+    "answerZh": "$AP\\ge AI$，且等号恰在 $P=I$ 时成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2006/2006_eng.pdf#page=1",
+    "methods": [{
+      "title": "Put $P$ and the incenter on one circle",
+      "titleZh": "证明 $P$ 与内心位于同一圆上",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2006 problem paper, the official shortlisted solutions, and Evan Chen's published solution notes.",
+      "topics": [
+        {"en": "Incenter geometry", "zh": "内心几何"},
+        {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+        {"en": "Triangle inequality", "zh": "三角不等式"},
+        {"en": "Equality cases", "zh": "等号条件"}
+      ],
+      "steps": [
+        "Write $\\angle A=\\alpha$, $\\angle B=\\beta$, and $\\angle C=\\gamma$. Because $P$ is inside the triangle, $$\\angle PBA+\\angle PBC=\\beta,\\qquad \\angle PCA+\\angle PCB=\\gamma.$$ The given condition therefore yields $$\\angle PBC+\\angle PCB=\\frac{\\beta+\\gamma}{2}.$$",
+        "In triangle $BPC$, $$\\angle BPC=180^\\circ-\\frac{\\beta+\\gamma}{2}=90^\\circ+\\frac{\\alpha}{2}.$$ The standard incenter formula gives $\\angle BIC=90^\\circ+\\alpha/2$. Thus $\\angle BPC=\\angle BIC$. Since $P$ and $I$ lie on the same side of $BC$, the four points $B,C,I,P$ are concyclic.",
+        "Let $\\Omega$ be the circumcircle of $ABC$, and let $M$ be the midpoint of the arc $BC$ not containing $A$. The point $M$ lies on the internal angle bisector $AI$. Moreover, $MB=MC=MI$, so $M$ is the center of the circle through $B,C,I$; because $P$ is on this circle, $MP=MI$.",
+        "The points $A,I,M$ are collinear with $I$ between $A$ and $M$, so $AM=AI+IM$. Applying the triangle inequality to $APM$ gives $$AP+PM\\ge AM=AI+IM.$$ As $PM=IM$, cancellation gives $AP\\ge AI$.",
+        "Equality in the triangle inequality requires $P$ to lie on the segment $AM$. That segment meets the circle centered at $M$ with radius $MI$ only at $I$; its other intersection with the line $AM$ lies beyond $M$. Hence equality forces $P=I$, and $P=I$ plainly gives equality."
+      ],
+      "stepsZh": [
+        "记 $\\angle A=\\alpha$、$\\angle B=\\beta$、$\\angle C=\\gamma$。由于 $P$ 在三角形内部，$$\\angle PBA+\\angle PBC=\\beta,\\qquad \\angle PCA+\\angle PCB=\\gamma.$$ 由题设可得 $$\\angle PBC+\\angle PCB=\\frac{\\beta+\\gamma}{2}$$。",
+        "在三角形 $BPC$ 中，$$\\angle BPC=180^\\circ-\\frac{\\beta+\\gamma}{2}=90^\\circ+\\frac{\\alpha}{2}.$$ 内心的标准角公式给出 $\\angle BIC=90^\\circ+\\alpha/2$，故 $\\angle BPC=\\angle BIC$。又因 $P,I$ 位于 $BC$ 同侧，所以 $B,C,I,P$ 四点共圆。",
+        "设 $\\Omega$ 为三角形 $ABC$ 的外接圆，$M$ 为不含 $A$ 的弧 $BC$ 的中点。点 $M$ 位于内角平分线 $AI$ 上，并且 $MB=MC=MI$，故 $M$ 是经过 $B,C,I$ 的圆的圆心。由于 $P$ 也在该圆上，$MP=MI$。",
+        "$A,I,M$ 共线且 $I$ 位于 $A,M$ 之间，所以 $AM=AI+IM$。在三角形 $APM$ 中使用三角不等式：$$AP+PM\\ge AM=AI+IM.$$ 代入 $PM=IM$ 并约去相同项，得到 $AP\\ge AI$。",
+        "三角不等式取等要求 $P$ 位于线段 $AM$ 上。以 $M$ 为圆心、$MI$ 为半径的圆与线段 $AM$ 只有交点 $I$；该直线上的另一交点位于 $M$ 的另一侧。因此等号迫使 $P=I$，而 $P=I$ 显然确实取等。"
+      ]
+    }]
+  },
+  "imo-2006-q2": {
+    "summary": "A diagonal of a regular $2006$-gon is called good when its endpoints split the boundary into two arcs containing an odd number of sides each; every side of the polygon is also declared good. The polygon is triangulated by $2003$ nonintersecting diagonals. Find the largest possible number of isosceles triangles in the triangulation that have two good sides.",
+    "summaryZh": "若正 $2006$ 边形的一条对角线把边界分成两段，且每段都含奇数条边，则称它为好对角线；多边形的边也定义为好边。现用 $2003$ 条内部互不相交的对角线把多边形三角剖分。求剖分中具有两条好边的等腰三角形的最大个数。",
+    "answer": "$\\boxed{1003}$.",
+    "answerZh": "$\\boxed{1003}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2006/2006_eng.pdf#page=1",
+    "methods": [{
+      "title": "Assign two exclusive boundary sides to each special triangle",
+      "titleZh": "给每个特殊三角形分配两条专属边界边",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2006 problem paper and the two official shortlisted solutions.",
+      "topics": [
+        {"en": "Triangulations", "zh": "三角剖分"},
+        {"en": "Parity", "zh": "奇偶性"},
+        {"en": "Noncrossing intervals", "zh": "不交区间"},
+        {"en": "Extremal construction", "zh": "极值构造"}
+      ],
+      "steps": [
+        "Call a triangle special if it is isosceles and has two good sides. A chord is good exactly when its endpoints have opposite parity in the cyclic vertex numbering, so every triangle has either zero or two good sides. Chords of a regular polygon have equal length exactly when they cut off the same number of boundary sides (using the shorter arc), hence equal chords have the same parity. Therefore, in a special triangle, the two equal sides are precisely its two good sides; its third side is not good.",
+        "Let $ABC$ be special with equal good sides $AB$ and $BC$, and list $A,B,C$ in their cyclic order. Associate with it the boundary arc from $A$ to $B$ not containing $C$ and the boundary arc from $B$ to $C$ not containing $A$. Each associated arc contains an odd number of original polygon sides, because $AB$ and $BC$ are good.",
+        "Consider the first associated arc, from $A$ to $B$. Any other special triangle nested in the region bounded by this arc and chord $AB$ occupies, along this arc, two odd blocks and therefore an even total number of boundary sides. Noncrossing of the triangulation makes the maximal such occupied blocks disjoint. Removing all blocks belonging to other special triangles from the odd-length arc leaves an odd, hence nonzero, number of sides. Choose one remaining side. Do the same on the $B$-to-$C$ arc.",
+        "The two chosen polygon sides belong to $ABC$ but to no other special triangle. Thus every special triangle can be assigned two distinct original sides, and assignments for different triangles are disjoint. If there are $T$ special triangles, then $$2T\\le2006,$$ so $T\\le1003$.",
+        "The bound is attainable. Label the vertices $V_0,V_1,\\ldots,V_{2005}$ cyclically and draw the closed broken line $$V_0V_2,V_2V_4,\\ldots,V_{2004}V_0.$$ It cuts off the $1003$ triangles $V_{2j}V_{2j+1}V_{2j+2}$ (indices modulo $2006$). Each is isosceles because its two polygon sides are equal, and those two sides are good.",
+        "The remaining central polygon has the $1003$ even-indexed vertices and can be triangulated arbitrarily with $1000$ more diagonals. Together with the $1003$ diagonals of the broken line, this uses $2003$ diagonals and contains the required $1003$ special triangles. Therefore the maximum is $1003$."
+      ],
+      "stepsZh": [
+        "把具有两条好边的等腰三角形称为特殊三角形。按圆周给顶点编号时，一条弦是好边当且仅当两个端点编号奇偶性相反，所以任意三角形的好边数只能是 $0$ 或 $2$。正多边形中，两条弦等长当且仅当它们截得的较短边界弧含相同条数的边，故等长弦奇偶性相同。因此在特殊三角形中，两条等边恰好就是两条好边，第三条边不是好边。",
+        "设特殊三角形 $ABC$ 的两条等长好边为 $AB,BC$，并按圆周顺序排列 $A,B,C$。把不含 $C$ 的边界弧 $AB$ 和不含 $A$ 的边界弧 $BC$ 与该三角形关联。因为 $AB,BC$ 是好边，所以每段关联弧都含奇数条原多边形边。",
+        "考察第一段关联弧 $AB$。任何嵌套在该弧与弦 $AB$ 所围区域中的其他特殊三角形，都会在这段弧上占用两个奇数长度的区块，因而占用的总边数为偶数。由于剖分对角线互不相交，取极大的这些区块后它们彼此不交。从奇数长度的弧中删去所有属于其他特殊三角形的偶数总长度区块，仍留下奇数条、特别是至少一条边。选取其中一条；对弧 $BC$ 同样选取一条。",
+        "选出的两条原多边形边属于 $ABC$，但不属于任何其他特殊三角形。因此可给每个特殊三角形分配两条互异的专属边，不同三角形的分配互不重复。若特殊三角形共有 $T$ 个，则 $$2T\\le2006,$$ 从而 $T\\le1003$。",
+        "下面构造达到上界的剖分。把顶点按圆周顺序记为 $V_0,V_1,\\ldots,V_{2005}$，画闭合折线 $$V_0V_2,V_2V_4,\\ldots,V_{2004}V_0.$$ 它切下 $1003$ 个三角形 $V_{2j}V_{2j+1}V_{2j+2}$（下标模 $2006$）。每个三角形的两条原多边形边等长且都是好边，所以均为特殊三角形。",
+        "剩下的中央多边形由 $1003$ 个偶数下标顶点组成，可任意再用 $1000$ 条对角线完成三角剖分。连同闭合折线的 $1003$ 条对角线，恰好用了 $2003$ 条，并得到 $1003$ 个特殊三角形。因此最大值为 $1003$。"
+      ]
+    }]
+  },
+  "imo-2006-q3": {
+    "summary": "Find the least real number $M$ such that, for all real $a,b,c$, $$ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)\\le M(a^2+b^2+c^2)^2.$$",
+    "summaryZh": "求最小实数 $M$，使所有实数 $a,b,c$ 都满足 $$ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)\\le M(a^2+b^2+c^2)^2$$。",
+    "answer": "$\\displaystyle M=\\frac{9\\sqrt2}{32}$.",
+    "answerZh": "$\\displaystyle M=\\frac{9\\sqrt2}{32}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2006/2006_eng.pdf#page=1",
+    "methods": [{
+      "title": "Factor and optimize two quadratic quantities",
+      "titleZh": "因式分解并优化两个二次量",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2006 problem paper and the official shortlisted solution.",
+      "topics": [
+        {"en": "Homogeneous inequalities", "zh": "齐次不等式"},
+        {"en": "Factorization", "zh": "因式分解"},
+        {"en": "AM-GM inequality", "zh": "算术-几何平均不等式"},
+        {"en": "Sharp constants", "zh": "最佳常数"}
+      ],
+      "steps": [
+        "The cyclic expression factors as $$ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)=(a-b)(b-c)(a-c)(a+b+c).$$ Permuting two variables reverses its sign while leaving the denominator unchanged, so the least one-sided constant is the maximum of the absolute value of this product divided by $(a^2+b^2+c^2)^2$.",
+        "By symmetry assume $a\\le b\\le c$. Put $$X=(b-a)^2+(c-b)^2+(c-a)^2,\\qquad Y=(a+b+c)^2.$$ The two elementary estimates $$|(a-b)(b-c)|\\le\\frac{(c-a)^2}{4},\\qquad 3(c-a)^2\\le2X$$ both have equality exactly when $b-a=c-b$.",
+        "Consequently, with $F=(a-b)(b-c)(a-c)(a+b+c)$, $$|F|\\le\\frac14(c-a)^3\\sqrt Y\\le\\frac14\\left(\\frac{2X}{3}\\right)^{3/2}Y^{1/2}.\\tag{1}$$",
+        "For fixed $X+Y$, weighted AM-GM gives $$X^{3/2}Y^{1/2}\\le\\frac{3\\sqrt3}{16}(X+Y)^2,$$ with equality when $X:Y=3:1$. Also direct expansion shows $$X+Y=3(a^2+b^2+c^2).$$ Substitution in (1) yields $$|F|\\le\\frac{9\\sqrt2}{32}(a^2+b^2+c^2)^2.$$",
+        "The constant is sharp. Take $$b=1,\\qquad a=1-\\frac{3\\sqrt2}{2},\\qquad c=1+\\frac{3\\sqrt2}{2}.$$ Then $b-a=c-b$ and $X:Y=3:1$, so every inequality above is an equality. If necessary, interchange two variables so that the original, non-absolute expression is positive. Hence no smaller $M$ works."
+      ],
+      "stepsZh": [
+        "轮换式可因式分解为 $$ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)=(a-b)(b-c)(a-c)(a+b+c).$$ 交换任意两个变量会使该式变号，而右侧分母不变，所以单边不等式的最小常数等于该乘积绝对值与 $(a^2+b^2+c^2)^2$ 之比的最大值。",
+        "由对称性可设 $a\\le b\\le c$，并记 $$X=(b-a)^2+(c-b)^2+(c-a)^2,\\qquad Y=(a+b+c)^2.$$ 两个初等估计 $$|(a-b)(b-c)|\\le\\frac{(c-a)^2}{4},\\qquad 3(c-a)^2\\le2X$$ 都恰在 $b-a=c-b$ 时取等。",
+        "因此，令 $F=(a-b)(b-c)(a-c)(a+b+c)$，则 $$|F|\\le\\frac14(c-a)^3\\sqrt Y\\le\\frac14\\left(\\frac{2X}{3}\\right)^{3/2}Y^{1/2}.\\tag{1}$$",
+        "当 $X+Y$ 固定时，加权算术-几何平均不等式给出 $$X^{3/2}Y^{1/2}\\le\\frac{3\\sqrt3}{16}(X+Y)^2,$$ 等号条件为 $X:Y=3:1$。直接展开还有 $$X+Y=3(a^2+b^2+c^2)$$。代入式 (1) 得 $$|F|\\le\\frac{9\\sqrt2}{32}(a^2+b^2+c^2)^2$$。",
+        "该常数可以达到。取 $$b=1,\\qquad a=1-\\frac{3\\sqrt2}{2},\\qquad c=1+\\frac{3\\sqrt2}{2}.$$ 此时 $b-a=c-b$ 且 $X:Y=3:1$，以上每一步都取等；必要时交换两个变量，使原来的非绝对值表达式为正。因此任何更小的 $M$ 都不成立。"
+      ]
+    }]
+  },
+  "imo-2006-q4": {
+    "summary": "Determine all integer pairs $(x,y)$ satisfying $$1+2^x+2^{2x+1}=y^2.$$",
+    "summaryZh": "求方程 $$1+2^x+2^{2x+1}=y^2$$ 的全部整数解 $(x,y)$。",
+    "answer": "$(x,y)=(0,\\pm2)$ or $(4,\\pm23)$.",
+    "answerZh": "$(x,y)=(0,\\pm2)$ 或 $(4,\\pm23)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2006/2006_eng.pdf#page=2",
+    "methods": [{
+      "title": "Factor $y^2-1$ and compare powers of two",
+      "titleZh": "分解 $y^2-1$ 并比较二进制因子",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2006 problem paper and the official shortlisted solution.",
+      "topics": [
+        {"en": "Diophantine equations", "zh": "丢番图方程"},
+        {"en": "2-adic valuation", "zh": "二进赋值"},
+        {"en": "Factorization", "zh": "因式分解"},
+        {"en": "Bounding", "zh": "估计"}
+      ],
+      "steps": [
+        "There are no negative $x$. If $x=-m<0$, multiply the equation by $2^{2m}$. For $m=1$ this would give $y^2=2$, and for $m\\ge2$ the left numerator $2^{2m}+2^m+2$ is congruent to $2$ modulo $4$ whereas the right side is divisible by $2^{2m}$. Thus $x\\ge0$.",
+        "For $x=0$, the equation gives $y^2=4$, hence $y=\\pm2$. Direct substitution rules out $x=1,2$. Now assume $x\\ge3$ and, because only $y^2$ occurs, take $y>0$.",
+        "Rewrite the equation as $$(y-1)(y+1)=2^x(1+2^{x+1}).$$ The two consecutive even numbers $y-1,y+1$ have greatest common divisor $2$, and exactly one is divisible by $4$. The odd factor on the right shows that for some positive odd $m$ and $\\varepsilon\\in\\{1,-1\\}$, $$y=2^{x-1}m+\\varepsilon.$$",
+        "Substitution and cancellation give $$1-\\varepsilon m=2^{x-2}(m^2-8).\\tag{1}$$ If $\\varepsilon=1$, then $m=1$ fails directly, while every odd $m\\ge3$ makes the two sides of (1) have opposite signs. Hence this case is impossible.",
+        "If $\\varepsilon=-1$, equation (1) becomes $$1+m=2^{x-2}(m^2-8).$$ Its right side is positive, so $m\\ge3$; because $x\\ge3$, $$1+m\\ge2(m^2-8),$$ which gives $2m^2-m-17\\le0$. Thus the positive odd integer $m$ must be $3$. The equation then yields $2^{x-2}=4$, so $x=4$ and $y=23$.",
+        "Restoring the negative sign of $y$ and checking the four candidates gives exactly $$(x,y)=(0,\\pm2),(4,\\pm23).$$"
+      ],
+      "stepsZh": [
+        "$x$ 不可能为负。若 $x=-m<0$，把方程乘以 $2^{2m}$。当 $m=1$ 时将得到 $y^2=2$；当 $m\\ge2$ 时，左侧分子 $2^{2m}+2^m+2$ 模 $4$ 余 $2$，而右侧可被 $2^{2m}$ 整除，均矛盾。因此 $x\\ge0$。",
+        "$x=0$ 时方程给出 $y^2=4$，故 $y=\\pm2$。直接代入可排除 $x=1,2$。以下设 $x\\ge3$；由于方程只含 $y^2$，先取 $y>0$。",
+        "把方程改写为 $$(y-1)(y+1)=2^x(1+2^{x+1}).$$ 相邻的两个偶数 $y-1,y+1$ 的最大公因数为 $2$，且其中恰有一个可被 $4$ 整除。右侧括号内为奇数，所以存在正奇数 $m$ 及 $\\varepsilon\\in\\{1,-1\\}$，使 $$y=2^{x-1}m+\\varepsilon$$。",
+        "代入并约去公共因子后得到 $$1-\\varepsilon m=2^{x-2}(m^2-8).\\tag{1}$$ 若 $\\varepsilon=1$，$m=1$ 直接不满足；所有奇数 $m\\ge3$ 又会使式 (1) 两边异号，所以该情形无解。",
+        "若 $\\varepsilon=-1$，式 (1) 化为 $$1+m=2^{x-2}(m^2-8).$$ 右侧为正，故 $m\\ge3$；又因 $x\\ge3$，$$1+m\\ge2(m^2-8),$$ 即 $2m^2-m-17\\le0$。因此正奇数 $m$ 只能是 $3$。代回得 $2^{x-2}=4$，所以 $x=4,y=23$。",
+        "恢复 $y$ 的负号并逐一代入检验，全部整数解恰为 $$(x,y)=(0,\\pm2),(4,\\pm23)$$。"
+      ]
+    }]
+  },
+  "imo-2006-q5": {
+    "summary": "Let $P(x)$ be an integer-coefficient polynomial of degree $n>1$, let $k$ be a positive integer, and let $Q=P^{\\circ k}$ be the $k$-fold iterate of $P$. Prove that at most $n$ integers $t$ satisfy $Q(t)=t$.",
+    "summaryZh": "设 $P(x)$ 是次数为 $n>1$ 的整系数多项式，$k$ 为正整数，$Q=P^{\\circ k}$ 表示 $P$ 的 $k$ 次迭代复合。证明满足 $Q(t)=t$ 的整数 $t$ 至多有 $n$ 个。",
+    "answer": "Every integer periodic point of $P$ has period at most $2$, and all such points are roots of one polynomial of degree $n$; hence there are at most $n$.",
+    "answerZh": "$P$ 的每个整数周期点的周期至多为 $2$，且这些点都是同一个 $n$ 次多项式的根，所以至多有 $n$ 个。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2006/2006_eng.pdf#page=2",
+    "methods": [{
+      "title": "Collapse every integer orbit to a fixed point or a 2-cycle",
+      "titleZh": "证明每个整数轨道只能是不动点或二周期",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2006 problem paper and the official shortlisted solution.",
+      "topics": [
+        {"en": "Polynomial divisibility", "zh": "多项式整除性"},
+        {"en": "Periodic orbits", "zh": "周期轨道"},
+        {"en": "Integer fixed points", "zh": "整数不动点"},
+        {"en": "Root counting", "zh": "根的计数"}
+      ],
+      "steps": [
+        "For distinct integers $u,v$, $$u-v\\mid P(u)-P(v),\\tag{1}$$ because every difference $u^j-v^j$ is divisible by $u-v$. Let $t$ satisfy $P^{\\circ k}(t)=t$, and put $x_i=P^{\\circ i}(t)$, with indices read cyclically modulo $k$.",
+        "If some $x_i=x_{i+1}$, the whole orbit is fixed by $P$. Otherwise all differences $d_i=x_i-x_{i+1}$ are nonzero. Property (1) gives $d_i\\mid d_{i+1}$ around the cycle, so all $|d_i|$ are equal.",
+        "Choose a smallest value $x_m$ on the orbit. Then $x_{m-1}-x_m>0$ and $x_m-x_{m+1}<0$ have equal absolute value, hence $x_{m-1}=x_{m+1}$. The deterministic recurrence $x_{i+1}=P(x_i)$ now makes the orbit alternate between two values. Thus every integer fixed by an iterate of $P$ already satisfies $P(P(t))=t$.",
+        "If all these integers are fixed by $P$, they are roots of $P(x)-x$, a degree-$n$ polynomial, and the result follows. Otherwise choose a nontrivial 2-cycle $P(a)=b$, $P(b)=a$ with $a\\ne b$.",
+        "For any other integer $\\alpha$ satisfying $P(P(\\alpha))=\\alpha$, set $\\beta=P(\\alpha)$. If its orbit is the chosen one, then $\\alpha+\\beta=a+b$. Otherwise apply (1) to the pairs $(\\alpha,a),(\\beta,b)$ and then $(\\alpha,b),(\\beta,a)$. The resulting divisibilities in both directions give $$\\alpha-a=\\pm(\\beta-b),\\qquad \\alpha-b=\\pm(\\beta-a).$$ Both signs cannot be positive, because subtraction would give $a=b$. A negative sign therefore yields $$\\alpha+\\beta=a+b.$$",
+        "Let $C=a+b$. Every relevant integer $\\alpha$ consequently satisfies $$P(\\alpha)+\\alpha-C=0.$$ This polynomial has degree $n$ because $n>1$, so it has at most $n$ roots. Hence $Q(t)=t$ has at most $n$ integer solutions."
+      ],
+      "stepsZh": [
+        "对互异整数 $u,v$，有 $$u-v\\mid P(u)-P(v),\\tag{1}$$ 因为每个差 $u^j-v^j$ 都能被 $u-v$ 整除。设 $t$ 满足 $P^{\\circ k}(t)=t$，并令 $x_i=P^{\\circ i}(t)$，下标按模 $k$ 循环理解。",
+        "若某个 $x_i=x_{i+1}$，则整个轨道都是 $P$ 的不动点。否则所有差 $d_i=x_i-x_{i+1}$ 均非零。由式 (1)，沿周期有 $d_i\\mid d_{i+1}$，所以所有 $|d_i|$ 相等。",
+        "在轨道中取最小值 $x_m$。此时 $x_{m-1}-x_m>0$ 与 $x_m-x_{m+1}<0$ 的绝对值相等，故 $x_{m-1}=x_{m+1}$。由于递推 $x_{i+1}=P(x_i)$ 是确定的，轨道从此只能在两个值之间交替。因此，任何被 $P$ 的某次迭代固定的整数都已经满足 $P(P(t))=t$。",
+        "若这些整数全都是 $P$ 的不动点，则它们是 $n$ 次多项式 $P(x)-x$ 的根，结论成立。否则选取一个非平凡二周期 $P(a)=b,P(b)=a$，其中 $a\\ne b$。",
+        "任取另一个满足 $P(P(\\alpha))=\\alpha$ 的整数 $\\alpha$，令 $\\beta=P(\\alpha)$。若其轨道就是所选二周期，则 $\\alpha+\\beta=a+b$。否则分别对 $(\\alpha,a),(\\beta,b)$ 以及 $(\\alpha,b),(\\beta,a)$ 使用式 (1)。双向整除给出 $$\\alpha-a=\\pm(\\beta-b),\\qquad \\alpha-b=\\pm(\\beta-a).$$ 两个符号不可能同时为正，否则相减会得到 $a=b$。所以至少一个负号给出 $$\\alpha+\\beta=a+b$$。",
+        "令 $C=a+b$。所有相关整数 $\\alpha$ 都满足 $$P(\\alpha)+\\alpha-C=0.$$ 由于 $n>1$，这个多项式的次数为 $n$，所以至多有 $n$ 个根。故 $Q(t)=t$ 的整数解至多为 $n$ 个。"
+      ]
+    }]
+  },
+  "imo-2006-q6": {
+    "summary": "For each side $b$ of a convex polygon $P$, assign the maximum area of a triangle contained in $P$ that has $b$ as one of its sides. Prove that the sum of all assigned areas is at least twice the area of $P$.",
+    "summaryZh": "对凸多边形 $P$ 的每条边 $b$，赋予一个数：以 $b$ 为一边且包含在 $P$ 内的三角形面积的最大值。证明所有边所得数之和不小于 $P$ 面积的两倍。",
+    "answer": "If the assigned maxima are $S_1,\\ldots,S_m$ and the polygon has area $S$, then $\\sum_iS_i\\ge2S$.",
+    "answerZh": "若各边对应的最大面积为 $S_1,\\ldots,S_m$，多边形面积为 $S$，则 $\\sum_iS_i\\ge2S$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2006/2006_eng.pdf#page=2",
+    "methods": [{
+      "title": "Refine the boundary and apply an even-polygon lemma",
+      "titleZh": "细分边界并使用偶数边形引理",
+      "credit": "Original bilingual exposition by DR.WANG; checked against the official IMO 2006 problem paper and the first official shortlisted solution.",
+      "topics": [
+        {"en": "Convex polygons", "zh": "凸多边形"},
+        {"en": "Area covering", "zh": "面积覆盖"},
+        {"en": "Rational approximation", "zh": "有理逼近"},
+        {"en": "Extremal geometry", "zh": "极值几何"}
+      ],
+      "steps": [
+        "We first prove a lemma. Every convex or weakly convex $2n$-gon of area $S$ has a side $AB$ and a vertex $H$ such that $$[ABH]\\ge\\frac Sn.$$ Here weakly convex allows consecutive collinear sides, which will be needed after subdividing the boundary.",
+        "Label the vertices $V_0,\\ldots,V_{2n-1}$ cyclically. The segments $V_iV_{i+n}$ are the main diagonals. For the side $V_iV_{i+1}$, let $X_i$ be the intersection of the consecutive main diagonals $V_iV_{i+n}$ and $V_{i+1}V_{i+n+1}$, and form the triangle $\\Delta_i=V_iV_{i+1}X_i$. As the directed main diagonal turns successively from $V_iV_{i+n}$ to $V_{i+1}V_{i+n+1}$ and, after $n$ steps, reverses direction, every interior point changes sides at some consecutive pair. At that change it lies in the corresponding $\\Delta_i$. Hence the $2n$ triangles $\\Delta_i$ cover the polygon, and $$\\sum_i[\\Delta_i]\\ge S.$$",
+        "Pair opposite sides. For some $i$, $$[\\Delta_i]+[\\Delta_{i+n}]\\ge\\frac Sn.$$ Write the opposite sides as $AB$ and $A'B'$, and let the main diagonals $AA'$ and $BB'$ meet at $X$. Assume $XB\\ge XB'$. Then the triangles $XBA'$ and $XA'B'$ have the same altitude to line $BB'$ and the first has at least as long a base. Therefore $$[ABA']=[ABX]+[XBA']\\ge[ABX]+[XA'B']=[\\Delta_i]+[\\Delta_{i+n}]\\ge\\frac Sn.$$ This proves the lemma.",
+        "Now let the original polygon have area $S$, sides $a_1,\\ldots,a_m$, and assigned maximum triangle areas $S_1,\\ldots,S_m$. Suppose for contradiction that $\\sum_iS_i<2S$. Choose positive rational numbers $q_i$ such that $$q_i>\\frac{S_i}{S}\\quad\\text{for every }i,\\qquad \\sum_iq_i=2.$$ This is possible because the first sum is strictly below $2$.",
+        "Take a common denominator $n$ and write $q_i=k_i/n$ with positive integers $k_i$. Then $\\sum_i k_i=2n$. Divide side $a_i$ into $k_i$ equal pieces. The same region is now a weakly convex $2n$-gon, so the lemma supplies one small side $b$ and a vertex $H$ with $[bH]\\ge S/n$.",
+        "If $b$ is one of the $k_i$ equal pieces of $a_i$, the triangle using the full base $a_i$ and the same vertex $H$ lies in the convex polygon and has area $$k_i[bH]\\ge\\frac{k_iS}{n}=q_iS>S_i.$$ This contradicts the definition of $S_i$ as the maximum for side $a_i$. Hence the supposition was false and $\\sum_iS_i\\ge2S$."
+      ],
+      "stepsZh": [
+        "先证明一个引理：面积为 $S$ 的任意凸或弱凸 $2n$ 边形，都存在一条边 $AB$ 和一个顶点 $H$，使 $$[ABH]\\ge\\frac Sn.$$ 这里“弱凸”允许相邻边共线，以便稍后细分边界。",
+        "按圆周顺序把顶点记为 $V_0,\\ldots,V_{2n-1}$，把 $V_iV_{i+n}$ 称为主对角线。对边 $V_iV_{i+1}$，令 $X_i$ 为相邻两条主对角线 $V_iV_{i+n}$ 与 $V_{i+1}V_{i+n+1}$ 的交点，并作三角形 $\\Delta_i=V_iV_{i+1}X_i$。当有向主对角线依次从 $V_iV_{i+n}$ 转到 $V_{i+1}V_{i+n+1}$，经过 $n$ 步后方向恰好反转；任一内点在此过程中必在某对相邻主对角线之间换侧，换侧时该点就落在相应的 $\\Delta_i$ 中。因此这 $2n$ 个三角形覆盖整个多边形，故 $$\\sum_i[\\Delta_i]\\ge S$$。",
+        "把相对的边配对。至少有某个 $i$ 满足 $$[\\Delta_i]+[\\Delta_{i+n}]\\ge\\frac Sn.$$ 把这对相对边记为 $AB,A'B'$，主对角线 $AA'$ 与 $BB'$ 交于 $X$。不妨设 $XB\\ge XB'$。三角形 $XBA'$ 与 $XA'B'$ 对直线 $BB'$ 的高相同，而前者底边不短于后者，所以 $$[ABA']=[ABX]+[XBA']\\ge[ABX]+[XA'B']=[\\Delta_i]+[\\Delta_{i+n}]\\ge\\frac Sn.$$ 引理得证。",
+        "回到原多边形。设其面积为 $S$，边为 $a_1,\\ldots,a_m$，各边对应的最大三角形面积为 $S_1,\\ldots,S_m$。反设 $\\sum_iS_i<2S$。可选择正有理数 $q_i$，使 $$q_i>\\frac{S_i}{S}\\quad\\text{对每个 }i,\\qquad \\sum_iq_i=2.$$ 这是因为左侧原来的和严格小于 $2$。",
+        "取公共分母 $n$，写成 $q_i=k_i/n$，其中 $k_i$ 为正整数。于是 $\\sum_i k_i=2n$。把边 $a_i$ 等分成 $k_i$ 段，所得同一区域可看成弱凸 $2n$ 边形。由引理，存在一条小边 $b$ 与一个顶点 $H$，使 $[bH]\\ge S/n$。",
+        "若 $b$ 是边 $a_i$ 的 $k_i$ 个等分段之一，则以完整边 $a_i$ 为底、同一顶点 $H$ 为顶点的三角形仍包含在凸多边形内，其面积为 $$k_i[bH]\\ge\\frac{k_iS}{n}=q_iS>S_i.$$ 这与 $S_i$ 是以 $a_i$ 为边的最大面积矛盾。因此反设不成立，必有 $\\sum_iS_i\\ge2S$。"
+      ]
+    }]
+  }
+}
