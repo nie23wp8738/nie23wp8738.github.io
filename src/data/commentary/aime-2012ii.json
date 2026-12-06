@@ -1,0 +1,367 @@
+{
+  "aime-2012ii-q1": {
+    "summary": "Determine how many ordered pairs of positive integers $(m,n)$ satisfy $20m+12n=2012$.",
+    "summaryZh": "求满足 $20m+12n=2012$ 的正整数有序对 $(m,n)$ 的个数。",
+    "answer": "034",
+    "answerZh": "034",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/1",
+    "methods": [{
+      "title": "Parametrize the positive solutions",
+      "titleZh": "参数化全部正整数解",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Linear Diophantine equations","zh":"线性丢番图方程"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Divide by $4$ to obtain $5m+3n=503$. Modulo $3$, this gives $2m\\equiv2\\pmod3$, so $m=3k+1$ for an integer $k\\ge0$.",
+        "Substitution gives $n=(503-5(3k+1))/3=166-5k$.",
+        "Positivity requires $166-5k\\ge1$, hence $0\\le k\\le33$. These $34$ values all work, so the AIME entry is $\\boxed{034}$."
+      ],
+      "stepsZh": [
+        "两边除以 $4$，得到 $5m+3n=503$。模 $3$ 考察可得 $2m\\equiv2\\pmod3$，所以 $m=3k+1$，其中整数 $k\\ge0$。",
+        "代入后 $n=(503-5(3k+1))/3=166-5k$。",
+        "正数条件要求 $166-5k\\ge1$，即 $0\\le k\\le33$。这 $34$ 个取值全部可行，故三位答案为 $\\boxed{034}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q2": {
+    "summary": "Two nonzero geometric sequences $(a_k)$ and $(b_k)$ have the same common ratio. Given $a_1=27$, $b_1=99$, and $a_{15}=b_{11}$, find $a_9$.",
+    "summaryZh": "两个非零等比数列 $(a_k)$、$(b_k)$ 的公比相同。已知 $a_1=27$、$b_1=99$ 且 $a_{15}=b_{11}$，求 $a_9$。",
+    "answer": "363",
+    "answerZh": "363",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/2",
+    "methods": [{
+      "title": "Use only the fourth power of the ratio",
+      "titleZh": "只需求公比的四次幂",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Geometric sequences","zh":"等比数列"},{"en":"Exponent manipulation","zh":"指数运算"}],
+      "steps": [
+        "Let the shared nonzero ratio be $r$. The equality $a_{15}=b_{11}$ becomes $27r^{14}=99r^{10}$.",
+        "Cancel $27r^{10}$ to get $r^4=11/3$.",
+        "Therefore $a_9=27r^8=27(11/3)^2=\\boxed{363}$."
+      ],
+      "stepsZh": [
+        "设共同的非零公比为 $r$。由 $a_{15}=b_{11}$ 得 $27r^{14}=99r^{10}$。",
+        "约去 $27r^{10}$，得到 $r^4=11/3$。",
+        "于是 $a_9=27r^8=27(11/3)^2=\\boxed{363}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q3": {
+    "summary": "A university has mathematics, statistics, and computer-science departments, each containing two male and two female professors. Count the six-person committees having three men, three women, and exactly two members from each department.",
+    "summaryZh": "某大学的数学、统计、计算机科学三个系各有两名男教授和两名女教授。求由六人组成、男女各三人且每个系恰有两人的委员会数。",
+    "answer": "088",
+    "answerZh": "088",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/3",
+    "methods": [{
+      "title": "Classify the gender split by department",
+      "titleZh": "按各系性别构成分类",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Casework","zh":"分类讨论"},{"en":"Restricted selections","zh":"限制选取"}],
+      "steps": [
+        "If every department contributes one man and one woman, each department has $2\\cdot2=4$ choices, giving $4^3=64$ committees.",
+        "Otherwise one department contributes both men, another contributes both women, and the third contributes one of each. Choose the first two departments in $3\\cdot2$ ways and the mixed pair in $2\\cdot2$ ways, giving $24$.",
+        "The cases are disjoint and exhaustive, so the total is $64+24=\\boxed{088}$."
+      ],
+      "stepsZh": [
+        "若每个系都选一男一女，则每个系有 $2\\cdot2=4$ 种选法，共 $4^3=64$ 种。",
+        "否则，一个系选两名男教授，另一个系选两名女教授，第三个系各选一名。前两个系依次有 $3\\cdot2$ 种指定方式，混合系有 $2\\cdot2$ 种选法，共 $24$ 种。",
+        "两类互不重叠且覆盖全部情形，所以总数为 $64+24=\\boxed{088}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q4": {
+    "summary": "A rectangular field has west-east length $L$ larger than its north-south width $W$. Starting together at the northeast corner, Ana travels along the boundary westward at $8.6$ m/s, Bob travels along the boundary southward at $6.2$ m/s, and Cao travels straight at $5$ m/s to a point $D$ on the south side. They first reach $D$ simultaneously. If $x$ is the distance from $D$ to the southeast corner and $L:W:x=p:q:r$ in least integer form with $\\gcd(p,q)=1$, find $p+q+r$.",
+    "summaryZh": "矩形场地东西向长为 $L$、南北向宽为 $W$，且 $L>W$。Ana、Bob、Cao 同时从东北角出发：Ana 以 $8.6$ m/s 沿边界先向西，Bob 以 $6.2$ m/s 沿边界先向南，Cao 以 $5$ m/s 直线前往南边一点 $D$。三人第一次同时到达 $D$。若 $D$ 到东南角距离为 $x$，且 $L:W:x=p:q:r$ 为最简整数比（$\\gcd(p,q)=1$），求 $p+q+r$。",
+    "answer": "061",
+    "answerZh": "061",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/4",
+    "methods": [{
+      "title": "Compare the three equal travel times",
+      "titleZh": "比较三人的相同行程时间",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Distance-rate-time","zh":"路程速度时间"},{"en":"Factoring a quadratic","zh":"二次式因式分解"}],
+      "steps": [
+        "Ana, Bob, and Cao travel distances $2L+W-x$, $W+x$, and $\\sqrt{W^2+x^2}$, respectively. Thus $(2L+W-x)/8.6=(W+x)/6.2=\\sqrt{W^2+x^2}/5$.",
+        "The first equality gives $L=(6W+37x)/31$. Squaring the second gives $168W^2-625Wx+168x^2=0=(24W-7x)(7W-24x)$.",
+        "Hence $x/W$ is $24/7$ or $7/24$. Substitution gives $L/W=30/7$ or $13/24$; the latter violates $L>W$.",
+        "Therefore $L:W:x=30:7:24$, and $p+q+r=\\boxed{061}$."
+      ],
+      "stepsZh": [
+        "Ana、Bob、Cao 的路程依次为 $2L+W-x$、$W+x$、$\\sqrt{W^2+x^2}$，因此 $(2L+W-x)/8.6=(W+x)/6.2=\\sqrt{W^2+x^2}/5$。",
+        "第一个等式给出 $L=(6W+37x)/31$。第二个等式平方并整理得 $168W^2-625Wx+168x^2=(24W-7x)(7W-24x)=0$。",
+        "故 $x/W=24/7$ 或 $7/24$。代回可得 $L/W=30/7$ 或 $13/24$；后一值与 $L>W$ 矛盾。",
+        "因此 $L:W:x=30:7:24$，所求为 $\\boxed{061}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q5": {
+    "summary": "An outer square has side $40$. A centered inner square of side $15$, with parallel sides, is joined from each of its two nearest vertices to the midpoint of the corresponding outer side. Thus the inner square has four congruent isosceles triangles attached, one on each side. This four-pointed net is folded into a square pyramid whose base is the inner square. Find its volume.",
+    "summaryZh": "外正方形边长为 $40$。在其中心放置一个边长 $15$、边互相平行的内正方形；把外正方形每边中点与内正方形最靠近的两个顶点相连，于是内正方形四边各附着一个全等的等腰三角形。将这一四角星形展开图折成以内正方形为底的四棱锥，求体积。",
+    "answer": "750",
+    "answerZh": "750",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/5",
+    "methods": [{
+      "title": "Recover the pyramid height from the net",
+      "titleZh": "由展开图求棱锥高",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording, equivalent figure description, and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Pyramid nets","zh":"棱锥展开图"},{"en":"Pythagorean theorem","zh":"勾股定理"}],
+      "steps": [
+        "Let $V$ be the pyramid apex, $M$ the center of the square base, and $P$ a base-side midpoint. In the net, the distance from the corresponding outer-side midpoint to $P$ is $20-15/2=25/2$; after folding this is the slant height $VP$.",
+        "Also $MP=15/2$ and $VM\\perp MP$. Hence $VM=\\sqrt{(25/2)^2-(15/2)^2}=10$.",
+        "The volume is $\\frac13\\cdot15^2\\cdot10=\\boxed{750}$."
+      ],
+      "stepsZh": [
+        "设棱锥顶点为 $V$，底面中心为 $M$，底边中点为 $P$。展开图中相应外边中点到 $P$ 的距离为 $20-15/2=25/2$；折叠后它就是斜高 $VP$。",
+        "又 $MP=15/2$ 且 $VM\\perp MP$，所以 $VM=\\sqrt{(25/2)^2-(15/2)^2}=10$。",
+        "体积为 $\\frac13\\cdot15^2\\cdot10=\\boxed{750}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q6": {
+    "summary": "Let $z=a+bi$ satisfy $|z|=5$ and $b>0$. Among such $z$, the distance in the complex plane between $(1+2i)z^3$ and $z^5$ is maximal. If $z^4=c+di$, find $c+d$.",
+    "summaryZh": "设 $z=a+bi$ 满足 $|z|=5$ 且 $b>0$。在所有这样的 $z$ 中，复平面上 $(1+2i)z^3$ 与 $z^5$ 的距离达到最大。若 $z^4=c+di$，求 $c+d$。",
+    "answer": "125",
+    "answerZh": "125",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/6",
+    "methods": [{
+      "title": "Maximize the distance on a circle",
+      "titleZh": "在圆上最大化距离",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions, with the scale factor recomputed directly.",
+      "topics": [{"en":"Complex-plane geometry","zh":"复平面几何"},{"en":"Optimization on a circle","zh":"圆上的最值"}],
+      "steps": [
+        "The distance is $|(1+2i)z^3-z^5|=|z|^3|1+2i-z^2|$. Since $|z^2|=25$, the last factor is the distance from the fixed point $1+2i$ to a point on the circle of radius $25$.",
+        "That distance is maximal at the point opposite $1+2i$, so $z^2=-\\lambda(1+2i)$ with $\\lambda>0$. From $25=|z^2|=\\lambda\\sqrt5$, we get $\\lambda=5\\sqrt5$.",
+        "Therefore $z^4=\\lambda^2(1+2i)^2=125(-3+4i)=-375+500i$. Thus $c+d=\\boxed{125}$. The condition $b>0$ selects one square root but does not change $z^4$."
+      ],
+      "stepsZh": [
+        "所求距离为 $|(1+2i)z^3-z^5|=|z|^3|1+2i-z^2|$。因 $|z^2|=25$，最后一项是在半径 $25$ 的圆上求一点到固定点 $1+2i$ 的最大距离。",
+        "最大距离在与 $1+2i$ 方向相反的点取得，所以 $z^2=-\\lambda(1+2i)$，其中 $\\lambda>0$。由 $25=|z^2|=\\lambda\\sqrt5$ 得 $\\lambda=5\\sqrt5$。",
+        "于是 $z^4=\\lambda^2(1+2i)^2=125(-3+4i)=-375+500i$，故 $c+d=\\boxed{125}$。条件 $b>0$ 只确定平方根的选择，不影响 $z^4$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q7": {
+    "summary": "List in increasing order all positive integers whose binary representations contain exactly eight $1$s. If $N$ is the 1000th term, find $N\\bmod1000$.",
+    "summaryZh": "把二进制表示中恰含八个 $1$ 的所有正整数按递增顺序排列。设第 $1000$ 项为 $N$，求 $N$ 除以 $1000$ 的余数。",
+    "answer": "032",
+    "answerZh": "032",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/7",
+    "methods": [{
+      "title": "Locate the binary prefix by binomial counts",
+      "titleZh": "用组合数逐段确定二进制前缀",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Binary representation","zh":"二进制表示"},{"en":"Combinatorial ranking","zh":"组合排序"}],
+      "steps": [
+        "There are $\\binom{12}{8}=495$ valid numbers below $2^{12}$ and $\\binom{13}{8}=1287$ below $2^{13}$, so $N$ has $13$ binary digits.",
+        "Among the $13$-digit candidates, $\\binom{11}{5}=462$ begin with $11$. Since $1287-1000=287$ candidates follow $N$, it is the $462-287=175$th number within that prefix block.",
+        "In increasing order, the subblocks beginning $1100$, $11010$, and $110110$ have sizes $\\binom93=84$, $\\binom83=56$, and $\\binom73=35$. Their sum is $175$, so $N$ is the largest word beginning $110110$, namely $1101101111000_2$.",
+        "Thus $N=2^{12}+2^{11}+2^9+2^8+2^6+2^5+2^4+2^3=7032$, and the requested entry is $\\boxed{032}$."
+      ],
+      "stepsZh": [
+        "$2^{12}$ 以下有 $\\binom{12}{8}=495$ 个合格数，$2^{13}$ 以下有 $\\binom{13}{8}=1287$ 个，所以 $N$ 是 $13$ 位二进制数。",
+        "其中以 $11$ 开头的有 $\\binom{11}{5}=462$ 个。由于 $N$ 后面还有 $1287-1000=287$ 个数，它在该前缀块中排第 $462-287=175$。",
+        "递增排列时，以 $1100$、$11010$、$110110$ 开头的连续子块大小分别为 $\\binom93=84$、$\\binom83=56$、$\\binom73=35$，总和恰为 $175$。故 $N$ 是以 $110110$ 开头的最大数，即 $1101101111000_2$。",
+        "所以 $N=2^{12}+2^{11}+2^9+2^8+2^6+2^5+2^4+2^3=7032$，答案为 $\\boxed{032}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q8": {
+    "summary": "Complex numbers $z,w$ satisfy $z+20i/w=5+i$ and $w+12i/z=-4+10i$. Find the smallest possible value of $|zw|^2$.",
+    "summaryZh": "复数 $z,w$ 满足 $z+20i/w=5+i$、$w+12i/z=-4+10i$。求 $|zw|^2$ 的最小可能值。",
+    "answer": "040",
+    "answerZh": "040",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/8",
+    "methods": [{
+      "title": "Reduce the system to a quadratic in $zw$",
+      "titleZh": "把方程组化为关于 $zw$ 的二次方程",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Complex equations","zh":"复数方程"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": [
+        "Multiply the two displayed equations. With $v=zw$, expansion gives $v+32i-240/v=-30+46i$.",
+        "After multiplying by $v$, $v^2+(30-14i)v-240=0$. The discriminant is $1664-840i=4(416-210i)=4(21-5i)^2$.",
+        "Hence $v=-15+7i\\pm(21-5i)$, so $v=6+2i$ or $v=-36+12i$. Both are attainable (for the first, $z=1-i,w=2+4i$ works).",
+        "The smaller squared modulus is $6^2+2^2=\\boxed{040}$."
+      ],
+      "stepsZh": [
+        "把题中两个等式相乘。令 $v=zw$，展开得 $v+32i-240/v=-30+46i$。",
+        "再乘以 $v$，得到 $v^2+(30-14i)v-240=0$。判别式为 $1664-840i=4(416-210i)=4(21-5i)^2$。",
+        "所以 $v=-15+7i\\pm(21-5i)$，即 $v=6+2i$ 或 $v=-36+12i$。两者都能取得；例如第一种由 $z=1-i,w=2+4i$ 实现。",
+        "较小的模平方为 $6^2+2^2=\\boxed{040}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q9": {
+    "summary": "Real numbers $x,y$ satisfy $\\sin x/\\sin y=3$ and $\\cos x/\\cos y=1/2$. Write $\\sin(2x)/\\sin(2y)+\\cos(2x)/\\cos(2y)=p/q$ in lowest positive terms and find $p+q$.",
+    "summaryZh": "实数 $x,y$ 满足 $\\sin x/\\sin y=3$、$\\cos x/\\cos y=1/2$。把 $\\sin(2x)/\\sin(2y)+\\cos(2x)/\\cos(2y)$ 写成最简正分数 $p/q$，求 $p+q$。",
+    "answer": "107",
+    "answerZh": "107",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/9",
+    "methods": [{
+      "title": "Recover the squared sine and cosine",
+      "titleZh": "先求正弦与余弦的平方",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Double-angle identities","zh":"二倍角公式"},{"en":"Trigonometric ratios","zh":"三角比"}],
+      "steps": [
+        "Set $A=3$ and $B=1/2$. Then $\\sin x=A\\sin y$ and $\\cos x=B\\cos y$. Squaring and adding gives $1=A^2\\sin^2y+B^2\\cos^2y$, hence $\\cos^2y=(1-A^2)/(B^2-A^2)=32/35$.",
+        "The sine double-angle ratio is $AB=3/2$. Also $\\cos^2x=B^2\\cos^2y=8/35$, so $\\cos2x=-19/35$ while $\\cos2y=29/35$; their ratio is $-19/29$.",
+        "Thus the requested sum is $3/2-19/29=49/58$, and $p+q=\\boxed{107}$."
+      ],
+      "stepsZh": [
+        "令 $A=3$、$B=1/2$。则 $\\sin x=A\\sin y$、$\\cos x=B\\cos y$。平方相加得 $1=A^2\\sin^2y+B^2\\cos^2y$，所以 $\\cos^2y=(1-A^2)/(B^2-A^2)=32/35$。",
+        "正弦二倍角之比为 $AB=3/2$。又 $\\cos^2x=B^2\\cos^2y=8/35$，故 $\\cos2x=-19/35$、$\\cos2y=29/35$，两者之比为 $-19/29$。",
+        "所求和为 $3/2-19/29=49/58$，因此 $p+q=\\boxed{107}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q10": {
+    "summary": "Count the positive integers $n<1000$ for which some positive real $x$ satisfies $n=x\\lfloor x\\rfloor$.",
+    "summaryZh": "求满足下列条件的正整数 $n<1000$ 的个数：存在正实数 $x$ 使 $n=x\\lfloor x\\rfloor$。",
+    "answer": "496",
+    "answerZh": "496",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/10",
+    "methods": [{
+      "title": "Partition by the floor of $x$",
+      "titleZh": "按 $\\lfloor x\\rfloor$ 分组",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Floor function","zh":"取整函数"},{"en":"Counting integer intervals","zh":"整数区间计数"}],
+      "steps": [
+        "Let $a=\\lfloor x\\rfloor\\ge1$. Then $a\\le x<a+1$, so $a^2\\le n=ax<a(a+1)$.",
+        "Conversely, every integer $n$ in that half-open interval is realized by $x=n/a$, because then $a\\le x<a+1$ and $x\\lfloor x\\rfloor=n$. Thus each $a$ contributes exactly $a$ integers.",
+        "For all contributed integers to be below $1000$, we need $a(a+1)\\le1000$, which gives $a\\le31$. The intervals for different $a$ are disjoint.",
+        "Hence the count is $1+2+\\cdots+31=31\\cdot32/2=\\boxed{496}$."
+      ],
+      "stepsZh": [
+        "令 $a=\\lfloor x\\rfloor\\ge1$。则 $a\\le x<a+1$，所以 $a^2\\le n=ax<a(a+1)$。",
+        "反之，该半开区间内任一整数 $n$ 都可取 $x=n/a$ 实现，因为此时 $a\\le x<a+1$ 且 $x\\lfloor x\\rfloor=n$。因此每个 $a$ 恰贡献 $a$ 个整数。",
+        "要使这些整数都小于 $1000$，需 $a(a+1)\\le1000$，即 $a\\le31$。不同 $a$ 对应的区间互不重叠。",
+        "故总数为 $1+2+\\cdots+31=31\\cdot32/2=\\boxed{496}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q11": {
+    "summary": "Define $f_1(x)=\\frac23-\\frac{3}{3x+1}$ and, for $n\\ge2$, $f_n(x)=f_1(f_{n-1}(x))$. The solution of $f_{1001}(x)=x-3$ is $m/n$ in lowest positive terms. Find $m+n$.",
+    "summaryZh": "定义 $f_1(x)=\\frac23-\\frac{3}{3x+1}$，并对 $n\\ge2$ 令 $f_n(x)=f_1(f_{n-1}(x))$。方程 $f_{1001}(x)=x-3$ 的解写成最简正分数 $m/n$，求 $m+n$。",
+    "answer": "008",
+    "answerZh": "008",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/11",
+    "methods": [{
+      "title": "Find the period of the fractional-linear map",
+      "titleZh": "求分式线性变换的周期",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Function iteration","zh":"函数迭代"},{"en":"Fractional-linear transformations","zh":"分式线性变换"}],
+      "steps": [
+        "Rewrite $f_1(x)=(6x-7)/(9x+3)$. Direct composition gives $f_2(x)=(-3x-7)/(9x-6)$ and $f_3(x)=x$ wherever the iterates are defined.",
+        "Because $1001\\equiv2\\pmod3$, the equation is $(-3x-7)/(9x-6)=x-3$.",
+        "Clearing the denominator gives $9x^2-30x+25=(3x-5)^2=0$, so $x=5/3$. The excluded poles are not encountered by this value.",
+        "Thus $m+n=5+3=\\boxed{008}$."
+      ],
+      "stepsZh": [
+        "把 $f_1$ 改写为 $(6x-7)/(9x+3)$。直接复合可得 $f_2(x)=(-3x-7)/(9x-6)$，并且在各步有定义时 $f_3(x)=x$。",
+        "由于 $1001\\equiv2\\pmod3$，原方程化为 $(-3x-7)/(9x-6)=x-3$。",
+        "清除分母得到 $9x^2-30x+25=(3x-5)^2=0$，故 $x=5/3$。此值的迭代过程不会碰到被排除的极点。",
+        "因此 $m+n=5+3=\\boxed{008}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q12": {
+    "summary": "For a positive integer $p$, call $n$ $p$-safe when its distance from every multiple of $p$ is greater than $2$. How many positive integers $n\\le10000$ are simultaneously $7$-safe, $11$-safe, and $13$-safe?",
+    "summaryZh": "对正整数 $p$，若正整数 $n$ 与任意 $p$ 的倍数之差的绝对值都大于 $2$，则称 $n$ 为 $p$-安全数。求不超过 $10000$ 且同时为 $7$、$11$、$13$-安全数的正整数个数。",
+    "answer": "958",
+    "answerZh": "958",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/12",
+    "methods": [{
+      "title": "Count safe residue triples in one period",
+      "titleZh": "在一个周期内计数安全余数组",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Chinese remainder theorem","zh":"中国剩余定理"},{"en":"Periodic counting","zh":"周期计数"}],
+      "steps": [
+        "The combined period is $7\\cdot11\\cdot13=1001$. Modulo $7$, safe residues are $3,4$; modulo $11$, they are $3,4,5,6,7,8$; modulo $13$, they are $3,4,\\ldots,10$.",
+        "By the Chinese remainder theorem, one complete period therefore contains $2\\cdot6\\cdot8=96$ simultaneous safe residues.",
+        "The interval $0\\le n\\le10009$ consists of ten complete periods, so it contains $960$ safe integers. Among the nine integers $10001,\\ldots,10009$, precisely $10006$ and $10007$ are safe; both exceed the required upper bound.",
+        "Removing these two leaves $960-2=\\boxed{958}$. (Zero was never counted because its residues are unsafe.)"
+      ],
+      "stepsZh": [
+        "联合周期为 $7\\cdot11\\cdot13=1001$。模 $7$ 的安全余数为 $3,4$；模 $11$ 为 $3,4,5,6,7,8$；模 $13$ 为 $3,4,\\ldots,10$。",
+        "由中国剩余定理，每个完整周期恰有 $2\\cdot6\\cdot8=96$ 个同时安全的余数。",
+        "区间 $0\\le n\\le10009$ 包含十个完整周期，故有 $960$ 个安全整数。在 $10001,\\ldots,10009$ 中只有 $10006,10007$ 安全，而它们都超过题目上界。",
+        "删去这两个数，得到 $960-2=\\boxed{958}$。（零的余数不安全，本来就未计入。）"
+      ]
+    }]
+  },
+  "aime-2012ii-q13": {
+    "summary": "Equilateral triangle $ABC$ has side $\\sqrt{111}$. Points $D_1,D_2$ satisfy $BD_1=BD_2=\\sqrt{11}$. For each $D_i$, construct the two equilateral triangles on segment $AD_i$, one on each side; in the congruences $AD_1E_1\\cong AD_1E_2\\cong AD_2E_3\\cong AD_2E_4\\cong ABC$, corresponding vertices are listed in order. Find $\\sum_{k=1}^4 CE_k^2$.",
+    "summaryZh": "等边三角形 $ABC$ 的边长为 $\\sqrt{111}$。点 $D_1,D_2$ 满足 $BD_1=BD_2=\\sqrt{11}$。对每个线段 $AD_i$，在其两侧各作一个等边三角形；在全等关系 $AD_1E_1\\cong AD_1E_2\\cong AD_2E_3\\cong AD_2E_4\\cong ABC$ 中，各顶点按顺序对应。求 $\\sum_{k=1}^4 CE_k^2$。",
+    "answer": "677",
+    "answerZh": "677",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/13",
+    "methods": [{
+      "title": "Pair the four rotations by cosine identities",
+      "titleZh": "用余弦恒等式配对四种旋转",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording, configuration clarification, and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Law of cosines","zh":"余弦定理"},{"en":"Rotations by $60^\\circ$","zh":"$60^\\circ$ 旋转"}],
+      "steps": [
+        "Put $s=\\sqrt{111}$ and $r=\\sqrt{11}$. Let $\\theta=\\angle BAD_1=\\angle BAD_2$ (the two rays are symmetric about $AB$). The four constructions make the angles $\\angle CAE_k$ equal, in some order, to $\\theta,120^\\circ-\\theta,\\theta,120^\\circ+\\theta$.",
+        "Because $AC=AE_k=s$, the law of cosines gives $CE_k^2=2s^2(1-\\cos\\angle CAE_k)$. Summing and using $\\cos\\theta+\\cos(120^\\circ+\\theta)+\\cos(240^\\circ+\\theta)=0$ yields $\\sum CE_k^2=2s^2(4-\\cos\\theta)$.",
+        "For the matching construction, $AB=AC=s$, $AD_1=AE_1=s$, and $\\angle BAD_1=\\angle CAE_1=\\theta$. Thus triangles $ABD_1$ and $ACE_1$ are congruent by SAS, so $r^2=BD_1^2=CE_1^2=2s^2(1-\\cos\\theta)$.",
+        "Consequently $\\sum CE_k^2=r^2+6s^2=11+6\\cdot111=\\boxed{677}$."
+      ],
+      "stepsZh": [
+        "记 $s=\\sqrt{111}$、$r=\\sqrt{11}$。令 $\\theta=\\angle BAD_1=\\angle BAD_2$（两条射线关于 $AB$ 对称）。四种作法使 $\\angle CAE_k$ 依某一顺序等于 $\\theta,120^\\circ-\\theta,\\theta,120^\\circ+\\theta$。",
+        "因 $AC=AE_k=s$，余弦定理给出 $CE_k^2=2s^2(1-\\cos\\angle CAE_k)$。求和并利用 $\\cos\\theta+\\cos(120^\\circ+\\theta)+\\cos(240^\\circ+\\theta)=0$，得 $\\sum CE_k^2=2s^2(4-\\cos\\theta)$。",
+        "在相应构型中，$AB=AC=s$、$AD_1=AE_1=s$，且 $\\angle BAD_1=\\angle CAE_1=\\theta$。所以三角形 $ABD_1$ 与 $ACE_1$ 由边角边全等，从而 $r^2=BD_1^2=CE_1^2=2s^2(1-\\cos\\theta)$。",
+        "因此 $\\sum CE_k^2=r^2+6s^2=11+6\\cdot111=\\boxed{677}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q14": {
+    "summary": "Nine labeled people each shake hands with exactly two other people. Two arrangements differ when at least one pair shakes hands in one arrangement but not the other. If $N$ is the number of arrangements, find $N\\bmod1000$.",
+    "summaryZh": "九名有标号的人中，每人恰与另外两人握手。若至少有一对人在一种安排中握手而在另一种安排中不握手，则两种安排不同。设安排总数为 $N$，求 $N$ 除以 $1000$ 的余数。",
+    "answer": "016",
+    "answerZh": "016",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/14",
+    "methods": [{
+      "title": "Decompose every degree-two graph into cycles",
+      "titleZh": "把二度图分解成若干环",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and solution independently prepared and checked against the official 2012 AIME II solutions.",
+      "topics": [{"en":"Graph cycles","zh":"图论中的环"},{"en":"Set partitions","zh":"集合划分"}],
+      "steps": [
+        "A simple graph in which every vertex has degree $2$ is a disjoint union of cycles, each of length at least $3$. The partitions of $9$ into allowed cycle lengths are $3+3+3$, $3+6$, $4+5$, and $9$.",
+        "On a fixed labeled set of $k$ vertices, the number of undirected cycles is $(k-1)!/2$, giving $1,3,12,60,20160$ for $k=3,4,5,6,9$.",
+        "The labeled vertex partitions number $\\binom93\\binom63/3!=280$ for $3+3+3$, $\\binom93=84$ for $3+6$, $\\binom94=126$ for $4+5$, and $1$ for $9$.",
+        "Thus $N=280+84\\cdot60+126\\cdot3\\cdot12+20160=30016$, so $N\\bmod1000=\\boxed{016}$."
+      ],
+      "stepsZh": [
+        "每个顶点度数都为 $2$ 的简单图必是若干互不相交的环之并，每个环长度至少为 $3$。把 $9$ 分拆成允许的环长，只有 $3+3+3$、$3+6$、$4+5$、$9$。",
+        "在固定的 $k$ 个有标号顶点上，无向环数为 $(k-1)!/2$，故 $k=3,4,5,6,9$ 时依次为 $1,3,12,60,20160$。",
+        "对应的顶点集合划分数依次为 $\\binom93\\binom63/3!=280$、$\\binom93=84$、$\\binom94=126$、$1$。",
+        "所以 $N=280+84\\cdot60+126\\cdot3\\cdot12+20160=30016$，余数为 $\\boxed{016}$。"
+      ]
+    }]
+  },
+  "aime-2012ii-q15": {
+    "summary": "Triangle $ABC$ is inscribed in a circle with $AB=5$, $BC=7$, and $AC=3$. The internal bisector of $\\angle A$ meets $BC$ at $D$ and the circumcircle again at $E$. The circle with diameter $DE$ meets the circumcircle again at $F$. If $AF^2=m/n$ in lowest positive terms, find $m+n$.",
+    "summaryZh": "三角形 $ABC$ 内接于一圆，且 $AB=5$、$BC=7$、$AC=3$。$\\angle A$ 的内角平分线交 $BC$ 于 $D$，再交外接圆于 $E$。以 $DE$ 为直径的圆与原外接圆除 $E$ 外还交于 $F$。若 $AF^2=m/n$ 为最简正分数，求 $m+n$。",
+    "answer": "919",
+    "answerZh": "919",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2012II/problem/15",
+    "methods": [{
+      "title": "Use coordinates and the radical axis",
+      "titleZh": "使用坐标与根轴",
+      "credit": "© 2012 Mathematical Association of America. Individual problem reproduced for free noncommercial educational use under the contest notice; bilingual wording and an independently derived coordinate solution checked against the official answer.",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Radical axis","zh":"根轴"}],
+      "steps": [
+        "Set $A=(0,0)$ and $B=(5,0)$. The conditions $AC=3$ and $BC=7$ give $C=(-3/2,3\\sqrt3/2)$. Hence the circumcircle is $x^2+y^2-5x-(11/\\sqrt3)y=0$.",
+        "The internal angle bisector at $A$ has direction equal to the sum of the unit vectors along $AB$ and $AC$, so its equation is $y=\\sqrt3x$. It meets the circumcircle again at $E=(4,4\\sqrt3)$. By the angle-bisector theorem, $BD:DC=5:3$, giving $D=(15/16,15\\sqrt3/16)$.",
+        "The circle with diameter $DE$ is $(x-15/16)(x-4)+(y-15\\sqrt3/16)(y-4\\sqrt3)=0$, or $x^2+y^2-(79/16)x-(79\\sqrt3/16)y+15=0$.",
+        "Subtracting the circumcircle equation gives the common chord line $3x-61\\sqrt3y+720=0$. Solving it together with the circumcircle yields $E$ and $F=(15/19,75\\sqrt3/19)$.",
+        "Since $A$ is the origin, $AF^2=(15/19)^2+(75\\sqrt3/19)^2=900/19$. Therefore $m+n=900+19=\\boxed{919}$."
+      ],
+      "stepsZh": [
+        "取 $A=(0,0)$、$B=(5,0)$。由 $AC=3$、$BC=7$ 得 $C=(-3/2,3\\sqrt3/2)$，从而外接圆方程为 $x^2+y^2-5x-(11/\\sqrt3)y=0$。",
+        "$A$ 点内角平分线方向为沿 $AB$、$AC$ 的两个单位向量之和，所以方程为 $y=\\sqrt3x$。它与外接圆的另一交点为 $E=(4,4\\sqrt3)$。角平分线定理给出 $BD:DC=5:3$，故 $D=(15/16,15\\sqrt3/16)$。",
+        "以 $DE$ 为直径的圆满足 $(x-15/16)(x-4)+(y-15\\sqrt3/16)(y-4\\sqrt3)=0$，即 $x^2+y^2-(79/16)x-(79\\sqrt3/16)y+15=0$。",
+        "与外接圆方程相减，得到公共弦所在直线 $3x-61\\sqrt3y+720=0$。联立该直线与外接圆，两个交点为 $E$ 与 $F=(15/19,75\\sqrt3/19)$。",
+        "由于 $A$ 为原点，$AF^2=(15/19)^2+(75\\sqrt3/19)^2=900/19$。因此 $m+n=900+19=\\boxed{919}$。"
+      ]
+    }]
+  }
+}
