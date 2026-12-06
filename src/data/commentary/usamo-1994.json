@@ -1,0 +1,154 @@
+{
+  "usamo-1994-q1": {
+    "summary": "Let $k_1<k_2<k_3<\\cdots$ be positive integers, no two of which are consecutive, and define $s_m=k_1+k_2+\\cdots+k_m$. Prove that for every positive integer $n$, the half-open interval $[s_n,s_{n+1})$ contains a perfect square.",
+    "summaryZh": "设 $k_1<k_2<k_3<\\cdots$ 为正整数，且其中任意两个数都不相邻。令 $s_m=k_1+k_2+\\cdots+k_m$。证明：对每个正整数 $n$，半开区间 $[s_n,s_{n+1})$ 中至少含有一个完全平方数。",
+    "answer": "Every interval $[s_n,s_{n+1})$ contains a perfect square.",
+    "answerZh": "每个区间 $[s_n,s_{n+1})$ 都含有完全平方数。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1994_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Make consecutive square roots at least one unit apart",
+        "titleZh": "证明相邻部分和的平方根至少相差一",
+        "topics": [
+          {"en": "Perfect squares", "zh": "完全平方数"},
+          {"en": "Extremal bounds", "zh": "极值估计"},
+          {"en": "Sequences", "zh": "数列"}
+        ],
+        "steps": [
+          "It is enough to prove $\\sqrt{s_{n+1}}-\\sqrt{s_n}\\ge1$. Indeed, any half-open real interval of length at least $1$ contains an integer $r$; choosing $r\\in[\\sqrt{s_n},\\sqrt{s_{n+1}})$ then gives $r^2\\in[s_n,s_{n+1})$.",
+          "Because no two $k_i$ are consecutive, $k_i\\le k_n-2(n-i)$ for $1\\le i\\le n$. Thus $s_n$ is no larger than the sum of all positive integers of the same parity as $k_n$ up to $k_n$.",
+          "If $k_n$ is odd, that sum is $1+3+\\cdots+k_n=((k_n+1)/2)^2$. If $k_n$ is even, it is $2+4+\\cdots+k_n=k_n(k_n+2)/4<((k_n+1)/2)^2$. Hence in either case $$\\sqrt{s_n}\\le\\frac{k_n+1}{2}.\\tag{1}$$",
+          "The nonconsecutiveness also gives $k_{n+1}\\ge k_n+2$. From (1), $$k_{n+1}\\ge k_n+2\\ge2\\sqrt{s_n}+1.$$ Therefore $$s_{n+1}=s_n+k_{n+1}\\ge s_n+2\\sqrt{s_n}+1=(\\sqrt{s_n}+1)^2.$$ Taking square roots yields the required gap $\\sqrt{s_{n+1}}-\\sqrt{s_n}\\ge1$, and the perfect square follows."
+        ],
+        "stepsZh": [
+          "只需证明 $\\sqrt{s_{n+1}}-\\sqrt{s_n}\\ge1$。事实上，长度至少为 $1$ 的半开实区间总含有一个整数 $r$；取 $r\\in[\\sqrt{s_n},\\sqrt{s_{n+1}})$，便有 $r^2\\in[s_n,s_{n+1})$。",
+          "由于任意两个 $k_i$ 都不相邻，对 $1\\le i\\le n$ 有 $k_i\\le k_n-2(n-i)$。因此 $s_n$ 不超过所有不大于 $k_n$、且与 $k_n$ 同奇偶的正整数之和。",
+          "若 $k_n$ 为奇数，这个和为 $1+3+\\cdots+k_n=((k_n+1)/2)^2$；若 $k_n$ 为偶数，则为 $2+4+\\cdots+k_n=k_n(k_n+2)/4<((k_n+1)/2)^2$。故两种情形下都有 $$\\sqrt{s_n}\\le\\frac{k_n+1}{2}.\\tag{1}$$",
+          "不相邻条件还给出 $k_{n+1}\\ge k_n+2$。由 (1)，$$k_{n+1}\\ge k_n+2\\ge2\\sqrt{s_n}+1.$$ 因而 $$s_{n+1}=s_n+k_{n+1}\\ge s_n+2\\sqrt{s_n}+1=(\\sqrt{s_n}+1)^2.$$ 开平方即得 $\\sqrt{s_{n+1}}-\\sqrt{s_n}\\ge1$，从而区间中必有完全平方数。"
+        ]
+      }
+    ]
+  },
+  "usamo-1994-q2": {
+    "summary": "The $99$ sides of a polygon are initially coloured, in cyclic order, $$R,B,R,B,\\ldots,R,B,Y,$$ using red, blue and yellow. A move recolours one side with one of these three colours, but after every move adjacent sides must have different colours. Can a sequence of legal moves produce a cyclic colouring of the form $$R,B,R,B,\\ldots,R,Y,B,$$ that is, move the single yellow side one position backwards through the alternating red-blue pattern?",
+    "summaryZh": "一个 $99$ 边形的各边按环形顺序最初被染成 $$R,B,R,B,\\ldots,R,B,Y,$$ 其中 $R,B,Y$ 分别表示红、蓝、黄。每步可以把一条边改染为这三种颜色之一，但每步之后任意两条相邻边的颜色必须不同。问：能否经过有限次合法操作得到形如 $$R,B,R,B,\\ldots,R,Y,B$$ 的环形染色，即让唯一的黄边在红蓝交替序列中向前移动一个位置？",
+    "answer": "No; the two colourings have different values of a preserved orientation sum.",
+    "answerZh": "不能；两种染色的一个有向和不变量取值不同。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1994_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Use the winding number of the three colours",
+        "titleZh": "使用三种颜色的环绕数不变量",
+        "topics": [
+          {"en": "Invariants", "zh": "不变量"},
+          {"en": "Graph colouring", "zh": "图染色"},
+          {"en": "Cyclic sequences", "zh": "循环数列"}
+        ],
+        "steps": [
+          "Identify the colours with $0,1,2$ in the cyclic order $R\\to B\\to Y\\to R$. For each adjacent ordered pair of sides $(i,i+1)$, including $(99,1)$, assign $\\varepsilon_i=1$ if its colours advance one step in this cycle and $\\varepsilon_i=-1$ if they move one step backwards. Adjacent colours are always distinct, so these are the only possibilities.",
+          "Let $I=\\sum_{i=1}^{99}\\varepsilon_i$. A legal move changes only the two terms on either side of the recoloured edge. If its two neighbours have different colours, there is only one colour different from both, so no recolouring is possible. If the neighbours have the same colour, the two affected directed steps have opposite signs both before and after the move; their sum remains $0$. Hence $I$ is invariant.",
+          "In the initial colouring there are $49$ transitions $R\\to B$, $48$ transitions $B\\to R$, one transition $B\\to Y$, and the closing transition $Y\\to R$. Thus $$I=49-48+1+1=3.$$",
+          "In the proposed final colouring there are $48$ transitions $R\\to B$, $49$ transitions $B\\to R$, one $R\\to Y$, and one $Y\\to B$. Therefore $$I=48-49-1-1=-3.$$ Since a legal sequence cannot change $I$ from $3$ to $-3$, the requested recolouring is impossible."
+        ],
+        "stepsZh": [
+          "把三种颜色按循环 $R\\to B\\to Y\\to R$ 依次对应为 $0,1,2$。对每一对相邻的有向边 $(i,i+1)$（包括 $(99,1)$），若颜色沿该循环前进一步，记 $\\varepsilon_i=1$；若反向一步，记 $\\varepsilon_i=-1$。相邻边颜色始终不同，所以只有这两种情况。",
+          "令 $I=\\sum_{i=1}^{99}\\varepsilon_i$。一次合法操作只会改变被改染边两侧的两项。若它的两个邻边颜色不同，则三种颜色中只有一种同时不同于二者，根本无法改染；若两个邻边同色，则改染前后两条有向转移的符号都互为相反数，和始终为 $0$。因此 $I$ 是不变量。",
+          "初始染色中有 $49$ 个 $R\\to B$、$48$ 个 $B\\to R$、一个 $B\\to Y$，以及闭合处的一个 $Y\\to R$，所以 $$I=49-48+1+1=3.$$",
+          "目标染色中有 $48$ 个 $R\\to B$、$49$ 个 $B\\to R$、一个 $R\\to Y$ 和一个 $Y\\to B$，所以 $$I=48-49-1-1=-3.$$ 合法操作不可能把 $I$ 从 $3$ 变为 $-3$，故目标染色无法得到。"
+        ]
+      }
+    ]
+  },
+  "usamo-1994-q3": {
+    "summary": "A convex cyclic hexagon $ABCDEF$ satisfies $AB=CD=EF$, and the diagonals $AD,BE,CF$ are concurrent. Let $P=AD\\cap CE$. Prove that $$\\frac{CP}{PE}=\\left(\\frac{AC}{CE}\\right)^2.$$",
+    "summaryZh": "凸六边形 $ABCDEF$ 内接于同一圆，满足 $AB=CD=EF$，且对角线 $AD,BE,CF$ 共点。令 $P=AD\\cap CE$。证明 $$\\frac{CP}{PE}=\\left(\\frac{AC}{CE}\\right)^2.$$",
+    "answer": "$CP/PE=(AC/CE)^2$.",
+    "answerZh": "$CP/PE=(AC/CE)^2$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1994_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Build the ratio from three similarities",
+        "titleZh": "用三组相似三角形拼出所求比值",
+        "topics": [
+          {"en": "Cyclic hexagons", "zh": "圆内接六边形"},
+          {"en": "Similar triangles", "zh": "相似三角形"},
+          {"en": "Equal chords", "zh": "等弦"}
+        ],
+        "steps": [
+          "Let $Q$ be the common point of $AD,BE,CF$. Since equal chords subtend equal angles, $AB=CD$ gives $\\angle AEB=\\angle CED$. Also $\\angle ACE=\\angle ADE=\\angle QDE$. Adding the common angle $\\angle BEC$ to the first equality shows $\\angle AEC=\\angle QED$. Hence $$\\triangle AEC\\sim\\triangle QED,\\qquad \\frac{AC}{CE}=\\frac{QD}{DE}.\\tag{1}$$",
+          "Next, $\\angle AEC=\\angle ADC=\\angle CDQ$. Moreover, $\\angle EAD=\\angle ECD$ because they subtend arc $ED$, while $CD=EF$ gives $\\angle DAC=\\angle ECF$. Therefore $$\\angle EAC=\\angle EAD+\\angle DAC=\\angle ECD+\\angle ECF=\\angle DCQ.$$ Thus $$\\triangle AEC\\sim\\triangle CDQ,\\qquad \\frac{AC}{CE}=\\frac{CQ}{QD}.\\tag{2}$$",
+          "Multiplying (1) and (2) yields $$\\left(\\frac{AC}{CE}\\right)^2=\\frac{CQ}{DE}.\\tag{3}$$",
+          "In the cyclic quadrilateral $CDEF$, the equality $CD=EF$ gives equal arcs $CD$ and $EF$; consequently the chords $CF$ and $DE$ are parallel. Hence $CQ\\parallel DE$. Since $C,P,E$ are collinear and $Q,P,D$ are collinear, $$\\triangle CPQ\\sim\\triangle EPD.$$",
+          "The last similarity gives $CP/PE=CQ/DE$. Combining this with (3) proves $$\\frac{CP}{PE}=\\left(\\frac{AC}{CE}\\right)^2.$$"
+        ],
+        "stepsZh": [
+          "设 $AD,BE,CF$ 的公共交点为 $Q$。等弦所对的圆周角相等，所以由 $AB=CD$ 得 $\\angle AEB=\\angle CED$；又有 $\\angle ACE=\\angle ADE=\\angle QDE$。在前一个等式两边加上公共角 $\\angle BEC$，得到 $\\angle AEC=\\angle QED$。因此 $$\\triangle AEC\\sim\\triangle QED,\\qquad \\frac{AC}{CE}=\\frac{QD}{DE}.\\tag{1}$$",
+          "再看另一组角：$\\angle AEC=\\angle ADC=\\angle CDQ$。同时，$\\angle EAD=\\angle ECD$，因为它们同对弧 $ED$；而 $CD=EF$ 给出 $\\angle DAC=\\angle ECF$。于是 $$\\angle EAC=\\angle EAD+\\angle DAC=\\angle ECD+\\angle ECF=\\angle DCQ.$$ 因而 $$\\triangle AEC\\sim\\triangle CDQ,\\qquad \\frac{AC}{CE}=\\frac{CQ}{QD}.\\tag{2}$$",
+          "将 (1)、(2) 相乘，得到 $$\\left(\\frac{AC}{CE}\\right)^2=\\frac{CQ}{DE}.\\tag{3}$$",
+          "在圆内接四边形 $CDEF$ 中，$CD=EF$ 意味着弧 $CD$ 与弧 $EF$ 相等，从而弦 $CF$ 与 $DE$ 平行，故 $CQ\\parallel DE$。又因 $C,P,E$ 共线且 $Q,P,D$ 共线，所以 $$\\triangle CPQ\\sim\\triangle EPD.$$",
+          "最后一组相似给出 $CP/PE=CQ/DE$。结合 (3)，即得 $$\\frac{CP}{PE}=\\left(\\frac{AC}{CE}\\right)^2.$$"
+        ]
+      }
+    ]
+  },
+  "usamo-1994-q4": {
+    "summary": "Let $a_1,a_2,a_3,\\ldots$ be positive real numbers satisfying $$\\sum_{j=1}^{n}a_j\\ge\\sqrt n$$ for every $n\\ge1$. Prove that, for every $n\\ge1$, $$\\sum_{j=1}^{n}a_j^2>\\frac14\\left(1+\\frac12+\\cdots+\\frac1n\\right).$$",
+    "summaryZh": "设 $a_1,a_2,a_3,\\ldots$ 为正实数，并且对每个 $n\\ge1$ 都有 $$\\sum_{j=1}^{n}a_j\\ge\\sqrt n.$$ 证明：对每个 $n\\ge1$，都有 $$\\sum_{j=1}^{n}a_j^2>\\frac14\\left(1+\\frac12+\\cdots+\\frac1n\\right).$$",
+    "answer": "The stated strict lower bound holds for every $n$.",
+    "answerZh": "所给严格下界对每个 $n$ 都成立。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1994_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Compare with the increments of the square-root function",
+        "titleZh": "与平方根函数的相邻增量比较",
+        "topics": [
+          {"en": "Abel summation", "zh": "Abel 分部求和"},
+          {"en": "Cauchy-Schwarz inequality", "zh": "Cauchy-Schwarz 不等式"},
+          {"en": "Partial sums", "zh": "部分和"}
+        ],
+        "steps": [
+          "Fix $n$ and put $A_i=a_1+\\cdots+a_i$. Define $$d_i=\\sqrt i-\\sqrt{i-1}\\quad(1\\le i\\le n).$$ Then $d_i>0$, the sequence $(d_i)$ is strictly decreasing, and its partial sums are $D_i=d_1+\\cdots+d_i=\\sqrt i$. The hypothesis says $A_i\\ge D_i$ for every $i$.",
+          "Abel summation gives $$\\sum_{i=1}^n a_i d_i=A_nd_n+\\sum_{i=1}^{n-1}A_i(d_i-d_{i+1}).$$ The same identity applied to $(d_i)$ gives $$\\sum_{i=1}^n d_i^2=D_nd_n+\\sum_{i=1}^{n-1}D_i(d_i-d_{i+1}).$$ Since $A_i\\ge D_i$ and all coefficients on the right are nonnegative, $$\\sum_{i=1}^n a_i d_i\\ge\\sum_{i=1}^n d_i^2.\\tag{1}$$",
+          "By Cauchy-Schwarz, $$(\\sum a_id_i)^2\\le(\\sum a_i^2)(\\sum d_i^2).$$ Combining this with (1), and using $\\sum d_i^2>0$, yields $$\\sum_{i=1}^n a_i^2\\ge\\sum_{i=1}^n d_i^2.\\tag{2}$$",
+          "Finally, $$d_i=\\frac1{\\sqrt i+\\sqrt{i-1}}>\\frac1{2\\sqrt i},$$ so $d_i^2>1/(4i)$. Summing this strict inequality and using (2) gives $$\\sum_{i=1}^n a_i^2\\ge\\sum_{i=1}^n d_i^2>\\frac14\\sum_{i=1}^n\\frac1i,$$ exactly as required."
+        ],
+        "stepsZh": [
+          "固定 $n$，令 $A_i=a_1+\\cdots+a_i$，并定义 $$d_i=\\sqrt i-\\sqrt{i-1}\\quad(1\\le i\\le n).$$ 则 $d_i>0$，数列 $(d_i)$ 严格递减，其部分和为 $D_i=d_1+\\cdots+d_i=\\sqrt i$。题设正是说对每个 $i$ 都有 $A_i\\ge D_i$。",
+          "Abel 分部求和给出 $$\\sum_{i=1}^n a_i d_i=A_nd_n+\\sum_{i=1}^{n-1}A_i(d_i-d_{i+1}).$$ 对数列 $(d_i)$ 使用同一恒等式，得到 $$\\sum_{i=1}^n d_i^2=D_nd_n+\\sum_{i=1}^{n-1}D_i(d_i-d_{i+1}).$$ 因为 $A_i\\ge D_i$，且右端所有系数都非负，所以 $$\\sum_{i=1}^n a_i d_i\\ge\\sum_{i=1}^n d_i^2.\\tag{1}$$",
+          "由 Cauchy-Schwarz 不等式，$$(\\sum a_id_i)^2\\le(\\sum a_i^2)(\\sum d_i^2).$$ 将它与 (1) 结合，并注意 $\\sum d_i^2>0$，可得 $$\\sum_{i=1}^n a_i^2\\ge\\sum_{i=1}^n d_i^2.\\tag{2}$$",
+          "最后，$$d_i=\\frac1{\\sqrt i+\\sqrt{i-1}}>\\frac1{2\\sqrt i},$$ 所以 $d_i^2>1/(4i)$。逐项求和并使用 (2)，得到 $$\\sum_{i=1}^n a_i^2\\ge\\sum_{i=1}^n d_i^2>\\frac14\\sum_{i=1}^n\\frac1i,$$ 即为所证。"
+        ]
+      }
+    ]
+  },
+  "usamo-1994-q5": {
+    "summary": "For a finite set $U$ of positive integers, write $|U|$ for its size, $\\sigma(U)$ for the sum of its elements, and $\\pi(U)$ for their product; for $U=\\varnothing$, use $|U|=\\sigma(U)=0$ and $\\pi(U)=1$. Let $S$ be a finite set of positive integers. Prove that for every integer $m\\ge\\sigma(S)$, $$\\sum_{U\\subseteq S}(-1)^{|U|}\\binom{m-\\sigma(U)}{|S|}=\\pi(S).$$",
+    "summaryZh": "对正整数的有限集合 $U$，分别用 $|U|$、$\\sigma(U)$、$\\pi(U)$ 表示其元素个数、元素和与元素积；约定空集满足 $|U|=\\sigma(U)=0$、$\\pi(U)=1$。设 $S$ 为正整数的有限集合。证明：对每个整数 $m\\ge\\sigma(S)$，都有 $$\\sum_{U\\subseteq S}(-1)^{|U|}\\binom{m-\\sigma(U)}{|S|}=\\pi(S).$$",
+    "answer": "The alternating binomial sum equals $\\pi(S)$.",
+    "answerZh": "该交错二项式和等于 $\\pi(S)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1994_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Count choices meeting every block by inclusion-exclusion",
+        "titleZh": "用容斥计算每个区块都被选中的方案数",
+        "topics": [
+          {"en": "Inclusion-exclusion", "zh": "容斥原理"},
+          {"en": "Double counting", "zh": "双重计数"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"}
+        ],
+        "steps": [
+          "Let $r=|S|$ and list $S=\\{c_1,\\ldots,c_r\\}$. In the set of positions $\\{1,2,\\ldots,m\\}$, partition the first $\\sigma(S)$ positions into $r$ consecutive labelled blocks $B_i$ of sizes $c_i$. The remaining $m-\\sigma(S)$ positions lie outside all blocks.",
+          "Count the $r$-element subsets of positions that meet every block. Since there are exactly $r$ blocks and exactly $r$ selected positions, such a subset chooses exactly one position from each $B_i$. Hence the number is $$c_1c_2\\cdots c_r=\\pi(S).\\tag{1}$$",
+          "For each $c_i\\in S$, let $E_i$ be the condition that the selected subset misses block $B_i$. If the collection of missed blocks corresponds to $U\\subseteq S$, the available number of positions is $m-\\sigma(U)$, so the number of $r$-subsets satisfying all those missing conditions is $$\\binom{m-\\sigma(U)}r.$$",
+          "Inclusion-exclusion for avoiding all events $E_i$ now gives $$\\#\\{\\text{$r$-subsets meeting every block}\\}=\\sum_{U\\subseteq S}(-1)^{|U|}\\binom{m-\\sigma(U)}r.$$ Comparing with (1) and substituting $r=|S|$ proves the identity. The assumption $m\\ge\\sigma(S)$ guarantees that every block construction and every binomial coefficient has its usual counting meaning."
+        ],
+        "stepsZh": [
+          "令 $r=|S|$，并写成 $S=\\{c_1,\\ldots,c_r\\}$。在位置集合 $\\{1,2,\\ldots,m\\}$ 中，把前 $\\sigma(S)$ 个位置分成 $r$ 个连续且带标号的区块 $B_i$，其中 $|B_i|=c_i$；其余 $m-\\sigma(S)$ 个位置不属于任何区块。",
+          "计算同时碰到每个区块的 $r$ 元位置子集。由于一共有 $r$ 个区块且只选 $r$ 个位置，这样的子集必须从每个 $B_i$ 中恰选一个位置。因此方案数为 $$c_1c_2\\cdots c_r=\\pi(S).\\tag{1}$$",
+          "对每个 $c_i\\in S$，设事件 $E_i$ 表示所选子集完全避开区块 $B_i$。若要求避开的区块集合对应于 $U\\subseteq S$，则仍可使用的位置共有 $m-\\sigma(U)$ 个，满足这些避开条件的 $r$ 元子集数为 $$\\binom{m-\\sigma(U)}r.$$",
+          "对事件 $E_i$ 使用容斥原理，得到 $$\\#\\{\\text{每个区块都被选中的 $r$ 元子集}\\}=\\sum_{U\\subseteq S}(-1)^{|U|}\\binom{m-\\sigma(U)}r.$$ 与 (1) 比较，再代入 $r=|S|$，即得所需恒等式。条件 $m\\ge\\sigma(S)$ 保证区块构造以及所有二项式系数都有通常的计数含义。"
+        ]
+      }
+    ]
+  }
+}
