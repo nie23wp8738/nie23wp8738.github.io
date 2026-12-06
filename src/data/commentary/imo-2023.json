@@ -1,0 +1,188 @@
+{
+  "imo-2023-q1": {
+    "summary": "Determine all composite integers $n>1$ with the following property. If $1=d_1<d_2<\\cdots<d_k=n$ are all positive divisors of $n$, then $d_i\\mid d_{i+1}+d_{i+2}$ for every $1\\le i\\le k-2$.",
+    "summaryZh": "求所有满足下列性质的合数 $n>1$：若 $1=d_1<d_2<\\cdots<d_k=n$ 是 $n$ 的全部正因数，则对每个 $1\\le i\\le k-2$ 都有 $d_i\\mid d_{i+1}+d_{i+2}$。",
+    "answer": "Exactly the prime powers $\\boxed{n=p^e}$ with $p$ prime and $e\\ge2$.",
+    "answerZh": "恰为所有素数幂 $\\boxed{n=p^e}$，其中 $p$ 为素数且 $e\\ge2$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2023/2023_eng.pdf#page=1",
+    "methods": [{
+      "title": "Read the obstruction from complementary divisors",
+      "titleZh": "从互补因数中读出矛盾",
+      "topics": [{"en":"Divisibility","zh":"整除"},{"en":"Prime factorization","zh":"素因数分解"},{"en":"Ordered divisors","zh":"有序因数"}],
+      "steps": [
+        "First let $n=p^e$ be a composite prime power. Its divisors are $1,p,\\ldots,p^e$. For every applicable $i$, $$d_{i+1}+d_{i+2}=p^i+p^{i+1}=p^i(1+p),$$ which is divisible by $d_i=p^{i-1}$. Thus every composite prime power works.",
+        "Conversely, suppose $n$ has at least two distinct prime factors. Let $p<q$ be its two smallest prime factors, and choose $e\\ge1$ maximal such that $p^e\\mid n$ and $p^e<q$.",
+        "There is no divisor of $n$ strictly between consecutive terms in $$1,p,p^2,\\ldots,p^e,q.$$ Indeed, any such divisor either is a power of $p$, contradicting maximality, or has a prime factor at least $q$ and is therefore at least $q$.",
+        "Taking complementary divisors reverses order. Hence near the large end of the divisor list, the three consecutive divisors corresponding to $q,p^e,p^{e-1}$ are $$\\frac nq<\\frac n{p^e}<\\frac n{p^{e-1}}.$$ The required condition therefore gives $$\\frac nq\\mid\\frac n{p^e}+\\frac n{p^{e-1}}=\\frac{(p+1)n}{p^e}.$$",
+        "After cancelling $n$, this says $p^e\\mid q(p+1)$. Since $p\\nmid q$, it would force $p^e\\mid p+1$, which is impossible: $p\\nmid p+1$. Thus $n$ cannot have two distinct prime factors.",
+        "The composite solutions are consequently exactly $p^e$ with $e\\ge2$."
+      ],
+      "stepsZh": [
+        "先设 $n=p^e$ 为合数素数幂，其因数依次为 $1,p,\\ldots,p^e$。对每个适用的 $i$，有 $$d_{i+1}+d_{i+2}=p^i+p^{i+1}=p^i(1+p),$$ 它能被 $d_i=p^{i-1}$ 整除。因此所有合数素数幂都满足条件。",
+        "反之，设 $n$ 至少含两个不同的素因数。令 $p<q$ 为最小的两个素因数，并取最大的 $e\\ge1$，使 $p^e\\mid n$ 且 $p^e<q$。",
+        "在 $$1,p,p^2,\\ldots,p^e,q$$ 的相邻两项之间不存在 $n$ 的其他因数：这样的因数若只含素因子 $p$，就与 $e$ 的最大性矛盾；若含别的素因子，则至少含 $q$，因而不小于 $q$。",
+        "取互补因数会把大小次序反转。因此在因数列的大数端，与 $q,p^e,p^{e-1}$ 对应的三个连续因数为 $$\\frac nq<\\frac n{p^e}<\\frac n{p^{e-1}}.$$ 题设条件给出 $$\\frac nq\\mid\\frac n{p^e}+\\frac n{p^{e-1}}=\\frac{(p+1)n}{p^e}$$。",
+        "约去 $n$ 后可得 $p^e\\mid q(p+1)$。因 $p\\nmid q$，这将迫使 $p^e\\mid p+1$；但 $p$ 本身都不整除 $p+1$，矛盾。故 $n$ 不可能含两个不同素因数。",
+        "所以全部合数解恰为 $p^e$，其中 $p$ 为素数、$e\\ge2$。"
+      ],
+      "credit": "Official IMO 2023 problem statement; Evan Chen, IMO 2023 Solution Notes; rewritten with the complementary-divisor ordering made explicit and independently checked for this site."
+    }]
+  },
+  "imo-2023-q2": {
+    "summary": "Let $ABC$ be acute with $AB<AC$, and let $\\Omega$ be its circumcircle. Let $S$ be the midpoint of the arc $CB$ containing $A$. The perpendicular from $A$ to $BC$ meets $BS$ at $D$ and $\\Omega$ again at $E\\ne A$. Through $D$ draw the line parallel to $BC$, meeting $BE$ at $L$. Let $\\omega=(BDL)$ and let $P\\ne B$ be the other point of $\\omega\\cap\\Omega$. Prove that the tangent to $\\omega$ at $P$ meets $BS$ on the internal angle bisector of $\\angle BAC$.",
+    "summaryZh": "设锐角三角形 $ABC$ 满足 $AB<AC$，$\\Omega$ 为其外接圆。令 $S$ 为含 $A$ 的弧 $CB$ 的中点。从 $A$ 向 $BC$ 作垂线，分别交 $BS$ 于 $D$、再交 $\\Omega$ 于 $E\\ne A$。过 $D$ 作 $BC$ 的平行线，交 $BE$ 于 $L$。记 $\\omega=(BDL)$，并令 $P\\ne B$ 为 $\\omega$ 与 $\\Omega$ 的另一交点。证明：$\\omega$ 在 $P$ 处的切线与 $BS$ 的交点位于 $\\angle BAC$ 的内角平分线上。",
+    "answer": "If $X$ is the intersection of $BS$ with the internal angle bisector of $\\angle BAC$, then $XP$ is tangent to $\\omega$ at $P$.",
+    "answerZh": "若 $X$ 是 $BS$ 与 $\\angle BAC$ 内角平分线的交点，则 $XP$ 正是 $\\omega$ 在 $P$ 处的切线。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2023/2023_eng.pdf#page=1",
+    "methods": [{
+      "title": "Reduce the tangency to a midpoint in a right triangle",
+      "titleZh": "把切线问题化为直角三角形的中点",
+      "topics": [{"en":"Directed angles","zh":"有向角"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Similar triangles","zh":"相似三角形"},{"en":"Power of a point","zh":"点幂"}],
+      "steps": [
+        "All angles below are directed modulo $180^\\circ$. Since $B,D,S$ are collinear, $DL\\parallel BC$, and $B,D,L,P$ are concyclic, $$\\angle LPB=\\angle LDB=\\angle CBD=\\angle CBS=\\angle SCB=\\angle SPB.$$ Hence $L,P,S$ are collinear.",
+        "Let $M$ be the antipode of $S$ on $\\Omega$, and let $F$ be the antipode of $A$. Then $AMFS$ is a rectangle. In particular, $AM$ is the internal angle bisector of $\\angle BAC$. Put $$X=AM\\cap BS.$$",
+        "A second angle chase gives $P,D,F$ collinear: $$\\angle SPD=\\angle LPD=\\angle LBD=\\angle SBE=\\angle FCS=\\angle FPS.$$ Thus the lines needed below are determined without any hidden diagram convention.",
+        "Let $Y=PDF\\cap AM$. Because $AE\\parallel SM$ and $AM\\parallel SF$, the pairs of triangles $$\\triangle AXD\\sim\\triangle MXS,\\qquad \\triangle XDY\\sim\\triangle SDF$$ are similar. Consequently $$\\frac{AX}{XD}=\\frac{AX+XM}{XD+XS}=\\frac{AM}{SD}=\\frac{SF}{SD}=\\frac{XY}{XD},$$ so $AX=XY$.",
+        "Since $AF$ is a diameter of $\\Omega$ and $P,F,Y$ are collinear, $\\angle APY=90^\\circ$. The equality $AX=XY$ says that $X$ is the midpoint of the hypotenuse $AY$ of right triangle $APY$. Therefore $$XP=XA.\\tag{1}$$",
+        "Let line $PX$ meet $\\Omega$ again at $Q$. Power from $X$ gives $XP\\cdot XQ=XA\\cdot XM$; by (1), $XQ=XM$. This is equivalent to equality of the arcs $PM$ and $AQ$. Also $AE\\parallel SM$, so the arcs $AS$ and $EM$ are equal. Subtracting these arc equalities yields equal arcs $PE$ and $SQ$.",
+        "Finally, using $L,P,S$ collinear, $P,D,F$ collinear, and the equal arcs just obtained, $$\\angle QPL=\\angle QPS=\\angle PQE=\\angle PFE=\\angle PDL.$$ By the tangent-chord theorem, $PQ=PX$ is tangent to $\\omega$ at $P$. Since $X\\in AM$ and $AM$ is the internal angle bisector, this is exactly the required statement."
+      ],
+      "stepsZh": [
+        "以下角均按模 $180^\\circ$ 的有向角理解。由 $B,D,S$ 共线、$DL\\parallel BC$ 以及 $B,D,L,P$ 共圆，得到 $$\\angle LPB=\\angle LDB=\\angle CBD=\\angle CBS=\\angle SCB=\\angle SPB.$$ 因此 $L,P,S$ 共线。",
+        "令 $M$ 为 $S$ 在 $\\Omega$ 上的对径点，$F$ 为 $A$ 的对径点，则 $AMFS$ 是矩形。特别地，$AM$ 就是 $\\angle BAC$ 的内角平分线。记 $$X=AM\\cap BS$$。",
+        "再次追角可得 $P,D,F$ 共线：$$\\angle SPD=\\angle LPD=\\angle LBD=\\angle SBE=\\angle FCS=\\angle FPS.$$ 这也明确给出了后续构型中各直线的位置关系。",
+        "令 $Y=PDF\\cap AM$。由于 $AE\\parallel SM$ 且 $AM\\parallel SF$，有 $$\\triangle AXD\\sim\\triangle MXS,\\qquad \\triangle XDY\\sim\\triangle SDF.$$ 因而 $$\\frac{AX}{XD}=\\frac{AX+XM}{XD+XS}=\\frac{AM}{SD}=\\frac{SF}{SD}=\\frac{XY}{XD},$$ 所以 $AX=XY$。",
+        "因 $AF$ 是 $\\Omega$ 的直径且 $P,F,Y$ 共线，故 $\\angle APY=90^\\circ$。又 $AX=XY$，所以 $X$ 是直角三角形 $APY$ 斜边 $AY$ 的中点，从而 $$XP=XA.\\tag{1}$$",
+        "令直线 $PX$ 再交 $\\Omega$ 于 $Q$。从 $X$ 作点幂得 $XP\\cdot XQ=XA\\cdot XM$；结合 (1) 可得 $XQ=XM$，等价于弧 $PM$ 与弧 $AQ$ 相等。又因 $AE\\parallel SM$，弧 $AS$ 与弧 $EM$ 相等。两组弧长关系相减，得到弧 $PE$ 与弧 $SQ$ 相等。",
+        "最后利用 $L,P,S$ 共线、$P,D,F$ 共线及上述等弧，$$\\angle QPL=\\angle QPS=\\angle PQE=\\angle PFE=\\angle PDL.$$ 由切线—弦定理，$PQ=PX$ 是 $\\omega$ 在 $P$ 处的切线。又 $X\\in AM$，而 $AM$ 为内角平分线，结论成立。"
+      ],
+      "credit": "Official IMO 2023 problem statement; Evan Chen, IMO 2023 Solution Notes, using the non-projective similarity proof from the marking scheme; rewritten with every auxiliary point and collinearity stated explicitly."
+    }]
+  },
+  "imo-2023-q3": {
+    "summary": "For each integer $k\\ge2$, determine all infinite sequences of positive integers $a_1,a_2,\\ldots$ for which there is a monic polynomial $$P(x)=x^k+c_{k-1}x^{k-1}+\\cdots+c_1x+c_0$$ with nonnegative integer coefficients satisfying $$P(a_n)=a_{n+1}a_{n+2}\\cdots a_{n+k}$$ for every $n\\ge1$.",
+    "summaryZh": "对每个整数 $k\\ge2$，求所有正整数无限数列 $a_1,a_2,\\ldots$，使得存在首一多项式 $$P(x)=x^k+c_{k-1}x^{k-1}+\\cdots+c_1x+c_0,$$ 其中各 $c_i$ 为非负整数，并且对所有 $n\\ge1$ 都有 $$P(a_n)=a_{n+1}a_{n+2}\\cdots a_{n+k}$$。",
+    "answer": "Exactly the arithmetic progressions $$\\boxed{a_n=a_1+(n-1)d}$$ with positive integer $a_1$ and integer $d\\ge0$.",
+    "answerZh": "恰为所有等差数列 $$\\boxed{a_n=a_1+(n-1)d},$$ 其中 $a_1$ 为正整数、$d\\ge0$ 为整数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2023/2023_eng.pdf#page=1",
+    "methods": [{
+      "title": "Monotonicity, bounded gaps, and a polynomial identity",
+      "titleZh": "单调性、有界差分与多项式恒等",
+      "topics": [{"en":"Sequences","zh":"数列"},{"en":"Polynomial identities","zh":"多项式恒等"},{"en":"Infinite descent","zh":"无限递降"},{"en":"Pigeonhole principle","zh":"抽屉原理"}],
+      "steps": [
+        "Every arithmetic progression works. If $a_n=a_1+(n-1)d$ with $d\\ge0$, take $$P(x)=\\prod_{j=1}^k(x+jd).$$ Its coefficients are nonnegative integers and $P(a_n)=a_{n+1}\\cdots a_{n+k}$.",
+        "For the converse, divide the equations at indices $n$ and $n-1$ to obtain $$a_{n+k}=a_n\\frac{P(a_n)}{P(a_{n-1})}.\\tag{1}$$ The polynomial $P$ is strictly increasing on the positive integers.",
+        "If $a_n<a_{n-1}$ for some $n$, (1) gives $a_{n+k}<a_n$. Among the $k$ steps from $a_n$ to $a_{n+k}$ there is then another descent whose lower endpoint is below $a_n$. Repeating produces an infinite strictly decreasing sequence of positive integers, impossible. Hence $(a_n)$ is nondecreasing.",
+        "If equality $a_n=a_{n-1}$ ever occurs, (1) gives $a_{n+k}=a_n$. Monotonicity forces every term between them to be equal; iterating forward and then using the defining equations backward shows that the whole sequence is constant. This is the case $d=0$. Henceforth assume the sequence is strictly increasing.",
+        "Choose an integer $C$ such that $P(x)<x^k+Cx^{k-1}$ for every positive integer $x$. Since strict increase in integers gives $a_{n+j}\\ge a_n+j$, $$a_{n+k}=\\frac{P(a_n)}{a_{n+1}\\cdots a_{n+k-1}}<\\frac{a_n^k+Ca_n^{k-1}}{(a_n+1)\\cdots(a_n+k-1)}<a_n+C+1.$$ Therefore every gap $a_{n+1}-a_n$ is at most $C$.",
+        "Record the $k$ consecutive gaps $$\\Delta(n)=(a_{n+1}-a_n,\\ldots,a_{n+k}-a_{n+k-1}).$$ Only finitely many tuples are possible. Some tuple $(d_1,\\ldots,d_k)$ occurs for infinitely many $n$, and at those infinitely many distinct values $a_n$ we have $$P(a_n)=\\prod_{j=1}^k\\left(a_n+d_1+\\cdots+d_j\\right).$$ Hence the two monic degree-$k$ polynomials are identical.",
+        "The increasing list of roots of this factorization determines the cumulative sums and therefore the tuple uniquely. After discarding finitely many occurrences of all other tuples, $\\Delta(n)$ is constant. Overlapping consecutive tuples then force $d_1=\\cdots=d_k=d$, so the sequence is eventually an arithmetic progression and $$P(x)=\\prod_{j=1}^k(x+jd).$$",
+        "Finally apply the original identity one index at a time backwards. Once $a_{n+2},\\ldots,a_{n+k}$ have their arithmetic-progression values, cancelling them from $P(a_n)=a_{n+1}\\cdots a_{n+k}$ forces $a_{n+1}=a_n+d$. Thus the same progression holds from $n=1$, completing the classification."
+      ],
+      "stepsZh": [
+        "所有等差数列都可行。若 $a_n=a_1+(n-1)d$ 且 $d\\ge0$，取 $$P(x)=\\prod_{j=1}^k(x+jd).$$ 它的各系数均为非负整数，并且 $P(a_n)=a_{n+1}\\cdots a_{n+k}$。",
+        "反过来，把指标 $n$ 与 $n-1$ 的两个等式相除，得到 $$a_{n+k}=a_n\\frac{P(a_n)}{P(a_{n-1})}.\\tag{1}$$ 多项式 $P$ 在正整数上严格递增。",
+        "若某处 $a_n<a_{n-1}$，则 (1) 给出 $a_{n+k}<a_n$。从 $a_n$ 到 $a_{n+k}$ 的 $k$ 步中必有另一次下降，且下降后的数小于 $a_n$。不断重复会产生正整数的无限严格递降列，矛盾。因此 $(a_n)$ 单调不减。",
+        "若某处出现 $a_n=a_{n-1}$，则 (1) 给出 $a_{n+k}=a_n$。单调性迫使中间各项全相等；向前迭代并利用原等式向后递推，可知整个数列为常数，即 $d=0$。以下设数列严格递增。",
+        "取整数 $C$，使每个正整数 $x$ 都满足 $P(x)<x^k+Cx^{k-1}$。正整数严格递增给出 $a_{n+j}\\ge a_n+j$，于是 $$a_{n+k}=\\frac{P(a_n)}{a_{n+1}\\cdots a_{n+k-1}}<\\frac{a_n^k+Ca_n^{k-1}}{(a_n+1)\\cdots(a_n+k-1)}<a_n+C+1.$$ 所以每个相邻差 $a_{n+1}-a_n$ 至多为 $C$。",
+        "记录连续的 $k$ 个差 $$\\Delta(n)=(a_{n+1}-a_n,\\ldots,a_{n+k}-a_{n+k-1}).$$ 这样的数组只有有限种，故某个 $(d_1,\\ldots,d_k)$ 出现无穷多次。在相应的无穷多个不同 $a_n$ 上，$$P(a_n)=\\prod_{j=1}^k\\left(a_n+d_1+\\cdots+d_j\\right).$$ 因此两边的首一 $k$ 次多项式恒等。",
+        "该分解中按大小排列的根唯一确定各部分和，从而唯一确定差分数组。删去其他数组的有限次出现后，$\\Delta(n)$ 恒定。相邻数组重叠又迫使 $d_1=\\cdots=d_k=d$，故数列最终为等差数列，且 $$P(x)=\\prod_{j=1}^k(x+jd)$$。",
+        "最后逐项向前倒推原恒等式。一旦 $a_{n+2},\\ldots,a_{n+k}$ 已取等差数列的值，从 $P(a_n)=a_{n+1}\\cdots a_{n+k}$ 中约去这些已知项，就只能得到 $a_{n+1}=a_n+d$。因此从第一项起即为同一等差数列。"
+      ],
+      "credit": "Official IMO 2023 problem statement; Evan Chen, IMO 2023 Solution Notes; rewritten with the finite-gap uniqueness and backward extension expanded."
+    }]
+  },
+  "imo-2023-q4": {
+    "summary": "Let $x_1,\\ldots,x_{2023}$ be pairwise distinct positive real numbers such that $$a_n=\\sqrt{(x_1+\\cdots+x_n)\\left(\\frac1{x_1}+\\cdots+\\frac1{x_n}\\right)}$$ is an integer for every $1\\le n\\le2023$. Prove that $a_{2023}\\ge3034$.",
+    "summaryZh": "设 $x_1,\\ldots,x_{2023}$ 为两两不同的正实数，并且对每个 $1\\le n\\le2023$，$$a_n=\\sqrt{(x_1+\\cdots+x_n)\\left(\\frac1{x_1}+\\cdots+\\frac1{x_n}\\right)}$$ 都是整数。证明 $a_{2023}\\ge3034$。",
+    "answer": "$\\boxed{a_{2023}\\ge3034}$.",
+    "answerZh": "$\\boxed{a_{2023}\\ge3034}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2023/2023_eng.pdf#page=2",
+    "methods": [{
+      "title": "Force a gain of three every two steps",
+      "titleZh": "证明每两步至少增加三",
+      "topics": [{"en":"Cauchy-Schwarz inequality","zh":"柯西—施瓦茨不等式"},{"en":"AM-GM inequality","zh":"均值不等式"},{"en":"Integer gap","zh":"整数间隙"}],
+      "steps": [
+        "Write $S_n=\\sum_{i=1}^n x_i$ and $T_n=\\sum_{i=1}^n1/x_i$, so $a_n^2=S_nT_n$. Adding a positive term and applying AM-GM shows $a_{n+1}\\ge a_n+1$; the stronger two-step estimate below is what we need.",
+        "For $1\\le n\\le2021$, set $u=\\sqrt{x_{n+1}/x_{n+2}}$. The numbers are pairwise distinct, so $u\\ne1$. Expanding gives $$a_{n+2}^2=a_n^2+S_n\\left(\\frac1{x_{n+1}}+\\frac1{x_{n+2}}\\right)+T_n(x_{n+1}+x_{n+2})+(x_{n+1}+x_{n+2})\\left(\\frac1{x_{n+1}}+\\frac1{x_{n+2}}\\right).$$ By Cauchy-Schwarz, the middle two terms have sum at least $2a_n(u+1/u)$, while the last product is $(u+1/u)^2$. Therefore $$a_{n+2}^2\\ge\\left(a_n+u+\\frac1u\\right)^2.$$",
+        "Hence $$a_{n+2}\\ge a_n+u+\\frac1u>a_n+2,$$ where the last inequality is strict because $u\\ne1$. Both $a_{n+2}$ and $a_n$ are integers, so $$a_{n+2}\\ge a_n+3.\\tag{1}$$",
+        "Also $a_1=\\sqrt{x_1(1/x_1)}=1$. Applying (1) successively at odd indices yields $$a_{2m+1}\\ge1+3m.$$",
+        "Since $2023=2\\cdot1011+1$, we obtain $$a_{2023}\\ge1+3\\cdot1011=3034,$$ as required."
+      ],
+      "stepsZh": [
+        "记 $S_n=\\sum_{i=1}^n x_i$、$T_n=\\sum_{i=1}^n1/x_i$，则 $a_n^2=S_nT_n$。加入一个正项并使用均值不等式可得 $a_{n+1}\\ge a_n+1$；下面需要更强的两步估计。",
+        "对 $1\\le n\\le2021$，令 $u=\\sqrt{x_{n+1}/x_{n+2}}$。因各 $x_i$ 两两不同，$u\\ne1$。展开得 $$a_{n+2}^2=a_n^2+S_n\\left(\\frac1{x_{n+1}}+\\frac1{x_{n+2}}\\right)+T_n(x_{n+1}+x_{n+2})+(x_{n+1}+x_{n+2})\\left(\\frac1{x_{n+1}}+\\frac1{x_{n+2}}\\right).$$ 由柯西不等式，中间两项之和至少为 $2a_n(u+1/u)$，而最后一个乘积等于 $(u+1/u)^2$。因此 $$a_{n+2}^2\\ge\\left(a_n+u+\\frac1u\\right)^2$$。",
+        "于是 $$a_{n+2}\\ge a_n+u+\\frac1u>a_n+2,$$ 最后一步因 $u\\ne1$ 而严格成立。又 $a_{n+2},a_n$ 都是整数，所以 $$a_{n+2}\\ge a_n+3.\\tag{1}$$",
+        "此外 $a_1=\\sqrt{x_1(1/x_1)}=1$。在奇数指标上连续使用 (1)，可得 $$a_{2m+1}\\ge1+3m$$。",
+        "由于 $2023=2\\cdot1011+1$，故 $$a_{2023}\\ge1+3\\cdot1011=3034$$，结论成立。"
+      ],
+      "credit": "Official IMO 2023 problem statement; Evan Chen, IMO 2023 Solution Notes; rewritten from the induct-by-two solution with the integer-gap step made explicit."
+    }]
+  },
+  "imo-2023-q5": {
+    "summary": "A Japanese triangle has rows $1,2,\\ldots,n$ of circles, with exactly one red circle in each row. A ninja path starts at the top and at each step moves to one of the two circles immediately below, ending in row $n$. Find the greatest $k$ such that every colouring has a ninja path containing at least $k$ red circles.",
+    "summaryZh": "一个日本三角形共有 $n$ 行圆，第 $i$ 行有 $i$ 个圆，且每行恰有一个红圆。忍者路径从顶端出发，每一步走到正下方相邻的两个圆之一，最终到达第 $n$ 行。求最大的 $k$，使任意染色中都存在至少经过 $k$ 个红圆的忍者路径。",
+    "answer": "$\\boxed{k=\\lfloor\\log_2 n\\rfloor+1}$.",
+    "answerZh": "$\\boxed{k=\\lfloor\\log_2 n\\rfloor+1}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2023/2023_eng.pdf#page=2",
+    "methods": [{
+      "title": "A binary tree lower bound and an explicit antichain colouring",
+      "titleZh": "二叉树下界与显式反链染色",
+      "topics": [{"en":"Binary trees","zh":"二叉树"},{"en":"Posets and antichains","zh":"偏序与反链"},{"en":"Extremal construction","zh":"极值构造"}],
+      "steps": [
+        "Label a circle in row $r$ and position $j$ from the left by $(r,j)$. A downward move changes $(r,j)$ to either $(r+1,j)$ or $(r+1,j+1)$. This coordinate description replaces the diagram in the original paper.",
+        "Build a rooted tree $T_1$ on all circles. In every non-bottom row, connect its red circle to both children; connect each white circle left of the red one only to its left child, and each white circle right of the red one only to its right child. Every circle except the top receives exactly one edge from above, so $T_1$ is a rooted tree, and each root-to-bottom path is a ninja path.",
+        "Compress $T_1$ to a tree $T_2$ whose vertices are the $n$ red circles: join a red circle to the first red circle met below it along each branch of $T_1$. White vertices do not branch, so every vertex of $T_2$ has at most two children. A chain of red vertices in $T_2$ lies on one ninja path.",
+        "If the greatest number of red vertices on a root-to-leaf chain is $h$, a binary tree of height $h$ has at most $2^h-1$ vertices. Thus $$n\\le2^h-1,$$ so $$h\\ge\\lceil\\log_2(n+1)\\rceil=\\lfloor\\log_2n\\rfloor+1.$$ This proves that every colouring has a path with at least the claimed number of red circles.",
+        "For the matching construction, put $e=\\lfloor\\log_2n\\rfloor$ and divide the row numbers into blocks $$[1,1],[2,3],[4,7],\\ldots,[2^e,n].$$ In a block beginning at row $b$, colour position $$j=2(r-b)+1$$ red in row $r$. This is always a valid position because $b\\le r\\le2b-1$.",
+        "Within one block, red positions increase by $2$ whenever the row increases by $1$. A ninja path can increase its position by at most $1$ per row, so it cannot pass through two red circles from the same block. There are $e+1$ blocks, hence every path in this colouring contains at most $e+1$ red circles.",
+        "The universal lower bound and this construction agree, giving $k=\\lfloor\\log_2n\\rfloor+1$."
+      ],
+      "stepsZh": [
+        "把第 $r$ 行从左数第 $j$ 个圆记为 $(r,j)$。向下一步只能把 $(r,j)$ 变为 $(r+1,j)$ 或 $(r+1,j+1)$。这一坐标描述等价替代原题图。",
+        "在全部圆上构造根树 $T_1$。对每个非末行：把该行红圆与下方两个圆都相连；红圆左侧的每个白圆只连左下圆，右侧的每个白圆只连右下圆。除顶端外，每个圆恰从上一行得到一条边，所以 $T_1$ 是根树；其每条从根到底行的路径都是忍者路径。",
+        "把 $T_1$ 压缩为只含 $n$ 个红圆的树 $T_2$：沿 $T_1$ 的每个向下分支，把一个红圆连接到遇到的第一个后继红圆。白圆不会分叉，所以 $T_2$ 的每个顶点至多有两个孩子；$T_2$ 中的一条红点链位于同一条忍者路径上。",
+        "若根到叶的红点链最多含 $h$ 个顶点，则高度为 $h$ 的二叉树至多有 $2^h-1$ 个顶点。因此 $$n\\le2^h-1,$$ 从而 $$h\\ge\\lceil\\log_2(n+1)\\rceil=\\lfloor\\log_2n\\rfloor+1.$$ 这证明任意染色都能保证题中数目的红圆。",
+        "为构造相等的上界，令 $e=\\lfloor\\log_2n\\rfloor$，把行号分块为 $$[1,1],[2,3],[4,7],\\ldots,[2^e,n].$$ 对一个从第 $b$ 行开始的块，在第 $r$ 行把位置 $$j=2(r-b)+1$$ 染红。由于 $b\\le r\\le2b-1$，该位置始终落在本行内。",
+        "在同一块内，行号每增加 $1$，红圆位置增加 $2$；但忍者路径每下一行，位置至多增加 $1$。所以一条路径不可能经过同一块中的两个红圆。总共有 $e+1$ 个块，故此染色中每条路径至多经过 $e+1$ 个红圆。",
+        "下界与构造完全一致，因此 $k=\\lfloor\\log_2n\\rfloor+1$。"
+      ],
+      "credit": "Official IMO 2023 problem statement; Evan Chen, IMO 2023 Solution Notes (Iran team leader's binary-tree argument); the diagrammatic extremal colouring is replaced by the exact coordinate rule j=2(r-b)+1."
+    }]
+  },
+  "imo-2023-q6": {
+    "summary": "Let $ABC$ be equilateral. Interior points $A_1,B_1,C_1$ satisfy $BA_1=A_1C$, $CB_1=B_1A$, $AC_1=C_1B$, and $$\\angle BA_1C+\\angle CB_1A+\\angle AC_1B=480^\\circ.$$ Put $A_2=BC_1\\cap CB_1$, $B_2=CA_1\\cap AC_1$, and $C_2=AB_1\\cap BA_1$. Prove that if $A_1B_1C_1$ is scalene, then the circumcircles of $AA_1A_2$, $BB_1B_2$, and $CC_1C_2$ pass through two common points.",
+    "summaryZh": "设 $ABC$ 为等边三角形。内部点 $A_1,B_1,C_1$ 满足 $BA_1=A_1C$、$CB_1=B_1A$、$AC_1=C_1B$，且 $$\\angle BA_1C+\\angle CB_1A+\\angle AC_1B=480^\\circ.$$ 令 $A_2=BC_1\\cap CB_1$、$B_2=CA_1\\cap AC_1$、$C_2=AB_1\\cap BA_1$。证明：若 $A_1B_1C_1$ 为不等边三角形，则 $(AA_1A_2)$、$(BB_1B_2)$、$(CC_1C_2)$ 三圆经过两个公共点。",
+    "answer": "The three stated circumcircles are coaxial in the strong sense that every intersection point of any two lies on the third; they have two common points.",
+    "answerZh": "三个题设圆具有同一对公共交点；任意两圆的交点都落在第三圆上。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2023/2023_eng.pdf#page=2",
+    "methods": [{
+      "title": "Auxiliary circles and cyclic power ratios",
+      "titleZh": "辅助圆与循环点幂比",
+      "topics": [{"en":"Power of a point","zh":"点幂"},{"en":"Coaxial circles","zh":"共轴圆"},{"en":"Directed angles","zh":"有向角"},{"en":"Law of sines","zh":"正弦定理"}],
+      "steps": [
+        "Set $$\\alpha=\\angle A_1CB=\\angle CBA_1,\\quad \\beta=\\angle ACB_1=\\angle B_1AC,\\quad \\gamma=\\angle C_1AB=\\angle C_1BA.$$ The equalities follow from the three given equal distances. Since $\\angle BA_1C=180^\\circ-2\\alpha$ and cyclically, the $480^\\circ$ condition gives $$\\alpha+\\beta+\\gamma=30^\\circ.\\tag{1}$$",
+        "Let $O$ be the centre of $ABC$. Relation (1) places $A_1,B_1,C_1$ respectively inside $\\triangle OBC,\\triangle OCA,\\triangle OAB$. Thus the six points occur in the convex cyclic order $$A_2,C_1,B_2,A_1,C_2,B_1.$$ This point order is the figure-equivalent description used below.",
+        "We have $$\\angle BA_2C=180^\\circ-(60^\\circ-\\gamma)-(60^\\circ-\\beta)=60^\\circ+\\beta+\\gamma=90^\\circ-\\alpha=\\tfrac12\\angle BA_1C.$$ Since $A_1B=A_1C$ and $A_1$ lies inside $\\triangle A_2BC$, the converse of the central-angle theorem shows that $A_1$ is the circumcenter of $\\triangle A_2BC$. Cyclically, $B_1,C_1$ have the analogous property.",
+        "Define three auxiliary circles $$\\Gamma_a=(B_2C_1B_1C_2),\\quad \\Gamma_b=(C_2A_1C_1A_2),\\quad \\Gamma_c=(A_2B_1A_1B_2).$$ For example, directed-angle calculation gives $$\\angle B_2B_1C_2=60^\\circ+2\\alpha=\\angle B_2C_1C_2,$$ so $\\Gamma_a$ exists; the other two follow cyclically.",
+        "These three auxiliary circles are pairwise distinct. Otherwise their shared points would make the convex hexagon $A_2C_1B_2A_1C_2B_1$ cyclic. But then its three alternating angles would sum to $360^\\circ$, whereas they are precisely $$\\angle BA_1C+\\angle CB_1A+\\angle AC_1B=480^\\circ,$$ a contradiction. The scalene hypothesis excludes the remaining symmetric coincidence.",
+        "Let $AA_1$ meet $\\Gamma_c$ again at $X$ and $\\Gamma_b$ again at $Y$, and put $k_a=AX/AY$ using directed lengths. Since $A_1,A_2$ lie on both circles, the locus $$\\mathcal C_a=\\{P:\\operatorname{Pow}(P,\\Gamma_c)=k_a\\operatorname{Pow}(P,\\Gamma_b)\\}$$ contains $A,A_1,A_2$. A difference of two circle-power expressions is a circle when the coefficient is not $1$ and a line when it is $1$; because these three points are noncollinear, the locus is exactly $(AA_1A_2)$.",
+        "A sine-law computation in the two auxiliary circles gives $$\\frac{AX}{AB_1}=\\frac{\\sin(\\beta+\\gamma)}{\\sin(30^\\circ+\\gamma)},\\qquad \\frac{AY}{AC_1}=\\frac{\\sin(\\beta+\\gamma)}{\\sin(30^\\circ+\\beta)}.$$ Hence $$k_a=\\frac{AB_1}{AC_1}\\frac{\\sin(30^\\circ+\\beta)}{\\sin(30^\\circ+\\gamma)}.\\tag{2}$$",
+        "Define $k_b,k_c$ cyclically. The side ratios and sine ratios in (2) telescope, so $$k_ak_bk_c=1.\\tag{3}$$ We therefore have cyclic power descriptions $$\\mathcal C_a:(p_c=k_ap_b),\\quad \\mathcal C_b:(p_a=k_bp_c),\\quad \\mathcal C_c:(p_b=k_cp_a),$$ where $p_a=\\operatorname{Pow}(P,\\Gamma_a)$, and similarly for $p_b,p_c$.",
+        "If a point lies on any two of $\\mathcal C_a,\\mathcal C_b,\\mathcal C_c$, substitution together with (3) gives the third equation automatically. The convex order in Step 2 ensures that any two of these three genuine circles cross in two distinct points (equivalently, the corresponding power differences have alternating signs at the adjacent vertices of the convex hexagon). Both intersection points therefore lie on all three circles, as required."
+      ],
+      "stepsZh": [
+        "记 $$\\alpha=\\angle A_1CB=\\angle CBA_1,\\quad \\beta=\\angle ACB_1=\\angle B_1AC,\\quad \\gamma=\\angle C_1AB=\\angle C_1BA.$$ 三组等式来自题设的三组等距关系。又 $\\angle BA_1C=180^\\circ-2\\alpha$，循环同理，所以 $480^\\circ$ 条件化为 $$\\alpha+\\beta+\\gamma=30^\\circ.\\tag{1}$$",
+        "令 $O$ 为 $ABC$ 的中心。由 (1)，$A_1,B_1,C_1$ 分别位于 $\\triangle OBC,\\triangle OCA,\\triangle OAB$ 内。因此六点按 $$A_2,C_1,B_2,A_1,C_2,B_1$$ 的顺序组成凸六边形；这就是后续证明所需的原图等价点序描述。",
+        "计算得 $$\\angle BA_2C=180^\\circ-(60^\\circ-\\gamma)-(60^\\circ-\\beta)=60^\\circ+\\beta+\\gamma=90^\\circ-\\alpha=\\tfrac12\\angle BA_1C.$$ 又 $A_1B=A_1C$，且 $A_1$ 位于 $\\triangle A_2BC$ 内，由圆心角定理的逆命题，$A_1$ 是 $\\triangle A_2BC$ 的外心。循环地，$B_1,C_1$ 也有对应性质。",
+        "定义三个辅助圆 $$\\Gamma_a=(B_2C_1B_1C_2),\\quad \\Gamma_b=(C_2A_1C_1A_2),\\quad \\Gamma_c=(A_2B_1A_1B_2).$$ 例如有向角计算给出 $$\\angle B_2B_1C_2=60^\\circ+2\\alpha=\\angle B_2C_1C_2,$$ 故 $\\Gamma_a$ 存在；另外两个循环同理。",
+        "三个辅助圆两两不同。否则它们的公共点会使凸六边形 $A_2C_1B_2A_1C_2B_1$ 共圆；此时三个交替内角之和应为 $360^\\circ$，但它们恰对应 $$\\angle BA_1C+\\angle CB_1A+\\angle AC_1B=480^\\circ,$$ 矛盾。不等边条件排除了剩余的对称重合情形。",
+        "令 $AA_1$ 再交 $\\Gamma_c$ 于 $X$、再交 $\\Gamma_b$ 于 $Y$，并用有向线段定义 $k_a=AX/AY$。由于 $A_1,A_2$ 同时在两辅助圆上，轨迹 $$\\mathcal C_a=\\{P:\\operatorname{Pow}(P,\\Gamma_c)=k_a\\operatorname{Pow}(P,\\Gamma_b)\\}$$ 经过 $A,A_1,A_2$。两个圆的点幂表达式作带系数之差，在系数不为 $1$ 时给出圆、等于 $1$ 时给出直线；因三点不共线，该轨迹正是 $(AA_1A_2)$。",
+        "在两个辅助圆中使用正弦定理，可得 $$\\frac{AX}{AB_1}=\\frac{\\sin(\\beta+\\gamma)}{\\sin(30^\\circ+\\gamma)},\\qquad \\frac{AY}{AC_1}=\\frac{\\sin(\\beta+\\gamma)}{\\sin(30^\\circ+\\beta)}.$$ 因此 $$k_a=\\frac{AB_1}{AC_1}\\frac{\\sin(30^\\circ+\\beta)}{\\sin(30^\\circ+\\gamma)}.\\tag{2}$$",
+        "循环定义 $k_b,k_c$。式 (2) 中的边长比和正弦比相乘后全部约去，故 $$k_ak_bk_c=1.\\tag{3}$$ 于是三个题设圆可循环表示为 $$\\mathcal C_a:(p_c=k_ap_b),\\quad \\mathcal C_b:(p_a=k_bp_c),\\quad \\mathcal C_c:(p_b=k_cp_a),$$ 其中 $p_a=\\operatorname{Pow}(P,\\Gamma_a)$，其余同理。",
+        "若一点位于 $\\mathcal C_a,\\mathcal C_b,\\mathcal C_c$ 中任意两个圆上，代入并使用 (3)，第三个等式自动成立。步骤 2 的凸点序还保证任意两个题设圆有两个不同交点；等价地，相应点幂差在凸六边形相邻顶点处交替变号。故这两个交点同时落在三个圆上，结论成立。"
+      ],
+      "credit": "Official IMO 2023 problem statement; Evan Chen, IMO 2023 Solution Notes (second official solution, communicated by Michael Ren); rewritten with corrected auxiliary-circle labels, explicit convex order, and a figure-free power-locus argument."
+    }]
+  }
+}
