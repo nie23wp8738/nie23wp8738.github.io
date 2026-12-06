@@ -1,0 +1,221 @@
+{
+  "bmo1-2021-q1": {
+    "summary": "Alice first writes an integer $a$ with $-100\\le a\\le100$. Thereafter Bob always writes twice Alice's preceding number, and Alice always writes $45$ less than Bob's preceding number. Determine every $a$ that is eventually written a second time.",
+    "summaryZh": "Alice 先写下整数 $a$，其中 $-100\\le a\\le100$。此后 Bob 每次写下 Alice 上一次所写数的两倍，而 Alice 每次写下比 Bob 上一次所写数少 $45$ 的数。求所有最终会再次出现的 $a$。",
+    "answer": "$a\\in\\{0,30,42,45\\}$.",
+    "answerZh": "$a\\in\\{0,30,42,45\\}$。",
+    "methods": [
+      {
+        "title": "Solve the two possible return equations",
+        "titleZh": "分别求解两种再次出现的方程",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the official UKMT BMO1 2020/21 solution video.",
+        "topics": [
+          {"en": "Recurrence relations", "zh": "递推关系"},
+          {"en": "Divisibility", "zh": "整除性"},
+          {"en": "Powers of two", "zh": "二的幂"}
+        ],
+        "steps": [
+          "Let $x_k$ be Alice's number on her $(k+1)$st turn, so $x_0=a$. Since $x_{k+1}=2x_k-45$, induction gives $x_k=45+2^k(a-45)$.",
+          "If Alice writes $a$ again, then for some $k\\ge1$, $45+2^k(a-45)=a$. Hence $(2^k-1)(a-45)=0$, so $a=45$.",
+          "If Bob writes $a$ on the turn following $x_k$, then $2x_k=a$. Rearranging gives $(2^{k+1}-1)(45-a)=45$, and therefore $2^{k+1}-1$ must divide $45$.",
+          "The numbers of the form $2^{k+1}-1$ that divide $45$ are $1,3,15$, corresponding to $k=0,1,3$. They give $a=0,30,42$. Each value lies in the required interval and direct substitution verifies the return, so the complete set is $\\{0,30,42,45\\}$."
+        ],
+        "stepsZh": [
+          "令 $x_k$ 为 Alice 第 $k+1$ 次所写的数，因此 $x_0=a$。由 $x_{k+1}=2x_k-45$，归纳得到 $x_k=45+2^k(a-45)$。",
+          "若 Alice 再次写出 $a$，则对某个 $k\\ge1$ 有 $45+2^k(a-45)=a$。于是 $(2^k-1)(a-45)=0$，故 $a=45$。",
+          "若 Bob 在 $x_k$ 之后写出 $a$，则 $2x_k=a$。整理得 $(2^{k+1}-1)(45-a)=45$，所以 $2^{k+1}-1$ 必须整除 $45$。",
+          "能够整除 $45$ 且形如 $2^{k+1}-1$ 的数只有 $1,3,15$，分别对应 $k=0,1,3$，并给出 $a=0,30,42$。这些数都在规定区间内，代回即可验证再次出现。因此完整答案为 $\\{0,30,42,45\\}$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=2"
+  },
+  "bmo1-2021-q2": {
+    "summary": "An isosceles triangle has side lengths $a,a,b$, perimeter $P$, and area $A$. The numbers $b$ and $P$ are integers and $P=A^2$. Find every possible ordered pair $(a,b)$.",
+    "summaryZh": "一个等腰三角形的三边长为 $a,a,b$，周长为 $P$，面积为 $A$。已知 $b,P$ 都是整数且 $P=A^2$，求所有可能的有序对 $(a,b)$。",
+    "answer": "$(a,b)=(17/2,1),(3,2),(5/2,4)$.",
+    "answerZh": "$(a,b)=(17/2,1),(3,2),(5/2,4)$。",
+    "methods": [
+      {
+        "title": "Express the squared area through the perimeter",
+        "titleZh": "用周长表示面积平方",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the official UKMT BMO1 2020/21 solution video.",
+        "topics": [
+          {"en": "Isosceles triangles", "zh": "等腰三角形"},
+          {"en": "Area formulas", "zh": "面积公式"},
+          {"en": "Integer divisibility", "zh": "整数整除"}
+        ],
+        "steps": [
+          "Since $P=2a+b$, we have $a=(P-b)/2$. The altitude to the side $b$ has squared length $a^2-b^2/4=P(P-2b)/4$.",
+          "Therefore $A^2=(b^2/4)(a^2-b^2/4)=b^2P(P-2b)/16$. Because $P=A^2>0$, cancellation gives $b^2(P-2b)=16$.",
+          "Thus $b^2\\mid16$. With $b$ a positive integer, $b\\in\\{1,2,4\\}$, and $P=2b+16/b^2$.",
+          "The three values produce $(P,a)=(18,17/2),(8,3),(9,5/2)$. In each case $2a>b$, so a non-degenerate triangle exists, and the area calculation verifies $A^2=P$."
+        ],
+        "stepsZh": [
+          "由 $P=2a+b$，可得 $a=(P-b)/2$。底边 $b$ 上的高的平方为 $a^2-b^2/4=P(P-2b)/4$。",
+          "因此 $A^2=(b^2/4)(a^2-b^2/4)=b^2P(P-2b)/16$。由于 $P=A^2>0$，约去 $P$ 得 $b^2(P-2b)=16$。",
+          "所以 $b^2\\mid16$。因 $b$ 为正整数，$b\\in\\{1,2,4\\}$，且 $P=2b+16/b^2$。",
+          "这三个值分别给出 $(P,a)=(18,17/2),(8,3),(9,5/2)$。每种情况下都有 $2a>b$，所以三角形非退化；代回面积公式也确有 $A^2=P$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=2"
+  },
+  "bmo1-2021-q3": {
+    "summary": "Start with a square. At each step fold the current shape exactly in half along one of its symmetry lines, and regard congruent shapes as identical. A run of $n$ folds records $n+1$ successive shapes. How many different shape sequences are possible for (a) $n=3$, (b) $n=6$, and (c) $n=9$?",
+    "summaryZh": "从一个正方形开始。每一步都沿当前图形的一条对称轴将其对折，并把全等图形视为相同。进行 $n$ 次折叠会记录 $n+1$ 个连续图形。求在 (a) $n=3$、(b) $n=6$、(c) $n=9$ 时不同图形序列的数量。",
+    "answer": "(a) $5$; (b) $24$; (c) $149$.",
+    "answerZh": "(a) $5$；(b) $24$；(c) $149$。",
+    "methods": [
+      {
+        "title": "Walk on rectangle aspect ratios with an absorbing triangle",
+        "titleZh": "在长方形长宽比上递推，并加入吸收三角形",
+        "credit": "Original bilingual recurrence by DR.WANG, checked against the official UKMT BMO1 2020/21 solution video.",
+        "topics": [
+          {"en": "Recurrence relations", "zh": "递推关系"},
+          {"en": "State counting", "zh": "状态计数"},
+          {"en": "Symmetry", "zh": "对称性"}
+        ],
+        "steps": [
+          "At a fixed stage every rectangle has aspect ratio $2^j$ for some $j\\ge0$. Write its state as $R_j$, so $R_0$ is a square. Folding a non-square rectangle across its two possible symmetry axes sends $R_j$ to $R_{j-1}$ or $R_{j+1}$ for $j\\ge1$.",
+          "A square can be folded to $R_1$ along a midline or to a right isosceles triangle $T$ along a diagonal. The triangle has one symmetry line, and folding along it produces another right isosceles triangle, so $T$ is an absorbing state for the purpose of shape types.",
+          "Let $c_n(j)$ count sequences ending at $R_j$ after $n$ folds, and let $t_n$ count those ending at $T$. Start with $c_0(0)=1$. The transitions are $R_0\\to R_1,T$, $R_j\\to R_{j-1},R_{j+1}$ for $j\\ge1$, and $T\\to T$.",
+          "Successive totals for $n=0,1,\\ldots,9$ are $1,2,3,5,8,14,24,44,79,149$. Hence the requested values at $n=3,6,9$ are $5,24,149$."
+        ],
+        "stepsZh": [
+          "在固定的折叠次数下，每个长方形的长宽比都形如 $2^j$（$j\\ge0$）。把该状态记作 $R_j$，其中 $R_0$ 是正方形。对非正方形长方形沿两条对称轴折叠，会把 $R_j$ 分别变为 $R_{j-1}$ 或 $R_{j+1}$（$j\\ge1$）。",
+          "正方形沿中线折叠得到 $R_1$，沿对角线折叠则得到直角等腰三角形 $T$。该三角形只有一条对称轴，沿它折叠后仍为直角等腰三角形，因此就图形类型而言，$T$ 是吸收状态。",
+          "令 $c_n(j)$ 表示 $n$ 次折叠后以 $R_j$ 结束的序列数，$t_n$ 表示以 $T$ 结束的序列数。初始为 $c_0(0)=1$。转移为 $R_0\\to R_1,T$，$R_j\\to R_{j-1},R_{j+1}$（$j\\ge1$），以及 $T\\to T$。",
+          "当 $n=0,1,\\ldots,9$ 时，总数依次为 $1,2,3,5,8,14,24,44,79,149$。因此 $n=3,6,9$ 时的答案分别为 $5,24,149$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=2"
+  },
+  "bmo1-2021-q4": {
+    "summary": "For a digit $A$, let $\\overline{AA}$ be the two-digit number with both digits $A$. Distinct digits $A,B,C,D,E$ satisfy $A^{\\overline{AA}}+\\overline{AA}=\\overline{BBBCDEDBEEBBBBBE}$. Given $C=9$, determine $A,B,D,E$.",
+    "summaryZh": "对数字 $A$，用 $\\overline{AA}$ 表示两个数位均为 $A$ 的两位数。互不相同的数字 $A,B,C,D,E$ 满足 $A^{\\overline{AA}}+\\overline{AA}=\\overline{BBBCDEDBEEBBBBBE}$。已知 $C=9$，求 $A,B,D,E$。",
+    "answer": "$A=3$, $B=5$, $D=0$, $E=6$.",
+    "answerZh": "$A=3$，$B=5$，$D=0$，$E=6$。",
+    "methods": [
+      {
+        "title": "Use the number of digits before evaluating",
+        "titleZh": "先用位数确定底数",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the official UKMT BMO1 2020/21 solution video.",
+        "topics": [
+          {"en": "Digits and place value", "zh": "数位与位值"},
+          {"en": "Exponential bounds", "zh": "指数估计"},
+          {"en": "Arithmetic verification", "zh": "算术核验"}
+        ],
+        "steps": [
+          "The right side has $16$ digits. For $A=1$, the left side is $12$; for $A=2$, it is $2^{22}+22=4,194,326$, which has only seven digits.",
+          "If $A\\ge4$, then $A^{11A}\\ge4^{44}>10^{26}$, so the result has more than $16$ digits. Thus necessarily $A=3$.",
+          "Now $3^{33}+33=5,559,060,566,555,556$.",
+          "Comparing this with the pattern $B,BBC,DED,BEE,BBB,BBE$ and using $C=9$ gives $B=5$, $D=0$, and $E=6$. These digits, together with $A=3$ and $C=9$, are pairwise distinct."
+        ],
+        "stepsZh": [
+          "等式右边是 $16$ 位数。当 $A=1$ 时，左边为 $12$；当 $A=2$ 时，左边为 $2^{22}+22=4,194,326$，只有七位。",
+          "若 $A\\ge4$，则 $A^{11A}\\ge4^{44}>10^{26}$，位数超过 $16$。因此只能有 $A=3$。",
+          "直接计算得 $3^{33}+33=5,559,060,566,555,556$。",
+          "将其与数位模式 $B,BBC,DED,BEE,BBB,BBE$ 比较，并使用 $C=9$，得到 $B=5$、$D=0$、$E=6$。它们与 $A=3,C=9$ 两两不同。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=2"
+  },
+  "bmo1-2021-q5": {
+    "summary": "Points $A,B,C$ lie on a circle $\\Gamma$. A second circle $\\Delta$ is tangent to $AC$ at $A$, meets $\\Gamma$ again at $D$, and meets line $AB$ again at $P$, with $A$ between $B$ and $P$. Prove that $AD=DP$ implies $BP=AC$.",
+    "summaryZh": "点 $A,B,C$ 位于圆 $\\Gamma$ 上。另一圆 $\\Delta$ 在 $A$ 点与直线 $AC$ 相切，再次交 $\\Gamma$ 于 $D$，并再次交直线 $AB$ 于 $P$，其中 $A$ 位于 $B,P$ 之间。证明：若 $AD=DP$，则 $BP=AC$。",
+    "answer": "$BP=AC$.",
+    "answerZh": "$BP=AC$。",
+    "methods": [
+      {
+        "title": "Coordinate the isosceles triangle $ADP$",
+        "titleZh": "对等腰三角形 $ADP$ 建立坐标",
+        "credit": "Original bilingual coordinate proof by DR.WANG, independently checked against the official UKMT BMO1 2020/21 solution presentation.",
+        "topics": [
+          {"en": "Tangent-chord theorem", "zh": "切线弦定理"},
+          {"en": "Circle equations", "zh": "圆的方程"},
+          {"en": "Coordinate geometry", "zh": "解析几何"}
+        ],
+        "steps": [
+          "Put $A=(0,0)$ and take $AP$ as the positive $x$-axis. Write $AB=b$, $AD=DP=r$, and $\\angle DAP=\\theta$. The isosceles triangle $ADP$ then gives $D=(r\\cos\\theta,r\\sin\\theta)$, $P=(2r\\cos\\theta,0)$, and $B=(-b,0)$.",
+          "By the tangent-chord theorem on $\\Delta$, the angle between $AD$ and the tangent $AC$ equals $\\angle DPA=\\theta$. Hence the ray $AC$ makes angle $2\\theta$ with the positive $x$-axis. Write $C=t(\\cos2\\theta,\\sin2\\theta)$, where $t=AC$.",
+          "A circle through $A$ and $B=(-b,0)$ has equation $x^2+y^2+bx+vy=0$. Substituting $D$ shows $v=-(r+b\\cos\\theta)/\\sin\\theta$.",
+          "Substituting $C$ and cancelling $t>0$ gives $t=-b\\cos2\\theta-v\\sin2\\theta=b+2r\\cos\\theta$. But $AP=2r\\cos\\theta$, so $AC=t=b+AP=AB+AP=BP$."
+        ],
+        "stepsZh": [
+          "令 $A=(0,0)$，并把射线 $AP$ 取为 $x$ 轴正方向。记 $AB=b$、$AD=DP=r$、$\\angle DAP=\\theta$。由等腰三角形 $ADP$，有 $D=(r\\cos\\theta,r\\sin\\theta)$、$P=(2r\\cos\\theta,0)$、$B=(-b,0)$。",
+          "在圆 $\\Delta$ 中应用切线弦定理，$AD$ 与切线 $AC$ 的夹角等于 $\\angle DPA=\\theta$。所以射线 $AC$ 与 $x$ 轴正方向的夹角为 $2\\theta$。写成 $C=t(\\cos2\\theta,\\sin2\\theta)$，其中 $t=AC$。",
+          "经过 $A$ 与 $B=(-b,0)$ 的圆可写为 $x^2+y^2+bx+vy=0$。代入 $D$ 得 $v=-(r+b\\cos\\theta)/\\sin\\theta$。",
+          "再代入 $C$ 并约去 $t>0$，得到 $t=-b\\cos2\\theta-v\\sin2\\theta=b+2r\\cos\\theta$。又 $AP=2r\\cos\\theta$，所以 $AC=t=b+AP=AB+AP=BP$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=3"
+  },
+  "bmo1-2021-q6": {
+    "summary": "An integer $n$ is both a sum of two distinct powers of $2$ and a sum of two distinct Mersenne primes. Prove that $n$ is a sum of two distinct perfect squares. A Mersenne prime has the form $2^p-1$.",
+    "summaryZh": "整数 $n$ 既能表示为两个不同的 $2$ 的幂之和，也能表示为两个不同的梅森素数之和。证明 $n$ 能表示为两个不同的完全平方数之和。梅森素数形如 $2^p-1$。",
+    "answer": "If the larger Mersenne exponent is $r$, then $n=(2^{(r-1)/2}-1)^2+(2^{(r-1)/2}+1)^2$.",
+    "answerZh": "若较大的梅森指数为 $r$，则 $n=(2^{(r-1)/2}-1)^2+(2^{(r-1)/2}+1)^2$。",
+    "methods": [
+      {
+        "title": "Use the exact power of two dividing $n$",
+        "titleZh": "比较 $n$ 中恰好含有的二因子",
+        "credit": "Original bilingual exposition by DR.WANG, checked against the official UKMT BMO1 2020/21 solution video.",
+        "topics": [
+          {"en": "Mersenne primes", "zh": "梅森素数"},
+          {"en": "2-adic valuation", "zh": "二进赋值"},
+          {"en": "Sum of squares", "zh": "平方和"}
+        ],
+        "steps": [
+          "Write $n=2^a+2^b$ with $a>b$. Every Mersenne prime is $3\\pmod4$, so their sum is $2\\pmod4$. Therefore the exact power of $2$ dividing $n$ is $2^1$, and hence $b=1$; thus $n=2^a+2$ with $a\\ge2$.",
+          "The case $a=2$ would give $n=6$, but two distinct Mersenne primes have sum at least $3+7=10$; hence $a>2$. Also write $n=(2^r-1)+(2^s-1)$ with $r>s$. Then $2^a+4=2^r+2^s$. The left side is divisible by $4$ but not by $8$, so the same is true on the right; hence $s=2$.",
+          "The two Mersenne primes are distinct, so $r>2$. The equation now becomes $2^a+4=2^r+4$, whence $a=r$. Since a Mersenne exponent $r>2$ is prime, $r$ is odd.",
+          "Set $u=2^{(r-1)/2}$. Then $(u-1)^2+(u+1)^2=2u^2+2=2^r+2=n$. The two positive squares are different, completing the proof."
+        ],
+        "stepsZh": [
+          "写成 $n=2^a+2^b$，其中 $a>b$。每个梅森素数模 $4$ 都余 $3$，所以它们的和模 $4$ 余 $2$。因此 $n$ 中恰好只含一个因子 $2$，从而 $b=1$；于是 $n=2^a+2$，且 $a\\ge2$。",
+          "若 $a=2$，则 $n=6$；但两个不同梅森素数的和至少为 $3+7=10$，所以 $a>2$。再写成 $n=(2^r-1)+(2^s-1)$，其中 $r>s$。于是 $2^a+4=2^r+2^s$。左边能被 $4$ 整除但不能被 $8$ 整除，右边也必须如此，因此 $s=2$。",
+          "两个梅森素数不同，所以 $r>2$。此时等式化为 $2^a+4=2^r+4$，故 $a=r$。梅森素数的指数 $r>2$ 必为素数，因此 $r$ 为奇数。",
+          "令 $u=2^{(r-1)/2}$。则 $(u-1)^2+(u+1)^2=2u^2+2=2^r+2=n$。两个正平方数显然不同，证明完成。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=3"
+  },
+  "bmo1-2021-q7": {
+    "summary": "Pebbles start at $-2020$, $n$, and $2020$, where $-2020<n<2020$ is an integer. A move relocates the leftmost or rightmost pebble to an integer strictly between the other two; play stops at three consecutive integers. Evie wants the final sum even and Odette wants it odd. For how many $n$ can Evie force a win when (a) Odette moves first and (b) Evie moves first?",
+    "summaryZh": "三枚石子初始位于 $-2020,n,2020$，其中整数 $n$ 满足 $-2020<n<2020$。每步把最左或最右的石子移到另外两枚之间的某个整数处；三枚石子落在三个连续整数时结束。Evie 希望终局和为偶数，Odette 希望终局和为奇数。求 Evie 能确保获胜的 $n$ 的数量，其中 (a) Odette 先手；(b) Evie 先手。",
+    "answer": "(a) $0$; (b) $2020$.",
+    "answerZh": "(a) $0$；(b) $2020$。",
+    "methods": [
+      {
+        "title": "Classify interval splits by length and left-end parity",
+        "titleZh": "按区间长度与左端奇偶性分类",
+        "credit": "Original bilingual inductive proof by DR.WANG; the final counts were checked against the official UKMT BMO1 2020/21 solution video.",
+        "topics": [
+          {"en": "Combinatorial games", "zh": "组合博弈"},
+          {"en": "Mutual induction", "zh": "相互归纳"},
+          {"en": "Parity strategies", "zh": "奇偶策略"}
+        ],
+        "steps": [
+          "For an interval $[u,u+d]$, let $X(\\varepsilon,d)$ mean that some interior placement lets Evie force an even terminal sum when Odette is next, and let $Y(\\varepsilon,d)$ mean that every interior placement lets Evie force an even terminal sum when Evie is next; here $\\varepsilon$ is the parity of $u$. Set $X(\\varepsilon,1)=\\mathrm{false}$ and $Y(\\varepsilon,1)=\\mathrm{true}$.",
+          "A mutual induction on $d$ gives, for $d\\ge2$, $X(\\varepsilon,d)$ exactly when $d$ is odd or $\\varepsilon$ is odd, and $Y(\\varepsilon,d)$ exactly when $d$ is even and $\\varepsilon$ is odd. For $d=2$ the sole placement is three consecutive integers, whose sum $3u+3$ is even exactly when $u$ is odd.",
+          "For the induction step, a split after $k$ units is an Odette-turn win for Evie exactly when both resulting subintervals satisfy $Y$, and is an Evie-turn win exactly when at least one subinterval satisfies $X$. If $d$ is odd, use the extreme split $k=1$ or $k=d-1$ according to the parity of $u$; if $d$ is even and $u$ is odd, use $k=2$. The opposite cases are ruled out by the same parity test for every split. This proves the two formulas.",
+          "Now take a state $x<y<z$, put $a=y-x$, $b=z-y$, and let $\\varepsilon$ be the parity of $x$. If Evie moves, she can win exactly when $X(\\varepsilon,a)$ or $X(\\varepsilon+a,b)$ holds. If Odette moves, Evie can force a win exactly when both $Y(\\varepsilon,a)$ and $Y(\\varepsilon+a,b)$ hold.",
+          "Initially $x=-2020$ is even, $a=n+2020$, and $b=2020-n$. With Odette first, the two required $Y$ conditions can never both hold, so the answer is $0$. With Evie first, the two $X$ conditions hold exactly when $n$ is odd. There are $2020$ odd integers strictly between $-2020$ and $2020$, giving part (b)."
+        ],
+        "stepsZh": [
+          "对区间 $[u,u+d]$，定义 $X(\\varepsilon,d)$ 表示：存在一种内部落子，使得轮到 Odette 时 Evie 仍能确保终局和为偶数；定义 $Y(\\varepsilon,d)$ 表示：无论内部石子放在哪里，轮到 Evie 时她都能确保终局和为偶数。其中 $\\varepsilon$ 是 $u$ 的奇偶性。约定 $X(\\varepsilon,1)=\\mathrm{false}$、$Y(\\varepsilon,1)=\\mathrm{true}$。",
+          "对 $d$ 作相互归纳可得：当 $d\\ge2$ 时，$X(\\varepsilon,d)$ 成立当且仅当 $d$ 为奇数或 $\\varepsilon$ 为奇；$Y(\\varepsilon,d)$ 成立当且仅当 $d$ 为偶数且 $\\varepsilon$ 为奇。当 $d=2$ 时只有三个连续整数这一种放法，其和为 $3u+3$，恰在 $u$ 为奇数时为偶数。",
+          "归纳步骤中，在距左端 $k$ 处切分后，若轮到 Odette，则 Evie 获胜当且仅当两个子区间都满足 $Y$；若轮到 Evie，则只需至少一个子区间满足 $X$。当 $d$ 为奇数时，根据 $u$ 的奇偶性选 $k=1$ 或 $k=d-1$；当 $d$ 为偶数且 $u$ 为奇数时选 $k=2$。其余情形对任意切分都可由同样的奇偶检验排除，从而得到上述两个公式。",
+          "现考虑状态 $x<y<z$，令 $a=y-x$、$b=z-y$，并令 $\\varepsilon$ 为 $x$ 的奇偶性。若轮到 Evie，她能获胜当且仅当 $X(\\varepsilon,a)$ 或 $X(\\varepsilon+a,b)$ 成立；若轮到 Odette，则 Evie 能确保获胜当且仅当 $Y(\\varepsilon,a)$ 与 $Y(\\varepsilon+a,b)$ 同时成立。",
+          "初始时 $x=-2020$ 为偶数，$a=n+2020$，$b=2020-n$。Odette 先手时，两个所需的 $Y$ 条件不可能同时成立，所以答案为 $0$。Evie 先手时，两个 $X$ 条件中至少一个成立恰好等价于 $n$ 为奇数。严格位于 $-2020$ 与 $2020$ 之间的奇整数共有 $2020$ 个，因此 (b) 的答案为 $2020$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2021.pdf#page=3"
+  }
+}
