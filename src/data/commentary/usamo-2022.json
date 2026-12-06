@@ -1,0 +1,193 @@
+{
+  "usamo-2022-q1": {
+    "summary": "Let $a,b$ be positive integers. Every cell of an $(a+b+1)\\times(a+b+1)$ grid is amber or bronze. There are at least $a^2+ab-b$ amber cells and at least $b^2+ab-a$ bronze cells. Prove that one can choose $a$ amber cells and $b$ bronze cells so that no two of the $a+b$ chosen cells share a row or a column.",
+    "summaryZh": "设 $a,b$ 为正整数。一个 $(a+b+1)\\times(a+b+1)$ 方格表中的每格被染成琥珀色或青铜色，其中至少有 $a^2+ab-b$ 个琥珀色格和 $b^2+ab-a$ 个青铜色格。证明：可以选出 $a$ 个琥珀色格与 $b$ 个青铜色格，使所选的 $a+b$ 个格中任意两个都不在同一行或同一列。",
+    "answer": "Such a mixed-colour nonattacking selection always exists.",
+    "answerZh": "满足条件的两色互不同行、不同列选取总是存在。",
+    "methods": [{
+      "title": "Random transversals and a discrete intermediate value argument",
+      "titleZh": "随机横截集与离散介值论证",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Evan Chen's 2022 USAMO solution notes and the AoPS problem archive.",
+      "topics": [
+        {"en":"Probabilistic method","zh":"概率方法"},
+        {"en":"Permutation transversals","zh":"排列横截集"},
+        {"en":"Discrete intermediate value","zh":"离散介值原理"}
+      ],
+      "steps": [
+        "A transversal is a set of $a+b+1$ cells containing exactly one cell in every row and every column. Choose one uniformly at random. Each cell is selected with probability $1/(a+b+1)$, so the expected number of selected amber cells is at least $$\\frac{a^2+ab-b}{a+b+1}=(a-1)+\\frac1{a+b+1}>a-1.$$ Hence some transversal $T_A$ contains at least $a$ amber cells. By the same calculation with the colors interchanged, some transversal $T_B$ contains at least $b$ bronze cells, and therefore at most $a+1$ amber cells.",
+        "Regard a transversal as a permutation. Any permutation can be changed into any other by transpositions. On the grid, one transposition replaces two selected opposite corners of a rectangle by the other two corners. Thus there is a sequence of rectangle swaps taking $T_A$ to $T_B$.",
+        "One rectangle swap replaces only two cells, so the amber count changes by at most $2$. Along the sequence, the count starts at least at $a$ and ends at most at $a+1$. If the first count is already $a$ or $a+1$, stop. Otherwise, at the first step when the count becomes at most $a+1$, the previous count was at least $a+2$ and the new count is still at least $a$. Hence at some stage a transversal $T$ has exactly $a$ or $a+1$ amber cells.",
+        "If $T$ has $a$ amber cells, its other $b+1$ cells are bronze; take all $a$ amber cells and any $b$ bronze cells. If $T$ has $a+1$ amber cells, its other $b$ cells are bronze; take all $b$ bronze cells and any $a$ amber cells. Because all chosen cells lie in one transversal, no two share a row or column."
+      ],
+      "stepsZh": [
+        "称一个横截集为从每一行、每一列恰取一格所成的 $a+b+1$ 个格。均匀随机选取一个横截集；每个格被选中的概率均为 $1/(a+b+1)$，故其中琥珀色格数的期望至少为 $$\\frac{a^2+ab-b}{a+b+1}=(a-1)+\\frac1{a+b+1}>a-1.$$ 因此存在横截集 $T_A$，其中至少有 $a$ 个琥珀色格。交换两种颜色作同样计算，存在横截集 $T_B$，其中至少有 $b$ 个青铜色格，因而其中至多有 $a+1$ 个琥珀色格。",
+        "把横截集看成一个排列。任意排列都可通过换位变成另一个排列；在方格表上，一次换位就是把某个矩形一条对角线上的两个已选格换成另一条对角线上的两个格。因此可用一列矩形交换把 $T_A$ 变成 $T_B$。",
+        "一次矩形交换只替换两个格，所以琥珀色格数的变化量绝对值至多为 $2$。这列交换开始时琥珀色格数至少为 $a$，结束时至多为 $a+1$。若初值已为 $a$ 或 $a+1$，立即停止；否则考察第一次降到不超过 $a+1$ 的时刻，其前一时刻至少为 $a+2$，而本次最多下降 $2$，故新值仍至少为 $a$。所以某个中间横截集 $T$ 恰有 $a$ 或 $a+1$ 个琥珀色格。",
+        "若 $T$ 恰有 $a$ 个琥珀色格，则其余 $b+1$ 格为青铜色，取全部琥珀色格和任意 $b$ 个青铜色格；若 $T$ 有 $a+1$ 个琥珀色格，则其余恰有 $b$ 个青铜色格，取全部青铜色格和任意 $a$ 个琥珀色格。所取格都来自同一横截集，故任意两个都不同行、不同列。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_USAMO_Problems/Problem_1"
+  },
+  "usamo-2022-q2": {
+    "summary": "Fix integers $b,w\\ge2$ and set $n=b+w$. The sides of a regular $2n$-gon are made from $2b$ black and $2w$ white unit rods, with every pair of parallel (opposite) sides having the same color. Translate, without rotating, the black rods and arrange their directed side vectors head-to-tail to form a convex $2b$-gon $B$; do the same with the white rods to form a convex $2w$-gon $W$. (The opposite-vector pairs make both polygons close.) Prove that $[B]-[W]$ depends only on $b,w$, not on the color arrangement around the original polygon.",
+    "summaryZh": "固定整数 $b,w\\ge2$，令 $n=b+w$。用 $2b$ 根黑色单位杆与 $2w$ 根白色单位杆组成一个正 $2n$ 边形，并要求每对平行的对边颜色相同。将黑杆只作平移、不作旋转，把它们的有向边向量首尾相接，得到凸 $2b$ 边形 $B$；对白杆同样操作得到凸 $2w$ 边形 $W$（每种颜色都成对含有相反向量，故多边形闭合）。证明面积差 $[B]-[W]$ 只由 $b,w$ 决定，与原正多边形上的颜色排列无关。",
+    "answer": "The area difference $[B]-[W]$ is invariant under every allowed coloring arrangement.",
+    "answerZh": "面积差 $[B]-[W]$ 对所有允许的染色排列保持不变。",
+    "methods": [{
+      "title": "Adjacent swaps and oriented area",
+      "titleZh": "相邻交换与有向面积",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Evan Chen's 2022 USAMO solution notes. The published diagram is replaced by a complete vector description.",
+      "topics": [
+        {"en":"Oriented area","zh":"有向面积"},
+        {"en":"Vector wedge product","zh":"向量外积"},
+        {"en":"Adjacent-swap invariant","zh":"相邻交换不变量"},
+        {"en":"Thales' theorem","zh":"泰勒斯定理"}
+      ],
+      "steps": [
+        "It is enough to consider one local move: interchange two adjacent side directions, one black and one white, and simultaneously interchange their opposite parallel sides. Adjacent swaps can transform any cyclic choice of $b$ colored direction-pairs into any other choice, while preserving the numbers of the two colors.",
+        "Let $\\vec u$ be the black unit vector and $\\vec v$ the adjacent white unit vector before the swap. Going along the relevant semicircle from these sides to their opposites, let $\\vec x$ be the sum of all other black side vectors and $\\vec y$ the sum of all other white side vectors. Only one parallelogram-shaped part of each reconstructed polygon changes. With $\\wedge$ denoting the scalar wedge product, invariance of $[B]-[W]$ is exactly $$\\vec u\\wedge\\vec x-\\vec v\\wedge\\vec y=\\vec v\\wedge\\vec x-\\vec u\\wedge\\vec y,$$ or equivalently $$(\\vec u-\\vec v)\\wedge(\\vec x+\\vec y)=0.\\tag{1}$$",
+        "Because $|\\vec u|=|\\vec v|=1$, $$(\\vec u-\\vec v)\\cdot(\\vec u+\\vec v)=|\\vec u|^2-|\\vec v|^2=0.$$ Hence $\\vec u-\\vec v$ is perpendicular to $\\vec u+\\vec v$.",
+        "The vector $\\vec u+\\vec v+\\vec x+\\vec y$ runs from one vertex of the regular polygon to the opposite vertex, so it is a diameter of its circumcircle. The intermediate point reached after $\\vec u+\\vec v$ lies on the same semicircle. By Thales' theorem, the two chord vectors $\\vec u+\\vec v$ and $\\vec x+\\vec y$ are perpendicular.",
+        "Thus both $\\vec u-\\vec v$ and $\\vec x+\\vec y$ are perpendicular to $\\vec u+\\vec v$, so they are parallel. Equation (1) follows, and the adjacent swap leaves $[B]-[W]$ unchanged. Since adjacent swaps connect all admissible arrangements, the area difference depends only on $b$ and $w$."
+      ],
+      "stepsZh": [
+        "只需研究一种局部操作：交换相邻的一个黑色方向与一个白色方向，同时交换它们各自的平行对边。相邻交换可以把任意选取的 $b$ 个黑色方向对变成另一个任意选取，同时保持两种颜色的数量不变。",
+        "交换前令黑色单位向量为 $\\vec u$，与它相邻的白色单位向量为 $\\vec v$。沿相应半圆走向它们的反向边，令 $\\vec x$ 为其余黑色边向量之和，$\\vec y$ 为其余白色边向量之和。重组后的两个多边形都只有一个平行四边形状区域发生变化。以 $\\wedge$ 表示标量外积，$[B]-[W]$ 不变恰等价于 $$\\vec u\\wedge\\vec x-\\vec v\\wedge\\vec y=\\vec v\\wedge\\vec x-\\vec u\\wedge\\vec y,$$ 即 $$(\\vec u-\\vec v)\\wedge(\\vec x+\\vec y)=0.\\tag{1}$$",
+        "因为 $|\\vec u|=|\\vec v|=1$，所以 $$(\\vec u-\\vec v)\\cdot(\\vec u+\\vec v)=|\\vec u|^2-|\\vec v|^2=0.$$ 因而 $\\vec u-\\vec v$ 与 $\\vec u+\\vec v$ 垂直。",
+        "向量 $\\vec u+\\vec v+\\vec x+\\vec y$ 从正多边形一个顶点连到其对径顶点，是外接圆的一条直径；走完 $\\vec u+\\vec v$ 后到达的中间点位于同一半圆上。由泰勒斯定理，两段弦向量 $\\vec u+\\vec v$ 与 $\\vec x+\\vec y$ 垂直。",
+        "于是 $\\vec u-\\vec v$ 与 $\\vec x+\\vec y$ 都垂直于 $\\vec u+\\vec v$，两者平行，故 (1) 成立；一次相邻交换不改变 $[B]-[W]$。由于相邻交换连通全部允许的排列，面积差只依赖于 $b,w$。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_USAMO_Problems/Problem_2"
+  },
+  "usamo-2022-q3": {
+    "summary": "Find all functions $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$ such that, for all positive real $x,y$, $$f(x)=f(f(f(x))+y)+f(xf(y))f(x+y).$$",
+    "summaryZh": "求所有函数 $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$，使对任意正实数 $x,y$ 都有 $$f(x)=f(f(f(x))+y)+f(xf(y))f(x+y).$$",
+    "answer": "$$f(x)=\\frac c x\\qquad(c>0).$$",
+    "answerZh": "$$f(x)=\\frac c x\\qquad(c>0).$$",
+    "methods": [{
+      "title": "An order lemma forces an involution",
+      "titleZh": "由次序引理迫使函数成为对合",
+      "credit": "Original bilingual exposition by DR.WANG, independently derived and checked against Evan Chen's 2022 USAMO notes (which record the core AoPS argument by pad).",
+      "topics": [
+        {"en":"Functional equations","zh":"函数方程"},
+        {"en":"Iteration","zh":"函数迭代"},
+        {"en":"Injectivity","zh":"单射"},
+        {"en":"Involution","zh":"对合"}
+      ],
+      "steps": [
+        "Write $P(x,y)$ for the equation and $f^r$ for the $r$-fold iterate. First prove the order lemma $$f(a)\\ge f(b)\\quad\\Longrightarrow\\quad f^2(b)\\ge a.\\tag{1}$$ Otherwise $a-f^2(b)>0$, and $P(b,a-f^2(b))$ gives $$f(b)=f(a)+f\\bigl(bf(a-f^2(b))\\bigr)f\\bigl(b+a-f^2(b)\\bigr)>f(a),$$ contradicting the premise.",
+        "Putting $a=b=t$ in (1) yields $f^2(t)\\ge t$. Hence $f^4(x)\\ge f^2(x)$ and $f(x)\\le f^3(x)\\le f^5(x)$. The last comparison permits (1) with $(a,b)=(f^4(x),x)$, giving $f^2(x)\\ge f^4(x)$. Therefore $$f^2(x)=f^4(x)\\qquad(x>0).\\tag{2}$$",
+        "We next prove injectivity. Suppose $f(u)=f(v)$ with $u>v$. Substituting $u$ and $v$ into $P(f^2(x),\\cdot)$ and using (2) shows $$f(f^2(x)+u)=f(f^2(x)+v).$$ Comparing $P(x,u)$ and $P(x,v)$ then gives $f(x+u)=f(x+v)$ for every $x>0$. Thus $f$ is periodic with period $T=u-v$. But then $f(1+nT)=f(1)$, so (1) would imply $f^2(1)\\ge1+nT$ for every positive integer $n$, impossible. Hence $f$ is injective.",
+        "Injectivity applied to (2) gives $f^2(x)=x$. The original equation simplifies to $$f(x)=f(x+y)\\left[1+f(xf(y))\\right].\\tag{3}$$ Taking $x=1$ and using $f(f(y))=y$ yields $$f(1+y)=\\frac{f(1)}{1+y}.$$ Therefore, with $c=f(1)>0$, we know $f(t)=c/t$ for every $t>1$.",
+        "For arbitrary $a,b>1$, substitute their known values into (3): $$\\frac ca=\\frac c{a+b}\\left[1+f\\left(\\frac{ac}{b}\\right)\\right],$$ so $f(ac/b)=b/a=c/(ac/b)$. As $a/b$ ranges over all positive real numbers while $a,b>1$, the input $ac/b$ ranges over all positive reals. Hence $f(x)=c/x$ everywhere. Direct substitution verifies that every $c>0$ indeed gives a solution."
+      ],
+      "stepsZh": [
+        "用 $P(x,y)$ 表示原等式，并用 $f^r$ 表示 $r$ 次迭代。先证明次序引理 $$f(a)\\ge f(b)\\quad\\Longrightarrow\\quad f^2(b)\\ge a.\\tag{1}$$ 否则 $a-f^2(b)>0$，把 $(b,a-f^2(b))$ 代入原式得到 $$f(b)=f(a)+f\\bigl(bf(a-f^2(b))\\bigr)f\\bigl(b+a-f^2(b)\\bigr)>f(a),$$ 与前提矛盾。",
+        "在 (1) 中取 $a=b=t$，得 $f^2(t)\\ge t$。于是 $f^4(x)\\ge f^2(x)$，且 $f(x)\\le f^3(x)\\le f^5(x)$。由最后一个比较可对 $(a,b)=(f^4(x),x)$ 使用 (1)，得到 $f^2(x)\\ge f^4(x)$。因此 $$f^2(x)=f^4(x)\\qquad(x>0).\\tag{2}$$",
+        "下面证明 $f$ 为单射。若 $f(u)=f(v)$ 且 $u>v$，分别在 $P(f^2(x),\\cdot)$ 中代入 $u,v$，再利用 (2)，可得 $$f(f^2(x)+u)=f(f^2(x)+v).$$ 再比较 $P(x,u)$ 与 $P(x,v)$，得到对所有 $x>0$ 都有 $f(x+u)=f(x+v)$。故 $f$ 以 $T=u-v$ 为周期。但此时 $f(1+nT)=f(1)$，由 (1) 将推出对所有正整数 $n$ 都有 $f^2(1)\\ge1+nT$，不可能。因此 $f$ 为单射。",
+        "对 (2) 使用单射性，得到 $f^2(x)=x$。原方程化为 $$f(x)=f(x+y)\\left[1+f(xf(y))\\right].\\tag{3}$$ 取 $x=1$ 并利用 $f(f(y))=y$，得到 $$f(1+y)=\\frac{f(1)}{1+y}.$$ 令 $c=f(1)>0$，于是对所有 $t>1$ 已有 $f(t)=c/t$。",
+        "任取 $a,b>1$，把其已知函数值代入 (3)：$$\\frac ca=\\frac c{a+b}\\left[1+f\\left(\\frac{ac}{b}\\right)\\right],$$ 故 $f(ac/b)=b/a=c/(ac/b)$。当 $a,b>1$ 变化时，$ac/b$ 可遍历全部正实数，因此处处都有 $f(x)=c/x$。直接代入可验证任意 $c>0$ 都确为解。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_USAMO_Problems/Problem_3"
+  },
+  "usamo-2022-q4": {
+    "summary": "Find all ordered pairs of primes $(p,q)$ such that both $p-q$ and $pq-q$ are perfect squares (with $0$ allowed as a perfect square).",
+    "summaryZh": "求所有有序素数对 $(p,q)$，使 $p-q$ 与 $pq-q$ 都是完全平方数（允许 $0$ 为完全平方数）。",
+    "answer": "$$\\boxed{(p,q)=(3,2)}.$$",
+    "answerZh": "$$\\boxed{(p,q)=(3,2)}$$",
+    "methods": [{
+      "title": "Factor a difference of squares",
+      "titleZh": "分解平方差",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against the proposer solution recorded in Evan Chen's 2022 USAMO notes.",
+      "topics": [
+        {"en":"Prime numbers","zh":"素数"},
+        {"en":"Perfect squares","zh":"完全平方数"},
+        {"en":"Difference of squares","zh":"平方差"},
+        {"en":"Parity","zh":"奇偶性"}
+      ],
+      "steps": [
+        "Write $$a^2=p-q,\\qquad b^2=pq-q=q(p-1).$$ Since $p-q\\ge0$, we have $p\\ge q$. Equality is impossible: if $p=q$, then $q(q-1)$ cannot be a square because the prime $q$ occurs to the first power. Thus $p>q$, so $a>0$; also $0<b<p$ because $b^2=q(p-1)<p^2$.",
+        "Subtract the two square equations: $$(b-a)(b+a)=p(q-1).\\tag{1}$$ Here $0<b-a<p$ and $0<b+a<2p$. Since $p$ divides the product in (1), it cannot divide $b-a$ and therefore must divide $b+a$. The bounds force $$b+a=p,\\qquad b-a=q-1.\\tag{2}$$",
+        "The two quantities in (2) have the same parity. Because $p>q\\ge2$, the prime $p$ is odd; hence $q-1$ is odd, so $q$ is the only even prime: $q=2$.",
+        "Now (2) gives $a=(p-1)/2$, while $a^2=p-2$. Therefore $$(p-1)^2=4p-8,\\qquad (p-3)^2=0,$$ and $p=3$. Finally, $(3,2)$ works because $3-2=1$ and $3\\cdot2-2=4$."
+      ],
+      "stepsZh": [
+        "设 $$a^2=p-q,\\qquad b^2=pq-q=q(p-1).$$ 因为 $p-q\\ge0$，故 $p\\ge q$。等号不可能：若 $p=q$，则 $q(q-1)$ 中素因子 $q$ 的指数为 $1$，不可能是平方数。因此 $p>q$，从而 $a>0$；又因 $b^2=q(p-1)<p^2$，有 $0<b<p$。",
+        "两平方式相减：$$(b-a)(b+a)=p(q-1).\\tag{1}$$ 其中 $0<b-a<p$ 且 $0<b+a<2p$。由 $p$ 整除 (1) 左侧乘积，它不可能整除 $b-a$，故必整除 $b+a$；结合范围得到 $$b+a=p,\\qquad b-a=q-1.\\tag{2}$$",
+        "(2) 中两数同奇偶。由于 $p>q\\ge2$，素数 $p$ 为奇数，所以 $q-1$ 也是奇数，$q$ 必为唯一的偶素数 $2$。",
+        "此时 (2) 给出 $a=(p-1)/2$，而 $a^2=p-2$。因此 $$(p-1)^2=4p-8,\\qquad (p-3)^2=0,$$ 即 $p=3$。最后检验 $(3,2)$：$3-2=1$，且 $3\\cdot2-2=4$，确实成立。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_USAMO_Problems/Problem_4"
+  },
+  "usamo-2022-q5": {
+    "summary": "Call $f:\\mathbb R\\to\\mathbb R$ essentially increasing if $f(s)\\le f(t)$ whenever $s\\le t$ and both $f(s),f(t)$ are nonzero. Find the least integer $k$ such that, for every real sequence $x_1,\\ldots,x_{2022}$, there are $k$ essentially increasing functions $f_1,\\ldots,f_k$ satisfying $$f_1(n)+\\cdots+f_k(n)=x_n\\qquad(1\\le n\\le2022).$$",
+    "summaryZh": "若函数 $f:\\mathbb R\\to\\mathbb R$ 对任意满足 $s\\le t$ 且 $f(s),f(t)$ 均非零的实数 $s,t$ 都有 $f(s)\\le f(t)$，则称 $f$ 本质递增。求最小整数 $k$，使对任意实数列 $x_1,\\ldots,x_{2022}$，都存在 $k$ 个本质递增函数 $f_1,\\ldots,f_k$ 满足 $$f_1(n)+\\cdots+f_k(n)=x_n\\qquad(1\\le n\\le2022).$$",
+    "answer": "$$\\boxed{11}.$$",
+    "answerZh": "$$\\boxed{11}$$",
+    "methods": [{
+      "title": "Nonzero supports for the bound; binary blocks for the construction",
+      "titleZh": "用非零支集给出下界，用二进制分块完成构造",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Evan Chen's 2022 USAMO notes. The upper-bound construction is written here in an explicit general form.",
+      "topics": [
+        {"en":"Pigeonhole principle","zh":"抽屉原理"},
+        {"en":"Binary subsets","zh":"二进制子集"},
+        {"en":"Constructive decomposition","zh":"构造性分解"},
+        {"en":"Monotone sequences","zh":"单调数列"}
+      ],
+      "steps": [
+        "First consider a general length $N$. For the particular target $x_n=-n$, define the nonzero support $$S(n)=\\{i:f_i(n)\\ne0\\}.$$ It is nonempty because the sum is nonzero. If $n<n'$ and $S(n)=S(n')$, essential increase gives $f_i(n)\\le f_i(n')$ for every $i$ in their common support, hence $x_n\\le x_{n'}$; but $-n>-n'$, a contradiction.",
+        "Therefore the $N$ supports must be distinct nonempty subsets of $\\{1,\\ldots,k\\}$, of which there are only $2^k-1$. Thus $N\\le2^k-1$. Since $2022>2^{10}-1=1023$, we need $k\\ge11$.",
+        "We construct $k$ functions for any sequence of length $2^k-1$; restricting the construction then handles smaller $N$. Let $M=1+\\max_n|x_n|$ and choose $B>2M+2$. Divide the indices into blocks $j=1,\\ldots,k$, with block $j$ containing $2^{j-1}$ positions. Within block $j$, list all subsets $S\\subseteq\\{1,\\ldots,j-1\\}$ in decreasing order of the binary weight $$w(S)=\\sum_{i\\in S}2^{i-1}.$$",
+        "At the position corresponding to $(j,S)$, set $$f_i(n)=2^{i-1}B^{j-1}\\quad(i\\in S),$$ $$f_j(n)=x_n-w(S)B^{j-1},$$ and set every other $f_i(n)=0$. These values sum to $x_n$ exactly. Define every $f_i$ to be zero away from the displayed integer inputs.",
+        "For a fixed $i$, its nonzero values in its own block $j=i$ increase as $w(S)$ decreases: consecutive values rise by at least $B^{i-1}-2M>0$. In every later block $j>i$, whenever it is nonzero it has the constant value $2^{i-1}B^{j-1}$; these block-values increase with $j$ and are larger than all preceding nonzero values. Hence each $f_i$ is essentially increasing.",
+        "Taking $k=11$ constructs a decomposition for all $2^{11}-1=2047$ positions, and therefore for the first $2022$ positions. Combined with the lower bound, the least value is $11$."
+      ],
+      "stepsZh": [
+        "先考虑一般长度 $N$。对特定目标数列 $x_n=-n$，定义非零支集 $$S(n)=\\{i:f_i(n)\\ne0\\}.$$ 因为各函数值之和非零，$S(n)$ 必非空。若 $n<n'$ 且 $S(n)=S(n')$，则由本质递增性，对共同支集中的每个 $i$ 都有 $f_i(n)\\le f_i(n')$，求和得 $x_n\\le x_{n'}$；但 $-n>-n'$，矛盾。",
+        "因此 $N$ 个支集必须是 $\\{1,\\ldots,k\\}$ 的互不相同的非空子集，而这样的子集只有 $2^k-1$ 个，故 $N\\le2^k-1$。由于 $2022>2^{10}-1=1023$，必有 $k\\ge11$。",
+        "下面对任意长度为 $2^k-1$ 的数列构造 $k$ 个函数；限制到前若干项即可处理更小的 $N$。令 $M=1+\\max_n|x_n|$，取 $B>2M+2$。把指标分成 $j=1,\\ldots,k$ 共 $k$ 个区块，其中第 $j$ 块含 $2^{j-1}$ 个位置。在第 $j$ 块内，把 $\\{1,\\ldots,j-1\\}$ 的所有子集 $S$ 按二进制权重 $$w(S)=\\sum_{i\\in S}2^{i-1}$$ 从大到小排列。",
+        "在对应于 $(j,S)$ 的位置 $n$，令 $$f_i(n)=2^{i-1}B^{j-1}\\quad(i\\in S),$$ $$f_j(n)=x_n-w(S)B^{j-1},$$ 其余 $f_i(n)$ 全取 $0$。这些值之和恰为 $x_n$；在未列出的非整数自变量处，把每个 $f_i$ 定义为 $0$。",
+        "固定 $i$。在它自己的第 $i$ 块中，随着 $w(S)$ 递减，其非零值严格上升，相邻值至少增加 $B^{i-1}-2M>0$。在以后每个第 $j>i$ 块中，它一旦非零，值恒为 $2^{i-1}B^{j-1}$；这些区块值随 $j$ 增大，并且大于此前全部非零值。因此每个 $f_i$ 都本质递增。",
+        "取 $k=11$，便可分解任意长度 $2^{11}-1=2047$ 的数列，当然也可分解其前 $2022$ 项。结合下界，最小值为 $11$。"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_USAMO_Problems/Problem_5"
+  },
+  "usamo-2022-q6": {
+    "summary": "Mathbook has 2022 users. Friendship is mutual and permanent. A new friendship may be formed only when its two users already have at least two common friends. What is the minimum number of friendships that can initially exist while still allowing a sequence of permitted additions that eventually makes every pair of users friends?",
+    "summaryZh": "Mathbook 有 2022 名用户，好友关系是相互且永久的。只有当两名用户已经至少有两位共同好友时，他们之间才允许建立新的好友关系。问初始至少需要多少条好友关系，才能通过一系列允许的新增关系，最终使任意两名用户都成为好友？",
+    "answer": "$$\\boxed{3031}.$$",
+    "answerZh": "$$\\boxed{3031}$$",
+    "methods": [{
+      "title": "A sharp construction and a clique-merging invariant",
+      "titleZh": "达到下界的构造与团合并不变量",
+      "credit": "Original bilingual exposition by DR.WANG, independently checked against Yannick Yao's approach recorded in Evan Chen's 2022 USAMO solution notes. The graph diagram is replaced by an explicit vertex-and-edge construction.",
+      "topics": [
+        {"en":"Graph bootstrap percolation","zh":"图的自举渗流"},
+        {"en":"Clique merging","zh":"团合并"},
+        {"en":"Inductive invariant","zh":"归纳不变量"},
+        {"en":"Extremal construction","zh":"极值构造"}
+      ],
+      "steps": [
+        "Translate the problem into graph language. Users are vertices and friendships are edges. If two nonadjacent vertices have two common neighbors, the four vertices contain a $4$-cycle, and the missing diagonal may be added. Thus an allowed operation completes one diagonal of a $C_4$; repeatedly doing so is equivalent to completing available $C_4$'s to $K_4$'s.",
+        "For even $n$, construct vertices $a,b$ and pairs $(u_i,v_i)$ for $1\\le i\\le n/2-1$. Start with the base edge $ab$ and, for every $i$, the three edges $au_i,u_iv_i,v_ib$. This uses $$1+3\\left(\\frac n2-1\\right)=\\frac{3n}{2}-2$$ edges. The cycle $a-u_i-v_i-b-a$ can be completed, so eventually both $a$ and $b$ are adjacent to every $u_i,v_i$. Then any two remaining nonadjacent vertices have the common neighbors $a,b$, and all missing edges can be added. (For odd $n$, first use the even construction on $n-1$ vertices and join the last vertex initially to $a,b$.)",
+        "It remains to prove the lower bound $\\lceil3n/2\\rceil-2$. Start with one labeled $K_2$ for each original edge; an edge is labeled by its own two-vertex clique. Whenever a $4$-cycle has at least two labels on its four edges, merge all the label-cliques occurring on that cycle into the clique on their union: first add the two diagonals, then use the already complete old cliques and the new $K_4$ to add all edges needed inside the union. Relabel the participating original edges and all newly added edges by this union-clique.",
+        "Continue until no such differently labeled $4$-cycle remains. If the original graph can grow to $K_n$, this process must end with one labeled clique $K_n$: otherwise any still-addable edge would be a diagonal of a $4$-cycle, but a one-label cycle already lies inside its label-clique and has both diagonals, while a multi-label cycle would not be terminal.",
+        "For every current label-clique $K$, let $\\theta(K)$ be the number of original edges carrying that label. We claim $$\\theta(K)\\ge\\frac32|K|-2.\\tag{1}$$ Initially $|K|=2$ and $\\theta(K)=1$, so equality holds. Suppose a merge uses $r=2,3,$ or $4$ old cliques $K_1,\\ldots,K_r$. Then $\\theta(K)=\\sum_j\\theta(K_j)$. At least $r$ vertex occurrences are repeated among their union (for $r=2,3,4$, respectively at least $2,3,4$ repetitions occur around the four cycle vertices), so $$|K|\\le\\sum_j|K_j|-r.$$ Using the inductive bounds gives $$\\theta(K)\\ge\\frac32\\sum_j|K_j|-2r\\ge\\frac32|K|+\\frac32r-2r\\ge\\frac32|K|-2,$$ since $r\\le4$. Thus (1) is preserved.",
+        "At the final clique, the number $m$ of original friendships is $\\theta(K_n)$, so (1) and integrality give $$m\\ge\\left\\lceil\\frac{3n}{2}\\right\\rceil-2.$$ The construction attains this bound. For $n=2022$, $$m=\\frac{3\\cdot2022}{2}-2=3031.$$"
+      ],
+      "stepsZh": [
+        "把问题翻译成图论语言：用户是顶点，好友关系是边。若两个未相邻顶点有两个共同邻点，这四点中存在一个 $4$-环，可以加入缺少的对角线。因此合法操作就是给某个 $C_4$ 补一条对角线；反复操作等价于把可用的 $C_4$ 逐步补成 $K_4$。",
+        "当 $n$ 为偶数时，取顶点 $a,b$ 以及点对 $(u_i,v_i)$，其中 $1\\le i\\le n/2-1$。初始放入底边 $ab$，并对每个 $i$ 放入三条边 $au_i,u_iv_i,v_ib$，共用 $$1+3\\left(\\frac n2-1\\right)=\\frac{3n}{2}-2$$ 条边。每个环 $a-u_i-v_i-b-a$ 都可补全，因此最终 $a,b$ 都与所有 $u_i,v_i$ 相邻。此后任意两个尚未相邻的其余顶点都有共同邻点 $a,b$，于是可补齐所有边。（当 $n$ 为奇数时，先对 $n-1$ 个顶点作偶数构造，再把最后一个顶点初始连接到 $a,b$。）",
+        "下面证明下界 $\\lceil3n/2\\rceil-2$。对每条原始边建立一个带标签的 $K_2$，该边的标签就是这个二点团。每当一个 $4$-环的四条边出现至少两个标签时，把环上出现的全部标签团合并成它们顶点并集上的大团：先补两条对角线，再利用原有各团和新得到的 $K_4$，把并集内部所需的边全部补齐。把参与的原始边及所有新增边都标为这个并集团。",
+        "重复操作，直到不存在含多个标签的 $4$-环。若原图能够最终补成 $K_n$，此过程必以单个带标签的 $K_n$ 结束：否则，任何仍可加入的边都是某个 $4$-环的对角线；单标签环早已位于其标签团内，两条对角线都已存在，而多标签环又与终止条件矛盾。",
+        "对每个当前标签团 $K$，令 $\\theta(K)$ 表示带该标签的原始边数。断言 $$\\theta(K)\\ge\\frac32|K|-2.\\tag{1}$$ 初始时 $|K|=2,\\theta(K)=1$，等号成立。若一次合并涉及 $r=2,3,4$ 个旧团 $K_1,\\ldots,K_r$，则 $\\theta(K)=\\sum_j\\theta(K_j)$。在这些团的顶点并集中，沿四环至少分别出现 $2,3,4$ 次重复计数，即 $$|K|\\le\\sum_j|K_j|-r.$$ 使用归纳假设，$$\\theta(K)\\ge\\frac32\\sum_j|K_j|-2r\\ge\\frac32|K|+\\frac32r-2r\\ge\\frac32|K|-2,$$ 因为 $r\\le4$。故 (1) 始终保持。",
+        "在最终团上，原始好友关系总数 $m=\\theta(K_n)$，由 (1) 及整数性得到 $$m\\ge\\left\\lceil\\frac{3n}{2}\\right\\rceil-2.$$ 前面的构造恰达到该下界。代入 $n=2022$，$$m=\\frac{3\\cdot2022}{2}-2=3031.$$"
+      ]
+    }],
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_USAMO_Problems/Problem_6"
+  }
+}
