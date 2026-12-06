@@ -1,0 +1,674 @@
+{
+  "step-2023-p3-q1": {
+    "summary": "Write $U(t)=(2at,at^2)$ with $a>0$. Let $P=U(p)$ and $Q=U(q)$ be distinct points of $x^2=4ay$. Suppose $(p+q)^2=p^2q^2+6pq+5$. Prove that their chord touches the circle of radius $2a$ centred at $(0,3a)$. Fix any real $p$ with $p^2\\ne1$. Show that the relation has two distinct real solutions $q_1,q_2$, and express their sum and product in terms of $p$. Prove that $P$ can be a vertex of a triangle inscribed in the parabola whose three sides all touch that circle.",
+    "summaryZh": "设 $a>0$，记 $U(t)=(2at,at^2)$。抛物线 $x^2=4ay$ 上有两个不同的点 $P=U(p)$ 和 $Q=U(q)$。若 $(p+q)^2=p^2q^2+6pq+5$，证明弦所在直线与圆心为 $(0,3a)$、半径为 $2a$ 的圆相切。固定满足 $p^2\\ne1$ 的实数 $p$，证明此关系给出两个相异实根 $q_1,q_2$，用 $p$ 表示它们的和与积。证明能以 $P$ 为一个顶点作三角形，使三个顶点均在抛物线上，且三边所在直线均与该圆相切。",
+    "answer": "The chord has equation $(p+q)x-2y=2apq$. The sum is $4p/(1-p^2)$ and the product is $(p^2-5)/(1-p^2)$. The other vertices are $U(q_1)$ and $U(q_2)$.",
+    "answerZh": "弦所在直线为 $(p+q)x-2y=2apq$。两根之和为 $4p/(1-p^2)$，积为 $(p^2-5)/(1-p^2)$。其余两顶点取 $U(q_1),U(q_2)$。",
+    "topics": [
+      {
+        "en": "Parametric conics",
+        "zh": "参数方程与圆锥曲线"
+      },
+      {
+        "en": "Point-to-line distance",
+        "zh": "点到直线的距离"
+      },
+      {
+        "en": "Vieta’s formulas",
+        "zh": "韦达定理"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=3",
+    "methods": [
+      {
+        "title": "Use the chord equation, distance formula and Vieta’s formulas",
+        "titleZh": "用弦方程、点线距离与韦达定理",
+        "steps": [
+          "The gradient of the chord through $U(p)$ and $U(q)$ is $a(q^2-p^2)/(2a(q-p))=(p+q)/2$. Hence its equation is $(p+q)x-2y-2apq=0$. The distance from $(0,3a)$ to this line is $2a|pq+3|/\\sqrt{(p+q)^2+4}$, which equals $2a$ exactly when $(pq+3)^2=(p+q)^2+4$. This rearranges to the stated relation, so the chord is tangent; every step is reversible.",
+          "For fixed $p$, collect powers of $q$: $(1-p^2)q^2-4pq+(p^2-5)=0$. Since $p^2\\ne1$ this is quadratic, and its discriminant is $4[(p^2-1)^2+4]>0$, so it has two distinct real roots. Substitution of $q=p$ gives $-p^4-2p^2-5<0$, so neither root equals $p$.",
+          "Vieta’s formulas give $q_1+q_2=4p/(1-p^2)$ and $q_1q_2=(p^2-5)/(1-p^2)$. Thus $P,U(q_1),U(q_2)$ are three distinct points of the parabola and form a genuine triangle. The two sides from $P$ are tangent by the first part.",
+          "For the third side, the reversible tangency criterion asks for $(q_1+q_2)^2=(q_1q_2)^2+6q_1q_2+5$. Multiplying by $(1-p^2)^2$, the left side is $16p^2$, while the right side is $(p^2-5)^2+6(p^2-5)(1-p^2)+5(1-p^2)^2=16p^2$. Hence the third side is also tangent."
+        ],
+        "stepsZh": [
+          "连接 $U(p),U(q)$ 的弦斜率为 $a(q^2-p^2)/(2a(q-p))=(p+q)/2$，故直线方程为 $(p+q)x-2y-2apq=0$。圆心 $(0,3a)$ 到此直线的距离为 $2a|pq+3|/\\sqrt{(p+q)^2+4}$；它等于半径 $2a$ 当且仅当 $(pq+3)^2=(p+q)^2+4$，化简即题设关系。上述步骤均可逆，因此这也是相切的充要条件。",
+          "固定 $p$ 并按 $q$ 整理，得 $(1-p^2)q^2-4pq+(p^2-5)=0$。因 $p^2\\ne1$，这是二次方程；其判别式为 $4[(p^2-1)^2+4]>0$，所以有两个相异实根。把 $q=p$ 代入左端得 $-p^4-2p^2-5<0$，故两根均不等于 $p$。",
+          "由韦达定理，$q_1+q_2=4p/(1-p^2)$，$q_1q_2=(p^2-5)/(1-p^2)$。因此 $P,U(q_1),U(q_2)$ 是抛物线上三个不同的点，构成非退化三角形；从 $P$ 出发的两条边由第一问知均与圆相切。",
+          "第三边相切等价于 $(q_1+q_2)^2=(q_1q_2)^2+6q_1q_2+5$。两边乘 $(1-p^2)^2$ 后，左端为 $16p^2$，右端为 $(p^2-5)^2+6(p^2-5)(1-p^2)+5(1-p^2)^2=16p^2$，故第三边也相切。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Parametric conics",
+            "zh": "参数方程与圆锥曲线"
+          },
+          {
+            "en": "Point-to-line distance",
+            "zh": "点到直线的距离"
+          },
+          {
+            "en": "Vieta’s formulas",
+            "zh": "韦达定理"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q2": {
+    "summary": "In the upper half-plane, take $0\\le\\theta\\le\\pi$, $k>1$, and radii $r_1=k(1+\\sin\\theta)$ and $r_2=k+\\cos\\theta$. Sketch both polar curves on one set of axes and show that their intersection angle $\\alpha$ satisfies $\\tan\\alpha=1/k$. For $0\\le\\theta\\le\\alpha$ the region $A$ runs from the pole to $r_1$. Show that its area is $k^2(3\\alpha-\\sin\\alpha\\cos\\alpha)/4+k^2(1-\\cos\\alpha)$. On $\\alpha\\le\\theta\\le\\pi$, define $B$ similarly using $r_2$ and calculate its area in terms of $k,\\alpha$. Write $R$ for the sum of these areas and $S,T$ for the entire upper-half-plane areas swept out to $r_1,r_2$ respectively. Prove $R/T\\to1$ and find $\\lim R/S$ as $k\\to\\infty$.",
+    "summaryZh": "取 $k>1$、$0\\le\\theta\\le\\pi$，给定两条极坐标曲线 $r_1=k(1+\\sin\\theta)$ 与 $r_2=k+\\cos\\theta$。在同一坐标系中作草图，并证明交点的极角 $\\alpha$ 满足 $\\tan\\alpha=1/k$。在 $0\\le\\theta\\le\\alpha$ 上，从极点扫至 $r_1$ 得区域 $A$，证明其面积为 $k^2(3\\alpha-\\sin\\alpha\\cos\\alpha)/4+k^2(1-\\cos\\alpha)$。在 $\\alpha\\le\\theta\\le\\pi$ 上，从极点扫至 $r_2$ 得区域 $B$，用 $k,\\alpha$ 表示其面积。记 $A,B$ 的面积和为 $R$，在整个上半平面扫至第一、第二条曲线的面积依次为 $S,T$。当 $k\\to\\infty$ 时，证明 $R/T\\to1$，并求 $R/S$ 的极限。",
+    "answer": "The intersection is at $\\alpha=\\arctan(1/k)$. The area of $B$ is $(k^2/2+1/4)(\\pi-\\alpha)-k\\sin\\alpha-\\sin(2\\alpha)/8$. The limits of $R/T$ and $R/S$ are $1$ and $2\\pi/(3\\pi+8)$.",
+    "answerZh": "交点的极角为 $\\alpha=\\arctan(1/k)$。区域 $B$ 的面积为 $(k^2/2+1/4)(\\pi-\\alpha)-k\\sin\\alpha-\\sin(2\\alpha)/8$。$R/T$ 与 $R/S$ 的极限依次为 $1$ 和 $2\\pi/(3\\pi+8)$。",
+    "topics": [
+      {
+        "en": "Polar coordinates",
+        "zh": "极坐标"
+      },
+      {
+        "en": "Polar area integrals",
+        "zh": "极坐标面积积分"
+      },
+      {
+        "en": "Limits of ratios",
+        "zh": "比值的极限"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=6",
+    "methods": [
+      {
+        "title": "Integrate the two polar sectors and compare leading terms",
+        "titleZh": "积分两个极坐标扇形并比较主项",
+        "steps": [
+          "At an intersection, $k(1+\\sin\\theta)=k+\\cos\\theta$, so $k\\sin\\theta=\\cos\\theta$. In the upper half-plane this gives the unique crossing angle $\\alpha=\\arctan(1/k)$. The sketches are a scaled cardioid and a circle-like limacon; the smaller boundary switches from $r_1$ to $r_2$ at $\\alpha$.",
+          "Using polar area $\\tfrac12\\int r^2d\\theta$, expand $(1+\\sin\\theta)^2$. Integration on $[0,\\alpha]$ gives $A=\\frac{k^2}{4}(3\\alpha-\\sin\\alpha\\cos\\alpha)+k^2(1-\\cos\\alpha)$, as required.",
+          "Similarly, $B=\\tfrac12\\int_\\alpha^\\pi(k+\\cos\\theta)^2d\\theta=(k^2/2+1/4)(\\pi-\\alpha)-k\\sin\\alpha-\\sin(2\\alpha)/8$. Over the full upper half-plane, $S=\\tfrac12k^2\\int_0^\\pi(1+\\sin\\theta)^2d\\theta=k^2(3\\pi/4+2)$ and $T=\\tfrac12\\int_0^\\pi(k+\\cos\\theta)^2d\\theta=\\pi k^2/2+\\pi/4$.",
+          "As $k\\to\\infty$, $\\alpha\\to0$, while all terms in $A$ and the non-leading corrections in $B$ are $o(k^2)$. Hence $R=A+B\\sim\\pi k^2/2$. Therefore $R/T\\to1$ and $R/S\\to(\\pi/2)/(3\\pi/4+2)=2\\pi/(3\\pi+8)$."
+        ],
+        "stepsZh": [
+          "交点满足 $k(1+\\sin\\theta)=k+\\cos\\theta$，即 $k\\sin\\theta=\\cos\\theta$。在上半平面得到唯一交角 $\\alpha=\\arctan(1/k)$。两曲线分别是放大的心形线与蚶线型曲线，较小的边界在 $\\alpha$ 处由 $r_1$ 切换为 $r_2$。",
+          "利用极坐标面积公式 $\\tfrac12\\int r^2d\\theta$，展开 $(1+\\sin\\theta)^2$，在 $[0,\\alpha]$ 积分得 $A=\\frac{k^2}{4}(3\\alpha-\\sin\\alpha\\cos\\alpha)+k^2(1-\\cos\\alpha)$。",
+          "同理，$B=\\tfrac12\\int_\\alpha^\\pi(k+\\cos\\theta)^2d\\theta=(k^2/2+1/4)(\\pi-\\alpha)-k\\sin\\alpha-\\sin(2\\alpha)/8$。完整上半平面的面积为 $S=\\tfrac12k^2\\int_0^\\pi(1+\\sin\\theta)^2d\\theta=k^2(3\\pi/4+2)$，以及 $T=\\tfrac12\\int_0^\\pi(k+\\cos\\theta)^2d\\theta=\\pi k^2/2+\\pi/4$。",
+          "当 $k\\to\\infty$ 时，$\\alpha\\to0$，$A$ 及 $B$ 中除主项外的修正项均为 $o(k^2)$，故 $R=A+B\\sim\\pi k^2/2$。于是 $R/T\\to1$，且 $R/S\\to(\\pi/2)/(3\\pi/4+2)=2\\pi/(3\\pi+8)$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Polar coordinates",
+            "zh": "极坐标"
+          },
+          {
+            "en": "Polar area integrals",
+            "zh": "极坐标面积积分"
+          },
+          {
+            "en": "Limits of ratios",
+            "zh": "比值的极限"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q3": {
+    "summary": "For $a,b\\in\\mathbb C$, $b\\ne0$ and real $s>0$, show that $a+sbi$, $a-sbi$ and $a+b$ are vertices of an isosceles triangle. Conversely, use a labelled sketch to explain how to recover suitable $a,b,s$ from such a triangle. Suppose the three roots of $z^3+pz+q=0$ with complex coefficients are the vertices of an isosceles triangle. Show that some nonzero real $s$ gives $p^3/q^2=27(3s^2-1)^3/[4(9s^2+1)^2]$. Sketch $y=(3x-1)^3/(9x+1)^2$ on its full real domain and identify its stationary points. Deduce that $p^3/q^2$ is real and strictly greater than $-27/4$.",
+    "summaryZh": "设 $a,b$ 为复数，$b\\ne0$，$s>0$ 为实数。证明 $a+sbi$、$a-sbi$、$a+b$ 在复平面内构成等腰三角形。反过来，画出示意图，说明如何由这样的三角形确定一组 $a,b,s$。若复系数方程 $z^3+pz+q=0$ 的三个根构成等腰三角形，证明存在非零实数 $s$ 使 $p^3/q^2=27(3s^2-1)^3/[4(9s^2+1)^2]$。在整个实定义域上绘出 $y=(3x-1)^3/(9x+1)^2$ 的草图并标出驻点。由此推出 $p^3/q^2$ 为实数且严格大于 $-27/4$。",
+    "answer": "Take $a$ at the base midpoint, $b$ as the displacement from it to the apex, and $s$ as half the base divided by the altitude. The graph has a local maximum $(-1,-1)$ and a stationary inflection at $(1/3,0)$. Its asymptotes are $x=-1/9$ and $y=x/3-11/27$. On the relevant range $x=s^2>0$ its value exceeds $-1$.",
+    "answerZh": "取底边中点的复数为 $a$，中点指向顶点的复位移为 $b$，半底长与高之比为 $s$。函数在 $(-1,-1)$ 取局部最大值，$(1/3,0)$ 为水平拐点。渐近线为 $x=-1/9$ 与 $y=x/3-11/27$。在所需区间 $x=s^2>0$ 内，函数值严格大于 $-1$。",
+    "topics": [
+      {
+        "en": "Argand diagrams",
+        "zh": "复平面"
+      },
+      {
+        "en": "Vieta’s formulas",
+        "zh": "韦达定理"
+      },
+      {
+        "en": "Rational curve sketching",
+        "zh": "有理函数作图"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=10",
+    "methods": [
+      {
+        "title": "Parameterise the isosceles roots and analyse one rational function",
+        "titleZh": "参数化等腰三角形根并分析一个有理函数",
+        "steps": [
+          "The points $a+sbi,a-sbi,a+b$ form an isosceles triangle with apex $a+b$: the two equal sides have length $|b|\\sqrt{s^2+1}$, and $b\\ne0,s>0$ make the triangle non-degenerate. Conversely, for any isosceles triangle take $a$ as the base midpoint, $b$ as the vector from it to the apex, and choose the orientation so that the half-base is $sbi$ with $s>0$.",
+          "For roots of $z^3+pz+q$, their sum is zero, so $3a+b=0$ and $b=-3a$ with $a\\ne0$. The roots are $a(1-3si),a(1+3si),-2a$. Vieta gives $p=3a^2(3s^2-1)$ and $q=2a^3(9s^2+1)$, hence $p^3/q^2=27(3s^2-1)^3/[4(9s^2+1)^2]$.",
+          "Put $x=s^2$ and write $y=(3x-1)^3/(9x+1)^2$. Differentiation gives the stationary points $(-1,-1)$ and $(1/3,0)$, with a vertical asymptote at $x=-1/9$ and oblique asymptote $y=x/3-11/27$. Sign changes show $(-1,-1)$ is a local maximum and $(1/3,0)$ a stationary inflection, which fixes the required sketch.",
+          "The triangle condition gives $x=s^2>0$. On this interval the graph has $y>-1$ (equivalently $(3x-1)^3+(9x+1)^2=27x(x+1)^2>0$). Multiplying by $27/4$ yields $p^3/q^2>-27/4$, as required."
+        ],
+        "stepsZh": [
+          "三点 $a+sbi,a-sbi,a+b$ 构成以 $a+b$ 为顶点的等腰三角形：两腰长度均为 $|b|\\sqrt{s^2+1}$，且 $b\\ne0,s>0$ 保证三角形非退化。反过来，对任一等腰三角形取 $a$ 为底边中点、$b$ 为从中点指向顶点的向量，并调整底边两端次序，即可令半底边为 $sbi$，其中 $s>0$。",
+          "对 $z^3+pz+q$ 的三个根，根和为零，故 $3a+b=0$，于是 $b=-3a$ 且 $a\\ne0$。三根写成 $a(1-3si),a(1+3si),-2a$。由韦达定理，$p=3a^2(3s^2-1)$、$q=2a^3(9s^2+1)$，因此 $p^3/q^2=27(3s^2-1)^3/[4(9s^2+1)^2]$。",
+          "令 $x=s^2$，考察 $y=(3x-1)^3/(9x+1)^2$。求导得到驻点 $(-1,-1)$ 与 $(1/3,0)$，竖直渐近线为 $x=-1/9$，斜渐近线为 $y=x/3-11/27$。由导数符号可知 $(-1,-1)$ 是极大点，$(1/3,0)$ 是水平拐点，从而完成草图。",
+          "三角形条件给出 $x=s^2>0$。在此区间 $y>-1$；也可直接验证 $(3x-1)^3+(9x+1)^2=27x(x+1)^2>0$。再乘 $27/4$，即得 $p^3/q^2>-27/4$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Argand diagrams",
+            "zh": "复平面"
+          },
+          {
+            "en": "Vieta’s formulas",
+            "zh": "韦达定理"
+          },
+          {
+            "en": "Rational curve sketching",
+            "zh": "有理函数作图"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q4": {
+    "summary": "For an integer $n\\ge1$ define $P$ by $P(\\cos\\theta)=1+\\cos((2n+1)\\theta)$. Derive $\\cos((2n+1)\\theta)=\\sum_{r=0}^{n}\\binom{2n+1}{2r}(\\cos\\theta)^{2n+1-2r}(\\cos^2\\theta-1)^r$. By evaluating the binomial expansion of $(1+t)^{2n+1}$ at suitable $t$, prove that the coefficient of $x^{2n+1}$ in $P$ is $2^{2n}$. Show that the coefficient of $x^{2n-1}$ is $-(2n+1)2^{2n-2}$. You may assume $P(x)=(x+1)Q(x)^2$, where the coefficient of $x^n$ in $Q$ is positive. Determine that coefficient, and show that for $n\\ge2$ the coefficient of $x^{n-2}$ in $Q$ is $(1-n)2^{n-2}$.",
+    "summaryZh": "取正整数 $n$，用 $P(\\cos\\theta)=1+\\cos((2n+1)\\theta)$ 定义多项式 $P$。推导 $\\cos((2n+1)\\theta)=\\sum_{r=0}^{n}\\binom{2n+1}{2r}(\\cos\\theta)^{2n+1-2r}(\\cos^2\\theta-1)^r$。在 $(1+t)^{2n+1}$ 的二项展开中选取合适的 $t$，证明 $P$ 的 $x^{2n+1}$ 项系数为 $2^{2n}$。再证明 $x^{2n-1}$ 项系数为 $-(2n+1)2^{2n-2}$。已知 $P(x)=(x+1)Q(x)^2$，且 $Q$ 中 $x^n$ 项系数为正。求此系数，并证明 $n\\ge2$ 时 $Q$ 中 $x^{n-2}$ 项系数为 $(1-n)2^{n-2}$。",
+    "answer": "The requested coefficients of $P$ are $2^{2n}$ and $-(2n+1)2^{2n-2}$. The three highest coefficients of $Q$ are $2^n$, $-2^{n-1}$ and (for $n\\ge2$) $(1-n)2^{n-2}$.",
+    "answerZh": "$P$ 的两个指定系数依次为 $2^{2n}$、$-(2n+1)2^{2n-2}$。$Q$ 由最高次起的三个系数依次为 $2^n$、$-2^{n-1}$ 及（当 $n\\ge2$ 时）$(1-n)2^{n-2}$。",
+    "topics": [
+      {
+        "en": "De Moivre’s theorem",
+        "zh": "棣莫弗定理"
+      },
+      {
+        "en": "Binomial coefficients",
+        "zh": "二项式系数"
+      },
+      {
+        "en": "Coefficient comparison",
+        "zh": "系数比较"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=15",
+    "methods": [
+      {
+        "title": "Extract even binomial sums and compare polynomial coefficients",
+        "titleZh": "提取偶数项二项式和并比较多项式系数",
+        "steps": [
+          "Taking real parts of $(\\cos\\theta+i\\sin\\theta)^{2n+1}$ leaves only even powers $2r$. Since $(i\\sin\\theta)^{2r}=(\\cos^2\\theta-1)^r$, this gives the stated expansion for $\\cos(2n+1)\\theta$ and hence an identity for the polynomial $p(x)$.",
+          "The coefficient of $x^{2n+1}$ is $\\sum_{r=0}^n\\binom{2n+1}{2r}$. Adding the binomial identities at $t=1$ and $t=-1$ shows this even-index sum is $2^{2n}$. For $x^{2n-1}$, the contribution of the $r$th term is $-r\\binom{2n+1}{2r}$. Differentiating $(1+t)^{2n+1}$ and again separating parity gives the coefficient $-(2n+1)2^{2n-2}$.",
+          "In $p(x)=(x+1)q(x)^2$, comparison of degrees and leading coefficients gives $\\deg q=n$ and leading coefficient $2^n$ (positive by assumption). Also, apart from its constant term, $p$ contains only odd powers, so the coefficient of $x^{2n}$ is zero.",
+          "For $n\\ge2$, write $q(x)=2^nx^n+bx^{n-1}+cx^{n-2}+\\cdots$. The $x^{2n}$ coefficient in $(x+1)q^2$ is $2^{n+1}b+2^{2n}$, hence $b=-2^{n-1}$. Matching $x^{2n-1}$ with the value above gives $2^{2n-2}+2^{n+1}c-2^{2n}=-(2n+1)2^{2n-2}$, so $c=(1-n)2^{n-2}$."
+        ],
+        "stepsZh": [
+          "对 $(\\cos\\theta+i\\sin\\theta)^{2n+1}$ 取实部，只保留偶数次幂 $2r$。又因 $(i\\sin\\theta)^{2r}=(\\cos^2\\theta-1)^r$，得到题设的 $\\cos(2n+1)\\theta$ 展开式，并由此得到多项式 $p(x)$ 的恒等式。",
+          "$x^{2n+1}$ 的系数为 $\\sum_{r=0}^n\\binom{2n+1}{2r}$。把二项式展开在 $t=1,-1$ 的等式相加，得偶数指标和为 $2^{2n}$。对 $x^{2n-1}$，第 $r$ 项贡献 $-r\\binom{2n+1}{2r}$；对 $(1+t)^{2n+1}$ 求导后再按奇偶指标分离，得到该系数为 $-(2n+1)2^{2n-2}$。",
+          "由 $p(x)=(x+1)q(x)^2$ 比较次数与最高次系数，得 $\\deg q=n$，且由正首项假设知首项系数为 $2^n$。此外，$p$ 除常数项外只含奇次幂，因此 $x^{2n}$ 的系数为零。",
+          "当 $n\\ge2$ 时，写 $q(x)=2^nx^n+bx^{n-1}+cx^{n-2}+\\cdots$。$(x+1)q^2$ 中 $x^{2n}$ 的系数为 $2^{n+1}b+2^{2n}$，故 $b=-2^{n-1}$。再把 $x^{2n-1}$ 系数与上一步比较：$2^{2n-2}+2^{n+1}c-2^{2n}=-(2n+1)2^{2n-2}$，所以 $c=(1-n)2^{n-2}$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "De Moivre’s theorem",
+            "zh": "棣莫弗定理"
+          },
+          {
+            "en": "Binomial coefficients",
+            "zh": "二项式系数"
+          },
+          {
+            "en": "Coefficient comparison",
+            "zh": "系数比较"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q5": {
+    "summary": "First turn $1/x+2/y=2/7$ into $(2x-7)(y-7)=49$, then use the factors of $49$ to find every positive integer pair $(x,y)$. Next suppose primes $p,q$ and a positive integer $n$ satisfy $p^2+pq+q^2=n^2$. Prove $(p+q+n)(p+q-n)=pq$, explain why $p+q=n+1$, and determine the possible primes. Finally let $p,q$ be positive and let $n$ be the positive cube root of $p^3+q^3+3pq^2$. Show that $p+q-n$ is smaller than both $p$ and $q$. Prove that no pair of primes $p,q$ can make this expression under the cube root a perfect cube.",
+    "summaryZh": "先把 $1/x+2/y=2/7$ 化为 $(2x-7)(y-7)=49$，用 $49$ 的因数求出全部正整数对 $(x,y)$。再设素数 $p,q$ 与正整数 $n$ 满足 $p^2+pq+q^2=n^2$。证明 $(p+q+n)(p+q-n)=pq$，说明为何 $p+q=n+1$，并确定 $p,q$。最后设 $p,q>0$，$n$ 为 $p^3+q^3+3pq^2$ 的正立方根。证明 $p+q-n$ 同时小于 $p$ 和 $q$，再证明不存在使该被开方数为完全立方数的素数对 $(p,q)$。",
+    "answer": "The reciprocal equation gives $(4,56),(7,14),(28,8)$. The square condition gives $(p,q)=(3,5)$ or $(5,3)$ and $n=7$. The cube condition admits no prime pair.",
+    "answerZh": "分式方程给出 $(4,56),(7,14),(28,8)$。完全平方的情形为 $(p,q)=(3,5)$ 或 $(5,3)$，此时 $n=7$。完全立方的情形无素数解。",
+    "topics": [
+      {
+        "en": "Integer factorisation",
+        "zh": "整数因式分解"
+      },
+      {
+        "en": "Prime divisibility",
+        "zh": "素数整除性"
+      },
+      {
+        "en": "Diophantine equations",
+        "zh": "丢番图方程"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=19",
+    "methods": [
+      {
+        "title": "Factor the Diophantine equations and use size and coprimality",
+        "titleZh": "因式分解丢番图方程并利用大小与互素性",
+        "steps": [
+          "Multiplying the reciprocal equation by $7xy$ gives $2xy-14x-7y=0$, hence $(2x-7)(y-7)=49$. Checking all signed factor pairs of $49$ and imposing $x,y>0$ leaves exactly $(x,y)=(4,56),(7,14),(28,8)$.",
+          "If $p^2+pq+q^2=n^2$, then $(p+q+n)(p+q-n)=pq$. The first factor exceeds both primes, so it must be $pq$ and the second factor must be $1$. Thus $n=p+q-1$ and $(p-2)(q-2)=3$, yielding $(p,q)=(3,5)$ or $(5,3)$ and $n=7$.",
+          "For the cubic expression, let $n^3=p^3+q^3+3pq^2$. Comparing cubes gives $n>p,n>q$, while $(p+q)^3=n^3+3p^2q>n^3$. Therefore $d=p+q-n$ is an integer satisfying $0<d<p$ and $0<d<q$.",
+          "The identity $(p+q)^3-n^3=3p^2q$ gives $d[(p+q)^2+(p+q)n+n^2]=3p^2q$. Since $d<p,q$, it is coprime to $p^2q$, so $d\\mid3$. If $d=1$, then $3p^2q=3s^2-3s+1$, impossible modulo $3$. If $d=3$, then $p,q>3$, but $p^2q=3(s^2-3s+3)$ forces one of the primes to equal $3$. Both cases contradict the assumptions, so no prime pair works."
+        ],
+        "stepsZh": [
+          "把倒数方程乘以 $7xy$，得 $2xy-14x-7y=0$，从而 $(2x-7)(y-7)=49$。逐一检查 $49$ 的正负因子对并加入 $x,y>0$，只剩 $(x,y)=(4,56),(7,14),(28,8)$。",
+          "若 $p^2+pq+q^2=n^2$，则 $(p+q+n)(p+q-n)=pq$。前一因子同时大于两个素数，故只能等于 $pq$，后一因子等于 $1$。于是 $n=p+q-1$ 且 $(p-2)(q-2)=3$，得到 $(p,q)=(3,5)$ 或 $(5,3)$，并有 $n=7$。",
+          "对立方表达式，设 $n^3=p^3+q^3+3pq^2$。比较立方可知 $n>p,n>q$；另一方面，$(p+q)^3=n^3+3p^2q>n^3$。因此整数 $d=p+q-n$ 满足 $0<d<p$ 且 $0<d<q$。",
+          "由 $(p+q)^3-n^3=3p^2q$，得 $d[(p+q)^2+(p+q)n+n^2]=3p^2q$。因为 $d<p,q$，它与 $p^2q$ 互素，所以 $d\\mid3$。若 $d=1$，则 $3p^2q=3s^2-3s+1$，模 $3$ 矛盾；若 $d=3$，则 $p,q>3$，但 $p^2q=3(s^2-3s+3)$ 又迫使某个素数等于 $3$。两种情况均不可能，故不存在这样的素数对。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Integer factorisation",
+            "zh": "整数因式分解"
+          },
+          {
+            "en": "Prime divisibility",
+            "zh": "素数整除性"
+          },
+          {
+            "en": "Diophantine equations",
+            "zh": "丢番图方程"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q6": {
+    "summary": "Use the Maclaurin series for the exponential to prove $\\cosh^2 x\\ge1+x^2$ for real $x$. Deduce that $f(x)=\\arctan x-\\tanh x$ is increasing and sketch its graph. Now set $g(x)=\\arctan x-(\\pi/2)\\tanh x$. First show that $g$ has at least two stationary points. By differentiating $H(x)=(1+x^2)\\sinh x-x\\cosh x$, show $H(x)\\ge0$ for $x\\ge0$. Prove that $\\cosh^2 x/(1+x^2)$ increases on the same half-line, deduce the exact number of stationary points of $g$, and sketch $g$ on the whole real line.",
+    "summaryZh": "用指数函数的麦克劳林级数证明对所有实数 $x$ 均有 $\\cosh^2 x\\ge1+x^2$。由此证明 $f(x)=\\arctan x-\\tanh x$ 递增，并作其图像草图。再令 $g(x)=\\arctan x-(\\pi/2)\\tanh x$。先证明 $g$ 至少有两个驻点。对 $H(x)=(1+x^2)\\sinh x-x\\cosh x$ 求导，证明 $x\\ge0$ 时 $H(x)\\ge0$。证明 $\\cosh^2 x/(1+x^2)$ 在同一半轴上递增，据此确定 $g$ 的驻点个数，并画出整个实轴上的草图。",
+    "answer": "Both functions are odd. The increasing graph of $f$ has a horizontal tangent at the origin and limits $\\pm(\\pi/2-1)$ at the two ends. The positive solution $\\alpha$ of $\\cosh^2\\alpha=(\\pi/2)(1+\\alpha^2)$ is unique. The graph of $g$ has a local maximum at $-\\alpha$, a local minimum at $\\alpha$, and tends to zero at both ends.",
+    "answerZh": "两函数均为奇函数。$f$ 单调递增，在原点有水平切线，在正、负无穷远处的极限分别为 $\\pi/2-1$ 与 $1-\\pi/2$。方程 $\\cosh^2\\alpha=(\\pi/2)(1+\\alpha^2)$ 有唯一正根。$g$ 仅在 $-\\alpha$ 处取局部最大值，在 $\\alpha$ 处取局部最小值，两端均趋于零。",
+    "topics": [
+      {
+        "en": "Maclaurin series",
+        "zh": "麦克劳林级数"
+      },
+      {
+        "en": "Hyperbolic functions",
+        "zh": "双曲函数"
+      },
+      {
+        "en": "Stationary points",
+        "zh": "驻点"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=22",
+    "methods": [
+      {
+        "title": "Reduce both sketches to monotonicity of a hyperbolic ratio",
+        "titleZh": "把两幅图归结为双曲函数比值的单调性",
+        "steps": [
+          "The series for $\\cosh2x$ gives $\\cosh2x\\ge1+2x^2$, with equality only at $0$, so $\\cosh^2x\\ge1+x^2$. Hence for $f(x)=\\tan^{-1}x-\\tanh x$, $f'(x)=1/(1+x^2)-1/\\cosh^2x\\ge0$, with equality only at $0$. Thus $f$ is strictly increasing, odd, has a stationary inflection at the origin, and approaches $\\pm(\\pi/2-1)$.",
+          "For $g(x)=\\tan^{-1}x-(\\pi/2)\\tanh x$, $g'(x)=1/(1+x^2)-\\pi/(2\\cosh^2x)$. It is negative at $0$ and positive at $2$, so there is at least one positive stationary point and, by evenness of $g'$, a corresponding negative one.",
+          "Let $h(x)=(1+x^2)\\sinh x-x\\cosh x$. Then $h'(x)=x\\sinh x+x^2\\cosh x>0$ for $x>0$, so $h(x)>0$ there. Consequently $R(x)=\\cosh^2x/(1+x^2)$ has derivative $2\\cosh x\\,h(x)/(1+x^2)^2>0$ for $x>0$.",
+          "Now $g'(x)=0$ exactly when $R(x)=\\pi/2$. Since $R$ increases from $1$ on $[0,\\infty)$, there is exactly one positive solution $\\alpha$ and, by symmetry, one negative solution. Therefore $g$ has a local maximum at $-\\alpha$, a local minimum at $\\alpha$, crosses only at $0$, and tends to $0$ from above as $x\\to-\\infty$ and from below as $x\\to\\infty$."
+        ],
+        "stepsZh": [
+          "$\\cosh2x$ 的级数给出 $\\cosh2x\\ge1+2x^2$，且仅在 $0$ 取等号，故 $\\cosh^2x\\ge1+x^2$。于是对 $f(x)=\\tan^{-1}x-\\tanh x$，有 $f'(x)=1/(1+x^2)-1/\\cosh^2x\\ge0$，且仅在 $0$ 为零。因此 $f$ 严格递增、为奇函数，原点是水平拐点，两端渐近值为 $\\pm(\\pi/2-1)$。",
+          "对 $g(x)=\\tan^{-1}x-(\\pi/2)\\tanh x$，$g'(x)=1/(1+x^2)-\\pi/(2\\cosh^2x)$。它在 $0$ 为负、在 $2$ 为正，因此至少有一个正驻点；又因 $g'$ 为偶函数，必有相应的负驻点。",
+          "令 $h(x)=(1+x^2)\\sinh x-x\\cosh x$。则 $h'(x)=x\\sinh x+x^2\\cosh x>0$（$x>0$），所以 $h(x)>0$。因此 $R(x)=\\cosh^2x/(1+x^2)$ 的导数为 $2\\cosh x\\,h(x)/(1+x^2)^2>0$，即它在正半轴严格递增。",
+          "$g'(x)=0$ 恰好等价于 $R(x)=\\pi/2$。由于 $R$ 在 $[0,\\infty)$ 从 $1$ 严格上升，正根恰有一个，记为 $\\alpha$；由对称性负根为 $-\\alpha$。故 $g$ 在 $-\\alpha$ 为极大、在 $\\alpha$ 为极小，只在 $0$ 与横轴相交；当 $x\\to-\\infty$ 时从上方趋于 $0$，当 $x\\to\\infty$ 时从下方趋于 $0$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Maclaurin series",
+            "zh": "麦克劳林级数"
+          },
+          {
+            "en": "Hyperbolic functions",
+            "zh": "双曲函数"
+          },
+          {
+            "en": "Stationary points",
+            "zh": "驻点"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q7": {
+    "summary": "All integrals below have limits $0$ and $1$, and the functions are real and continuous on $[0,1]$. (i) Prove $\\int f(\\sqrt{x})\\,dx=2\\int xf(x)\\,dx$. (ii) Suppose $\\int g(x)^2\\,dx=\\int g(\\sqrt{x})\\,dx-1/3$. Show that $\\int(g(x)-x)^2\\,dx=0$, and explain why $g(x)=x$ throughout the interval. (iii) Let $h$ be differentiable with $h(0)=0$ and $\\int h'(x)^2\\,dx=2h(1)-2\\int h(x)\\,dx-1/3$. Determine $h$. (iv) For real $a\\ne0$, suppose $\\int e^{ax}k(x)^2\\,dx=2\\int k(x)\\,dx+e^{-a}/a-1/a^2-1/4$. Prove $a=2$ and determine $k$.",
+    "summaryZh": "本题所有积分的上下限均为 $0$ 和 $1$，所给实函数在 $[0,1]$ 上连续。(i) 证明 $\\int f(\\sqrt{x})\\,dx=2\\int xf(x)\\,dx$。(ii) 若 $\\int g(x)^2\\,dx=\\int g(\\sqrt{x})\\,dx-1/3$，证明 $\\int(g(x)-x)^2\\,dx=0$，并解释为什么整个区间上都有 $g(x)=x$。(iii) 设 $h$ 可导，$h(0)=0$ 且 $\\int h'(x)^2\\,dx=2h(1)-2\\int h(x)\\,dx-1/3$，求 $h$。(iv) 设非零实数 $a$ 满足 $\\int e^{ax}k(x)^2\\,dx=2\\int k(x)\\,dx+e^{-a}/a-1/a^2-1/4$，证明 $a=2$ 并求 $k$。",
+    "answer": "(i) Put $t=\\sqrt{x}$, so $dx=2t\\,dt$. (ii) The integral of the continuous nonnegative square is zero, so $g(x)=x$. (iii) Integration by parts gives $\\int_0^1(h'-x)^2dx=0$. On $[0,t]$, Cauchy–Schwarz gives $|h(t)-t^2/2|^2\\le t\\int_0^t(h'(x)-x)^2dx=0$, so $h(t)=t^2/2$. (iv) Completing the square gives $\\int_0^1e^{ax}(k(x)-e^{-ax})^2\\,dx=-(1/a-1/2)^2$. Thus $a=2$ and $k(x)=e^{-2x}$.",
+    "answerZh": "(i) 令 $t=\\sqrt{x}$，有 $dx=2t\\,dt$。(ii) 非负连续平方项的积分为零，故 $g(x)=x$。(iii) 分部积分得 $\\int_0^1(h'-x)^2dx=0$。在 $[0,t]$ 上应用柯西不等式，得 $|h(t)-t^2/2|^2\\le t\\int_0^t(h'(x)-x)^2dx=0$，故 $h(t)=t^2/2$。(iv) 配方得 $\\int_0^1e^{ax}(k(x)-e^{-ax})^2\\,dx=-(1/a-1/2)^2$，因此 $a=2$ 且 $k(x)=e^{-2x}$。",
+    "topics": [
+      {
+        "en": "Integration by substitution",
+        "zh": "换元积分"
+      },
+      {
+        "en": "Integration by parts",
+        "zh": "分部积分"
+      },
+      {
+        "en": "Completing the square",
+        "zh": "配方法"
+      },
+      {
+        "en": "Continuity and definite integrals",
+        "zh": "连续性与定积分"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=27",
+    "methods": [
+      {
+        "title": "Turn each equality into a zero integral of a square",
+        "titleZh": "把每个等式化为平方函数的零积分",
+        "steps": [
+          "With $x=u^2$, $dx=2u\\,du$, so $\\int_0^1f(\\sqrt{x})dx=2\\int_0^1xf(x)dx$. Applying this to $f=g$ converts the given relation into $\\int_0^1(g(x)-x)^2dx=0$. Continuity and non-negativity force $g(x)=x$ everywhere.",
+          "Integration by parts gives $\\int_0^1h(x)dx=h(1)-\\int_0^1xh'(x)dx$, so the condition becomes $\\int_0^1(h'(x)-x)^2dx=0$. For every $t\\in[0,1]$, Cauchy–Schwarz gives $|h(t)-t^2/2|^2\\le t\\int_0^t(h'(x)-x)^2dx=0$. Hence $h(t)=t^2/2$ throughout the interval, without needing to assume that $h'$ is continuous.",
+          "In the last part $a\\ne0$. Complete the weighted square as $e^{ax}(k(x)-e^{-ax})^2=e^{ax}k(x)^2-2k(x)+e^{-ax}$. Integrating and substituting the given relation gives $\\int_0^1e^{ax}(k-e^{-ax})^2dx=-(1/a-1/2)^2=-(a-2)^2/(4a^2)$.",
+          "The weighted square integral is non-negative, whereas the expression just found is non-positive. Both must be zero, so $a=2$. The integrand is then a continuous non-negative function with zero integral, hence $k(x)-e^{-2x}=0$ throughout $[0,1]$ and $k(x)=e^{-2x}$."
+        ],
+        "stepsZh": [
+          "令 $x=u^2$，则 $dx=2u\\,du$，所以 $\\int_0^1f(\\sqrt{x})dx=2\\int_0^1xf(x)dx$。取 $f=g$，题设关系化为 $\\int_0^1(g(x)-x)^2dx=0$。由连续性与非负性，必有 $g(x)=x$ 对所有 $x$ 成立。",
+          "分部积分得 $\\int_0^1h(x)dx=h(1)-\\int_0^1xh'(x)dx$，故条件化为 $\\int_0^1(h'(x)-x)^2dx=0$。对每个 $t\\in[0,1]$，柯西不等式给出 $|h(t)-t^2/2|^2\\le t\\int_0^t(h'(x)-x)^2dx=0$。因此整个区间上都有 $h(t)=t^2/2$，不必额外假设 $h'$ 连续。",
+          "最后一问中 $a\\ne0$。作加权配方 $e^{ax}(k(x)-e^{-ax})^2=e^{ax}k(x)^2-2k(x)+e^{-ax}$。积分并代入题设等式，得到 $\\int_0^1e^{ax}(k-e^{-ax})^2dx=-(1/a-1/2)^2=-(a-2)^2/(4a^2)$。",
+          "加权平方积分非负，而所得表达式非正，因此两者都必须为零，故 $a=2$。此时被积函数连续且非负、积分为零，所以 $k(x)-e^{-2x}=0$ 在 $[0,1]$ 上恒成立，即 $k(x)=e^{-2x}$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Integration by substitution",
+            "zh": "换元积分"
+          },
+          {
+            "en": "Integration by parts",
+            "zh": "分部积分"
+          },
+          {
+            "en": "Completing the square",
+            "zh": "配方法"
+          },
+          {
+            "en": "Continuity and definite integrals",
+            "zh": "连续性与定积分"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q8": {
+    "summary": "At each join of two smooth pieces, require matching values and first derivatives. (i) Check that $f(x)=xe^{-x}$ satisfies $y''+2y'+y=0$ on the real line, with $y(0)=0$, $y'(0)=1$. Show $f'(x)\\ge0$ for $x\\le1$. (ii) Keeping these initial conditions, solve $y''+2|y'|+y=0$ in two pieces $g_1$ for $x\\le1$ and $g_2$ for $x\\ge1$, joined at $1$. (iii) Describe how their graphs are related. (iv) If $k$ solves $y''+py'+qy=0$ on $[r,s]$, with $p,q$ constant, prove that $k(c-x)$ solves $y''-py'+qy=0$ and specify its interval. (v) Now use $y''+2|y'|+2y=0$, again with $y(0)=0$, $y'(0)=1$. On $[-3\\pi/4,\\pi/4]$ a solution is $h(x)=e^{-x}\\sin x$, with $h'\\ge0$. Show $h'(\\pi/4)=0$. For a solution joined smoothly at every $(n+1/4)\\pi$, $n\\in\\mathbb Z$, find the pieces on (a) $[\\pi/4,5\\pi/4]$ and (b) $[5\\pi/4,9\\pi/4]$.",
+    "summaryZh": "两段光滑函数在接点处应有相同的函数值及一阶导数。(i) 验证 $f(x)=xe^{-x}$ 在实数轴上满足 $y''+2y'+y=0$ 及初始条件 $y(0)=0$、$y'(0)=1$，并证明 $x\\le1$ 时 $f'(x)\\ge0$。(ii) 在同一初始条件下，求 $y''+2|y'|+y=0$ 在 $x\\le1$ 上的解 $g_1$ 及 $x\\ge1$ 上的解 $g_2$，两段在 $1$ 处光滑相接。(iii) 说明两段图像的几何关系。(iv) 若 $k$ 在 $[r,s]$ 上满足 $y''+py'+qy=0$，其中 $p,q$ 是常数，证明 $k(c-x)$ 满足 $y''-py'+qy=0$，并写出相应区间。(v) 改考虑 $y''+2|y'|+2y=0$，仍有 $y(0)=0$、$y'(0)=1$。已知 $h(x)=e^{-x}\\sin x$ 是其在 $[-3\\pi/4,\\pi/4]$ 上的解且 $h'\\ge0$。证明 $h'(\\pi/4)=0$。若解在每个 $(n+1/4)\\pi$（$n\\in\\mathbb Z$）处光滑相接，求它在 (a) $[\\pi/4,5\\pi/4]$ 与 (b) $[5\\pi/4,9\\pi/4]$ 上的表达式。",
+    "answer": "(i) $f'=(1-x)e^{-x}$, $f''=(x-2)e^{-x}$. (ii) $g_1(x)=xe^{-x}$, $g_2(x)=(2-x)e^{x-2}$. (iii) The graphs reflect across $x=1$. (iv) The reflected interval is $[c-s,c-r]$. (v) $h'=e^{-x}(\\cos x-\\sin x)$ vanishes at $\\pi/4$. The two pieces are (a) $e^{x-\\pi/2}\\cos x$ and (b) $e^{2\\pi-x}\\sin x$.",
+    "answerZh": "(i) $f'=(1-x)e^{-x}$，$f''=(x-2)e^{-x}$。(ii) $g_1(x)=xe^{-x}$，$g_2(x)=(2-x)e^{x-2}$。(iii) 两图像关于 $x=1$ 对称。(iv) 对称后的区间为 $[c-s,c-r]$。(v) $h'=e^{-x}(\\cos x-\\sin x)$ 在 $\\pi/4$ 处为零。两段解依次为 (a) $e^{x-\\pi/2}\\cos x$ 和 (b) $e^{2\\pi-x}\\sin x$。",
+    "topics": [
+      {
+        "en": "Second-order differential equations",
+        "zh": "二阶微分方程"
+      },
+      {
+        "en": "Absolute values",
+        "zh": "绝对值"
+      },
+      {
+        "en": "Matching boundary values and derivatives",
+        "zh": "函数值与导数的衔接"
+      },
+      {
+        "en": "Reflections",
+        "zh": "反射变换"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=30",
+    "methods": [
+      {
+        "title": "Follow the derivative sign and reflect linear solution pieces",
+        "titleZh": "跟踪导数符号并反射线性方程解段",
+        "steps": [
+          "For $f(x)=xe^{-x}$, direct differentiation gives $f^{\\prime}=(1-x)e^{-x}$ and $f^{\\prime\\prime}=(x-2)e^{-x}$, so $f^{\\prime\\prime}+2f^{\\prime}+f=0$, with $f(0)=0,f^{\\prime}(0)=1$. Since $f^{\\prime}\\ge0$ for $x\\le1$, this is the first branch $g_1=xe^{-x}$.",
+          "At $x=1$, $g_1=e^{-1}$ and $g_1^{\\prime}=0$; just afterwards the derivative becomes negative, so the equation is $y^{\\prime\\prime}-2y^{\\prime}+y=0$. Matching $y,y^{\\prime}$ gives $g_2=(2-x)e^{x-2}$, whose derivative $(1-x)e^{x-2}\\le0$ confirms the assumed sign. Also $g_2(x)=g_1(2-x)$, reflection in $x=1$.",
+          "Generally, if $k^{\\prime\\prime}+pk^{\\prime}+qk=0$ on $[r,s]$ and $Y(x)=k(c-x)$, then $Y^{\\prime}=-k^{\\prime}(c-x)$ and $Y^{\\prime\\prime}=k^{\\prime\\prime}(c-x)$. Hence $Y^{\\prime\\prime}-pY^{\\prime}+qY=0$ on the reflected interval $[c-s,c-r]$.",
+          "For $h=e^{-x}\\sin x$, $h^{\\prime}\\ge0$ on $[-3\\pi/4,\\pi/4]$ with zero derivatives at both ends. After $x=\\pi/4$, reflect with $c=\\pi/2$ to obtain $y=e^{x-\\pi/2}\\cos x$ on $[\\pi/4,5\\pi/4]$, where $y^{\\prime}\\le0$. At $5\\pi/4$ the sign changes again; translating $h$ gives $y=e^{2\\pi-x}\\sin x$ on $[5\\pi/4,9\\pi/4]$. Values and first derivatives match at both joins, and the endpoint state repeats the state at $\\pi/4$, proving period $2\\pi$ thereafter."
+        ],
+        "stepsZh": [
+          "对 $f(x)=xe^{-x}$ 直接求导，得 $f^{\\prime}=(1-x)e^{-x}$、$f^{\\prime\\prime}=(x-2)e^{-x}$，所以 $f^{\\prime\\prime}+2f^{\\prime}+f=0$，且 $f(0)=0,f^{\\prime}(0)=1$。因 $x\\le1$ 时 $f^{\\prime}\\ge0$，第一段为 $g_1=xe^{-x}$。",
+          "在 $x=1$，$g_1=e^{-1}$、$g_1^{\\prime}=0$；随后导数转负，方程变为 $y^{\\prime\\prime}-2y^{\\prime}+y=0$。匹配 $y,y^{\\prime}$ 得 $g_2=(2-x)e^{x-2}$，其导数 $(1-x)e^{x-2}\\le0$ 验证了符号假设。并且 $g_2(x)=g_1(2-x)$，即关于 $x=1$ 的反射。",
+          "一般地，若 $k^{\\prime\\prime}+pk^{\\prime}+qk=0$ 在 $[r,s]$ 上成立，且 $Y(x)=k(c-x)$，则 $Y^{\\prime}=-k^{\\prime}(c-x)$、$Y^{\\prime\\prime}=k^{\\prime\\prime}(c-x)$。因此 $Y^{\\prime\\prime}-pY^{\\prime}+qY=0$ 在反射区间 $[c-s,c-r]$ 上成立。",
+          "对 $h=e^{-x}\\sin x$，在 $[-3\\pi/4,\\pi/4]$ 上有 $h^{\\prime}\\ge0$，且两端导数为零。过 $x=\\pi/4$ 后取 $c=\\pi/2$ 反射，得 $y=e^{x-\\pi/2}\\cos x$（$\\pi/4\\le x\\le5\\pi/4$），此段 $y^{\\prime}\\le0$。在 $5\\pi/4$ 导数再次变号，平移 $h$ 得 $y=e^{2\\pi-x}\\sin x$（$5\\pi/4\\le x\\le9\\pi/4$）。两连接处函数值与一阶导数均相等，且末端状态重复 $\\pi/4$ 处状态，故此后周期为 $2\\pi$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Second-order differential equations",
+            "zh": "二阶微分方程"
+          },
+          {
+            "en": "Absolute values",
+            "zh": "绝对值"
+          },
+          {
+            "en": "Matching boundary values and derivatives",
+            "zh": "函数值与导数的衔接"
+          },
+          {
+            "en": "Reflections",
+            "zh": "反射变换"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q9": {
+    "summary": "On a smooth horizontal plane, particles $A$ (mass $m$) and $B$ (mass $M$) are joined by a light inextensible string of length $r$ that stays taut. In plane coordinates they start at $(0,0)$ and $(r,0)$ respectively. Initially $B$ is at rest and $A$ moves at speed $u$ in the positive $y$ direction. At time $t$ their positions are $(x,y)$ and $(X,Y)$. Let $\\theta$ be the clockwise angle from the positive $x$-axis to $\\overrightarrow{AB}$. (i) Use a diagram to explain $X=x+r\\cos\\theta$, $Y=y-r\\sin\\theta$. (ii) Obtain the first and second time derivatives of $X,Y$ in terms of the motion of $A$ and of $\\theta$. (iii) Taking the string tension as the sole in-plane force, prove $\\ddot x\\sin\\theta+\\ddot y\\cos\\theta=\\ddot X\\sin\\theta+\\ddot Y\\cos\\theta=0$, then deduce $\\theta=ut/r$. (iv) Prove $m\\ddot x+M\\ddot X=m\\ddot y+M\\ddot Y=0$ and find $my+MY$. (v) Show $y=(mut+Mr\\sin(ut/r))/(m+M)$. (vi) Prove that if $M>m$, $A$ eventually has a negative $y$-velocity component.",
+    "summaryZh": "在光滑水平面内，质量分别为 $m,M$ 的质点 $A,B$ 由长 $r$ 的轻质不可伸长绳相连，绳始终绷紧。平面直角坐标系中两点初始位置依次为 $(0,0),(r,0)$，$B$ 静止，$A$ 以速率 $u$ 沿 $y$ 轴正向运动。时刻 $t$ 两点位置分别为 $(x,y),(X,Y)$。以从 $x$ 轴正向顺时针转至 $\\overrightarrow{AB}$ 的角为 $\\theta$。(i) 作图解释 $X=x+r\\cos\\theta$、$Y=y-r\\sin\\theta$。(ii) 用 $A$ 的运动和 $\\theta$ 表示 $X,Y$ 对时间的一阶及二阶导数。(iii) 只考虑平面内的绳张力，证明 $\\ddot x\\sin\\theta+\\ddot y\\cos\\theta=\\ddot X\\sin\\theta+\\ddot Y\\cos\\theta=0$，进而推出 $\\theta=ut/r$。(iv) 证明 $m\\ddot x+M\\ddot X=m\\ddot y+M\\ddot Y=0$ 并求 $my+MY$。(v) 证明 $y=(mut+Mr\\sin(ut/r))/(m+M)$。(vi) 证明若 $M>m$，则在以后的某个时刻 $A$ 的速度沿 $y$ 轴的分量为负。",
+    "answer": "The string's horizontal and vertical projections are $r\\cos\\theta,-r\\sin\\theta$. Thus $\\dot X=\\dot x-r\\dot\\theta\\sin\\theta$, $\\dot Y=\\dot y-r\\dot\\theta\\cos\\theta$, $\\ddot X=\\ddot x-r\\ddot\\theta\\sin\\theta-r\\dot\\theta^2\\cos\\theta$, $\\ddot Y=\\ddot y-r\\ddot\\theta\\cos\\theta+r\\dot\\theta^2\\sin\\theta$. The normal acceleration equations give $\\ddot\\theta=0$, and $\\theta=ut/r$. Internal forces cancel, so $my+MY=mut$ and $y=(mut+Mr\\sin(ut/r))/(m+M)$. At $t=\\pi r/u$, $\\dot y=u(m-M)/(m+M)<0$ if $M>m$.",
+    "answerZh": "绳的水平、竖直坐标投影为 $r\\cos\\theta,-r\\sin\\theta$。因此 $\\dot X=\\dot x-r\\dot\\theta\\sin\\theta$，$\\dot Y=\\dot y-r\\dot\\theta\\cos\\theta$，$\\ddot X=\\ddot x-r\\ddot\\theta\\sin\\theta-r\\dot\\theta^2\\cos\\theta$，$\\ddot Y=\\ddot y-r\\ddot\\theta\\cos\\theta+r\\dot\\theta^2\\sin\\theta$。沿绳的垂线方向列加速度方程可得 $\\ddot\\theta=0$，进而 $\\theta=ut/r$。内力抵消，故 $my+MY=mut$，且 $y=(mut+Mr\\sin(ut/r))/(m+M)$。当 $M>m$ 时，取 $t=\\pi r/u$，即有 $\\dot y=u(m-M)/(m+M)<0$。",
+    "topics": [
+      {
+        "en": "Relative motion",
+        "zh": "相对运动"
+      },
+      {
+        "en": "Resolving forces",
+        "zh": "力的分解"
+      },
+      {
+        "en": "Conservation of momentum",
+        "zh": "动量守恒"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=36",
+    "methods": [
+      {
+        "title": "Resolve tension perpendicular to the string and use momentum",
+        "titleZh": "沿绳的垂直方向分解张力并用动量守恒",
+        "steps": [
+          "The taut string gives $X=x+r\\cos\\theta$ and $Y=y-r\\sin\\theta$. Differentiating twice yields $\\ddot X=\\ddot x-r\\ddot\\theta\\sin\\theta-r\\dot\\theta^2\\cos\\theta$ and $\\ddot Y=\\ddot y-r\\ddot\\theta\\cos\\theta+r\\dot\\theta^2\\sin\\theta$.",
+          "Tension acts along the string, so each acceleration has zero component along the perpendicular vector $(\\sin\\theta,\\cos\\theta)$. Subtracting the two zero-component equations and using the derivatives above cancels the centripetal terms and gives $-r\\ddot\\theta=0$. Thus $\\dot\\theta$ is constant.",
+          "Initially $\\theta=0$, $\\dot y=u$ and $\\dot Y=0$. From $\\dot Y=\\dot y-r\\dot\\theta\\cos\\theta$, we get $\\dot\\theta=u/r$, hence $\\theta=ut/r$. Adding the two particles’ vertical equations cancels the internal tension, so $m\\dot y+M\\dot Y=mu$ and then $my+MY=mut$.",
+          "Substitute $Y=y-r\\sin(ut/r)$ to obtain $y=[mut+Mr\\sin(ut/r)]/(m+M)$. Therefore $\\dot y=u[m+M\\cos(ut/r)]/(m+M)$. At $t=\\pi r/u$ this equals $u(m-M)/(m+M)$, which is negative when $M>m$; continuity gives a non-empty interval of downward motion."
+        ],
+        "stepsZh": [
+          "绳始终绷紧，故 $X=x+r\\cos\\theta$、$Y=y-r\\sin\\theta$。两次求导得 $\\ddot X=\\ddot x-r\\ddot\\theta\\sin\\theta-r\\dot\\theta^2\\cos\\theta$，以及 $\\ddot Y=\\ddot y-r\\ddot\\theta\\cos\\theta+r\\dot\\theta^2\\sin\\theta$。",
+          "张力沿绳方向，因此每个质点的加速度在垂直向量 $(\\sin\\theta,\\cos\\theta)$ 上的分量为零。两式相减并代入上述导数，向心项抵消，得到 $-r\\ddot\\theta=0$，故 $\\dot\\theta$ 为常数。",
+          "初始时 $\\theta=0$、$\\dot y=u$、$\\dot Y=0$。由 $\\dot Y=\\dot y-r\\dot\\theta\\cos\\theta$ 得 $\\dot\\theta=u/r$，故 $\\theta=ut/r$。把两质点的竖直运动方程相加，内力张力抵消，所以 $m\\dot y+M\\dot Y=mu$，再积分得 $my+MY=mut$。",
+          "代入 $Y=y-r\\sin(ut/r)$，得 $y=[mut+Mr\\sin(ut/r)]/(m+M)$，从而 $\\dot y=u[m+M\\cos(ut/r)]/(m+M)$。取 $t=\\pi r/u$，有 $\\dot y=u(m-M)/(m+M)$；当 $M>m$ 时为负，且由连续性知其附近一段时间内均向下运动。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Relative motion",
+            "zh": "相对运动"
+          },
+          {
+            "en": "Resolving forces",
+            "zh": "力的分解"
+          },
+          {
+            "en": "Conservation of momentum",
+            "zh": "动量守恒"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q10": {
+    "summary": "A thin uniform beam $AB$ of length $2h$ and mass $3m$ stands with $A$ on rough horizontal ground and $AB$ inclined at $2\\beta$ to the vertical. A light inextensible string from $B$ passes over a small frictionless pulley at $C$, vertically $2h$ above $A$. A mass $km$, with $k<3$, hangs freely from the other end. Let $\\mu$ be the coefficient of friction at $A$. (i) In equilibrium, express $k$ using $\\beta$, and prove $k^2\\le9\\mu^2/(\\mu^2+1)$. (ii) Attach an extra mass $m$ at distance $xh$ from $A$ along the beam, $0\\le x\\le2$, and set $k=2$. In equilibrium, prove that the friction magnitude $F$ and normal reaction $N$ at $A$ satisfy $F^2/N^2=(x^2+6x+5)/(4(x+2)^2)$. By considering $1/3-F^2/N^2$ or otherwise, find the least $\\mu$ permitting equilibrium for every $x$ in this range.",
+    "summaryZh": "细匀杆 $AB$ 长 $2h$、质量为 $3m$，$A$ 端接触粗糙水平地面，杆与竖直方向成 $2\\beta$ 角。一根轻质不可伸长绳从 $B$ 端绕过位于 $A$ 正上方 $2h$ 处 $C$ 点的光滑小滑轮，另一端自由悬挂质量 $km$，其中 $k<3$。$A$ 处摩擦系数为 $\\mu$。(i) 系统平衡时，用 $\\beta$ 表示 $k$，并证明 $k^2\\le9\\mu^2/(\\mu^2+1)$。(ii) 沿杆距 $A$ 为 $xh$ 处再固定一个质量为 $m$ 的质点，$0\\le x\\le2$，且 $k=2$。证明平衡时 $A$ 处摩擦力大小 $F$ 与支持力大小 $N$ 满足 $F^2/N^2=(x^2+6x+5)/(4(x+2)^2)$。考虑 $1/3-F^2/N^2$ 或使用其他方法，求能使每个上述位置都可达到平衡的最小 $\\mu$。",
+    "answer": "(i) $k=3\\sin\\beta$ and $F/N=\\tan\\beta\\le\\mu$, yielding the stated bound. (ii) The stated ratio satisfies $1/3-F^2/N^2=(x-1)^2/[12(x+2)^2]$. The greatest $F/N$ occurs at $x=1$, hence $\\mu_{\\min}=1/\\sqrt3$.",
+    "answerZh": "(i) $k=3\\sin\\beta$，且 $F/N=\\tan\\beta\\le\\mu$，得到题设上界。(ii) 题中比值满足 $1/3-F^2/N^2=(x-1)^2/[12(x+2)^2]$。$F/N$ 在 $x=1$ 时最大，故 $\\mu_{\\min}=1/\\sqrt3$。",
+    "topics": [
+      {
+        "en": "Moments about a point",
+        "zh": "对一点取力矩"
+      },
+      {
+        "en": "Limiting friction",
+        "zh": "极限摩擦力"
+      },
+      {
+        "en": "Static equilibrium",
+        "zh": "静力平衡"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=40",
+    "methods": [
+      {
+        "title": "Balance moments and maximise the required friction ratio",
+        "titleZh": "平衡力矩并最大化所需摩擦比",
+        "steps": [
+          "Since $AB=AC=2h$, the string $BC$ makes angle $\\beta$ with the horizontal and its perpendicular distance from $A$ is $2h\\cos\\beta$. In part (i), $T=kmg$. Moments about $A$ give $kmg(2h\\cos\\beta)=3mg(h\\sin2\\beta)$, hence $k=3\\sin\\beta$.",
+          "Resolving forces gives $N=3mg\\cos^2\\beta$ and $F=3mg\\sin\\beta\\cos\\beta$, so $F/N=\\tan\\beta$. Since $F\\le\\mu N$, $\\tan\\beta\\le\\mu$, and $k^2=9\\tan^2\\beta/(1+\\tan^2\\beta)\\le9\\mu^2/(1+\\mu^2)$.",
+          "In part (ii), $T=2mg$ and the extra mass is at distance $xh$ from $A$. Moments give $\\sin\\beta=2/(3+x)$. Resolving gives $N=4mg-2mg\\sin\\beta$ and $F=2mg\\cos\\beta$, hence $F^2/N^2=(x+1)(x+5)/[4(x+2)^2]$.",
+          "The identity $1/3-F^2/N^2=(x-1)^2/[12(x+2)^2]\\ge0$ shows the maximum of $F/N$ on $0\\le x\\le2$ is $1/\\sqrt3$, attained at $x=1$. Therefore equilibrium for every permitted position is possible exactly when $\\mu\\ge1/\\sqrt3$, and the minimum coefficient is $1/\\sqrt3$."
+        ],
+        "stepsZh": [
+          "因 $AB=AC=2h$，绳 $BC$ 与水平线夹角为 $\\beta$，且从 $A$ 到 $BC$ 的垂距为 $2h\\cos\\beta$。第一问中 $T=kmg$。关于 $A$ 取矩：$kmg(2h\\cos\\beta)=3mg(h\\sin2\\beta)$，故 $k=3\\sin\\beta$。",
+          "分解力得 $N=3mg\\cos^2\\beta$、$F=3mg\\sin\\beta\\cos\\beta$，所以 $F/N=\\tan\\beta$。由 $F\\le\\mu N$ 得 $\\tan\\beta\\le\\mu$，于是 $k^2=9\\tan^2\\beta/(1+\\tan^2\\beta)\\le9\\mu^2/(1+\\mu^2)$。",
+          "第二问中 $T=2mg$，附加质点距 $A$ 为 $xh$。关于 $A$ 取矩得 $\\sin\\beta=2/(3+x)$。分解力得 $N=4mg-2mg\\sin\\beta$、$F=2mg\\cos\\beta$，从而 $F^2/N^2=(x+1)(x+5)/[4(x+2)^2]$。",
+          "恒等式 $1/3-F^2/N^2=(x-1)^2/[12(x+2)^2]\\ge0$ 表明在 $0\\le x\\le2$ 上，$F/N$ 的最大值为 $1/\\sqrt3$，并在 $x=1$ 取得。因此要让所有允许位置都能平衡，充要条件是 $\\mu\\ge1/\\sqrt3$；最小摩擦系数为 $1/\\sqrt3$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Moments about a point",
+            "zh": "对一点取力矩"
+          },
+          {
+            "en": "Limiting friction",
+            "zh": "极限摩擦力"
+          },
+          {
+            "en": "Static equilibrium",
+            "zh": "静力平衡"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q11": {
+    "summary": "First prove $\\sum_{k=1}^\\infty (k+1)x^k/k!=(x+1)e^x-1$. Fix a positive integer $n$. (i) Observe $Y\\sim\\mathrm{Poisson}(n)$. If $Y=0$, set $D=0$. If $Y=k\\ge1$, roll a fair die labelled $1,\\ldots,k$ and take its score as $D$. (a) Give $P(D=0)$. (b) Starting with the definition of expectation, show $E(D)=\\sum_{d=1}^{\\infty}d\\sum_{k=d}^{\\infty}w_k/k$ and then $E(D)=\\sum_{k=1}^{\\infty}(w_k/k)\\sum_{d=1}^k d$, where $w_k=e^{-n}n^k/k!$. (c) Deduce $E(D)=(n+1-e^{-n})/2$. (ii) A fair die instead selects an index $k$ from $1,\\ldots,n$. Given this outcome, draw once from the Poisson variable $X_k$ of mean $k$ and call the observed value $Z$. (a) Find $P(Z=0)$. (b) Show $E(Z)>E(D)$.",
+    "summaryZh": "先证明 $\\sum_{k=1}^\\infty (k+1)x^k/k!=(x+1)e^x-1$。固定正整数 $n$。(i) 观察 $Y\\sim\\mathrm{Poisson}(n)$。若 $Y=0$，令 $D=0$；若 $Y=k\\ge1$，则掷点数为 $1,\\ldots,k$ 的公平骰子一次，记所得点数为 $D$。(a) 写出 $P(D=0)$。(b) 从期望的定义出发，先证明 $E(D)=\\sum_{d=1}^{\\infty}d\\sum_{k=d}^{\\infty}w_k/k$，再证明 $E(D)=\\sum_{k=1}^{\\infty}(w_k/k)\\sum_{d=1}^k d$，其中 $w_k=e^{-n}n^k/k!$。(c) 推出 $E(D)=(n+1-e^{-n})/2$。(ii) 改用公平骰子从 $1,\\ldots,n$ 中选择下标 $k$。给定这一结果，从均值为 $k$ 的泊松变量 $X_k$ 抽取一个观测值，记为 $Z$。(a) 求 $P(Z=0)$。(b) 证明 $E(Z)>E(D)$。",
+    "answer": "The series splits into $xe^x+(e^x-1)$. (i) $P(D=0)=e^{-n}$. Both sums range over $1\\le d\\le k$ and give $E(D)=\\tfrac12(n+1-e^{-n})$. (ii) $P(Z=0)=(1-e^{-n})/[n(e-1)]$ and $E(Z)=(n+1)/2$. Their means differ by $E(Z)-E(D)=e^{-n}/2>0$.",
+    "answerZh": "将级数分成两部分得 $xe^x+(e^x-1)$。(i) $P(D=0)=e^{-n}$。两种求和次序对应同一区域 $1\\le d\\le k$，得到 $E(D)=\\tfrac12(n+1-e^{-n})$。(ii) $P(Z=0)=(1-e^{-n})/[n(e-1)]$，$E(Z)=(n+1)/2$，两期望之差为 $E(Z)-E(D)=e^{-n}/2>0$。",
+    "topics": [
+      {
+        "en": "Exponential series",
+        "zh": "指数级数"
+      },
+      {
+        "en": "Poisson distribution",
+        "zh": "泊松分布"
+      },
+      {
+        "en": "Conditional expectation",
+        "zh": "条件期望"
+      },
+      {
+        "en": "Reordering double sums",
+        "zh": "交换求和次序"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=44",
+    "methods": [
+      {
+        "title": "Condition on the random die and rearrange non-negative sums",
+        "titleZh": "对随机骰子条件化并重排非负级数",
+        "steps": [
+          "For $k\\ge1$, $(k+1)/k!=1/(k-1)!+1/k!$. Therefore $\\sum_{k\\ge1}(k+1)x^k/k!=xe^x+(e^x-1)=(x+1)e^x-1$.",
+          "For the Poisson-faced die, $D=0$ exactly when $Y=0$, so $P(D=0)=e^{-n}$. For $d\\ge1$, conditioning on $Y=k$ gives $P(D=d)=\\sum_{k=d}^\\infty e^{-n}n^k/(k\\,k!)$. Hence $E(D)=\\sum_{d\\ge1}d\\sum_{k\\ge d}e^{-n}n^k/(k\\,k!)$.",
+          "All terms are non-negative, so reverse the order: $E(D)=\\sum_{k\\ge1}e^{-n}n^k/(k\\,k!)\\sum_{d=1}^k d$. Since the inner sum is $k(k+1)/2$, the opening identity at $x=n$ gives $E(D)=(n+1-e^{-n})/2$.",
+          "For the second experiment, condition on the uniform die result $K$. Then $P(Z=0)=n^{-1}\\sum_{k=1}^ne^{-k}=(1-e^{-n})/[n(e-1)]$, while $E(Z)=n^{-1}\\sum_{k=1}^nk=(n+1)/2$. Thus $E(Z)-E(D)=e^{-n}/2>0$."
+        ],
+        "stepsZh": [
+          "当 $k\\ge1$ 时，$(k+1)/k!=1/(k-1)!+1/k!$。因此 $\\sum_{k\\ge1}(k+1)x^k/k!=xe^x+(e^x-1)=(x+1)e^x-1$。",
+          "对面数服从泊松分布的骰子，$D=0$ 当且仅当 $Y=0$，故 $P(D=0)=e^{-n}$。对 $d\\ge1$，按 $Y=k$ 条件化得 $P(D=d)=\\sum_{k=d}^\\infty e^{-n}n^k/(k\\,k!)$，所以 $E(D)=\\sum_{d\\ge1}d\\sum_{k\\ge d}e^{-n}n^k/(k\\,k!)$。",
+          "所有项均非负，可交换求和次序：$E(D)=\\sum_{k\\ge1}e^{-n}n^k/(k\\,k!)\\sum_{d=1}^k d$。内和为 $k(k+1)/2$；把开头的级数恒等式取 $x=n$，得 $E(D)=(n+1-e^{-n})/2$。",
+          "第二个试验中，按均匀骰子的点数 $K$ 条件化。于是 $P(Z=0)=n^{-1}\\sum_{k=1}^ne^{-k}=(1-e^{-n})/[n(e-1)]$，而 $E(Z)=n^{-1}\\sum_{k=1}^nk=(n+1)/2$。因此 $E(Z)-E(D)=e^{-n}/2>0$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Exponential series",
+            "zh": "指数级数"
+          },
+          {
+            "en": "Poisson distribution",
+            "zh": "泊松分布"
+          },
+          {
+            "en": "Conditional expectation",
+            "zh": "条件期望"
+          },
+          {
+            "en": "Reordering double sums",
+            "zh": "交换求和次序"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2023-p3-q12": {
+    "summary": "There are $n$ pairs of socks, each pair a different colour and the two socks of a pair alike. Draw $2k$ socks uniformly without replacement from the $2n$ individual socks, where $k$ is an integer and $0\\le2k\\le n$. (i) Find the probability that no colour occurs twice. (ii) Write $X_{n,k}$ for the number of complete pairs selected. For $0\\le r\\le k$, prove $P(X_{n,k}=r)=\\binom nr\\binom{n-r}{2(k-r)}2^{2(k-r)}/\\binom{2n}{2k}$. (iii) For $1\\le r\\le k$, prove $rP(X_{n,k}=r)=[k(2k-1)/(2n-1)]P(X_{n-1,k-1}=r-1)$, and deduce $E(X_{n,k})$.",
+    "summaryZh": "抽屉里有 $n$ 双袜子，每双各有一种独特颜色，同一双的两只外观相同。从这 $2n$ 只袜子里等概率、不放回地取出 $2k$ 只，$k$ 为整数且 $0\\le2k\\le n$。(i) 求没有一种颜色出现两次的概率。(ii) 以 $X_{n,k}$ 表示取到的完整袜双数。对 $0\\le r\\le k$ 证明 $P(X_{n,k}=r)=\\binom nr\\binom{n-r}{2(k-r)}2^{2(k-r)}/\\binom{2n}{2k}$。(iii) 对 $1\\le r\\le k$ 证明 $rP(X_{n,k}=r)=[k(2k-1)/(2n-1)]P(X_{n-1,k-1}=r-1)$，并推出 $E(X_{n,k})$。",
+    "answer": "(i) The probability is $2^{2k}\\binom n{2k}/\\binom{2n}{2k}$. (ii) Choose $r$ complete colours, then $2(k-r)$ single colours and one of two socks of each. (iii) Marking one of the $r$ complete pairs gives the stated recurrence. Summing over $r$ yields $E(X_{n,k})=k(2k-1)/(2n-1)$.",
+    "answerZh": "(i) 所求概率为 $2^{2k}\\binom n{2k}/\\binom{2n}{2k}$。(ii) 先选 $r$ 种取全的颜色，再选 $2(k-r)$ 种只取一只的颜色，每种有两种取法。(iii) 在 $r$ 个完整袜双里标记一双可得题设递推式。对 $r$ 求和即得 $E(X_{n,k})=k(2k-1)/(2n-1)$。",
+    "topics": [
+      {
+        "en": "Sampling without replacement",
+        "zh": "不放回抽样"
+      },
+      {
+        "en": "Combinations",
+        "zh": "组合数"
+      },
+      {
+        "en": "Expected value",
+        "zh": "数学期望"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2025-02/2023STEP3Mock.pdf#page=49",
+    "methods": [
+      {
+        "title": "Count labelled selections and size-bias the distribution",
+        "titleZh": "计数带标签的抽取并对分布作大小偏置",
+        "steps": [
+          "Treat all $2n$ physical socks as distinct, so there are $\\binom{2n}{2k}$ equally likely selections. With no complete pair, choose the $2k$ represented pairs and then one of the two socks from each, giving $P(X_{n,k}=0)=2^{2k}\\binom n{2k}/\\binom{2n}{2k}$.",
+          "For exactly $r$ complete pairs, choose those pairs in $\\binom nr$ ways, choose $2(k-r)$ further pairs among the remaining $n-r$, and choose one sock from each. Thus $P(X_{n,k}=r)=\\binom nr\\binom{n-r}{2(k-r)}2^{2(k-r)}/\\binom{2n}{2k}$.",
+          "Use $r\\binom nr=n\\binom{n-1}{r-1}$ and compare the last probability with the same formula for $X_{n-1,k-1}=r-1$. The remaining binomial-denominator ratio simplifies to $k(2k-1)/(2n-1)$, giving $rP(X_{n,k}=r)=[k(2k-1)/(2n-1)]P(X_{n-1,k-1}=r-1)$.",
+          "Sum this identity for $r=1,\\ldots,k$. The left side is $E(X_{n,k})$; after putting $s=r-1$, the probabilities on the right sum to $1$. Therefore $E(X_{n,k})=k(2k-1)/(2n-1)$."
+        ],
+        "stepsZh": [
+          "把 $2n$ 只实物袜子全部视为不同个体，则共有 $\\binom{2n}{2k}$ 个等可能选法。若没有完整的一双，先选出出现的 $2k$ 双，再从每双选一只，故 $P(X_{n,k}=0)=2^{2k}\\binom n{2k}/\\binom{2n}{2k}$。",
+          "若恰有 $r$ 双完整袜子，先以 $\\binom nr$ 种方式选出它们，再从剩余 $n-r$ 双中选 $2(k-r)$ 双各取一只，并决定每双取哪一只。因此 $P(X_{n,k}=r)=\\binom nr\\binom{n-r}{2(k-r)}2^{2(k-r)}/\\binom{2n}{2k}$。",
+          "利用 $r\\binom nr=n\\binom{n-1}{r-1}$，并与 $X_{n-1,k-1}=r-1$ 的同一公式比较。化简组合数分母之比，得 $rP(X_{n,k}=r)=[k(2k-1)/(2n-1)]P(X_{n-1,k-1}=r-1)$。",
+          "对 $r=1,\\ldots,k$ 求和。左端正是 $E(X_{n,k})$；右端令 $s=r-1$ 后，各概率之和为 $1$。故 $E(X_{n,k})=k(2k-1)/(2n-1)$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2023 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Sampling without replacement",
+            "zh": "不放回抽样"
+          },
+          {
+            "en": "Combinations",
+            "zh": "组合数"
+          },
+          {
+            "en": "Expected value",
+            "zh": "数学期望"
+          }
+        ]
+      }
+    ]
+  }
+}
