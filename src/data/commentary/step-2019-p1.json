@@ -1,0 +1,288 @@
+{
+  "step-2019-p1-q1": {
+    "summary": "A line through $(1,k)$, where $k>0$, has gradient $-\\tan\\theta$ with $0<\\theta<\\pi/2$ and meets the positive coordinate axes at $X,Y$. (i) Find $X,Y$, express the area $A$ of $\\triangle OXY$, and find its minimum as $\\theta$ varies. (ii) Prove that the perimeter is $L=1+\\tan\\theta+\\sec\\theta+k(1+\\cot\\theta+\\csc\\theta)$. If its minimum occurs at $\\theta=\\alpha$, prove $(1-\\cos\\alpha)/(1-\\sin\\alpha)=k$ and express the minimum solely in terms of $\\alpha$.",
+    "summaryZh": "过定点 $(1,k)$（$k>0$）的直线斜率为 $-\\tan\\theta$，其中 $0<\\theta<\\pi/2$；它与正坐标轴交于 $X,Y$。(i) 求 $X,Y$，写出 $\\triangle OXY$ 的面积 $A$ 并求其随 $\\theta$ 变化的最小值。(ii) 证明周长 $L=1+\\tan\\theta+\\sec\\theta+k(1+\\cot\\theta+\\csc\\theta)$。若最小值在 $\\theta=\\alpha$ 取得，证明 $(1-\\cos\\alpha)/(1-\\sin\\alpha)=k$，并把最小周长只用 $\\alpha$ 表示。",
+    "answer": "$X=(1+k\\cot\\theta,0)$, $Y=(0,k+\\tan\\theta)$; $A_{\\min}=2k$. At the perimeter minimum, $k=(1-\\cos\\alpha)/(1-\\sin\\alpha)$ and $L_{\\min}=2/(1-\\sin\\alpha)$.",
+    "answerZh": "$X=(1+k\\cot\\theta,0)$，$Y=(0,k+\\tan\\theta)$；$A_{\\min}=2k$。周长最小时 $k=(1-\\cos\\alpha)/(1-\\sin\\alpha)$，且 $L_{\\min}=2/(1-\\sin\\alpha)$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q1",
+    "methods": [{
+      "title": "Axis intercepts, AM-GM, and a simplified derivative", "titleZh": "截距、均值不等式与化简后的导数",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"AM-GM inequality","zh":"均值不等式"},{"en":"Optimisation","zh":"最优化"}],
+      "steps": [
+        "The line is $y-k=-\\tan\\theta(x-1)$. Setting $y=0$ and $x=0$ gives $X=(1+k\\cot\\theta,0)$ and $Y=(0,k+\\tan\\theta)$.",
+        "$A=\\tfrac12(1+k\\cot\\theta)(k+\\tan\\theta)=k+\\tfrac12(\\tan\\theta+k^2\\cot\\theta)$. The last two positive terms have product $k^2$, so AM-GM gives $A\\ge2k$, with equality when $\\tan\\theta=k$.",
+        "Split the hypotenuse at $(1,k)$. Its two pieces have lengths $\\sec\\theta$ and $k\\csc\\theta$; adding the two axis lengths gives the stated formula for $L$.",
+        "Differentiate and cancel with $\\cos^2\\theta=(1-\\sin\\theta)(1+\\sin\\theta)$ and the analogous sine identity. This gives $L'=1/(1-\\sin\\theta)-k/(1-\\cos\\theta)$, so stationarity is exactly $k=(1-\\cos\\alpha)/(1-\\sin\\alpha)$.",
+        "Put $s=\\sin\\alpha,c=\\cos\\alpha$ in $L$. Combining the two fractions and using $s^2+c^2=1$ reduces the value to $2/(1-s)$. The derivative is increasing across the interval, so this stationary point is the unique minimum."
+      ],
+      "stepsZh": [
+        "直线方程为 $y-k=-\\tan\\theta(x-1)$。分别令 $y=0$、$x=0$，得到 $X=(1+k\\cot\\theta,0)$ 与 $Y=(0,k+\\tan\\theta)$。",
+        "$A=\\tfrac12(1+k\\cot\\theta)(k+\\tan\\theta)=k+\\tfrac12(\\tan\\theta+k^2\\cot\\theta)$。后两项为正且乘积为 $k^2$，由均值不等式 $A\\ge2k$；等号在 $\\tan\\theta=k$ 时成立。",
+        "把斜边在 $(1,k)$ 处分成两段，它们的长度分别为 $\\sec\\theta$ 与 $k\\csc\\theta$；再加两条坐标轴边，即得题设周长公式。",
+        "求导，并用 $\\cos^2\\theta=(1-\\sin\\theta)(1+\\sin\\theta)$ 及对应的正弦恒等式约去公因子，得 $L'=1/(1-\\sin\\theta)-k/(1-\\cos\\theta)$。因此驻点条件正是 $k=(1-\\cos\\alpha)/(1-\\sin\\alpha)$。",
+        "令 $s=\\sin\\alpha,c=\\cos\\alpha$，代回 $L$，通分并用 $s^2+c^2=1$，化为 $2/(1-s)$。导数在区间内单调增加，故该驻点是唯一最小点。"
+      ]
+    }]
+  },
+  "step-2019-p1-q2": {
+    "summary": "The curve $C$ is $x=3t^2,y=2t^3$. Prove that its tangent at parameter $p$ is $y=px-p^3$, and find the intersection of the tangents at distinct parameters $p,q$. If those tangents are perpendicular, prove that their intersection is $(u^2+1,-u)$, where $u=p+q$. The curve $\\widetilde C$ is $x=u^2+1,y=-u$. Find all common points of $C$ and $\\widetilde C$, and sketch both curves.",
+    "summaryZh": "曲线 $C$ 的参数方程为 $x=3t^2,y=2t^3$。证明参数为 $p$ 处的切线为 $y=px-p^3$，并求参数分别为不同实数 $p,q$ 的两条切线交点。若两切线垂直，证明交点为 $(u^2+1,-u)$，其中 $u=p+q$。另一曲线 $\\widetilde C$ 为 $x=u^2+1,y=-u$；求两曲线全部公共点并作图。",
+    "answer": "The tangent intersection is $(p^2+pq+q^2,pq(p+q))$. Under $pq=-1$ it is $(u^2+1,-u)$. The common points are $(3/2,\\pm1/\\sqrt2)$, where the curves are tangent.",
+    "answerZh": "两切线交点为 $(p^2+pq+q^2,pq(p+q))$；当 $pq=-1$ 时化为 $(u^2+1,-u)$。两曲线公共点为 $(3/2,\\pm1/\\sqrt2)$，且在两点相切。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q2",
+    "methods": [{
+      "title": "Parametric tangents and the orthoptic curve", "titleZh": "参数切线与正交切线轨迹",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Parametric curves","zh":"参数曲线"},{"en":"Tangents","zh":"切线"},{"en":"Curve sketching","zh":"曲线作图"}],
+      "steps": [
+        "$dy/dx=(6t^2)/(6t)=t$, so at $t=p$ the tangent is $y-2p^3=p(x-3p^2)$, i.e. $y=px-p^3$; the formula also gives the cusp tangent when $p=0$.",
+        "Equating the $p$- and $q$-tangents and dividing by $p-q$ gives $x=p^2+pq+q^2$; substitution gives $y=pq(p+q)$.",
+        "Perpendicularity means $pq=-1$. With $u=p+q$, the intersection becomes $((p+q)^2-pq,-u)=(u^2+1,-u)$. Conversely $z^2-uz-1=0$ has two real roots for every real $u$, so the whole of $\\widetilde C$ occurs.",
+        "Eliminate the parameter of $\\widetilde C$ to get $x=y^2+1$. Substitution of $(3t^2,2t^3)$ gives $4s^3-3s+1=(s+1)(2s-1)^2=0$ with $s=t^2\\ge0$.",
+        "Thus $t=\\pm1/\\sqrt2$, giving $(3/2,\\pm1/\\sqrt2)$. The repeated factor records tangency. Sketch $C$ as the semicubical parabola $y^2=4x^3/27$ with a cusp at the origin and $\\widetilde C$ as $x=y^2+1$."
+      ],
+      "stepsZh": [
+        "$dy/dx=(6t^2)/(6t)=t$，故在 $t=p$ 处有 $y-2p^3=p(x-3p^2)$，即 $y=px-p^3$；$p=0$ 时该式也给出尖点切线。",
+        "令参数 $p,q$ 的切线方程相等，并除以 $p-q$，得到 $x=p^2+pq+q^2$；代回得 $y=pq(p+q)$。",
+        "两切线垂直等价于 $pq=-1$。令 $u=p+q$，交点即 $((p+q)^2-pq,-u)=(u^2+1,-u)$。反之，对任意实数 $u$，方程 $z^2-uz-1=0$ 有两个实根，因此 $\\widetilde C$ 上每点都能出现。",
+        "消去 $\\widetilde C$ 的参数得 $x=y^2+1$。代入 $(3t^2,2t^3)$，令 $s=t^2\\ge0$，得到 $4s^3-3s+1=(s+1)(2s-1)^2=0$。",
+        "所以 $t=\\pm1/\\sqrt2$，公共点为 $(3/2,\\pm1/\\sqrt2)$；重因子说明两曲线相切。作图时，$C$ 是以原点为尖点的半三次抛物线 $y^2=4x^3/27$，$\\widetilde C$ 是 $x=y^2+1$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q3": {
+    "summary": "Evaluate $\\int_0^{\\pi/4}(1+\\sin x)^{-1}dx$ by first multiplying numerator and denominator by $1-\\sin x$. Also evaluate $\\int_{\\pi/4}^{\\pi/3}(1+\\sec x)^{-1}dx$ and $\\int_0^{\\pi/4}(1+\\sin x)^{-2}dx$.",
+    "summaryZh": "先把被积式分子、分母同乘 $1-\\sin x$，求 $\\int_0^{\\pi/4}(1+\\sin x)^{-1}dx$；再求 $\\int_{\\pi/4}^{\\pi/3}(1+\\sec x)^{-1}dx$ 与 $\\int_0^{\\pi/4}(1+\\sin x)^{-2}dx$。",
+    "answer": "The three values are $2-\\sqrt2$, $\\pi/12+\\sqrt2-1-\\sqrt3/3$, and $(7-4\\sqrt2)/3$.",
+    "answerZh": "三个积分依次为 $2-\\sqrt2$、$\\pi/12+\\sqrt2-1-\\sqrt3/3$、$(7-4\\sqrt2)/3$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q3",
+    "methods": [{
+      "title": "Rationalise trigonometric denominators", "titleZh": "有理化三角分母",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Trigonometric integrals","zh":"三角积分"},{"en":"Substitution","zh":"换元法"}],
+      "steps": [
+        "Since $(1+\\sin x)(1-\\sin x)=\\cos^2x$, $1/(1+\\sin x)=\\sec^2x-\\sec x\\tan x$. Its antiderivative is $\\tan x-\\sec x$, which gives $2-\\sqrt2$ on $[0,\\pi/4]$.",
+        "$1/(1+\\sec x)=1-1/(1+\\cos x)$. In the second part put $u=\\pi/2-x$ in the remaining integral and use the first antiderivative. Accounting for the interval length gives $\\pi/12+\\sqrt2-1-\\sqrt3/3$.",
+        "For the square, multiply by $(1-\\sin x)^2/\\cos^4x$. Rearrangement gives $\\sec^2x+2\\tan^2x\\sec^2x-2\\sin x/\\cos^4x$.",
+        "An antiderivative is $\\tan x+\\tfrac23\\tan^3x-\\tfrac23\\sec^3x$. Evaluation at $0$ and $\\pi/4$ gives $(7-4\\sqrt2)/3$."
+      ],
+      "stepsZh": [
+        "由 $(1+\\sin x)(1-\\sin x)=\\cos^2x$，有 $1/(1+\\sin x)=\\sec^2x-\\sec x\\tan x$。原函数为 $\\tan x-\\sec x$，在 $[0,\\pi/4]$ 上代入得 $2-\\sqrt2$。",
+        "$1/(1+\\sec x)=1-1/(1+\\cos x)$。对第二个积分的剩余部分令 $u=\\pi/2-x$，再使用第一个原函数；连同区间长度，得到 $\\pi/12+\\sqrt2-1-\\sqrt3/3$。",
+        "对平方分母，同乘 $(1-\\sin x)^2/\\cos^4x$，整理为 $\\sec^2x+2\\tan^2x\\sec^2x-2\\sin x/\\cos^4x$。",
+        "其原函数为 $\\tan x+\\tfrac23\\tan^3x-\\tfrac23\\sec^3x$。在 $0$ 与 $\\pi/4$ 处代入，得 $(7-4\\sqrt2)/3$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q4": {
+    "summary": "(i) Find integers $m,n$ such that $\\sqrt{3+2\\sqrt2}=m+n\\sqrt2$. (ii) Let $f(x)=x^4-10x^2+12x-2$, whose equation $f(x)=0$ has four real roots. Explain why $f=(x^2+sx+p)(x^2-sx+q)$ for real $s,p,q$; derive three coefficient equations, prove $s^2(s^2-10)^2+8s^2-144=0$, find all possible $s^2$, and use the smallest to solve the quartic completely.",
+    "summaryZh": "(i) 求整数 $m,n$，使 $\\sqrt{3+2\\sqrt2}=m+n\\sqrt2$。(ii) 设 $f(x)=x^4-10x^2+12x-2$，且 $f(x)=0$ 有四个实根。说明为何可写成 $f=(x^2+sx+p)(x^2-sx+q)$；比较系数得到三个方程，证明 $s^2(s^2-10)^2+8s^2-144=0$，求全部 $s^2$，并用最小值完整解出四次方程。",
+    "answer": "$m=n=1$. The possible values are $s^2=2,6,12$. Using $s=\\sqrt2$, $f=(x^2+\\sqrt2x-4-3\\sqrt2)(x^2-\\sqrt2x-4+3\\sqrt2)$; its four roots are $(-\\sqrt2\\pm(\\sqrt6+2\\sqrt3))/2$ and $(\\sqrt2\\pm(2\\sqrt3-\\sqrt6))/2$.",
+    "answerZh": "$m=n=1$；$s^2=2,6,12$。取 $s=\\sqrt2$，有 $f=(x^2+\\sqrt2x-4-3\\sqrt2)(x^2-\\sqrt2x-4+3\\sqrt2)$；四根为 $(-\\sqrt2\\pm(\\sqrt6+2\\sqrt3))/2$ 与 $(\\sqrt2\\pm(2\\sqrt3-\\sqrt6))/2$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q4",
+    "methods": [{
+      "title": "Pair the roots and solve the resolvent cubic", "titleZh": "根配对与预解三次方程",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Quartic equations","zh":"四次方程"},{"en":"Vieta's formulas","zh":"韦达定理"},{"en":"Surds","zh":"根式"}],
+      "steps": [
+        "$(1+\\sqrt2)^2=3+2\\sqrt2$, so $m=n=1$; similarly $\\sqrt{3-2\\sqrt2}=\\sqrt2-1$.",
+        "The missing cubic coefficient says the four roots sum to zero. Pair them into two real quadratic factors whose linear coefficients are opposites: $(x^2+sx+p)(x^2-sx+q)$.",
+        "Coefficient comparison gives $p+q-s^2=-10$, $s(q-p)=12$, and $pq=-2$. Since $s\\ne0$, use $p+q=s^2-10$ and $q-p=12/s$ in $(p+q)^2-(q-p)^2=4pq$ to obtain the required equation.",
+        "With $u=s^2$, the equation is $u^3-20u^2+108u-144=(u-2)(u-6)(u-12)=0$.",
+        "Choose $s=\\sqrt2$. Then $p=-4-3\\sqrt2$, $q=-4+3\\sqrt2$. Apply the quadratic formula to the two factors and simplify the discriminants with part (i), producing the four stated real roots."
+      ],
+      "stepsZh": [
+        "$(1+\\sqrt2)^2=3+2\\sqrt2$，故 $m=n=1$；同理 $\\sqrt{3-2\\sqrt2}=\\sqrt2-1$。",
+        "三次项缺失说明四根之和为零。把四根分成两对，可得到一次项系数互为相反数的两个实二次因式：$(x^2+sx+p)(x^2-sx+q)$。",
+        "比较系数得 $p+q-s^2=-10$、$s(q-p)=12$、$pq=-2$。因 $s\\ne0$，把 $p+q=s^2-10$、$q-p=12/s$ 代入 $(p+q)^2-(q-p)^2=4pq$，即得题设方程。",
+        "令 $u=s^2$，方程化为 $u^3-20u^2+108u-144=(u-2)(u-6)(u-12)=0$。",
+        "取 $s=\\sqrt2$，则 $p=-4-3\\sqrt2,q=-4+3\\sqrt2$。分别对两个二次因式使用求根公式，再用 (i) 化简判别式，得到所列四个实根。"
+      ]
+    }]
+  },
+  "step-2019-p1-q5": {
+    "summary": "(i) Classify a plane quadrilateral $PQRS$ when $\\vec{PQ}=\\vec{SR}$, and again when also $|PQ|=|PS|$. (ii) In a unit cube, $P=(p,0,0)$, $Q=(1,q,0)$, $R=(r,1,1)$, $S=(0,s,1)$ lie on edges and are coplanar. Prove $rq=(1-s)(1-p)$. (a) Prove $\\vec{PQ}=\\vec{SR}$ iff the quadrilateral centroid is the cube centre. (b) Adding $|PQ|=|PS|$, express $q,r,s$ via $p$, prove $\\cos\\angle PQR=(4p-1)/(5-4p+8p^2)$, and determine the square case and its side-length bound.",
+    "summaryZh": "(i) 平面四边形 $PQRS$ 满足 $\\vec{PQ}=\\vec{SR}$ 时是什么图形？再加 $|PQ|=|PS|$ 时呢？(ii) 单位立方体棱上有 $P=(p,0,0)$、$Q=(1,q,0)$、$R=(r,1,1)$、$S=(0,s,1)$，且四点共面。证明 $rq=(1-s)(1-p)$。(a) 证明 $\\vec{PQ}=\\vec{SR}$ 当且仅当四边形重心为立方体中心。(b) 再设 $|PQ|=|PS|$，用 $p$ 表示 $q,r,s$，证明 $\\cos\\angle PQR=(4p-1)/(5-4p+8p^2)$，并求正方形情形及边长下界。",
+    "answer": "The shapes are a parallelogram and a rhombus. Under part (b), $q=p+1/2$, $r=1-p$, $s=1/2-p$; the stated cosine follows. A square occurs at $(p,q,r,s)=(1/4,3/4,3/4,1/4)$ and has side $3\\sqrt2/4>21/20$.",
+    "answerZh": "两种图形依次为平行四边形、菱形。(b) 中 $q=p+1/2,r=1-p,s=1/2-p$，并得到题设余弦。正方形对应 $(p,q,r,s)=(1/4,3/4,3/4,1/4)$，边长 $3\\sqrt2/4>21/20$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q5",
+    "methods": [{
+      "title": "Vector components and coplanarity", "titleZh": "向量分量与共面条件",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Vectors in three dimensions","zh":"三维向量"},{"en":"Coplanarity","zh":"共面"},{"en":"Scalar products","zh":"数量积"}],
+      "steps": [
+        "Equal opposite-side vectors make $PQRS$ a parallelogram; if adjacent sides $PQ,PS$ also have equal lengths, it is a rhombus.",
+        "Use $\\vec{PQ}=(1-p,q,0)$, $\\vec{PS}=(-p,s,1)$ and $\\vec{PR}=(r-p,1,1)$. Their scalar triple product is $(1-p)(s-1)+rq$; setting it to zero proves the coplanarity identity.",
+        "$\\vec{PQ}=\\vec{SR}$ is equivalent to $p+r=1,q+s=1$. The centroid is $((p+1+r)/4,(q+1+s)/4,1/2)$, so it equals $(1/2,1/2,1/2)$ under exactly the same two conditions.",
+        "Now $r=1-p,s=1-q$. Equality of the squared lengths of $PQ$ and $PS$ gives $q=p+1/2$, hence $r=1-p,s=1/2-p$ (with $0\\le p\\le1/2$).",
+        "Compute the dot product of $\\vec{QP}$ and $\\vec{QR}$. Both squared lengths equal $2p^2-p+5/4$, while their dot product is $p-1/4$; division gives $(4p-1)/(8p^2-4p+5)$.",
+        "The rhombus is square when this cosine is zero, so $p=1/4$. The other parameters follow. Its side squared is $9/8$, so the side is $3\\sqrt2/4$; squaring positive quantities shows $9/8>441/400$, hence it exceeds $21/20$."
+      ],
+      "stepsZh": [
+        "一组对边向量相等，说明 $PQRS$ 是平行四边形；若相邻边 $PQ,PS$ 还等长，则为菱形。",
+        "写出 $\\vec{PQ}=(1-p,q,0)$、$\\vec{PS}=(-p,s,1)$、$\\vec{PR}=(r-p,1,1)$。三重积为 $(1-p)(s-1)+rq$；令其为零即得共面恒等式。",
+        "$\\vec{PQ}=\\vec{SR}$ 等价于 $p+r=1,q+s=1$。重心为 $((p+1+r)/4,(q+1+s)/4,1/2)$，它等于 $(1/2,1/2,1/2)$ 的条件恰好也是这两个等式。",
+        "此时 $r=1-p,s=1-q$。比较 $PQ$ 与 $PS$ 的长度平方，得 $q=p+1/2$，从而 $r=1-p,s=1/2-p$，且 $0\\le p\\le1/2$。",
+        "计算 $\\vec{QP}$ 与 $\\vec{QR}$ 的数量积。两向量长度平方均为 $2p^2-p+5/4$，数量积为 $p-1/4$；相除即得 $(4p-1)/(8p^2-4p+5)$。",
+        "菱形成为正方形当且仅当该余弦为零，故 $p=1/4$，其余参数随即确定。边长平方为 $9/8$，所以边长为 $3\\sqrt2/4$；对正数平方比较，$9/8>441/400$，故边长大于 $21/20$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q6": {
+    "summary": "For real $x$ and $0<\\theta<\\pi$: (i) find the minimum of $9x^2-12x\\cos\\theta+4$ and the maximum of $12x^2\\sin\\theta-9x^4$, then solve $9x^4+(9-12\\sin\\theta)x^2-12x\\cos\\theta+4=0$. (ii) Sketch $y=x^2/(x-\\theta)$ and deduce that it is either at most $0$ or at least $4\\theta$. Prove $\\sin^2\\theta\\cos^2x/(1+\\cos^2\\theta\\sin^2x)\\le1$, then solve the equation obtained by setting this fraction equal to $x^2/[4\\theta(x-\\theta)]$.",
+    "summaryZh": "设 $x$ 为实数、$0<\\theta<\\pi$。(i) 求 $9x^2-12x\\cos\\theta+4$ 的最小值与 $12x^2\\sin\\theta-9x^4$ 的最大值，并解 $9x^4+(9-12\\sin\\theta)x^2-12x\\cos\\theta+4=0$。(ii) 作 $y=x^2/(x-\\theta)$ 的图像并推出其值要么不大于 $0$，要么不小于 $4\\theta$。证明 $\\sin^2\\theta\\cos^2x/(1+\\cos^2\\theta\\sin^2x)\\le1$，再解该分式与 $x^2/[4\\theta(x-\\theta)]$ 相等的方程。",
+    "answer": "(i) The extrema are both $4\\sin^2\\theta$; the solutions are $(x,\\theta)=(1/\\sqrt3,\\pi/6)$ and $(-1/\\sqrt3,5\\pi/6)$. (ii) The unique solution is $(x,\\theta)=(\\pi,\\pi/2)$.",
+    "answerZh": "(i) 两个极值均为 $4\\sin^2\\theta$；解为 $(x,\\theta)=(1/\\sqrt3,\\pi/6)$ 与 $(-1/\\sqrt3,5\\pi/6)$。(ii) 唯一解为 $(x,\\theta)=(\\pi,\\pi/2)$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q6",
+    "methods": [{
+      "title": "Trap both sides between sharp bounds", "titleZh": "用相遇的精确上下界夹逼",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Completing the square","zh":"配方法"},{"en":"Inequalities","zh":"不等式"},{"en":"Curve sketching","zh":"曲线作图"}],
+      "steps": [
+        "$9x^2-12x\\cos\\theta+4=(3x-2\\cos\\theta)^2+4\\sin^2\\theta$, while $12x^2\\sin\\theta-9x^4=-(3x^2-2\\sin\\theta)^2+4\\sin^2\\theta$.",
+        "Rearrange the quartic equation so these two expressions are equal. Equality can occur only when both bounds are attained: $x=2\\cos\\theta/3$ and $x^2=2\\sin\\theta/3$. Eliminating $x$ gives $\\sin\\theta=1/2$ and the two signed solutions stated.",
+        "For $y=x^2/(x-\\theta)$, division gives the oblique asymptote $y=x+\\theta$ and differentiation gives stationary points $(0,0)$ and $(2\\theta,4\\theta)$. Algebraically, if $x>\\theta$, $(x-2\\theta)^2\\ge0$ gives $y\\ge4\\theta$; if $x<\\theta$, then $y\\le0$.",
+        "The trigonometric fraction lies in $[0,1]$ because its numerator is at most $1$ and its positive denominator at least $1$.",
+        "The left side $x^2/[4\\theta(x-\\theta)]$ lies in $(-\\infty,0]\\cup[1,\\infty)$, so equality is possible only at $0$ or $1$. The zero case fails since $\\sin\\theta\\ne0$; the one case forces $x=2\\theta$, $\\sin^2\\theta=1$, and $\\cos^2x=1$, giving $\\theta=\\pi/2,x=\\pi$."
+      ],
+      "stepsZh": [
+        "$9x^2-12x\\cos\\theta+4=(3x-2\\cos\\theta)^2+4\\sin^2\\theta$；而 $12x^2\\sin\\theta-9x^4=-(3x^2-2\\sin\\theta)^2+4\\sin^2\\theta$。",
+        "把四次方程整理为上述两式相等。只有上下界同时取到时才能相等，即 $x=2\\cos\\theta/3$ 且 $x^2=2\\sin\\theta/3$。消去 $x$ 得 $\\sin\\theta=1/2$，再由余弦符号得到所列两解。",
+        "对 $y=x^2/(x-\\theta)$，除法得斜渐近线 $y=x+\\theta$，求导得驻点 $(0,0)$ 与 $(2\\theta,4\\theta)$。也可代数地证明：若 $x>\\theta$，由 $(x-2\\theta)^2\\ge0$ 得 $y\\ge4\\theta$；若 $x<\\theta$，则 $y\\le0$。",
+        "三角分式非负；其分子不超过 $1$、正分母不小于 $1$，故取值在 $[0,1]$。",
+        "左侧 $x^2/[4\\theta(x-\\theta)]$ 的取值落在 $(-\\infty,0]\\cup[1,\\infty)$，所以两边只能同时为 $0$ 或 $1$。零值情形因 $\\sin\\theta\\ne0$ 不成立；等于 $1$ 时得到 $x=2\\theta$、$\\sin^2\\theta=1$、$\\cos^2x=1$，故 $\\theta=\\pi/2,x=\\pi$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q7": {
+    "summary": "A proposed proof that $\\sqrt2+\\sqrt3$ is irrational uses: residues modulo $3$; a lowest-terms representation $a/b$; the identity $a^4+b^4=10a^2b^2$; and the implication $3\\mid a\\Rightarrow3\\mid b$. (i) justify every stated step and complete the contradiction. (ii) Prove similarly, now using divisibility by $5$, that $\\sqrt6+\\sqrt7$ is irrational, and explain why reduction modulo $3$ cannot work in the second proof.",
+    "summaryZh": "一个关于 $\\sqrt2+\\sqrt3$ 无理性的证明依次使用：模 $3$ 余数、最简分数 $a/b$、恒等式 $a^4+b^4=10a^2b^2$，以及 $3\\mid a\\Rightarrow3\\mid b$。(i) 逐步说明其正确性并完成矛盾。(ii) 用类似方法但改用 $5$ 的整除性，证明 $\\sqrt6+\\sqrt7$ 无理，并解释为何第二问不能使用模 $3$。",
+    "answer": "Both numbers are irrational. The first leads to $a^4+b^4=10a^2b^2$ and a contradiction modulo $3$; the second leads to $a^4+b^4=26a^2b^2$ and a contradiction modulo $5$. Modulo $3$, the latter equation is consistent for nonmultiples of $3$, so it gives no contradiction.",
+    "answerZh": "两数均为无理数。第一数导出 $a^4+b^4=10a^2b^2$，模 $3$ 矛盾；第二数导出 $a^4+b^4=26a^2b^2$，模 $5$ 矛盾。后一个方程在 $a,b$ 均非 $3$ 的倍数时模 $3$ 完全相容，故无法产生矛盾。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q7",
+    "methods": [{
+      "title": "Clear radicals and compare residues", "titleZh": "消去根式并比较余数",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Irrationality","zh":"无理性"},{"en":"Modular arithmetic","zh":"模算术"},{"en":"Contradiction","zh":"反证法"}],
+      "steps": [
+        "If $3\\nmid a$, then $a=3k\\pm1$, so $a^2\\equiv a^4\\equiv1\\pmod3$. Squaring $a/b=\\sqrt2+\\sqrt3$ twice gives $a^4+b^4=10a^2b^2$.",
+        "If $3\\mid a$, the equation makes $3\\mid b^4$, hence $3\\mid b$; symmetry gives the converse. Coprimality therefore forces neither to be divisible by $3$.",
+        "But then modulo $3$ the left side is $1+1=2$, while the right side is $10\\cdot1\\cdot1\\equiv1$, a contradiction.",
+        "For $a/b=\\sqrt6+\\sqrt7$, two squarings give $a^4+b^4=26a^2b^2$. If $5\\nmid a$, then $a^2\\equiv\\pm1$ and $a^4\\equiv1\\pmod5$. Divisibility of one of $a,b$ by $5$ forces that of the other, so coprimality again leaves neither divisible by $5$.",
+        "Modulo $5$, the left side is $2$, but the right side is $26a^2b^2\\equiv\\pm1$, impossible. Modulo $3$, however, $26\\equiv2$ and both sides equal $2$ for nonmultiples of $3$, explaining the failure."
+      ],
+      "stepsZh": [
+        "若 $3\\nmid a$，则 $a=3k\\pm1$，所以 $a^2\\equiv a^4\\equiv1\\pmod3$。对 $a/b=\\sqrt2+\\sqrt3$ 连续平方两次，得 $a^4+b^4=10a^2b^2$。",
+        "若 $3\\mid a$，方程迫使 $3\\mid b^4$，从而 $3\\mid b$；由对称性反向也成立。因 $a,b$ 互素，只能二者都不被 $3$ 整除。",
+        "此时模 $3$ 看，左边为 $1+1=2$，右边为 $10\\cdot1\\cdot1\\equiv1$，矛盾。",
+        "若 $a/b=\\sqrt6+\\sqrt7$，两次平方得 $a^4+b^4=26a^2b^2$。当 $5\\nmid a$ 时，$a^2\\equiv\\pm1$、$a^4\\equiv1\\pmod5$。若 $a,b$ 中一个被 $5$ 整除，方程迫使另一个也被整除；互素性故推出二者都不是 $5$ 的倍数。",
+        "模 $5$ 时左边为 $2$，右边为 $26a^2b^2\\equiv\\pm1$，不可能。若改模 $3$，则 $26\\equiv2$，且在 $a,b$ 均非 $3$ 的倍数时两边都为 $2$，所以不能形成矛盾。"
+      ]
+    }]
+  },
+  "step-2019-p1-q8": {
+    "summary": "For $x>1$, define $f(x)=\\int_1^x\\sqrt{(t-1)/(t+1)}\\,dt$ without evaluating it explicitly. (i) For $x>2$, prove $\\int_2^x\\sqrt{(u-2)/(u+2)}\\,du=2f(x/2)$. Evaluate in terms of $f$: (ii) $\\int_0^x\\sqrt{u/(u+4)}\\,du$ for $x>0$; (iii) $\\int_5^x\\sqrt{(u-5)/(u+1)}\\,du$ for $x>5$; (iv) $\\int_1^2u^2/\\sqrt{u^2+4}\\,du$.",
+    "summaryZh": "对 $x>1$ 定义 $f(x)=\\int_1^x\\sqrt{(t-1)/(t+1)}\\,dt$，且不得直接求出 $f$。证明 (i) 当 $x>2$ 时，$\\int_2^x\\sqrt{(u-2)/(u+2)}\\,du=2f(x/2)$；并用 $f$ 表示：(ii) $x>0$ 时的 $\\int_0^x\\sqrt{u/(u+4)}\\,du$；(iii) $x>5$ 时的 $\\int_5^x\\sqrt{(u-5)/(u+1)}\\,du$；(iv) $\\int_1^2u^2/\\sqrt{u^2+4}\\,du$。",
+    "answer": "(i) $2f(x/2)$; (ii) $2f(x/2+1)$; (iii) $3f((x-2)/3)$; (iv) $f(3)-f(3/2)$.",
+    "answerZh": "(i) $2f(x/2)$；(ii) $2f(x/2+1)$；(iii) $3f((x-2)/3)$；(iv) $f(3)-f(3/2)$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q8",
+    "methods": [{
+      "title": "Affine substitutions into one standard integral", "titleZh": "用仿射换元化为统一积分",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Integration by substitution","zh":"积分换元"},{"en":"Definite integrals","zh":"定积分"}],
+      "steps": [
+        "For (i), put $u=2t$. The square root becomes $\\sqrt{(t-1)/(t+1)}$, $du=2dt$, and the limits become $1$ and $x/2$.",
+        "For (ii), put $u=v-2$. The limits become $2$ and $x+2$, and the integrand becomes $\\sqrt{(v-2)/(v+2)}$. Apply (i) to get $2f(x/2+1)$.",
+        "For (iii), put $u=3t+2$. The fraction becomes $(t-1)/(t+1)$, the limits become $1$ and $(x-2)/3$, and $du=3dt$, giving $3f((x-2)/3)$.",
+        "For (iv), put $w=u^2$. Then $u^2du/\\sqrt{u^2+4}=\\tfrac12\\sqrt{w/(w+4)}dw$, with limits $1,4$.",
+        "Express the last integral as one half of the difference of the part-(ii) integrals from $0$ to $4$ and from $0$ to $1$. This is $f(3)-f(3/2)$."
+      ],
+      "stepsZh": [
+        "(i) 令 $u=2t$。根式化为 $\\sqrt{(t-1)/(t+1)}$，$du=2dt$，积分限化为 $1$ 与 $x/2$。",
+        "(ii) 令 $u=v-2$。积分限变为 $2,x+2$，被积根式变为 $\\sqrt{(v-2)/(v+2)}$；套用 (i) 得 $2f(x/2+1)$。",
+        "(iii) 令 $u=3t+2$。分式化为 $(t-1)/(t+1)$，积分限化为 $1,(x-2)/3$，且 $du=3dt$，故答案为 $3f((x-2)/3)$。",
+        "(iv) 令 $w=u^2$，则 $u^2du/\\sqrt{u^2+4}=\\tfrac12\\sqrt{w/(w+4)}dw$，积分限为 $1,4$。",
+        "把最后一个积分写成 (ii) 中从 $0$ 到 $4$ 与从 $0$ 到 $1$ 的两个积分之差的一半，即得 $f(3)-f(3/2)$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q9": {
+    "summary": "A uniform cuboid of height $h$ and square base side $b$ ($h>b$) rests on rough horizontal ground. A light ladder touches an upper horizontal edge smoothly and makes angle $\\alpha$ with the ground, where $h=b\\tan\\alpha$. A painter of weight $kW$ climbs slowly; the box of weight $W$ begins to topple when the painter is at height $\\lambda h$ ($\\lambda<1$), while neither ground contact slips. Prove (i) $R=k\\lambda W\\cos\\alpha$ for the ladder-box force; (ii) $2k\\lambda\\cos2\\alpha+1=0$; (iii) $\\mu\\ge\\sin2\\alpha/(1-3\\cos2\\alpha)$ for the box-ground coefficient of friction.",
+    "summaryZh": "均匀实心长方体高 $h$、正方形底边长 $b$，且 $h>b$，放在粗糙水平地面上。一轻梯光滑地靠在其上部水平棱，梯与地面夹角为 $\\alpha$，满足 $h=b\\tan\\alpha$。重为 $kW$ 的油漆工缓慢上爬；当其高度为 $\\lambda h$（$\\lambda<1$）时，重为 $W$ 的箱体开始倾倒，而梯脚与箱体均未滑动。证明：(i) 梯箱作用力 $R=k\\lambda W\\cos\\alpha$；(ii) $2k\\lambda\\cos2\\alpha+1=0$；(iii) 箱体与地面间摩擦系数满足 $\\mu\\ge\\sin2\\alpha/(1-3\\cos2\\alpha)$。",
+    "answer": "$R=k\\lambda W\\cos\\alpha$; the toppling condition is $2k\\lambda\\cos2\\alpha+1=0$; no slip requires $\\mu\\ge\\sin2\\alpha/(1-3\\cos2\\alpha)$.",
+    "answerZh": "$R=k\\lambda W\\cos\\alpha$；倾倒条件为 $2k\\lambda\\cos2\\alpha+1=0$；不滑动要求 $\\mu\\ge\\sin2\\alpha/(1-3\\cos2\\alpha)$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q9",
+    "methods": [{
+      "title": "Separate free-body diagrams and take moments", "titleZh": "分离受力图并取力矩",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Statics","zh":"静力学"},{"en":"Moments","zh":"力矩"},{"en":"Friction","zh":"摩擦力"}],
+      "steps": [
+        "At the smooth ladder-box contact, $R$ is perpendicular to the ladder. Taking moments for the ladder about its foot gives $R(h/\\sin\\alpha)=kW(\\lambda h\\cot\\alpha)$, hence $R=k\\lambda W\\cos\\alpha$.",
+        "At impending toppling, take moments of the box about the bottom edge away from the ladder. The contact force has horizontal component $R\\sin\\alpha$ and downward component $R\\cos\\alpha$, so $R(h\\sin\\alpha-b\\cos\\alpha)=Wb/2$.",
+        "Use $h=b\\tan\\alpha$ to rewrite the bracket as $-b\\cos2\\alpha/\\cos\\alpha$. Substitute part (i) and cancel $Wb$ to obtain $2k\\lambda\\cos2\\alpha+1=0$.",
+        "For the box, horizontal and vertical equilibrium give friction $F=R\\sin\\alpha$ and normal reaction $N=W+R\\cos\\alpha$. The no-slip condition is $\\mu\\ge F/N$.",
+        "At the toppling threshold, part (ii) gives $R=-W\\cos\\alpha/(2\\cos2\\alpha)$. Substitution and use of $2\\cos^2\\alpha=1+\\cos2\\alpha$ reduce $F/N$ to $\\sin2\\alpha/(1-3\\cos2\\alpha)$."
+      ],
+      "stepsZh": [
+        "梯箱接触光滑，因此 $R$ 垂直于梯。对梯脚取力矩：$R(h/\\sin\\alpha)=kW(\\lambda h\\cot\\alpha)$，故 $R=k\\lambda W\\cos\\alpha$。",
+        "箱体即将倾倒时，对远离梯子的底棱取力矩。接触力的水平分量为 $R\\sin\\alpha$、向下分量为 $R\\cos\\alpha$，所以 $R(h\\sin\\alpha-b\\cos\\alpha)=Wb/2$。",
+        "用 $h=b\\tan\\alpha$ 把括号化为 $-b\\cos2\\alpha/\\cos\\alpha$。代入 (i) 并约去 $Wb$，得到 $2k\\lambda\\cos2\\alpha+1=0$。",
+        "对箱体列水平、竖直平衡，摩擦力 $F=R\\sin\\alpha$，支持力 $N=W+R\\cos\\alpha$；不滑动条件为 $\\mu\\ge F/N$。",
+        "在倾倒临界点，由 (ii) 得 $R=-W\\cos\\alpha/(2\\cos2\\alpha)$。代入并用 $2\\cos^2\\alpha=1+\\cos2\\alpha$，把 $F/N$ 化为 $\\sin2\\alpha/(1-3\\cos2\\alpha)$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q10": {
+    "summary": "A projectile is launched from the origin with speed $u$ at angle $\\alpha$ to the upward vertical and passes through $(h\\tan\\beta,h)$, where $0<\\beta<90^\\circ$. Let $c=\\cot\\alpha$ and $k=2u^2/(gh)$. (i) Derive $c^2-ck\\cot\\beta+1+k\\cot^2\\beta=0$. If there are two distinct launch angles $\\alpha_1,\\alpha_2$, prove $\\cot\\alpha_1+\\cot\\alpha_2=k\\cot\\beta$, $\\alpha_1+\\alpha_2=\\beta$, and $k>2(1+\\sec\\beta)$. (ii) From the greatest height, prove $k\\ge4\\sec^2\\alpha$.",
+    "summaryZh": "质点从原点以速度 $u$ 射出，初速度与竖直向上方向夹角为 $\\alpha$，并通过 $(h\\tan\\beta,h)$，其中 $0<\\beta<90^\\circ$。令 $c=\\cot\\alpha$、$k=2u^2/(gh)$。(i) 推导 $c^2-ck\\cot\\beta+1+k\\cot^2\\beta=0$。若有两个不同发射角 $\\alpha_1,\\alpha_2$，证明 $\\cot\\alpha_1+\\cot\\alpha_2=k\\cot\\beta$、$\\alpha_1+\\alpha_2=\\beta$，以及 $k>2(1+\\sec\\beta)$。(ii) 由最高点证明 $k\\ge4\\sec^2\\alpha$。",
+    "answer": "The trajectory yields the stated quadratic. Its two roots satisfy $\\cot\\alpha_1+\\cot\\alpha_2=k\\cot\\beta$ and $\\alpha_1+\\alpha_2=\\beta$; distinct trajectories require $k>2(1+\\sec\\beta)$. Any trajectory through the point obeys $k\\ge4\\sec^2\\alpha$.",
+    "answerZh": "轨迹方程给出题设二次方程。两根满足 $\\cot\\alpha_1+\\cot\\alpha_2=k\\cot\\beta$ 与 $\\alpha_1+\\alpha_2=\\beta$；存在两个不同轨迹要求 $k>2(1+\\sec\\beta)$。任一通过该点的轨迹还满足 $k\\ge4\\sec^2\\alpha$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q10",
+    "methods": [{
+      "title": "Trajectory equation and quadratic roots", "titleZh": "轨迹方程与二次方程根",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Projectile motion","zh":"抛体运动"},{"en":"Quadratic equations","zh":"二次方程"},{"en":"Trigonometric identities","zh":"三角恒等式"}],
+      "steps": [
+        "The velocity components are $u\\sin\\alpha$ horizontally and $u\\cos\\alpha$ vertically. Eliminating time from $x=ut\\sin\\alpha$, $y=ut\\cos\\alpha-gt^2/2$ gives $y=x\\cot\\alpha-gx^2(1+\\cot^2\\alpha)/(2u^2)$.",
+        "Insert $(x,y)=(h\\tan\\beta,h)$ and use $k=2u^2/(gh)$; simplification produces the required quadratic in $c=\\cot\\alpha$.",
+        "Vieta gives $c_1+c_2=k\\cot\\beta$ and $c_1c_2=1+k\\cot^2\\beta$. Therefore $\\cot(\\alpha_1+\\alpha_2)=(c_1c_2-1)/(c_1+c_2)=\\cot\\beta$. Both roots are positive, so both launch angles are acute and the range fixes $\\alpha_1+\\alpha_2=\\beta$.",
+        "A positive discriminant gives $k^2-4k-4\\tan^2\\beta>0$. Its roots are $2\\pm2\\sec\\beta$; since $k>0$ and the lower root is negative, $k>2(1+\\sec\\beta)$.",
+        "The maximum vertical height is $u^2\\cos^2\\alpha/(2g)$ and must be at least $h$. Rearranging with the definition of $k$ gives $k\\cos^2\\alpha\\ge4$, i.e. $k\\ge4\\sec^2\\alpha$."
+      ],
+      "stepsZh": [
+        "初速度水平、竖直分量分别为 $u\\sin\\alpha$ 与 $u\\cos\\alpha$。由 $x=ut\\sin\\alpha$、$y=ut\\cos\\alpha-gt^2/2$ 消去时间，得 $y=x\\cot\\alpha-gx^2(1+\\cot^2\\alpha)/(2u^2)$。",
+        "代入 $(x,y)=(h\\tan\\beta,h)$，再用 $k=2u^2/(gh)$ 化简，即得关于 $c=\\cot\\alpha$ 的题设二次方程。",
+        "由韦达定理，$c_1+c_2=k\\cot\\beta$、$c_1c_2=1+k\\cot^2\\beta$。所以 $\\cot(\\alpha_1+\\alpha_2)=(c_1c_2-1)/(c_1+c_2)=\\cot\\beta$。两根均为正，故两个发射角均为锐角；结合范围得到 $\\alpha_1+\\alpha_2=\\beta$。",
+        "判别式为正给出 $k^2-4k-4\\tan^2\\beta>0$，其两根为 $2\\pm2\\sec\\beta$。因 $k>0$ 且较小根为负，故 $k>2(1+\\sec\\beta)$。",
+        "竖直方向最高高度为 $u^2\\cos^2\\alpha/(2g)$，它至少为 $h$。结合 $k$ 的定义整理，得到 $k\\cos^2\\alpha\\ge4$，即 $k\\ge4\\sec^2\\alpha$。"
+      ]
+    }]
+  },
+  "step-2019-p1-q11": {
+    "summary": "(i) Two people repeatedly toss independent coins with head probability $p$ and tail probability $q=1-p$. They decide for a hotel on two heads, a tea shop on two tails, and otherwise repeat. Prove that the decision occurs on round $n$ with probability $(p^2+q^2)(2pq)^{n-1}$ and by round $n$ with probability at least $1-2^{-n}$. (ii) Three people toss once; unanimity decides. Otherwise the two matching tossers toss again while the odd person turns over the coin. Prove that a decision is made by round two with probability at least $7/16$ for every $p$.",
+    "summaryZh": "(i) 两人反复独立抛掷正面概率为 $p$、反面概率为 $q=1-p$ 的硬币；两枚均正面则去酒店，均反面则去茶馆，否则进入下一轮。证明恰在第 $n$ 轮决定的概率为 $(p^2+q^2)(2pq)^{n-1}$，且不迟于第 $n$ 轮决定的概率至少为 $1-2^{-n}$。(ii) 三人第一轮均抛一次；全同则决定，否则两名结果相同者再抛，另一人把硬币翻面。证明对任意 $p$，不迟于第二轮决定的概率至少为 $7/16$。",
+    "answer": "Part (i): $P(T=n)=(p^2+q^2)(2pq)^{n-1}$ and $P(T\\le n)=1-(2pq)^n\\ge1-2^{-n}$. Part (ii): $P(T\\le2)=1-9p^2q^2\\ge7/16$.",
+    "answerZh": "(i) $P(T=n)=(p^2+q^2)(2pq)^{n-1}$，且 $P(T\\le n)=1-(2pq)^n\\ge1-2^{-n}$。(ii) $P(T\\le2)=1-9p^2q^2\\ge7/16$。",
+    "sourceUrl": "https://step.maths.org/questions/19-s1-q11",
+    "methods": [{
+      "title": "Geometric stopping and the bound on $pq$", "titleZh": "几何停止时间与 $pq$ 的上界",
+      "credit": "Problem outline independently rewritten from 2019 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Geometric distribution","zh":"几何分布"},{"en":"Independent events","zh":"独立事件"},{"en":"AM-GM inequality","zh":"均值不等式"}],
+      "steps": [
+        "In one two-person round, the decision probability is $p^2+q^2$ and the continuation probability is $2pq$. Independence across rounds gives $(2pq)^{n-1}(p^2+q^2)$.",
+        "The complement of deciding by round $n$ is $n$ consecutive continuations, so $P(T\\le n)=1-(2pq)^n$. Since $pq\\le(p+q)^2/4=1/4$, this is at least $1-2^{-n}$.",
+        "For three people, the first-round decision probability is $p^3+q^3$. The outcomes with two heads and one tail have probability $3p^2q$ and decide next round with conditional probability $p^2$, contributing $3p^4q$; symmetrically the other route contributes $3pq^4$.",
+        "Thus $P(T\\le2)=(p^3+q^3)+3pq(p^3+q^3)$. Since $p^3+q^3=1-3pq$, this simplifies to $1-9p^2q^2$.",
+        "Again $pq\\le1/4$, so $P(T\\le2)\\ge1-9/16=7/16$, with equality for a fair coin."
+      ],
+      "stepsZh": [
+        "两人情形的一轮中，决定概率为 $p^2+q^2$，继续概率为 $2pq$。各轮独立，故恰在第 $n$ 轮决定的概率为 $(2pq)^{n-1}(p^2+q^2)$。",
+        "不迟于第 $n$ 轮决定的补事件是连续 $n$ 轮都继续，所以 $P(T\\le n)=1-(2pq)^n$。由 $pq\\le(p+q)^2/4=1/4$，该概率至少为 $1-2^{-n}$。",
+        "三人情形中，第一轮决定概率为 $p^3+q^3$。两正一反的概率为 $3p^2q$，下一轮决定的条件概率为 $p^2$，贡献 $3p^4q$；对称地，另一种情形贡献 $3pq^4$。",
+        "所以 $P(T\\le2)=(p^3+q^3)+3pq(p^3+q^3)$。利用 $p^3+q^3=1-3pq$，化为 $1-9p^2q^2$。",
+        "再次使用 $pq\\le1/4$，得到 $P(T\\le2)\\ge1-9/16=7/16$；等号在公平硬币时取得。"
+      ]
+    }]
+  }
+}
