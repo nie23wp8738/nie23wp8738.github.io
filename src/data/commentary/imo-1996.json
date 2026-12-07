@@ -1,0 +1,212 @@
+{
+  "imo-1996-q1": {
+    "summary": "A $20\\times12$ board is divided into unit squares. A move between squares is allowed when the distance between their centers is $\\sqrt r$. Starting at the corner square at $A$, one wants to reach the corner square at $B$, where $AB=20$. (a) Prove this is impossible if $2\\mid r$ or $3\\mid r$. (b) Prove it is possible for $r=73$. (c) Decide whether it is possible for $r=97$.",
+    "summaryZh": "把一个 $20\\times12$ 的矩形棋盘分成单位方格。若两个方格中心的距离为 $\\sqrt r$，则允许从一个方格跳到另一个方格。要求从以 $A$ 为顶点的角方格到达以 $B$ 为顶点的角方格，其中 $AB=20$。（a）证明当 $2\\mid r$ 或 $3\\mid r$ 时不可能；（b）证明 $r=73$ 时可以；（c）判断 $r=97$ 时是否可以。",
+    "answer": "(a) Impossible when $2\\mid r$ or $3\\mid r$. (b) Possible for $r=73$. (c) Impossible for $r=97$.",
+    "answerZh": "（a）当 $2\\mid r$ 或 $3\\mid r$ 时不可能；（b）$r=73$ 时可以；（c）$r=97$ 时不可能。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1996/1996_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Coordinate invariants and an explicit route",
+        "titleZh": "坐标不变量与显式路线",
+        "topics": [
+          {"en": "Modular invariants", "zh": "模不变量"},
+          {"en": "Lattice geometry", "zh": "格点几何"},
+          {"en": "Constructive path", "zh": "构造路径"}
+        ],
+        "steps": [
+          "Label square centers by $(x,y)$ with $0\\le x\\le19$ and $0\\le y\\le11$. The start and target are $(0,0)$ and $(19,0)$. A move has integer displacement $(u,v)$ satisfying $u^2+v^2=r$.",
+          "If $2\\mid r$, then $u+v\\equiv u^2+v^2\\equiv0\\pmod2$. Hence the parity of $x+y$ is invariant, but it is $0$ at $(0,0)$ and $1$ at $(19,0)$.",
+          "If $3\\mid r$, the only quadratic residues modulo $3$ are $0,1$, so $u^2+v^2\\equiv0\\pmod3$ forces $3\\mid u$ and $3\\mid v$. Every reachable column then has $x\\equiv0\\pmod3$, whereas $19\\equiv1\\pmod3$. This proves (a).",
+          "For $r=73=3^2+8^2$, every displacement with absolute coordinates $3,8$ is legal. The route $$(0,0)\\to(3,8)\\to(11,5)\\to(3,2)\\to(0,10)\\to(8,7)\\to(0,4)\\to(8,1)\\to(11,9)\\to(3,6)\\to(11,3)\\to(19,0)$$ stays inside the board and proves (b).",
+          "For $r=97$, checking the even coordinate among $0,2,4,6,8$ shows that the only sum-of-two-squares form is $97=4^2+9^2$. Define $$C(x,y)=x+\\left\\lfloor\\frac y4\\right\\rfloor\\pmod2.$$",
+          "A move $(\\pm9,\\pm4)$ changes both terms of $C$ by odd amounts. A move $(\\pm4,\\pm9)$ can only join rows $0,1,2$ to rows $9,10,11$, so it changes $\\lfloor y/4\\rfloor$ by $2$ while changing $x$ by an even amount. Thus $C$ is invariant. Since $C(0,0)=0$ and $C(19,0)=1$, part (c) is impossible."
+        ],
+        "stepsZh": [
+          "用 $(x,y)$ 标记方格中心，其中 $0\\le x\\le19$，$0\\le y\\le11$。起点、终点分别为 $(0,0)$ 与 $(19,0)$。一次跳跃的整数位移 $(u,v)$ 满足 $u^2+v^2=r$。",
+          "若 $2\\mid r$，则 $u+v\\equiv u^2+v^2\\equiv0\\pmod2$，故 $x+y$ 的奇偶性不变；但它在 $(0,0)$ 处为偶，在 $(19,0)$ 处为奇。",
+          "若 $3\\mid r$，模 $3$ 的平方剩余只有 $0,1$，所以 $u^2+v^2\\equiv0\\pmod3$ 必推出 $3\\mid u$ 且 $3\\mid v$。于是所有可达方格都满足 $x\\equiv0\\pmod3$，而 $19\\equiv1\\pmod3$。这证明（a）。",
+          "对 $r=73=3^2+8^2$，绝对坐标差为 $3,8$ 的每一步均合法。路线 $$(0,0)\\to(3,8)\\to(11,5)\\to(3,2)\\to(0,10)\\to(8,7)\\to(0,4)\\to(8,1)\\to(11,9)\\to(3,6)\\to(11,3)\\to(19,0)$$ 始终位于棋盘内，因此（b）成立。",
+          "对 $r=97$，逐一检查偶坐标差 $0,2,4,6,8$，可知唯一的平方和分解为 $97=4^2+9^2$。定义 $$C(x,y)=x+\\left\\lfloor\\frac y4\\right\\rfloor\\pmod2.$$",
+          "位移 $(\\pm9,\\pm4)$ 使 $C$ 的两项都改变奇数；位移 $(\\pm4,\\pm9)$ 只能连接第 $0,1,2$ 行与第 $9,10,11$ 行，使 $\\lfloor y/4\\rfloor$ 改变 $2$，而 $x$ 改变偶数。因此 $C$ 不变。由于 $C(0,0)=0$、$C(19,0)=1$，（c）不可能。"
+        ],
+        "credit": "Official IMO 1996 problem; site-original bilingual invariant proof, checked against the published Scholes-archive route and invariant."
+      }
+    ]
+  },
+  "imo-1996-q2": {
+    "summary": "A point $P$ lies inside triangle $ABC$ and satisfies $\\angle APB-\\angle ACB=\\angle APC-\\angle ABC$. Let $D,E$ be the incenters of triangles $APB,APC$, respectively. Prove that $AP,BD,CE$ are concurrent.",
+    "summaryZh": "点 $P$ 位于三角形 $ABC$ 内部，且满足 $\\angle APB-\\angle ACB=\\angle APC-\\angle ABC$。分别以 $D,E$ 表示三角形 $APB,APC$ 的内心。证明 $AP,BD,CE$ 三线共点。",
+    "answer": "$AP,BD,CE$ meet at one point.",
+    "answerZh": "$AP,BD,CE$ 三线共点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1996/1996_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "A circumcircle converts the angle condition into a ratio",
+        "titleZh": "用外接圆把角条件转化为边比",
+        "topics": [
+          {"en": "Cyclic angles", "zh": "圆周角"},
+          {"en": "Sine rule", "zh": "正弦定理"},
+          {"en": "Angle bisector theorem", "zh": "角平分线定理"}
+        ],
+        "steps": [
+          "Let the ray $AP$ meet the circumcircle of $ABC$ again at $K$. Since $P$ is interior, the order on the ray is $A,P,K$, and $K$ lies on the arc $BC$ not containing $A$.",
+          "Put $\\beta=\\angle ABC$ and $\\gamma=\\angle ACB$. Inscribed angles give $\\angle BKP=\\gamma$ and $\\angle CKP=\\beta$. Because $PA$ and $PK$ are opposite rays, triangle angle sums give $$\\angle PBK=\\angle APB-\\gamma,\\qquad \\angle PCK=\\angle APC-\\beta.$$",
+          "The hypothesis therefore says $\\angle PBK=\\angle PCK$; denote the common angle by $\\delta$. Applying the sine rule in triangles $BPK$ and $CPK$ yields $$\\frac{PB}{\\sin\\gamma}=\\frac{PK}{\\sin\\delta}=\\frac{PC}{\\sin\\beta}.$$",
+          "The sine rule in triangle $ABC$ also gives $AB/AC=\\sin\\gamma/\\sin\\beta$. Hence $$\\frac{PB}{PC}=\\frac{AB}{AC},\\qquad \\frac{AB}{PB}=\\frac{AC}{PC}.\\tag{1}$$",
+          "Since $D$ and $E$ are incenters, $BD$ and $CE$ are the internal angle bisectors at $B$ in triangle $ABP$ and at $C$ in triangle $ACP$. Let them meet $AP$ at $X$ and $Y$.",
+          "By the angle bisector theorem and (1), $$\\frac{AX}{XP}=\\frac{AB}{BP}=\\frac{AC}{CP}=\\frac{AY}{YP}.$$ Both $X,Y$ lie on the same segment $AP$, and a point on that segment is uniquely determined by this ratio. Thus $X=Y$, proving the concurrence."
+        ],
+        "stepsZh": [
+          "令射线 $AP$ 再次与三角形 $ABC$ 的外接圆交于 $K$。由于 $P$ 在三角形内部，射线上点的顺序为 $A,P,K$，且 $K$ 位于不含 $A$ 的弧 $BC$ 上。",
+          "记 $\\beta=\\angle ABC$、$\\gamma=\\angle ACB$。由圆周角定理，$\\angle BKP=\\gamma$、$\\angle CKP=\\beta$。又因 $PA,PK$ 为反向射线，三角形内角和给出 $$\\angle PBK=\\angle APB-\\gamma,\\qquad \\angle PCK=\\angle APC-\\beta.$$",
+          "题设于是等价于 $\\angle PBK=\\angle PCK$，把公共角记为 $\\delta$。分别在三角形 $BPK,CPK$ 中使用正弦定理，得到 $$\\frac{PB}{\\sin\\gamma}=\\frac{PK}{\\sin\\delta}=\\frac{PC}{\\sin\\beta}.$$",
+          "在三角形 $ABC$ 中使用正弦定理，又有 $AB/AC=\\sin\\gamma/\\sin\\beta$。因此 $$\\frac{PB}{PC}=\\frac{AB}{AC},\\qquad \\frac{AB}{PB}=\\frac{AC}{PC}.\\tag{1}$$",
+          "因为 $D,E$ 是内心，所以 $BD,CE$ 分别是三角形 $ABP$ 在 $B$ 处、三角形 $ACP$ 在 $C$ 处的内角平分线。设它们与 $AP$ 分别交于 $X,Y$。",
+          "由角平分线定理和式（1），$$\\frac{AX}{XP}=\\frac{AB}{BP}=\\frac{AC}{CP}=\\frac{AY}{YP}.$$ 点 $X,Y$ 都在同一线段 $AP$ 上，而给定内分比唯一确定一个点，故 $X=Y$，三线共点得证。"
+        ],
+        "credit": "Official IMO 1996 problem; bilingual expansion of the standard circumcircle and angle-bisector proof."
+      }
+    ]
+  },
+  "imo-1996-q3": {
+    "summary": "Let $S$ be the nonnegative integers. Find all functions $f:S\\to S$ satisfying $$f(m+f(n))=f(f(m))+f(n)$$ for all $m,n\\in S$.",
+    "summaryZh": "设 $S$ 为非负整数集合。求所有满足 $$f(m+f(n))=f(f(m))+f(n)$$（对一切 $m,n\\in S$）的函数 $f:S\\to S$。",
+    "answer": "Besides $f\\equiv0$, choose any positive integer $d$ and any $c_0,\\ldots,c_{d-1}\\in S$ with $c_0=0$; then $$f(qd+r)=d(q+c_r)\\quad(q\\ge0,\\ 0\\le r<d),$$ and these are all solutions.",
+    "answerZh": "除零函数外，任取正整数 $d$ 及 $c_0,\\ldots,c_{d-1}\\in S$，其中 $c_0=0$，定义 $$f(qd+r)=d(q+c_r)\\quad(q\\ge0,\\ 0\\le r<d).$$ 这些且仅这些函数满足条件。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1996/1996_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Idempotence and the least positive value",
+        "titleZh": "幂等性与最小正函数值",
+        "topics": [
+          {"en": "Functional equations", "zh": "函数方程"},
+          {"en": "Minimality", "zh": "最小性方法"},
+          {"en": "Residue classes", "zh": "剩余类"}
+        ],
+        "steps": [
+          "Taking $m=n=0$ gives $f(0)=0$. Then $m=0$ gives $f(f(n))=f(n)$, so the original equation reduces to $$f(m+f(n))=f(m)+f(n).\\tag{1}$$",
+          "The zero function works. Otherwise let $d$ be the least positive value attained by $f$, and choose $t$ with $f(t)=d$. Substitution into (1) gives $f(m+d)=f(m)+d$ for every $m$.",
+          "Iterating and writing an input by division with remainder gives $$f(qd+r)=qd+f(r)\\qquad(q\\ge0,\\ 0\\le r<d).\\tag{2}$$",
+          "Write $f(r)=kd+s$ with $0\\le s<d$. Idempotence and (2) imply $$kd+s=f(r)=f(f(r))=f(kd+s)=kd+f(s),$$ so $f(s)=s$. If $s>0$, this is a positive value smaller than $d$, a contradiction. Hence $s=0$.",
+          "Thus each $f(r)$ is $dc_r$ for some $c_r\\in S$, with $c_0=0$, and (2) becomes the displayed family in the answer. This proves necessity.",
+          "Conversely, every function in that family has values divisible by $d$ and satisfies $f(kd)=kd$. Writing $m=qd+r$ and $f(n)=kd$, one gets $$f(m+f(n))=d(q+k+c_r)=f(m)+f(n)=f(f(m))+f(n).$$ Hence all listed functions work, completing the classification."
+        ],
+        "stepsZh": [
+          "令 $m=n=0$，得到 $f(0)=0$。再令 $m=0$，得到 $f(f(n))=f(n)$，所以原方程化为 $$f(m+f(n))=f(m)+f(n).\\tag{1}$$",
+          "零函数显然成立。以下设函数不恒为零，令 $d$ 为 $f$ 所取到的最小正值，并取 $t$ 使 $f(t)=d$。代入式（1）得对所有 $m$ 都有 $f(m+d)=f(m)+d$。",
+          "反复使用该式，并对自变量作带余除法，得到 $$f(qd+r)=qd+f(r)\\qquad(q\\ge0,\\ 0\\le r<d).\\tag{2}$$",
+          "写成 $f(r)=kd+s$，其中 $0\\le s<d$。由幂等性和式（2），$$kd+s=f(r)=f(f(r))=f(kd+s)=kd+f(s),$$ 因而 $f(s)=s$。若 $s>0$，则出现小于 $d$ 的正函数值，矛盾，所以 $s=0$。",
+          "因此每个 $f(r)$ 都可写成 $dc_r$，其中 $c_r\\in S$，且 $c_0=0$；式（2）正好变成答案中的函数族，必要性得证。",
+          "反过来，该函数族的所有函数值均为 $d$ 的倍数，并满足 $f(kd)=kd$。若 $m=qd+r$ 且 $f(n)=kd$，则 $$f(m+f(n))=d(q+k+c_r)=f(m)+f(n)=f(f(m))+f(n).$$ 所以所列函数全部成立，分类完成。"
+        ],
+        "credit": "Official IMO 1996 problem; site-original bilingual classification proof, checked against the standard least-positive-value solution."
+      }
+    ]
+  },
+  "imo-1996-q4": {
+    "summary": "Positive integers $a,b$ are such that $15a+16b$ and $16a-15b$ are both positive perfect squares. Find the least possible value of the smaller square.",
+    "summaryZh": "正整数 $a,b$ 使 $15a+16b$ 与 $16a-15b$ 都是正整数的平方。求这两个平方数中较小者的最小可能值。",
+    "answer": "$481^2=231361$.",
+    "answerZh": "$481^2=231361$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1996/1996_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Force both square roots to be multiples of 481",
+        "titleZh": "证明两个平方根都必须是 481 的倍数",
+        "topics": [
+          {"en": "Quadratic residues", "zh": "二次剩余"},
+          {"en": "Fermat's little theorem", "zh": "费马小定理"},
+          {"en": "Sharp construction", "zh": "达到下界的构造"}
+        ],
+        "steps": [
+          "Write $$x^2=15a+16b,\\qquad y^2=16a-15b,$$ with positive integers $x,y$. Eliminating $a,b$ gives $$x^2-31y^2=481(b-a),$$ and hence $x^2\\equiv31y^2\\pmod{481}$.",
+          "Factor $481=13\\cdot37$. For either $p=13$ or $p=37$, we have $31^2+1=2\\cdot13\\cdot37$, so $31^2\\equiv-1\\pmod p$.",
+          "Suppose $p\\nmid y$. Then also $p\\nmid x$. Raise $x^2\\equiv31y^2$ to the power $(p-1)/2$ and use Fermat's theorem: $$1\\equiv31^{(p-1)/2}=(-1)^{(p-1)/4}=-1\\pmod p,$$ because $(p-1)/4$ is $3$ or $9$. This is impossible.",
+          "Therefore $p\\mid y$, and then $x^2\\equiv31y^2\\pmod p$ gives $p\\mid x$. This holds for both primes, so $481\\mid x$ and $481\\mid y$.",
+          "Since $x,y$ are positive, both squares are at least $481^2$, so the smaller square is at least $231361$.",
+          "The bound is attained by $a=31\\cdot481$ and $b=481$: $$15a+16b=(15\\cdot31+16)481=481^2,$$ $$16a-15b=(16\\cdot31-15)481=481^2.$$ Hence the least value is exactly $481^2$."
+        ],
+        "stepsZh": [
+          "令 $$x^2=15a+16b,\\qquad y^2=16a-15b,$$ 其中 $x,y$ 为正整数。消去 $a,b$ 得 $$x^2-31y^2=481(b-a),$$ 因而 $x^2\\equiv31y^2\\pmod{481}$。",
+          "分解 $481=13\\cdot37$。对 $p=13$ 或 $p=37$，由 $31^2+1=2\\cdot13\\cdot37$ 可得 $31^2\\equiv-1\\pmod p$。",
+          "假设 $p\\nmid y$，则也有 $p\\nmid x$。把同余式 $x^2\\equiv31y^2$ 提到 $(p-1)/2$ 次方并使用费马小定理，得到 $$1\\equiv31^{(p-1)/2}=(-1)^{(p-1)/4}=-1\\pmod p,$$ 因为 $(p-1)/4$ 等于 $3$ 或 $9$。矛盾。",
+          "因此 $p\\mid y$，再由 $x^2\\equiv31y^2\\pmod p$ 得 $p\\mid x$。这对两个素数都成立，所以 $481\\mid x$ 且 $481\\mid y$。",
+          "因为 $x,y$ 均为正数，两个平方都不小于 $481^2$，所以较小的平方至少为 $231361$。",
+          "取 $a=31\\cdot481$、$b=481$ 可达到下界：$$15a+16b=(15\\cdot31+16)481=481^2,$$ $$16a-15b=(16\\cdot31-15)481=481^2.$$ 因此最小值恰为 $481^2$。"
+        ],
+        "credit": "Official IMO 1996 problem; site-original bilingual residue proof, independently arithmetic-checked."
+      }
+    ]
+  },
+  "imo-1996-q5": {
+    "summary": "A convex hexagon $ABCDEF$ satisfies $AB\\parallel DE$, $BC\\parallel EF$, and $CD\\parallel FA$. Let $R_A,R_C,R_E$ be the circumradii of triangles $FAB,BCD,DEF$, and let $P$ be the hexagon's perimeter. Prove $$R_A+R_C+R_E\\ge P/2.$$",
+    "summaryZh": "凸六边形 $ABCDEF$ 满足 $AB\\parallel DE$、$BC\\parallel EF$、$CD\\parallel FA$。设 $R_A,R_C,R_E$ 分别为三角形 $FAB,BCD,DEF$ 的外接圆半径，$P$ 为六边形周长。证明 $$R_A+R_C+R_E\\ge P/2.$$",
+    "answer": "$R_A+R_C+R_E\\ge P/2$, with equality for a regular hexagon.",
+    "answerZh": "$R_A+R_C+R_E\\ge P/2$；正六边形取等号。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1996/1996_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Perpendicular projections and the closure relation",
+        "titleZh": "垂直投影与闭合向量关系",
+        "topics": [
+          {"en": "Extended sine rule", "zh": "正弦定理"},
+          {"en": "Vector projections", "zh": "向量投影"},
+          {"en": "Algebraic inequalities", "zh": "代数不等式"}
+        ],
+        "steps": [
+          "Write $a=AB,b=BC,c=CD,d=DE,e=EF,f=FA$. Let the successive direction changes between the first three sides be positive angles $\\alpha,\\beta,\\gamma$ with $\\alpha+\\beta+\\gamma=\\pi$, and put $x=\\sin\\alpha$, $y=\\sin\\beta$, $z=\\sin\\gamma$.",
+          "Project $\\overrightarrow{FB}=\\overrightarrow{FA}+\\overrightarrow{AB}$ perpendicular to $BC$; its two summands contribute in the same direction, so $FB\\ge ax+fy$. Similarly, $$BD\\ge bx+cz,\\qquad DF\\ge dz+ey.$$",
+          "The interior angles at $A,C,E$ are $\\pi-\\gamma,\\pi-\\beta,\\pi-\\alpha$. By the extended sine rule, $$2(R_A+R_C+R_E)=\\frac{FB}{z}+\\frac{BD}{y}+\\frac{DF}{x}\\ge S,$$ where $$S=a\\frac{x}{z}+d\\frac{z}{x}+b\\frac{x}{y}+e\\frac{y}{x}+c\\frac{z}{y}+f\\frac{y}{z}.\\tag{1}$$",
+          "Closure of the directed hexagon gives $(a-d)\\mathbf u+(b-e)\\mathbf v+(c-f)\\mathbf w=0$ for unit vectors in the first three side directions. Taking two perpendicular components shows that for some real $t$, $$a-d=ty,\\qquad e-b=tz,\\qquad c-f=tx.\\tag{2}$$",
+          "Let $a_0=\\min(a,d)$, $b_0=\\min(b,e)$, $c_0=\\min(c,f)$, and $h=|t|$. Equation (2) gives $$P=2(a_0+b_0+c_0)+h(x+y+z).$$ Substitution into (1), regardless of the sign of $t$, gives $$S=a_0\\left(\\frac{x}{z}+\\frac{z}{x}\\right)+b_0\\left(\\frac{x}{y}+\\frac{y}{x}\\right)+c_0\\left(\\frac{z}{y}+\\frac{y}{z}\\right)+h\\left(\\frac{xy}{z}+\\frac{yz}{x}+\\frac{zx}{y}\\right).$$",
+          "Each reciprocal pair is at least $2$, while $$\\frac{xy}{z}+\\frac{yz}{x}+\\frac{zx}{y}-(x+y+z)=\\frac{(xy-yz)^2+(yz-zx)^2+(zx-xy)^2}{2xyz}\\ge0.$$ Therefore $S\\ge P$, so $2(R_A+R_C+R_E)\\ge P$. A regular hexagon shows equality is attainable."
+        ],
+        "stepsZh": [
+          "记 $a=AB,b=BC,c=CD,d=DE,e=EF,f=FA$。设前三条边的相继转角为正角 $\\alpha,\\beta,\\gamma$，其中 $\\alpha+\\beta+\\gamma=\\pi$，并令 $x=\\sin\\alpha$、$y=\\sin\\beta$、$z=\\sin\\gamma$。",
+          "把 $\\overrightarrow{FB}=\\overrightarrow{FA}+\\overrightarrow{AB}$ 投影到垂直于 $BC$ 的方向；两个分量同向，因此 $FB\\ge ax+fy$。同理，$$BD\\ge bx+cz,\\qquad DF\\ge dz+ey.$$",
+          "$A,C,E$ 处的内角分别为 $\\pi-\\gamma,\\pi-\\beta,\\pi-\\alpha$。由正弦定理，$$2(R_A+R_C+R_E)=\\frac{FB}{z}+\\frac{BD}{y}+\\frac{DF}{x}\\ge S,$$ 其中 $$S=a\\frac{x}{z}+d\\frac{z}{x}+b\\frac{x}{y}+e\\frac{y}{x}+c\\frac{z}{y}+f\\frac{y}{z}.\\tag{1}$$",
+          "有向六边形闭合给出 $(a-d)\\mathbf u+(b-e)\\mathbf v+(c-f)\\mathbf w=0$，其中三个单位向量分别沿前三条边。取两个垂直分量可知存在实数 $t$ 使 $$a-d=ty,\\qquad e-b=tz,\\qquad c-f=tx.\\tag{2}$$",
+          "令 $a_0=\\min(a,d)$、$b_0=\\min(b,e)$、$c_0=\\min(c,f)$、$h=|t|$。由式（2），$$P=2(a_0+b_0+c_0)+h(x+y+z).$$ 把式（2）代入式（1），无论 $t$ 正负，均得到 $$S=a_0\\left(\\frac{x}{z}+\\frac{z}{x}\\right)+b_0\\left(\\frac{x}{y}+\\frac{y}{x}\\right)+c_0\\left(\\frac{z}{y}+\\frac{y}{z}\\right)+h\\left(\\frac{xy}{z}+\\frac{yz}{x}+\\frac{zx}{y}\\right).$$",
+          "每一对互为倒数的项之和至少为 $2$，并且 $$\\frac{xy}{z}+\\frac{yz}{x}+\\frac{zx}{y}-(x+y+z)=\\frac{(xy-yz)^2+(yz-zx)^2+(zx-xy)^2}{2xyz}\\ge0.$$ 因此 $S\\ge P$，从而 $2(R_A+R_C+R_E)\\ge P$。正六边形表明等号可以达到。"
+        ],
+        "credit": "Official IMO 1996 problem; bilingual expansion of the projection-and-closure proof checked against the Scholes solution archive."
+      }
+    ]
+  },
+  "imo-1996-q6": {
+    "summary": "Positive integers $p,q,n$ satisfy $p+q<n$. Integers $x_0,x_1,\\ldots,x_n$ satisfy $x_0=x_n=0$, and every difference $x_i-x_{i-1}$ is either $p$ or $-q$. Prove that $x_i=x_j$ for some $i<j$ other than the pair $(0,n)$.",
+    "summaryZh": "正整数 $p,q,n$ 满足 $p+q<n$。整数 $x_0,x_1,\\ldots,x_n$ 满足 $x_0=x_n=0$，且每个差 $x_i-x_{i-1}$ 都等于 $p$ 或 $-q$。证明：存在不同于 $(0,n)$ 的指标对 $i<j$，使 $x_i=x_j$。",
+    "answer": "Such a repeated value always exists.",
+    "answerZh": "必定存在题述的重复值。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1996/1996_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Zero-sum cyclic windows of length $p+q$",
+        "titleZh": "长度为 $p+q$ 的零和循环窗口",
+        "topics": [
+          {"en": "Sliding windows", "zh": "滑动窗口"},
+          {"en": "Cyclic sequences", "zh": "循环序列"},
+          {"en": "Discrete intermediate value", "zh": "离散介值思想"}
+        ],
+        "steps": [
+          "Put $m=p+q<n$ and $a_k=x_k-x_{k-1}\\in\\{p,-q\\}$. Since $x_n=x_0$, $$\\sum_{k=1}^n a_k=0.$$ Extend $(a_k)$ periodically with period $n$.",
+          "For $r=0,1,\\ldots,n-1$, form the cyclic window sum $$S_r=\\sum_{k=1}^{m}a_{r+k}.$$ If the window contains $u$ terms equal to $p$, then $$S_r=up-(m-u)q=m(u-q),$$ so every $S_r$ is a multiple of $m$.",
+          "Moving the window one place changes only its entering and leaving terms, hence $$S_{r+1}-S_r=a_{r+m+1}-a_{r+1}\\in\\{-m,0,m\\}.$$",
+          "Across all $n$ cyclic windows, every $a_k$ is counted exactly $m$ times. Therefore $$\\sum_{r=0}^{n-1}S_r=m\\sum_{k=1}^{n}a_k=0.$$",
+          "Some $S_r$ must be zero. Otherwise their zero total forces both positive and negative window sums. Moving around the cyclic list, two adjacent terms would cross from positive to negative; but nonzero multiples of $m$ with opposite signs differ by at least $2m$, contradicting the one-step change bound.",
+          "If $r+m\\le n$, then $S_r=x_{r+m}-x_r=0$, giving the desired pair $(r,r+m)$. If $r+m>n$, periodicity gives $S_r=x_{r+m-n}-x_r=0$, giving $(r+m-n,r)$. In either case the index gap is $m<n$, so the pair is not $(0,n)$."
+        ],
+        "stepsZh": [
+          "令 $m=p+q<n$，并设 $a_k=x_k-x_{k-1}\\in\\{p,-q\\}$。由于 $x_n=x_0$，$$\\sum_{k=1}^n a_k=0.$$ 再把数列 $(a_k)$ 以周期 $n$ 循环延拓。",
+          "对 $r=0,1,\\ldots,n-1$，考虑循环窗口和 $$S_r=\\sum_{k=1}^{m}a_{r+k}.$$ 若窗口内有 $u$ 项等于 $p$，则 $$S_r=up-(m-u)q=m(u-q),$$ 所以每个 $S_r$ 都是 $m$ 的倍数。",
+          "窗口向前移动一格时只有一项进入、一项离开，因此 $$S_{r+1}-S_r=a_{r+m+1}-a_{r+1}\\in\\{-m,0,m\\}.$$",
+          "在全部 $n$ 个循环窗口中，每个 $a_k$ 恰被计算 $m$ 次。因此 $$\\sum_{r=0}^{n-1}S_r=m\\sum_{k=1}^{n}a_k=0.$$",
+          "必有某个 $S_r=0$。否则总和为零迫使窗口和中既有正数又有负数；沿循环序列移动时必有相邻两项从正跨到负。但两个异号的非零 $m$ 倍数之差至少为 $2m$，与单步变化至多 $m$ 矛盾。",
+          "若 $r+m\\le n$，则 $S_r=x_{r+m}-x_r=0$，所求指标为 $(r,r+m)$；若 $r+m>n$，由周期性有 $S_r=x_{r+m-n}-x_r=0$，所求指标为 $(r+m-n,r)$。两种情况下指标差都为 $m<n$，故不会是 $(0,n)$。"
+        ],
+        "credit": "Official IMO 1996 problem; site-original bilingual sliding-window proof, checked against the standard cyclic-block solution."
+      }
+    ]
+  }
+}
