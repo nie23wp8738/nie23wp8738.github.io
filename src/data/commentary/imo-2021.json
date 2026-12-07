@@ -1,0 +1,168 @@
+{
+  "imo-2021-q1": {
+    "summary": "Let $n\\ge100$ be an integer. The $n+1$ cards labelled $n,n+1,\\ldots,2n$ are divided arbitrarily into two piles. Prove that one pile contains two distinct cards whose labels have a perfect-square sum.",
+    "summaryZh": "设整数 $n\\ge100$。把分别写有 $n,n+1,\\ldots,2n$ 的 $n+1$ 张卡片任意分成两堆。证明：至少有一堆中存在两张不同卡片，其数字之和为完全平方数。",
+    "answer": "Such a pair always exists.",
+    "answerZh": "这样的卡片对必定存在。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2021/2021_eng.pdf#page=1",
+    "methods": [{
+      "title": "Construct a triangle of square-sum pairs",
+      "titleZh": "构造两两平方和的三张卡片",
+      "credit": "Official IMO 2021 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2021 solution notes.",
+      "topics": [{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Perfect squares","zh":"完全平方数"},{"en":"Covering intervals","zh":"区间覆盖"}],
+      "steps": [
+        "For an integer $k$, define $$a=2k^2-4k,\\qquad b=2k^2+1,\\qquad c=2k^2+4k.$$ Then $a<b<c$ and $$a+b=(2k-1)^2,\\quad a+c=(2k)^2,\\quad b+c=(2k+1)^2.$$ Thus any two of these three cards have a square sum.",
+        "All three labels lie in $[n,2n]$ precisely when $$k^2+2k\\le n\\le2k^2-4k.$$ Denote this integer interval by $I_k$.",
+        "The first useful interval is $I_9=[99,126]$. For every $k\\ge9$, $$2k^2-4k\\ge (k+1)^2+2(k+1),$$ so $I_k$ reaches at least the left endpoint of $I_{k+1}$. Their union therefore contains every integer $n\\ge99$.",
+        "Given $n\\ge100$, choose $k$ with $n\\in I_k$. The three cards $a,b,c$ are present. When they are placed into two piles, the pigeonhole principle puts two in the same pile; their sum is one of the three displayed squares."
+      ],
+      "stepsZh": [
+        "对整数 $k$ 定义 $$a=2k^2-4k,\\qquad b=2k^2+1,\\qquad c=2k^2+4k.$$ 则 $a<b<c$，并且 $$a+b=(2k-1)^2,\\quad a+c=(2k)^2,\\quad b+c=(2k+1)^2.$$ 因而这三个数中任意两个之和都是完全平方数。",
+        "三者都落在 $[n,2n]$ 中，当且仅当 $$k^2+2k\\le n\\le2k^2-4k.$$ 把这个整数区间记为 $I_k$。",
+        "第一个可用区间是 $I_9=[99,126]$。对每个 $k\\ge9$，都有 $$2k^2-4k\\ge (k+1)^2+2(k+1),$$ 所以 $I_k$ 至少覆盖到 $I_{k+1}$ 的左端点。这些区间的并集包含所有 $n\\ge99$。",
+        "给定 $n\\ge100$，取 $k$ 使 $n\\in I_k$。卡片 $a,b,c$ 均存在。把三张卡片放入两堆时，由抽屉原理，其中两张必在同一堆；它们的和就是上述三个平方数之一。"
+      ]
+    }]
+  },
+  "imo-2021-q2": {
+    "summary": "For arbitrary real numbers $x_1,\\ldots,x_n$, prove $$\\sum_{i=1}^n\\sum_{j=1}^n\\sqrt{|x_i-x_j|}\\le \\sum_{i=1}^n\\sum_{j=1}^n\\sqrt{|x_i+x_j|}.$$",
+    "summaryZh": "对任意实数 $x_1,\\ldots,x_n$，证明 $$\\sum_{i=1}^n\\sum_{j=1}^n\\sqrt{|x_i-x_j|}\\le \\sum_{i=1}^n\\sum_{j=1}^n\\sqrt{|x_i+x_j|}.$$",
+    "answer": "The stated inequality holds for every real $n$-tuple.",
+    "answerZh": "该不等式对任意实数 $n$ 元组成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2021/2021_eng.pdf#page=1",
+    "methods": [{
+      "title": "Shift to a minimum and remove a zero or opposite pair",
+      "titleZh": "平移到极小点并删去零元或相反数对",
+      "credit": "Official IMO 2021 problem; original bilingual exposition by DR.WANG, expanding the induction in Evan Chen's IMO 2021 solution notes.",
+      "topics": [{"en":"Induction","zh":"归纳法"},{"en":"Concavity","zh":"凹性"},{"en":"Translation invariance","zh":"平移不变性"}],
+      "steps": [
+        "Induct on $n$. The cases $n=0,1$ are immediate. Translate every variable by the same $t$. The left side is unchanged, while the right side becomes $$F(t)=\\sum_{i,j}\\sqrt{|x_i+x_j+2t|}.$$",
+        "Between consecutive values $t=-(x_i+x_j)/2$, each summand is the square root of a fixed-sign affine function and is concave. Hence $F$ is concave on each such interval. Since $F(t)\\to\\infty$ as $|t|\\to\\infty$, a global minimum occurs at an endpoint: after a minimizing translation, either some variable is $0$, or two variables are opposites.",
+        "If $x_r=0$, every ordered term involving $r$ contributes equally to both sides: $\\sqrt{|0-x_j|}=\\sqrt{|0+x_j|}$. Delete $x_r$ and apply the induction hypothesis to the remaining $n-1$ variables.",
+        "If $x_r=u$ and $x_s=-u$, delete both. For every remaining $z$, the two contributions are the same multiset on the two sides: $$\\sqrt{|u-z|}+\\sqrt{|-u-z|}=\\sqrt{|u+z|}+\\sqrt{|-u+z|}.$$ The internal terms for $u,-u$ also agree: the left has two copies of $\\sqrt{|2u|}$ off the diagonal, while the right has them on the diagonal.",
+        "After cancelling these equal contributions, the desired inequality is exactly the induction hypothesis for the remaining $n-2$ variables. This completes the induction."
+      ],
+      "stepsZh": [
+        "对 $n$ 归纳；$n=0,1$ 显然。把所有变量同时平移 $t$。左端不变，而右端成为 $$F(t)=\\sum_{i,j}\\sqrt{|x_i+x_j+2t|}.$$",
+        "在相邻的 $t=-(x_i+x_j)/2$ 之间，每一项都是固定符号仿射函数的平方根，因而为凹函数；所以 $F$ 在每个这样的区间上凹。又因 $|t|\\to\\infty$ 时 $F(t)\\to\\infty$，全局最小值必在某个端点取得。作该最优平移后，要么有一个变量为 $0$，要么有两个变量互为相反数。",
+        "若 $x_r=0$，所有涉及 $r$ 的有序项在两端贡献相同，因为 $\\sqrt{|0-x_j|}=\\sqrt{|0+x_j|}$。删去 $x_r$，对余下 $n-1$ 个变量使用归纳假设。",
+        "若 $x_r=u,x_s=-u$，删去这两个变量。对任意剩余变量 $z$，两端相关贡献是同一组数：$$\\sqrt{|u-z|}+\\sqrt{|-u-z|}=\\sqrt{|u+z|}+\\sqrt{|-u+z|}.$$ 对 $u,-u$ 的内部项也相等：左端在非对角位置有两个 $\\sqrt{|2u|}$，右端则在对角位置有这两项。",
+        "约去这些相等贡献后，所需不等式正是余下 $n-2$ 个变量的归纳假设，证明完成。"
+      ]
+    }]
+  },
+  "imo-2021-q3": {
+    "summary": "Let $D$ lie inside acute $\\triangle ABC$, where $AB>AC$ and $\\angle DAB=\\angle CAD$. Choose $E\\in AC$ and $F\\in AB$ so that $\\angle ADE=\\angle BCD$ and $\\angle FDA=\\angle DBC$. On line $AC$, choose $X$ with $CX=BX$. If $O_1,O_2$ are the circumcentres of $ADC$ and $EXD$, prove that $BC$, $EF$, and $O_1O_2$ are concurrent.",
+    "summaryZh": "在锐角三角形 $ABC$ 内取点 $D$，其中 $AB>AC$ 且 $\\angle DAB=\\angle CAD$。在边 $AC,AB$ 上分别取点 $E,F$，使 $\\angle ADE=\\angle BCD$、$\\angle FDA=\\angle DBC$；在直线 $AC$ 上取点 $X$，满足 $CX=BX$。若 $O_1,O_2$ 分别为三角形 $ADC$ 与 $EXD$ 的外心，证明直线 $BC,EF,O_1O_2$ 共点。",
+    "answer": "The three lines concur at $\\boxed{Z=BC\\cap EF}$.",
+    "answerZh": "三条直线共点于 $\\boxed{Z=BC\\cap EF}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2021/2021_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use a Miquel point and an inversion centred at the concurrence point",
+      "titleZh": "利用米克尔点与以共点为中心的反演",
+      "credit": "Official IMO 2021 problem; original bilingual exposition by DR.WANG, checked against Abdullahil Kafi's solution as recorded in Evan Chen's IMO 2021 notes.",
+      "topics": [{"en":"Isogonal conjugates","zh":"等角共轭"},{"en":"Miquel theorem","zh":"米克尔定理"},{"en":"Radical axes","zh":"根轴"},{"en":"Inversion","zh":"反演"}],
+      "steps": [
+        "Let $D'$ be the isogonal conjugate of $D$ in $\\triangle ABC$. Since $AD$ is the angle bisector, $A,D,D'$ are collinear. The defining angle conditions give cyclic quadrilaterals $CEDD'$ and $BFDD'$. Hence $$AE\\cdot AC=AD\\cdot AD'=AF\\cdot AB,$$ so $B,C,E,F$ are concyclic.",
+        "Put $Z=BC\\cap EF$. A directed-angle chase shows that the tangent at $D$ to $(BCD)$ is also tangent at $D$ to $(DEF)$. The radical axes of these two circles with $(BCEF)$ are $BC$ and $EF$, so the radical-centre theorem forces their common tangent to pass through $Z$. Consequently $$ZB\\cdot ZC=ZD^2=ZE\\cdot ZF.\\tag{1}$$",
+        "Use the standard Miquel configuration determined by the cyclic quadrilateral $BCEF$ and the opposite-side intersections $A=BF\\cap CE$, $Z=BC\\cap EF$. Let $M$ be its Miquel point. Then $A,M,Z$ are collinear, while $A,F,E,M$ and $Z,C,E,M$ are cyclic.",
+        "The Miquel angle relations, together with $BX=CX$ and $A,C,E,X$ collinear, give $$\\angle EMB=180^\\circ-2\\angle ACB=\\angle EXB.$$ Thus $B,X,M,E$ are concyclic.",
+        "Let $N\\ne D$ be the second intersection of $(ACD)$ and $(DEX)$, and put $R=AC\\cap BM$. Using the circle $BXME$, $$RA\\cdot RC=RM\\cdot RB=RE\\cdot RX.$$ Therefore $R$ lies on the radical axis $DN$ of $(ACD)$ and $(DEX)$. Moreover $RN\\cdot RD=RM\\cdot RB$, so $B,D,M,N$ are concyclic.",
+        "The three circles $(ACD)$, $(DEX)$, and $(BDMN)$ share the same radical axis $DN$; hence their centres are collinear. In particular $O_1,O_2$ and the centre of $(BDMN)$ lie on one line.",
+        "By (1) and the cyclic Miquel relation, also $ZM\\cdot ZA=ZE\\cdot ZF=ZD^2$. Thus inversion centred at $Z$ with radius $ZD$ swaps $A\\leftrightarrow M$, $C\\leftrightarrow B$, and fixes $D$; it sends $(ACD)$ to $(MBD)=(BDMN)$. The centres of two circles interchanged by such an inversion are collinear with $Z$. Combining this with the preceding centre line gives $Z\\in O_1O_2$. Since $Z$ already lies on $BC$ and $EF$, the required concurrence follows."
+      ],
+      "stepsZh": [
+        "设 $D'$ 是 $D$ 关于三角形 $ABC$ 的等角共轭点。由于 $AD$ 是角平分线，$A,D,D'$ 共线。题设角条件推出四边形 $CEDD'$ 与 $BFDD'$ 均共圆。因此 $$AE\\cdot AC=AD\\cdot AD'=AF\\cdot AB,$$ 从而 $B,C,E,F$ 共圆。",
+        "令 $Z=BC\\cap EF$。用有向角追踪可得：圆 $(BCD)$ 在 $D$ 点的切线也是圆 $(DEF)$ 在 $D$ 点的切线。这两个圆分别与圆 $(BCEF)$ 的根轴为 $BC,EF$，故由根心定理，公共切线通过 $Z$。于是 $$ZB\\cdot ZC=ZD^2=ZE\\cdot ZF.\\tag{1}$$",
+        "考虑圆内接四边形 $BCEF$ 及两组对边交点 $A=BF\\cap CE$、$Z=BC\\cap EF$ 所成的标准米克尔构型，设其米克尔点为 $M$。则 $A,M,Z$ 共线，并且 $A,F,E,M$ 与 $Z,C,E,M$ 分别共圆。",
+        "米克尔构型的角关系，再结合 $BX=CX$ 以及 $A,C,E,X$ 共线，给出 $$\\angle EMB=180^\\circ-2\\angle ACB=\\angle EXB.$$ 因此 $B,X,M,E$ 共圆。",
+        "设 $N\\ne D$ 为圆 $(ACD)$ 与 $(DEX)$ 的另一个交点，并令 $R=AC\\cap BM$。由圆 $BXME$，$$RA\\cdot RC=RM\\cdot RB=RE\\cdot RX.$$ 所以 $R$ 在圆 $(ACD)$ 与 $(DEX)$ 的根轴 $DN$ 上。又有 $RN\\cdot RD=RM\\cdot RB$，故 $B,D,M,N$ 共圆。",
+        "圆 $(ACD)$、$(DEX)$ 与 $(BDMN)$ 具有同一根轴 $DN$，所以三圆圆心共线。特别地，$O_1,O_2$ 与圆 $(BDMN)$ 的圆心在同一直线上。",
+        "由 (1) 和米克尔圆关系，还有 $ZM\\cdot ZA=ZE\\cdot ZF=ZD^2$。因此，以 $Z$ 为中心、$ZD$ 为半径的反演交换 $A\\leftrightarrow M$、$C\\leftrightarrow B$，并固定 $D$；它把圆 $(ACD)$ 变为圆 $(MBD)=(BDMN)$。被同一反演互换的两圆圆心与反演中心 $Z$ 共线。结合上一步的圆心线，得到 $Z\\in O_1O_2$。而 $Z$ 本就在 $BC$ 与 $EF$ 上，故三线共点。"
+      ]
+    }]
+  },
+  "imo-2021-q4": {
+    "summary": "A circle $\\Gamma$ with centre $I$ is tangent to all four sides of a convex quadrilateral $ABCD$. Let $\\Omega$ be the circumcircle of $AIC$. Lines $BA,BC,AD,CD$, extended respectively beyond $A,C,D,D$, meet $\\Omega$ again at $X,Z,Y,T$. Prove $$AD+DT+TX+XA=CD+DY+YZ+ZC.$$",
+    "summaryZh": "圆 $\\Gamma$ 的圆心为 $I$，且与凸四边形 $ABCD$ 的四条边都相切。设 $\\Omega$ 为三角形 $AIC$ 的外接圆。直线 $BA,BC,AD,CD$ 分别越过 $A,C,D,D$ 后与 $\\Omega$ 再交于 $X,Z,Y,T$。证明 $$AD+DT+TX+XA=CD+DY+YZ+ZC.$$",
+    "answer": "The two stated path lengths are equal.",
+    "answerZh": "题中两条折线路径的长度相等。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2021/2021_eng.pdf#page=2",
+    "methods": [{
+      "title": "Pair the four tangent lengths by two congruences",
+      "titleZh": "用两组全等配对四段切线长度",
+      "credit": "Official IMO 2021 problem; original bilingual exposition by DR.WANG, checked against the solution of Dominik Burek and Tomasz Ciesla in Evan Chen's IMO 2021 notes.",
+      "topics": [{"en":"Tangential quadrilaterals","zh":"切四边形"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Congruent triangles","zh":"全等三角形"},{"en":"Equal chords","zh":"等弦"}],
+      "steps": [
+        "Let $P,Q,R,S$ be the contact points of $\\Gamma$ with $AB,BC,CD,DA$, respectively. Then $CQIR$ is cyclic because its angles at $Q,R$ are right angles; also $C,I,T,Z$ lie on $\\Omega$.",
+        "The two cyclic quadrilaterals give, by a directed-angle chase, a spiral similarity taking $\\triangle IQZ$ to $\\triangle IRT$. Since $IQ=IR$ are radii of $\\Gamma$, the triangles are congruent. Hence $$ZQ=TR\\quad\\text{and}\\quad IZ=IT.\\tag{1}$$",
+        "The same argument at vertex $A$ gives $\\triangle IPX\\cong\\triangle ISY$, so $$XP=YS\\quad\\text{and}\\quad IX=IY.\\tag{2}$$",
+        "All five points $I,X,Y,Z,T$ lie on $\\Omega$. Equal chords $IX=IY$ and $IT=IZ$ give equal corresponding arcs, and therefore the remaining chords satisfy $$TX=YZ.\\tag{3}$$",
+        "Tangent lengths from the same vertex are equal: $AP=AS$, $CQ=CR$, and $DR=DS$. Using the point orders on the extended sides, $$\\begin{aligned}AD+DT+XA&=AD+(TR-DR)+(XP-AP)\\\\&=(AD-DR-AP)+TR+XP=TR+XP,\\end{aligned}$$ because $AD=AS+SD=AP+DR$.",
+        "Similarly, $$\\begin{aligned}CD+DY+ZC&=CD+(YS-SD)+(ZQ-QC)\\\\&=(CD-SD-QC)+YS+ZQ=YS+ZQ,\\end{aligned}$$ because $CD=CR+RD=CQ+SD$. By (1) and (2), $TR+XP=ZQ+YS$, so the two three-term expressions are equal. Equation (3) gives $TX=YZ$; adding these equal lengths proves the required identity."
+      ],
+      "stepsZh": [
+        "设 $P,Q,R,S$ 分别为圆 $\\Gamma$ 与边 $AB,BC,CD,DA$ 的切点。由于 $Q,R$ 处均为直角，$C,Q,I,R$ 共圆；同时 $C,I,T,Z$ 都在圆 $\\Omega$ 上。",
+        "对这两个圆内接四边形作有向角追踪，可得一个螺旋相似把 $\\triangle IQZ$ 变到 $\\triangle IRT$。又因 $IQ=IR$ 都是圆 $\\Gamma$ 的半径，两三角形全等。因此 $$ZQ=TR\\quad\\text{且}\\quad IZ=IT.\\tag{1}$$",
+        "在顶点 $A$ 处同理得到 $\\triangle IPX\\cong\\triangle ISY$，所以 $$XP=YS\\quad\\text{且}\\quad IX=IY.\\tag{2}$$",
+        "$I,X,Y,Z,T$ 五点都在圆 $\\Omega$ 上。等弦 $IX=IY$ 与 $IT=IZ$ 对应等弧，进而剩余两弦满足 $$TX=YZ.\\tag{3}$$",
+        "同一点引圆的两条切线等长，所以 $AP=AS$、$CQ=CR$、$DR=DS$。结合各点在延长线上的次序，$$\\begin{aligned}AD+DT+XA&=AD+(TR-DR)+(XP-AP)\\\\&=(AD-DR-AP)+TR+XP=TR+XP,\\end{aligned}$$ 因为 $AD=AS+SD=AP+DR$。",
+        "同理，$$\\begin{aligned}CD+DY+ZC&=CD+(YS-SD)+(ZQ-QC)\\\\&=(CD-SD-QC)+YS+ZQ=YS+ZQ,\\end{aligned}$$ 因为 $CD=CR+RD=CQ+SD$。由 (1)、(2) 有 $TR+XP=ZQ+YS$，故两边各自的前三项相等；再由 (3) 得 $TX=YZ$，把这两段等长加上即得原等式。"
+      ]
+    }]
+  },
+  "imo-2021-q5": {
+    "summary": "The walnuts numbered $1,2,\\ldots,2021$ occupy 2021 holes on a circle in arbitrary order. For $k=1,2,\\ldots,2021$, move $k$ swaps the two walnuts adjacent to walnut $k$. Prove that for some $k$, the two walnuts swapped on move $k$ have labels $a,b$ with $a<k<b$ (after interchanging $a,b$ if necessary).",
+    "summaryZh": "编号为 $1,2,\\ldots,2021$ 的核桃按任意顺序放在圆周上的 $2021$ 个洞中。对 $k=1,2,\\ldots,2021$，第 $k$ 步交换与编号 $k$ 的核桃相邻的两颗核桃。证明：存在某个 $k$，使该步交换的两颗核桃编号可记为 $a,b$，且 $a<k<b$。",
+    "answer": "At least one move must swap labels lying on opposite sides of its move number.",
+    "answerZh": "至少有一步所交换的两个编号分居该步编号的两侧。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2021/2021_eng.pdf#page=2",
+    "methods": [{
+      "title": "Threshold colouring and an even black block",
+      "titleZh": "阈值染色与偶数长度黑块",
+      "credit": "Official IMO 2021 problem; original bilingual exposition by DR.WANG, checked against the Spanish solution recorded in Evan Chen's IMO 2021 notes.",
+      "topics": [{"en":"Invariants","zh":"不变量"},{"en":"Parity","zh":"奇偶性"},{"en":"Cyclic blocks","zh":"圆周连续块"}],
+      "steps": [
+        "Assume for contradiction that no move has the required property. Just before move $k$, colour walnuts $1,\\ldots,k-1$ red and all others black. The two neighbours of walnut $k$ cannot lie on opposite sides of $k$, so they are either both red or both black.",
+        "Swapping two neighbours of the same colour does not change the circular colour pattern. After the swap, colour walnut $k$ red. Thus the alleged counterexample produces a binary process that begins all black and, at each step, changes a black position to red only when its two neighbours have the same colour.",
+        "After the first step, the remaining 2020 black positions form one positive even block. We claim that after every later step, as long as a black position remains, there is a positive even black block.",
+        "If the newly red position had two red neighbours, it was an isolated black block of length $1$, so an existing even block is untouched. If it had two black neighbours, it lay strictly inside a black block. When that block is split, the two new positive lengths add to one less than the old length. If the old length was even, one new length is even; if it was odd, the previously existing even block was elsewhere and remains.",
+        "Hence a positive even black block survives every step. After move 2021 all walnuts have been coloured red, leaving no black block, a contradiction. Therefore some move $k$ swaps labels $a<k<b$."
+      ],
+      "stepsZh": [
+        "反设每一步都不满足结论。在第 $k$ 步之前，把编号 $1,\\ldots,k-1$ 的核桃染红，其余染黑。编号 $k$ 两侧的核桃编号不可能分居 $k$ 两边，所以它们要么都为红色，要么都为黑色。",
+        "交换两个同色邻点不会改变圆周上的颜色排列。交换后再把编号 $k$ 的核桃染红。于是这个反例会产生如下二进制过程：初始全黑，每一步只能把一个两侧颜色相同的黑点改成红点。",
+        "第一步后，剩余的 $2020$ 个黑点组成一个正偶数长度的连续块。断言：以后每一步之后，只要仍有黑点，就必有一个正偶数长度的黑色连续块。",
+        "若新染红点的两侧都红，它原来是长度 $1$ 的孤立黑块，因此已有的偶数黑块不受影响。若两侧都黑，它位于某个黑块内部；该块被分成两个正长度黑块，两者长度之和比原长度少 $1$。若原块为偶数长，新块中恰有一个为偶数长；若原块为奇数长，先前存在的偶数块在别处，仍未改变。",
+        "所以每一步后都保留一个正偶数黑块。但第 $2021$ 步后所有核桃都已染红，不可能还有黑块，矛盾。因此必有某一步 $k$ 交换了满足 $a<k<b$ 的两颗核桃。"
+      ]
+    }]
+  },
+  "imo-2021-q6": {
+    "summary": "Let $m\\ge2$ be an integer, $A$ a finite set of integers, and $B_1,\\ldots,B_m$ subsets of $A$. If the sum of the elements of $B_k$ equals $m^k$ for every $1\\le k\\le m$, prove $|A|\\ge m/2$.",
+    "summaryZh": "设整数 $m\\ge2$，$A$ 是有限整数集合，$B_1,\\ldots,B_m$ 是 $A$ 的子集。若对每个 $1\\le k\\le m$，集合 $B_k$ 中所有元素之和等于 $m^k$，证明 $|A|\\ge m/2$。",
+    "answer": "$\\boxed{|A|\\ge m/2}$.",
+    "answerZh": "$\\boxed{|A|\\ge m/2}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2021/2021_eng.pdf#page=2",
+    "methods": [{
+      "title": "Encode multiples of $m$ by bounded coefficient vectors",
+      "titleZh": "用有界系数向量编码 $m$ 的倍数",
+      "credit": "Official IMO 2021 problem; original bilingual exposition by DR.WANG, checked against the Austrian base-$m$ solution in Evan Chen's IMO 2021 notes.",
+      "topics": [{"en":"Base representation","zh":"进位制表示"},{"en":"Double counting","zh":"双重计数"},{"en":"Injective encoding","zh":"单射编码"}],
+      "steps": [
+        "Consider the $m^m$ multiples $X$ of $m$ with $0\\le X<m^{m+1}$. Each has a unique base-$m$ representation $$X=\\sum_{k=1}^m c_km^k,\\qquad c_k\\in\\{0,1,\\ldots,m-1\\}.$$",
+        "Using $m^k=\\sum_{a\\in B_k}a$ and reversing the order of summation, $$X=\\sum_{k=1}^m c_k\\sum_{a\\in B_k}a=\\sum_{a\\in A}a f_a(X),\\qquad f_a(X)=\\sum_{k:\\,a\\in B_k}c_k.$$",
+        "For every $a$, the integer $f_a(X)$ lies between $0$ and $m(m-1)$. Thus it has at most $m(m-1)+1\\le m^2$ possible values.",
+        "The coefficient vector $(f_a(X))_{a\\in A}$ determines $X$ through the displayed linear combination, so different $X$ give different vectors. Hence the $m^m$ choices of $X$ inject into at most $(m^2)^{|A|}$ vectors.",
+        "Therefore $m^m\\le m^{2|A|}$. Since $m>1$, comparison of exponents gives $m\\le2|A|$, or $|A|\\ge m/2$."
+      ],
+      "stepsZh": [
+        "考虑满足 $0\\le X<m^{m+1}$ 的所有 $m$ 的倍数，共有 $m^m$ 个。每个 $X$ 都有唯一的 $m$ 进制表示 $$X=\\sum_{k=1}^m c_km^k,\\qquad c_k\\in\\{0,1,\\ldots,m-1\\}.$$",
+        "利用 $m^k=\\sum_{a\\in B_k}a$ 并交换求和次序，$$X=\\sum_{k=1}^m c_k\\sum_{a\\in B_k}a=\\sum_{a\\in A}a f_a(X),\\qquad f_a(X)=\\sum_{k:\\,a\\in B_k}c_k.$$",
+        "对每个 $a$，整数 $f_a(X)$ 介于 $0$ 与 $m(m-1)$ 之间，所以至多有 $m(m-1)+1\\le m^2$ 种可能值。",
+        "由上述线性组合，系数向量 $(f_a(X))_{a\\in A}$ 能唯一确定 $X$，所以不同的 $X$ 对应不同向量。因此 $m^m$ 个 $X$ 单射到至多 $(m^2)^{|A|}$ 个向量中。",
+        "于是 $m^m\\le m^{2|A|}$。因 $m>1$，比较指数得到 $m\\le2|A|$，即 $|A|\\ge m/2$。"
+      ]
+    }]
+  }
+}
