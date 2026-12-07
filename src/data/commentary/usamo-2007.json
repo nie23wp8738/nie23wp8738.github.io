@@ -1,0 +1,217 @@
+{
+  "usamo-2007-q1": {
+    "summary": "Let $n$ be a positive integer. Set $a_1=n$. For each $k>1$, choose the unique integer $a_k$ with $0\\le a_k\\le k-1$ for which $a_1+\\cdots+a_k$ is divisible by $k$. Prove that the sequence is eventually constant.",
+    "summaryZh": "设 $n$ 为正整数，令 $a_1=n$。对每个 $k>1$，取唯一的整数 $a_k$，使 $0\\le a_k\\le k-1$ 且 $a_1+\\cdots+a_k$ 能被 $k$ 整除。证明该数列最终为常数列。",
+    "answer": "For every starting value $n$, the sequence is eventually constant.",
+    "answerZh": "对任意初值 $n$，该数列最终都保持常数。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2007_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Follow the integral running averages",
+        "titleZh": "考察整数型的部分平均数",
+        "credit": "2007 USAMO problem; original bilingual exposition by DR.WANG, checked against the Feng--Sun and Evan Chen solution collections.",
+        "topics": [
+          {"en": "Monotone integer sequences", "zh": "单调整数列"},
+          {"en": "Divisibility", "zh": "整除性"},
+          {"en": "Sequence invariants", "zh": "数列不变量"}
+        ],
+        "steps": [
+          "Write $s_k=a_1+\\cdots+a_k$ and $b_k=s_k/k$. The defining divisibility condition says that every $b_k$ is a positive integer.",
+          "Because $0\\le a_{k+1}\\le k$, we have $$b_{k+1}=\\frac{kb_k+a_{k+1}}{k+1}\\le\\frac{kb_k+k}{k+1}<b_k+1.$$ Both sides are integers, so $b_{k+1}\\le b_k$.",
+          "Thus $(b_k)$ is a nonincreasing sequence of positive integers. It must stabilize: for some $N$ and some positive integer $b$, $b_N=b_{N+1}=\\cdots=b$.",
+          "For every $k\\ge N$, $$a_{k+1}=s_{k+1}-s_k=(k+1)b_{k+1}-kb_k=(k+1)b-kb=b.$$ Hence all terms from $a_{N+1}$ onward are equal, which proves the claim."
+        ],
+        "stepsZh": [
+          "记 $s_k=a_1+\\cdots+a_k$，并令 $b_k=s_k/k$。题设中的整除条件说明每个 $b_k$ 都是正整数。",
+          "由 $0\\le a_{k+1}\\le k$，有 $$b_{k+1}=\\frac{kb_k+a_{k+1}}{k+1}\\le\\frac{kb_k+k}{k+1}<b_k+1.$$ 两边都是整数，所以 $b_{k+1}\\le b_k$。",
+          "因此 $(b_k)$ 是正整数范围内的单调不增数列，必在有限步后稳定：存在 $N$ 和正整数 $b$，使 $b_N=b_{N+1}=\\cdots=b$。",
+          "对每个 $k\\ge N$，$$a_{k+1}=s_{k+1}-s_k=(k+1)b_{k+1}-kb_k=(k+1)b-kb=b.$$ 所以从 $a_{N+1}$ 起所有项都相等。"
+        ]
+      },
+      {
+        "title": "Force a constant tail directly",
+        "titleZh": "直接构造并锁定常数尾项",
+        "credit": "2007 USAMO problem; alternate finite-time argument rewritten by DR.WANG from the published solution collection.",
+        "topics": [
+          {"en": "Uniqueness", "zh": "唯一性"},
+          {"en": "Bounding partial sums", "zh": "部分和估计"}
+        ],
+        "steps": [
+          "Choose $m$ large enough that $n\\le m(m+1)/2$. Since $a_j\\le j-1$ for $j\\ge2$, $$s_m\\le n+1+2+\\cdots+(m-1)\\le m^2.$$ Therefore the integer $q=s_m/m$ satisfies $0<q\\le m$.",
+          "Now propose $a_{m+i}=q$ for every $i\\ge1$. These values obey the required range because $0\\le q\\le m\\le m+i-1$.",
+          "They also preserve divisibility: $$s_{m+i}=s_m+iq=mq+iq=(m+i)q.$$ At each index the permitted residue is unique, so the actual recursively defined sequence must follow this proposed tail. Hence it is constant from $a_{m+1}$ onward."
+        ],
+        "stepsZh": [
+          "取足够大的 $m$，使 $n\\le m(m+1)/2$。因 $j\\ge2$ 时 $a_j\\le j-1$，故 $$s_m\\le n+1+2+\\cdots+(m-1)\\le m^2.$$ 因而整数 $q=s_m/m$ 满足 $0<q\\le m$。",
+          "现在设想对每个 $i\\ge1$ 都取 $a_{m+i}=q$。这些数满足范围条件，因为 $0\\le q\\le m\\le m+i-1$。",
+          "整除条件也保持成立：$$s_{m+i}=s_m+iq=mq+iq=(m+i)q.$$ 每一步符合条件的余数是唯一的，所以递推实际产生的数列只能采用这个尾部；因此从 $a_{m+1}$ 起恒为 $q$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2007-q2": {
+    "summary": "Can all integer lattice points in the plane be covered by an infinite family of disks with pairwise disjoint interiors if every disk has radius at least $5$? Decide and prove your answer.",
+    "summaryZh": "能否用一个无限圆盘族覆盖平面上的全部整数格点，同时使各圆盘内部两两不交且每个圆盘半径至少为 $5$？请判断并证明。",
+    "answer": "No, such a family of disks does not exist.",
+    "answerZh": "不能；不存在这样的圆盘族。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2007_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Insert a maximal empty disk",
+        "titleZh": "插入极大的空隙圆盘",
+        "credit": "2007 USAMO problem; original bilingual exposition by DR.WANG of the maximal-gap argument in the Feng--Sun and Evan Chen solution collections.",
+        "topics": [
+          {"en": "Maximal empty circles", "zh": "极大空隙圆"},
+          {"en": "Law of cosines", "zh": "余弦定理"},
+          {"en": "Lattice geometry", "zh": "格点几何"}
+        ],
+        "steps": [
+          "Assume that such a covering family exists. The disks have pairwise disjoint interiors and radii at least $5$, so their centres are separated by at least $10$ and the family is locally finite. There is an open gap between the disks. Place a disk $D(O,r)$ in a gap and enlarge and move it until it is maximal while remaining interior-disjoint from the family.",
+          "A maximal empty disk is tangent to at least three disks of the family; with only one or two contacts its centre could be moved slightly and its radius increased. Among three contact centres, two, say $A,B$, make an angle $\\angle AOB\\le120^\\circ$. Let their radii be $a,b$. Tangency gives $OA=a+r$, $OB=b+r$, while disjoint interiors give $AB\\ge a+b$.",
+          "The cosine rule and $\\cos\\angle AOB\\ge-1/2$ yield $$(a+b)^2\\le(a+r)^2+(b+r)^2+(a+r)(b+r).$$ After expansion this is $$12r^2\\ge(a-3r)(b-3r).\\tag{1}$$",
+          "The empty disk contains no lattice point, since every lattice point is covered by one of the original disks. Every point of the plane is within $1/\\sqrt2$ of some lattice point, so $r<1/\\sqrt2$. In particular $a-3r$ and $b-3r$ are positive, and (1), together with $a,b\\ge5$, gives $$2\\sqrt3\\,r\\ge5-3r,\\qquad 5\\le(3+2\\sqrt3)r<\\frac{3+2\\sqrt3}{\\sqrt2}. $$",
+          "Thus $5\\sqrt2<3+2\\sqrt3$. Squaring would give $50<21+12\\sqrt3<21+24=45$, an impossibility. Therefore the proposed covering cannot exist."
+        ],
+        "stepsZh": [
+          "反设存在这样的覆盖。各圆盘内部两两不交且半径至少为 $5$，所以圆心之间至少相距 $10$，圆盘族在任意有界区域内只有有限个成员。圆盘之间存在开空隙；在其中放入圆盘 $D(O,r)$，并允许移动圆心和增大半径，直至它在保持与原圆盘内部不交的条件下成为极大空隙圆盘。",
+          "极大空隙圆盘至少与原族中的三个圆盘相切；若只有一或两个接触约束，就能略微移动圆心并继续增大。三个接触圆心中必有两个 $A,B$ 满足 $\\angle AOB\\le120^\\circ$。设相应半径为 $a,b$。相切给出 $OA=a+r$、$OB=b+r$，而内部不交给出 $AB\\ge a+b$。",
+          "由余弦定理及 $\\cos\\angle AOB\\ge-1/2$，$$(a+b)^2\\le(a+r)^2+(b+r)^2+(a+r)(b+r).$$ 展开整理得 $$12r^2\\ge(a-3r)(b-3r).\\tag{1}$$",
+          "空隙圆盘中不能含格点，否则该格点又必须属于原族中的某个圆盘。平面上每一点到某个整数格点的距离至多为 $1/\\sqrt2$，故 $r<1/\\sqrt2$。于是 $a-3r,b-3r>0$。结合 $a,b\\ge5$ 与式 (1)，得到 $$2\\sqrt3\\,r\\ge5-3r,\\qquad 5\\le(3+2\\sqrt3)r<\\frac{3+2\\sqrt3}{\\sqrt2}. $$",
+          "因此 $5\\sqrt2<3+2\\sqrt3$。两边平方会推出 $50<21+12\\sqrt3<21+24=45$，矛盾。所以这样的覆盖不存在。"
+        ]
+      }
+    ]
+  },
+  "usamo-2007-q3": {
+    "summary": "Let $S$ have $n^2+n-1$ elements. Colour every $n$-element subset of $S$ with one of two colours. Prove that there are $n$ pairwise disjoint $n$-subsets of the same colour.",
+    "summaryZh": "设集合 $S$ 有 $n^2+n-1$ 个元素，把 $S$ 的每个 $n$ 元子集染成两种颜色之一。证明存在 $n$ 个两两不交且同色的 $n$ 元子集。",
+    "answer": "At least $n$ pairwise disjoint $n$-subsets always have the same colour.",
+    "answerZh": "总能找到至少 $n$ 个两两不交的同色 $n$ 元子集。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2007_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Strengthen the claim and induct",
+        "titleZh": "强化命题后归纳",
+        "credit": "2007 USAMO problem; original bilingual exposition by DR.WANG of the strengthened induction in the published solution collection.",
+        "topics": [
+          {"en": "Extremal set theory", "zh": "极值集合论"},
+          {"en": "Mathematical induction", "zh": "数学归纳法"},
+          {"en": "Set replacement", "zh": "集合替换"}
+        ],
+        "steps": [
+          "Fix $n$ and prove the stronger statement: if a set has $(n+1)m-1$ elements and its $n$-subsets are coloured red or blue, then it contains $m$ pairwise disjoint $n$-subsets of one colour. The case $m=1$ is immediate.",
+          "Assume the statement for $m-1$. If every $n$-subset has the same colour, choose any $m$ disjoint ones; there are enough elements because $(n+1)m-1\\ge nm$.",
+          "Otherwise choose a red $n$-set $A$ and a blue $n$-set $B$ so that $|A\\cap B|$ is maximal. We claim $|A\\cap B|=n-1$. If the intersection had size $k<n-1$, replace one element of $B\\setminus A$ by one element of $A\\setminus B$ to obtain $C$. Then $|B\\cap C|=n-1$ and $|A\\cap C|=k+1$. If $C$ is red, the pair $C,B$ improves the intersection; if $C$ is blue, the pair $A,C$ does. Either case contradicts maximality.",
+          "Thus $|A\\cup B|=n+1$. Delete $A\\cup B$. The remaining set has $(n+1)(m-1)-1$ elements, so by induction it contains $m-1$ disjoint $n$-sets of one colour. They are disjoint from both $A$ and $B$; append whichever of $A,B$ has their colour. This proves the strengthened statement.",
+          "Taking $m=n$ gives $(n+1)n-1=n^2+n-1$, exactly the set size in the problem, and therefore supplies the required $n$ disjoint same-colour subsets."
+        ],
+        "stepsZh": [
+          "固定 $n$，证明更强的命题：若集合有 $(n+1)m-1$ 个元素，且其所有 $n$ 元子集被染成红、蓝两色，则存在 $m$ 个两两不交的同色 $n$ 元子集。$m=1$ 时显然成立。",
+          "设命题对 $m-1$ 成立。若全部 $n$ 元子集同色，任取 $m$ 个两两不交的即可；因为 $(n+1)m-1\\ge nm$，元素数量足够。",
+          "否则，选取红色 $n$ 元集 $A$ 与蓝色 $n$ 元集 $B$，使 $|A\\cap B|$ 最大。断言 $|A\\cap B|=n-1$。若交集大小为 $k<n-1$，用 $A\\setminus B$ 的一个元素替换 $B\\setminus A$ 的一个元素，得到 $C$。则 $|B\\cap C|=n-1$ 且 $|A\\cap C|=k+1$。若 $C$ 为红色，$C,B$ 的交集更大；若 $C$ 为蓝色，$A,C$ 的交集更大；两种情况都与最大性矛盾。",
+          "所以 $|A\\cup B|=n+1$。删去 $A\\cup B$ 后，剩余集合有 $(n+1)(m-1)-1$ 个元素。由归纳假设，其中有 $m-1$ 个两两不交的同色 $n$ 元集。它们同时与 $A,B$ 不交；在 $A,B$ 中补上颜色相同的那个，就得到 $m$ 个同色集合。",
+          "令 $m=n$，便有 $(n+1)n-1=n^2+n-1$，正好得到题目要求的 $n$ 个两两不交同色子集。"
+        ]
+      }
+    ]
+  },
+  "usamo-2007-q4": {
+    "summary": "An animal is a connected polyomino. A dinosaur is an animal with at least $2007$ cells, and it is primitive if its cells cannot be partitioned into two or more dinosaurs. Determine the largest possible number of cells in a primitive dinosaur.",
+    "summaryZh": "“动物”是由单位方格组成的连通多联骨牌；至少含 $2007$ 个方格的动物称为“恐龙”。若其方格不能分拆成两个或更多只恐龙，则称其为原始恐龙。求原始恐龙的最大方格数。",
+    "answer": "$8025$ cells.",
+    "answerZh": "$8025$ 个方格。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2007_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Use a spanning tree and four limbs",
+        "titleZh": "用生成树与四条枝干求上界",
+        "credit": "2007 USAMO problem; original bilingual exposition by DR.WANG of Andrew Geng's spanning-tree solution recorded in the published collections.",
+        "topics": [
+          {"en": "Spanning trees", "zh": "生成树"},
+          {"en": "Connected partitions", "zh": "连通分拆"},
+          {"en": "Extremal construction", "zh": "极值构造"}
+        ],
+        "steps": [
+          "Put $s=2007$. Make a graph whose vertices are the cells and whose edges join side-adjacent cells, and choose a spanning tree $T$. Every vertex has degree at most $4$. For a vertex $v$, call the components of $T-v$ its limbs; call a limb big if it has at least $s$ vertices.",
+          "If some edge of $T$ separates it into two components of at least $s$ vertices each, those two vertex sets are connected animals and partition the original dinosaur into two dinosaurs. A primitive dinosaur therefore has no such edge.",
+          "We claim that some vertex has no big limb. Otherwise, starting at any vertex, repeatedly cross the edge leading into one of its big limbs. A walk in a finite tree must eventually traverse an edge and immediately traverse it back. At that edge, each side is the big limb selected from its endpoint, so both sides have at least $s$ vertices, contradicting the preceding paragraph.",
+          "Delete a vertex $v$ with no big limb. There are at most four components, each with at most $s-1$ vertices. Hence a primitive dinosaur has at most $$1+4(s-1)=1+4\\cdot2006=8025$$ cells.",
+          "The bound is attained by a one-cell-wide cross: take one central cell and attach four straight arms, each containing $2006$ cells. Any connected collection of at least $2007$ cells must contain the centre, because a set avoiding it lies inside one arm. Two disjoint dinosaurs cannot both contain the centre, so this $8025$-cell dinosaur is primitive."
+        ],
+        "stepsZh": [
+          "令 $s=2007$。把每个方格看成顶点，共边的方格之间连边，并取该邻接图的一棵生成树 $T$。每个顶点的度数至多为 $4$。对顶点 $v$，把 $T-v$ 的各连通分支称为 $v$ 的枝干；含至少 $s$ 个顶点的枝干称为大枝干。",
+          "若 $T$ 的某条边把树分成两个顶点数均至少为 $s$ 的分支，则两个顶点集各自连通，构成两只恐龙，并把原恐龙分拆。故原始恐龙中不可能有这样的边。",
+          "断言存在一个顶点没有大枝干。否则，从任意顶点出发，每次沿通往某个大枝干的边前进。有限树中的这条游走最终必会沿某条边走过去后立刻折返。此时该边两侧分别是两个端点所选择的大枝干，所以两侧都至少有 $s$ 个顶点，与上一段矛盾。",
+          "删去一个没有大枝干的顶点 $v$。剩余至多有四个分支，每个至多含 $s-1$ 个顶点。因此原始恐龙的方格数至多为 $$1+4(s-1)=1+4\\cdot2006=8025.$$",
+          "此上界可以达到：取一个中心方格，并向上下左右各接一条宽度为一个方格、长度为 $2006$ 的直臂。任何至少含 $2007$ 格的连通子图都必须经过中心，因为避开中心的连通部分只能位于某一条臂内。两个互不相交的恐龙不可能都含中心，所以这个 $8025$ 格的十字形恐龙确为原始恐龙。"
+        ]
+      }
+    ]
+  },
+  "usamo-2007-q5": {
+    "summary": "Prove that for every nonnegative integer $n$, the integer $7^{7^n}+1$ is a product of at least $2n+3$ primes, counted with multiplicity.",
+    "summaryZh": "证明：对每个非负整数 $n$，整数 $7^{7^n}+1$ 至少是 $2n+3$ 个素数的乘积，素因子按重数计算。",
+    "answer": "$7^{7^n}+1$ has at least $2n+3$ prime factors counted with multiplicity.",
+    "answerZh": "$7^{7^n}+1$ 按重数至少含有 $2n+3$ 个素因子。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2007_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Gain two factors at each seventh-power step",
+        "titleZh": "每次七次幂递推增加两个素因子",
+        "credit": "2007 USAMO problem; original bilingual exposition by DR.WANG of the factorisation argument in the Feng--Sun and Evan Chen collections.",
+        "topics": [
+          {"en": "Factorisation", "zh": "因式分解"},
+          {"en": "Mathematical induction", "zh": "数学归纳法"},
+          {"en": "Prime factors with multiplicity", "zh": "带重数的素因子"}
+        ],
+        "steps": [
+          "Let $N_n=7^{7^n}+1$. For $n=0$, $N_0=8=2^3$, so the required three prime factors are present.",
+          "Set $x=7^{7^n}$. Then $N_{n+1}=x^7+1=(x+1)Q$, where $$Q=x^6-x^5+x^4-x^3+x^2-x+1.$$ We shall show that $Q$ is composite, so passing from $N_n=x+1$ to $N_{n+1}$ adds at least two prime factors.",
+          "The identity $$Q=(x+1)^6-7x(x^2+x+1)^2$$ is obtained by direct expansion. Because the exponent $7^n$ is odd, $y=\\sqrt{7x}=7^{(7^n+1)/2}$ is an integer. Hence $$Q=\\big((x+1)^3-y(x^2+x+1)\\big)\\big((x+1)^3+y(x^2+x+1)\\big).\\tag{1}$$",
+          "Both factors in (1) exceed $1$. The larger one is immediate. Since $x\\ge7$, $y=\\sqrt{7x}\\le x$, and therefore the smaller factor is at least $$(x+1)^3-x(x^2+x+1)=2x^2+2x+1>1.$$ Thus $Q$ is a product of at least two primes, counted with multiplicity.",
+          "Inductively, each increase of $n$ contributes at least two further prime factors. Starting from three factors at $n=0$, $N_n$ has at least $3+2n=2n+3$ prime factors, as required."
+        ],
+        "stepsZh": [
+          "记 $N_n=7^{7^n}+1$。当 $n=0$ 时，$N_0=8=2^3$，已经有题目要求的三个素因子。",
+          "令 $x=7^{7^n}$。则 $N_{n+1}=x^7+1=(x+1)Q$，其中 $$Q=x^6-x^5+x^4-x^3+x^2-x+1.$$ 只需证明 $Q$ 为合数；这样从 $N_n=x+1$ 到 $N_{n+1}$ 至少新增两个素因子。",
+          "直接展开可验证恒等式 $$Q=(x+1)^6-7x(x^2+x+1)^2.$$ 因为指数 $7^n$ 为奇数，$y=\\sqrt{7x}=7^{(7^n+1)/2}$ 是整数。因此 $$Q=\\big((x+1)^3-y(x^2+x+1)\\big)\\big((x+1)^3+y(x^2+x+1)\\big).\\tag{1}$$",
+          "式 (1) 的两个因子都大于 $1$。较大的因子显然如此；又因 $x\\ge7$，有 $y=\\sqrt{7x}\\le x$，所以较小因子至少为 $$(x+1)^3-x(x^2+x+1)=2x^2+2x+1>1.$$ 故 $Q$ 按重数至少含两个素因子。",
+          "归纳可知，每把 $n$ 增加 $1$，素因子数至少增加 $2$。从 $n=0$ 时的三个因子出发，$N_n$ 至少含 $3+2n=2n+3$ 个素因子。"
+        ]
+      }
+    ]
+  },
+  "usamo-2007-q6": {
+    "summary": "In an acute triangle $ABC$, let $\\omega$ and $\\Omega$ be the incircle and circumcircle, with circumradius $R$. At $A$, one circle is internally tangent to $\\Omega$ and externally tangent to $\\omega$; another is internally tangent to both $\\Omega$ and $\\omega$. If their centres are $P_A,Q_A$, define $P_B,Q_B,P_C,Q_C$ cyclically. Prove $8P_AQ_A P_BQ_B P_CQ_C\\le R^3$, with equality exactly for an equilateral triangle.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，$\\omega,\\Omega$ 分别为内切圆和外接圆，外接圆半径为 $R$。在顶点 $A$ 处，一个圆与 $\\Omega$ 内切、与 $\\omega$ 外切；另一个圆同时与 $\\Omega,\\omega$ 内切，圆心分别为 $P_A,Q_A$。循环定义其余四个圆心。证明 $8P_AQ_A P_BQ_B P_CQ_C\\le R^3$，且等号仅在等边三角形中成立。",
+    "answer": "$8P_AQ_A P_BQ_B P_CQ_C\\le R^3$, with equality if and only if $ABC$ is equilateral.",
+    "answerZh": "$8P_AQ_A P_BQ_B P_CQ_C\\le R^3$，等号成立当且仅当 $ABC$ 为等边三角形。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2007_USAMO_Problems/Problem_6",
+    "methods": [
+      {
+        "title": "Compute the two tangent-circle radii",
+        "titleZh": "直接计算两相切圆的半径",
+        "credit": "2007 USAMO problem; original bilingual analytic exposition by DR.WANG, cross-checked against the Feng--Sun and Evan Chen solutions.",
+        "topics": [
+          {"en": "Tangent circles", "zh": "相切圆"},
+          {"en": "Half-angle identities", "zh": "半角恒等式"},
+          {"en": "Euler's inequality", "zh": "欧拉不等式"}
+        ],
+        "steps": [
+          "Let $I,O$ be the incenter and circumcenter, let the inradius be $r$, the area be $K$, and the semiperimeter be $s$. Both circles tangent to $\\Omega$ at $A$ have their centres on $AO$. Let $u$ be the unit vector from $A$ toward $O$, and put $t=\\overrightarrow{AI}\\cdot u$.",
+          "If $\\rho_P=AP_A$ and $\\rho_Q=AQ_A$ are the two small-circle radii, external and internal tangency to the incircle respectively give $$|I-(A+\\rho_Pu)|=\\rho_P+r,\\qquad |I-(A+\\rho_Qu)|=\\rho_Q-r.$$ Squaring and cancelling $\\rho_P^2,\\rho_Q^2$ yields $$\\rho_P=\\frac{AI^2-r^2}{2(t+r)},\\qquad \\rho_Q=\\frac{AI^2-r^2}{2(t-r)}.$$ Therefore $$P_AQ_A=\\rho_Q-\\rho_P=\\frac{r(AI^2-r^2)}{t^2-r^2}.\\tag{1}$$",
+          "Now $AI=r/\\sin(A/2)$ and $\\angle IAO=|B-C|/2$, so $t=AI\\cos((B-C)/2)$. The identity $$\\cos^2\\frac{B-C}{2}-\\sin^2\\frac A2=\\sin B\\sin C$$ turns (1) into $$P_AQ_A=\\frac{r\\cos^2(A/2)}{\\sin B\\sin C}=\\frac{a^2(s-a)}{4K}.\\tag{2}$$ The last equality follows from the sine rule and the standard half-angle formulas. Cyclically, $$P_BQ_B=\\frac{b^2(s-b)}{4K},\\qquad P_CQ_C=\\frac{c^2(s-c)}{4K}.$$",
+          "Multiplying these three formulas gives $$8P_AQ_A P_BQ_B P_CQ_C=\\frac{a^2b^2c^2(s-a)(s-b)(s-c)}{8K^3}.$$ Use $abc=4RK$ and Heron's identity $(s-a)(s-b)(s-c)=K^2/s=rK$ to simplify the right-hand side to $2R^2r$.",
+          "Euler's inequality for a triangle says $R\\ge2r$. Hence $2R^2r\\le R^3$, which is the desired result. Equality in Euler's inequality holds exactly when the triangle is equilateral, so this is also precisely the equality case here."
+        ],
+        "stepsZh": [
+          "设 $I,O$ 分别为内心、外心，内切圆半径为 $r$，三角形面积为 $K$，半周长为 $s$。所有在 $A$ 点与外接圆 $\\Omega$ 内切的圆，其圆心都在直线 $AO$ 上。令 $u$ 为从 $A$ 指向 $O$ 的单位向量，并记 $t=\\overrightarrow{AI}\\cdot u$。",
+          "设两小圆半径分别为 $\\rho_P=AP_A$、$\\rho_Q=AQ_A$。它们与内切圆分别外切、内切，因此 $$|I-(A+\\rho_Pu)|=\\rho_P+r,\\qquad |I-(A+\\rho_Qu)|=\\rho_Q-r.$$ 两式平方并约去 $\\rho_P^2,\\rho_Q^2$，得到 $$\\rho_P=\\frac{AI^2-r^2}{2(t+r)},\\qquad \\rho_Q=\\frac{AI^2-r^2}{2(t-r)}.$$ 因而 $$P_AQ_A=\\rho_Q-\\rho_P=\\frac{r(AI^2-r^2)}{t^2-r^2}.\\tag{1}$$",
+          "又有 $AI=r/\\sin(A/2)$，且 $\\angle IAO=|B-C|/2$，故 $t=AI\\cos((B-C)/2)$。利用 $$\\cos^2\\frac{B-C}{2}-\\sin^2\\frac A2=\\sin B\\sin C,$$ 式 (1) 化为 $$P_AQ_A=\\frac{r\\cos^2(A/2)}{\\sin B\\sin C}=\\frac{a^2(s-a)}{4K}.\\tag{2}$$ 最后一步由正弦定理和标准半角公式得到。循环地，$$P_BQ_B=\\frac{b^2(s-b)}{4K},\\qquad P_CQ_C=\\frac{c^2(s-c)}{4K}.$$",
+          "三式相乘，得到 $$8P_AQ_A P_BQ_B P_CQ_C=\\frac{a^2b^2c^2(s-a)(s-b)(s-c)}{8K^3}.$$ 使用 $abc=4RK$ 以及海伦公式的形式 $(s-a)(s-b)(s-c)=K^2/s=rK$，右端化简为 $2R^2r$。",
+          "三角形的欧拉不等式给出 $R\\ge2r$，所以 $2R^2r\\le R^3$，即得所证。欧拉不等式仅在等边三角形中取等，因此本题等号也恰在 $ABC$ 为等边三角形时成立。"
+        ]
+      }
+    ]
+  }
+}
