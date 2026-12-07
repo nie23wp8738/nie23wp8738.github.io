@@ -1,0 +1,162 @@
+{
+  "imo-2020-q1": {
+    "summary": "Let $P$ be a point inside a convex quadrilateral $ABCD$ such that $$\\angle PAD:\\angle PBA:\\angle DPA=1:2:3=\\angle CBP:\\angle BAP:\\angle BPC.$$ Prove that the internal angle bisectors of $\\angle ADP$ and $\\angle PCB$, together with the perpendicular bisector of $AB$, are concurrent.",
+    "summaryZh": "点 $P$ 位于凸四边形 $ABCD$ 内部，并且 $$\\angle PAD:\\angle PBA:\\angle DPA=1:2:3=\\angle CBP:\\angle BAP:\\angle BPC.$$ 证明：$\\angle ADP$ 与 $\\angle PCB$ 的内角平分线和线段 $AB$ 的垂直平分线共点。",
+    "answer": "The three lines concur at the circumcentre $O$ of $\\triangle PAB$.",
+    "answerZh": "三条直线共点于三角形 $PAB$ 的外心 $O$。",
+    "sourceUrl": "https://www.imo-official.org/problems/2020/eng.pdf#page=1",
+    "methods": [{
+      "title": "Use the circumcentre of the isosceles triangle $PAB$",
+      "titleZh": "利用等腰三角形 $PAB$ 的外心",
+      "credit": "Official IMO 2020 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2020 solution notes.",
+      "topics": [{"en":"Circumcentres","zh":"外心"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Equal chords","zh":"等弦"},{"en":"Angle bisectors","zh":"角平分线"}],
+      "steps": [
+        "Put $\\angle PAD=\\angle CBP=\\alpha$. Then $$\\angle PBA=\\angle BAP=2\\alpha,\\qquad \\angle DPA=\\angle BPC=3\\alpha.$$ In particular, $PA=PB$. Let $O$ be the circumcentre of $\\triangle PAB$. Thus $O$ lies on the perpendicular bisector of $AB$ and $OA=OP=OB$.",
+        "In the circumcircle of $\\triangle PAB$, the central angle subtending chord $AP$ is $$\\angle AOP=2\\angle ABP=4\\alpha.$$ On the other hand, triangle $ADP$ gives $\\angle ADP=180^\\circ-4\\alpha$. Hence $\\angle AOP+\\angle ADP=180^\\circ$, so $A,O,P,D$ are cyclic.",
+        "In this circle, the equal chords $AO=OP$ subtend equal angles at $D$. Therefore $$\\angle ADO=\\angle ODP,$$ and $DO$ is the internal angle bisector of $\\angle ADP$.",
+        "Similarly, $$\\angle BOP=2\\angle BAP=4\\alpha,\\qquad \\angle BCP=180^\\circ-4\\alpha.$$ Thus $B,O,P,C$ are cyclic. Since $BO=OP$, their equal chords give $\\angle BCO=\\angle OCP$, so $CO$ is the internal angle bisector of $\\angle BCP$.",
+        "Both required angle bisectors therefore pass through $O$, which already lies on the perpendicular bisector of $AB$. The three lines are concurrent at $O$."
+      ],
+      "stepsZh": [
+        "令 $\\angle PAD=\\angle CBP=\\alpha$，则 $$\\angle PBA=\\angle BAP=2\\alpha,\\qquad \\angle DPA=\\angle BPC=3\\alpha.$$ 特别地，$PA=PB$。设 $O$ 为三角形 $PAB$ 的外心，则 $O$ 在线段 $AB$ 的垂直平分线上，且 $OA=OP=OB$。",
+        "在三角形 $PAB$ 的外接圆中，弦 $AP$ 所对的圆心角为 $$\\angle AOP=2\\angle ABP=4\\alpha.$$ 另一方面，由三角形 $ADP$ 得 $\\angle ADP=180^\\circ-4\\alpha$。于是 $\\angle AOP+\\angle ADP=180^\\circ$，故 $A,O,P,D$ 共圆。",
+        "在该圆中，等弦 $AO=OP$ 在点 $D$ 所对的圆周角相等。因此 $$\\angle ADO=\\angle ODP,$$ 即 $DO$ 是 $\\angle ADP$ 的内角平分线。",
+        "同理，$$\\angle BOP=2\\angle BAP=4\\alpha,\\qquad \\angle BCP=180^\\circ-4\\alpha.$$ 因而 $B,O,P,C$ 共圆。又因 $BO=OP$，等弦所对圆周角相等，得到 $\\angle BCO=\\angle OCP$，所以 $CO$ 是 $\\angle BCP$ 的内角平分线。",
+        "两条所需角平分线都通过 $O$，而 $O$ 也在线段 $AB$ 的垂直平分线上。因此三线共点于 $O$。"
+      ]
+    }]
+  },
+  "imo-2020-q2": {
+    "summary": "Let $a\\ge b\\ge c\\ge d>0$ and $a+b+c+d=1$. Prove that $$(a+2b+3c+4d)a^a b^b c^c d^d<1.$$",
+    "summaryZh": "设 $a\\ge b\\ge c\\ge d>0$ 且 $a+b+c+d=1$。证明 $$(a+2b+3c+4d)a^a b^b c^c d^d<1.$$",
+    "answer": "The product is always strictly less than $1$.",
+    "answerZh": "该乘积恒严格小于 $1$。",
+    "sourceUrl": "https://www.imo-official.org/problems/2020/eng.pdf#page=1",
+    "methods": [{
+      "title": "Weighted AM-GM followed by a positive difference expansion",
+      "titleZh": "加权均值不等式与正系数差分展开",
+      "credit": "Official IMO 2020 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2020 solution notes.",
+      "topics": [{"en":"Weighted AM-GM","zh":"加权均值不等式"},{"en":"Ordered variables","zh":"有序变量"},{"en":"Polynomial expansion","zh":"多项式展开"}],
+      "steps": [
+        "Use $a,b,c,d$ themselves as the weights in weighted AM-GM. Since their sum is $1$, $$a^a b^b c^c d^d\\le a^2+b^2+c^2+d^2.\\tag{1}$$ It remains to prove $$(a^2+b^2+c^2+d^2)(a+2b+3c+4d)<(a+b+c+d)^3.\\tag{2}$$",
+        "Encode the order assumptions by $$u=a-b,\\quad v=b-c,\\quad w=c-d,\\quad t=d.$$ Thus $u,v,w\\ge0$, $t>0$, and $a=t+w+v+u$, $b=t+w+v$, $c=t+w$, $d=t$.",
+        "A direct expansion of the right side of (2) minus its left side is $$\\begin{aligned}&24t^3+t^2(24u+44v+60w)\\\\&+t(18uv+34uw+16v^2+62vw+42w^2)\\\\&+u^2v+u^2w+4uv^2+14uvw+12uw^2\\\\&+2v^3+12v^2w+21vw^2+9w^3.\\end{aligned}$$ Every term is nonnegative, and $24t^3>0$. This proves the strict inequality (2).",
+        "Combining (1), (2), and $a+b+c+d=1$ yields $$(a+2b+3c+4d)a^a b^b c^c d^d<1^3=1,$$ as required."
+      ],
+      "stepsZh": [
+        "在加权均值不等式中直接取权重为 $a,b,c,d$。由于四个权重之和为 $1$，$$a^a b^b c^c d^d\\le a^2+b^2+c^2+d^2.\\tag{1}$$ 因此只需证明 $$(a^2+b^2+c^2+d^2)(a+2b+3c+4d)<(a+b+c+d)^3.\\tag{2}$$",
+        "用相邻差表示有序条件：$$u=a-b,\\quad v=b-c,\\quad w=c-d,\\quad t=d.$$ 则 $u,v,w\\ge0$、$t>0$，并且 $a=t+w+v+u$、$b=t+w+v$、$c=t+w$、$d=t$。",
+        "把 (2) 的右端减去左端并直接展开，得到 $$\\begin{aligned}&24t^3+t^2(24u+44v+60w)\\\\&+t(18uv+34uw+16v^2+62vw+42w^2)\\\\&+u^2v+u^2w+4uv^2+14uvw+12uw^2\\\\&+2v^3+12v^2w+21vw^2+9w^3.\\end{aligned}$$ 每一项都非负，而且 $24t^3>0$，所以 (2) 严格成立。",
+        "结合 (1)、(2) 以及 $a+b+c+d=1$，得到 $$(a+2b+3c+4d)a^a b^b c^c d^d<1^3=1,$$ 证毕。"
+      ]
+    }]
+  },
+  "imo-2020-q3": {
+    "summary": "There are $4n$ pebbles with weights $1,2,\\ldots,4n$. Each pebble is coloured in one of $n$ colours, with exactly four pebbles of each colour. Prove that the pebbles can be divided into two piles so that both piles have the same total weight and each pile contains exactly two pebbles of every colour.",
+    "summaryZh": "有 $4n$ 颗石子，重量分别为 $1,2,\\ldots,4n$。每颗石子染成 $n$ 种颜色之一，每种颜色恰有四颗。证明：可以把这些石子分成两堆，使两堆总重量相等，且每堆中每种颜色恰有两颗。",
+    "answer": "Such a division always exists.",
+    "answerZh": "总能作出满足条件的分堆。",
+    "sourceUrl": "https://www.imo-official.org/problems/2020/eng.pdf#page=1",
+    "methods": [{
+      "title": "Pair complementary weights and alternate an Euler circuit",
+      "titleZh": "配对互补重量并交替染色欧拉回路",
+      "credit": "Official IMO 2020 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2020 solution notes.",
+      "topics": [{"en":"Euler circuits","zh":"欧拉回路"},{"en":"Multigraphs","zh":"多重图"},{"en":"Complementary pairing","zh":"互补配对"}],
+      "steps": [
+        "Pair the pebble of weight $r$ with the pebble of weight $4n+1-r$ for $1\\le r\\le2n$. Every pair has the same total weight $4n+1$.",
+        "Build a multigraph whose $n$ vertices are the colours. For each complementary pair, draw an edge between the colours of its two pebbles; if the colours coincide, draw a loop. Every colour occurs on four pebbles, so every vertex has degree $4$ (a loop contributes $2$).",
+        "Each connected component is Eulerian. A component with $v$ vertices has degree sum $4v$, hence exactly $2v$ edges, an even number. Traverse an Euler circuit in the component and colour its edges alternately blue and green. Because the circuit length is even, the alternation closes consistently.",
+        "At every vertex, each arrival is paired with the following departure, and these two consecutive edges have opposite colours. Thus exactly two of the four incident edge-ends are blue and two are green. Put both pebbles of a blue edge into pile 1 and both pebbles of a green edge into pile 2. Each pile then contains exactly two pebbles of every original colour.",
+        "The whole graph has $2n$ edges. Alternation gives the same number of blue and green edges in every component, so each pile contains exactly $n$ complementary pairs. Since every pair weighs $4n+1$, both piles have total weight $n(4n+1)$."
+      ],
+      "stepsZh": [
+        "对每个 $1\\le r\\le2n$，把重量为 $r$ 的石子与重量为 $4n+1-r$ 的石子配成一对。每一对的总重量都是 $4n+1$。",
+        "构造一个以 $n$ 种颜色为顶点的多重图。每一对互补石子对应一条边，边的两个端点是两颗石子的颜色；若颜色相同，则画成自环。每种颜色出现四次，所以每个顶点的度数为 $4$（自环贡献 $2$）。",
+        "每个连通分量都是欧拉图。含 $v$ 个顶点的分量度数和为 $4v$，故恰有 $2v$ 条边，是偶数。沿该分量的一条欧拉回路，把经过的边交替染成蓝色和绿色；由于回路长度为偶数，首尾处也能保持交替。",
+        "在每个顶点处，每次进入与紧接着的离开组成一对连续边，而这两条边颜色相反。因此四个关联边端中恰有两个蓝色、两个绿色。把蓝边对应的两颗石子都放入第一堆，把绿边对应的两颗石子都放入第二堆，则每堆中每种原颜色恰有两颗石子。",
+        "全图共有 $2n$ 条边。每个分量中蓝边与绿边数相同，所以每堆恰含 $n$ 对互补石子。每对重量都是 $4n+1$，故两堆总重量均为 $n(4n+1)$。"
+      ]
+    }]
+  },
+  "imo-2020-q4": {
+    "summary": "There are $n^2$ stations on a mountain at distinct altitudes. Each of two cable-car companies operates $k$ cables, each joining a lower station to a higher one. No two cables of one company have the same starting point or the same finishing point, and for that company a lower starting point always has a lower finishing point. Two stations are linked by a company if one can travel from the lower to the higher using one or more of its cables. Find the least $k$ for which some pair of stations must be linked by both companies.",
+    "summaryZh": "山上有 $n^2$ 个海拔互不相同的缆车站。两家公司各经营 $k$ 条缆线，每条从较低站通向较高站。同一家公司没有两条缆线起点相同或终点相同；且若一条缆线的起点低于另一条的起点，则前者终点也低于后者终点。若能用某公司一条或多条缆线从低站到达高站，就称两站被该公司连接。求最小的 $k$，使必有一对车站同时被两家公司连接。",
+    "answer": "$\\boxed{k=n^2-n+1}$.",
+    "answerZh": "$\\boxed{k=n^2-n+1}$。",
+    "sourceUrl": "https://www.imo-official.org/problems/2020/eng.pdf#page=2",
+    "methods": [{
+      "title": "Compare path components and match the grid lower bound",
+      "titleZh": "比较路径分量并构造网格下界",
+      "credit": "Official IMO 2020 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2020 solution notes.",
+      "topics": [{"en":"Extremal graph theory","zh":"极值图论"},{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Grid construction","zh":"网格构造"}],
+      "steps": [
+        "For either company, orient every cable upward. The restrictions give indegree and outdegree at most $1$ at every station, and altitude forbids a directed cycle. Hence the company's graph is a disjoint union of paths, with isolated stations allowed. On $n^2$ vertices and $k$ edges it therefore has exactly $n^2-k$ connected components; two stations in the same component are linked.",
+        "Take $k=n^2-n+1$. Each company then has $n-1$ path components. Some component of company A contains at least $$\\left\\lceil\\frac{n^2}{n-1}\\right\\rceil>n$$ stations. Company B has only $n-1$ components, so two stations in this A-component lie in the same B-component. They are linked by both companies.",
+        "To show that one fewer cable does not suffice, arrange the stations as an $n\\times n$ grid and order their altitudes row by row. Let company A join every pair of vertically adjacent grid points, forming the $n$ columns; let company B join every pair of horizontally adjacent points, forming the $n$ rows.",
+        "Each company uses $n(n-1)=n^2-n$ cables, and the row-by-row altitude order satisfies the required order of starts and finishes. A pair linked by A must lie in one column, while a pair linked by B must lie in one row. Two distinct grid points cannot share both a row and a column, so no pair is linked by both. Therefore the least guaranteed value is $n^2-n+1$."
+      ],
+      "stepsZh": [
+        "对任一家公司，把每条缆线按海拔向上定向。题设保证每个车站的入度和出度都不超过 $1$，而海拔严格上升又排除了有向环。因此该公司的图是若干条互不相交的路径之并，也可含孤立点。它在 $n^2$ 个顶点上有 $k$ 条边，所以恰有 $n^2-k$ 个连通分量；同一分量中的两站彼此连接。",
+        "取 $k=n^2-n+1$。每家公司都恰有 $n-1$ 个路径分量。公司 A 的某个分量至少包含 $$\\left\\lceil\\frac{n^2}{n-1}\\right\\rceil>n$$ 个车站。公司 B 只有 $n-1$ 个分量，由抽屉原理，这个 A 分量中有两站也落在同一个 B 分量中，故它们同时被两家公司连接。",
+        "为说明少一条缆线还不够，把车站排成 $n\\times n$ 网格，并按逐行顺序安排海拔。公司 A 连接每一对竖直相邻的网格点，形成 $n$ 列；公司 B 连接每一对水平相邻的网格点，形成 $n$ 行。",
+        "每家公司都使用 $n(n-1)=n^2-n$ 条缆线，逐行海拔顺序满足起点与终点的次序要求。被 A 连接的一对车站必在同一列，被 B 连接的一对必在同一行；两个不同网格点不可能既同行又同列。因此没有一对同时被两家公司连接，最小保证值就是 $n^2-n+1$。"
+      ]
+    }]
+  },
+  "imo-2020-q5": {
+    "summary": "A deck consists of $n>1$ cards, each bearing a positive integer. For every pair of cards, the arithmetic mean of their numbers equals the geometric mean of the numbers on some nonempty collection of one or more cards from the deck. For which $n$ does it follow that all numbers on the cards are equal?",
+    "summaryZh": "一副牌有 $n>1$ 张，每张写有一个正整数。任取两张牌，它们所写数字的算术平均数，都等于牌组中某个非空卡片集合上数字的几何平均数。问：哪些 $n$ 能保证所有卡片上的数字都相等？",
+    "answer": "$\\boxed{\\text{Every integer }n>1}$.",
+    "answerZh": "$\\boxed{\\text{所有整数 }n>1}$。",
+    "sourceUrl": "https://www.imo-official.org/problems/2020/eng.pdf#page=2",
+    "methods": [{
+      "title": "Use a prime at the first drop in divisibility",
+      "titleZh": "在整除性首次下降处选取素数",
+      "credit": "Official IMO 2020 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2020 solution notes.",
+      "topics": [{"en":"Prime divisibility","zh":"素数整除性"},{"en":"Arithmetic and geometric means","zh":"算术平均与几何平均"},{"en":"Infinite descent flavour","zh":"递降思想"}],
+      "steps": [
+        "Divide all card numbers by their greatest common divisor; the hypothesis is unchanged. Write the resulting numbers as $a_1\\ge a_2\\ge\\cdots\\ge a_n$ with $\\gcd(a_1,\\ldots,a_n)=1$. Suppose they are not all equal. Then $a_1>1$.",
+        "Choose a prime $p\\mid a_1$, and let $k$ be the least index for which $p\\nmid a_k$; such a $k$ exists because the overall gcd is $1$. Apply the hypothesis to the pair $a_1,a_k$. Put $$x=\\frac{a_1+a_k}{2}.$$ If $x$ is the geometric mean of $m$ selected integer card values, then $x^m$ is an integer. Since $x$ is rational, this forces $x$ itself to be an integer.",
+        "The prime $p$ cannot be $2$: otherwise $a_1$ is even and $a_k$ is odd, so $x$ is not an integer. Thus $p$ is odd. Since $p$ divides $a_1$ but not $a_k$, it does not divide the integer $x=(a_1+a_k)/2$.",
+        "None of the cards used in the geometric mean can have index smaller than $k$. Indeed, every such value is divisible by $p$, which would make their product $x^m$ divisible by $p$, contrary to $p\\nmid x$.",
+        "All selected cards therefore have values at most $a_k$, so their geometric mean is at most $a_k$. But $a_1>a_k$ gives $$x=\\frac{a_1+a_k}{2}>a_k,$$ a contradiction. Hence the normalized numbers, and therefore the original card numbers, are all equal. The argument works for every $n>1$."
+      ],
+      "stepsZh": [
+        "先把所有卡片数字同时除以它们的最大公因数；题设性质保持不变。把所得数字排列为 $a_1\\ge a_2\\ge\\cdots\\ge a_n$，且 $\\gcd(a_1,\\ldots,a_n)=1$。反设它们不全相等，则 $a_1>1$。",
+        "取素数 $p\\mid a_1$，并令 $k$ 为满足 $p\\nmid a_k$ 的最小下标；由于所有数的最大公因数为 $1$，这样的 $k$ 必存在。对卡片 $a_1,a_k$ 使用题设，记 $$x=\\frac{a_1+a_k}{2}.$$ 若 $x$ 是所选 $m$ 张整数卡片的几何平均数，则 $x^m$ 是整数。又因 $x$ 是有理数，所以 $x$ 本身必为整数。",
+        "素数 $p$ 不可能等于 $2$：否则 $a_1$ 为偶数而 $a_k$ 为奇数，$x$ 就不是整数。因此 $p$ 为奇素数。由于 $p$ 整除 $a_1$ 但不整除 $a_k$，它也不整除整数 $x=(a_1+a_k)/2$。",
+        "用于该几何平均数的卡片中不能有下标小于 $k$ 的卡片。因为这些卡片的数都被 $p$ 整除，一旦选入，它们的乘积 $x^m$ 就被 $p$ 整除，这与 $p\\nmid x$ 矛盾。",
+        "所以所有被选卡片的数字都不超过 $a_k$，其几何平均数至多为 $a_k$。然而 $a_1>a_k$ 导致 $$x=\\frac{a_1+a_k}{2}>a_k,$$ 矛盾。因此归一化后的数字、进而原卡片数字都相等。此论证对每个 $n>1$ 都成立。"
+      ]
+    }]
+  },
+  "imo-2020-q6": {
+    "summary": "Prove that there exists a positive constant $c$ such that for every integer $n\\ge2$ and every set $S$ of $n$ points in the plane with all mutual distances at least $1$, there is a line separating $S$ into two nonempty sets whose distance from every point of $S$ is at least $cn^{-1/3}$.",
+    "summaryZh": "证明存在正常数 $c$，使对每个整数 $n\\ge2$ 以及平面上任意一个含 $n$ 个点、两两距离至少为 $1$ 的点集 $S$，都存在一条直线把 $S$ 分成两个非空部分，并且该直线到 $S$ 中每个点的距离至少为 $cn^{-1/3}$。",
+    "answer": "Such an absolute constant exists; for example, the proof gives $c=1/16$.",
+    "answerZh": "这样的绝对常数存在；例如下述证明可取 $c=1/16$。",
+    "sourceUrl": "https://www.imo-official.org/problems/2020/eng.pdf#page=2",
+    "methods": [{
+      "title": "Bound the largest projection gap using a thin circular cap",
+      "titleZh": "用薄圆弓形估计最大投影间隙",
+      "credit": "Official IMO 2020 problem; original bilingual exposition by DR.WANG, expanding the projection-gap proof in Evan Chen's IMO 2020 solution notes.",
+      "topics": [{"en":"Orthogonal projection","zh":"正交投影"},{"en":"Extremal geometry","zh":"极值几何"},{"en":"Packing estimates","zh":"间隔估计"},{"en":"Circular caps","zh":"圆弓形"}],
+      "steps": [
+        "For every direction, project the points of $S$ onto a line in that direction and look at the gaps between consecutive projected points. Let $\\delta$ be the largest such gap over all directions. The perpendicular line through the midpoint of a gap attaining $\\delta$ separates $S$ into two nonempty parts and stays at distance at least $\\delta/2$ from every point. It is enough to show $\\delta\\ge Cn^{-1/3}$ for an absolute $C>0$.",
+        "Choose a farthest pair $A,B$ and write $AB=R$. In the projection onto $AB$, all consecutive gaps are at most $\\delta$, so $$R\\le(n-1)\\delta<n\\delta.\\tag{1}$$ Also $R\\ge1$.",
+        "All points lie in the closed disk centred at $B$ with radius $R$. Draw the chord $XY$ of this disk perpendicular to $AB$ and at distance $1/2$ from $A$, and let $T$ be the set of points in the cap containing $A$. Following the projection from $A$ toward $B$ in steps of at most $\\delta$ shows $$|T|>\\frac1{2\\delta}.\\tag{2}$$ The chord length is $$XY=2\\sqrt{R^2-(R-1/2)^2}=2\\sqrt{R-1/4}<2\\sqrt{n\\delta},\\tag{3}$$ where (1) was used.",
+        "Any two points of $T$ differ by at most $1/2$ in their coordinate parallel to $AB$, but their Euclidean distance is at least $1$. Hence their projections onto the line $XY$ differ by at least $\\sqrt{1-(1/2)^2}=\\sqrt3/2$. Ordering these projections and using (2), $$XY>\\frac{\\sqrt3}{2}(|T|-1)>\\frac{\\sqrt3}{2}\\left(\\frac1{2\\delta}-1\\right).\\tag{4}$$",
+        "If $\\delta\\ge1/4$, then already $\\delta\\ge(1/4)n^{-1/3}$. If $\\delta<1/4$, then $1/(2\\delta)-1>1/(4\\delta)$. Combining (3) and (4) gives $$2\\sqrt{n\\delta}>\\frac{\\sqrt3}{8\\delta},$$ and therefore $$\\delta>\\left(\\frac{\\sqrt3}{16}\\right)^{2/3}n^{-1/3}>\\frac18n^{-1/3}.$$",
+        "Thus in all cases $\\delta/2>n^{-1/3}/16$. The midpoint line from the first step consequently has distance at least $cn^{-1/3}$ from every point with $c=1/16$, and it separates the point set as required."
+      ],
+      "stepsZh": [
+        "对每个方向，把 $S$ 中各点正交投影到该方向的一条直线上，并考察相邻投影点之间的间隙。令 $\\delta$ 为所有方向中可能出现的最大间隙。取实现该间隙的两个相邻投影点，在间隙中点作垂直于投影方向的直线；它把 $S$ 分成两个非空部分，且到每个点的距离至少为 $\\delta/2$。因此只需证明 $\\delta\\ge Cn^{-1/3}$。",
+        "取距离最远的一对点 $A,B$，记 $AB=R$。沿 $AB$ 方向投影时，每个相邻间隙至多为 $\\delta$，所以 $$R\\le(n-1)\\delta<n\\delta.\\tag{1}$$ 同时 $R\\ge1$。",
+        "所有点都在以 $B$ 为圆心、$R$ 为半径的闭圆盘内。作一条垂直于 $AB$、与 $A$ 距离为 $1/2$ 的弦 $XY$，并令 $T$ 为含 $A$ 的圆弓形区域内的点集。从 $A$ 向 $B$ 方向沿投影依次移动，每一步不超过 $\\delta$，可得 $$|T|>\\frac1{2\\delta}.\\tag{2}$$ 弦长为 $$XY=2\\sqrt{R^2-(R-1/2)^2}=2\\sqrt{R-1/4}<2\\sqrt{n\\delta},\\tag{3}$$ 其中用了 (1)。",
+        "$T$ 中任意两点沿 $AB$ 方向的坐标差至多为 $1/2$，而欧氏距离至少为 $1$。所以它们在线 $XY$ 上的投影之差至少为 $\\sqrt{1-(1/2)^2}=\\sqrt3/2$。把这些投影排序并使用 (2)，得到 $$XY>\\frac{\\sqrt3}{2}(|T|-1)>\\frac{\\sqrt3}{2}\\left(\\frac1{2\\delta}-1\\right).\\tag{4}$$",
+        "若 $\\delta\\ge1/4$，则已有 $\\delta\\ge(1/4)n^{-1/3}$。若 $\\delta<1/4$，则 $1/(2\\delta)-1>1/(4\\delta)$。结合 (3)、(4)，$$2\\sqrt{n\\delta}>\\frac{\\sqrt3}{8\\delta},$$ 从而 $$\\delta>\\left(\\frac{\\sqrt3}{16}\\right)^{2/3}n^{-1/3}>\\frac18n^{-1/3}.$$",
+        "所以无论哪种情形，都有 $\\delta/2>n^{-1/3}/16$。第一步构造的中点直线到每个点的距离至少为 $cn^{-1/3}$，其中可取 $c=1/16$；它也把点集分成两个非空部分，结论成立。"
+      ]
+    }]
+  }
+}
