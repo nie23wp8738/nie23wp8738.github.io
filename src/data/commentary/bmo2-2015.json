@@ -1,0 +1,132 @@
+{
+  "bmo2-2015-q1": {
+    "summary": "A sequence starts with $x_1=2014$ and is defined by $$x_{n+1}=\\frac{(\\sqrt2+1)x_n-1}{(\\sqrt2+1)+x_n}.$$ Find $x_{2015}$.",
+    "summaryZh": "数列以 $x_1=2014$ 为首项，并由递推式 $$x_{n+1}=\\frac{(\\sqrt2+1)x_n-1}{(\\sqrt2+1)+x_n}$$ 定义。求 $x_{2015}$。",
+    "answer": "$x_{2015}=-\\dfrac{2015}{2013}$.",
+    "answerZh": "$x_{2015}=-\\dfrac{2015}{2013}$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2015.pdf#page=1",
+    "methods": [
+      {
+        "title": "Expose the period by composing the fractional map",
+        "titleZh": "复合分式变换并找出周期",
+        "topics": [
+          {"en": "Sequences", "zh": "数列"},
+          {"en": "Fractional linear transformations", "zh": "分式线性变换"},
+          {"en": "Periodicity", "zh": "周期性"}
+        ],
+        "steps": [
+          "Put $a=\\sqrt2+1$ and $f(x)=(ax-1)/(a+x)$, so that $x_{n+1}=f(x_n)$. The identity $a^2=2a+1$ is the cancellation that makes repeated composition simple.",
+          "A direct calculation gives $$f^2(x)=\\frac{a(ax-1)-(a+x)}{a(a+x)+(ax-1)}=\\frac{x-1}{x+1}.\\tag{1}$$ Applying the map in (1) twice gives $$f^4(x)=\\frac{(x-1)/(x+1)-1}{(x-1)/(x+1)+1}=-\\frac1x.\\tag{2}$$",
+          "Applying (2) twice shows $f^8(x)=x$. None of the denominators encountered from $x_1=2014$ is zero, so the sequence has period dividing $8$ and the calculation may be used throughout.",
+          "Since $x_5=f^4(x_1)=-1/2014$ and $2015-5=2010\\equiv2\\pmod8$, equation (1) yields $$x_{2015}=f^2(x_5)=\\frac{-1/2014-1}{-1/2014+1}=-\\frac{2015}{2013}.$$"
+        ],
+        "stepsZh": [
+          "令 $a=\\sqrt2+1$，并记 $f(x)=(ax-1)/(a+x)$，则 $x_{n+1}=f(x_n)$。恒等式 $a^2=2a+1$ 会使连续复合时出现关键消去。",
+          "直接计算可得 $$f^2(x)=\\frac{a(ax-1)-(a+x)}{a(a+x)+(ax-1)}=\\frac{x-1}{x+1}.\\tag{1}$$ 再把 (1) 中的变换复合两次，得到 $$f^4(x)=\\frac{(x-1)/(x+1)-1}{(x-1)/(x+1)+1}=-\\frac1x.\\tag{2}$$",
+          "把 (2) 再作用一次便有 $f^8(x)=x$。从 $x_1=2014$ 出发时，上述过程中没有分母为零，因此该数列的周期整除 $8$，这些等式可一直使用。",
+          "由 $x_5=f^4(x_1)=-1/2014$，且 $2015-5=2010\\equiv2\\pmod8$，利用 (1) 得 $$x_{2015}=f^2(x_5)=\\frac{-1/2014-1}{-1/2014+1}=-\\frac{2015}{2013}$$。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2015-q2": {
+    "summary": "Oddesdon Primary School has an odd number of classes, and every class has an odd number of pupils. A school council is formed by choosing one pupil from each class. Prove that the following statements are equivalent: (a) more councils contain an odd number of boys than contain an odd number of girls; (b) an odd number of classes contain more boys than girls.",
+    "summaryZh": "Oddesdon 小学有奇数个班，每班学生数也为奇数。现从每班选一名学生组成学校委员会。证明以下两条陈述等价：(a) 含奇数名男生的组队方式多于含奇数名女生的组队方式；(b) 男生人数多于女生人数的班级共有奇数个。",
+    "answer": "Statements (a) and (b) are logically equivalent.",
+    "answerZh": "陈述 (a) 与 (b) 逻辑等价。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2015.pdf#page=1",
+    "methods": [
+      {
+        "title": "Evaluate a council-counting polynomial at $-1$",
+        "titleZh": "在 $-1$ 处计算组队计数多项式",
+        "topics": [
+          {"en": "Generating functions", "zh": "生成函数"},
+          {"en": "Parity", "zh": "奇偶性"},
+          {"en": "Logical equivalence", "zh": "逻辑等价"}
+        ],
+        "steps": [
+          "Suppose there are $m$ classes, where $m$ is odd. In class $i$ let $b_i$ and $g_i$ be the numbers of boys and girls, and put $d_i=b_i-g_i$. Since $b_i+g_i$ is odd, $d_i$ is a nonzero odd integer; in particular, $d_i>0$ exactly when that class has more boys than girls.",
+          "Consider $$F(z)=\\prod_{i=1}^m(g_i+b_i z).$$ When expanded, the coefficient of $z^k$ is the number of councils containing exactly $k$ boys. If $B_{\\rm even}$ and $B_{\\rm odd}$ denote the numbers of councils with an even and an odd number of boys, respectively, then $$B_{\\rm even}-B_{\\rm odd}=F(-1)=\\prod_{i=1}^m(g_i-b_i).$$",
+          "Because $m$ is odd, the last product is $-\\prod_i d_i$. Hence $$B_{\\rm odd}-B_{\\rm even}=\\prod_{i=1}^m d_i.\\tag{1}$$ Every council has the odd number $m$ of members, so its number of girls is odd exactly when its number of boys is even. Thus the number of councils with an odd number of girls is $B_{\\rm even}$.",
+          "Statement (a) therefore holds exactly when the left side of (1) is positive, or equivalently when $\\prod_i d_i>0$. The product is positive exactly when an even number of the $d_i$ are negative. Since there are an odd number $m$ of nonzero factors, this is equivalent to an odd number of them being positive.",
+          "Finally, $d_i>0$ means precisely that class $i$ contains more boys than girls. Therefore $\\prod_i d_i>0$ is equivalent to statement (b), proving both implications at once."
+        ],
+        "stepsZh": [
+          "设共有 $m$ 个班，其中 $m$ 为奇数。第 $i$ 班男、女生人数分别记为 $b_i,g_i$，并令 $d_i=b_i-g_i$。因为 $b_i+g_i$ 为奇数，所以 $d_i$ 是非零奇数；特别地，$d_i>0$ 当且仅当该班男生多于女生。",
+          "考虑多项式 $$F(z)=\\prod_{i=1}^m(g_i+b_i z)$$。展开后，$z^k$ 的系数正是恰含 $k$ 名男生的委员会数量。分别用 $B_{\\rm even},B_{\\rm odd}$ 表示含偶数名、奇数名男生的委员会数量，则 $$B_{\\rm even}-B_{\\rm odd}=F(-1)=\\prod_{i=1}^m(g_i-b_i)$$。",
+          "因为 $m$ 为奇数，最后的乘积等于 $-\\prod_i d_i$，故 $$B_{\\rm odd}-B_{\\rm even}=\\prod_{i=1}^m d_i\\tag{1}$$ 每个委员会共有奇数名成员，所以女生人数为奇数当且仅当男生人数为偶数。因此，含奇数名女生的委员会数量就是 $B_{\\rm even}$。",
+          "所以陈述 (a) 成立，当且仅当 (1) 左边为正，也就是 $\\prod_i d_i>0$。该乘积为正，当且仅当负因子的数量为偶数。由于共有奇数个非零因子，这又等价于正因子的数量为奇数。",
+          "最后，$d_i>0$ 恰好表示第 $i$ 班男生多于女生。因此 $\\prod_i d_i>0$ 与陈述 (b) 等价，从而同时证明了两个方向。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2015-q3": {
+    "summary": "Two circles touch internally at $A$. A variable chord $PQ$ of the outer circle is tangent to the inner circle. Prove that the locus of the incentre of triangle $AQP$ is another circle touching both given circles at $A$.",
+    "summaryZh": "两个圆在 $A$ 点内切。外圆的一条动弦 $PQ$ 与内圆相切。证明三角形 $AQP$ 的内心轨迹是另一个在 $A$ 点与两个已知圆相切的圆。",
+    "answer": "If the outer and inner radii are $R$ and $r$, the locus is the circle with centre on the common line of centres at distance $$s=\\frac{r}{1+\\sqrt{1-r/R}}$$ from $A$ and radius $s$ (with $A$ itself understood as the limiting point for nondegenerate triangles).",
+    "answerZh": "若外圆与内圆半径分别为 $R,r$，则轨迹圆的圆心位于公共圆心连线上，与 $A$ 的距离及其半径均为 $$s=\\frac{r}{1+\\sqrt{1-r/R}}$$ 对非退化三角形而言，$A$ 是该轨迹的极限点。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2015.pdf#page=1",
+    "methods": [
+      {
+        "title": "Parametrise the chord by its angle bisector",
+        "titleZh": "用顶角平分线参数化动弦",
+        "topics": [
+          {"en": "Circle loci", "zh": "圆的轨迹"},
+          {"en": "Incentres", "zh": "三角形内心"},
+          {"en": "Trigonometric coordinates", "zh": "三角坐标"}
+        ],
+        "steps": [
+          "Put $A=(0,0)$ and the common line of centres on the positive $x$-axis. Let the outer and inner circles have centres $(R,0)$ and $(r,0)$ and radii $R$ and $r$, where $0<r<R$. A ray from $A$ making angle $\\theta$ with the $x$-axis meets the outer circle at distance $2R\\cos\\theta$ from $A$.",
+          "Write the directions of $AP$ and $AQ$ as $\\delta+\\alpha$ and $\\delta-\\alpha$. Thus $2\\alpha=\\angle PAQ$ and the internal angle bisector has direction $\\delta$. The chord $PQ$ has equation $$x\\cos2\\delta+y\\sin2\\delta=R(\\cos2\\delta+\\cos2\\alpha).\\tag{1}$$ This follows by substituting the two points $2R\\cos(\\delta\\pm\\alpha)(\\cos(\\delta\\pm\\alpha),\\sin(\\delta\\pm\\alpha))$.",
+          "The distance from the inner centre $(r,0)$ to the chord is $r$. The chord lies on the side of the centre opposite $A$, so (1) gives $$(R-r)\\cos2\\delta+R\\cos2\\alpha=r.$$ If $c=\\cos\\delta$ and $u=\\sin\\alpha$, this simplifies to $$(R-r)c^2=Ru^2.\\tag{2}$$ Put $k=\\sqrt{1-r/R}$; then (2) says $u=kc$.",
+          "Let the incentre be $I=d(\\cos\\delta,\\sin\\delta)$ and let its inradius be $\\rho$. Its distance to either side through $A$ is $\\rho=d\\sin\\alpha=du$. Its distance to chord (1) is $$R(\\cos2\\delta+\\cos2\\alpha)-d\\cos\\delta.$$ Equating these distances and using (2), together with $$R(\\cos2\\delta+\\cos2\\alpha)=2R(c^2-u^2)=2rc^2,$$ gives $$d=\\frac{2rc}{1+k}.\\tag{3}$$",
+          "Set $s=r/(1+k)$. Equation (3) yields $$I=(2s\\cos^2\\delta,2s\\cos\\delta\\sin\\delta)=(s+s\\cos2\\delta, s\\sin2\\delta).$$ Hence $$(x_I-s)^2+y_I^2=s^2,\\tag{4}$$ so every incentre lies on the fixed circle with centre $(s,0)$ and radius $s$.",
+          "Conversely, as $-\\pi/2<\\delta<\\pi/2$ varies, choose $\\alpha$ from $\\sin\\alpha=k\\cos\\delta$; the resulting nondegenerate chord is tangent to the inner circle, and (4) covers the locus circle except the limiting point $A$. Its centre, like the two original centres, is at distance equal to its radius from $A$. Therefore this fixed circle touches both given circles at $A$, as required."
+        ],
+        "stepsZh": [
+          "取 $A=(0,0)$，并把两个圆的公共圆心连线作为正 $x$ 轴。设外圆、内圆的圆心分别为 $(R,0),(r,0)$，半径分别为 $R,r$，其中 $0<r<R$。从 $A$ 出发、与 $x$ 轴夹角为 $\\theta$ 的射线在距 $A$ 为 $2R\\cos\\theta$ 处与外圆相交。",
+          "把 $AP,AQ$ 的方向角分别写成 $\\delta+\\alpha$ 与 $\\delta-\\alpha$。于是 $2\\alpha=\\angle PAQ$，而内角平分线方向为 $\\delta$。弦 $PQ$ 的方程为 $$x\\cos2\\delta+y\\sin2\\delta=R(\\cos2\\delta+\\cos2\\alpha)\\tag{1}$$ 将两点 $2R\\cos(\\delta\\pm\\alpha)(\\cos(\\delta\\pm\\alpha),\\sin(\\delta\\pm\\alpha))$ 代入即可验证。",
+          "内圆圆心 $(r,0)$ 到弦的距离为 $r$。弦位于圆心背向 $A$ 的一侧，所以由 (1) 得 $$(R-r)\\cos2\\delta+R\\cos2\\alpha=r$$。令 $c=\\cos\\delta$、$u=\\sin\\alpha$，化简为 $$(R-r)c^2=Ru^2\\tag{2}$$ 再令 $k=\\sqrt{1-r/R}$，则 (2) 即 $u=kc$。",
+          "设内心 $I=d(\\cos\\delta,\\sin\\delta)$，内切圆半径为 $\\rho$。$I$ 到两条过 $A$ 的边的距离为 $\\rho=d\\sin\\alpha=du$；而它到 (1) 所表示弦的距离为 $$R(\\cos2\\delta+\\cos2\\alpha)-d\\cos\\delta$$。令两种距离相等，并利用 (2) 以及 $$R(\\cos2\\delta+\\cos2\\alpha)=2R(c^2-u^2)=2rc^2,$$ 得 $$d=\\frac{2rc}{1+k}\\tag{3}$$",
+          "令 $s=r/(1+k)$。由 (3)，$$I=(2s\\cos^2\\delta,2s\\cos\\delta\\sin\\delta)=(s+s\\cos2\\delta, s\\sin2\\delta)$$ 因此 $$(x_I-s)^2+y_I^2=s^2\\tag{4}$$ 所有内心都位于以 $(s,0)$ 为圆心、半径为 $s$ 的定圆上。",
+          "反过来，当 $-\\pi/2<\\delta<\\pi/2$ 变化时，根据 $\\sin\\alpha=k\\cos\\delta$ 选取 $\\alpha$，所得非退化弦与内圆相切，而 (4) 会遍历轨迹圆上除极限点 $A$ 外的所有点。该定圆的圆心也在公共圆心连线上，且它到 $A$ 的距离等于半径，故它在 $A$ 点与两个已知圆相切。"
+        ]
+      }
+    ]
+  },
+  "bmo2-2015-q4": {
+    "summary": "For lattice points $P,Q$, say that $P$ sees $Q$ when the segment $PQ$ contains no other lattice point. An $n$-loop is an ordered sequence of $n$ lattice points in which consecutive points (cyclically) see one another, no other pair sees one another, and no three selected points are collinear. Determine whether a $100$-loop exists.",
+    "summaryZh": "若整数格点 $P,Q$ 之间的线段上没有其他整数格点，就称 $P$ 能看见 $Q$。一个 $n$-环是按顺序排列的 $n$ 个整数格点：循环意义下相邻点彼此可见，其他任意一对都不可见，且所选点中没有三点共线。判断是否存在 $100$-环。",
+    "answer": "Yes. Such a $100$-loop exists.",
+    "answerZh": "存在这样的 $100$-环。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo2-2015.pdf#page=1",
+    "methods": [
+      {
+        "title": "Use parabola points and one CRT-controlled closing point",
+        "titleZh": "用抛物线格点与一个同余控制的闭合点",
+        "topics": [
+          {"en": "Lattice visibility", "zh": "格点可见性"},
+          {"en": "Chinese remainder theorem", "zh": "中国剩余定理"},
+          {"en": "Parabolas", "zh": "抛物线"}
+        ],
+        "steps": [
+          "Two lattice points see one another exactly when the greatest common divisor of the absolute differences of their coordinates is $1$. Take $$P_i=(i,i^2)\\qquad(1\\le i\\le99).$$ For $i<j$, $$\\gcd(j-i,j^2-i^2)=\\gcd(j-i,(j-i)(j+i))=j-i.$$ Thus $P_i$ sees $P_j$ exactly when $j=i+1$.",
+          "It remains to close the chain with one point $P_{100}$. Let $$M=\\operatorname{lcm}(102,103,\\ldots,198)$$ and seek $P_{100}=(-100,K)$ with $K=10000+tM$. Because neither prime $101$ nor prime $199$ divides $M$, choose an integer $t$ such that $$K\\not\\equiv1\\pmod{101},\\qquad K\\not\\equiv99^2\\pmod{199}.\\tag{1}$$ Only one residue of $t$ modulo each of $101$ and $199$ is forbidden, so infinitely many choices remain.",
+          "For every $2\\le i\\le98$, the integer $i+100$ is one of the divisors used in $M$. Also $i\\equiv-100\\pmod{i+100}$, hence $i^2\\equiv10000\\pmod{i+100}$. It follows that $$i+100\\mid K-i^2,$$ so $P_{100}$ does not see any of $P_2,\\ldots,P_{98}$.",
+          "The horizontal differences from $P_{100}$ to $P_1$ and $P_{99}$ are the primes $101$ and $199$. Conditions (1) say respectively that these primes do not divide the corresponding vertical differences. Therefore $$\\gcd(101,K-1)=\\gcd(199,K-99^2)=1,$$ so $P_{100}$ sees both endpoints $P_1$ and $P_{99}$.",
+          "No three of $P_1,\\ldots,P_{99}$ are collinear, because a line meets the parabola $y=x^2$ in at most two points. For each pair among them, its secant meets the fixed line $x=-100$ at at most one height. There are only finitely many such forbidden heights, whereas the choices of $t$ satisfying (1) are infinite. We may therefore also choose $t$ so that $(-100,K)$ lies on none of those secants.",
+          "With that choice, the cyclic order $$P_1,P_2,\\ldots,P_{99},P_{100}$$ has visible consecutive pairs, including the closing pair $P_{100}P_1$; all nonconsecutive pairs are invisible; and no three points are collinear. It is therefore a $100$-loop."
+        ],
+        "stepsZh": [
+          "两个整数格点彼此可见，当且仅当横、纵坐标差的绝对值之最大公因数为 $1$。取 $$P_i=(i,i^2)\\qquad(1\\le i\\le99)$$ 对 $i<j$，有 $$\\gcd(j-i,j^2-i^2)=\\gcd(j-i,(j-i)(j+i))=j-i$$ 因此 $P_i$ 与 $P_j$ 恰在 $j=i+1$ 时彼此可见。",
+          "还需添加一点来闭合这条链。令 $$M=\\operatorname{lcm}(102,103,\\ldots,198),$$ 并设 $P_{100}=(-100,K)$，其中 $K=10000+tM$。素数 $101,199$ 都不整除 $M$，所以可以选取整数 $t$，使得 $$K\\not\\equiv1\\pmod{101},\\qquad K\\not\\equiv99^2\\pmod{199}\\tag{1}$$ 对模 $101$ 与模 $199$ 而言，各自只排除 $t$ 的一个剩余类，因此仍有无穷多个选择。",
+          "对每个 $2\\le i\\le98$，整数 $i+100$ 都出现在 $M$ 的最小公倍数列表中。又因为 $i\\equiv-100\\pmod{i+100}$，所以 $i^2\\equiv10000\\pmod{i+100}$。于是 $$i+100\\mid K-i^2,$$ 故 $P_{100}$ 与 $P_2,\\ldots,P_{98}$ 中任何一点都不可见。",
+          "$P_{100}$ 到 $P_1,P_{99}$ 的横坐标差分别为素数 $101,199$。条件 (1) 分别说明相应的纵坐标差不被这两个素数整除。因此 $$\\gcd(101,K-1)=\\gcd(199,K-99^2)=1,$$ 即 $P_{100}$ 与两个端点 $P_1,P_{99}$ 都彼此可见。",
+          "$P_1,\\ldots,P_{99}$ 中没有三点共线，因为直线与抛物线 $y=x^2$ 至多相交于两点。它们任意两点的割线与固定直线 $x=-100$ 至多对应一个交点高度，所以需要避开的高度只有有限多个；而满足 (1) 的 $t$ 有无穷多个。因此还能选取 $t$，使 $(-100,K)$ 不落在任何一条这样的割线上。",
+          "按循环顺序排列 $$P_1,P_2,\\ldots,P_{99},P_{100}$$。此时所有相邻点（包括闭合边 $P_{100}P_1$）彼此可见，所有非相邻点对都不可见，并且没有三点共线。因此这就是一个 $100$-环。"
+        ]
+      }
+    ]
+  }
+}
