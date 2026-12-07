@@ -1,0 +1,194 @@
+{
+  "usamo-2008-q1": {
+    "summary": "For every positive integer $n$, construct pairwise coprime integers $k_0,k_1,\\ldots,k_n>1$ such that $k_0k_1\\cdots k_n-1$ is the product of two consecutive integers.",
+    "summaryZh": "对每个正整数 $n$，构造两两互素且都大于 $1$ 的整数 $k_0,k_1,\\ldots,k_n$，使 $k_0k_1\\cdots k_n-1$ 是两个连续整数的乘积。",
+    "answer": "Such integers exist for every $n$; one construction starts with $x_0=2$, $k_0=7$ and uses $x_{j+1}=x_j^2$, $k_{j+1}=x_j^2-x_j+1$.",
+    "answerZh": "对每个 $n$ 都存在；一种构造取 $x_0=2,k_0=7$，并递推 $x_{j+1}=x_j^2$、$k_{j+1}=x_j^2-x_j+1$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2008_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Build the factors from a polynomial identity",
+        "titleZh": "利用多项式恒等式递推构造",
+        "credit": "2008 USAMO problem; original bilingual exposition by DR.WANG, cross-checked against Evan Chen's USAMO 2008 solution notes.",
+        "topics": [
+          {"en": "Mathematical induction", "zh": "数学归纳法"},
+          {"en": "Polynomial identities", "zh": "多项式恒等式"},
+          {"en": "Coprimality", "zh": "互素性"}
+        ],
+        "steps": [
+          "Use the identity $$(x^2+x+1)(x^2-x+1)=x^4+x^2+1.\\tag{1}$$ We shall maintain $k_0k_1\\cdots k_j=x_j^2+x_j+1$ with every $x_j$ even.",
+          "Start with $x_0=2$ and $k_0=7$. If the construction has reached $j$, define $$k_{j+1}=x_j^2-x_j+1,\\qquad x_{j+1}=x_j^2.$$ Identity (1) gives $k_0\\cdots k_{j+1}=x_{j+1}^2+x_{j+1}+1$, so the invariant continues and all new factors exceed $1$.",
+          "It remains to verify coprimality. Any common divisor of $x_j^2+x_j+1$ and $x_j^2-x_j+1$ divides $2x_j$. The second number is odd and is congruent to $1$ modulo every divisor of $x_j$, so the gcd is $1$. Thus $k_{j+1}$ is coprime to the whole earlier product and hence to each earlier $k_i$.",
+          "Finally, $$k_0k_1\\cdots k_n-1=x_n^2+x_n=x_n(x_n+1),$$ the product of two consecutive integers. The induction supplies the required pairwise coprime integers for every positive $n$."
+        ],
+        "stepsZh": [
+          "使用恒等式 $$(x^2+x+1)(x^2-x+1)=x^4+x^2+1.\\tag{1}$$ 我们将保持 $k_0k_1\\cdots k_j=x_j^2+x_j+1$，并使每个 $x_j$ 都为偶数。",
+          "从 $x_0=2,k_0=7$ 开始。若已构造到第 $j$ 步，定义 $$k_{j+1}=x_j^2-x_j+1,\\qquad x_{j+1}=x_j^2.$$ 由恒等式 (1)，$k_0\\cdots k_{j+1}=x_{j+1}^2+x_{j+1}+1$，故不变量继续成立，且新因子均大于 $1$。",
+          "还需验证互素性。$x_j^2+x_j+1$ 与 $x_j^2-x_j+1$ 的任一公因数都整除 $2x_j$。后一个数为奇数，并且模 $x_j$ 的任一因数都余 $1$，所以两者最大公因数为 $1$。因此 $k_{j+1}$ 与此前全部因子的乘积互素，从而与每个 $k_i$ 分别互素。",
+          "最后，$$k_0k_1\\cdots k_n-1=x_n^2+x_n=x_n(x_n+1),$$ 恰为两个连续整数的乘积。归纳构造对每个正整数 $n$ 都成立。"
+        ]
+      }
+    ]
+  },
+  "usamo-2008-q2": {
+    "summary": "In an acute scalene triangle $ABC$, let $M,N,P$ be the midpoints of $BC,CA,AB$. The perpendicular bisectors of $AB,AC$ meet ray $AM$ at $D,E$, respectively, and $BD$ and $CE$ meet at an interior point $F$. Prove that $A,N,F,P$ are concyclic.",
+    "summaryZh": "在锐角不等边三角形 $ABC$ 中，$M,N,P$ 分别为 $BC,CA,AB$ 的中点。$AB,AC$ 的垂直平分线分别与射线 $AM$ 交于 $D,E$，直线 $BD,CE$ 交于三角形内部的点 $F$。证明 $A,N,F,P$ 四点共圆。",
+    "answer": "$A,N,F,P$ lie on one circle.",
+    "answerZh": "$A,N,F,P$ 四点共圆。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2008_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Locate the intersection with vectors",
+        "titleZh": "用向量确定交点位置",
+        "credit": "2008 USAMO problem; original bilingual coordinate exposition by DR.WANG, checked against the barycentric solution in Evan Chen's notes.",
+        "topics": [
+          {"en": "Vector coordinates", "zh": "向量坐标"},
+          {"en": "Perpendicular bisectors", "zh": "垂直平分线"},
+          {"en": "Circle equations", "zh": "圆的方程"}
+        ],
+        "steps": [
+          "Put $A$ at the origin and write the position vectors of $B,C$ as $\\mathbf b,\\mathbf c$. Set $U=|\\mathbf b|^2$, $V=|\\mathbf c|^2$, $W=\\mathbf b\\cdot\\mathbf c$, and $T=U+V+2W=|\\mathbf b+\\mathbf c|^2$.",
+          "Since $D$ lies on $AM$, write $D=d(\\mathbf b+\\mathbf c)$. The condition $DA=DB$ is equivalent to $2D\\cdot\\mathbf b=U$, hence $d=U/[2(U+W)]$. Similarly, $$E=\\frac{V(\\mathbf b+\\mathbf c)}{2(V+W)}.\\tag{1}$$",
+          "Define $$F_0=\\frac{V\\mathbf b+U\\mathbf c}{T}.$$ From (1), both $F_0-B$ and $D-B$ are scalar multiples of $U\\mathbf c-(U+2W)\\mathbf b$, so $B,D,F_0$ are collinear. Likewise, $F_0-C$ and $E-C$ are multiples of $V\\mathbf b-(V+2W)\\mathbf c$. Thus $F_0$ lies on both $BD$ and $CE$, and therefore $F=F_0$.",
+          "The circle through $A$, $P=\\mathbf b/2$ and $N=\\mathbf c/2$ has an equation $|X|^2=L(X)$, where $L$ is the linear functional determined by $L(\\mathbf b)=U/2$ and $L(\\mathbf c)=V/2$. At the point $F$, $$L(F)=\\frac{UV}{T},\\qquad |F|^2=\\frac{UV(U+V+2W)}{T^2}=\\frac{UV}{T}.$$ Hence $F$ satisfies the circle equation, proving that $A,N,F,P$ are concyclic."
+        ],
+        "stepsZh": [
+          "以 $A$ 为原点，记 $B,C$ 的位置向量分别为 $\\mathbf b,\\mathbf c$。令 $U=|\\mathbf b|^2$、$V=|\\mathbf c|^2$、$W=\\mathbf b\\cdot\\mathbf c$，并记 $T=U+V+2W=|\\mathbf b+\\mathbf c|^2$。",
+          "因 $D$ 在 $AM$ 上，可写成 $D=d(\\mathbf b+\\mathbf c)$。条件 $DA=DB$ 等价于 $2D\\cdot\\mathbf b=U$，所以 $d=U/[2(U+W)]$。同理，$$E=\\frac{V(\\mathbf b+\\mathbf c)}{2(V+W)}.\\tag{1}$$",
+          "定义 $$F_0=\\frac{V\\mathbf b+U\\mathbf c}{T}.$$ 由式 (1)，$F_0-B$ 与 $D-B$ 都是 $U\\mathbf c-(U+2W)\\mathbf b$ 的倍数，故 $B,D,F_0$ 共线。同样，$F_0-C$ 与 $E-C$ 都是 $V\\mathbf b-(V+2W)\\mathbf c$ 的倍数。因此 $F_0$ 同时在 $BD,CE$ 上，所以 $F=F_0$。",
+          "过 $A$、$P=\\mathbf b/2$、$N=\\mathbf c/2$ 的圆可写为 $|X|^2=L(X)$，其中线性函数 $L$ 满足 $L(\\mathbf b)=U/2$、$L(\\mathbf c)=V/2$。代入 $F$ 得 $$L(F)=\\frac{UV}{T},\\qquad |F|^2=\\frac{UV(U+V+2W)}{T^2}=\\frac{UV}{T}.$$ 故 $F$ 满足该圆方程，从而 $A,N,F,P$ 四点共圆。"
+        ]
+      }
+    ]
+  },
+  "usamo-2008-q3": {
+    "summary": "For a positive integer $n$, let $S_n$ consist of all lattice points $(x,y)$ satisfying $|x|+|y+\\tfrac12|<n$. A path is a sequence of distinct points of $S_n$ in which consecutive points are unit-distance lattice neighbours. Prove that every partition of $S_n$ into paths uses at least $n$ paths.",
+    "summaryZh": "设 $n$ 为正整数，$S_n$ 为所有满足 $|x|+|y+\\tfrac12|<n$ 的整数格点 $(x,y)$。一条路径是 $S_n$ 中互不相同的点组成的序列，且相邻两点是距离为 $1$ 的格点邻居。证明：把 $S_n$ 分拆为若干路径时至少需要 $n$ 条路径。",
+    "answer": "At least $n$ paths are necessary.",
+    "answerZh": "至少需要 $n$ 条路径。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2008_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Use a reflected checkerboard imbalance",
+        "titleZh": "利用镜像棋盘染色的不平衡量",
+        "credit": "2008 USAMO problem; original bilingual exposition by DR.WANG of the global colouring argument recorded in Evan Chen's notes.",
+        "topics": [
+          {"en": "Lattice colouring", "zh": "格点染色"},
+          {"en": "Path decompositions", "zh": "路径分拆"},
+          {"en": "Extremal counting", "zh": "极值计数"}
+        ],
+        "steps": [
+          "First colour the upper half $y\\ge0$ as a checkerboard: colour $(x,y)$ blue when $x+y\\equiv n-1\\pmod2$ and red otherwise. Colour the lower point $(x,-y-1)$ the same colour as $(x,y)$. This completely describes the colouring without a diagram.",
+          "In the upper half, row $y$ contains the points $-(n-1-y)\\le x\\le n-1-y$. It has odd length, begins and ends blue, and therefore has one more blue point than red. There are $n$ such rows, so after reflection the whole set $S_n$ has exactly $2n$ more blue points than red points.",
+          "All neighbouring points have opposite colours except for vertical neighbours across the central seam, $(x,0)$ and $(x,-1)$, which have the same colour. Along this seam there are exactly $n$ blue-blue neighbour pairs.",
+          "Suppose a partition uses $m$ paths. Cut a path at every edge joining two blue seam points. At most $n$ cuts are made, so at most $m+n$ path pieces result. No resulting piece contains two consecutive blue points; red-red steps may remain, so each piece contains at most one more blue point than red point.",
+          "The total blue-minus-red excess $2n$ is therefore at most the number of pieces. Hence $2n\\le m+n$, which gives $m\\ge n$ as required."
+        ],
+        "stepsZh": [
+          "先给上半部 $y\\ge0$ 作棋盘染色：当 $x+y\\equiv n-1\\pmod2$ 时把 $(x,y)$ 染成蓝色，否则染成红色。再把下方点 $(x,-y-1)$ 染成与 $(x,y)$ 相同的颜色。这个文字规则完整规定了染色，无需依赖图示。",
+          "上半部第 $y$ 行的横坐标满足 $-(n-1-y)\\le x\\le n-1-y$。该行点数为奇数，首尾都是蓝点，因此蓝点比红点多一个。共有 $n$ 行；镜像到下半部后，整个 $S_n$ 中蓝点恰比红点多 $2n$ 个。",
+          "除中央接缝外，任意相邻格点颜色相反。接缝两侧的竖直邻点 $(x,0)$ 与 $(x,-1)$ 颜色相同，其中蓝—蓝相邻对恰有 $n$ 对。",
+          "设某个分拆使用 $m$ 条路径。遇到连接两个蓝色接缝点的边，就把该路径在此处切开。最多切 $n$ 次，因此所得路径段不超过 $m+n$ 条。每条新路径段都没有两个连续蓝点；即便可能出现连续红点，每段的蓝点数至多比红点数多一个。",
+          "全体点的蓝减红总差为 $2n$，故它不超过路径段数。于是 $2n\\le m+n$，即 $m\\ge n$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2008-q4": {
+    "summary": "Determine all integers $n\\ge3$ for which a regular $n$-gon has a triangulation whose every triangle is isosceles.",
+    "summaryZh": "求所有整数 $n\\ge3$，使正 $n$ 边形存在一种三角剖分，且剖分所得的每个三角形都是等腰三角形。",
+    "answer": "$n=2^a(2^b+1)$, where $a,b$ are nonnegative integers and $n\\ge3$ (equivalently, $a,b$ are not both zero and the case $n=2$ is excluded).",
+    "answerZh": "$n=2^a(2^b+1)$，其中 $a,b$ 为非负整数且 $n\\ge3$（等价地排除 $a=b=0$ 所给出的 $n=2$）。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2008_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Peel boundary ears and reduce the polygon",
+        "titleZh": "剥去边界耳三角形并递降边数",
+        "credit": "2008 USAMO problem; original bilingual exposition by DR.WANG, following the boundary-side classification in Evan Chen's notes.",
+        "topics": [
+          {"en": "Polygon triangulations", "zh": "多边形三角剖分"},
+          {"en": "Isosceles triangles", "zh": "等腰三角形"},
+          {"en": "Recursive structure", "zh": "递归结构"}
+        ],
+        "steps": [
+          "Call the sides of the regular polygon short. An isosceles triangle in the triangulation that contains a given short side is either an ear, whose third vertex is adjacent to one endpoint, or—only when $n$ is odd—the unique large triangle whose third vertex is equally far around the boundary from the two endpoints. This follows because equal chords of one circle subtend equal numbers of boundary steps.",
+          "If $n>4$ is even, no large triangle is possible. Consequently the short sides must pair into ears. Removing these alternating ears leaves a regular $n/2$-gon with an isosceles triangulation. Conversely, any valid triangulation of that $n/2$-gon extends by restoring the ears. Thus, for even $n>4$, $$n\\text{ works}\\iff n/2\\text{ works}.\\tag{1}$$ The square provides the base case for powers of two.",
+          "Now let $n$ be odd. An odd number of short sides cannot all be paired into ears, so one large triangle is forced. Two large triangles would overlap at the centre, hence there is exactly one. All remaining short sides are paired into ears. Peeling this forced layer on the two sides of the large triangle and repeating shows that the number $n-1$ must be halved repeatedly down to $1$; therefore $n-1=2^b$. Conversely, if $n=2^b+1$, reverse this peeling: start with the unique large triangle and successively attach the forced symmetric layers of ears. Every added triangle is isosceles, so such a triangulation exists.",
+          "For general $n$, repeatedly apply (1) until its odd part is reached. The odd part is either $1$ (giving a power of two) or $2^b+1$. Hence all and only the possible values are $$n=2^a(2^b+1),$$ with $a,b\\ge0$ and $n\\ge3$."
+        ],
+        "stepsZh": [
+          "把正多边形的边称为短边。剖分中含某条短边的等腰三角形只有两类：第三个顶点与该短边某一端相邻的“耳三角形”；以及仅当 $n$ 为奇数时存在的唯一“大三角形”，其第三个顶点沿圆周到短边两端的步数相等。这是因为同圆中的等弦所跨越的圆周步数相等。",
+          "若偶数 $n>4$，不存在大三角形。因此所有短边必须两两组成交替的耳三角形。删去这些耳后，留下一个正 $n/2$ 边形及其等腰三角剖分；反过来，给正 $n/2$ 边形的合法剖分补回这些耳，也得到原多边形的合法剖分。因此 $$n\\text{ 可行}\\iff n/2\\text{ 可行}.\\tag{1}$$ 正方形给出了二次幂情形的起点。",
+          "再设 $n$ 为奇数。奇数条短边不可能全部两两组成耳，所以至少出现一个大三角形；两个大三角形会在中心内部重叠，因此恰有一个。其余短边全部配成耳。在大三角形两侧剥去这一强制层并重复，$n-1$ 必须能不断除以 $2$ 直至 $1$，故 $n-1=2^b$。反之，若 $n=2^b+1$，从唯一的大三角形出发，反向逐层补上对称的耳三角形；每个新增三角形均为等腰三角形，所以构造成立。",
+          "对一般的 $n$，反复使用式 (1) 直到得到其奇数部分。该奇数部分要么是 $1$（对应二次幂），要么是 $2^b+1$。所以全部且仅有的答案为 $$n=2^a(2^b+1),$$ 其中 $a,b\\ge0$ 且 $n\\ge3$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2008-q5": {
+    "summary": "Three nonnegative reals $r_1,r_2,r_3$ satisfy a nontrivial integer relation $a_1r_1+a_2r_2+a_3r_3=0$. In one move, choose two displayed numbers $x\\le y$ and replace $y$ by $y-x$. Prove that finitely many moves can produce a zero.",
+    "summaryZh": "三个非负实数 $r_1,r_2,r_3$ 满足一个非平凡整数关系 $a_1r_1+a_2r_2+a_3r_3=0$。每步可选取黑板上两个数 $x\\le y$，并把 $y$ 替换为 $y-x$。证明经过有限步后可以得到一个 $0$。",
+    "answer": "A finite sequence of allowed subtractions always reaches a displayed zero.",
+    "answerZh": "总能经过有限次允许的减法使黑板上出现 $0$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2008_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Descend on the integer coefficients",
+        "titleZh": "对整数关系的系数作下降",
+        "credit": "2008 USAMO problem; original bilingual exposition by DR.WANG, with the coefficient-descent argument cross-checked against Evan Chen's notes.",
+        "topics": [
+          {"en": "Infinite descent", "zh": "无穷递降"},
+          {"en": "Integer linear relations", "zh": "整数线性关系"},
+          {"en": "Euclidean algorithm", "zh": "欧几里得算法"}
+        ],
+        "steps": [
+          "If a displayed number is already $0$, or if two displayed positive numbers are equal, we are done. Otherwise reorder them as $r_1>r_2>r_3>0$, and multiply the integer relation by $-1$ if necessary so that $a_1>0$. Assume first that all three coefficients are nonzero.",
+          "If one of $a_2,a_3$ is positive, they cannot both be positive. Suppose $a_2>0>a_3$. From $0=a_1r_1+a_2r_2+a_3r_3>(a_1+a_3)r_3$ we get $a_1+a_3<0$, hence $|a_1+a_3|<|a_3|$. Replacing $r_1$ by $r_1-r_3$ changes the relation to $$a_1(r_1-r_3)+a_2r_2+(a_1+a_3)r_3=0,$$ strictly decreasing $|a_1|+|a_2|+|a_3|$.",
+          "It remains to handle $a_2,a_3<0$. If neither $|a_1+a_2|<|a_2|$ nor $|a_1+a_3|<|a_3|$ held, then $a_1+2a_2\\ge0$ and $a_1+2a_3\\ge0$, so $a_1+a_2+a_3\\ge0$. But $$0=a_1r_1+a_2r_2+a_3r_3>r_2(a_1+a_2+a_3),$$ forcing $a_1+a_2+a_3<0$, a contradiction. Thus subtracting either $r_2$ or $r_3$ from $r_1$ again yields a relation with smaller coefficient norm.",
+          "The positive integer $|a_1|+|a_2|+|a_3|$ cannot decrease forever. Consequently the process reaches a zero on the board, two equal displayed numbers, or an integer relation with one coefficient zero. The first two cases finish immediately.",
+          "In the last case, two positive displayed numbers have rational ratio. Scale them to positive integers and apply the ordinary subtractive Euclidean algorithm: repeatedly replace the larger by the difference. It reaches two equal values after finitely many moves, and one more permitted subtraction produces $0$."
+        ],
+        "stepsZh": [
+          "若黑板上已有 $0$，或两个正数相等，结论立即成立。否则可重新编号为 $r_1>r_2>r_3>0$，并在必要时把整数关系乘以 $-1$，使 $a_1>0$。先设三个系数都非零。",
+          "若 $a_2,a_3$ 中有一个为正，则二者不可能同时为正。不妨设 $a_2>0>a_3$。由 $0=a_1r_1+a_2r_2+a_3r_3>(a_1+a_3)r_3$ 得 $a_1+a_3<0$，从而 $|a_1+a_3|<|a_3|$。把 $r_1$ 换成 $r_1-r_3$ 后，关系变为 $$a_1(r_1-r_3)+a_2r_2+(a_1+a_3)r_3=0,$$ 且 $|a_1|+|a_2|+|a_3|$ 严格减小。",
+          "再处理 $a_2,a_3<0$。若 $|a_1+a_2|<|a_2|$ 与 $|a_1+a_3|<|a_3|$ 都不成立，则 $a_1+2a_2\\ge0$、$a_1+2a_3\\ge0$，所以 $a_1+a_2+a_3\\ge0$。但 $$0=a_1r_1+a_2r_2+a_3r_3>r_2(a_1+a_2+a_3),$$ 又迫使 $a_1+a_2+a_3<0$，矛盾。因此从 $r_1$ 中减去 $r_2$ 或 $r_3$ 的某一个，仍能得到系数绝对值和更小的整数关系。",
+          "正整数 $|a_1|+|a_2|+|a_3|$ 不可能无限下降。因此过程必会出现黑板上的 $0$、两个相等的正数，或某个系数为零的整数关系。前两种情形立即完成。",
+          "最后一种情形说明黑板上两个正数之比为有理数。把它们同比例化为正整数，使用减法形式的欧几里得算法：不断用较大数减去较小数。有限步后两数相等，再做一次允许的减法便得到 $0$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2008-q6": {
+    "summary": "Model friendship at a conference by a graph. Every participant chooses one of two dining rooms and requires an even number of friends in the same room. Prove that the number of valid room assignments is $2^k$ for some positive integer $k$.",
+    "summaryZh": "把一次会议中的朋友关系看成图。每位参会者选择两个餐厅之一，并要求同一餐厅内自己的朋友数为偶数。证明合法分配方案总数为 $2^k$，其中 $k$ 为正整数。",
+    "answer": "The valid assignments form a nonempty affine subspace over $\\mathbb F_2$; its size is $2^k$ with $k\\ge1$.",
+    "answerZh": "合法分配构成 $\\mathbb F_2$ 上的非空仿射子空间，故方案数为 $2^k$，且 $k\\ge1$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2008_USAMO_Problems/Problem_6",
+    "methods": [
+      {
+        "title": "Solve the parity conditions over $\\mathbb F_2$",
+        "titleZh": "在 $\\mathbb F_2$ 上求解奇偶条件",
+        "credit": "2008 USAMO problem; original bilingual linear-algebra exposition by DR.WANG, checked against Evan Chen's notes.",
+        "topics": [
+          {"en": "Graph adjacency matrices", "zh": "图的邻接矩阵"},
+          {"en": "Linear algebra over $\\mathbb F_2$", "zh": "$\\mathbb F_2$ 上的线性代数"},
+          {"en": "Affine solution spaces", "zh": "仿射解空间"}
+        ],
+        "steps": [
+          "Let $C$ be the graph's adjacency matrix over $\\mathbb F_2$, let $d_i$ be the parity of the degree of vertex $i$, and put $d=(d_i)$. Encode a room assignment by $x_i\\in\\mathbb F_2$. A friend $j$ of $i$ is in the same room exactly when $1+x_i+x_j=1$ in $\\mathbb F_2$.",
+          "Thus the even-friend condition at vertex $i$ is $$d_i+d_ix_i+\\sum_j C_{ij}x_j=0.$$ If $$A=C+\\operatorname{diag}(d),$$ all conditions together are the linear system $$Ax=d.\\tag{1}$$ The matrix $A$ is symmetric and its diagonal is $d$.",
+          "We show (1) is consistent. If $w\\in\\ker A$, then $0=w^{\\mathsf T}Aw$. In characteristic two, the off-diagonal terms cancel in pairs and $w_i^2=w_i$, so $$w^{\\mathsf T}Aw=\\sum_i A_{ii}w_i=d^{\\mathsf T}w.$$ Hence $d$ is orthogonal to $\\ker A$. Since $A$ is symmetric, $(\\ker A)^\\perp=\\operatorname{im}A$, and therefore $d\\in\\operatorname{im}A$.",
+          "The solution set of (1) is consequently a nonempty coset $x_0+\\ker A$. If $\\dim\\ker A=k$, it contains exactly $2^k$ assignments.",
+          "Finally, the all-ones vector belongs to $\\ker A$, because $C\\mathbf1=d$ and $\\operatorname{diag}(d)\\mathbf1=d$. Therefore $k\\ge1$ (equivalently, complementing both rooms pairs every solution with a distinct solution), so the required exponent is positive."
+        ],
+        "stepsZh": [
+          "设 $C$ 为朋友图在 $\\mathbb F_2$ 上的邻接矩阵，$d_i$ 为顶点 $i$ 的度数奇偶性，并令 $d=(d_i)$。用 $x_i\\in\\mathbb F_2$ 表示所在餐厅。朋友 $j$ 与 $i$ 同餐厅当且仅当 $1+x_i+x_j=1$。",
+          "因此顶点 $i$ 的同餐厅朋友数为偶数等价于 $$d_i+d_ix_i+\\sum_j C_{ij}x_j=0.$$ 令 $$A=C+\\operatorname{diag}(d),$$ 全部条件合并为线性方程组 $$Ax=d.\\tag{1}$$ 矩阵 $A$ 对称，且主对角线正是 $d$。",
+          "下面证明式 (1) 有解。若 $w\\in\\ker A$，则 $0=w^{\\mathsf T}Aw$。在特征为 $2$ 的域中，非对角项两两抵消且 $w_i^2=w_i$，所以 $$w^{\\mathsf T}Aw=\\sum_i A_{ii}w_i=d^{\\mathsf T}w.$$ 因此 $d$ 与 $\\ker A$ 正交。又因 $A$ 对称，$(\\ker A)^\\perp=\\operatorname{im}A$，故 $d\\in\\operatorname{im}A$。",
+          "所以式 (1) 的解集是非空陪集 $x_0+\\ker A$。若 $\\dim\\ker A=k$，则解的个数恰为 $2^k$。",
+          "最后，全 $1$ 向量属于 $\\ker A$，因为 $C\\mathbf1=d$ 且 $\\operatorname{diag}(d)\\mathbf1=d$。因此 $k\\ge1$（等价地，交换两个餐厅会把每个解配成另一个不同的解），所需指数确为正整数。"
+        ]
+      }
+    ]
+  }
+}
