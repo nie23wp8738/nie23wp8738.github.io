@@ -1,0 +1,170 @@
+{
+  "imo-2010-q1": {
+    "summary": "Determine all functions $f:\\mathbb R\\to\\mathbb R$ such that $$f(\\lfloor x\\rfloor y)=f(x)\\lfloor f(y)\\rfloor$$ for all real numbers $x,y$.",
+    "summaryZh": "求所有函数 $f:\\mathbb R\\to\\mathbb R$，使得对任意实数 $x,y$ 都有 $$f(\\lfloor x\\rfloor y)=f(x)\\lfloor f(y)\\rfloor.$$",
+    "answer": "$\\boxed{f(x)\\equiv C}$, where either $C=0$ or $1\\le C<2$.",
+    "answerZh": "$\\boxed{f(x)\\equiv C}$，其中 $C=0$ 或 $1\\le C<2$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2010/2010_eng.pdf#page=1",
+    "methods": [{
+      "title": "Split according to the value at zero",
+      "titleZh": "按零点函数值分类",
+      "credit": "Official IMO 2010 problem; original bilingual exposition by DR.WANG, checked against the official IMO 2010 shortlist solutions and Evan Chen's solution notes.",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Floor function","zh":"取整函数"},{"en":"Case analysis","zh":"分类讨论"},{"en":"Scaling argument","zh":"缩放论证"}],
+      "steps": [
+        "Put $x=0$. Since $\\lfloor0\\rfloor y=0$, we obtain $$f(0)=f(0)\\lfloor f(y)\\rfloor\\qquad(y\\in\\mathbb R).\\tag{1}$$",
+        "Suppose first that $f(0)\\ne0$. Equation (1) gives $\\lfloor f(y)\\rfloor=1$ for every $y$. The original equation is then $f(\\lfloor x\\rfloor y)=f(x)$. Taking $y=0$ shows that $f(x)=f(0)=C$ for all $x$. A constant function satisfies the equation exactly when $C=C\\lfloor C\\rfloor$; in the present nonzero case this means $1\\le C<2$.",
+        "Now suppose that $f(0)=0$. We first prove that $f$ vanishes on $[0,1)$. If some $a\\in[0,1)$ had $f(a)\\ne0$, then putting $x=a$ would give $$0=f(a)\\lfloor f(y)\\rfloor$$ for every $y$, so $\\lfloor f(y)\\rfloor=0$ for every $y$. Putting $x=1$ in the original equation would then give $f(y)=0$ for every $y$, contradicting $f(a)\\ne0$.",
+        "Let $z$ be any real number. If $z\\ge0$, choose an integer $N>z$; if $z<0$, choose a negative integer $N<z$. In either case $N\\ne0$ and $a=z/N\\in[0,1)$. Substituting $x=N$ and $y=a$ gives $$f(z)=f(N)\\lfloor f(a)\\rfloor=0.$$ Hence $f\\equiv0$ in this case.",
+        "Finally, direct substitution confirms that $f\\equiv0$ and every constant $f\\equiv C$ with $1\\le C<2$ do satisfy the equation. These and only these functions are solutions."
+      ],
+      "stepsZh": [
+        "令 $x=0$。由于 $\\lfloor0\\rfloor y=0$，得到 $$f(0)=f(0)\\lfloor f(y)\\rfloor\\qquad(y\\in\\mathbb R).\\tag{1}$$",
+        "先设 $f(0)\\ne0$。由 (1) 可知对所有 $y$ 都有 $\\lfloor f(y)\\rfloor=1$，原方程于是化为 $f(\\lfloor x\\rfloor y)=f(x)$。再令 $y=0$，得到对所有 $x$ 都有 $f(x)=f(0)=C$。常值函数满足原方程当且仅当 $C=C\\lfloor C\\rfloor$；在 $C\\ne0$ 的情形下，这正好等价于 $1\\le C<2$。",
+        "再设 $f(0)=0$。先证明 $f$ 在 $[0,1)$ 上恒为零。若存在 $a\\in[0,1)$ 使 $f(a)\\ne0$，在原式中令 $x=a$，便有 $$0=f(a)\\lfloor f(y)\\rfloor$$ 对所有 $y$ 成立，故处处有 $\\lfloor f(y)\\rfloor=0$。再令 $x=1$，即得处处 $f(y)=0$，与 $f(a)\\ne0$ 矛盾。",
+        "任取实数 $z$。若 $z\\ge0$，选整数 $N>z$；若 $z<0$，选负整数 $N<z$。两种情形下都有 $N\\ne0$ 且 $a=z/N\\in[0,1)$。在原式中取 $x=N$、$y=a$，得到 $$f(z)=f(N)\\lfloor f(a)\\rfloor=0.$$ 因此这一情形只能是 $f\\equiv0$。",
+        "最后直接代入可知，$f\\equiv0$ 以及所有满足 $1\\le C<2$ 的常值函数 $f\\equiv C$ 都确实满足原方程。因此解恰为题述这些函数。"
+      ]
+    }]
+  },
+  "imo-2010-q2": {
+    "summary": "Let $I$ be the incenter of triangle $ABC$ and let $\\Gamma$ be its circumcircle. The line $AI$ meets $\\Gamma$ again at $D$. Let $E$ lie on arc $\\widehat{BDC}$ and let $F$ lie on side $BC$ such that $$\\angle BAF=\\angle CAE<\\tfrac12\\angle BAC.$$ If $G$ is the midpoint of $IF$, prove that the lines $DG$ and $EI$ intersect on $\\Gamma$.",
+    "summaryZh": "设 $I$ 为三角形 $ABC$ 的内心，$\\Gamma$ 为其外接圆。直线 $AI$ 再次交 $\\Gamma$ 于 $D$。点 $E$ 在弧 $\\widehat{BDC}$ 上，点 $F$ 在边 $BC$ 上，并且 $$\\angle BAF=\\angle CAE<\\tfrac12\\angle BAC.$$ 若 $G$ 为线段 $IF$ 的中点，证明直线 $DG$ 与 $EI$ 的交点位于 $\\Gamma$ 上。",
+    "answer": "If $X$ is the second intersection of $EI$ with $\\Gamma$, then $D,G,X$ are collinear; hence $DG\\cap EI=X\\in\\Gamma$.",
+    "answerZh": "设 $X$ 为 $EI$ 与 $\\Gamma$ 的第二个交点，则 $D,G,X$ 共线，故 $DG\\cap EI=X\\in\\Gamma$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2010/2010_eng.pdf#page=1",
+    "methods": [{
+      "title": "Menelaus and the arc-midpoint ratio chain",
+      "titleZh": "梅涅劳斯定理与弧中点比例链",
+      "credit": "Official IMO 2010 problem; original bilingual exposition by DR.WANG, checked against the official IMO 2010 shortlist solution.",
+      "topics": [{"en":"Menelaus' theorem","zh":"梅涅劳斯定理"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Angle bisectors","zh":"角平分线"},{"en":"Similar triangles","zh":"相似三角形"}],
+      "steps": [
+        "Let $X$ be the second point where $EI$ meets $\\Gamma$, and let $L=AI\\cap BC$. Put $T=DX\\cap AF$ and $G'=DX\\cap IF$. It is enough to prove $G'=G$, or $IG'=G'F$.",
+        "Apply Menelaus' theorem to triangle $AIF$ and the transversal $D,G',T$. In directed lengths it gives $$\\frac{G'F}{IG'}=\\frac{TF}{AT}\\cdot\\frac{AD}{ID}.\\tag{1}$$ Thus $IG'=G'F$ will follow once we prove $$\\frac{TF}{AT}=\\frac{ID}{AD}.\\tag{2}$$",
+        "Let $K\\ne A$ be the second intersection of $AF$ with $\\Gamma$. Since $\\angle BAK=\\angle CAE$, the arcs $BK$ and $CE$ are equal, so the corresponding chords give $KE\\parallel BC$. Also $$\\angle IAT=\\angle DAK=\\angle EAD=\\angle EXD=\\angle IXT.$$ Hence $I,A,X,T$ are concyclic.",
+        "From this cyclic quadrilateral, $$\\angle ITA=\\angle IXA=\\angle EXA=\\angle EKA,$$ and therefore $IT\\parallel KE\\parallel BC$. In triangle $AFL$, the parallelism $IT\\parallel FL$ yields $$\\frac{TF}{AT}=\\frac{IL}{AI}.\\tag{3}$$",
+        "Because $CI$ bisects $\\angle ACL$ in triangle $ACL$, the angle-bisector theorem gives $IL/AI=CL/AC$. Moreover, $$\\angle DCL=\\angle DCB=\\angle DAB=\\angle CAD,$$ so triangles $DCL$ and $DAC$ are similar and $CL/AC=DC/AD$. Finally, $D$ is the midpoint of arc $BC$ not containing $A$, and the standard incenter lemma gives $DI=DB=DC$. Consequently $$\\frac{TF}{AT}=\\frac{IL}{AI}=\\frac{CL}{AC}=\\frac{DC}{AD}=\\frac{ID}{AD}.$$",
+        "Equation (2) now holds, so (1) gives $IG'=G'F$. Thus $G'$ is the midpoint $G$ of $IF$. Since $G'\\in DX$, the points $D,G,X$ are collinear, while $X\\in EI\\cap\\Gamma$. This proves the claim."
+      ],
+      "stepsZh": [
+        "设 $X$ 为直线 $EI$ 与 $\\Gamma$ 的第二个交点，并令 $L=AI\\cap BC$。再令 $T=DX\\cap AF$、$G'=DX\\cap IF$。只需证明 $G'=G$，也就是 $IG'=G'F$。",
+        "对三角形 $AIF$ 及截线 $D,G',T$ 使用有向长度形式的梅涅劳斯定理，得到 $$\\frac{G'F}{IG'}=\\frac{TF}{AT}\\cdot\\frac{AD}{ID}.\\tag{1}$$ 因而只要证明 $$\\frac{TF}{AT}=\\frac{ID}{AD},\\tag{2}$$ 就能得到 $IG'=G'F$。",
+        "设 $K\\ne A$ 为 $AF$ 与 $\\Gamma$ 的第二个交点。由于 $\\angle BAK=\\angle CAE$，弧 $BK$ 与弧 $CE$ 相等，故相应弦给出 $KE\\parallel BC$。又有 $$\\angle IAT=\\angle DAK=\\angle EAD=\\angle EXD=\\angle IXT,$$ 所以 $I,A,X,T$ 四点共圆。",
+        "由该圆内接四边形，$$\\angle ITA=\\angle IXA=\\angle EXA=\\angle EKA,$$ 从而 $IT\\parallel KE\\parallel BC$。在三角形 $AFL$ 中，由 $IT\\parallel FL$ 得 $$\\frac{TF}{AT}=\\frac{IL}{AI}.\\tag{3}$$",
+        "在三角形 $ACL$ 中，$CI$ 平分 $\\angle ACL$，由角平分线定理有 $IL/AI=CL/AC$。此外，$$\\angle DCL=\\angle DCB=\\angle DAB=\\angle CAD,$$ 所以三角形 $DCL$ 与 $DAC$ 相似，进而 $CL/AC=DC/AD$。最后，$D$ 是不含 $A$ 的弧 $BC$ 的中点，而内心的标准性质给出 $DI=DB=DC$。因此 $$\\frac{TF}{AT}=\\frac{IL}{AI}=\\frac{CL}{AC}=\\frac{DC}{AD}=\\frac{ID}{AD}.$$",
+        "于是 (2) 成立，由 (1) 得 $IG'=G'F$。所以 $G'$ 正是 $IF$ 的中点 $G$。又因 $G'\\in DX$，故 $D,G,X$ 共线；同时 $X\\in EI\\cap\\Gamma$，命题得证。"
+      ]
+    }]
+  },
+  "imo-2010-q3": {
+    "summary": "Find all functions $g:\\mathbb Z_{>0}\\to\\mathbb Z_{>0}$ such that $$(g(m)+n)(m+g(n))$$ is a perfect square for all positive integers $m,n$.",
+    "summaryZh": "求所有函数 $g:\\mathbb Z_{>0}\\to\\mathbb Z_{>0}$，使得对任意正整数 $m,n$，$$(g(m)+n)(m+g(n))$$ 都是完全平方数。",
+    "answer": "$\\boxed{g(n)=n+c}$ for an arbitrary integer $c\\ge0$.",
+    "answerZh": "$\\boxed{g(n)=n+c}$，其中 $c$ 为任意非负整数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2010/2010_eng.pdf#page=1",
+    "methods": [{
+      "title": "A prime-divisor rigidity lemma",
+      "titleZh": "素因子刚性引理",
+      "credit": "Official IMO 2010 problem; original bilingual exposition by DR.WANG, checked against the official IMO 2010 shortlist solutions.",
+      "topics": [{"en":"Perfect squares","zh":"完全平方数"},{"en":"p-adic valuation","zh":"p 进赋值"},{"en":"Injective functions","zh":"单射"},{"en":"Discrete differences","zh":"离散差分"}],
+      "steps": [
+        "We first prove the following lemma: if a prime $p$ divides $g(k)-g(l)$, then $p$ divides $k-l$. Assume first that $g(k)\\ne g(l)$ and write $v_p(g(k)-g(l))=e$. Choose a sufficiently large positive integer $D$ not divisible by $p$.",
+        "If $e\\ge2$, take $n=pD-g(k)>0$. Then both $g(k)+n=pD$ and $g(l)+n=pD+g(l)-g(k)$ have $p$-adic valuation $1$. Since the two products in the condition with $m=k$ and $m=l$ are squares, their other factors $k+g(n)$ and $l+g(n)$ must both be divisible by $p$. Hence $p\\mid k-l$.",
+        "If $e=1$, instead take $n=p^3D-g(k)>0$. Now $v_p(g(k)+n)=3$ and $v_p(g(l)+n)=1$. Again the square condition forces $p$ to divide both $k+g(n)$ and $l+g(n)$, so $p\\mid k-l$. If $g(k)=g(l)$, the same argument with $n=pD-g(k)$ works for every prime $p$. Thus the lemma holds in all cases.",
+        "The lemma implies that $g$ is injective: if $g(k)=g(l)$, then every prime divides $k-l$, so $k=l$. Now fix $k$. Any prime divisor of the nonzero integer $g(k+1)-g(k)$ would, by the lemma, divide $1$. Therefore $$|g(k+1)-g(k)|=1\\qquad(k\\ge1).\\tag{1}$$",
+        "The signs in (1) cannot change. Indeed, two consecutive steps with opposite signs would give $g(k+1)=g(k-1)$, contradicting injectivity. Hence either $g(n)=g(1)+n-1$ for all $n$, or $g(n)=g(1)-n+1$ for all $n$. The second alternative eventually becomes nonpositive and is impossible. Thus $g(n)=n+c$, where $c=g(1)-1\\ge0$.",
+        "Conversely, for $g(n)=n+c$ we have $$(g(m)+n)(m+g(n))=(m+n+c)^2,$$ a perfect square. Hence all and only the stated functions work."
+      ],
+      "stepsZh": [
+        "先证明引理：若素数 $p$ 整除 $g(k)-g(l)$，则 $p$ 整除 $k-l$。先设 $g(k)\\ne g(l)$，并记 $v_p(g(k)-g(l))=e$。选取充分大的正整数 $D$，使 $p\\nmid D$。",
+        "若 $e\\ge2$，取 $n=pD-g(k)>0$。此时 $g(k)+n=pD$ 与 $g(l)+n=pD+g(l)-g(k)$ 的 $p$ 进赋值都恰为 $1$。题设中分别取 $m=k$ 与 $m=l$，所得乘积均为平方数，因此另一个因子 $k+g(n)$ 与 $l+g(n)$ 都必须被 $p$ 整除。故 $p\\mid k-l$。",
+        "若 $e=1$，改取 $n=p^3D-g(k)>0$。这时 $v_p(g(k)+n)=3$，而 $v_p(g(l)+n)=1$。平方数条件仍迫使 $p$ 同时整除 $k+g(n)$ 与 $l+g(n)$，所以 $p\\mid k-l$。若 $g(k)=g(l)$，对任意素数 $p$ 取 $n=pD-g(k)$，同一论证仍然成立。因此引理在所有情形下都成立。",
+        "由引理可知 $g$ 是单射：若 $g(k)=g(l)$，则每个素数都整除 $k-l$，只能有 $k=l$。现固定 $k$。非零整数 $g(k+1)-g(k)$ 的任一素因子，按引理都应整除 $1$，这是不可能的。因此 $$|g(k+1)-g(k)|=1\\qquad(k\\ge1).\\tag{1}$$",
+        "(1) 中的符号不能发生改变。否则相邻两步若符号相反，就会有 $g(k+1)=g(k-1)$，与单射矛盾。因此或者对所有 $n$ 有 $g(n)=g(1)+n-1$，或者有 $g(n)=g(1)-n+1$。后一种形式最终会变成非正数，不可能。故 $g(n)=n+c$，其中 $c=g(1)-1\\ge0$。",
+        "反过来，若 $g(n)=n+c$，则 $$(g(m)+n)(m+g(n))=(m+n+c)^2$$ 确为完全平方数。所以解恰为题述函数。"
+      ]
+    }]
+  },
+  "imo-2010-q4": {
+    "summary": "Let $P$ be inside triangle $ABC$. The lines $AP,BP,CP$ meet the circumcircle $\\Gamma$ again at $K,L,M$, respectively. The tangent to $\\Gamma$ at $C$ meets line $AB$ at $S$. Suppose that $SC=SP$. Prove that $MK=ML$.",
+    "summaryZh": "点 $P$ 位于三角形 $ABC$ 内部。直线 $AP,BP,CP$ 分别再次交三角形的外接圆 $\\Gamma$ 于 $K,L,M$。$\\Gamma$ 在 $C$ 点的切线交直线 $AB$ 于 $S$。已知 $SC=SP$，证明 $MK=ML$。",
+    "answer": "$\\boxed{MK=ML}$.",
+    "answerZh": "$\\boxed{MK=ML}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2010/2010_eng.pdf#page=2",
+    "methods": [{
+      "title": "Tangent–secant power and two similarity chains",
+      "titleZh": "切割线定理与两组相似链",
+      "credit": "Official IMO 2010 problem; original bilingual exposition by DR.WANG, checked against the official IMO 2010 shortlist solutions.",
+      "topics": [{"en":"Power of a point","zh":"点幂"},{"en":"SAS similarity","zh":"边角边相似"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Ratio transfer","zh":"比例传递"}],
+      "steps": [
+        "Because $S$ lies outside $\\Gamma$, the points $A$ and $B$ lie on the same ray from $S$. By the tangent–secant theorem and the hypothesis, $$SA\\cdot SB=SC^2=SP^2.\\tag{1}$$",
+        "For $X=C$ and for $X=P$, equation (1) gives $$\\frac{SA}{SX}=\\frac{SX}{SB}.$$ Also $\\angle ASX=\\angle XSB$, because the rays $SA$ and $SB$ coincide. Thus triangles $SAX$ and $SXB$ are similar by SAS. Applying this first to $X=P$ and then to $X=C$ gives $$\\frac{AP}{BP}=\\frac{SA}{SP}=\\frac{SA}{SC}=\\frac{AC}{BC}.\\tag{2}$$",
+        "Since $A,P,K$ are collinear and $C,P,M$ are collinear, triangles $PKM$ and $PCA$ are similar: for example, $\\angle PKM=\\angle AKM=\\angle ACM=\\angle PCA$, and the other angles follow similarly. Their correspondence gives $$\\frac{PM}{MK}=\\frac{PA}{CA}.\\tag{3}$$",
+        "Likewise, from the collinearities $B,P,L$ and $C,P,M$, triangles $PLM$ and $PCB$ are similar, giving $$\\frac{LM}{PM}=\\frac{BC}{PB}.\\tag{4}$$",
+        "Multiplying (3) and (4) yields $$\\frac{LM}{KM}=\\frac{BC}{CA}\\cdot\\frac{PA}{PB}.\\tag{5}$$ By (2), the right side equals $1$. Therefore $LM=KM$, as required."
+      ],
+      "stepsZh": [
+        "由于 $S$ 在 $\\Gamma$ 外部，$A,B$ 位于从 $S$ 出发的同一条射线上。由切割线定理及题设条件，$$SA\\cdot SB=SC^2=SP^2.\\tag{1}$$",
+        "分别令 $X=C$ 与 $X=P$，由 (1) 都有 $$\\frac{SA}{SX}=\\frac{SX}{SB}.$$ 又因射线 $SA$ 与 $SB$ 重合，$\\angle ASX=\\angle XSB$。所以三角形 $SAX$ 与 $SXB$ 由边角边相似。先取 $X=P$，再取 $X=C$，得到 $$\\frac{AP}{BP}=\\frac{SA}{SP}=\\frac{SA}{SC}=\\frac{AC}{BC}.\\tag{2}$$",
+        "由于 $A,P,K$ 共线且 $C,P,M$ 共线，三角形 $PKM$ 与 $PCA$ 相似。例如 $\\angle PKM=\\angle AKM=\\angle ACM=\\angle PCA$，另一组角也同理。按对应边可得 $$\\frac{PM}{MK}=\\frac{PA}{CA}.\\tag{3}$$",
+        "同样，由 $B,P,L$ 共线以及 $C,P,M$ 共线，三角形 $PLM$ 与 $PCB$ 相似，从而 $$\\frac{LM}{PM}=\\frac{BC}{PB}.\\tag{4}$$",
+        "把 (3)、(4) 相乘，得到 $$\\frac{LM}{KM}=\\frac{BC}{CA}\\cdot\\frac{PA}{PB}.\\tag{5}$$ 根据 (2)，右端等于 $1$，故 $LM=KM$，证毕。"
+      ]
+    }]
+  },
+  "imo-2010-q5": {
+    "summary": "Six boxes $B_1,\\ldots,B_6$ initially contain one coin each. Type 1: from a nonempty $B_j$ ($1\\le j\\le5$), remove one coin and add two coins to $B_{j+1}$. Type 2: from a nonempty $B_k$ ($1\\le k\\le4$), remove one coin and exchange the contents of $B_{k+1}$ and $B_{k+2}$. Determine whether finitely many operations can leave $B_1,\\ldots,B_5$ empty and $B_6$ containing exactly $2010^{2010^{2010}}$ coins, where exponentiation is right-associative.",
+    "summaryZh": "六个盒子 $B_1,\\ldots,B_6$ 中最初各有一枚硬币。第一类操作：从非空的 $B_j$（$1\\le j\\le5$）取走一枚，并向 $B_{j+1}$ 放入两枚。第二类操作：从非空的 $B_k$（$1\\le k\\le4$）取走一枚，并交换 $B_{k+1}$ 与 $B_{k+2}$ 的全部内容。问能否经过有限次操作，使 $B_1,\\ldots,B_5$ 全空，而 $B_6$ 中恰有 $2010^{2010^{2010}}$ 枚硬币；幂按从右向左结合。",
+    "answer": "$\\boxed{\\text{Yes}}$; an explicit finite construction is given below.",
+    "answerZh": "$\\boxed{\\text{可以}}$；下面给出明确的有限构造。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2010/2010_eng.pdf#page=2",
+    "methods": [{
+      "title": "Build a power tower, then trim and double",
+      "titleZh": "先构造二次幂塔，再削减并倍增",
+      "credit": "Official IMO 2010 problem; original bilingual exposition by DR.WANG, checked against the official IMO 2010 shortlist solutions.",
+      "topics": [{"en":"Constructive algorithms","zh":"构造算法"},{"en":"Strong induction","zh":"强归纳法"},{"en":"Power towers","zh":"幂塔"},{"en":"State transitions","zh":"状态转移"}],
+      "steps": [
+        "We write only the contents of consecutive boxes. First observe that for every $a\\ge1$, $$(a,0,0)\\longrightarrow(0,2^a,0).\\tag{1}$$ Indeed, after one Type 1 move the state is $(a-1,2,0)$. If $(a-k,2^k,0)$ has been reached, use Type 1 repeatedly on the middle box to get $(a-k,0,2^{k+1})$, then use Type 2 on the first box to get $(a-k-1,2^{k+1},0)$. Induction proves (1).",
+        "Define $P_1=2$ and $P_{r+1}=2^{P_r}$, so $P_r$ is a tower of $r$ twos. A second induction, using (1) on the last three positions, gives $$(a,0,0,0)\\longrightarrow(0,P_a,0,0).\\tag{2}$$ More explicitly, $(a-k,P_k,0,0)\\to(a-k,0,P_{k+1},0)\\to(a-k-1,P_{k+1},0,0)$.",
+        "Starting from $(1,1,1,1,1,1)$, make one Type 1 move at $B_5$ and then Type 2 moves successively at $B_4,B_3,B_2,B_1$: $$\\begin{aligned}(1,1,1,1,1,1)&\\to(1,1,1,1,0,3)\\to(1,1,1,0,3,0)\\to(1,1,0,3,0,0)\\to(1,0,3,0,0,0)\\to(0,3,0,0,0,0).\\end{aligned}$$ Apply (2) first to boxes $B_2,\\ldots,B_5$ and then to $B_3,\\ldots,B_6$: $$(0,3,0,0,0,0)\\to(0,0,P_3,0,0,0)=(0,0,16,0,0,0)\\to(0,0,0,P_{16},0,0).\\tag{3}$$",
+        "Let $A=2010^{2010^{2010}}$. It is divisible by $4$, and $A<P_{16}$. For a concrete bound, $2010<2^{11}$ gives $\\log_2A<11\\cdot2^{22110}<2^{22114}$, while $P_{15}>P_5=2^{65536}>2^{22114}$; hence $A<2^{P_{15}}=P_{16}$.",
+        "In state (3), boxes $B_5,B_6$ are empty. Repeated Type 2 moves at $B_4$ simply decrease the number in $B_4$ by one while swapping two empty boxes, so stop when $B_4$ contains $A/4$. Apply Type 1 at $B_4$ exactly $A/4$ times, producing $A/2$ coins in $B_5$, and then at $B_5$ exactly $A/2$ times, producing $A$ coins in $B_6$. All other boxes are empty. Every stage is finite, so the required configuration is attainable."
+      ],
+      "stepsZh": [
+        "只记录若干连续盒子的硬币数。先证明对每个 $a\\ge1$，都有 $$(a,0,0)\\longrightarrow(0,2^a,0).\\tag{1}$$ 先做一次第一类操作，得到 $(a-1,2,0)$。若已经到达 $(a-k,2^k,0)$，对中间盒反复做第一类操作，得到 $(a-k,0,2^{k+1})$；再对第一个盒做第二类操作，得到 $(a-k-1,2^{k+1},0)$。归纳即得 (1)。",
+        "定义 $P_1=2$、$P_{r+1}=2^{P_r}$，即 $P_r$ 是高度为 $r$ 的 2 的幂塔。对最后三个位置使用 (1)，再归纳可得 $$(a,0,0,0)\\longrightarrow(0,P_a,0,0).\\tag{2}$$ 具体的归纳一步是 $(a-k,P_k,0,0)\\to(a-k,0,P_{k+1},0)\\to(a-k-1,P_{k+1},0,0)$。",
+        "从 $(1,1,1,1,1,1)$ 出发，先在 $B_5$ 做一次第一类操作，再依次在 $B_4,B_3,B_2,B_1$ 做第二类操作：$$\\begin{aligned}(1,1,1,1,1,1)&\\to(1,1,1,1,0,3)\\to(1,1,1,0,3,0)\\to(1,1,0,3,0,0)\\to(1,0,3,0,0,0)\\to(0,3,0,0,0,0).\\end{aligned}$$ 先对 $B_2,\\ldots,B_5$ 使用 (2)，再对 $B_3,\\ldots,B_6$ 使用 (2)，得到 $$(0,3,0,0,0,0)\\to(0,0,P_3,0,0,0)=(0,0,16,0,0,0)\\to(0,0,0,P_{16},0,0).\\tag{3}$$",
+        "令 $A=2010^{2010^{2010}}$。显然 $4\\mid A$，并且 $A<P_{16}$。给出一个明确估计：由 $2010<2^{11}$，$$\\log_2A<11\\cdot2^{22110}<2^{22114};$$ 而 $P_{15}>P_5=2^{65536}>2^{22114}$，所以 $A<2^{P_{15}}=P_{16}$。",
+        "在状态 (3) 中，$B_5,B_6$ 都为空。在 $B_4$ 反复做第二类操作时，只会使 $B_4$ 每次减少一枚，同时交换两个空盒；当 $B_4$ 中剩下 $A/4$ 枚时停止。随后在 $B_4$ 做 $A/4$ 次第一类操作，在 $B_5$ 中得到 $A/2$ 枚；再在 $B_5$ 做 $A/2$ 次第一类操作，在 $B_6$ 中得到 $A$ 枚。其余盒子全空，而且每一阶段的操作次数都有限，故目标状态确实可达。"
+      ]
+    }]
+  },
+  "imo-2010-q6": {
+    "summary": "Let $a_1,a_2,a_3,\\ldots$ be positive real numbers. Suppose that for some positive integer $s$, $$a_n=\\max\\{a_k+a_{n-k}:1\\le k\\le n-1\\}$$ for every $n>s$. Prove that there exist positive integers $\\ell,N$, with $\\ell\\le s$, such that $a_n=a_\\ell+a_{n-\\ell}$ for every $n\\ge N$.",
+    "summaryZh": "设 $a_1,a_2,a_3,\\ldots$ 为正实数序列。假设存在正整数 $s$，使得对所有 $n>s$，$$a_n=\\max\\{a_k+a_{n-k}:1\\le k\\le n-1\\}.$$ 证明：存在正整数 $\\ell,N$，其中 $\\ell\\le s$，使得对所有 $n\\ge N$ 都有 $a_n=a_\\ell+a_{n-\\ell}$。",
+    "answer": "Such $\\ell$ and $N$ always exist; one may choose $\\ell$ maximizing $a_i/i$ over $1\\le i\\le s$.",
+    "answerZh": "这样的 $\\ell,N$ 总是存在；可取 $\\ell$ 为 $1\\le i\\le s$ 中使 $a_i/i$ 最大的指标。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2010/2010_eng.pdf#page=2",
+    "methods": [{
+      "title": "Subtract the maximal linear growth and use finite descent",
+      "titleZh": "减去最大线性增长率并作有限下降",
+      "credit": "Official IMO 2010 problem; original bilingual exposition by DR.WANG, checked against the official IMO 2010 shortlist solutions.",
+      "topics": [{"en":"Max-plus recurrence","zh":"最大加法递推"},{"en":"Normalization","zh":"归一化"},{"en":"Finite-state argument","zh":"有限状态论证"},{"en":"Eventual periodicity","zh":"最终周期性"}],
+      "steps": [
+        "Set $$c=\\max_{1\\le i\\le s}\\frac{a_i}{i},$$ and choose $\\ell\\in\\{1,\\ldots,s\\}$ with $a_\\ell=c\\ell$. Define $b_n=cn-a_n$. Then $b_1,\\ldots,b_s\\ge0$ and $b_\\ell=0$. For $n>s$, the given recurrence becomes $$b_n=\\min_{1\\le k\\le n-1}(b_k+b_{n-k}).\\tag{1}$$",
+        "By induction, every $b_n$ is a nonnegative integer linear combination of $b_1,\\ldots,b_s$. This is clear for $n\\le s$. If $n>s$, choose $k$ attaining the minimum in (1); the induction hypotheses for $b_k$ and $b_{n-k}$ give the claim for $b_n$. In particular, $b_n\\ge0$ for all $n$.",
+        "For every $n>s$, taking $k=\\ell$ in (1) gives $$b_n\\le b_\\ell+b_{n-\\ell}=b_{n-\\ell}.\\tag{2}$$ Repeatedly applying (2) until the index is at most $s$ shows that all $b_n$ are bounded above by $$M=\\max_{1\\le i\\le s}b_i.$$",
+        "The bounded sequence $(b_n)$ takes only finitely many distinct values. Indeed, write $b_n=\\sum_{i=1}^s m_i b_i$ with nonnegative integers $m_i$. For each $i$ with $b_i>0$, the bound $b_n\\le M$ gives $m_i\\le M/b_i$; terms with $b_i=0$ do not change the sum. Hence only finitely many sums are possible.",
+        "Along each fixed residue class modulo $\\ell$, inequality (2) says that the sequence is eventually nonincreasing. Since it takes values in a finite set, it is eventually constant in that residue class. There are only $\\ell$ residue classes, so some positive integer $N>s$ satisfies $$b_n=b_{n-\\ell}\\qquad(n\\ge N).\\tag{3}$$",
+        "Finally, using $a_\\ell=c\\ell$ and (3), for every $n\\ge N$ we have $$a_n=cn-b_n=c\\ell+c(n-\\ell)-b_{n-\\ell}=a_\\ell+a_{n-\\ell}.$$ The chosen index satisfies $1\\le\\ell\\le s$, completing the proof."
+      ],
+      "stepsZh": [
+        "令 $$c=\\max_{1\\le i\\le s}\\frac{a_i}{i},$$ 并选取 $\\ell\\in\\{1,\\ldots,s\\}$ 使 $a_\\ell=c\\ell$。定义 $b_n=cn-a_n$。于是 $b_1,\\ldots,b_s\\ge0$ 且 $b_\\ell=0$。当 $n>s$ 时，原递推式等价于 $$b_n=\\min_{1\\le k\\le n-1}(b_k+b_{n-k}).\\tag{1}$$",
+        "用归纳法可证，每个 $b_n$ 都是 $b_1,\\ldots,b_s$ 的非负整数线性组合。对 $n\\le s$ 显然成立；若 $n>s$，在 (1) 中取达到最小值的 $k$，再对 $b_k$ 与 $b_{n-k}$ 使用归纳假设即可。特别地，对所有 $n$ 都有 $b_n\\ge0$。",
+        "对任意 $n>s$，在 (1) 中取 $k=\\ell$，得到 $$b_n\\le b_\\ell+b_{n-\\ell}=b_{n-\\ell}.\\tag{2}$$ 反复使用 (2)，直到指标不超过 $s$，可知所有 $b_n$ 都不超过 $$M=\\max_{1\\le i\\le s}b_i.$$",
+        "有界序列 $(b_n)$ 只能取有限多个不同的值。事实上，写成 $b_n=\\sum_{i=1}^s m_i b_i$，其中 $m_i$ 为非负整数。对每个 $b_i>0$，由 $b_n\\le M$ 可得 $m_i\\le M/b_i$；而 $b_i=0$ 的项不影响和。因此可能出现的和只有有限多个。",
+        "固定模 $\\ell$ 的任一剩余类，(2) 表明该子序列最终单调不增；它又只取有限多个值，所以最终必为常数。剩余类只有 $\\ell$ 个，故存在正整数 $N>s$，使得 $$b_n=b_{n-\\ell}\\qquad(n\\ge N).\\tag{3}$$",
+        "最后利用 $a_\\ell=c\\ell$ 与 (3)，对每个 $n\\ge N$ 都有 $$a_n=cn-b_n=c\\ell+c(n-\\ell)-b_{n-\\ell}=a_\\ell+a_{n-\\ell}.$$ 所选指标满足 $1\\le\\ell\\le s$，证明完成。"
+      ]
+    }]
+  }
+}
