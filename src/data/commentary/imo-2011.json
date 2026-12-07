@@ -1,0 +1,162 @@
+{
+  "imo-2011-q1": {
+    "summary": "For a set $A=\\{a_1,a_2,a_3,a_4\\}$ of four distinct positive integers, let $s_A=a_1+a_2+a_3+a_4$, and let $n_A$ be the number of pairs $(i,j)$ with $1\\le i<j\\le4$ for which $a_i+a_j$ divides $s_A$. Find all sets $A$ that attain the largest possible value of $n_A$.",
+    "summaryZh": "设 $A=\\{a_1,a_2,a_3,a_4\\}$ 是由四个互不相同的正整数组成的集合，令 $s_A=a_1+a_2+a_3+a_4$。记 $n_A$ 为满足 $1\\le i<j\\le4$ 且 $a_i+a_j\\mid s_A$ 的数对 $(i,j)$ 的个数。求使 $n_A$ 达到最大可能值的所有集合 $A$。",
+    "answer": "The maximum is $4$. The sets are $\\boxed{\\{x,5x,7x,11x\\}}$ and $\\boxed{\\{x,11x,19x,29x\\}}$ for any positive integer $x$.",
+    "answerZh": "最大值为 $4$。所有集合为 $\\boxed{\\{x,5x,7x,11x\\}}$ 与 $\\boxed{\\{x,11x,19x,29x\\}}$，其中 $x$ 为任意正整数。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2011/2011_eng.pdf#page=1",
+    "methods": [{
+      "title": "Pair complementary sums and reduce to a divisor of 12",
+      "titleZh": "配对互补和并化归为 12 的因数",
+      "credit": "Official IMO 2011 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2011 solution notes.",
+      "topics": [{"en":"Divisibility","zh":"整除"},{"en":"Complementary pairs","zh":"互补数对"},{"en":"Greatest common divisor","zh":"最大公因数"},{"en":"Finite case analysis","zh":"有限分类"}],
+      "steps": [
+        "Write the elements as $a<b<c<d$. A pair sum divides $s_A$ exactly when it divides the sum of the complementary pair. For the complementary pairings $$(a+b,c+d),\\quad(a+c,b+d),\\quad(a+d,b+c),$$ the first two contribute at most one successful pair each. The last contributes at most two, and contributes two only when $a+d=b+c$. Hence $n_A\\le4$.",
+        "Equality requires $$a+b\\mid c+d,\\qquad a+c\\mid b+d,\\qquad a+d=b+c.\\tag{1}$$ Conversely, these three conditions give four successful pairs, so it remains to solve them.",
+        "From $d=b+c-a$ and the middle divisibility in (1), $$a+c\\mid b+d=2b+c-a,$$ whence $a+c\\mid2(b-a)$. Since $0<2(b-a)<2(a+c)$, we must have $$a+c=2(b-a),\\qquad c=2b-3a,\\qquad d=3b-4a.\\tag{2}$$",
+        "The first divisibility in (1) now becomes $$a+b\\mid c+d=5b-7a,$$ equivalently $a+b\\mid12a$. Put $g=\\gcd(a,b)$, $a=gA$, $b=gB$, with $\\gcd(A,B)=1$. Then $A+B\\mid12$, while $c>b$ gives $B>3A$.",
+        "The only coprime positive pairs with $A+B\\mid12$ and $B>3A$ are $(A,B)=(1,5)$ and $(1,11)$. Formula (2) gives $(A,B,C,D)=(1,5,7,11)$ or $(1,11,19,29)$. Multiplying by the arbitrary common factor $g=x$ gives exactly the two stated families, and direct substitution confirms $n_A=4$."
+      ],
+      "stepsZh": [
+        "把四个数记为 $a<b<c<d$。某一对的和整除 $s_A$，等价于它整除互补一对的和。考察三组互补配对 $$(a+b,c+d),\\quad(a+c,b+d),\\quad(a+d,b+c).$$ 前两组各至多贡献一个成功数对；最后一组至多贡献两个，并且只有在 $a+d=b+c$ 时才贡献两个。因此 $n_A\\le4$。",
+        "要取到等号，必须有 $$a+b\\mid c+d,\\qquad a+c\\mid b+d,\\qquad a+d=b+c.\\tag{1}$$ 反过来，这三个条件确实给出四个成功数对，所以只需解出它们。",
+        "由 $d=b+c-a$ 以及 (1) 中第二个整除关系，$$a+c\\mid b+d=2b+c-a,$$ 从而 $a+c\\mid2(b-a)$。又因 $0<2(b-a)<2(a+c)$，只能有 $$a+c=2(b-a),\\qquad c=2b-3a,\\qquad d=3b-4a.\\tag{2}$$",
+        "此时 (1) 中第一个整除关系化为 $$a+b\\mid c+d=5b-7a,$$ 等价于 $a+b\\mid12a$。令 $g=\\gcd(a,b)$，写成 $a=gA$、$b=gB$，其中 $\\gcd(A,B)=1$。于是 $A+B\\mid12$；而 $c>b$ 又给出 $B>3A$。",
+        "满足 $A+B\\mid12$、$B>3A$ 且互素的正整数对只有 $(A,B)=(1,5)$ 与 $(1,11)$。由 (2) 分别得到 $(A,B,C,D)=(1,5,7,11)$ 和 $(1,11,19,29)$。再乘任意公因子 $g=x$，即得到题目中的两个族；直接代入可检验它们都有 $n_A=4$。"
+      ]
+    }]
+  },
+  "imo-2011-q2": {
+    "summary": "Let $S$ be a finite set of at least two points in the plane, with no three collinear. A windmill starts with a line $\\ell$ through one point $P\\in S$. The line rotates clockwise about $P$ until it first meets another point $Q\\in S$; then $Q$ becomes the new pivot and the rotation continues indefinitely. Prove that the initial pivot and line can be chosen so that every point of $S$ is used as a pivot infinitely many times.",
+    "summaryZh": "设 $S$ 是平面上至少含两个点的有限点集，且任意三点不共线。风车过程从一条经过 $P\\in S$ 的直线 $\\ell$ 开始：直线绕支点 $P$ 顺时针旋转，直到首次碰到另一点 $Q\\in S$；随后 $Q$ 成为新支点，过程无限继续。证明：可以选择初始支点和直线，使 $S$ 中每一点都无穷多次成为支点。",
+    "answer": "Choose a halving initial line; the resulting windmill visits every point during each half-turn and therefore infinitely often.",
+    "answerZh": "选取一条平分点集的初始直线；所得风车在每半周旋转中都会经过所有点，因而每一点都无穷多次成为支点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2011/2011_eng.pdf#page=1",
+    "methods": [{
+      "title": "Follow the middle level in the rotating projection order",
+      "titleZh": "跟踪旋转投影次序的中间层",
+      "credit": "Official IMO 2011 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2011 solution notes.",
+      "topics": [{"en":"Rotating lines","zh":"旋转直线"},{"en":"Median order","zh":"中位次序"},{"en":"Invariants","zh":"不变量"},{"en":"Allowable sequences","zh":"排列连续变化"}],
+      "steps": [
+        "Orient the rotating line and call its two open half-planes left and right. When the line reaches a new point $Q$ and the pivot changes from $P$ to $Q$, the old pivot moves to the same side from which $Q$ came. Therefore the numbers of points strictly on the left and on the right remain constant throughout the process.",
+        "Choose a direction not parallel to any segment joining two points of $S$, and order the points by their signed perpendicular projection onto that direction. If $|S|=2m+1$, take the median point as pivot, so that there are $m$ points on each side. If $|S|=2m$, take one of the two middle points as pivot, with $m-1$ points on one side and $m$ on the other. Such an initial line always exists by translating a line of the chosen direction through the appropriate middle point.",
+        "As the direction rotates continuously, the projection order changes only when the line becomes parallel to a segment joining two points. Since no three points are collinear, exactly two adjacent points exchange order at each such event. The pivot change in the windmill follows precisely the middle position (for odd $|S|$) or the boundary between the two middle positions (for even $|S|$); this is another form of the side-count invariant.",
+        "After a rotation through $180^\\circ$, every projection order is reversed. Hence each point whose initial rank is $r$ ends with rank $|S|+1-r$. On the way from one rank to the other it must pass through the middle position or middle boundary. Thus every point becomes a pivot at least once during this half-turn.",
+        "The same argument applies to every subsequent half-turn. Therefore every point of $S$ is used as a pivot infinitely many times."
+      ],
+      "stepsZh": [
+        "给旋转直线规定方向，并把两个开半平面称为左侧与右侧。当直线碰到新点 $Q$、支点由 $P$ 换成 $Q$ 时，旧支点 $P$ 会进入 $Q$ 原来所在的那一侧。因此，直线左右两侧的点数在整个过程中保持不变。",
+        "先选一个不平行于 $S$ 中任意两点连线的方向，并按点在该方向法线上的有向投影排序。若 $|S|=2m+1$，取中位点为支点，使两侧各有 $m$ 个点；若 $|S|=2m$，取两个中间点之一为支点，使两侧分别有 $m-1$ 与 $m$ 个点。把给定方向的直线平移到相应中间点即可得到这样的初始状态。",
+        "方向连续旋转时，投影次序只在直线与某两点的连线平行时发生变化。由于没有三点共线，每次恰有两个相邻点交换次序。风车的支点变化正好跟踪奇数情形的中间位置，或偶数情形两个中间位置的分界；这也正是左右点数不变量的另一种表述。",
+        "旋转 $180^\\circ$ 后，整个投影次序完全反转。因此初始排名为 $r$ 的点最终排名为 $|S|+1-r$。它从一个排名变化到另一个排名的过程中，必经过中间位置或中间分界，所以每个点在这一半周内至少一次成为支点。",
+        "以后每一个半周都可重复同样的论证。因此 $S$ 中每一点都会无穷多次成为支点。"
+      ]
+    }]
+  },
+  "imo-2011-q3": {
+    "summary": "Let $f:\\mathbb R\\to\\mathbb R$ satisfy $$f(x+y)\\le y f(x)+f(f(x))$$ for all real $x,y$. Prove that $f(x)=0$ for every $x\\le0$.",
+    "summaryZh": "设函数 $f:\\mathbb R\\to\\mathbb R$ 对任意实数 $x,y$ 都满足 $$f(x+y)\\le y f(x)+f(f(x)).$$ 证明：对所有 $x\\le0$，都有 $f(x)=0$。",
+    "answer": "$\\boxed{f(x)=0\\text{ for every }x\\le0}$.",
+    "answerZh": "$\\boxed{f(x)=0\\quad(x\\le0)}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2011/2011_eng.pdf#page=1",
+    "methods": [{
+      "title": "Symmetrise to control the sign of $xf(x)$",
+      "titleZh": "对称代入以控制 $xf(x)$ 的符号",
+      "credit": "Official IMO 2011 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2011 solution notes.",
+      "topics": [{"en":"Functional inequalities","zh":"函数不等式"},{"en":"Symmetric substitution","zh":"对称代入"},{"en":"Sign analysis","zh":"符号分析"},{"en":"Unbounded-variable argument","zh":"变量趋于无穷论证"}],
+      "steps": [
+        "Put $z=x+y$. The hypothesis becomes $$f(z)\\le (z-x)f(x)+f(f(x))\\qquad(x,z\\in\\mathbb R).\\tag{1}$$",
+        "In (1), first put $z=f(w)$ and then interchange $x,w$ and put $z=f(x)$. We obtain $$\\begin{aligned}f(f(w))&\\le(f(w)-x)f(x)+f(f(x)),\\\\ f(f(x))&\\le(f(x)-w)f(w)+f(f(w)).\\end{aligned}$$ Adding and cancelling the iterated terms gives $$xf(x)+wf(w)\\le2f(x)f(w).\\tag{2}$$",
+        "Set $w=2f(x)$ in (2). The terms containing $f(2f(x))$ cancel, leaving $$xf(x)\\le0\\qquad\\text{for every real }x.\\tag{3}$$",
+        "We next show that $f(p)\\le0$ for every $p$. If $f(p)>0$, then for every negative $z$, (3) gives $f(z)\\ge0$, whereas (1) gives $$0\\le f(z)\\le(z-p)f(p)+f(f(p)).$$ The right side tends to $-\\infty$ as $z\\to-\\infty$, a contradiction.",
+        "Thus $f\\le0$ everywhere. For $x<0$, (3) also gives $f(x)\\ge0$, so $f(x)=0$. Finally choose negative $x,z$ in (1). Since $f(x)=f(z)=0$, it yields $0\\le f(0)$. Together with $f(0)\\le0$, this gives $f(0)=0$."
+      ],
+      "stepsZh": [
+        "令 $z=x+y$，题设可改写为 $$f(z)\\le (z-x)f(x)+f(f(x))\\qquad(x,z\\in\\mathbb R).\\tag{1}$$",
+        "先在 (1) 中取 $z=f(w)$；再交换 $x,w$ 并取 $z=f(x)$，得到 $$\\begin{aligned}f(f(w))&\\le(f(w)-x)f(x)+f(f(x)),\\\\ f(f(x))&\\le(f(x)-w)f(w)+f(f(w)).\\end{aligned}$$ 两式相加并消去二重函数项，得到 $$xf(x)+wf(w)\\le2f(x)f(w).\\tag{2}$$",
+        "在 (2) 中令 $w=2f(x)$，含 $f(2f(x))$ 的两项正好消去，于是 $$xf(x)\\le0\\qquad\\text{对所有实数 }x.\\tag{3}$$",
+        "下面证明处处有 $f(p)\\le0$。若某个 $p$ 满足 $f(p)>0$，则对任意负数 $z$，由 (3) 有 $f(z)\\ge0$；而由 (1) 又有 $$0\\le f(z)\\le(z-p)f(p)+f(f(p)).$$ 当 $z\\to-\\infty$ 时右端趋于 $-\\infty$，矛盾。",
+        "因此 $f$ 在全体实数上都不大于 $0$。当 $x<0$ 时，(3) 又给出 $f(x)\\ge0$，所以 $f(x)=0$。最后在 (1) 中取负数 $x,z$；此时 $f(x)=f(z)=0$，从而 $0\\le f(0)$。结合 $f(0)\\le0$，得到 $f(0)=0$。"
+      ]
+    }]
+  },
+  "imo-2011-q4": {
+    "summary": "Let $n$ be a positive integer. A balance and weights $2^0,2^1,\\ldots,2^{n-1}$ are given. Place the weights one at a time, each on either pan, so that the right pan is never heavier than the left pan. Determine the number of possible complete procedures.",
+    "summaryZh": "设 $n$ 为正整数。现有一个天平和重量分别为 $2^0,2^1,\\ldots,2^{n-1}$ 的 $n$ 个砝码。每次从尚未放置的砝码中选一个，放在左盘或右盘，并要求全过程中右盘从不比左盘重。求完成全部放置的方案数。",
+    "answer": "$\\boxed{(2n-1)!!=1\\cdot3\\cdot5\\cdots(2n-1)}$.",
+    "answerZh": "$\\boxed{(2n-1)!!=1\\cdot3\\cdot5\\cdots(2n-1)}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2011/2011_eng.pdf#page=2",
+    "methods": [{
+      "title": "Delete and reinsert the lightest weight",
+      "titleZh": "删除并重新插入最轻砝码",
+      "credit": "Official IMO 2011 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2011 solution notes.",
+      "topics": [{"en":"Bijections","zh":"双射"},{"en":"Induction","zh":"归纳法"},{"en":"Powers of two","zh":"二的幂"},{"en":"Double factorial","zh":"双阶乘"}],
+      "steps": [
+        "Call a placement order together with its left/right choices valid if every partial balance $L-R$ is nonnegative. Let $a_n$ be the number of valid procedures. Clearly $a_1=1$.",
+        "Delete the weight $1=2^0$ from a valid $n$-procedure. If it was on the right, deletion only increases every later balance. If it was on the left, every later balance containing it is an odd nonnegative integer, hence at least $1$; deleting it still leaves a nonnegative balance. Dividing all remaining weights by $2$ gives a valid $(n-1)$-procedure.",
+        "Conversely, double all weights in a valid $(n-1)$-procedure. Insert the weight $1$ in any of the $n$ gaps and choose either pan, except that it cannot be put on the right in the first gap. Left insertion is always valid. After any nonempty prefix of the doubled procedure, the balance is a positive even integer: it cannot be zero because the largest power of two in a nonempty signed sum exceeds the sum of all smaller powers. Hence a right insertion after such a prefix is also valid.",
+        "Thus every valid $(n-1)$-procedure has exactly $2n-1$ valid insertions, and deletion and insertion are inverse operations. Therefore $$a_n=(2n-1)a_{n-1}.$$ Since $a_1=1$, induction gives $$a_n=1\\cdot3\\cdot5\\cdots(2n-1)=(2n-1)!!.$$"
+      ],
+      "stepsZh": [
+        "若一种放置次序连同左右盘选择满足每一步的差值 $L-R$ 都非负，就称其为合法方案。记合法方案数为 $a_n$。显然 $a_1=1$。",
+        "从一个合法的 $n$ 砝码方案中删去重量 $1=2^0$。若它原在右盘，删除后其后的差值只会增大；若它原在左盘，包含它的后续差值都是非负奇数，故至少为 $1$，删去它后仍非负。再把所有剩余重量除以 $2$，便得到一个合法的 $(n-1)$ 砝码方案。",
+        "反过来，把一个合法的 $(n-1)$ 砝码方案中所有重量乘以 $2$。可以把重量 $1$ 插入 $n$ 个空隙中的任意一个，并任选左右盘；唯一禁止的是在最前面就放到右盘。放入左盘总是合法。对加倍方案的任一非空前缀，天平差值是正偶数：它不可能为零，因为非空的互异二次幂带符号和中，最大项大于其余所有较小项之和。因此在非空前缀后把 $1$ 放入右盘也合法。",
+        "所以每个合法的 $(n-1)$ 方案恰有 $2n-1$ 种合法插入方式，而且删除与插入互为逆操作。因此 $$a_n=(2n-1)a_{n-1}.$$ 由 $a_1=1$ 归纳得到 $$a_n=1\\cdot3\\cdot5\\cdots(2n-1)=(2n-1)!!.$$"
+      ]
+    }]
+  },
+  "imo-2011-q5": {
+    "summary": "Let $f:\\mathbb Z\\to\\mathbb Z_{>0}$ satisfy $$f(m-n)\\mid f(m)-f(n)$$ for all integers $m,n$. Prove that whenever $f(m)\\le f(n)$, one has $f(m)\\mid f(n)$.",
+    "summaryZh": "设 $f:\\mathbb Z\\to\\mathbb Z_{>0}$ 满足：对任意整数 $m,n$，都有 $$f(m-n)\\mid f(m)-f(n).$$ 证明：只要 $f(m)\\le f(n)$，就有 $f(m)\\mid f(n)$。",
+    "answer": "$\\boxed{f(m)\\le f(n)\\Longrightarrow f(m)\\mid f(n)}$.",
+    "answerZh": "$\\boxed{f(m)\\le f(n)\\Longrightarrow f(m)\\mid f(n)}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2011/2011_eng.pdf#page=2",
+    "methods": [{
+      "title": "Prove evenness, then use a zero-sum triple",
+      "titleZh": "先证偶函数性质，再利用和为零的三元组",
+      "credit": "Official IMO 2011 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2011 solution notes.",
+      "topics": [{"en":"Divisibility","zh":"整除"},{"en":"Even functions","zh":"偶函数"},{"en":"Extremal choice","zh":"极值选择"},{"en":"Zero-sum triples","zh":"和为零的三元组"}],
+      "steps": [
+        "Put $M=f(0)$. Taking $(m,n)=(x,0)$ gives $f(x)\\mid f(x)-M$, hence $f(x)\\mid M$. Taking $(m,n)=(0,x)$ then gives $f(-x)\\mid M-f(x)$; together with $f(-x)\\mid M$, this yields $f(-x)\\mid f(x)$. Replacing $x$ by $-x$ gives the reverse divisibility, so $$f(-x)=f(x)\\qquad(x\\in\\mathbb Z).\\tag{1}$$",
+        "Let $x+y+z=0$ and put $a=f(x)$, $b=f(y)$, $c=f(z)$. By (1) and the hypothesis applied cyclically, $$a\\mid b-c,\\qquad b\\mid c-a,\\qquad c\\mid a-b.\\tag{2}$$",
+        "Assume without loss of generality that $c=\\max\\{a,b,c\\}$. Since $a,b$ are positive and at most $c$, we have $|a-b|<c$. The last divisibility in (2) therefore forces $a=b$. The first then gives $a=b\\mid c$. Thus among the three values attached to any zero-sum triple, two are equal and divide the third.",
+        "Apply this result to $x=m$, $y=n$, $z=-m-n$. If $f(m)=f(n)$, the conclusion is immediate. If $f(m)=f(m+n)$, their common value divides $f(n)$. In the remaining case $f(n)=f(m+n)$ divides $f(m)$; combined with $f(m)\\le f(n)$ and positivity, this forces equality. In every case $f(m)\\mid f(n)$."
+      ],
+      "stepsZh": [
+        "令 $M=f(0)$。取 $(m,n)=(x,0)$，得到 $f(x)\\mid f(x)-M$，故 $f(x)\\mid M$。再取 $(m,n)=(0,x)$，有 $f(-x)\\mid M-f(x)$；结合 $f(-x)\\mid M$，可得 $f(-x)\\mid f(x)$。把 $x$ 换成 $-x$ 又得到反向整除，所以 $$f(-x)=f(x)\\qquad(x\\in\\mathbb Z).\\tag{1}$$",
+        "设 $x+y+z=0$，并记 $a=f(x)$、$b=f(y)$、$c=f(z)$。利用 (1) 并循环使用题设，得到 $$a\\mid b-c,\\qquad b\\mid c-a,\\qquad c\\mid a-b.\\tag{2}$$",
+        "不妨设 $c=\\max\\{a,b,c\\}$。由于 $a,b$ 都是正数且不超过 $c$，有 $|a-b|<c$。因此 (2) 的最后一个整除关系只能使 $a=b$；再由第一个关系得到 $a=b\\mid c$。所以对于任意和为零的三元组，相应三个函数值中必有两个相等，并且这个公共值整除第三个。",
+        "把上一步用于 $x=m$、$y=n$、$z=-m-n$。若 $f(m)=f(n)$，结论显然；若 $f(m)=f(m+n)$，公共值整除 $f(n)$；剩余情形是 $f(n)=f(m+n)$ 且该值整除 $f(m)$，再结合 $f(m)\\le f(n)$ 与正性，只能有二者相等。因此所有情形下都有 $f(m)\\mid f(n)$。"
+      ]
+    }]
+  },
+  "imo-2011-q6": {
+    "summary": "Let $ABC$ be an acute triangle with circumcircle $\\Gamma$. Let $\\ell$ be a tangent to $\\Gamma$, and let $\\ell_a,\\ell_b,\\ell_c$ be the reflections of $\\ell$ in the lines $BC,CA,AB$, respectively. Prove that the circumcircle of the triangle formed by $\\ell_a,\\ell_b,\\ell_c$ is tangent to $\\Gamma$.",
+    "summaryZh": "设 $ABC$ 为锐角三角形，外接圆为 $\\Gamma$。设 $\\ell$ 是 $\\Gamma$ 的一条切线，$\\ell_a,\\ell_b,\\ell_c$ 分别是 $\\ell$ 关于直线 $BC,CA,AB$ 的反射。证明：由 $\\ell_a,\\ell_b,\\ell_c$ 三条直线所围成三角形的外接圆与 $\\Gamma$ 相切。",
+    "answer": "The two circumcircles are tangent at the centre $T$ of a homothety between two auxiliary triangles.",
+    "answerZh": "两圆相切于两个辅助三角形之间位似的中心 $T$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2011/2011_eng.pdf#page=2",
+    "methods": [{
+      "title": "Unit-circle coordinates and a homothety centred on $\\Gamma$",
+      "titleZh": "单位圆复坐标与圆上中心位似",
+      "credit": "Official IMO 2011 problem; original bilingual exposition by DR.WANG, checked against Evan Chen's IMO 2011 solution notes.",
+      "topics": [{"en":"Complex plane geometry","zh":"复平面几何"},{"en":"Reflections","zh":"反射"},{"en":"Homothety","zh":"位似"},{"en":"Tangent circles","zh":"相切圆"}],
+      "steps": [
+        "Identify the plane with the complex plane and take $\\Gamma$ to be the unit circle. Rotate the picture so that the tangency point of $\\ell$ is $P=1$; hence $\\ell$ is the vertical line through $1$. Let the complex coordinates of $A,B,C$ be $a,b,c$, so $|a|=|b|=|c|=1$.",
+        "Set $$A_1=\\ell_b\\cap\\ell_c,\\quad B_1=\\ell_c\\cap\\ell_a,\\quad C_1=\\ell_a\\cap\\ell_b,$$ so $A_1B_1C_1$ is the triangle in the problem. Also define points $A_2,B_2,C_2$ on $\\Gamma$ by $$a_2=a^2,\\qquad b_2=b^2,\\qquad c_2=c^2.$$ Geometrically, $A_2$ is the reflection of $P$ in the diameter through $A$, and similarly for the other two points.",
+        "Reflection in chord $AB$ sends a complex point $z$ to $a+b-ab\\overline z$. Parametrising $\\ell$ by $1+it$ therefore gives $$\\ell_c:\\ z=a+b-ab+iab\\,t\\quad(t\\in\\mathbb R),$$ and cyclically for $\\ell_a,\\ell_b$. Solving the two real-linear equations for $\\ell_b\\cap\\ell_c$ gives $$a_1=a+\\frac{bc}{b+c}(a-1)^2,\\tag{1}$$ with the cyclic formulas for $b_1,c_1$. The denominator $b+c$ is nonzero because an acute triangle has no diameter as a side.",
+        "If a line through a point $u$ and a unit-circle point $v$ meets the unit circle again at $t$, the line equation gives $$t=\\frac{u-v}{1-v\\overline u}.\\tag{2}$$ Apply (2) to $u=a_1$, $v=a^2$. Using (1), $\\overline a=1/a$ and $\\overline{bc/(b+c)}=1/(b+c)$, a direct simplification yields $$t=\\frac{ab+bc+ca-abc}{a+b+c-1}.\\tag{3}$$ This expression is symmetric in $a,b,c$, so the same point $T$ is the second intersection of $A_1A_2$, $B_1B_2$, and $C_1C_2$ with $\\Gamma$. Moreover, the numerator in (3) equals $abc\\,\\overline{(a+b+c-1)}$, so $|t|=1$. The zero-denominator case would force one of $a,b,c$ to equal $1$ and the other two to be antipodal, contradicting that $ABC$ is acute.",
+        "It remains to compare corresponding sides. The side $A_1B_1$ is $\\ell_c$, the reflection of the vertical direction $i$ in the chord direction $a-b$. Since $$\\frac{(a-b)^2}{i(a^2-b^2)}=\\frac{a-b}{i(a+b)}\\in\\mathbb R$$ for unit $a,b$, this reflected direction is parallel to $a^2-b^2$, the direction of $A_2B_2$. Thus $A_1B_1\\parallel A_2B_2$, and cyclically the other two corresponding sides are parallel.",
+        "Consequently triangles $A_1B_1C_1$ and $A_2B_2C_2$ are homothetic, and their corresponding-vertex lines show that the centre of the homothety is the point $T\\in\\Gamma$. The circumcircle of $A_2B_2C_2$ is $\\Gamma$ itself, so the circumcircle of $A_1B_1C_1$ is its image under a homothety centred at $T$. Two such circles meet and have the same tangent at the fixed point $T$; hence they are tangent at $T$."
+      ],
+      "stepsZh": [
+        "把平面视为复平面，并令 $\\Gamma$ 为单位圆。旋转图形，使切线 $\\ell$ 的切点为 $P=1$；于是 $\\ell$ 是过 $1$ 的竖直直线。设 $A,B,C$ 的复坐标为 $a,b,c$，则 $|a|=|b|=|c|=1$。",
+        "定义 $$A_1=\\ell_b\\cap\\ell_c,\\quad B_1=\\ell_c\\cap\\ell_a,\\quad C_1=\\ell_a\\cap\\ell_b,$$ 因而 $A_1B_1C_1$ 就是题目中的三角形。再在 $\\Gamma$ 上定义点 $A_2,B_2,C_2$：$$a_2=a^2,\\qquad b_2=b^2,\\qquad c_2=c^2.$$ 几何上，$A_2$ 是 $P$ 关于经过 $A$ 的直径的反射点，其余两点同理。",
+        "关于弦 $AB$ 所在直线的反射把复数 $z$ 变为 $a+b-ab\\overline z$。把 $\\ell$ 参数化为 $1+it$，可得 $$\\ell_c:\\ z=a+b-ab+iab\\,t\\quad(t\\in\\mathbb R),$$ 其余两条直线循环得到。联立 $\\ell_b$ 与 $\\ell_c$ 的两个实线性方程，得到 $$a_1=a+\\frac{bc}{b+c}(a-1)^2,\\tag{1}$$ $b_1,c_1$ 的公式由循环置换得到。由于锐角三角形没有直径边，故 $b+c\\ne0$。",
+        "若经过点 $u$ 与单位圆上一点 $v$ 的直线再次交单位圆于 $t$，由直线方程可得 $$t=\\frac{u-v}{1-v\\overline u}.\\tag{2}$$ 在 (2) 中取 $u=a_1$、$v=a^2$。利用 (1)、$\\overline a=1/a$ 以及 $\\overline{bc/(b+c)}=1/(b+c)$ 化简，得到 $$t=\\frac{ab+bc+ca-abc}{a+b+c-1}.\\tag{3}$$ 该式关于 $a,b,c$ 对称，所以 $A_1A_2$、$B_1B_2$、$C_1C_2$ 与 $\\Gamma$ 的第二交点是同一点 $T$。又因 (3) 的分子等于 $abc\\,\\overline{(a+b+c-1)}$，故 $|t|=1$。若分母为零，则必有 $a,b,c$ 中一点等于 $1$，另两点互为对径点，这与 $ABC$ 为锐角三角形矛盾。",
+        "下面比较对应边。边 $A_1B_1$ 就是 $\\ell_c$，它由竖直方向 $i$ 关于弦方向 $a-b$ 反射而来。对单位复数 $a,b$，$$\\frac{(a-b)^2}{i(a^2-b^2)}=\\frac{a-b}{i(a+b)}\\in\\mathbb R,$$ 所以反射后的方向平行于 $a^2-b^2$，也就是 $A_2B_2$ 的方向。因此 $A_1B_1\\parallel A_2B_2$；循环可得其余两组对应边也分别平行。",
+        "因此三角形 $A_1B_1C_1$ 与 $A_2B_2C_2$ 位似，而三组对应顶点连线说明位似中心正是 $T\\in\\Gamma$。三角形 $A_2B_2C_2$ 的外接圆就是 $\\Gamma$，故 $A_1B_1C_1$ 的外接圆是 $\\Gamma$ 在以 $T$ 为中心的位似下的像。两个这样的圆在固定点 $T$ 相交并具有同一条切线，所以它们在 $T$ 相切。"
+      ]
+    }]
+  }
+}
