@@ -1,0 +1,267 @@
+{
+  "imo-1997-q1": {
+    "summary": "An infinite chessboard is colored alternately black and white. For positive integers $m,n$, take a right triangle with lattice-point vertices whose legs of lengths $m,n$ follow grid lines. If $S_1,S_2$ are its black and white areas, put $f(m,n)=|S_1-S_2|$. (a) Find $f(m,n)$ when $m,n$ are both even or both odd. (b) Prove $f(m,n)\\le \\tfrac12\\max\\{m,n\\}$. (c) Prove that no constant bounds all values of $f$.",
+    "summaryZh": "无限棋盘按黑白相间着色。对正整数 $m,n$，取一个顶点均为格点、两条直角边沿网格线且长度分别为 $m,n$ 的直角三角形。设其中黑色、白色部分的面积为 $S_1,S_2$，并令 $f(m,n)=|S_1-S_2|$。（a）当 $m,n$ 同为偶数或同为奇数时求 $f(m,n)$；（b）证明 $f(m,n)\\le \\tfrac12\\max\\{m,n\\}$；（c）证明不存在对所有 $m,n$ 都成立的统一常数上界。",
+    "answer": "(a) $f(m,n)=0$ when both are even, and $f(m,n)=\\tfrac12$ when both are odd. (b) The stated bound holds. (c) For example, $f(2k,2k+1)=(2k-1)/6$, so the values are unbounded.",
+    "answerZh": "（a）同为偶数时 $f(m,n)=0$，同为奇数时 $f(m,n)=\\tfrac12$。（b）题述上界成立。（c）例如 $f(2k,2k+1)=(2k-1)/6$，故函数无统一上界。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1997/1997_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Signed discrepancy, symmetry, and an exact unbounded family",
+        "titleZh": "有符号色差、对称性与无界族的精确计算",
+        "topics": [
+          {
+            "en": "Chessboard coloring",
+            "zh": "棋盘染色"
+          },
+          {
+            "en": "Symmetry and area",
+            "zh": "对称与面积"
+          },
+          {
+            "en": "Finite summation",
+            "zh": "有限求和"
+          }
+        ],
+        "steps": [
+          "Give black area sign $+1$ and white area sign $-1$; call the resulting signed area $D$. Translating or reversing the initial color can only change the sign, so $f=|D|$ and we may place the triangle at $(0,0),(m,0),(0,n)$.",
+          "Suppose $m,n$ have the same parity. The half-turn $(x,y)\\mapsto(m-x,n-y)$ exchanges the two triangles cut from the $m\\times n$ rectangle by its diagonal and preserves colors because $m+n$ is even. Thus both triangles have half the rectangle's discrepancy. The rectangle has discrepancy $0$ when $m,n$ are even and absolute discrepancy $1$ when they are odd. Hence part (a) gives $0$ and $1/2$.",
+          "For mixed parity, assume first that $m$ is even and $n$ is odd. Enlarge the triangle to one with legs $m,n+1$; its discrepancy is $0$ by part (a), while the added region has area $m/2$. Therefore $f(m,n)\\le m/2\\le\\max\\{m,n\\}/2$. The case $m$ odd, $n$ even is symmetric, and the same-parity cases already satisfy the bound.",
+          "For unboundedness take the triangle with vertices $(0,0),(2k,0),(0,2k+1)$ and the lower-left square black. In horizontal unit row $j$, where $0\\le j\\le2k$, split at the point where the sloping edge crosses a vertical grid line. Direct integration of the two alternating-color fragments gives $$I_j=\\frac{j^2+(2k-j)^2}{4k(2k+1)}-\\varepsilon_j,$$ where $\\varepsilon_j=1$ for odd $j$ and $0$ for even $j$.",
+          "Now $\\sum_{j=0}^{2k}[j^2+(2k-j)^2]=2\\sum_{j=0}^{2k}j^2$, and exactly $k$ of the indices $0,1,\\ldots,2k$ are odd. Consequently $$D=\\frac{2\\sum_{j=0}^{2k}j^2}{4k(2k+1)}-k=\\frac{4k+1}{6}-k=\\frac{1-2k}{6}.$$",
+          "Therefore $f(2k,2k+1)=|D|=(2k-1)/6$, which tends to infinity with $k$. This proves part (c) and completes all three parts."
+        ],
+        "stepsZh": [
+          "给黑色面积赋符号 $+1$，白色面积赋符号 $-1$，所得有符号面积记为 $D$。平移图形或互换起始颜色只会改变 $D$ 的符号，因此 $f=|D|$；可把三角形放在 $(0,0),(m,0),(0,n)$。",
+          "先设 $m,n$ 同奇偶。半转变换 $(x,y)\\mapsto(m-x,n-y)$ 交换 $m\\times n$ 矩形被对角线分出的两个三角形；因 $m+n$ 为偶数，它还保持颜色。所以每个三角形的色差都是整个矩形色差的一半。若 $m,n$ 同为偶数，矩形色差为 $0$；若同为奇数，矩形色差的绝对值为 $1$。故（a）的答案分别为 $0$ 与 $1/2$。",
+          "若奇偶性不同，先设 $m$ 偶、$n$ 奇。把三角形扩大为直角边长 $m,n+1$ 的三角形；由（a）其色差为 $0$，而新增区域的面积为 $m/2$。所以 $f(m,n)\\le m/2\\le\\max\\{m,n\\}/2$。$m$ 奇、$n$ 偶时同理；同奇偶情形已经满足该界。",
+          "为证明无界，取顶点为 $(0,0),(2k,0),(0,2k+1)$ 的三角形，并令左下方单位格为黑色。在第 $j$ 条水平单位带中（$0\\le j\\le2k$），以斜边穿过竖直网格线的位置分成两段。对两段的交替颜色面积直接积分，得到该行的有符号贡献 $$I_j=\\frac{j^2+(2k-j)^2}{4k(2k+1)}-\\varepsilon_j,$$ 其中 $j$ 为奇数时 $\\varepsilon_j=1$，为偶数时 $\\varepsilon_j=0$。",
+          "利用 $\\sum_{j=0}^{2k}[j^2+(2k-j)^2]=2\\sum_{j=0}^{2k}j^2$，并注意 $0,1,\\ldots,2k$ 中恰有 $k$ 个奇数，可得 $$D=\\frac{2\\sum_{j=0}^{2k}j^2}{4k(2k+1)}-k=\\frac{4k+1}{6}-k=\\frac{1-2k}{6}.$$",
+          "因此 $f(2k,2k+1)=|D|=(2k-1)/6$，随 $k$ 趋于无穷，从而证明（c），三部分全部完成。"
+        ],
+        "credit": "Official IMO 1997 problem; site-original expanded bilingual proof, independently checked against Evan Chen's IMO 1997 solution notes."
+      }
+    ]
+  },
+  "imo-1997-q2": {
+    "summary": "In triangle $ABC$, suppose $\\angle A<\\min\\{\\angle B,\\angle C\\}$. Let $U$ lie inside the arc $BC$ of the circumcircle that does not contain $A$. The perpendicular bisectors of $AB$ and $AC$ meet line $AU$ at $V$ and $W$, respectively. Lines $BV$ and $CW$ meet at $T$. Prove that $AU=TB+TC$.",
+    "summaryZh": "在三角形 $ABC$ 中，设 $\\angle A<\\min\\{\\angle B,\\angle C\\}$。点 $U$ 位于外接圆上不含 $A$ 的弧 $BC$ 内部。边 $AB,AC$ 的垂直平分线分别与直线 $AU$ 交于 $V,W$；直线 $BV$ 与 $CW$ 交于 $T$。证明 $AU=TB+TC$。",
+    "answer": "$AU=TB+TC$.",
+    "answerZh": "$AU=TB+TC$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1997/1997_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Two isosceles trapezoids on the circumcircle",
+        "titleZh": "外接圆上的两个等腰梯形",
+        "topics": [
+          {
+            "en": "Cyclic quadrilaterals",
+            "zh": "圆内接四边形"
+          },
+          {
+            "en": "Isosceles trapezoids",
+            "zh": "等腰梯形"
+          },
+          {
+            "en": "Directed angles",
+            "zh": "有向角"
+          }
+        ],
+        "steps": [
+          "Let line $BV$ meet the circumcircle again at $U_1$, and let line $CW$ meet it again at $U_2$. The angle hypothesis fixes the order so that $T$ lies inside both relevant chords; all lengths used below are ordinary positive lengths.",
+          "Because $V$ is on the perpendicular bisector of $AB$, $VA=VB$. Since $A,V,U$ are collinear and $B,V,U_1$ are collinear, the equal base angles give $\\angle UAB=\\angle ABU_1$. Using the circumcircle, this is equivalent to $AB\\parallel UU_1$.",
+          "Thus $A,B,U,U_1$ form a cyclic trapezoid, hence an isosceles trapezoid. Its diagonals are equal and its legs are equal, so $$AU=BU_1,\\qquad AU_1=BU.$$ Applying the same argument to $A,C,U,U_2$ gives $$AU=CU_2,\\qquad AU_2=CU.$$",
+          "The equal-leg relations identify equal arcs on the circumcircle. They imply $\\angle U_2AU_1=\\angle CUB=\\angle CAB$. Also, since $T,U_1,B$ are collinear and $T,C,U_2$ are collinear, cyclic angles give $$\\angle TU_1C=\\angle BU_1C=\\angle BAC$$ and $$\\angle TCU_1=\\angle U_2CU_1=\\angle U_2AU_1.$$",
+          "Hence $\\angle TU_1C=\\angle TCU_1$, so triangle $TU_1C$ is isosceles and $TU_1=TC$.",
+          "Finally, $T$ lies between $B$ and $U_1$, so $$AU=BU_1=BT+TU_1=BT+TC,$$ which is the required identity."
+        ],
+        "stepsZh": [
+          "令直线 $BV$ 再次与外接圆交于 $U_1$，直线 $CW$ 再次与外接圆交于 $U_2$。题设的角度条件保证 $T$ 位于两条相关弦的内部，因此下文各段均取通常的正长度。",
+          "因为 $V$ 位于 $AB$ 的垂直平分线上，所以 $VA=VB$。又因 $A,V,U$ 共线且 $B,V,U_1$ 共线，等腰三角形的底角给出 $\\angle UAB=\\angle ABU_1$。结合四点共圆，这等价于 $AB\\parallel UU_1$。",
+          "于是 $A,B,U,U_1$ 构成圆内接梯形，故为等腰梯形；其两条对角线相等、两腰也相等，即 $$AU=BU_1,\\qquad AU_1=BU.$$ 对 $A,C,U,U_2$ 作同样论证，得到 $$AU=CU_2,\\qquad AU_2=CU.$$",
+          "两组等腰关系对应外接圆上的等弧，从而 $\\angle U_2AU_1=\\angle CUB=\\angle CAB$。另一方面，因 $T,U_1,B$ 共线且 $T,C,U_2$ 共线，利用圆周角可得 $$\\angle TU_1C=\\angle BU_1C=\\angle BAC,$$ $$\\angle TCU_1=\\angle U_2CU_1=\\angle U_2AU_1.$$",
+          "因此 $\\angle TU_1C=\\angle TCU_1$，三角形 $TU_1C$ 为等腰三角形，故 $TU_1=TC$。",
+          "最后，$T$ 位于 $B,U_1$ 之间，所以 $$AU=BU_1=BT+TU_1=BT+TC,$$ 结论得证。"
+        ],
+        "credit": "Official IMO 1997 problem; bilingual expansion of the isosceles-trapezoid solution in Evan Chen's IMO 1997 solution notes."
+      }
+    ]
+  },
+  "imo-1997-q3": {
+    "summary": "Real numbers $x_1,\\ldots,x_n$ satisfy $|x_1+\\cdots+x_n|=1$ and $|x_i|\\le(n+1)/2$ for every $i$. Prove that they can be permuted as $y_1,\\ldots,y_n$ so that $|y_1+2y_2+\\cdots+ny_n|\\le(n+1)/2$.",
+    "summaryZh": "实数 $x_1,\\ldots,x_n$ 满足 $|x_1+\\cdots+x_n|=1$，且每个 $i$ 都有 $|x_i|\\le(n+1)/2$。证明：可以把它们重新排列为 $y_1,\\ldots,y_n$，使得 $|y_1+2y_2+\\cdots+ny_n|\\le(n+1)/2$。",
+    "answer": "Such a permutation always exists.",
+    "answerZh": "这样的排列总是存在。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1997/1997_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Walk from the maximum weighted sum to the minimum",
+        "titleZh": "从最大加权和逐步走向最小加权和",
+        "topics": [
+          {
+            "en": "Permutations",
+            "zh": "排列"
+          },
+          {
+            "en": "Adjacent swaps",
+            "zh": "相邻交换"
+          },
+          {
+            "en": "Averaging",
+            "zh": "平均值方法"
+          }
+        ],
+        "steps": [
+          "Negating all $x_i$ if necessary, assume $\\sum x_i=1$. Relabel them in nondecreasing order $x_1\\le x_2\\le\\cdots\\le x_n$.",
+          "By the rearrangement inequality, the largest possible weighted sum is $$A=x_1+2x_2+\\cdots+nx_n,$$ while the smallest is $$B=nx_1+(n-1)x_2+\\cdots+x_n.$$",
+          "Across all $n!$ permutations, each $x_i$ appears equally often in each position. Hence the average weighted sum is $$\\frac{1+2+\\cdots+n}{n}\\sum_i x_i=\\frac{n+1}{2}.$$ Therefore $B\\le(n+1)/2\\le A$.",
+          "Turn the increasing order into the decreasing order by adjacent swaps. When neighboring values $u\\le v$ at weights $i,i+1$ are exchanged, the weighted sum decreases by $$[iu+(i+1)v]-[iv+(i+1)u]=v-u.$$",
+          "The hypothesis gives $0\\le v-u\\le n+1$. Let $I=[-(n+1)/2,(n+1)/2]$, whose length is $n+1$. If $A$ is already in $I$ we are done. Otherwise $A>(n+1)/2$, while the final value $B$ is at most $(n+1)/2$.",
+          "At the first swap for which the running value becomes at most $(n+1)/2$, it has fallen by at most the length of $I$, so it is still at least $-(n+1)/2$. The corresponding order is the required permutation."
+        ],
+        "stepsZh": [
+          "必要时把所有 $x_i$ 同时取相反数，可设 $\\sum x_i=1$。再重新编号，使 $x_1\\le x_2\\le\\cdots\\le x_n$。",
+          "由重排不等式，最大可能加权和为 $$A=x_1+2x_2+\\cdots+nx_n,$$ 最小可能加权和为 $$B=nx_1+(n-1)x_2+\\cdots+x_n.$$",
+          "在全部 $n!$ 个排列中，每个 $x_i$ 出现在每个位置的次数相同。因此加权和的平均值为 $$\\frac{1+2+\\cdots+n}{n}\\sum_i x_i=\\frac{n+1}{2}.$$ 所以 $B\\le(n+1)/2\\le A$。",
+          "通过相邻交换，把递增排列逐步变成递减排列。若权重为 $i,i+1$ 的相邻两项为 $u\\le v$，交换后加权和减少 $$[iu+(i+1)v]-[iv+(i+1)u]=v-u.$$",
+          "由题设，$0\\le v-u\\le n+1$。令 $I=[-(n+1)/2,(n+1)/2]$，其长度正好是 $n+1$。若 $A$ 已在 $I$ 中即完成；否则 $A>(n+1)/2$，而最终值 $B\\le(n+1)/2$。",
+          "考察加权和第一次降到不超过 $(n+1)/2$ 的交换。单步下降量不超过区间 $I$ 的长度，因此新值仍不小于 $-(n+1)/2$。此时的排列就是所求排列。"
+        ],
+        "credit": "Official IMO 1997 problem; bilingual expansion of the adjacent-swap solution in Evan Chen's IMO 1997 solution notes."
+      }
+    ]
+  },
+  "imo-1997-q4": {
+    "summary": "An $n\\times n$ matrix with entries in $S=\\{1,2,\\ldots,2n-1\\}$ is called silver if, for every $i$, the union of row $i$ and column $i$ contains every element of $S$. Prove (a) no silver matrix exists for $n=1997$, and (b) silver matrices exist for infinitely many $n$.",
+    "summaryZh": "一个 $n\\times n$ 矩阵的元素均取自 $S=\\{1,2,\\ldots,2n-1\\}$。若对每个 $i$，第 $i$ 行与第 $i$ 列合起来包含 $S$ 的全部元素，则称它为银矩阵。证明：（a）$n=1997$ 时不存在银矩阵；（b）存在无穷多个 $n$ 使银矩阵存在。",
+    "answer": "There is no silver matrix of order $1997$; a silver matrix exists for every even order $n$, which proves infinitude.",
+    "answerZh": "$1997$ 阶银矩阵不存在；事实上每个偶数阶 $n$ 都存在银矩阵，因此这样的 $n$ 有无穷多个。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1997/1997_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Parity on crosses and one-factorizations of complete graphs",
+        "titleZh": "十字区域的奇偶性与完全图的一因子分解",
+        "topics": [
+          {
+            "en": "Double counting",
+            "zh": "双重计数"
+          },
+          {
+            "en": "Parity",
+            "zh": "奇偶性"
+          },
+          {
+            "en": "Perfect matchings",
+            "zh": "完美匹配"
+          }
+        ],
+        "steps": [
+          "Call the union of row $i$ and column $i$ the $i$-th cross. It has exactly $2n-1$ cells, so in a silver matrix each of the $2n-1$ symbols occurs exactly once in every cross.",
+          "Fix one symbol and let it occur $d$ times on the main diagonal and $o$ times off it. A diagonal occurrence belongs to one cross, while an off-diagonal occurrence belongs to two. Counting this symbol across all crosses gives $$d+2o=n.$$",
+          "For $n=1997$, the number $d$ must therefore be odd and in particular positive. Every one of the $2n-1=3993$ symbols would have to occupy at least one diagonal cell, but the diagonal has only $1997$ cells. This contradiction proves part (a).",
+          "For part (b), let $n$ be any even integer. The complete graph $K_n$ has a one-factorization into $n-1$ perfect matchings. Explicitly, label its vertices by $\\infty$ and the residues modulo $n-1$; for each residue $r$, pair $\\infty$ with $r$ and pair $r+j$ with $r-j$ for $1\\le j\\le(n-2)/2$. These $n-1$ matchings partition all edges.",
+          "Put symbol $1$ in every diagonal cell. For the $r$-th perfect matching, reserve two new symbols. For each matched pair $\\{i,j\\}$, put the first symbol in cell $(i,j)$ and the second in cell $(j,i)$. Repeating this for all $n-1$ matchings fills every off-diagonal cell and uses exactly $1+2(n-1)=2n-1$ symbols.",
+          "At vertex $i$, every perfect matching contains exactly one incident edge $\\{i,j\\}$. Hence cross $i$ contains both directed cells $(i,j),(j,i)$ and therefore both symbols assigned to that matching, together with the single diagonal symbol $1$. Thus every cross contains all $2n-1$ symbols exactly once, so the matrix is silver. All even $n$ work, proving part (b)."
+        ],
+        "stepsZh": [
+          "把第 $i$ 行与第 $i$ 列的并称为第 $i$ 个十字区域。它恰有 $2n-1$ 个单元格，因此在银矩阵中，每个十字区域内的 $2n-1$ 个符号都恰出现一次。",
+          "固定一个符号，设它在主对角线上出现 $d$ 次、在非对角位置出现 $o$ 次。一个对角位置只属于一个十字区域，而一个非对角位置属于两个。对所有十字区域计数该符号，得到 $$d+2o=n.$$",
+          "当 $n=1997$ 时，$d$ 必为奇数，特别地 $d>0$。于是 $2n-1=3993$ 个符号都必须至少占据一个对角单元格，但主对角线只有 $1997$ 个位置，矛盾。这证明（a）。",
+          "证明（b）时，取任意偶数 $n$。完全图 $K_n$ 可分解成 $n-1$ 个完美匹配。一个显式构造是：把顶点标为 $\\infty$ 及模 $n-1$ 的各剩余类；对每个剩余类 $r$，把 $\\infty$ 与 $r$ 配对，并把 $r+j$ 与 $r-j$ 配对，其中 $1\\le j\\le(n-2)/2$。这些匹配恰好分割全部边。",
+          "在所有主对角位置填符号 $1$。对第 $r$ 个完美匹配保留两个新符号；对其中每条匹配边 $\\{i,j\\}$，在单元格 $(i,j)$ 填第一个符号，在 $(j,i)$ 填第二个符号。对全部 $n-1$ 个匹配重复后，所有非对角单元格都被填满，共使用 $1+2(n-1)=2n-1$ 个符号。",
+          "对任意顶点 $i$，每个完美匹配中恰有一条边 $\\{i,j\\}$ 与它关联。因此第 $i$ 个十字区域同时包含 $(i,j),(j,i)$，从而包含该匹配对应的两个符号，再加上对角符号 $1$。所以每个十字区域恰含全部 $2n-1$ 个符号，所得矩阵为银矩阵。所有偶数 $n$ 均可，故（b）成立。"
+        ],
+        "credit": "Official IMO 1997 problem; parity argument checked against Evan Chen's notes, with a site-original one-factorization construction for all even orders."
+      }
+    ]
+  },
+  "imo-1997-q5": {
+    "summary": "Find all ordered pairs $(a,b)$ of positive integers satisfying $a^{b^2}=b^a$.",
+    "summaryZh": "求所有满足 $a^{b^2}=b^a$ 的正整数有序对 $(a,b)$。",
+    "answer": "$(a,b)=(1,1),(16,2),(27,3)$.",
+    "answerZh": "$(a,b)=(1,1),(16,2),(27,3)$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1997/1997_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "Reduce both integers to one primitive base",
+        "titleZh": "把两个整数化为同一个本原底数",
+        "topics": [
+          {
+            "en": "Exponential Diophantine equations",
+            "zh": "指数型丢番图方程"
+          },
+          {
+            "en": "Prime factorization",
+            "zh": "素因数分解"
+          },
+          {
+            "en": "Perfect powers",
+            "zh": "完全幂"
+          }
+        ],
+        "steps": [
+          "If $a=1$ or $b=1$, the equation immediately forces $a=b=1$. Hence assume $a,b>1$.",
+          "A standard consequence of unique prime factorization is: if two positive integer powers are equal, their bases are powers of one common integer that is not itself a perfect power. Thus write uniquely $$a=t^m,\\qquad b=t^n,$$ where $t\\ge2$ is not a perfect power and $m,n$ are positive integers.",
+          "Substitution gives $t^{m t^{2n}}=t^{n t^m}$, hence $$m t^{2n}=n t^m,\\qquad t^{2n-m}=\\frac nm.$$ Put $e=2n-m$. Then $n=m t^e$ and $$e=m(2t^e-1),\\quad\\text{or equivalently}\\quad e+m=2m t^e.$$",
+          "If $e>0$, the last equation implies $e\\ge2t^e-1>e$, impossible. If $e=0$, it gives $0=m$, also impossible. Therefore $e=-k<0$ for some positive integer $k$.",
+          "Now $n=m/t^k$ and $-k=m(2/t^k-1)$, so $$m=\\frac{k t^k}{t^k-2},\\qquad n=\\frac{k}{t^k-2}.$$ Since $n$ is a positive integer, $t^k-2\\le k$. For $k\\ge3$, $t^k-2\\ge2^k-2>k$, impossible. For $k=1$, one gets $t=3,m=3,n=1$; for $k=2$, one gets $t=2,m=4,n=1$.",
+          "These cases yield $(a,b)=(3^3,3)=(27,3)$ and $(a,b)=(2^4,2)=(16,2)$. Direct substitution verifies both, and together with $(1,1)$ they are all solutions."
+        ],
+        "stepsZh": [
+          "若 $a=1$ 或 $b=1$，原方程立即推出 $a=b=1$。以下设 $a,b>1$。",
+          "唯一素因数分解给出一个标准结论：若两个正整数的某些正整数次幂相等，则它们都是同一个非完全幂整数的幂。因此可唯一写成 $$a=t^m,\\qquad b=t^n,$$ 其中 $t\\ge2$ 不是完全幂，$m,n$ 为正整数。",
+          "代入原式得到 $t^{m t^{2n}}=t^{n t^m}$，故 $$m t^{2n}=n t^m,\\qquad t^{2n-m}=\\frac nm.$$ 令 $e=2n-m$，则 $n=m t^e$，并且 $$e=m(2t^e-1),\\quad\\text{即}\\quad e+m=2m t^e.$$",
+          "若 $e>0$，上式推出 $e\\ge2t^e-1>e$，矛盾；若 $e=0$，则推出 $0=m$，也矛盾。因此只能有 $e=-k<0$，其中 $k$ 为正整数。",
+          "此时 $n=m/t^k$，且 $-k=m(2/t^k-1)$，所以 $$m=\\frac{k t^k}{t^k-2},\\qquad n=\\frac{k}{t^k-2}.$$ 因 $n$ 为正整数，必须 $t^k-2\\le k$。若 $k\\ge3$，则 $t^k-2\\ge2^k-2>k$，不可能。$k=1$ 时得到 $t=3,m=3,n=1$；$k=2$ 时得到 $t=2,m=4,n=1$。",
+          "两种情形分别给出 $(a,b)=(3^3,3)=(27,3)$ 与 $(a,b)=(2^4,2)=(16,2)$。直接代入均成立；再加上 $(1,1)$，即为全部解。"
+        ],
+        "credit": "Official IMO 1997 problem; site-expanded primitive-base proof, independently checked against Evan Chen's IMO 1997 solution notes."
+      }
+    ]
+  },
+  "imo-1997-q6": {
+    "summary": "Let $f(N)$ be the number of unordered representations of the positive integer $N$ as a sum of powers of $2$ with nonnegative exponents. For example, $f(4)=4$. Prove that for every integer $n\\ge3$, $$2^{n^2/4}<f(2^n)<2^{n^2/2}.$$",
+    "summaryZh": "设 $f(N)$ 表示把正整数 $N$ 写成若干个非负整数次幂的 $2$ 之和的无序表示数。例如 $f(4)=4$。证明：对每个整数 $n\\ge3$，都有 $$2^{n^2/4}<f(2^n)<2^{n^2/2}.$$",
+    "answer": "Both strict bounds hold for every $n\\ge3$.",
+    "answerZh": "对每个 $n\\ge3$，两侧严格不等式均成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1997/1997_eng.pdf#page=2",
+    "methods": [
+      {
+        "title": "A recurrence, monotonicity, and discrete convexity",
+        "titleZh": "递推、单调性与离散凸性",
+        "topics": [
+          {
+            "en": "Integer partitions",
+            "zh": "整数分拆"
+          },
+          {
+            "en": "Recurrence relations",
+            "zh": "递推关系"
+          },
+          {
+            "en": "Induction and convexity",
+            "zh": "归纳与凸性"
+          }
+        ],
+        "steps": [
+          "Set $f(0)=1$. Classify a representation by its number of summands equal to $1$; after removing those $1$'s, divide every remaining summand by $2$. This gives $$f(N)=\\sum_{j=0}^{\\lfloor N/2\\rfloor}f(j).\\tag{1}$$ In particular $f(2r+1)=f(2r)$, and $f$ is nondecreasing.",
+          "For $m>2$ even, split (1) at $m/2$: $$f(2m)=\\sum_{j=0}^{m/2}f(j)+\\sum_{j=m/2+1}^{m}f(j)=f(m)+\\sum_{j=m/2+1}^{m}f(j)<m f(m).$$ Therefore $f(2^n)<2^{n-1}f(2^{n-1})$ for $n\\ge3$. Starting from $f(8)=10<2^{9/2}$, induction gives $$f(2^n)<2^{n-1+(n-1)^2/2}<2^{n^2/2}.$$",
+          "For the lower bound we need a discrete convexity fact. If $a\\ge b$ and $a+b$ is even, put $h=(a+b)/2$. From (1), $$f(2a)+f(2b)-2f(a+b)=\\sum_{j=h+1}^{a}f(j)-\\sum_{j=b+1}^{h}f(j)\\ge0,$$ because the two sums have the same number of terms and $f$ is nondecreasing.",
+          "Let $m=2^{n-1}$. Pair the terms $f(1),\\ldots,f(m)$ as $f(j)+f(m+1-j)$. One of the two arguments is odd; replace it by the preceding even argument using $f(2r+1)=f(2r)$. The adjusted even arguments sum to $m$, so the convexity fact yields $$f(j)+f(m+1-j)\\ge2f(m/2).$$ Summing the $m/2$ pairs and retaining $f(0)=1$ gives $$f(2^n)>m f(m/2)=2^{n-1}f(2^{n-2}).$$",
+          "The lower bound holds directly for the two induction bases: $f(8)=10>2^{9/4}$ and $f(16)=36>2^4$. Applying the preceding inequality and induction in steps of two gives $$f(2^n)>2^{n-1}2^{(n-2)^2/4}=2^{n^2/4}.$$",
+          "Combining the upper induction with the lower induction proves both strict inequalities for every integer $n\\ge3$."
+        ],
+        "stepsZh": [
+          "定义 $f(0)=1$。按表示中数字 $1$ 的个数分类；删去这些 $1$ 后，把其余每个加数都除以 $2$，得到 $$f(N)=\\sum_{j=0}^{\\lfloor N/2\\rfloor}f(j).\\tag{1}$$ 特别地，$f(2r+1)=f(2r)$，而且 $f$ 单调不减。",
+          "对偶数 $m>2$，在 $m/2$ 处分开式（1）：$$f(2m)=\\sum_{j=0}^{m/2}f(j)+\\sum_{j=m/2+1}^{m}f(j)=f(m)+\\sum_{j=m/2+1}^{m}f(j)<m f(m).$$ 因此当 $n\\ge3$ 时，$f(2^n)<2^{n-1}f(2^{n-1})$。从 $f(8)=10<2^{9/2}$ 出发归纳，得到 $$f(2^n)<2^{n-1+(n-1)^2/2}<2^{n^2/2}.$$",
+          "证明下界需要一个离散凸性结论。若 $a\\ge b$ 且 $a+b$ 为偶数，令 $h=(a+b)/2$。由式（1），$$f(2a)+f(2b)-2f(a+b)=\\sum_{j=h+1}^{a}f(j)-\\sum_{j=b+1}^{h}f(j)\\ge0,$$ 因为两边项数相同，且 $f$ 单调不减。",
+          "令 $m=2^{n-1}$。把 $f(1),\\ldots,f(m)$ 配成 $f(j)+f(m+1-j)$。两个自变量中恰有一个为奇数；利用 $f(2r+1)=f(2r)$ 把它换成前一个偶数后，两偶数自变量之和为 $m$。由离散凸性，$$f(j)+f(m+1-j)\\ge2f(m/2).$$ 对 $m/2$ 对求和，并保留 $f(0)=1$，可得 $$f(2^n)>m f(m/2)=2^{n-1}f(2^{n-2}).$$",
+          "下界的两个归纳起点可直接验证：$f(8)=10>2^{9/4}$，$f(16)=36>2^4$。利用上一步并按步长 $2$ 归纳，得到 $$f(2^n)>2^{n-1}2^{(n-2)^2/4}=2^{n^2/4}.$$",
+          "把上界归纳与下界归纳合并，即得对每个整数 $n\\ge3$ 都成立的两侧严格不等式。"
+        ],
+        "credit": "Official IMO 1997 problem; bilingual expansion of the recurrence-and-convexity solution in Evan Chen's IMO 1997 solution notes."
+      }
+    ]
+  }
+}
+
