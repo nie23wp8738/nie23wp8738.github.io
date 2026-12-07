@@ -1,0 +1,168 @@
+{
+  "imo-2022-q1": {
+    "summary": "The Bank of Oslo has $n$ aluminium coins and $n$ bronze coins in a row. Fix $1\\le k\\le2n$. Repeatedly move the entire maximal constant-metal block containing the $k$th coin to the left end. Determine all $(n,k)$ for which every initial row eventually has its leftmost $n$ coins all of one metal.",
+    "summaryZh": "奥斯陆银行把 $n$ 枚铝币和 $n$ 枚铜币排成一列。固定 $1\\le k\\le2n$；每次把包含从左数第 $k$ 枚硬币的同材质极大连续块整体移到最左端。求所有 $(n,k)$，使任意初始排列在某一时刻都会出现最左边 $n$ 枚全为同一种材质。",
+    "answer": "Exactly $\\boxed{n\\le k\\le\\lfloor(3n+1)/2\\rfloor}$.",
+    "answerZh": "恰为 $\\boxed{n\\le k\\le\\lfloor(3n+1)/2\\rfloor}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2022/2022_eng.pdf#page=1",
+    "methods": [{
+      "title": "Track the number of monochromatic blocks",
+      "titleZh": "追踪同色连续块的数量",
+      "credit": "Official IMO 2022 problem and shortlist solution C2; original bilingual exposition by DR.WANG, with both obstruction cycles and the block-decrease argument independently checked.",
+      "topics": [{"en":"Invariants and monovariants","zh":"不变量与单调量"},{"en":"Extremal configurations","zh":"极端构型"},{"en":"Cyclic processes","zh":"循环过程"}],
+      "steps": [
+        "Call a maximal run of one metal a block. The desired state is exactly a two-block row, since each metal occurs $n$ times.",
+        "If $k<n$, the four-block row $A^{n-1}B^{n-1}AB$ is fixed: its $k$th coin lies in the first block. Thus $k\\ge n$ is necessary.",
+        "If $k>(3n+1)/2$, put $a=k-n-1$ and $b=2n-k+1$. Both are nonnegative, $a+b=n$, and the four-block row $A^aB^bA^bB^a$ cycles through its four rotations because $k>2a+b$ and $k>2b+a$. It never reaches two blocks. Hence $k\\le(3n+1)/2$ is also necessary.",
+        "Now assume $n\\le k\\le(3n+1)/2$. Moving a block never increases the number of blocks. If a non-end block is moved, its two neighbours have the same metal and merge, so the number drops. Moving the right end also drops it whenever the number of blocks is odd.",
+        "It remains to rule out an eternal even-block cycle in which only the rightmost block is moved. Let the $c\\ge4$ cyclic block sizes be $a_1,\\ldots,a_c$. For block $a_i$ always to contain the $k$th position when it is rightmost, $k\\ge2n+1-a_i$. Summing gives $ck\\ge c(2n+1)-2n$, hence $k\\ge2n+1-2n/c\\ge3n/2+1$.",
+        "This contradicts $k\\le(3n+1)/2$. Therefore after finitely many moves the block count decreases. Repeating reaches two blocks, proving sufficiency."
+      ],
+      "stepsZh": [
+        "把同材质的极大连续段称为一个块。由于两种硬币各有 $n$ 枚，题目要求的状态恰好就是全列只有两个块。",
+        "若 $k<n$，四块排列 $A^{n-1}B^{n-1}AB$ 保持不变，因为第 $k$ 枚始终位于首块。因此必须有 $k\\ge n$。",
+        "若 $k>(3n+1)/2$，令 $a=k-n-1$、$b=2n-k+1$。则 $a,b\\ge0$ 且 $a+b=n$。由于 $k>2a+b$ 且 $k>2b+a$，排列 $A^aB^bA^bB^a$ 会在四种循环移位之间往复，永远不会变成两块。因此还必须有 $k\\le(3n+1)/2$。",
+        "现设 $n\\le k\\le(3n+1)/2$。移动一个块不会增加块数；若移动的不是两端块，它的两个相邻块材质相同并会合并，所以块数下降。若块数为奇数，移动末块也会与首块合并。",
+        "只需排除块数为偶数且永远只移动末块的循环。设循环中的 $c\\ge4$ 个块大小为 $a_1,\\ldots,a_c$。当大小为 $a_i$ 的块位于末端时，要让第 $k$ 枚落在其中，须有 $k\\ge2n+1-a_i$。求和得 $ck\\ge c(2n+1)-2n$，故 $k\\ge2n+1-2n/c\\ge3n/2+1$。",
+        "这与 $k\\le(3n+1)/2$ 矛盾。因此有限步后块数必下降；反复应用便最终到达两个块，充分性得证。"
+      ]
+    }]
+  },
+  "imo-2022-q2": {
+    "summary": "Find all functions $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$ such that, for every $x>0$, there is exactly one $y>0$ satisfying $xf(y)+yf(x)\\le2$.",
+    "summaryZh": "求所有函数 $f:\\mathbb R_{>0}\\to\\mathbb R_{>0}$，使对每个 $x>0$，恰有一个 $y>0$ 满足 $xf(y)+yf(x)\\le2$。",
+    "answer": "$\\boxed{f(x)=1/x}$ for all $x>0$.",
+    "answerZh": "对所有 $x>0$，$\\boxed{f(x)=1/x}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2022/2022_eng.pdf#page=1",
+    "methods": [{
+      "title": "Use symmetry and uniqueness of a good pair",
+      "titleZh": "利用好数对的对称性与唯一性",
+      "credit": "Official IMO 2022 problem and shortlist solution A3; original bilingual exposition by DR.WANG, following the short AM-GM proof.",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"AM-GM inequality","zh":"均值不等式"},{"en":"Uniqueness","zh":"唯一性"}],
+      "steps": [
+        "Call $(x,y)$ good when $xf(y)+yf(x)\\le2$. Goodness is symmetric. We first prove that every good pair has $x=y$.",
+        "If $x\\ne y$ and $(x,y)$ is good, uniqueness for $x$ makes $(x,x)$ not good, so $xf(x)>1$. Symmetrically $yf(y)>1$. AM-GM then gives $xf(y)+yf(x)\\ge2\\sqrt{xf(x)yf(y)}>2$, a contradiction.",
+        "For each $x$, a good partner exists and must therefore be $x$. Hence $2xf(x)\\le2$, so $f(x)\\le1/x$ for every $x>0$.",
+        "Fix $t>0$ and set $u=1/f(t)$. From the preceding bound, $u f(u)\\le1$, hence $t f(u)\\le t f(t)\\le1$. Therefore $t f(u)+u f(t)\\le1+1=2$, so $(t,u)$ is good.",
+        "Every good pair has equal coordinates, so $t=u=1/f(t)$ and $f(t)=1/t$. Conversely, for $f(x)=1/x$, AM-GM gives $x/y+y/x\\ge2$, with equality only at $y=x$; thus it satisfies the condition."
+      ],
+      "stepsZh": [
+        "称满足 $xf(y)+yf(x)\\le2$ 的 $(x,y)$ 为好数对。好数对条件关于 $x,y$ 对称。先证明任何好数对都满足 $x=y$。",
+        "若 $x\\ne y$ 且 $(x,y)$ 为好数对，由对 $x$ 的唯一性，$(x,x)$ 不是好数对，故 $xf(x)>1$；同理 $yf(y)>1$。均值不等式给出 $xf(y)+yf(x)\\ge2\\sqrt{xf(x)yf(y)}>2$，矛盾。",
+        "对每个 $x$，好搭档存在且只能是 $x$，于是 $2xf(x)\\le2$，即对所有 $x>0$ 有 $f(x)\\le1/x$。",
+        "固定 $t>0$，令 $u=1/f(t)$。由上界知 $uf(u)\\le1$，进而 $tf(u)\\le tf(t)\\le1$。所以 $tf(u)+uf(t)\\le1+1=2$，即 $(t,u)$ 是好数对。",
+        "好数对两坐标必相等，故 $t=u=1/f(t)$，于是 $f(t)=1/t$。反之，若 $f(x)=1/x$，则 $x/y+y/x\\ge2$ 且等号仅在 $y=x$ 时成立，确实满足题设。"
+      ]
+    }]
+  },
+  "imo-2022-q3": {
+    "summary": "Let $k$ be a positive integer and $S$ a finite set of odd primes. Prove that, up to rotation and reflection, there is at most one circular ordering of $S$ in which every neighbouring product equals $x^2+x+k$ for some positive integer $x$.",
+    "summaryZh": "设 $k$ 为正整数，$S$ 为有限个奇素数组成的集合。证明：在忽略旋转与翻转后，至多有一种把 $S$ 排在圆周上的方式，使每对相邻素数之积都可写成 $x^2+x+k$（$x$ 为正整数）。",
+    "answer": "Such a circular ordering, if it exists, is unique up to dihedral symmetry.",
+    "answerZh": "若这种圆排列存在，则在旋转与翻转意义下唯一。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2022/2022_eng.pdf#page=1",
+    "methods": [{
+      "title": "Delete the largest prime from a forced cycle",
+      "titleZh": "从被迫确定的圆排列中删去最大素数",
+      "credit": "Official IMO 2022 problem and shortlist solution N7; original bilingual exposition by DR.WANG, with the quadratic-congruence lemma expanded.",
+      "topics": [{"en":"Quadratic congruences","zh":"二次同余"},{"en":"Vieta's formulas","zh":"韦达定理"},{"en":"Induction on a cycle","zh":"圆排列归纳"}],
+      "steps": [
+        "Call distinct primes $p,q$ linked if $pq=x^2+x+k$ for some nonnegative integer $x$; allowing $x=0$ only strengthens the assertion. Fix a prime $r$. A smaller linked prime $p$ gives an integer $0\\le x<r$ satisfying $x^2+x+k\\equiv0\\pmod r$, so there are at most two such $p$.",
+        "Suppose $p<q<r$ are both linked to $r$, say $pr=x^2+x+k$ and $qr=y^2+y+k$ with $0\\le x<y<r$. They are the two roots modulo $r$, so $x+y=r-1$.",
+        "Subtracting the two equalities gives $(y-x)(x+y+1)=r(q-p)$, hence $y-x=q-p$. Therefore $z=(p+q-r-1)/2$ is an integer. Substitution (or the symmetric identity obtained from the two equations) yields $pq=z^2+z+k$. If $z<0$, replace it by $-z-1\\ge0$, which leaves $z^2+z$ unchanged. Thus $p$ and $q$ are linked to each other.",
+        "Now use induction on $|S|$; sets of at most three primes are immediate. Let $r$ be the largest prime in a valid cycle. Its two neighbours must be the at most two smaller primes linked to $r$, so they are uniquely determined.",
+        "By the lemma, those two neighbours are linked to each other. Deleting $r$ and joining them therefore leaves a valid cycle on $S\\setminus\\{r\\}$. By induction that smaller cycle is unique up to rotation and reflection, and reinserting $r$ between its forced neighbours is unique."
+      ],
+      "stepsZh": [
+        "称不同素数 $p,q$ 相连，若 $pq=x^2+x+k$ 对某个非负整数 $x$ 成立；允许 $x=0$ 只会加强命题。固定素数 $r$。若较小素数 $p$ 与 $r$ 相连，则存在 $0\\le x<r$ 满足 $x^2+x+k\\equiv0\\pmod r$。该二次同余至多有两个根，所以这样的 $p$ 至多两个。",
+        "设 $p<q<r$ 都与 $r$ 相连，即 $pr=x^2+x+k$、$qr=y^2+y+k$，其中 $0\\le x<y<r$。$x,y$ 是模 $r$ 的两个根，由韦达定理 $x+y=r-1$。",
+        "两式相减得 $(y-x)(x+y+1)=r(q-p)$，故 $y-x=q-p$。于是 $z=(p+q-r-1)/2$ 为整数。把这些关系代回（或展开所得对称恒等式），可得 $pq=z^2+z+k$。若 $z<0$，以 $-z-1\\ge0$ 替代，$z^2+z$ 不变，所以 $p,q$ 彼此也相连。",
+        "对 $|S|$ 归纳；不超过三个素数时结论显然。设 $r$ 是一个合法圆排列中的最大素数。它的两个邻点只能是至多两个与 $r$ 相连的较小素数，因此这两个邻点被唯一确定。",
+        "由引理，这两个邻点彼此相连。删去 $r$ 并把二者直接连接，便得到 $S\\setminus\\{r\\}$ 的合法圆排列。归纳假设说明小圆排列在旋转、翻转意义下唯一，再把 $r$ 插回其两个被迫邻点之间也只有一种方式。"
+      ]
+    }]
+  },
+  "imo-2022-q4": {
+    "summary": "In a convex pentagon $ABCDE$, suppose $BC=DE$. An interior point $T$ satisfies $TB=TD$, $TC=TE$, and $\\angle ABT=\\angle TEA$. Line $AB$ meets $CD,CT$ at $P,Q$, with order $P,B,A,Q$; line $AE$ meets $CD,DT$ at $R,S$, with order $R,E,A,S$. Prove that $P,S,Q,R$ are concyclic.",
+    "summaryZh": "在凸五边形 $ABCDE$ 中，$BC=DE$。内部点 $T$ 满足 $TB=TD$、$TC=TE$ 且 $\\angle ABT=\\angle TEA$。直线 $AB$ 分别与 $CD,CT$ 交于 $P,Q$，点序为 $P,B,A,Q$；直线 $AE$ 分别与 $CD,DT$ 交于 $R,S$，点序为 $R,E,A,S$。证明 $P,S,Q,R$ 共圆。",
+    "answer": "$\\boxed{P,S,Q,R\\text{ are concyclic}}$.",
+    "answerZh": "$\\boxed{P,S,Q,R\\text{ 共圆}}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2022/2022_eng.pdf#page=2",
+    "methods": [{
+      "title": "Two similarities create an auxiliary cyclic quadrilateral",
+      "titleZh": "两组相似构造辅助圆",
+      "credit": "Official IMO 2022 problem and shortlist solution G1; original bilingual, diagram-independent angle proof by DR.WANG. The complete point orders from the statement replace the source figure.",
+      "topics": [{"en":"Triangle congruence","zh":"三角形全等"},{"en":"Similar triangles","zh":"相似三角形"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"}],
+      "steps": [
+        "The three equalities $TB=TD$, $TC=TE$, $BC=DE$ make triangles $TBC$ and $TDE$ congruent. Hence $\\angle BTC=\\angle DTE$.",
+        "Because $B,Q,T$ are collinear and $E,S,T$ are collinear, the given equality $\\angle ABT=\\angle TEA$ and the preceding angle equality show $\\triangle TBQ\\sim\\triangle TES$.",
+        "The similarity gives $TD/TQ=TC/TS$, so $TD\\cdot TS=TC\\cdot TQ$. By the converse of the intersecting-chords theorem, $C,D,Q,S$ are concyclic.",
+        "Thus $\\angle DCQ=\\angle DSQ$. Since $P,Q,C$ form a triangle with $P,R,C,D$ collinear, the directed-angle calculation is $$\\angle RPQ=\\angle RCQ-\\angle PQC=\\angle DSQ-\\angle DSR=\\angle RSQ.$$",
+        "Equal angles $\\angle RPQ=\\angle RSQ$ subtend the same chord $RQ$, so $P,S,Q,R$ are concyclic."
+      ],
+      "stepsZh": [
+        "由 $TB=TD$、$TC=TE$、$BC=DE$，三角形 $TBC$ 与 $TDE$ 全等，因此 $\\angle BTC=\\angle DTE$。",
+        "由于 $B,Q,T$ 共线且 $E,S,T$ 共线，再结合题设 $\\angle ABT=\\angle TEA$ 和上一步角相等，可得 $\\triangle TBQ\\sim\\triangle TES$。",
+        "相似关系给出 $TD/TQ=TC/TS$，即 $TD\\cdot TS=TC\\cdot TQ$。由相交弦定理的逆命题，$C,D,Q,S$ 共圆。",
+        "于是 $\\angle DCQ=\\angle DSQ$。又 $P,R,C,D$ 共线，在三角形 $PQC$ 中用有向角计算：$$\\angle RPQ=\\angle RCQ-\\angle PQC=\\angle DSQ-\\angle DSR=\\angle RSQ.$$",
+        "$\\angle RPQ=\\angle RSQ$ 同弦 $RQ$ 所对的角相等，因此 $P,S,Q,R$ 共圆。"
+      ]
+    }]
+  },
+  "imo-2022-q5": {
+    "summary": "Find all triples $(a,b,p)$ of positive integers, with $p$ prime, satisfying $a^p=b!+p$.",
+    "summaryZh": "求所有正整数三元组 $(a,b,p)$，其中 $p$ 为素数，且满足 $a^p=b!+p$。",
+    "answer": "$\\boxed{(a,b,p)=(2,2,2),(3,4,3)}$.",
+    "answerZh": "$\\boxed{(a,b,p)=(2,2,2),(3,4,3)}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2022/2022_eng.pdf#page=2",
+    "methods": [{
+      "title": "Split according to the order of $a$ and $p$",
+      "titleZh": "按 $a$ 与 $p$ 的大小分类",
+      "credit": "Official IMO 2022 problem and shortlist solution N4; original bilingual exposition by DR.WANG, using the elementary valuation solution.",
+      "topics": [{"en":"Factorials","zh":"阶乘"},{"en":"p-adic valuations","zh":"素数赋值"},{"en":"LTE lemma","zh":"LTE 引理"},{"en":"Inequalities","zh":"不等式"}],
+      "steps": [
+        "Clearly $a>1$. If $a<p$ and $a\\le b$, then $a$ divides both $a^p$ and $b!$, hence divides $p$, impossible. If instead $b<a<p$, then $b!\\le a!<a^p-p$, also impossible. Thus $a<p$ gives no solution.",
+        "Suppose $a>p$. Then $b!=a^p-p>p^p-p\\ge p!$, so $b>p$. Hence $p\\mid a$, but $p^2\\nmid b!=a^p-p$, so $b<2p$. If $a<p^2$, then $a/p$ divides both $a^p$ and $b!$, hence divides $p$, impossible; if $a\\ge p^2$, then $a^p\\ge p^{2p}>(2p-1)!+p\\ge b!+p$, also impossible.",
+        "Therefore $a=p$, and $b!=p^p-p=p(p^{p-1}-1)$. Direct calculation gives $(p,b)=(2,2)$ and $(3,4)$, while $p=5$ fails.",
+        "Assume now $p\\ge7$. Since $p^p-p>p!$, we have $b\\ge p+1$. LTE for the odd prime $p$ gives $$v_2(b!)=v_2(p^{p-1}-1)=v_2(p-1)+v_2(p+1)-1.$$",
+        "But $(p+1)!$ divides $b!$, and among $1,\\ldots,p+1$ there are at least four even numbers. Consequently $$v_2((p+1)!)>v_2((p-1)(p+1)/2)=v_2(p-1)+v_2(p+1)-1,$$ a contradiction. The two directly verified triples are therefore the only ones."
+      ],
+      "stepsZh": [
+        "显然 $a>1$。若 $a<p$ 且 $a\\le b$，则 $a$ 同时整除 $a^p$ 与 $b!$，从而整除 $p$，矛盾。若 $b<a<p$，则 $b!\\le a!<a^p-p$，仍矛盾。所以 $a<p$ 无解。",
+        "设 $a>p$。此时 $b!=a^p-p>p^p-p\\ge p!$，故 $b>p$。于是 $p\\mid a$，但 $p^2\\nmid b!=a^p-p$，所以 $b<2p$。若 $a<p^2$，则 $a/p$ 同时整除 $a^p$ 与 $b!$，进而整除 $p$，不可能；若 $a\\ge p^2$，则 $a^p\\ge p^{2p}>(2p-1)!+p\\ge b!+p$，也不可能。",
+        "因此只能有 $a=p$，并且 $b!=p^p-p=p(p^{p-1}-1)$。直接计算得到 $(p,b)=(2,2)$ 与 $(3,4)$，而 $p=5$ 不成立。",
+        "现设 $p\\ge7$。因 $p^p-p>p!$，有 $b\\ge p+1$。对奇素数 $p$ 使用 LTE：$$v_2(b!)=v_2(p^{p-1}-1)=v_2(p-1)+v_2(p+1)-1.$$",
+        "另一方面，$(p+1)!\\mid b!$，且 $1,\\ldots,p+1$ 中至少有四个偶数。因此 $$v_2((p+1)!)>v_2((p-1)(p+1)/2)=v_2(p-1)+v_2(p+1)-1,$$ 矛盾。故只有前述两个三元组。"
+      ]
+    }]
+  },
+  "imo-2022-q6": {
+    "summary": "A Nordic square is an $n\\times n$ board containing $1,2,\\ldots,n^2$ once each. A cell smaller than all of its side-neighbours is a valley. An uphill path starts at a valley, moves through side-adjacent cells, and has strictly increasing entries. Determine the smallest possible total number of uphill paths.",
+    "summaryZh": "一个 Nordic 方阵是在 $n\\times n$ 棋盘中各放一次 $1,2,\\ldots,n^2$。若某格的数小于所有与它共边的格，则称为山谷。上坡路径从山谷出发，每步走到共边格，且沿途数字严格递增。求上坡路径总数的最小可能值。",
+    "answer": "$\\boxed{2n^2-2n+1}$.",
+    "answerZh": "$\\boxed{2n^2-2n+1}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2022/2022_eng.pdf#page=2",
+    "methods": [{
+      "title": "Count paths ending at each cell and attain the edge bound",
+      "titleZh": "按终点计数并达到网格边数下界",
+      "credit": "Official IMO 2022 problem and shortlist solution C8; original bilingual exposition by DR.WANG. The extremal construction is stated as a coordinate recipe, replacing the source diagrams.",
+      "topics": [{"en":"Dynamic programming","zh":"动态规划"},{"en":"Grid graphs","zh":"网格图"},{"en":"Spanning trees","zh":"生成树"},{"en":"Extremal construction","zh":"极值构造"}],
+      "steps": [
+        "For each cell $v$, let $g(v)$ be the number of uphill paths ending there. If $v$ is a valley, $g(v)=1$; otherwise $$g(v)=\\sum_{u\\sim v,\\ a(u)<a(v)}g(u).\\tag{1}$$ The required total is $\\sum_vg(v)$.",
+        "Assign to each grid edge the $g$-value at its lower-numbered endpoint. By (1), the sum of $g(v)$ over non-valleys equals the sum of these edge labels. Every edge label is at least $1$, and the grid has $2n(n-1)$ edges. At least one valley exists, so $$\\sum_vg(v)\\ge2n(n-1)+1=2n^2-2n+1.\\tag{2}$$",
+        "Equality in (2) follows if the cells with $g=1$ form a connected tree $T$ and every two cells outside $T$ are nonadjacent. Indeed, label the cells of $T$ increasingly along a rooted tree order, then label the remaining cells afterwards. There is one valley, each tree cell has exactly one lower tree neighbour, and every outside cell has only $g=1$ lower neighbours. Thus every grid edge contributes exactly $1$ in the preceding count.",
+        "Such a tree exists for every square grid. For $n=1$ take its only cell; for $n=2$ take an L-triomino. For $n\\ge3$, use coordinates $(r,c)$. Start with a zigzag path in rows 1 and 2: keep all $(1,c)$ except $c\\equiv s\\pmod6$, and keep $(2,c)$ for $c\\equiv s-1,s,s+1\\pmod6$, where $s=1$ if $n\\equiv1\\pmod3$ and $s=2$ otherwise. From every anchor $(2,6j+s)$ mark $(r,6j+s)$ for $r>2$ and the valid teeth $(2+2h,6j+s\\pm1)$. From every anchor $(1,6j+s+3)$ mark $(r,6j+s+3)$ for $r>1$ and the valid teeth $(1+2h,6j+s+3\\pm1)$. All indices are restricted to $1,\\ldots,n$.",
+        "Successive arms have opposite parity, so the marked set is connected and contains no cycle. The unmarked cells are exactly the isolated teeth between consecutive arms, hence no two are side-adjacent. Therefore the marked set is the required tree $T$.",
+        "The construction attains the lower bound (2), so the minimum number of uphill paths is $2n^2-2n+1$."
+      ],
+      "stepsZh": [
+        "对每个格 $v$，令 $g(v)$ 为以它为终点的上坡路径数。若 $v$ 是山谷，则 $g(v)=1$；否则 $$g(v)=\\sum_{u\\sim v,\\ a(u)<a(v)}g(u).\\tag{1}$$ 所求总数为 $\\sum_vg(v)$。",
+        "给每条网格边赋值为其较小数端点的 $g$ 值。由 (1)，所有非山谷格的 $g$ 值之和等于全部边标签之和。每个标签至少为 $1$，而网格共有 $2n(n-1)$ 条边；又至少存在一个山谷，所以 $$\\sum_vg(v)\\ge2n(n-1)+1=2n^2-2n+1.\\tag{2}$$",
+        "若 $g=1$ 的格组成一棵连通树 $T$，且 $T$ 外任意两格不相邻，就能在 (2) 中取等号。具体地，按一棵有根树的顺序给 $T$ 内格递增编号，再给其余格编号。此时只有一个山谷，每个树内格恰有一个更小的树内邻格，而每个树外格的所有较小邻格的 $g$ 值均为 $1$；因此前述边计数中每条边恰贡献 $1$。",
+        "任意 $n\\times n$ 网格都存在这样的树。$n=1$ 取唯一格；$n=2$ 取 L 形三格。$n\\ge3$ 时用坐标 $(r,c)$：先在第 1、2 行作锯齿路径，保留所有 $(1,c)$，但去掉 $c\\equiv s\\pmod6$ 的格；并在第二行保留 $c\\equiv s-1,s,s+1\\pmod6$ 的格，其中 $n\\equiv1\\pmod3$ 时 $s=1$，否则 $s=2$。从每个锚点 $(2,6j+s)$ 标记同列所有 $(r,6j+s)$（$r>2$）及有效的齿 $(2+2h,6j+s\\pm1)$；从每个锚点 $(1,6j+s+3)$ 标记同列所有 $(r,6j+s+3)$（$r>1$）及有效的齿 $(1+2h,6j+s+3\\pm1)$。所有指标均限制在 $1,\\ldots,n$。",
+        "相邻延伸臂采用相反奇偶性，所以标记格连通且不成环；未标记格恰是相邻延伸臂之间彼此隔开的单格齿，任意两个都不共边。因此标记格正是所需树 $T$。",
+        "该构造达到下界 (2)，所以最小上坡路径总数为 $2n^2-2n+1$。"
+      ]
+    }]
+  }
+}
