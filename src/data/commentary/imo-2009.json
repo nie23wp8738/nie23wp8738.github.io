@@ -1,0 +1,151 @@
+{
+  "imo-2009-q1": {
+    "summary": "Let $n$ be a positive integer and let $a_1,\\ldots,a_k$ ($k\\ge2$) be distinct members of $\\{1,\\ldots,n\\}$ such that $n\\mid a_i(a_{i+1}-1)$ for $1\\le i<k$. Prove that $n\\nmid a_k(a_1-1)$.",
+    "summaryZh": "设 $n$ 为正整数，$a_1,\\ldots,a_k$（$k\\ge2$）是 $\\{1,\\ldots,n\\}$ 中互不相同的整数，且对 $1\\le i<k$ 有 $n\\mid a_i(a_{i+1}-1)$。证明 $n\\nmid a_k(a_1-1)$。",
+    "answer": "The closing divisibility is impossible.",
+    "answerZh": "首尾之间的整除关系不可能成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf#page=1",
+    "methods": [{
+      "title": "Work modulo every prime-power divisor", "titleZh": "逐个考察素数幂因子",
+      "topics": [{"en":"Prime powers","zh":"素数幂"},{"en":"Chinese remainder theorem","zh":"中国剩余定理"},{"en":"Contradiction","zh":"反证法"}],
+      "steps": [
+        "Assume for contradiction that the closing relation also holds, so $a_i(a_{i+1}-1)\\equiv0\\pmod n$ for every cyclic index $i$.",
+        "Fix a prime power $q=p^e\\mid n$. From $a_1(a_2-1)\\equiv0\\pmod q$, either $p\\mid a_1$ or $p\\mid a_2-1$.",
+        "In the first case $p\\nmid a_1-1$, and the closing congruence forces $a_k\\equiv0\\pmod q$. Repeating backwards forces every $a_i\\equiv0\\pmod q$. In the second case $p\\nmid a_2$, and the next congruence forces $a_3\\equiv1\\pmod q$; repeating forwards forces every $a_i\\equiv1\\pmod q$.",
+        "Thus for every prime power $q\\mid n$, all the $a_i$ have the same residue modulo $q$. The Chinese remainder theorem gives $a_1\\equiv\\cdots\\equiv a_k\\pmod n$.",
+        "Since all $a_i$ lie in $\\{1,\\ldots,n\\}$, congruence modulo $n$ makes them equal, contradicting distinctness."
+      ],
+      "stepsZh": [
+        "反设首尾整除也成立，即对所有循环指标 $i$ 都有 $a_i(a_{i+1}-1)\\equiv0\\pmod n$。",
+        "固定任一素数幂 $q=p^e\\mid n$。由 $a_1(a_2-1)\\equiv0\\pmod q$，必有 $p\\mid a_1$ 或 $p\\mid a_2-1$。",
+        "第一种情形下 $p\\nmid a_1-1$，首尾同余迫使 $a_k\\equiv0\\pmod q$；向后反复使用同一论证，得到所有 $a_i\\equiv0\\pmod q$。第二种情形下 $p\\nmid a_2$，下一条同余迫使 $a_3\\equiv1\\pmod q$；向前递推得到所有 $a_i\\equiv1\\pmod q$。",
+        "所以对 $n$ 的每个素数幂因子 $q$，所有 $a_i$ 模 $q$ 同余。由中国剩余定理，$a_1\\equiv\\cdots\\equiv a_k\\pmod n$。",
+        "但各 $a_i$ 均在 $\\{1,\\ldots,n\\}$ 中，模 $n$ 同余便只能相等，与互不相同矛盾。"
+      ],
+      "credit": "Official IMO 2009 problem; Evan Chen, IMO 2009 Solution Notes; rewritten bilingually and independently checked for this site."
+    }]
+  },
+  "imo-2009-q2": {
+    "summary": "In triangle $ABC$ with circumcentre $O$, points $P\\in CA$ and $Q\\in AB$ are interior. Let $K,L,M$ be the midpoints of $BP,CQ,PQ$. If $PQ$ is tangent to the circumcircle of $KLM$, prove that $OP=OQ$.",
+    "summaryZh": "在三角形 $ABC$ 中，$O$ 为外心，$P,Q$ 分别是边 $CA,AB$ 的内点。$K,L,M$ 分别为 $BP,CQ,PQ$ 的中点。若 $PQ$ 与三角形 $KLM$ 的外接圆相切，证明 $OP=OQ$。",
+    "answer": "$\\boxed{OP=OQ}$.", "answerZh": "$\\boxed{OP=OQ}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf#page=1",
+    "methods": [{
+      "title": "Midline similarity and power from the circumcentre", "titleZh": "中位线相似与外心点幂",
+      "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Tangent-chord theorem","zh":"切线弦定理"},{"en":"Power of a point","zh":"点幂"}],
+      "steps": [
+        "Because $M$ and $L$ are midpoints in triangle $CQP$, $ML\\parallel CP$ and $ML=CP/2$. Likewise, in triangle $BPQ$, $MK\\parallel BQ$ and $MK=BQ/2$.",
+        "The tangent-chord theorem and these parallels give $\\angle APQ=\\angle LMP=\\angle LKM$ and $\\angle PQA=\\angle KMQ=\\angle MLK$. Hence $\\triangle APQ\\sim\\triangle MKL$ with opposite orientation.",
+        "Therefore $AQ/AP=ML/MK=PC/QB$, so $AQ\\cdot QB=AP\\cdot PC$.",
+        "Let $R$ be the circumradius of $ABC$. Power with respect to its circumcircle gives $OQ^2-R^2=-AQ\\cdot QB$ and $OP^2-R^2=-AP\\cdot PC$. The product equality yields $OP^2=OQ^2$, hence $OP=OQ$."
+      ],
+      "stepsZh": [
+        "$M,L$ 是三角形 $CQP$ 的中点，所以 $ML\\parallel CP$ 且 $ML=CP/2$；同理，在三角形 $BPQ$ 中有 $MK\\parallel BQ$ 且 $MK=BQ/2$。",
+        "由切线—弦定理及上述平行关系，$\\angle APQ=\\angle LMP=\\angle LKM$，且 $\\angle PQA=\\angle KMQ=\\angle MLK$。因此 $\\triangle APQ$ 与 $\\triangle MKL$ 反向相似。",
+        "于是 $AQ/AP=ML/MK=PC/QB$，即 $AQ\\cdot QB=AP\\cdot PC$。",
+        "设 $ABC$ 的外接圆半径为 $R$。对该圆使用点幂，$OQ^2-R^2=-AQ\\cdot QB$，$OP^2-R^2=-AP\\cdot PC$。由乘积相等得 $OP^2=OQ^2$，故 $OP=OQ$。"
+      ],
+      "credit": "Official IMO 2009 problem; Evan Chen, IMO 2009 Solution Notes; bilingual midpoint-and-power proof checked for this site."
+    }]
+  },
+  "imo-2009-q3": {
+    "summary": "A strictly increasing sequence of positive integers $(s_n)$ has both $(s_{s_n})$ and $(s_{s_n+1})$ arithmetic. Prove that $(s_n)$ itself is arithmetic.",
+    "summaryZh": "正整数严格递增数列 $(s_n)$ 的两个子列 $(s_{s_n})$ 与 $(s_{s_n+1})$ 都是等差数列。证明 $(s_n)$ 本身也是等差数列。",
+    "answer": "The consecutive differences $s_{n+1}-s_n$ are all equal.", "answerZh": "所有相邻差 $s_{n+1}-s_n$ 均相等。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf#page=1",
+    "methods": [{
+      "title": "Trap the largest and smallest gaps", "titleZh": "夹住最大与最小间隔",
+      "topics": [{"en":"Sequences","zh":"数列"},{"en":"Extremal principle","zh":"极值原理"},{"en":"Arithmetic progressions","zh":"等差数列"}],
+      "steps": [
+        "Write $s(s(n))=Dn+A$ and $s(s(n)+1)=D'n+B$. Since $s(s(n))\\le s(s(n)+1)\\le s(s(n+1))$, comparison as $n$ grows gives $D=D'$ and $A\\le B$.",
+        "Put $d_j=s(j+1)-s(j)$. The same inequalities bound all $d_j$, so the positive integers $d_j$ have a minimum $m$ and maximum $M$.",
+        "Choose $a$ with $d_a=M$. The interval of indices from $s(s(a))$ to $s(s(a+1))$ has length $D$, and telescoping gives $$\\sum_{j=s(s(a))}^{s(s(a+1))-1}d_j=D M.$$ It is a sum of $D$ terms, each at most $M$, so every one equals $M$.",
+        "In particular $d_{s(s(a))}=s(s(s(a))+1)-s(s(s(a)))=B-A$, hence $M=B-A$. Repeating the argument at an index attaining $m$ shows $m=B-A$.",
+        "Thus $m=M$, so every $d_j$ has the same value and $(s_n)$ is an arithmetic progression."
+      ],
+      "stepsZh": [
+        "写成 $s(s(n))=Dn+A$、$s(s(n)+1)=D'n+B$。由 $s(s(n))\\le s(s(n)+1)\\le s(s(n+1))$，比较随 $n$ 增长的系数，得 $D=D'$ 且 $A\\le B$。",
+        "令 $d_j=s(j+1)-s(j)$。同一组不等式说明所有 $d_j$ 有上界；正整数差分因而有最小值 $m$ 与最大值 $M$。",
+        "取 $d_a=M$。从指标 $s(s(a))$ 到 $s(s(a+1))$ 的长度为 $D$，而望远镜求和给出 $$\\sum_{j=s(s(a))}^{s(s(a+1))-1}d_j=DM.$$ 这是 $D$ 个不超过 $M$ 的正整数之和，故每一项都等于 $M$。",
+        "特别地，$d_{s(s(a))}=s(s(s(a))+1)-s(s(s(a)))=B-A$，所以 $M=B-A$。在取得最小值 $m$ 的指标处重复同样论证，得到 $m=B-A$。",
+        "于是 $m=M$，所有 $d_j$ 相等，故 $(s_n)$ 为等差数列。"
+      ],
+      "credit": "Official IMO 2009 problem; Alex Zhai's extremal-gap solution as presented in Evan Chen's IMO 2009 Solution Notes; rewritten and checked bilingually."
+    }]
+  },
+  "imo-2009-q4": {
+    "summary": "Let $AB=AC$. The bisectors of $\\angle CAB$ and $\\angle ABC$ meet $BC$ and $CA$ at $D,E$. If $K$ is the incentre of $ADC$ and $\\angle BEK=45^\\circ$, find $\\angle CAB$.",
+    "summaryZh": "设 $AB=AC$。$\\angle CAB$ 与 $\\angle ABC$ 的角平分线分别交 $BC,CA$ 于 $D,E$。若 $K$ 为三角形 $ADC$ 的内心且 $\\angle BEK=45^\\circ$，求 $\\angle CAB$。",
+    "answer": "$\\boxed{60^\\circ\\text{ or }90^\\circ}$.", "answerZh": "$\\boxed{60^\\circ\\text{ 或 }90^\\circ}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf#page=2",
+    "methods": [{
+      "title": "Angle chase followed by the sine rule", "titleZh": "追角后使用正弦定理",
+      "topics": [{"en":"Angle bisectors","zh":"角平分线"},{"en":"Sine rule","zh":"正弦定理"},{"en":"Trigonometric equations","zh":"三角方程"}],
+      "steps": [
+        "Let $I$ be the incentre of $ABC$ and put $\\angle DAC=2x$. Then $\\angle A=4x$ and $0<x<45^\\circ$. Standard angle chasing gives $\\angle KIE=90^\\circ-2x$, $\\angle ECI=45^\\circ-x$, $\\angle IEK=45^\\circ$, and $\\angle KEC=3x$.",
+        "Apply the sine rule in triangles $IEK$ and $KEC$ to obtain $$\\frac{IK}{KC}=\\frac{\\sin45^\\circ\\sin(45^\\circ-x)}{\\sin3x\\sin(90^\\circ-2x)}.$$",
+        "Since $IK$ bisects $\\angle DIC$, the angle-bisector theorem in $\\triangle IDC$, followed by the sine rule, gives $$\\frac{IK}{KC}=\\frac{ID}{DC}=\\frac{\\sin(45^\\circ-x)}{\\sin(45^\\circ+x)}.$$",
+        "Cancel the nonzero factor $\\sin(45^\\circ-x)$. Product-to-sum transforms the resulting equation into $$0=2\\sin(3x-45^\\circ)\\sin(2x-45^\\circ).$$",
+        "With $0<x<45^\\circ$, the only possibilities are $x=15^\\circ$ and $x=22.5^\\circ$. Hence $\\angle CAB=4x$ is $60^\\circ$ or $90^\\circ$; direct substitution verifies both."
+      ],
+      "stepsZh": [
+        "令 $I$ 为 $ABC$ 的内心，并设 $\\angle DAC=2x$，则 $\\angle A=4x$ 且 $0<x<45^\\circ$。追角可得 $\\angle KIE=90^\\circ-2x$、$\\angle ECI=45^\\circ-x$、$\\angle IEK=45^\\circ$、$\\angle KEC=3x$。",
+        "分别在三角形 $IEK$ 与 $KEC$ 中使用正弦定理，得到 $$\\frac{IK}{KC}=\\frac{\\sin45^\\circ\\sin(45^\\circ-x)}{\\sin3x\\sin(90^\\circ-2x)}.$$",
+        "因 $IK$ 平分 $\\angle DIC$，在 $\\triangle IDC$ 中使用角平分线定理，再用正弦定理，得到 $$\\frac{IK}{KC}=\\frac{ID}{DC}=\\frac{\\sin(45^\\circ-x)}{\\sin(45^\\circ+x)}.$$",
+        "约去非零因子 $\\sin(45^\\circ-x)$。积化和差后，所得方程化为 $$0=2\\sin(3x-45^\\circ)\\sin(2x-45^\\circ).$$",
+        "结合 $0<x<45^\\circ$，只有 $x=15^\\circ$ 或 $x=22.5^\\circ$。因此 $\\angle CAB=4x$ 为 $60^\\circ$ 或 $90^\\circ$；代回可验证两者均成立。"
+      ],
+      "credit": "Official IMO 2009 problem; trigonometric solution from Evan Chen's IMO 2009 Solution Notes/EGMO; rewritten bilingually with the admissible range checked."
+    }]
+  },
+  "imo-2009-q5": {
+    "summary": "Find all functions $f:\\mathbb Z_{>0}\\to\\mathbb Z_{>0}$ such that for every positive $a,b$, the three numbers $a$, $f(b)$, and $f(b+f(a)-1)$ are side lengths of a non-degenerate triangle.",
+    "summaryZh": "求所有函数 $f:\\mathbb Z_{>0}\\to\\mathbb Z_{>0}$，使对任意正整数 $a,b$，数 $a$、$f(b)$、$f(b+f(a)-1)$ 都能成为一个非退化三角形的三边长。",
+    "answer": "$\\boxed{f(n)=n}$ for every positive integer $n$.", "answerZh": "对所有正整数 $n$，$\\boxed{f(n)=n}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf#page=2",
+    "methods": [{
+      "title": "Force an involution, then constant differences", "titleZh": "先推出对合，再锁定常差",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Triangle inequality","zh":"三角不等式"},{"en":"Induction","zh":"归纳法"}],
+      "steps": [
+        "Let $P(a,b)$ denote the triangle condition. From $P(1,b)$, two positive integer sides differing by less than $1$ must be equal, so $f(b)=f(b+f(1)-1)$. If $f(1)>1$, $f$ is periodic; fixing $b$ and choosing arbitrarily large $a$ in the same residue class contradicts the triangle inequality. Thus $f(1)=1$.",
+        "Now $P(n,1)$ says that $n,1,f(f(n))$ form a triangle. Hence $n-1<f(f(n))<n+1$, and integrality gives $f(f(n))=n$. Thus $f$ is bijective.",
+        "Set $\\delta=f(2)-1>0$. Applying $P(2,f(n))$ and using the involution gives $$n-2<f(f(n)+\\delta)<n+2.$$ If $y=f(f(n)+\\delta)$, then $y\\in\\{n-1,n+1\\}$ (the value $n$ would force $\\delta=0$), and applying $f$ yields $f(y)=f(n)+\\delta$.",
+        "Inductively suppose $f(j)=1+(j-1)\\delta$ for $1\\le j\\le n$. Since $f(n)+\\delta\\ne f(n-1)$, the preceding alternative forces $f(n+1)=f(n)+\\delta$. Therefore $f(n)=1+(n-1)\\delta$ for all $n$.",
+        "Finally $f(f(n))=n$ forces $\\delta=1$, so $f(n)=n$. Conversely, the sides become $a,b,a+b-1$; all triangle inequalities are strict, so the identity function works."
+      ],
+      "stepsZh": [
+        "记 $P(a,b)$ 为题设三角形条件。由 $P(1,b)$，两个正整数边长之差小于 $1$，故必须相等：$f(b)=f(b+f(1)-1)$。若 $f(1)>1$，则 $f$ 周期；固定 $b$ 并在同一剩余类中取任意大的 $a$，会违反三角不等式。因此 $f(1)=1$。",
+        "此时 $P(n,1)$ 表明 $n,1,f(f(n))$ 构成三角形，所以 $n-1<f(f(n))<n+1$。由整数性，$f(f(n))=n$，从而 $f$ 为双射。",
+        "令 $\\delta=f(2)-1>0$。对 $P(2,f(n))$ 使用对合关系，得 $$n-2<f(f(n)+\\delta)<n+2.$$ 令 $y=f(f(n)+\\delta)$，则 $y\\in\\{n-1,n+1\\}$（若 $y=n$ 会迫使 $\\delta=0$）；再作用 $f$，得到 $f(y)=f(n)+\\delta$。",
+        "归纳设 $1\\le j\\le n$ 时 $f(j)=1+(j-1)\\delta$。因为 $f(n)+\\delta\\ne f(n-1)$，上一步的二择一只能给出 $f(n+1)=f(n)+\\delta$。故对所有 $n$，$f(n)=1+(n-1)\\delta$。",
+        "最后由 $f(f(n))=n$ 得 $\\delta=1$，所以 $f(n)=n$。反过来三边为 $a,b,a+b-1$，三角不等式均严格成立，故恒等函数确实可行。"
+      ],
+      "credit": "Official IMO 2009 problem; Evan Chen, IMO 2009 Solution Notes; rewritten bilingually with each use of the integer triangle inequality made explicit."
+    }]
+  },
+  "imo-2009-q6": {
+    "summary": "Distinct positive jump lengths $a_1,\\ldots,a_n$ have sum $s$. A set $M$ contains $n-1$ positive integers but not $s$. Prove the lengths can be ordered so that the partial sums avoid $M$.",
+    "summaryZh": "互不相同的正整数跳长 $a_1,\\ldots,a_n$ 之和为 $s$。集合 $M$ 含 $n-1$ 个正整数且不含 $s$。证明可以排列各跳长，使所有部分和都避开 $M$。",
+    "answer": "Such an ordering always exists.", "answerZh": "这样的跳跃顺序总是存在。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf#page=2",
+    "methods": [{
+      "title": "Induct around the largest jump", "titleZh": "围绕最大跳长归纳",
+      "topics": [{"en":"Induction","zh":"归纳法"},{"en":"Pigeonhole principle","zh":"抽屉原理"},{"en":"Extremal choice","zh":"极值选取"}],
+      "steps": [
+        "Induct on $n$; the case $n=1$ is immediate. Relabel so $a_1<\\cdots<a_n$, call elements of $M$ mines, and put $x=s-a_n$.",
+        "If $x\\notin M$ and some mine lies to the right of $x$, then at most $n-2$ mines lie in $[0,x]$. By induction order $a_1,\\ldots,a_{n-1}$ to reach $x$ safely, then jump $a_n$ to the safe endpoint $s$.",
+        "If no mine lies to the right of $x$, let $m$ be the largest mine (take $m=x$ when $x\\in M$). Apply induction to $a_1,\\ldots,a_{n-1}$ while omitting $m$. If the resulting path hits $m$ on a jump of length $a_i$, replace that jump there by $a_n$, and use $a_i$ last. The replacement lands beyond $x$, where there are no mines, and the endpoint is still $s$.",
+        "It remains that $x\\in M$ and another mine lies to the right of $x$. Among $i=1,\\ldots,n-1$, choose one for which neither $s-a_i$ nor $y=s-a_i-a_n=x-a_i$ is a mine. Such an $i$ exists: otherwise the $n-1$ pairs $\\{s-a_i,x-a_i\\}$ would require at least $n-1$ mines, while the mine $x$ belongs to none of these pairs, leaving only $n-2$ mines to cover them.",
+        "Both $x$ and a mine to its right lie above $y$, so at most $n-3$ mines lie in $[0,y]$. By induction order the remaining $n-2$ jump lengths to reach $y$ safely. Then jump $a_n$ to $s-a_i$ and finally $a_i$ to $s$; both landing points were chosen safe. This completes the induction."
+      ],
+      "stepsZh": [
+        "对 $n$ 归纳；$n=1$ 显然。重排使 $a_1<\\cdots<a_n$，把 $M$ 中元素称为地雷，并令 $x=s-a_n$。",
+        "若 $x\\notin M$ 且 $x$ 右侧有地雷，则 $[0,x]$ 内至多有 $n-2$ 个地雷。由归纳假设排列 $a_1,\\ldots,a_{n-1}$ 安全到达 $x$，再跳 $a_n$ 到安全终点 $s$。",
+        "若 $x$ 右侧没有地雷，令 $m$ 为最大地雷（当 $x\\in M$ 时取 $m=x$）。删去 $m$ 后对 $a_1,\\ldots,a_{n-1}$ 使用归纳假设。若所得路径在一次长度为 $a_i$ 的跳跃后落到 $m$，就把这一步换成 $a_n$，并把 $a_i$ 留到最后。替换后落点超过 $x$，该处没有地雷，终点仍为 $s$。",
+        "只剩 $x\\in M$ 且 $x$ 右侧另有地雷的情形。在 $1\\le i\\le n-1$ 中选取一个，使 $s-a_i$ 与 $y=s-a_i-a_n=x-a_i$ 都不是地雷。这样的 $i$ 必存在：否则 $n-1$ 对 $\\{s-a_i,x-a_i\\}$ 每对都需至少一个地雷覆盖；但地雷 $x$ 不属于任何一对，只剩 $n-2$ 个地雷，不可能覆盖全部 $n-1$ 对。",
+        "$x$ 及其右侧的一枚地雷都大于 $y$，所以 $[0,y]$ 内至多有 $n-3$ 个地雷。由归纳假设排列其余 $n-2$ 个跳长安全到达 $y$，再跳 $a_n$ 到 $s-a_i$，最后跳 $a_i$ 到 $s$；这两个落点均已选为安全。归纳完成。"
+      ],
+      "credit": "Official IMO 2009 problem; induction framework from Evan Chen's IMO 2009 Solution Notes; the mine-counting step is expanded and independently checked here."
+    }]
+  }
+}
