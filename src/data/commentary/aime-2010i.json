@@ -1,0 +1,389 @@
+{
+  "aime-2010i-q1": {
+    "summary": "The number $2010^2$ has all its positive divisors listed. Two distinct divisors are chosen uniformly. If the probability that exactly one chosen divisor is a square is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "列出 $2010^2$ 的全部正因数，并从中等概率选取两个不同因数。若恰有一个所选因数是完全平方数的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "107",
+    "answerZh": "107",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/1",
+    "methods": [{
+      "title": "Count square and nonsquare divisors",
+      "titleZh": "分别统计平方因数与非平方因数",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Prime factorisation","zh":"素因数分解"},{"en":"Divisor counting","zh":"因数计数"},{"en":"Hypergeometric probability","zh":"不放回抽样概率"}],
+      "steps": [
+        "Since $2010=2\\cdot3\\cdot5\\cdot67$, we have $2010^2=2^2 3^2 5^2 67^2$. Hence the total number of positive divisors is $(2+1)^4=81$.",
+        "A divisor is a perfect square exactly when every prime exponent is either $0$ or $2$. Thus there are $2^4=16$ square divisors and $81-16=65$ nonsquare divisors.",
+        "A favourable unordered pair contains one divisor of each kind, so there are $16\\cdot65$ favourable pairs among $\\binom{81}{2}$ total pairs.",
+        "Therefore $$p=\\frac{16\\cdot65}{\\binom{81}{2}}=\\frac{1040}{3240}=\\frac{26}{81}.$$ The requested sum is $26+81=\\boxed{107}$."
+      ],
+      "stepsZh": [
+        "因为 $2010=2\\cdot3\\cdot5\\cdot67$，所以 $2010^2=2^2 3^2 5^2 67^2$。正因数总数为 $(2+1)^4=81$。",
+        "一个因数是完全平方数，当且仅当四个素因子的指数都取 $0$ 或 $2$，故平方因数有 $2^4=16$ 个，非平方因数有 $81-16=65$ 个。",
+        "符合条件的无序二元组必须从两类中各取一个，因此有 $16\\cdot65$ 个；全部无序二元组有 $\\binom{81}{2}$ 个。",
+        "于是 $$p=\\frac{16\\cdot65}{\\binom{81}{2}}=\\frac{26}{81},$$ 所求为 $26+81=\\boxed{107}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q2": {
+    "summary": "Find the remainder modulo $1000$ of the product $9\\cdot99\\cdot999\\cdots(10^{999}-1)$.",
+    "summaryZh": "求乘积 $9\\cdot99\\cdot999\\cdots(10^{999}-1)$ 除以 $1000$ 的余数，其中最后一个因数含 $999$ 个数字 $9$。",
+    "answer": "109",
+    "answerZh": "109",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/2",
+    "methods": [{
+      "title": "Reduce every long repunit modulo 1000",
+      "titleZh": "把所有长串 9 对 1000 化简",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Modular arithmetic","zh":"模运算"},{"en":"Parity","zh":"奇偶性"},{"en":"Pattern recognition","zh":"规律识别"}],
+      "steps": [
+        "For every $k\\ge3$, the integer consisting of $k$ nines is congruent to $999\\equiv-1\\pmod{1000}$.",
+        "The product has the first two factors $9$ and $99$, followed by $999-2=997$ factors congruent to $-1$.",
+        "Since $997$ is odd, $$N\\equiv9\\cdot99\\cdot(-1)^{997}=-891\\equiv\\boxed{109}\\pmod{1000}.$$"
+      ],
+      "stepsZh": [
+        "当 $k\\ge3$ 时，含 $k$ 个数字 $9$ 的整数对 $1000$ 的余数都是 $999\\equiv-1\\pmod{1000}$。",
+        "前两个因数为 $9,99$，其后共有 $999-2=997$ 个因数同余于 $-1$。",
+        "因为 $997$ 是奇数，$$N\\equiv9\\cdot99\\cdot(-1)^{997}=-891\\equiv\\boxed{109}\\pmod{1000}$$。"
+      ]
+    }]
+  },
+  "aime-2010i-q3": {
+    "summary": "Real numbers satisfy $y=3x/4$ and $x^y=y^x$. Express $x+y=r/s$ in lowest terms and find $r+s$.",
+    "summaryZh": "实数满足 $y=3x/4$ 及 $x^y=y^x$。把 $x+y$ 写成最简分数 $r/s$，求 $r+s$。",
+    "answer": "529",
+    "answerZh": "529",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/3",
+    "methods": [{
+      "title": "Substitute the fixed ratio",
+      "titleZh": "代入固定比值",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Exponential equations","zh":"指数方程"},{"en":"Substitution","zh":"代入法"},{"en":"Rational simplification","zh":"分数化简"}],
+      "steps": [
+        "Substitute $y=3x/4$ into $x^y=y^x$. For the positive solution intended by the equation, taking the $x$th root gives $$x^{3/4}=\\frac34x.$$",
+        "Divide by $x^{3/4}$ to obtain $x^{1/4}=4/3$, hence $$x=\\left(\\frac43\\right)^4=\\frac{256}{81}.$$",
+        "Then $y=3x/4=64/27$, so $$x+y=\\frac{256}{81}+\\frac{192}{81}=\\frac{448}{81}.$$ The fraction is reduced and $448+81=\\boxed{529}$."
+      ],
+      "stepsZh": [
+        "把 $y=3x/4$ 代入 $x^y=y^x$。对方程所对应的正实数解，两边取 $x$ 次方根可得 $$x^{3/4}=\\frac34x$$。",
+        "除以 $x^{3/4}$，得到 $x^{1/4}=4/3$，所以 $$x=\\left(\\frac43\\right)^4=\\frac{256}{81}$$。",
+        "于是 $y=3x/4=64/27$，故 $$x+y=\\frac{256}{81}+\\frac{192}{81}=\\frac{448}{81}$$。该分数已最简，答案为 $448+81=\\boxed{529}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q4": {
+    "summary": "Two coins are fair and a third lands heads with probability $4/7$. Jackie flips all three, then Phil independently does the same. If the probability that they obtain the same number of heads is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "两枚硬币公平，第三枚出现正面的概率为 $4/7$。Jackie 抛三枚硬币，随后 Phil 独立地抛同样三枚。若两人正面数相同的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "515",
+    "answerZh": "515",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/4",
+    "methods": [{
+      "title": "Square the head-count distribution",
+      "titleZh": "求正面数分布后平方求和",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Independent events","zh":"独立事件"},{"en":"Probability distribution","zh":"概率分布"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "Let $p_h$ be the probability that one player gets $h$ heads. Using the two fair coins and the biased coin gives $$p_0=\\frac3{28},\\quad p_1=\\frac5{14},\\quad p_2=\\frac{11}{28},\\quad p_3=\\frac17.$$",
+        "The two players are independent and identically distributed. Therefore the probability of equal head counts is $$\\sum_{h=0}^3p_h^2=\\left(\\frac3{28}\\right)^2+\\left(\\frac5{14}\\right)^2+\\left(\\frac{11}{28}\\right)^2+\\left(\\frac17\\right)^2.$$",
+        "With denominator $784$, the numerator is $9+100+121+16=246$. Thus the probability is $246/784=123/392$, and $123+392=\\boxed{515}$."
+      ],
+      "stepsZh": [
+        "设一个人得到 $h$ 个正面的概率为 $p_h$。按偏硬币正反面及两枚公平硬币分类，可得 $$p_0=\\frac3{28},\\quad p_1=\\frac5{14},\\quad p_2=\\frac{11}{28},\\quad p_3=\\frac17$$。",
+        "两人的试验独立且分布相同，因此正面数相同的概率是 $$\\sum_{h=0}^3p_h^2=\\left(\\frac3{28}\\right)^2+\\left(\\frac5{14}\\right)^2+\\left(\\frac{11}{28}\\right)^2+\\left(\\frac17\\right)^2$$。",
+        "通分到 $784$，分子为 $9+100+121+16=246$，故概率为 $123/392$，答案为 $123+392=\\boxed{515}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q5": {
+    "summary": "Positive integers $a>b>c>d$ satisfy $a+b+c+d=2010$ and $a^2-b^2+c^2-d^2=2010$. Determine how many different values $a$ can take.",
+    "summaryZh": "正整数 $a>b>c>d$ 满足 $a+b+c+d=2010$ 及 $a^2-b^2+c^2-d^2=2010$。求 $a$ 的可能取值个数。",
+    "answer": "501",
+    "answerZh": "501",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/5",
+    "methods": [{
+      "title": "Force both adjacent differences to one",
+      "titleZh": "证明两组相邻差都等于 1",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Difference of squares","zh":"平方差"},{"en":"Bounding","zh":"范围估计"},{"en":"Integer counting","zh":"整数计数"}],
+      "steps": [
+        "Factor the second condition: $$(a-b)(a+b)+(c-d)(c+d)=a+b+c+d.$$",
+        "Because $a-b\\ge1$ and $c-d\\ge1$, subtracting the right side yields $$(a-b-1)(a+b)+(c-d-1)(c+d)=0.$$ Both terms are nonnegative, so $a-b=c-d=1$.",
+        "Consequently $b=a-1$, $d=c-1$, and the sum condition becomes $a+c=1006$.",
+        "The inequalities $a>c$ and $c>d\\ge1$ give $a\\ge504$ and $c\\ge2$, hence $a\\le1004$. Every integer $a$ from $504$ through $1004$ produces a valid quadruple.",
+        "The number of values is $1004-504+1=\\boxed{501}$."
+      ],
+      "stepsZh": [
+        "把第二个条件因式分解：$$(a-b)(a+b)+(c-d)(c+d)=a+b+c+d$$。",
+        "由于 $a-b\\ge1$ 且 $c-d\\ge1$，移项得到 $$(a-b-1)(a+b)+(c-d-1)(c+d)=0$$。两项均非负，因此只能有 $a-b=c-d=1$。",
+        "于是 $b=a-1,d=c-1$，而和的条件化为 $a+c=1006$。",
+        "由 $a>c$ 得 $a\\ge504$；由 $c>d\\ge1$ 得 $c\\ge2$，从而 $a\\le1004$。区间 $504\\le a\\le1004$ 内每个整数都给出合法四元组。",
+        "取值数为 $1004-504+1=\\boxed{501}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q6": {
+    "summary": "A real quadratic polynomial satisfies $x^2-2x+2\\le P(x)\\le2x^2-4x+3$ for every real $x$, and $P(11)=181$. Find $P(16)$.",
+    "summaryZh": "实系数二次多项式对所有实数 $x$ 都满足 $x^2-2x+2\\le P(x)\\le2x^2-4x+3$，且 $P(11)=181$。求 $P(16)$。",
+    "answer": "406",
+    "answerZh": "406",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/6",
+    "methods": [{
+      "title": "Use the common point and tangent",
+      "titleZh": "利用两条边界抛物线的公共点与公切线",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Quadratic polynomials","zh":"二次多项式"},{"en":"Completing the square","zh":"配方法"},{"en":"Nonnegative polynomials","zh":"非负多项式"}],
+      "steps": [
+        "Complete the square in the bounds: $$(x-1)^2+1\\le P(x)\\le2(x-1)^2+1.$$ At $x=1$ both bounds equal $1$, so $P(1)=1$.",
+        "The polynomial $P(x)-[(x-1)^2+1]$ is nonnegative and vanishes at $x=1$. Hence it has a double zero there, so $P'(1)=0$.",
+        "A quadratic with value $1$ and derivative $0$ at $x=1$ must have the form $$P(x)=A(x-1)^2+1.$$ The bounds also show $1\\le A\\le2$.",
+        "Now $P(11)=100A+1=181$, giving $A=9/5$. Therefore $$P(16)=\\frac95\\cdot225+1=\\boxed{406}.$$"
+      ],
+      "stepsZh": [
+        "对上下界配方：$$(x-1)^2+1\\le P(x)\\le2(x-1)^2+1$$。当 $x=1$ 时上下界都等于 $1$，故 $P(1)=1$。",
+        "多项式 $P(x)-[(x-1)^2+1]$ 恒非负并在 $x=1$ 处为零，因此这里是二重零点，故 $P'(1)=0$。",
+        "在 $x=1$ 处函数值为 $1$、导数为 $0$ 的二次多项式必可写为 $$P(x)=A(x-1)^2+1$$，且上下界给出 $1\\le A\\le2$。",
+        "由 $P(11)=100A+1=181$ 得 $A=9/5$。于是 $$P(16)=\\frac95\\cdot225+1=\\boxed{406}$$。"
+      ]
+    }]
+  },
+  "aime-2010i-q7": {
+    "summary": "An ordered triple $(A,B,C)$ of subsets of $\\{1,2,3,4,5,6,7\\}$ is minimally intersecting when every pairwise intersection has size $1$ while $A\\cap B\\cap C=\\emptyset$. Find the number of such triples modulo $1000$.",
+    "summaryZh": "设 $A,B,C$ 都是 $\\{1,2,3,4,5,6,7\\}$ 的子集。若三个两两交集的大小都为 $1$，但 $A\\cap B\\cap C=\\emptyset$，则称有序三元组 $(A,B,C)$ 为极小相交。求这类三元组总数除以 $1000$ 的余数。",
+    "answer": "760",
+    "answerZh": "760",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/7",
+    "methods": [{
+      "title": "Choose the three pairwise-intersection labels",
+      "titleZh": "先选择三个两两交集元素",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Set intersections","zh":"集合的交"},{"en":"Multiplication principle","zh":"乘法原理"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Let $A\\cap B=\\{x\\}$, $B\\cap C=\\{y\\}$, and $C\\cap A=\\{z\\}$. The empty triple intersection forces $x,y,z$ to be distinct.",
+        "Because the triple is ordered, there are $7\\cdot6\\cdot5$ ordered choices for $(x,y,z)$.",
+        "Each of the four remaining ground-set elements may belong to $A$ only, $B$ only, $C$ only, or none of the sets. It cannot belong to two sets, because that would enlarge a pairwise intersection. Thus each has $4$ independent choices.",
+        "Therefore $$N=7\\cdot6\\cdot5\\cdot4^4=53760,$$ whose remainder modulo $1000$ is $\\boxed{760}$."
+      ],
+      "stepsZh": [
+        "记 $A\\cap B=\\{x\\}$、$B\\cap C=\\{y\\}$、$C\\cap A=\\{z\\}$。三重交为空迫使 $x,y,z$ 两两不同。",
+        "由于三元组有顺序，$(x,y,z)$ 有 $7\\cdot6\\cdot5$ 种选择。",
+        "余下四个元素各自只能属于 $A$、只属于 $B$、只属于 $C$，或三个集合都不属于；若同时属于两个集合，就会使某个两两交集超过一个元素。因此每个元素独立有 $4$ 种选择。",
+        "故 $$N=7\\cdot6\\cdot5\\cdot4^4=53760,$$ 除以 $1000$ 的余数为 $\\boxed{760}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q8": {
+    "summary": "Let $R$ consist of all points $(x,y)$ satisfying $\\lfloor x\\rfloor^2+\\lfloor y\\rfloor^2=25$. The least radius of a closed disk containing $R$ is $\\sqrt m/n$, with $m$ squarefree and $m,n$ positive integers. Find $m+n$.",
+    "summaryZh": "区域 $R$ 由所有满足 $\\lfloor x\\rfloor^2+\\lfloor y\\rfloor^2=25$ 的点 $(x,y)$ 组成。包含 $R$ 的闭圆盘的最小半径为 $\\sqrt m/n$，其中 $m$ 不含平方因子且 $m,n$ 为正整数。求 $m+n$。",
+    "answer": "132",
+    "answerZh": "132",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/8",
+    "methods": [{
+      "title": "Cover the twelve unit squares",
+      "titleZh": "覆盖十二个单位方格",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Floor function","zh":"取整函数"},{"en":"Lattice points","zh":"格点"},{"en":"Minimum enclosing circle","zh":"最小包围圆"}],
+      "steps": [
+        "Put $a=\\lfloor x\\rfloor$ and $b=\\lfloor y\\rfloor$. The integer solutions of $a^2+b^2=25$ are $$(\\pm5,0),(0,\\pm5),(\\pm4,\\pm3),(\\pm3,\\pm4).$$ Hence $R$ is the union of twelve half-open unit squares with these lower-left corners.",
+        "An equivalent diagram is obtained by drawing those twelve unit squares. Their union is centrally symmetric about $Q=(1/2,1/2)$. Boundary points $A=(4,5)$ and $C=(-3,-4)$ are opposite under this symmetry.",
+        "Their distance is $$AC=\\sqrt{(4+3)^2+(5+4)^2}=\\sqrt{130}.$$ Any containing disk must therefore have radius at least $AC/2=\\sqrt{130}/2$.",
+        "The circle centered at $Q$ with this radius contains every corner of the twelve squares; checking the finite list of corners suffices because a disk is convex. Thus it contains all of $R$.",
+        "The minimum radius is $\\sqrt{130}/2$, so $m=130,n=2$ and $m+n=\\boxed{132}$."
+      ],
+      "stepsZh": [
+        "令 $a=\\lfloor x\\rfloor,b=\\lfloor y\\rfloor$。方程 $a^2+b^2=25$ 的整数解为 $$(\\pm5,0),(0,\\pm5),(\\pm4,\\pm3),(\\pm3,\\pm4)$$。因而 $R$ 是以这些点为左下角的十二个半开单位方格之并。",
+        "等价图示是把这十二个单位方格画在坐标系中。其并集关于 $Q=(1/2,1/2)$ 中心对称，边界点 $A=(4,5)$ 与 $C=(-3,-4)$ 互为对称点。",
+        "两点距离为 $$AC=\\sqrt{(4+3)^2+(5+4)^2}=\\sqrt{130}$$。任何覆盖圆盘的半径至少是 $AC/2=\\sqrt{130}/2$。",
+        "以 $Q$ 为圆心、$\\sqrt{130}/2$ 为半径的圆包含十二个方格的全部顶点；圆盘是凸集，因此也包含每个方格及整个 $R$。",
+        "最小半径为 $\\sqrt{130}/2$，故 $m=130,n=2$，答案为 $\\boxed{132}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q9": {
+    "summary": "For a real solution $(a,b,c)$ of $x^3-xyz=2$, $y^3-xyz=6$, and $z^3-xyz=20$, determine the greatest possible value of $a^3+b^3+c^3$. If it is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "设 $(a,b,c)$ 是方程组 $x^3-xyz=2$、$y^3-xyz=6$、$z^3-xyz=20$ 的实数解。求 $a^3+b^3+c^3$ 的最大值；若最大值为最简分数 $m/n$，求 $m+n$。",
+    "answer": "158",
+    "answerZh": "158",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/9",
+    "methods": [{
+      "title": "Solve first for the product xyz",
+      "titleZh": "先求乘积 xyz",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Systems of equations","zh":"方程组"},{"en":"Substitution","zh":"代入法"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": [
+        "Set $P=xyz$. The three equations become $$x^3=P+2,\\qquad y^3=P+6,\\qquad z^3=P+20.$$",
+        "Multiplying them gives $$P^3=(P+2)(P+6)(P+20)=P^3+28P^2+172P+240.$$ Hence $7P^2+43P+60=0$.",
+        "The two possible products are $P=-15/7$ and $P=-4$. Adding the original equations yields $$x^3+y^3+z^3=28+3P,$$ so the larger value occurs at $P=-15/7$.",
+        "This value is attainable, for example with cube roots satisfying $x^3=-1/7$, $y^3=27/7$, and $z^3=125/7$, whose product is $-15/7$.",
+        "Thus the maximum is $$28-\\frac{45}{7}=\\frac{151}{7},$$ and $151+7=\\boxed{158}$."
+      ],
+      "stepsZh": [
+        "令 $P=xyz$。三个方程化为 $$x^3=P+2,\\qquad y^3=P+6,\\qquad z^3=P+20$$。",
+        "三式相乘得到 $$P^3=(P+2)(P+6)(P+20)=P^3+28P^2+172P+240$$，所以 $7P^2+43P+60=0$。",
+        "解得 $P=-15/7$ 或 $P=-4$。原方程相加给出 $$x^3+y^3+z^3=28+3P$$，因而较大值对应 $P=-15/7$。",
+        "该值确实能达到：取实立方根使 $x^3=-1/7,y^3=27/7,z^3=125/7$，三者乘积就是 $-15/7$。",
+        "最大值为 $$28-\\frac{45}{7}=\\frac{151}{7}$$，故答案为 $151+7=\\boxed{158}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q10": {
+    "summary": "Count the representations $2010=a_3 10^3+a_2 10^2+a_1 10+a_0$ in which every $a_i$ is an integer from $0$ through $99$.",
+    "summaryZh": "求表示式 $2010=a_3 10^3+a_2 10^2+a_1 10+a_0$ 的个数，其中每个整数 $a_i$ 都满足 $0\\le a_i\\le99$。",
+    "answer": "202",
+    "answerZh": "202",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/10",
+    "methods": [{
+      "title": "Split each coefficient into two decimal digits",
+      "titleZh": "把每个系数拆成两个十进制数字",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Decimal representation","zh":"十进制表示"},{"en":"Bijection","zh":"双射"},{"en":"Integer counting","zh":"整数计数"}],
+      "steps": [
+        "Write each coefficient uniquely as $a_i=10b_i+c_i$, where $b_i,c_i\\in\\{0,1,\\ldots,9\\}$.",
+        "Let $M=1000b_3+100b_2+10b_1+b_0$ and $N=1000c_3+100c_2+10c_1+c_0$. Substitution transforms the equation into $$2010=10M+N.$$",
+        "Conversely, each nonnegative solution $(M,N)$ determines the decimal digits $b_i,c_i$ with leading zeros allowed, and hence determines exactly one allowed quadruple $(a_0,a_1,a_2,a_3)$.",
+        "We may choose any integer $M$ from $0$ through $201$; then $N=2010-10M$ is automatically a nonnegative integer below $10000$. Thus there are $201-0+1=\\boxed{202}$ representations."
+      ],
+      "stepsZh": [
+        "把每个系数唯一写成 $a_i=10b_i+c_i$，其中 $b_i,c_i\\in\\{0,1,\\ldots,9\\}$。",
+        "令 $M=1000b_3+100b_2+10b_1+b_0$，$N=1000c_3+100c_2+10c_1+c_0$。代入原式可得 $$2010=10M+N$$。",
+        "反过来，每个非负整数解 $(M,N)$ 的十进制数字（允许前导零）唯一确定 $b_i,c_i$，进而唯一确定合法的四元组 $(a_0,a_1,a_2,a_3)$。",
+        "$M$ 可以取从 $0$ 到 $201$ 的任意整数，此时 $N=2010-10M$ 非负且小于 $10000$。故表示数为 $201-0+1=\\boxed{202}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q11": {
+    "summary": "The region satisfying $|8-x|+y\\le10$ and $3y-x\\ge15$ is revolved about the line $3y-x=15$. Its volume is $m\\pi/(n\\sqrt p)$ in the stated reduced form. Find $m+n+p$.",
+    "summaryZh": "把同时满足 $|8-x|+y\\le10$ 与 $3y-x\\ge15$ 的平面区域绕直线 $3y-x=15$ 旋转。所得立体体积按题设最简形式写为 $m\\pi/(n\\sqrt p)$，求 $m+n+p$。",
+    "answer": "365",
+    "answerZh": "365",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/11",
+    "methods": [{
+      "title": "View the solid as two cones",
+      "titleZh": "把旋转体看作两个圆锥",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Solid of revolution","zh":"旋转体"},{"en":"Cone volume","zh":"圆锥体积"}],
+      "steps": [
+        "The boundary $|8-x|+y=10$ consists of $y=x+2$ for $x\\le8$ and $y=-x+18$ for $x\\ge8$. Together with $3y-x=15$, the region is a triangle.",
+        "Its vertices on the rotation axis are $$A=(9/2,13/2),\\qquad B=(39/4,33/4),$$ and the third vertex is $C=(8,10)$. This coordinate description is an exact replacement for the diagram.",
+        "Let $D$ be the perpendicular foot from $C$ to axis $AB$. Solving the projection gives $D=(87/10,79/10)$, which lies between $A$ and $B$. Rotating the triangle produces two cones with common radius $CD$ and total axial height $AD+DB=AB$.",
+        "Direct distance calculations give $$AB=\\frac{7\\sqrt{10}}4,\\qquad CD=\\frac7{\\sqrt{10}}.$$",
+        "Hence $$V=\\frac13\\pi(CD)^2AB=\\frac13\\pi\\cdot\\frac{49}{10}\\cdot\\frac{7\\sqrt{10}}4=\\frac{343\\pi}{12\\sqrt{10}}.$$ Thus $m+n+p=343+12+10=\\boxed{365}$."
+      ],
+      "stepsZh": [
+        "边界 $|8-x|+y=10$ 在 $x\\le8$ 时为 $y=x+2$，在 $x\\ge8$ 时为 $y=-x+18$。它与 $3y-x=15$ 围成一个三角形。",
+        "旋转轴上的两个顶点为 $$A=(9/2,13/2),\\qquad B=(39/4,33/4)$$，第三个顶点为 $C=(8,10)$。这一坐标描述可完全替代原图。",
+        "从 $C$ 向轴 $AB$ 作垂足 $D$。投影计算得 $D=(87/10,79/10)$，且 $D$ 位于 $A,B$ 之间。三角形旋转后成为共用底圆的两个圆锥，总高为 $AD+DB=AB$。",
+        "距离公式给出 $$AB=\\frac{7\\sqrt{10}}4,\\qquad CD=\\frac7{\\sqrt{10}}$$。",
+        "所以 $$V=\\frac13\\pi(CD)^2AB=\\frac{343\\pi}{12\\sqrt{10}}$$。因而 $m+n+p=343+12+10=\\boxed{365}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q12": {
+    "summary": "For an integer $m\\ge3$, partition $S=\\{3,4,\\ldots,m\\}$ into two subsets. Find the least $m$ for which every such partition has a part containing (not necessarily distinct) $a,b,c$ with $ab=c$.",
+    "summaryZh": "对整数 $m\\ge3$，把 $S=\\{3,4,\\ldots,m\\}$ 分成两个子集。求最小的 $m$，使得任意这种二分中，至少一个子集含有不必互异的 $a,b,c$，满足 $ab=c$。",
+    "answer": "243",
+    "answerZh": "243",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/12",
+    "methods": [{
+      "title": "Force colours along powers of three",
+      "titleZh": "沿着 3 的幂强制染色",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Two-colouring","zh":"二染色"},{"en":"Extremal construction","zh":"极值构造"},{"en":"Multiplicative triples","zh":"乘法三元组"}],
+      "steps": [
+        "Interpret the two parts as two colours and suppose first that $m=243$. Assume, for contradiction, that neither colour contains $a,b,c$ with $ab=c$. Without loss of generality colour $3$ red; then $9=3\\cdot3$ must be blue.",
+        "If $27$ is red, then $81=3\\cdot27$ cannot be red, while $81=9\\cdot9$ cannot be blue. This is impossible.",
+        "If $27$ is blue, then $81=9\\cdot9$ must be red, so $243=3\\cdot81$ must be blue. But then $243=9\\cdot27$ is a blue product, again impossible. Thus $m=243$ has the required property.",
+        "For every $m\\le242$, partition within $S$ by taking $$T=\\bigl(\\{3,4,5,6,7,8\\}\\cup\\{81,82,\\ldots,m\\}\\bigr)\\cap S,\\qquad U=\\{9,10,\\ldots,\\min(80,m)\\},$$ where a range is empty if its lower endpoint exceeds its upper endpoint.",
+        "No product of two members of $U$ lies in $U$, since it is at least $81$. Within $T$, two small factors have product at most $64$ but outside $\\{3,\\ldots,8\\}$; a small and a large factor have product at least $3\\cdot81=243>m$; and two large factors also exceed $m$. Hence this colouring avoids all such triples. The minimum is $\\boxed{243}$."
+      ],
+      "stepsZh": [
+        "把两个子集看成两种颜色。先取 $m=243$，反设两种颜色都不含 $ab=c$。不妨把 $3$ 染红，则 $9=3\\cdot3$ 必须染蓝。",
+        "若 $27$ 为红色，则 $81=3\\cdot27$ 不能为红色；但 $81=9\\cdot9$ 又不能为蓝色，矛盾。",
+        "若 $27$ 为蓝色，则由 $81=9\\cdot9$ 知 $81$ 必须为红色；再由 $243=3\\cdot81$ 知 $243$ 必须为蓝色。但 $243=9\\cdot27$ 又成为蓝色乘法三元组，仍矛盾。因此 $m=243$ 一定满足要求。",
+        "对任意 $m\\le242$，在 $S$ 内构造二分 $$T=\\bigl(\\{3,4,5,6,7,8\\}\\cup\\{81,82,\\ldots,m\\}\\bigr)\\cap S,\\qquad U=\\{9,10,\\ldots,\\min(80,m)\\}$$（若下限大于上限，相应集合为空）。",
+        "$U$ 中两数之积至少为 $81$，不在 $U$。$T$ 中两个小数之积至多为 $64$ 且不在 $\\{3,\\ldots,8\\}$；一小一大之积至少为 $243>m$；两个大数之积更大。因此该二分不含同色乘法三元组。最小值为 $\\boxed{243}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q13": {
+    "summary": "A rectangle $ABCD$ and an exterior semicircle on diameter $AB$ have disjoint interiors. A line $\\ell$ crosses the semicircle, $AB$, and $CD$ at $N,U,T$ and divides their combined region in area ratio $1:2$. Given $AU=84$, $AN=126$, and $UB=168$, write $DA=m\\sqrt n$ and find $m+n$.",
+    "summaryZh": "矩形 $ABCD$ 与以 $AB$ 为直径、位于矩形外侧的半圆内点不重合。直线 $\\ell$ 依次交半圆、$AB$、$CD$ 于 $N,U,T$，并把两图形围成的总区域按面积比 $1:2$ 分割。已知 $AU=84,AN=126,UB=168$，若 $DA=m\\sqrt n$，求 $m+n$。",
+    "answer": "069",
+    "answerZh": "069",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/13",
+    "methods": [{
+      "title": "Match the sector and rectangle area ratios",
+      "titleZh": "匹配扇形与矩形的面积比",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Sector area","zh":"扇形面积"},{"en":"Similar triangles","zh":"相似三角形"},{"en":"Area ratios","zh":"面积比"}],
+      "steps": [
+        "Use the equivalent diagram with $AB$ horizontal, the semicircle above it, and the rectangle below it. Let $O$ be the midpoint of $AB$, let $P$ be the foot from $N$ to $AB$, and let $Q$ be the point of $CD$ directly below $U$.",
+        "Since $AB=AU+UB=252$, $AO=126=AN=ON$. Thus $\\triangle AON$ is equilateral, so the sectors $AON$ and $NOB$ have area ratio $60^\\circ:120^\\circ=1:2$. The two rectangles split at $UQ$ also have ratio $AU:UB=1:2$.",
+        "Because the full region is cut in the same ratio, the two leftover triangles $NUO$ and $UQT$ must have equal area.",
+        "Triangles $NUP$ and $UTQ$ are similar because they are right triangles sharing the angle made by $\\ell$ and the horizontal sides. Therefore $$\\frac{[UQT]}{[NUP]}=\\frac{UQ^2}{NP^2}.$$ Also $$\\frac{[NUO]}{[NUP]}=\\frac{UO}{UP}.$$ Equal leftover areas give $UQ=NP\\sqrt{UO/UP}$.",
+        "In right triangle $NOP$, $NO=126$ and $\\angle NOP=60^\\circ$, so $NP=63\\sqrt3$ and $OP=63$. Since $UO=42$, the order on $AB$ gives $UP=21$. Hence $$DA=UQ=63\\sqrt3\\sqrt2=63\\sqrt6,$$ and $m+n=63+6=\\boxed{69}$."
+      ],
+      "stepsZh": [
+        "采用等价图示：令 $AB$ 水平、半圆在其上方、矩形在其下方。设 $O$ 为 $AB$ 中点，$P$ 为 $N$ 到 $AB$ 的垂足，$Q$ 为 $U$ 正下方在 $CD$ 上的点。",
+        "因 $AB=AU+UB=252$，有 $AO=126=AN=ON$，所以 $\\triangle AON$ 为等边三角形。扇形 $AON$ 与 $NOB$ 的面积比为 $60^\\circ:120^\\circ=1:2$；由 $AU:UB=1:2$，直线 $UQ$ 两侧的矩形面积比也为 $1:2$。",
+        "整块区域也被 $\\ell$ 按 $1:2$ 分割，因此扣除上述对应部分后，剩余三角形 $NUO$ 与 $UQT$ 面积相等。",
+        "直角三角形 $NUP$ 与 $UTQ$ 共享直线 $\\ell$ 对水平线所成的锐角，故相似，从而 $$\\frac{[UQT]}{[NUP]}=\\frac{UQ^2}{NP^2}$$。同时 $$\\frac{[NUO]}{[NUP]}=\\frac{UO}{UP}$$。两个剩余面积相等给出 $UQ=NP\\sqrt{UO/UP}$。",
+        "在直角三角形 $NOP$ 中，$NO=126$ 且 $\\angle NOP=60^\\circ$，所以 $NP=63\\sqrt3,OP=63$。又 $UO=42$，沿 $AB$ 的位置关系给出 $UP=21$。于是 $$DA=UQ=63\\sqrt3\\sqrt2=63\\sqrt6$$，答案为 $63+6=\\boxed{69}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q14": {
+    "summary": "For positive integer $n$, define $f(n)=\\sum_{k=1}^{100}\\lfloor\\log_{10}(kn)\\rfloor$. Find the largest $n$ such that $f(n)\\le300$.",
+    "summaryZh": "对正整数 $n$，定义 $f(n)=\\sum_{k=1}^{100}\\lfloor\\log_{10}(kn)\\rfloor$。求满足 $f(n)\\le300$ 的最大 $n$。",
+    "answer": "109",
+    "answerZh": "109",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/14",
+    "methods": [{
+      "title": "Count threshold crossings",
+      "titleZh": "统计跨过 10 的幂次阈值的项",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Floor function","zh":"取整函数"},{"en":"Logarithms","zh":"对数"},{"en":"Threshold counting","zh":"阈值计数"}],
+      "steps": [
+        "The function is nondecreasing in $n$. Since $f(100)=292$ and $f(1000)=392$, the largest admissible $n$ lies between $100$ and $999$.",
+        "For such $n$, every product $kn$ is at least $100$, contributing a base value $2$ to each of the $100$ terms. A term contributes one more when $kn\\ge1000$, and another when $kn\\ge10000$.",
+        "Therefore $$f(n)=200+\\bigl(101-\\lceil1000/n\\rceil\\bigr)+\\bigl(101-\\lceil10000/n\\rceil\\bigr).$$",
+        "At $n=109$, the two ceilings are $10$ and $92$, so $f(109)=200+91+9=300$.",
+        "At $n=110$, they are $10$ and $91$, so $f(110)=301$. Monotonicity now shows that the largest allowed value is $\\boxed{109}$."
+      ],
+      "stepsZh": [
+        "$f(n)$ 随 $n$ 单调不减。直接计算 $f(100)=292,f(1000)=392$，故最大可行的 $n$ 位于 $100$ 与 $999$ 之间。",
+        "在此范围内，每个 $kn$ 至少为 $100$，所以一百项各先贡献 $2$。当 $kn\\ge1000$ 时再贡献 $1$，当 $kn\\ge10000$ 时再贡献 $1$。",
+        "因此 $$f(n)=200+\\bigl(101-\\lceil1000/n\\rceil\\bigr)+\\bigl(101-\\lceil10000/n\\rceil\\bigr)$$。",
+        "取 $n=109$ 时，两个上取整分别为 $10,92$，故 $f(109)=200+91+9=300$。",
+        "取 $n=110$ 时，两个上取整为 $10,91$，故 $f(110)=301$。结合单调性，最大可行值为 $\\boxed{109}$。"
+      ]
+    }]
+  },
+  "aime-2010i-q15": {
+    "summary": "Triangle $ABC$ has side lengths $AB=12$, $BC=13$, and $AC=15$. A point $M$ on $AC$ makes the incircles of triangles $ABM$ and $BCM$ have equal radii. If $AM/CM=p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "三角形 $ABC$ 的边长为 $AB=12,BC=13,AC=15$。点 $M$ 在 $AC$ 上，且三角形 $ABM$ 与 $BCM$ 的内切圆半径相等。若 $AM/CM=p/q$ 为最简分数，求 $p+q$。",
+    "answer": "045",
+    "answerZh": "045",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010I/problem/15",
+    "methods": [{
+      "title": "Combine equal inradii with the cosine law",
+      "titleZh": "结合等内切圆半径与余弦定理",
+      "credit": "2010 AIME I problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the official MAA solution pamphlet.",
+      "topics": [{"en":"Incircle radius","zh":"内切圆半径"},{"en":"Area and semiperimeter","zh":"面积与半周长"},{"en":"Law of cosines","zh":"余弦定理"}],
+      "steps": [
+        "Let $k=AM/CM$ and let the common altitude from $B$ to $AC$ be $h$. The two triangle areas have ratio $AM/CM=k$.",
+        "Since area equals inradius times semiperimeter and the inradii are equal, the perimeter ratio is also $k$: $$\\frac{12+AM+BM}{13+CM+BM}=k.$$ Using $AM=k\\,CM$ gives $$BM=\\frac{13k-12}{1-k}.$$ Positivity forces $12/13<k<1$.",
+        "Also $AM+CM=15$, so $$CM=\\frac{15}{k+1},\\qquad AM=\\frac{15k}{k+1}.$$",
+        "Let $\\alpha=\\angle BMA$. Applying the cosine law on the two sides of the straight line $AMC$ gives $$12^2=AM^2+BM^2-2AM\\,BM\\cos\\alpha,$$ $$13^2=CM^2+BM^2+2CM\\,BM\\cos\\alpha.$$",
+        "Multiply the second equation by $k$ and add it to the first; since $AM=k\\,CM$, the cosine terms cancel. Substituting the three expressions above simplifies to $$4k(69k^2-112k+44)=0.$$",
+        "The positive quadratic roots are $2/3$ and $22/23$. Only $22/23$ satisfies $k>12/13$, so $p+q=22+23=\\boxed{45}$."
+      ],
+      "stepsZh": [
+        "令 $k=AM/CM$，并记从 $B$ 到 $AC$ 的公共高为 $h$。两个小三角形的面积比为 $AM/CM=k$。",
+        "由“面积等于内切圆半径乘半周长”，且两内切圆半径相等，两个三角形的周长比也为 $k$：$$\\frac{12+AM+BM}{13+CM+BM}=k$$。代入 $AM=k\\,CM$ 得 $$BM=\\frac{13k-12}{1-k}$$。由 $BM>0$ 可知 $12/13<k<1$。",
+        "又因 $AM+CM=15$，所以 $$CM=\\frac{15}{k+1},\\qquad AM=\\frac{15k}{k+1}$$。",
+        "设 $\\alpha=\\angle BMA$。由于 $A,M,C$ 共线，在两个三角形中使用余弦定理：$$12^2=AM^2+BM^2-2AM\\,BM\\cos\\alpha,$$ $$13^2=CM^2+BM^2+2CM\\,BM\\cos\\alpha$$。",
+        "第二式乘以 $k$ 后与第一式相加；利用 $AM=k\\,CM$，含余弦的两项恰好抵消。代入上面的长度表达式并化简，得到 $$4k(69k^2-112k+44)=0$$。",
+        "二次因子的正根为 $2/3$ 与 $22/23$。只有 $22/23$ 满足 $k>12/13$，故 $p+q=22+23=\\boxed{45}$。"
+      ]
+    }]
+  }
+}
