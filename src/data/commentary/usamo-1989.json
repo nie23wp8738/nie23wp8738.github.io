@@ -1,0 +1,167 @@
+{
+  "usamo-1989-q1": {
+    "summary": "For positive integers $n$, define $S_n=\\sum_{j=1}^n 1/j$, $T_n=\\sum_{j=1}^n S_j$, and $U_n=\\sum_{j=1}^n T_j/(j+1)$. Find integers $0<a,b,c,d<1000000$ for which $$T_{1988}=aS_{1989}-b,\\qquad U_{1988}=cS_{1989}-d,$$ and justify the values.",
+    "summaryZh": "对正整数 $n$，定义 $S_n=\\sum_{j=1}^n 1/j$、$T_n=\\sum_{j=1}^n S_j$ 以及 $U_n=\\sum_{j=1}^n T_j/(j+1)$。求满足 $$T_{1988}=aS_{1989}-b,\\qquad U_{1988}=cS_{1989}-d$$ 的整数 $0<a,b,c,d<1000000$，并证明所得数值。",
+    "answer": "$(a,b,c,d)=(1989,1989,1990,3978)$.",
+    "answerZh": "$(a,b,c,d)=(1989,1989,1990,3978)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1989_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Reverse the order of the harmonic sums",
+        "titleZh": "交换调和和式的求和次序",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Harmonic sums", "zh": "调和和"},
+          {"en": "Double summation", "zh": "二重求和"},
+          {"en": "Telescoping identities", "zh": "裂项恒等式"}
+        ],
+        "steps": [
+          "Write $S_n=H_n$. Counting how often each reciprocal occurs in $T_n$ gives $$T_n=\\sum_{j=1}^n H_j=\\sum_{k=1}^n\\frac{n-k+1}{k}=(n+1)H_n-n.$$ Since $H_n=H_{n+1}-1/(n+1)$, this is equivalently $$T_n=(n+1)H_{n+1}-(n+1).\\tag{1}$$",
+          "Set $n=1988$ in (1). Then $$T_{1988}=1989H_{1989}-1989,$$ so the first identity is obtained with $a=b=1989$.",
+          "Divide (1) by $j+1$ and sum from $j=1$ to $n$: $$U_n=\\sum_{j=1}^n\\frac{T_j}{j+1}=\\sum_{j=1}^n(H_{j+1}-1)=\\bigl(T_{n+1}-H_1\\bigr)-n.$$ Applying the first form $T_{n+1}=(n+2)H_{n+1}-(n+1)$ yields $$U_n=(n+2)H_{n+1}-2n-2.\\tag{2}$$",
+          "Putting $n=1988$ into (2) gives $$U_{1988}=1990H_{1989}-3978.$$ Hence $c=1990$ and $d=3978$.",
+          "All four numbers are positive integers below $1000000$, and the derivation proves both required equalities. Therefore $$(a,b,c,d)=(1989,1989,1990,3978).$$"
+        ],
+        "stepsZh": [
+          "记 $S_n=H_n$。计算每个倒数在 $T_n$ 中出现的次数，得到 $$T_n=\\sum_{j=1}^n H_j=\\sum_{k=1}^n\\frac{n-k+1}{k}=(n+1)H_n-n.$$ 又因 $H_n=H_{n+1}-1/(n+1)$，故等价地有 $$T_n=(n+1)H_{n+1}-(n+1).\\tag{1}$$",
+          "在 (1) 中取 $n=1988$，便有 $$T_{1988}=1989H_{1989}-1989,$$ 因此第一式可取 $a=b=1989$。",
+          "把 (1) 除以 $j+1$，再对 $j=1,\\ldots,n$ 求和： $$U_n=\\sum_{j=1}^n\\frac{T_j}{j+1}=\\sum_{j=1}^n(H_{j+1}-1)=\\bigl(T_{n+1}-H_1\\bigr)-n.$$ 再使用 $T_{n+1}=(n+2)H_{n+1}-(n+1)$，得到 $$U_n=(n+2)H_{n+1}-2n-2.\\tag{2}$$",
+          "在 (2) 中取 $n=1988$，得到 $$U_{1988}=1990H_{1989}-3978.$$ 所以 $c=1990,d=3978$。",
+          "这四个数均为小于 $1000000$ 的正整数，且上述推导已经验证两个等式。因此 $$(a,b,c,d)=(1989,1989,1990,3978).$$"
+        ]
+      }
+    ]
+  },
+  "usamo-1989-q2": {
+    "summary": "A tennis club has $20$ members and has scheduled exactly $14$ games, each involving two members. Every member appears in at least one scheduled game. Prove that six of the games can be chosen so that their twelve players are all different.",
+    "summaryZh": "某网球俱乐部有 $20$ 名成员，共安排了恰好 $14$ 场双人比赛，且每名成员至少参加一场。证明：可以从中选出六场比赛，使这六场的十二名参赛者互不相同。",
+    "answer": "Such six games always exist; equivalently, the schedule graph has a matching of size at least $6$.",
+    "answerZh": "这样的六场比赛必定存在；等价地，赛程图中必有大小至少为 $6$ 的匹配。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1989_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Use a maximum matching and count uncovered players",
+        "titleZh": "利用最大匹配计数未覆盖成员",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Graph matching", "zh": "图匹配"},
+          {"en": "Extremal argument", "zh": "极值论证"},
+          {"en": "Edge counting", "zh": "边计数"}
+        ],
+        "steps": [
+          "Represent the $20$ members by vertices and the $14$ scheduled games by edges. The desired six games are exactly a matching of size $6$: six edges with no common endpoints.",
+          "Let $M$ be a maximum matching and write $m=|M|$. It covers $2m$ vertices, leaving a set $W$ of $20-2m$ uncovered vertices.",
+          "There is no edge joining two vertices of $W$; otherwise that edge could be added to $M$, contradicting maximality. Since every member plays at least one game, each vertex of $W$ is incident with an edge whose other endpoint is covered by $M$.",
+          "Edges incident with different vertices of $W$ are distinct, because such an edge has only one endpoint in $W$. Thus there are at least $20-2m$ edges between $W$ and the covered vertices. These edges are different from the $m$ matching edges themselves.",
+          "Consequently the total number of games satisfies $$14\\ge m+(20-2m)=20-m,$$ so $m\\ge6$. Any six edges of the maximum matching therefore give six games involving twelve distinct players."
+        ],
+        "stepsZh": [
+          "把 $20$ 名成员看成顶点，把 $14$ 场比赛看成边。题目所求的六场比赛恰好对应一个大小为 $6$ 的匹配，即六条没有公共端点的边。",
+          "设 $M$ 为最大匹配，并记 $m=|M|$。它覆盖 $2m$ 个顶点，因而还剩一个由 $20-2m$ 个未覆盖顶点组成的集合 $W$。",
+          "$W$ 内部不存在边；否则可把这条边加入 $M$，与其最大性矛盾。又因为每名成员至少参加一场比赛，$W$ 中每个顶点都至少有一条边连向被 $M$ 覆盖的顶点。",
+          "从 $W$ 中不同顶点出发的这些边必不相同，因为每条此类边只有一个端点位于 $W$。所以 $W$ 与已覆盖顶点之间至少有 $20-2m$ 条边，而且它们与匹配 $M$ 自身的 $m$ 条边互不相同。",
+          "因此总边数满足 $$14\\ge m+(20-2m)=20-m,$$ 从而 $m\\ge6$。在该最大匹配中任选六条边，就得到参赛者互不相同的六场比赛。"
+        ]
+      }
+    ]
+  },
+  "usamo-1989-q3": {
+    "summary": "Let $$P(z)=z^n+c_1z^{n-1}+\\cdots+c_n$$ be monic with real coefficients, and suppose $|P(i)|<1$. Prove that $P$ has a zero $a+bi$ with real $a,b$ satisfying $$(a^2+b^2+1)^2<4b^2+1.$$",
+    "summaryZh": "设首一多项式 $$P(z)=z^n+c_1z^{n-1}+\\cdots+c_n$$ 的各系数均为实数，并且 $|P(i)|<1$。证明：$P$ 存在一个零点 $a+bi$（$a,b$ 为实数），满足 $$(a^2+b^2+1)^2<4b^2+1.$$",
+    "answer": "At least one zero $z=a+bi$ satisfies $|z^2+1|<1$, which is exactly the stated inequality.",
+    "answerZh": "至少有一个零点 $z=a+bi$ 满足 $|z^2+1|<1$，而这恰好等价于题设不等式。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1989_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Factor at $i$ and $-i$",
+        "titleZh": "在 $i$ 与 $-i$ 处利用根分解",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Complex roots", "zh": "复根"},
+          {"en": "Polynomial factorization", "zh": "多项式分解"},
+          {"en": "Geometric locus", "zh": "几何轨迹"}
+        ],
+        "steps": [
+          "Let the complex zeros of $P$ be $z_1,\\ldots,z_n$, counted with multiplicity. Since $P$ is monic, $$P(i)P(-i)=\\prod_{j=1}^n(i-z_j)(-i-z_j)=\\prod_{j=1}^n(1+z_j^2).\\tag{1}$$",
+          "All coefficients are real, so $P(-i)=\\overline{P(i)}$. Taking absolute values in (1) therefore gives $$|P(i)|^2=\\prod_{j=1}^n|1+z_j^2|<1.$$ Hence at least one zero, say $z=a+bi$, satisfies $$|1+z^2|<1;$$ otherwise every factor in the product would be at least $1$.",
+          "Factor $z^2+1=(z-i)(z+i)$. For $z=a+bi$, $$|z^2+1|^2=|z-i|^2|z+i|^2=\\bigl(a^2+(b-1)^2\\bigr)\\bigl(a^2+(b+1)^2\\bigr).$$",
+          "Expanding the last product yields $$|z^2+1|^2=(a^2+b^2+1)^2-4b^2.$$ The inequality $|z^2+1|<1$ is consequently equivalent to $$(a^2+b^2+1)^2-4b^2<1,$$ or $$(a^2+b^2+1)^2<4b^2+1.$$",
+          "Thus the zero selected from the product in Step 2 has exactly the required form and satisfies the required strict inequality."
+        ],
+        "stepsZh": [
+          "把 $P$ 的复零点（按重数计）记为 $z_1,\\ldots,z_n$。由于 $P$ 为首一多项式， $$P(i)P(-i)=\\prod_{j=1}^n(i-z_j)(-i-z_j)=\\prod_{j=1}^n(1+z_j^2).\\tag{1}$$",
+          "所有系数都是实数，所以 $P(-i)=\\overline{P(i)}$。对 (1) 取绝对值，得到 $$|P(i)|^2=\\prod_{j=1}^n|1+z_j^2|<1.$$ 因此至少有一个零点（记为 $z=a+bi$）满足 $$|1+z^2|<1;$$ 否则乘积中的每个因子都不小于 $1$。",
+          "利用 $z^2+1=(z-i)(z+i)$。当 $z=a+bi$ 时， $$|z^2+1|^2=|z-i|^2|z+i|^2=\\bigl(a^2+(b-1)^2\\bigr)\\bigl(a^2+(b+1)^2\\bigr).$$",
+          "展开上式可得 $$|z^2+1|^2=(a^2+b^2+1)^2-4b^2.$$ 因而 $|z^2+1|<1$ 等价于 $$(a^2+b^2+1)^2-4b^2<1,$$ 也就是 $$(a^2+b^2+1)^2<4b^2+1.$$",
+          "所以第二步选出的零点正好具有题目要求的形式，并满足所需的严格不等式。"
+        ]
+      }
+    ]
+  },
+  "usamo-1989-q4": {
+    "summary": "In an acute triangle $ABC$, suppose the side lengths are ordered as $AB<AC<BC$. Let $I$ and $O$ be the incenter and circumcenter. Prove that the full line through $I$ and $O$ meets both side segments $AB$ and $BC$.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，边长满足 $AB<AC<BC$。设 $I,O$ 分别为内心和外心。证明：经过 $I,O$ 的整条直线同时与边段 $AB$ 和 $BC$ 相交。",
+    "answer": "The line $IO$ crosses the interiors of both $BC$ and $AB$.",
+    "answerZh": "直线 $IO$ 分别穿过边段 $BC$ 与 $AB$ 的内部。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1989_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Compare barycentric coordinates of $I$ and $O$",
+        "titleZh": "比较内心与外心的重心坐标",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Barycentric coordinates", "zh": "重心坐标"},
+          {"en": "Incenter and circumcenter", "zh": "内心与外心"},
+          {"en": "Side-angle ordering", "zh": "边角大小关系"}
+        ],
+        "steps": [
+          "Use the standard notation $a=BC$, $b=CA$, $c=AB$. The hypothesis is $c<b<a$, so the opposite angles satisfy $$C<B<A.$$ Because the triangle is acute, $$0<\\cos A<\\cos B<\\cos C.\\tag{1}$$",
+          "In homogeneous barycentric coordinates with respect to $ABC$, the incenter and circumcenter are $$I=(a:b:c),\\qquad O=(a\\cos A:b\\cos B:c\\cos C).$$ The second formula is equivalent to the usual coordinates $(\\sin2A:\\sin2B:\\sin2C)$ because $a=2R\\sin A$, and all listed coordinates are positive in an acute triangle.",
+          "Every point of the line $IO$ has homogeneous coordinates given by a linear combination of these two triples. In particular, for a real parameter $\\lambda$, consider $$X(\\lambda)=O-\\lambda I=\\bigl(a(\\cos A-\\lambda):b(\\cos B-\\lambda):c(\\cos C-\\lambda)\\bigr).\\tag{2}$$ This parameterization is an exact algebraic substitute for the diagram.",
+          "Set $\\lambda=\\cos A$. By (1) and (2), $$X(\\cos A)=\\bigl(0:b(\\cos B-\\cos A):c(\\cos C-\\cos A)\\bigr).$$ Its last two coordinates are strictly positive, so this point lies in the interior of side $BC$.",
+          "Set $\\lambda=\\cos C$. Then the first two coordinates in (2) are strictly negative and the third is zero. Multiplying all homogeneous coordinates by $-1$ gives two positive coordinates and a zero third coordinate, so this point lies in the interior of side $AB$. Both points lie on $IO$, proving the claim."
+        ],
+        "stepsZh": [
+          "采用标准记号 $a=BC,b=CA,c=AB$。题设为 $c<b<a$，所以相应的对角满足 $$C<B<A.$$ 又因为三角形为锐角三角形， $$0<\\cos A<\\cos B<\\cos C.\\tag{1}$$",
+          "在关于三角形 $ABC$ 的齐次重心坐标中，内心与外心分别为 $$I=(a:b:c),\\qquad O=(a\\cos A:b\\cos B:c\\cos C).$$ 由 $a=2R\\sin A$ 可知，第二式与常见的 $(\\sin2A:\\sin2B:\\sin2C)$ 等价；锐角条件还保证这些坐标全为正。",
+          "直线 $IO$ 上的每个点都可由上述两个坐标三元组线性组合得到。对实参数 $\\lambda$，特别考虑 $$X(\\lambda)=O-\\lambda I=\\bigl(a(\\cos A-\\lambda):b(\\cos B-\\lambda):c(\\cos C-\\lambda)\\bigr).\\tag{2}$$ 这一参数式给出了题图的精确代数描述。",
+          "令 $\\lambda=\\cos A$。由 (1)、(2)， $$X(\\cos A)=\\bigl(0:b(\\cos B-\\cos A):c(\\cos C-\\cos A)\\bigr).$$ 后两个坐标严格为正，因此该点位于边段 $BC$ 的内部。",
+          "再令 $\\lambda=\\cos C$。此时 (2) 的前两个坐标严格为负，第三个坐标为零。把全部齐次坐标乘以 $-1$ 后，前两个坐标为正而第三个为零，因此该点位于边段 $AB$ 的内部。两点都在直线 $IO$ 上，结论得证。"
+        ]
+      }
+    ]
+  },
+  "usamo-1989-q5": {
+    "summary": "Real numbers $u,v$ satisfy $$u+u^2+\\cdots+u^8+10u^9=v+v^2+\\cdots+v^{10}+10v^{11}=8.$$ Determine, with proof, which of $u$ and $v$ is larger.",
+    "summaryZh": "实数 $u,v$ 满足 $$u+u^2+\\cdots+u^8+10u^9=v+v^2+\\cdots+v^{10}+10v^{11}=8.$$ 判断 $u,v$ 中哪一个较大，并给出证明。",
+    "answer": "$v>u$.",
+    "answerZh": "$v>u$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1989_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Compare the two increasing polynomials below $9/10$",
+        "titleZh": "在 $9/10$ 以下比较两个递增多项式",
+        "credit": "Original bilingual exposition by DR.WANG, independently derived and cross-checked against the MAA/AoPS problem archive.",
+        "topics": [
+          {"en": "Polynomial comparison", "zh": "多项式比较"},
+          {"en": "Monotonicity", "zh": "单调性"},
+          {"en": "Factorization", "zh": "因式分解"}
+        ],
+        "steps": [
+          "Define $$F(x)=x+x^2+\\cdots+x^8+10x^9,\\qquad G(x)=x+x^2+\\cdots+x^{10}+10x^{11}.$$ First, neither equation $F(x)=8$ nor $G(x)=8$ can have a nonpositive solution.",
+          "Indeed, write $x=-t$ with $t>0$. If $0<t\\le1$, pair consecutive terms $(-t+t^2)+(-t^3+t^4)+\\cdots$; every pair is nonpositive, and the final term $-10t^9$ or $-10t^{11}$ is negative. If $t\\ge1$, the positive even powers in $F(-t)$ total at most $4t^8$, while $-10t^9\\le-10t^8$; similarly, those in $G(-t)$ total at most $5t^{10}$, while $-10t^{11}\\le-10t^{10}$. Thus both values are negative. Hence $u,v>0$.",
+          "Both $F$ and $G$ are strictly increasing on $(0,\\infty)$ because all coefficients in their derivatives are positive. Put $r=9/10$. The geometric-sum formula and $10r=9$ give $$F(r)=9(1-r^8)+10r^9=9,$$ and $$G(r)=9(1-r^{10})+10r^{11}=9.$$ Since $F(u)=G(v)=8$, it follows that $$0<u,v<\\frac9{10}.\\tag{1}$$",
+          "At a common argument, the two polynomials differ by $$F(x)-G(x)=x^9(9-x-10x^2)=x^9(x+1)(9-10x).\\tag{2}$$ By (1), every factor on the right of (2) is positive when $x=u$ or $x=v$.",
+          "In particular, $F(v)>G(v)=8=F(u)$. Since $F$ is strictly increasing on the positive axis, this inequality forces $v>u$."
+        ],
+        "stepsZh": [
+          "定义 $$F(x)=x+x^2+\\cdots+x^8+10x^9,\\qquad G(x)=x+x^2+\\cdots+x^{10}+10x^{11}.$$ 先证明方程 $F(x)=8$ 与 $G(x)=8$ 都不可能有非正解。",
+          "令 $x=-t$，其中 $t>0$。若 $0<t\\le1$，把相邻项配成 $(-t+t^2)+(-t^3+t^4)+\\cdots$；每一对都不大于零，而末项 $-10t^9$ 或 $-10t^{11}$ 严格为负。若 $t\\ge1$，$F(-t)$ 中所有正的偶次幂之和至多为 $4t^8$，而 $-10t^9\\le-10t^8$；同理，$G(-t)$ 中正的偶次幂之和至多为 $5t^{10}$，而 $-10t^{11}\\le-10t^{10}$。所以两者均为负，从而 $u,v>0$。",
+          "$F,G$ 在 $(0,\\infty)$ 上都严格递增，因为其导函数的所有系数均为正。令 $r=9/10$。由等比数列求和公式及 $10r=9$， $$F(r)=9(1-r^8)+10r^9=9,$$ 且 $$G(r)=9(1-r^{10})+10r^{11}=9.$$ 因为 $F(u)=G(v)=8$，所以 $$0<u,v<\\frac9{10}.\\tag{1}$$",
+          "在同一自变量下，两多项式之差为 $$F(x)-G(x)=x^9(9-x-10x^2)=x^9(x+1)(9-10x).\\tag{2}$$ 由 (1)，当 $x=u$ 或 $x=v$ 时，(2) 右端的每个因子都为正。",
+          "特别地，$F(v)>G(v)=8=F(u)$。由于 $F$ 在正半轴上严格递增，必有 $v>u$。"
+        ]
+      }
+    ]
+  }
+}
