@@ -1,0 +1,650 @@
+{
+  "step-2021-p3-q1": {
+    "summary": "For $0<\\phi<\\pi/2$, the curve $x=-4\\cos^3t$, $y=12\\sin t-4\\sin^3t$ is considered at $(-4\\cos^3\\phi,12\\sin\\phi-4\\sin^3\\phi)$. Find its normal and verify that this line is tangent to $x^{2/3}+y^{2/3}=4$ at $(8\\cos^3\\phi,8\\sin^3\\phi)$. A second curve is $x=\\cos t+t\\sin t$, $y=\\sin t-t\\cos t$. Find its normal at parameter $\\phi$, determine its distance from the origin, and hence identify a curve independent of $\\phi$ to which every such normal is tangent.",
+    "summaryZh": "设 $0<\\phi<\\pi/2$。第一条曲线为 $x=-4\\cos^3t$、$y=12\\sin t-4\\sin^3t$。求它在 $(-4\\cos^3\\phi,12\\sin\\phi-4\\sin^3\\phi)$ 处的法线，并验证该直线在 $(8\\cos^3\\phi,8\\sin^3\\phi)$ 处与 $x^{2/3}+y^{2/3}=4$ 相切。第二条曲线为 $x=\\cos t+t\\sin t$、$y=\\sin t-t\\cos t$。求参数为 $\\phi$ 的点处的法线，求原点到法线的距离，并据此找出一条与 $\\phi$ 无关、且所有这些法线都与之相切的曲线。",
+    "answer": "The normals are $x\\sin\\phi+y\\cos\\phi=8\\sin\\phi\\cos\\phi$ and $x\\cos\\phi+y\\sin\\phi=1$. The first is tangent to the astroid at the stated point; the second is at distance $1$ from the origin and is tangent to $x^2+y^2=1$ at $(\\cos\\phi,\\sin\\phi)$.",
+    "answerZh": "两条法线依次为 $x\\sin\\phi+y\\cos\\phi=8\\sin\\phi\\cos\\phi$ 与 $x\\cos\\phi+y\\sin\\phi=1$。第一条在题给点处与星形线相切；第二条到原点距离为 $1$，并在 $(\\cos\\phi,\\sin\\phi)$ 处与单位圆 $x^2+y^2=1$ 相切。",
+    "topics": [
+      {
+        "en": "Parametric differentiation",
+        "zh": "参数方程求导"
+      },
+      {
+        "en": "Normals and tangency",
+        "zh": "法线与相切"
+      },
+      {
+        "en": "Point-to-line distance",
+        "zh": "点到直线距离"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=2",
+    "methods": [
+      {
+        "title": "Differentiate, simplify the normal, and verify tangency",
+        "titleZh": "求导化简法线并验证相切",
+        "steps": [
+          "For the first curve, $dx/dt=12\\cos^2t\\sin t$ and $dy/dt=12\\cos^3t$, so the tangent gradient is $\\cot t$ and the normal gradient is $-\\tan t$. Substitution of the point and multiplication by $\\cos\\phi$ give $x\\sin\\phi+y\\cos\\phi=8\\sin\\phi\\cos\\phi$.",
+          "The point $P=(8\\cos^3\\phi,8\\sin^3\\phi)$ satisfies both the astroid equation and the normal equation. Implicit differentiation of $x^{2/3}+y^{2/3}=4$ gives $dy/dx=-y^{1/3}/x^{1/3}=-\\tan\\phi$ at $P$, so the line has the curve’s tangent gradient there.",
+          "For the second curve, $dx/dt=t\\cos t$ and $dy/dt=t\\sin t$. The normal gradient is $-\\cot\\phi$; inserting the point cancels the terms containing $\\phi$ and yields $x\\cos\\phi+y\\sin\\phi=1$.",
+          "The coefficients $\\cos\\phi,\\sin\\phi$ form a unit normal vector, so the line is at distance $1$ from the origin. Its perpendicular foot is $(\\cos\\phi,\\sin\\phi)$, which lies on $x^2+y^2=1$; hence the line is tangent to that unit circle."
+        ],
+        "stepsZh": [
+          "第一条曲线有 $dx/dt=12\\cos^2t\\sin t$、$dy/dt=12\\cos^3t$，故切线斜率为 $\\cot t$，法线斜率为 $-\\tan t$。代入题给点并乘以 $\\cos\\phi$，得到 $x\\sin\\phi+y\\cos\\phi=8\\sin\\phi\\cos\\phi$。",
+          "点 $P=(8\\cos^3\\phi,8\\sin^3\\phi)$ 同时满足星形线方程和法线方程。对 $x^{2/3}+y^{2/3}=4$ 隐式求导，在 $P$ 处得 $dy/dx=-y^{1/3}/x^{1/3}=-\\tan\\phi$，与该直线斜率相同，故相切。",
+          "第二条曲线有 $dx/dt=t\\cos t$、$dy/dt=t\\sin t$，故法线斜率为 $-\\cot\\phi$。代入题给点后含 $\\phi$ 的附加项抵消，化为 $x\\cos\\phi+y\\sin\\phi=1$。",
+          "直线系数 $(\\cos\\phi,\\sin\\phi)$ 是单位法向量，所以原点到直线距离为 $1$。垂足为 $(\\cos\\phi,\\sin\\phi)$，它在单位圆上，故该直线与 $x^2+y^2=1$ 相切。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Parametric differentiation",
+            "zh": "参数方程求导"
+          },
+          {
+            "en": "Normals and tangency",
+            "zh": "法线与相切"
+          },
+          {
+            "en": "Point-to-line distance",
+            "zh": "点到直线距离"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q2": {
+    "summary": "Let $a,b,c$ be distinct real numbers and set $x=a/(b-c)$, $y=b/(c-a)$, $z=c/(a-b)$. Prove the displayed homogeneous matrix equation, deduce $xy+yz+zx=-1$, and hence prove $a^2/(b-c)^2+b^2/(c-a)^2+c^2/(a-b)^2\\ge2$. Next let $a,b,c>0$ and set $x=2a/(b+c)$, $y=2b/(c+a)$, $z=2c/(a+b)$. Use a suitable matrix to prove $xyz+xy+yz+zx=4$, then prove the product $(2a+b+c)(a+2b+c)(a+b+2c)$ is greater than both $5(b+c)(c+a)(a+b)$ and $7(b+c)(c+a)(a+b)$.",
+    "summaryZh": "设 $a,b,c$ 为互异实数，令 $x=a/(b-c)$、$y=b/(c-a)$、$z=c/(a-b)$。证明题给齐次矩阵方程，推出 $xy+yz+zx=-1$，并据此证明 $a^2/(b-c)^2+b^2/(c-a)^2+c^2/(a-b)^2\\ge2$。再设 $a,b,c>0$，令 $x=2a/(b+c)$、$y=2b/(c+a)$、$z=2c/(a+b)$。用合适的矩阵证明 $xyz+xy+yz+zx=4$，继而证明乘积 $(2a+b+c)(a+2b+c)(a+b+2c)$ 分别大于 $5(b+c)(c+a)(a+b)$ 与 $7(b+c)(c+a)(a+b)$。",
+    "answer": "The two determinant identities are $xy+yz+zx=-1$ and $xyz+xy+yz+zx=4$. The first gives the required lower bound $2$. In the positive case the product ratio is $5+x+y+z$; in fact $x+y+z\\ge3$, so the ratio is at least $8$ and both stated strict inequalities follow.",
+    "answerZh": "两个行列式恒等式为 $xy+yz+zx=-1$ 与 $xyz+xy+yz+zx=4$。前者给出所求下界 $2$。正数情形的乘积比值为 $5+x+y+z$；事实上 $x+y+z\\ge3$，故比值至少为 $8$，题中两个严格不等式均成立。",
+    "topics": [
+      {
+        "en": "Singular matrices",
+        "zh": "奇异矩阵"
+      },
+      {
+        "en": "Determinants",
+        "zh": "行列式"
+      },
+      {
+        "en": "Algebraic inequalities",
+        "zh": "代数不等式"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=6",
+    "methods": [
+      {
+        "title": "Turn the substitutions into singular matrix equations",
+        "titleZh": "把代换写成奇异矩阵方程",
+        "steps": [
+          "Clearing denominators in part (i) gives $x(b-c)=a$, $y(c-a)=b$, $z(a-b)=c$. Thus the stated matrix sends the nonzero vector $(a,b,c)^T$ to zero, so its determinant vanishes. Expansion gives $1+xy+yz+zx=0$.",
+          "The required sum is $x^2+y^2+z^2=(x+y+z)^2-2(xy+yz+zx)=(x+y+z)^2+2\\ge2$.",
+          "In part (ii), clearing denominators gives a singular matrix with rows $(-2,x,x)$, $(y,-2,y)$, $(z,z,-2)$. Its determinant is zero, which simplifies to $xyz+xy+yz+zx=4$.",
+          "Divide the target product by the positive product $(b+c)(c+a)(a+b)$. The ratio is $(1+x)(1+y)(1+z)=5+x+y+z$. Nesbitt’s inequality gives $x+y+z=2[a/(b+c)+b/(c+a)+c/(a+b)]\\ge3$, so the ratio is at least $8>7>5$."
+        ],
+        "stepsZh": [
+          "第一问清分母得 $x(b-c)=a$、$y(c-a)=b$、$z(a-b)=c$。因此题给矩阵把非零向量 $(a,b,c)^T$ 映为零，行列式必为零；展开得 $1+xy+yz+zx=0$。",
+          "所求和为 $x^2+y^2+z^2=(x+y+z)^2-2(xy+yz+zx)=(x+y+z)^2+2\\ge2$。",
+          "第二问清分母后得到一个奇异矩阵，三行为 $(-2,x,x)$、$(y,-2,y)$、$(z,z,-2)$。令其行列式为零并化简，得 $xyz+xy+yz+zx=4$。",
+          "把目标乘积除以正数 $(b+c)(c+a)(a+b)$，比值为 $(1+x)(1+y)(1+z)=5+x+y+z$。Nesbitt 不等式给出 $x+y+z=2[a/(b+c)+b/(c+a)+c/(a+b)]\\ge3$，所以比值至少为 $8>7>5$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Singular matrices",
+            "zh": "奇异矩阵"
+          },
+          {
+            "en": "Determinants",
+            "zh": "行列式"
+          },
+          {
+            "en": "Algebraic inequalities",
+            "zh": "代数不等式"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q3": {
+    "summary": "For $0<\\beta<\\pi/2$, define $I_n=\\int_0^\\beta(\\sec x+\\tan x)^n\\,dx$ for non-negative integers $n$. For $n\\ge1$, prove $\\tfrac12(I_{n+1}+I_{n-1})=[(\\sec\\beta+\\tan\\beta)^n-1]/n$ and then $I_n<[(\\sec\\beta+\\tan\\beta)^n-1]/n$. Also define $J_n=\\int_0^\\beta(\\sec x\\cos\\beta+\\tan x)^n\\,dx$ and prove $J_n<[(1+\\tan\\beta)^n-\\cos^n\\beta]/n$.",
+    "summaryZh": "设 $0<\\beta<\\pi/2$，对非负整数 $n$ 定义 $I_n=\\int_0^\\beta(\\sec x+\\tan x)^n\\,dx$。对 $n\\ge1$，证明 $\\tfrac12(I_{n+1}+I_{n-1})=[(\\sec\\beta+\\tan\\beta)^n-1]/n$，再证明 $I_n$ 严格小于该值。另定义 $J_n=\\int_0^\\beta(\\sec x\\cos\\beta+\\tan x)^n\\,dx$，证明 $J_n<[(1+\\tan\\beta)^n-\\cos^n\\beta]/n$。",
+    "answer": "The stated identity and both strict upper bounds hold. They follow by comparing the integrands with exact derivatives after setting $u=\\sec x+\\tan x$ and $v=\\sec x\\cos\\beta+\\tan x$.",
+    "answerZh": "题中的恒等式及两个严格上界均成立。令 $u=\\sec x+\\tan x$、$v=\\sec x\\cos\\beta+\\tan x$，把被积函数与恰当的全导数比较即可。",
+    "topics": [
+      {
+        "en": "Integral inequalities",
+        "zh": "积分不等式"
+      },
+      {
+        "en": "Exact derivatives",
+        "zh": "全导数"
+      },
+      {
+        "en": "Trigonometric identities",
+        "zh": "三角恒等式"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=11",
+    "methods": [
+      {
+        "title": "Compare each integrand with an exact derivative",
+        "titleZh": "把被积函数与全导数比较",
+        "steps": [
+          "Put $u=\\sec x+\\tan x$. Then $u'=u\\sec x$ and $u^2+1=2u'$. Hence $I_{n+1}+I_{n-1}=\\int u^{n-1}(u^2+1)dx=2[u^n/n]_0^\\beta$, which gives the identity.",
+          "For $x>0$, $u>1$, so $u^2+1-2u=(u-1)^2>0$. Thus $u^{n+1}+u^{n-1}>2u^n$ on an interval of positive length. Integration gives $I_n<\\tfrac12(I_{n+1}+I_{n-1})$ and the first bound.",
+          "For the second integral put $v=\\sec x\\cos\\beta+\\tan x$. Direct calculation gives $2v'-(v^2+1)=\\sin^2\\beta\\sec^2x$ and $v^2+1-2v=(v-1)^2$. Therefore $2(v'-v)>0$, so $v<v'$.",
+          "On $[0,\\beta]$, $v>0$, $v(0)=\\cos\\beta$ and $v(\\beta)=1+\\tan\\beta$. Hence $J_n=\\int v^n dx<\\int v^{n-1}v'dx=[v^n/n]_0^\\beta$, giving the required strict inequality."
+        ],
+        "stepsZh": [
+          "令 $u=\\sec x+\\tan x$，则 $u'=u\\sec x$ 且 $u^2+1=2u'$。故 $I_{n+1}+I_{n-1}=\\int u^{n-1}(u^2+1)dx=2[u^n/n]_0^\\beta$，得到题给恒等式。",
+          "当 $x>0$ 时 $u>1$，故 $u^2+1-2u=(u-1)^2>0$。于是 $u^{n+1}+u^{n-1}>2u^n$ 在一段正长度区间上成立；积分得 $I_n<\\tfrac12(I_{n+1}+I_{n-1})$，即第一条上界。",
+          "第二个积分令 $v=\\sec x\\cos\\beta+\\tan x$。直接计算得 $2v'-(v^2+1)=\\sin^2\\beta\\sec^2x$，又有 $v^2+1-2v=(v-1)^2$，所以 $2(v'-v)>0$，即 $v<v'$。",
+          "在 $[0,\\beta]$ 上 $v>0$，且 $v(0)=\\cos\\beta$、$v(\\beta)=1+\\tan\\beta$。因此 $J_n=\\int v^n dx<\\int v^{n-1}v'dx=[v^n/n]_0^\\beta$，得到所求严格不等式。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Integral inequalities",
+            "zh": "积分不等式"
+          },
+          {
+            "en": "Exact derivatives",
+            "zh": "全导数"
+          },
+          {
+            "en": "Trigonometric identities",
+            "zh": "三角恒等式"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q4": {
+    "summary": "Let $\\mathbf n$ be a unit vector and define the projection of $\\mathbf x$ onto the plane perpendicular to $\\mathbf n$ by $\\mathbf x-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$. Unit vectors $\\mathbf a,\\mathbf b$ meet at angle $0<\\theta<\\pi$, and $\\mathbf m=(\\mathbf a+\\mathbf b)/2$. Prove that $\\mathbf m$ bisects their angle. A third unit vector $\\mathbf c$ makes nonzero acute angles $\\alpha,\\beta$ with $\\mathbf a,\\mathbf b$. For the projections $\\mathbf a_1,\\mathbf b_1$ onto $\\mathbf c^\\perp$, prove $\\mathbf a_1\\cdot\\mathbf c=0$, $|\\mathbf a_1|=\\sin\\alpha$, and $\\cos\\phi=(\\cos\\theta-\\cos\\alpha\\cos\\beta)/(\\sin\\alpha\\sin\\beta)$, where $\\phi$ is their angle. If $\\mathbf m_1$ is the projection of $\\mathbf m$, prove that it bisects the projected angle exactly when $\\alpha=\\beta$ or $\\cos\\theta=\\cos(\\alpha-\\beta)$.",
+    "summaryZh": "设 $\\mathbf n$ 为单位向量，并把 $\\mathbf x$ 在垂直于 $\\mathbf n$ 的平面上的投影定义为 $\\mathbf x-(\\mathbf x\\cdot\\mathbf n)\\mathbf n$。单位向量 $\\mathbf a,\\mathbf b$ 的夹角为 $0<\\theta<\\pi$，且 $\\mathbf m=(\\mathbf a+\\mathbf b)/2$。证明 $\\mathbf m$ 平分其夹角。第三个单位向量 $\\mathbf c$ 与 $\\mathbf a,\\mathbf b$ 分别成非零锐角 $\\alpha,\\beta$。设 $\\mathbf a_1,\\mathbf b_1$ 为它们在 $\\mathbf c^\\perp$ 上的投影，证明 $\\mathbf a_1\\cdot\\mathbf c=0$、$|\\mathbf a_1|=\\sin\\alpha$，并求投影夹角 $\\phi$ 的余弦。若 $\\mathbf m_1$ 是 $\\mathbf m$ 的投影，证明它平分投影夹角当且仅当 $\\alpha=\\beta$ 或 $\\cos\\theta=\\cos(\\alpha-\\beta)$。",
+    "answer": "$\\cos\\phi=(\\cos\\theta-\\cos\\alpha\\cos\\beta)/(\\sin\\alpha\\sin\\beta)$. The projected average bisects the projected angle exactly in the two stated cases.",
+    "answerZh": "$\\cos\\phi=(\\cos\\theta-\\cos\\alpha\\cos\\beta)/(\\sin\\alpha\\sin\\beta)$。投影后的平均向量恰在题述两种情形下平分投影夹角。",
+    "topics": [
+      {
+        "en": "Vector projections",
+        "zh": "向量投影"
+      },
+      {
+        "en": "Dot products",
+        "zh": "点积"
+      },
+      {
+        "en": "Angle bisectors",
+        "zh": "角平分向量"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=14",
+    "methods": [
+      {
+        "title": "Express every angle and projection with dot products",
+        "titleZh": "用点积表示全部夹角与投影",
+        "steps": [
+          "Since $|\\mathbf a|=|\\mathbf b|=1$ and $\\mathbf a\\cdot\\mathbf b=\\cos\\theta$, one has $|\\mathbf m|=\\cos(\\theta/2)$ and $\\mathbf m\\cdot\\mathbf a=\\mathbf m\\cdot\\mathbf b=\\cos^2(\\theta/2)$. Hence the angles from $\\mathbf m$ to $\\mathbf a$ and $\\mathbf b$ are both $\\theta/2$.",
+          "Write $\\mathbf a_1=\\mathbf a-\\cos\\alpha\\,\\mathbf c$ and similarly for $\\mathbf b_1$. Then $\\mathbf a_1\\cdot\\mathbf c=0$ and $|\\mathbf a_1|^2=1-\\cos^2\\alpha=\\sin^2\\alpha$; the acute-angle condition gives $|\\mathbf a_1|=\\sin\\alpha$.",
+          "Also $\\mathbf a_1\\cdot\\mathbf b_1=\\cos\\theta-\\cos\\alpha\\cos\\beta$. Dividing by $|\\mathbf a_1||\\mathbf b_1|=\\sin\\alpha\\sin\\beta$ gives the required formula for $\\cos\\phi$.",
+          "Projection is linear, so $\\mathbf m_1=(\\mathbf a_1+\\mathbf b_1)/2$. Put $s=\\sin\\alpha$, $t=\\sin\\beta$, $P=\\mathbf a_1\\cdot\\mathbf b_1$. Equality of its two angle cosines factorises as $(s-t)(st-P)=0$. The first factor gives $\\alpha=\\beta$; the second gives $\\cos\\theta=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta=\\cos(\\alpha-\\beta)$."
+        ],
+        "stepsZh": [
+          "由 $|\\mathbf a|=|\\mathbf b|=1$、$\\mathbf a\\cdot\\mathbf b=\\cos\\theta$，得 $|\\mathbf m|=\\cos(\\theta/2)$，且 $\\mathbf m\\cdot\\mathbf a=\\mathbf m\\cdot\\mathbf b=\\cos^2(\\theta/2)$。故 $\\mathbf m$ 与两向量的夹角均为 $\\theta/2$。",
+          "写成 $\\mathbf a_1=\\mathbf a-\\cos\\alpha\\,\\mathbf c$，$\\mathbf b_1$ 同理。于是 $\\mathbf a_1\\cdot\\mathbf c=0$，且 $|\\mathbf a_1|^2=1-\\cos^2\\alpha=\\sin^2\\alpha$；因 $\\alpha$ 为锐角，$|\\mathbf a_1|=\\sin\\alpha$。",
+          "再算得 $\\mathbf a_1\\cdot\\mathbf b_1=\\cos\\theta-\\cos\\alpha\\cos\\beta$。除以 $|\\mathbf a_1||\\mathbf b_1|=\\sin\\alpha\\sin\\beta$，即得 $\\cos\\phi$。",
+          "投影具有线性性，故 $\\mathbf m_1=(\\mathbf a_1+\\mathbf b_1)/2$。令 $s=\\sin\\alpha$、$t=\\sin\\beta$、$P=\\mathbf a_1\\cdot\\mathbf b_1$，比较两侧夹角余弦可因式分解为 $(s-t)(st-P)=0$。第一因子给出 $\\alpha=\\beta$；第二因子给出 $\\cos\\theta=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta=\\cos(\\alpha-\\beta)$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Vector projections",
+            "zh": "向量投影"
+          },
+          {
+            "en": "Dot products",
+            "zh": "点积"
+          },
+          {
+            "en": "Angle bisectors",
+            "zh": "角平分向量"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q5": {
+    "summary": "Two polar curves are $r=a+2\\cos\\theta$ and $r=2+\\cos2\\theta$, with $r\\ge0$. Show that intersections satisfy $2\\cos^2\\theta-2\\cos\\theta+1-a=0$. Prove that the curves touch for $a=1/2$ and find the other two values of $a$ for which they touch. For each of the three values, sketch both curves together, giving the touching coordinates and justifying all important features.",
+    "summaryZh": "两条极坐标曲线为 $r=a+2\\cos\\theta$ 与 $r=2+\\cos2\\theta$，并规定 $r\\ge0$。证明交点满足 $2\\cos^2\\theta-2\\cos\\theta+1-a=0$；证明 $a=1/2$ 时两曲线相切，并找出另外两个相切参数。对三个参数值分别在同一坐标系中作出两曲线草图，写出切点的 $r,\\theta$，并说明图中所有重要特征。",
+    "answer": "The touching values are $a=1/2,1,5$. For $a=1/2$, touch occurs at $r=3/2$, $\\theta=\\pm\\pi/3$; for $a=1$, at $r=3$, $\\theta=0$; for $a=5$, at $r=3$, $\\theta=\\pi$.",
+    "answerZh": "相切参数为 $a=1/2,1,5$。当 $a=1/2$ 时，切点为 $r=3/2$、$\\theta=\\pm\\pi/3$；当 $a=1$ 时为 $r=3$、$\\theta=0$；当 $a=5$ 时为 $r=3$、$\\theta=\\pi$。",
+    "topics": [
+      {
+        "en": "Polar curves",
+        "zh": "极坐标曲线"
+      },
+      {
+        "en": "Tangency and repeated roots",
+        "zh": "相切与重根"
+      },
+      {
+        "en": "Curve sketching",
+        "zh": "曲线作图"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=18",
+    "methods": [
+      {
+        "title": "Use a common-radius equation and a derivative test for touching",
+        "titleZh": "用共同半径方程与导数判据判断相切",
+        "steps": [
+          "Equating radii and using $\\cos2\\theta=2\\cos^2\\theta-1$ gives $2c^2-2c+1-a=0$, where $c=\\cos\\theta$. At a common point the curves touch when their $dr/d\\theta$ values also agree. For their difference $h$, $h'=2\\sin\\theta(2\\cos\\theta-1)$.",
+          "Thus either $c=1/2$, giving $a=1/2$, or $\\sin\\theta=0$. The latter gives $a=1$ at $\\theta=0$ and $a=5$ at $\\theta=\\pi$. The corresponding radii are $3/2,3,3$.",
+          "The fixed curve $r=2+\\cos2\\theta$ is symmetric in both axes, has $r=3$ on the horizontal axis and smooth dimples with $r=1$ on the vertical axis. For $a=1/2$, the other curve exists only for $|\\theta|\\le\\cos^{-1}(-1/4)$, has a pointed origin, lies inside the fixed curve, and touches it at $\\pm\\pi/3$.",
+          "For $a=1$, the first curve touches at $(r,\\theta)=(3,0)$, crosses the fixed curve at $(1,\\pm\\pi/2)$, and reaches the origin along $\\theta=\\pm2\\pi/3$. For $a=5$ it stays outside, with radii $7,5,3$ at $0,\\pm\\pi/2,\\pi$, and touches only at $(-3,0)$."
+        ],
+        "stepsZh": [
+          "令 $c=\\cos\\theta$。两半径相等并用 $\\cos2\\theta=2\\cos^2\\theta-1$，得 $2c^2-2c+1-a=0$。共同点处还需 $dr/d\\theta$ 相等；对两半径之差 $h$ 求导，得 $h'=2\\sin\\theta(2\\cos\\theta-1)$。",
+          "故要么 $c=1/2$，得到 $a=1/2$；要么 $\\sin\\theta=0$，分别在 $\\theta=0,\\pi$ 得 $a=1,5$。相应半径依次为 $3/2,3,3$。",
+          "固定曲线 $r=2+\\cos2\\theta$ 关于两坐标轴对称，水平轴上 $r=3$，竖直轴上 $r=1$ 且为光滑凹点。当 $a=1/2$ 时，另一曲线仅在 $|\\theta|\\le\\cos^{-1}(-1/4)$ 存在，在原点形成尖点，整体位于固定曲线内，并在 $\\pm\\pi/3$ 处相切。",
+          "当 $a=1$ 时，第一曲线在 $(r,\\theta)=(3,0)$ 相切，在 $(1,\\pm\\pi/2)$ 相交，并沿 $\\theta=\\pm2\\pi/3$ 到达原点。当 $a=5$ 时它始终在外侧，在 $0,\\pm\\pi/2,\\pi$ 方向的半径为 $7,5,3$，只在 $(-3,0)$ 相切。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Polar curves",
+            "zh": "极坐标曲线"
+          },
+          {
+            "en": "Tangency and repeated roots",
+            "zh": "相切与重根"
+          },
+          {
+            "en": "Curve sketching",
+            "zh": "曲线作图"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q6": {
+    "summary": "For $0<\\alpha<\\pi/2$ and $x\\ne\\tan\\alpha$, define $f_\\alpha(x)=\\tan^{-1}((x\\tan\\alpha+1)/(\\tan\\alpha-x))$. Prove $f_\\alpha'(x)=1/(1+x^2)$ and sketch $f_\\alpha$. Then sketch $f_\\alpha-f_\\beta$ for $0<\\alpha<\\beta<\\pi/2$. Also define $g(x)=\\tanh^{-1}(\\sin x)-\\sinh^{-1}(\\tan x)$ on $0\\le x\\le2\\pi$, excluding $\\pi/2,3\\pi/2$. Prove $g'(x)=2\\sec x$ on the middle interval and use this to sketch $g$.",
+    "summaryZh": "设 $0<\\alpha<\\pi/2$ 且 $x\\ne\\tan\\alpha$，定义 $f_\\alpha(x)=\\tan^{-1}((x\\tan\\alpha+1)/(\\tan\\alpha-x))$。证明 $f_\\alpha'(x)=1/(1+x^2)$ 并作图；再对 $0<\\alpha<\\beta<\\pi/2$ 作出 $f_\\alpha-f_\\beta$。另在 $0\\le x\\le2\\pi$（去掉 $\\pi/2,3\\pi/2$）定义 $g(x)=\\tanh^{-1}(\\sin x)-\\sinh^{-1}(\\tan x)$。证明中间区间上 $g'(x)=2\\sec x$，并据此作出 $g$ 的草图。",
+    "answer": "$f_\\alpha=\\tan^{-1}x+\\pi/2-\\alpha$ for $x<\\tan\\alpha$ and $f_\\alpha=\\tan^{-1}x-\\pi/2-\\alpha$ for $x>\\tan\\alpha$. Thus $f_\\alpha-f_\\beta$ equals $\\beta-\\alpha$ outside $(\\tan\\alpha,\\tan\\beta)$ and $\\beta-\\alpha-\\pi$ inside. The function $g$ is $0$ on the two outer intervals and decreases from $+\\infty$ to $-\\infty$ through $(\\pi,0)$ on the middle interval.",
+    "answerZh": "当 $x<\\tan\\alpha$ 时，$f_\\alpha=\\tan^{-1}x+\\pi/2-\\alpha$；当 $x>\\tan\\alpha$ 时，$f_\\alpha=\\tan^{-1}x-\\pi/2-\\alpha$。因此 $f_\\alpha-f_\\beta$ 在 $(\\tan\\alpha,\\tan\\beta)$ 外等于 $\\beta-\\alpha$，区间内等于 $\\beta-\\alpha-\\pi$。函数 $g$ 在两个外侧区间恒为 $0$，在中间区间从 $+\\infty$ 单调降至 $-\\infty$，经过 $(\\pi,0)$。",
+    "topics": [
+      {
+        "en": "Inverse functions",
+        "zh": "反函数"
+      },
+      {
+        "en": "Piecewise constants",
+        "zh": "分段常数"
+      },
+      {
+        "en": "Hyperbolic functions",
+        "zh": "双曲函数"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=22",
+    "methods": [
+      {
+        "title": "Track inverse-function branches on each domain interval",
+        "titleZh": "在各定义区间追踪反函数分支",
+        "steps": [
+          "Put $t=\\tan\\alpha$ and $u=(xt+1)/(t-x)$. The quotient and chain rules give $u'=(1+t^2)/(t-x)^2$ and $1+u^2=(1+t^2)(1+x^2)/(t-x)^2$, hence $f_\\alpha'=1/(1+x^2)$.",
+          "The domain has two components, so the integration constant differs: $f_\\alpha=\\tan^{-1}x+\\pi/2-\\alpha$ for $x<t$, and $f_\\alpha=\\tan^{-1}x-\\pi/2-\\alpha$ for $x>t$. These formulas give the two increasing branches, jump size $\\pi$, asymptote $y=-\\alpha$, and all intercepts.",
+          "Applying the two formulas to $\\alpha<\\beta$ cancels $\\tan^{-1}x$. The difference is the step function $\\beta-\\alpha$ for $x<\\tan\\alpha$ and $x>\\tan\\beta$, and $\\beta-\\alpha-\\pi$ between the two excluded points.",
+          "For $g$, differentiation gives $g'=\\sec x-|\\sec x|$. Hence it is $0$ on the outer intervals and $2\\sec x<0$ on $(\\pi/2,3\\pi/2)$. It is zero at $0,\\pi,2\\pi$, tends to $+\\infty$ and $-\\infty$ at the two inner endpoints, and has an inflection at $(\\pi,0)$ with gradient $-2$."
+        ],
+        "stepsZh": [
+          "令 $t=\\tan\\alpha$、$u=(xt+1)/(t-x)$。由商法则和链式法则，$u'=(1+t^2)/(t-x)^2$，且 $1+u^2=(1+t^2)(1+x^2)/(t-x)^2$，故 $f_\\alpha'=1/(1+x^2)$。",
+          "定义域有两个连通区间，所以积分常数不同：$x<t$ 时 $f_\\alpha=\\tan^{-1}x+\\pi/2-\\alpha$，$x>t$ 时 $f_\\alpha=\\tan^{-1}x-\\pi/2-\\alpha$。由此可得两条递增分支、大小为 $\\pi$ 的跳跃、渐近线 $y=-\\alpha$ 及各截距。",
+          "对 $\\alpha<\\beta$ 分段代入，上式中的 $\\tan^{-1}x$ 抵消。差函数在 $x<\\tan\\alpha$ 与 $x>\\tan\\beta$ 时等于 $\\beta-\\alpha$，在两个间断点之间等于 $\\beta-\\alpha-\\pi$。",
+          "对 $g$ 求导得 $g'=\\sec x-|\\sec x|$。所以两个外侧区间上恒为 $0$，中间区间上为 $2\\sec x<0$。函数在 $0,\\pi,2\\pi$ 处为零，在两个中间端点分别趋于 $+\\infty,-\\infty$，并在 $(\\pi,0)$ 处以斜率 $-2$ 通过拐点。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Inverse functions",
+            "zh": "反函数"
+          },
+          {
+            "en": "Piecewise constants",
+            "zh": "分段常数"
+          },
+          {
+            "en": "Hyperbolic functions",
+            "zh": "双曲函数"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q7": {
+    "summary": "For real $\\theta,\\phi$ with $\\theta-\\phi\\ne2n\\pi$, let $z=(e^{i\\theta}+e^{i\\phi})/(e^{i\\theta}-e^{i\\phi})$. Prove $z=i\\cot((\\phi-\\theta)/2)$ and give its modulus and argument. Use this to prove that if distinct unit-circle points $A,B$ represent $a,b$ and $x=a+b\\ne0$ represents $X$, then $OX\\perp AB$. For three unit-circle points define the orthocentre by $h=a+b+c$; prove either $h=a$ or $AH\\perp BC$. Finally, for cyclic $A,B,C,D$, let $P,Q,R,S$ be the orthocentres of $ABC,BCD,CDA,DAB$. Find and fully describe one transformation mapping $ABCD$ to $QRSP$.",
+    "summaryZh": "对实数 $\\theta,\\phi$（$\\theta-\\phi\\ne2n\\pi$），令 $z=(e^{i\\theta}+e^{i\\phi})/(e^{i\\theta}-e^{i\\phi})$。证明 $z=i\\cot((\\phi-\\theta)/2)$，并给出模与辐角。用此证明：单位圆上不同点 $A,B$ 对应 $a,b$，且 $x=a+b\\ne0$ 对应 $X$ 时，$OX\\perp AB$。对单位圆上三点，以 $h=a+b+c$ 定义垂心，证明要么 $h=a$，要么 $AH\\perp BC$。最后，对共圆四边形 $ABCD$，令 $P,Q,R,S$ 分别为 $ABC,BCD,CDA,DAB$ 的垂心，找出并完整描述一个把 $ABCD$ 映到 $QRSP$ 的变换。",
+    "answer": "$|z|=|\\cot((\\phi-\\theta)/2)|$ and $\\arg z=\\pi/2$ or $-\\pi/2$ according to the cotangent’s sign (undefined if $z=0$). The final transformation is a half-turn about the point with complex coordinate $(a+b+c+d)/2$, sending $A,B,C,D$ to $Q,R,S,P$.",
+    "answerZh": "$|z|=|\\cot((\\phi-\\theta)/2)|$；辐角随余切符号为 $\\pi/2$ 或 $-\\pi/2$（若 $z=0$ 则无定义）。最后的变换是以复坐标 $(a+b+c+d)/2$ 为中心旋转 $\\pi$，依次把 $A,B,C,D$ 映到 $Q,R,S,P$。",
+    "topics": [
+      {
+        "en": "Complex geometry",
+        "zh": "复数几何"
+      },
+      {
+        "en": "Unit-circle parametrisation",
+        "zh": "单位圆参数化"
+      },
+      {
+        "en": "Rotations",
+        "zh": "旋转变换"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=27",
+    "methods": [
+      {
+        "title": "Factor the exponentials and interpret multiplication by $i$",
+        "titleZh": "分解指数式并把乘 $i$ 解释为旋转",
+        "steps": [
+          "Factor out $e^{i(\\theta+\\phi)/2}$ from numerator and denominator. The quotient becomes $-i\\cot((\\theta-\\phi)/2)=i\\cot((\\phi-\\theta)/2)$. It is purely imaginary, giving the stated modulus and the two possible arguments; if the cotangent is zero, the argument is undefined.",
+          "Write $a=e^{i\\theta}$ and $b=e^{i\\phi}$. Part (i) gives $(a+b)/(a-b)=ik$ for real nonzero $k$, so the vector $OX$, represented by $a+b$, is a real scaling of the vector $BA$, represented by $a-b$, followed by a right-angle rotation. Thus $OX\\perp AB$.",
+          "For $h=a+b+c$, $h-a=b+c$. If this is zero then $h=a$; otherwise part (ii) applied to $B,C$ shows the vector $AH$ is perpendicular to $BC$.",
+          "The orthocentre coordinates are $p=a+b+c$, $q=b+c+d$, $r=c+d+a$, $s=d+a+b$. Their opposite-vertex midpoints all equal $m=(a+b+c+d)/2$, and $q=2m-a$, $r=2m-b$, $s=2m-c$, $p=2m-d$. Thus $w\\mapsto2m-w$ is the required half-turn about $m$."
+        ],
+        "stepsZh": [
+          "从分子、分母同时提出 $e^{i(\\theta+\\phi)/2}$，商化为 $-i\\cot((\\theta-\\phi)/2)=i\\cot((\\phi-\\theta)/2)$。它是纯虚数，故得到题述模与两种辐角；若余切为零，则辐角无定义。",
+          "写 $a=e^{i\\theta}$、$b=e^{i\\phi}$。第一问给出 $(a+b)/(a-b)=ik$，其中 $k$ 为非零实数。因此代表 $OX$ 的 $a+b$ 是代表 $BA$ 的 $a-b$ 先乘实比例、再旋转直角所得，故 $OX\\perp AB$。",
+          "由 $h=a+b+c$，有 $h-a=b+c$。若它为零，则 $h=a$；否则对 $B,C$ 应用第二问，代表 $AH$ 的向量与 $BC$ 垂直。",
+          "四个垂心坐标为 $p=a+b+c$、$q=b+c+d$、$r=c+d+a$、$s=d+a+b$。相应顶点与垂心连线的中点都等于 $m=(a+b+c+d)/2$，且 $q=2m-a$、$r=2m-b$、$s=2m-c$、$p=2m-d$。故所求变换为以 $m$ 为中心的半周旋转 $w\\mapsto2m-w$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Complex geometry",
+            "zh": "复数几何"
+          },
+          {
+            "en": "Unit-circle parametrisation",
+            "zh": "单位圆参数化"
+          },
+          {
+            "en": "Rotations",
+            "zh": "旋转变换"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q8": {
+    "summary": "A real sequence satisfies $x_1=a$ and $x_{n+1}=x_n^2-2$. Prove that if $a>2$, then $x_n\\ge2+4^{n-1}(a-2)$. Prove $x_n\\to\\infty$ if and only if $|a|>2$. When $a>2$, define $y_n=A x_1x_2\\cdots x_n/x_{n+1}$ for a positive constant $A$. Find, in terms of $A$, the value of $a>2$ for which $y_n=\\sqrt{x_{n+1}^2-4}/x_{n+1}$ for every $n$, and decide whether $y_n$ converges.",
+    "summaryZh": "实数数列满足 $x_1=a$、$x_{n+1}=x_n^2-2$。证明若 $a>2$，则 $x_n\\ge2+4^{n-1}(a-2)$；证明 $x_n\\to\\infty$ 当且仅当 $|a|>2$。当 $a>2$ 时，对正常数 $A$ 定义 $y_n=A x_1x_2\\cdots x_n/x_{n+1}$。用 $A$ 表示唯一的 $a>2$，使每个 $n$ 都有 $y_n=\\sqrt{x_{n+1}^2-4}/x_{n+1}$，并判断 $y_n$ 是否收敛。",
+    "answer": "$a=\\sqrt{A^2+4}$. For this value, $y_n\\to1$. Also $x_n\\to\\infty$ exactly for $|a|>2$.",
+    "answerZh": "$a=\\sqrt{A^2+4}$。此时 $y_n\\to1$。此外，$x_n\\to\\infty$ 恰好发生在 $|a|>2$。",
+    "topics": [
+      {
+        "en": "Induction",
+        "zh": "数学归纳法"
+      },
+      {
+        "en": "Nonlinear recurrence",
+        "zh": "非线性递推"
+      },
+      {
+        "en": "Telescoping products",
+        "zh": "连乘消去"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=31",
+    "methods": [
+      {
+        "title": "Use the factorisation $x_{n+1}-2=(x_n-2)(x_n+2)$",
+        "titleZh": "利用因式分解 $x_{n+1}-2=(x_n-2)(x_n+2)$",
+        "steps": [
+          "The bound is true at $n=1$. If it holds and $a>2$, then $x_n>2$ and $x_{n+1}-2=(x_n-2)(x_n+2)\\ge4(x_n-2)\\ge4^n(a-2)$. This completes the induction.",
+          "If $|a|>2$, then $x_2=a^2-2>2$ and the bound, shifted by one index, forces divergence to infinity. If $|a|\\le2$, the recurrence maps $[-2,2]$ into itself, so induction keeps every $x_n$ bounded there. This proves the equivalence.",
+          "The identity $x_{n+1}^2-4=x_n^2(x_n^2-4)$ and positivity give $\\sqrt{x_{n+1}^2-4}=x_n\\sqrt{x_n^2-4}$. Iterating yields $\\sqrt{x_{n+1}^2-4}=x_1x_2\\cdots x_n\\sqrt{a^2-4}$.",
+          "Comparison with the definition of $y_n$ forces $A=\\sqrt{a^2-4}$, so $a=\\sqrt{A^2+4}$. Then $y_n=\\sqrt{1-4/x_{n+1}^2}$; since $x_{n+1}\\to\\infty$, the limit is $1$."
+        ],
+        "stepsZh": [
+          "当 $n=1$ 时结论成立。若结论对 $n$ 成立且 $a>2$，则 $x_n>2$，并且 $x_{n+1}-2=(x_n-2)(x_n+2)\\ge4(x_n-2)\\ge4^n(a-2)$，归纳完成。",
+          "若 $|a|>2$，则 $x_2=a^2-2>2$，把前一结论下标平移一位即可推出趋于无穷。若 $|a|\\le2$，递推映射把 $[-2,2]$ 映回自身，归纳可知所有项均被困在此区间。于是得到充要条件。",
+          "恒等式 $x_{n+1}^2-4=x_n^2(x_n^2-4)$ 配合正性给出 $\\sqrt{x_{n+1}^2-4}=x_n\\sqrt{x_n^2-4}$。反复使用可得 $\\sqrt{x_{n+1}^2-4}=x_1x_2\\cdots x_n\\sqrt{a^2-4}$。",
+          "与 $y_n$ 定义比较，必须有 $A=\\sqrt{a^2-4}$，故 $a=\\sqrt{A^2+4}$。此时 $y_n=\\sqrt{1-4/x_{n+1}^2}$；因 $x_{n+1}\\to\\infty$，极限为 $1$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Induction",
+            "zh": "数学归纳法"
+          },
+          {
+            "en": "Nonlinear recurrence",
+            "zh": "非线性递推"
+          },
+          {
+            "en": "Telescoping products",
+            "zh": "连乘消去"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q9": {
+    "summary": "In an equilateral triangle $ABC$ of side $a$, points $P,Q,R$ lie on $BC,CA,AB$ with $BP=x$ and $QR\\parallel CB$. If $\\theta=\\angle CPQ$ and $\\phi=\\angle BRP$, prove $(\\sqrt3\\cot\\phi+1)(\\sqrt3\\cot\\theta+1)x=4(a-x)$. A ball on a smooth horizontal table moves around $PQR$, bouncing from the smooth triangular frame at $Q,R$ and returning to $P$, with coefficient of restitution $e$. Prove $x=ae/(1+e)$ and that continued repetition of the same circuit requires $e=1$.",
+    "summaryZh": "边长为 $a$ 的等边三角形 $ABC$ 中，点 $P,Q,R$ 分别在 $BC,CA,AB$ 上，$BP=x$ 且 $QR\\parallel CB$。令 $\\theta=\\angle CPQ$、$\\phi=\\angle BRP$，证明 $(\\sqrt3\\cot\\phi+1)(\\sqrt3\\cot\\theta+1)x=4(a-x)$。光滑水平桌面上有一小球沿 $PQR$ 运动，在光滑三角框的 $Q,R$ 处碰撞后回到 $P$，恢复系数为 $e$。证明 $x=ae/(1+e)$；若小球回到 $P$ 后还能继续沿同一回路运动，证明 $e=1$。",
+    "answer": "$x=ae/(1+e)$. A repeatable closed circuit is possible only for the perfectly elastic case $e=1$ (then $x=a/2$ and the orbit joins the side midpoints).",
+    "answerZh": "$x=ae/(1+e)$。同一闭合回路能重复运动只可能在完全弹性碰撞 $e=1$ 时发生（此时 $x=a/2$，轨道连接三边中点）。",
+    "topics": [
+      {
+        "en": "Sine rule",
+        "zh": "正弦定理"
+      },
+      {
+        "en": "Oblique impact",
+        "zh": "斜碰撞"
+      },
+      {
+        "en": "Coefficient of restitution",
+        "zh": "恢复系数"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=35",
+    "methods": [
+      {
+        "title": "Combine triangle geometry with velocity components at impact",
+        "titleZh": "结合三角几何与碰撞速度分量",
+        "steps": [
+          "Let $h$ be the distance from $QR$ to $BC$. Applying the sine rule in triangles $CPQ$ and $BRP$ gives $\\sqrt3\\cot\\theta+1=\\sqrt3(a-x)/h$ and $\\sqrt3\\cot\\phi+1=4h/(\\sqrt3x)$. Multiplication proves the geometric identity.",
+          "At a smooth wall, the velocity component parallel to the wall is unchanged and the perpendicular component reverses and is multiplied by $e$. For angles measured from the wall this gives $\\tan(\\text{out})=e\\tan(\\text{in})$.",
+          "Applying this at $Q$ and $R$ yields $\\sqrt3\\cot\\theta+1=4/(1+e)$ and $\\sqrt3\\cot\\phi+1=(1+e)/e$. Substitution into the geometric identity gives $x=e(a-x)$, hence $x=ae/(1+e)$.",
+          "For the impact at $P$ to send the ball along $PQ$ again, the same restitution relation must hold for the third turn. Substitution of the two angle formulas reduces it to $e^2=1$. Since a coefficient of restitution is nonnegative and the circuit requires $e>0$, one obtains $e=1$."
+        ],
+        "stepsZh": [
+          "设 $h$ 为 $QR$ 到 $BC$ 的距离。在三角形 $CPQ$ 与 $BRP$ 中分别用正弦定理，得 $\\sqrt3\\cot\\theta+1=\\sqrt3(a-x)/h$ 与 $\\sqrt3\\cot\\phi+1=4h/(\\sqrt3x)$。相乘即得几何恒等式。",
+          "对光滑墙面的碰撞，沿墙速度分量不变，垂直墙面的分量反向并乘恢复系数 $e$。若夹角从墙面量起，则 $\\tan(\\text{出射角})=e\\tan(\\text{入射角})$。",
+          "在 $Q,R$ 两次应用碰撞关系，得到 $\\sqrt3\\cot\\theta+1=4/(1+e)$ 与 $\\sqrt3\\cot\\phi+1=(1+e)/e$。代入几何恒等式，得 $x=e(a-x)$，所以 $x=ae/(1+e)$。",
+          "要使球在 $P$ 处碰撞后再次沿 $PQ$ 出发，第三次转向也必须满足同一恢复关系。代入前述角度公式化简为 $e^2=1$。恢复系数非负且回路要求 $e>0$，故 $e=1$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Sine rule",
+            "zh": "正弦定理"
+          },
+          {
+            "en": "Oblique impact",
+            "zh": "斜碰撞"
+          },
+          {
+            "en": "Coefficient of restitution",
+            "zh": "恢复系数"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q10": {
+    "summary": "A light inextensible string of length $b$ is attached at $(a,0)$ to the lower rim of a fixed vertical cylinder of radius $a$ on a smooth horizontal table; its other end holds a particle of mass $m$, initially at $(a,b)$. An impulse parallel to the $x$-axis makes the string wrap around the cylinder. When the straight part has rotated through $\\theta$ with $a\\theta<b$, find the particle’s coordinates and speed. If its initial speed is $u$, prove $\\dot\\theta(b-a\\theta)=u$ and show that the tension at time $t$ is $mu^2/\\sqrt{b^2-2aut}$.",
+    "summaryZh": "一根长为 $b$ 的轻质不可伸长细绳，一端固定在光滑水平桌面上半径为 $a$ 的竖直圆柱下缘点 $(a,0)$，另一端连接质量为 $m$ 的质点，初始位于 $(a,b)$。沿 $x$ 轴方向的冲量使细绳绕圆柱缠绕。当直线段转过 $\\theta$ 且 $a\\theta<b$ 时，求质点坐标和速率。若初速为 $u$，证明 $\\dot\\theta(b-a\\theta)=u$，并证明时刻 $t$ 的张力为 $mu^2/\\sqrt{b^2-2aut}$。",
+    "answer": "The coordinates are $x=a\\cos\\theta-(b-a\\theta)\\sin\\theta$, $y=a\\sin\\theta+(b-a\\theta)\\cos\\theta$, and the speed is $(b-a\\theta)\\dot\\theta=u$. The tension is $mu^2/(b-a\\theta)=mu^2/\\sqrt{b^2-2aut}$.",
+    "answerZh": "坐标为 $x=a\\cos\\theta-(b-a\\theta)\\sin\\theta$、$y=a\\sin\\theta+(b-a\\theta)\\cos\\theta$，速率为 $(b-a\\theta)\\dot\\theta=u$。张力为 $mu^2/(b-a\\theta)=mu^2/\\sqrt{b^2-2aut}$。",
+    "topics": [
+      {
+        "en": "Constrained motion",
+        "zh": "约束运动"
+      },
+      {
+        "en": "Energy conservation",
+        "zh": "能量守恒"
+      },
+      {
+        "en": "Circular acceleration",
+        "zh": "向心加速度"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=39",
+    "methods": [
+      {
+        "title": "Resolve the position along the tangent and use zero work by tension",
+        "titleZh": "沿切向分解位置并利用张力不做功",
+        "steps": [
+          "The contact point is $(a\\cos\\theta,a\\sin\\theta)$ and the remaining straight length is $b-a\\theta$, directed along $(-\\sin\\theta,\\cos\\theta)$. Adding these vectors gives the stated coordinates.",
+          "Differentiate the coordinates. The terms involving the moving contact point cancel, leaving $(\\dot x,\\dot y)=-(b-a\\theta)\\dot\\theta(\\cos\\theta,\\sin\\theta)$, so the speed is $(b-a\\theta)\\dot\\theta$.",
+          "The velocity is perpendicular to the straight string, while tension acts along it. Thus tension does no work; no other horizontal force acts, so the speed remains $u$. Therefore $(b-a\\theta)\\dot\\theta=u$.",
+          "The direction of velocity rotates at rate $\\dot\\theta$, giving acceleration $u\\dot\\theta$ along the string. Hence $T=mu\\dot\\theta=mu^2/(b-a\\theta)$. Integration of $b\\dot\\theta-a\\theta\\dot\\theta=u$ gives $b\\theta-a\\theta^2/2=ut$, so $(b-a\\theta)^2=b^2-2aut$ and the positive root gives the result."
+        ],
+        "stepsZh": [
+          "接触点坐标为 $(a\\cos\\theta,a\\sin\\theta)$；未缠绕的直线段长度为 $b-a\\theta$，方向单位向量为 $(-\\sin\\theta,\\cos\\theta)$。两向量相加即得题述坐标。",
+          "对坐标求导，移动接触点产生的项恰好抵消，留下 $(\\dot x,\\dot y)=-(b-a\\theta)\\dot\\theta(\\cos\\theta,\\sin\\theta)$，故速率为 $(b-a\\theta)\\dot\\theta$。",
+          "速度垂直于直线绳段，而张力沿绳方向，所以张力不做功；又无其他水平力，速率恒为 $u$。因此 $(b-a\\theta)\\dot\\theta=u$。",
+          "速度方向以角速度 $\\dot\\theta$ 转动，故沿绳加速度为 $u\\dot\\theta$。于是 $T=mu\\dot\\theta=mu^2/(b-a\\theta)$。积分 $b\\dot\\theta-a\\theta\\dot\\theta=u$ 得 $b\\theta-a\\theta^2/2=ut$，从而 $(b-a\\theta)^2=b^2-2aut$；取正根即得结果。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Constrained motion",
+            "zh": "约束运动"
+          },
+          {
+            "en": "Energy conservation",
+            "zh": "能量守恒"
+          },
+          {
+            "en": "Circular acceleration",
+            "zh": "向心加速度"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q11": {
+    "summary": "Let $X$ have exponential density $f(x)=\\lambda e^{-\\lambda x}$ for $x\\ge0$, with $\\lambda>0$. Let $Y=\\lfloor X\\rfloor$ and $Z=X-Y$. For non-negative integer $n$, prove $P(Y=n)=(1-e^{-\\lambda})e^{-n\\lambda}$. Find the distribution function of $Z$ on $[0,1]$, evaluate $E(Z)$, obtain $P(Y=n, z_1<Z<z_2)$ for $0\\le z_1<z_2\\le1$, and decide whether $Y,Z$ are independent.",
+    "summaryZh": "设 $X$ 服从参数 $\\lambda>0$ 的指数分布，密度为 $f(x)=\\lambda e^{-\\lambda x}$（$x\\ge0$）。令 $Y=\\lfloor X\\rfloor$、$Z=X-Y$。对非负整数 $n$，证明 $P(Y=n)=(1-e^{-\\lambda})e^{-n\\lambda}$；求 $Z$ 在 $[0,1]$ 上的分布函数与 $E(Z)$；求 $0\\le z_1<z_2\\le1$ 时 $P(Y=n,z_1<Z<z_2)$，并判断 $Y,Z$ 是否独立。",
+    "answer": "$P(Z<z)=(1-e^{-\\lambda z})/(1-e^{-\\lambda})$ for $0\\le z\\le1$, and $E(Z)=1/\\lambda-1/(e^\\lambda-1)$. Moreover $P(Y=n,z_1<Z<z_2)=e^{-n\\lambda}(e^{-\\lambda z_1}-e^{-\\lambda z_2})$, which factors into the marginals; hence $Y$ and $Z$ are independent.",
+    "answerZh": "当 $0\\le z\\le1$ 时，$P(Z<z)=(1-e^{-\\lambda z})/(1-e^{-\\lambda})$，且 $E(Z)=1/\\lambda-1/(e^\\lambda-1)$。另外，$P(Y=n,z_1<Z<z_2)=e^{-n\\lambda}(e^{-\\lambda z_1}-e^{-\\lambda z_2})$，它等于边缘概率之积，故 $Y,Z$ 独立。",
+    "topics": [
+      {
+        "en": "Exponential distribution",
+        "zh": "指数分布"
+      },
+      {
+        "en": "Geometric series",
+        "zh": "等比级数"
+      },
+      {
+        "en": "Independence",
+        "zh": "独立性"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=42",
+    "methods": [
+      {
+        "title": "Partition the exponential variable into unit intervals",
+        "titleZh": "把指数变量按单位区间分割",
+        "steps": [
+          "$Y=n$ exactly when $n\\le X<n+1$. Using the exponential tail gives $P(Y=n)=e^{-n\\lambda}-e^{-(n+1)\\lambda}=(1-e^{-\\lambda})e^{-n\\lambda}$.",
+          "$Z<z$ is the disjoint union of $n\\le X<n+z$ over $n\\ge0$. Summing the geometric series gives $P(Z<z)=(1-e^{-\\lambda z})/(1-e^{-\\lambda})$.",
+          "Differentiation gives density $g(z)=\\lambda e^{-\\lambda z}/(1-e^{-\\lambda})$ on $[0,1]$. Integration by parts yields $E(Z)=1/\\lambda-e^{-\\lambda}/(1-e^{-\\lambda})=1/\\lambda-1/(e^\\lambda-1)$.",
+          "The joint event is $n+z_1<X<n+z_2$, so its probability is $e^{-n\\lambda}(e^{-\\lambda z_1}-e^{-\\lambda z_2})$. This equals $P(Y=n)P(z_1<Z<z_2)$ for every allowed interval and $n$, proving independence."
+        ],
+        "stepsZh": [
+          "$Y=n$ 恰等价于 $n\\le X<n+1$。利用指数分布尾概率，得 $P(Y=n)=e^{-n\\lambda}-e^{-(n+1)\\lambda}=(1-e^{-\\lambda})e^{-n\\lambda}$。",
+          "$Z<z$ 是所有互不相交事件 $n\\le X<n+z$（$n\\ge0$）之并。把相应概率求和并使用等比级数，得 $P(Z<z)=(1-e^{-\\lambda z})/(1-e^{-\\lambda})$。",
+          "求导得到 $Z$ 在 $[0,1]$ 上的密度 $g(z)=\\lambda e^{-\\lambda z}/(1-e^{-\\lambda})$。分部积分得 $E(Z)=1/\\lambda-e^{-\\lambda}/(1-e^{-\\lambda})=1/\\lambda-1/(e^\\lambda-1)$。",
+          "联合事件等价于 $n+z_1<X<n+z_2$，概率为 $e^{-n\\lambda}(e^{-\\lambda z_1}-e^{-\\lambda z_2})$。对每个允许的区间和 $n$，它都等于 $P(Y=n)P(z_1<Z<z_2)$，故两变量独立。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Exponential distribution",
+            "zh": "指数分布"
+          },
+          {
+            "en": "Geometric series",
+            "zh": "等比级数"
+          },
+          {
+            "en": "Independence",
+            "zh": "独立性"
+          }
+        ]
+      }
+    ]
+  },
+  "step-2021-p3-q12": {
+    "summary": "In a team of $n$ independent fair six-sided dice, the first game scores the number of unordered pairs showing the same face. With $X_{ij}$ the indicator of a match, prove $X_{12}$ and $X_{23}$ are independent, then find the total score’s mean and variance. Prove the general zero-mean identity $\\operatorname{Var}(\\sum_{i=1}^mY_i)=\\sum E(Y_i^2)+2\\sum_{i<j}E(Y_iY_j)$. In a second game, a matching even pair scores $+1$, a matching odd pair scores $-1$, and other pairs score $0$. Prove $Z_{12},Z_{23}$ are not independent, find the total score’s mean, and prove its variance is $n(n^2-1)/36$.",
+    "summaryZh": "一队 $n$ 名玩家各自独立掷一枚公平六面骰。第一种游戏的总分为点数相同的无序玩家对数。令 $X_{ij}$ 为匹配指示变量，证明 $X_{12}$ 与 $X_{23}$ 独立，并求总分均值与方差。证明零均值变量的一般恒等式 $\\operatorname{Var}(\\sum_{i=1}^mY_i)=\\sum E(Y_i^2)+2\\sum_{i<j}E(Y_iY_j)$。第二种游戏中，相同偶数的一对记 $+1$，相同奇数记 $-1$，其余记 $0$。证明 $Z_{12},Z_{23}$ 不独立，求总分均值，并证明方差为 $n(n^2-1)/36$。",
+    "answer": "For the first game, the mean and variance are $n(n-1)/12$ and $5n(n-1)/72$. For the signed game, the mean is $0$ and the variance is $n(n^2-1)/36$; overlapping signed pair variables are dependent.",
+    "answerZh": "第一种游戏总分的均值与方差分别为 $n(n-1)/12$、$5n(n-1)/72$。带符号游戏的均值为 $0$，方差为 $n(n^2-1)/36$；共享一名玩家的带符号配对变量并不独立。",
+    "topics": [
+      {
+        "en": "Indicator variables",
+        "zh": "指示变量"
+      },
+      {
+        "en": "Pairwise independence",
+        "zh": "两两独立"
+      },
+      {
+        "en": "Variance and covariance",
+        "zh": "方差与协方差"
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/sites/default/files/2023-06/STEP_3_2021_Mock.pdf#page=45",
+    "methods": [
+      {
+        "title": "Count indicators and the overlapping covariance terms",
+        "titleZh": "计数指示变量与重叠协方差项",
+        "steps": [
+          "For $X_{12},X_{23}$, each match has probability $1/6$ and both occur when three dice agree, with probability $1/36$. The remaining three cells follow by subtraction and also factor, proving independence. Any two distinct $X_{ij}$ are independent, whether their index pairs are disjoint or share one player.",
+          "There are $N=\\binom n2$ match indicators, each with mean $1/6$ and variance $5/36$. Pairwise independence gives total mean $N/6=n(n-1)/12$ and variance $5N/36=5n(n-1)/72$. Expanding the square of a zero-mean sum and taking expectations proves the displayed general identity.",
+          "For $Z_{ij}$, probabilities of $+1,-1,0$ are $1/12,1/12,5/6$. The event $Z_{12}=1,Z_{23}=-1$ is impossible although the two marginal probabilities are positive, so independence fails. Symmetry gives mean zero and $E(Z_{ij}^2)=1/6$.",
+          "Disjoint pair variables have product expectation zero. If two pairs share one player, their product is $1$ exactly when all three dice show the same face, so its expectation is $1/36$. There are $n\\binom{n-1}{2}$ unordered overlapping pairs of pairs. The variance identity gives $\\binom n2/6+2n\\binom{n-1}{2}/36=n(n^2-1)/36$."
+        ],
+        "stepsZh": [
+          "对 $X_{12},X_{23}$，每个匹配事件概率为 $1/6$，两者同时发生即三枚骰相同，概率为 $1/36$。其余三个联合概率由减法得到，也都等于边缘概率之积，故独立。任意两个不同的 $X_{ij}$ 无论是否共享一名玩家都两两独立。",
+          "共有 $N=\\binom n2$ 个匹配指示变量，每个均值为 $1/6$、方差为 $5/36$。由两两独立，总均值为 $N/6=n(n-1)/12$，方差为 $5N/36=5n(n-1)/72$。把零均值变量之和的平方展开并取期望，即得题中一般恒等式。",
+          "对 $Z_{ij}$，取 $+1,-1,0$ 的概率分别为 $1/12,1/12,5/6$。事件 $Z_{12}=1,Z_{23}=-1$ 不可能，但两个边缘概率均为正，故不独立。对称性给出均值为零，且 $E(Z_{ij}^2)=1/6$。",
+          "指标对不相交时，乘积期望为零；若共享一名玩家，则恰在三枚骰点数完全相同的时候乘积为 $1$，故期望为 $1/36$。这样的无序“配对之对”共有 $n\\binom{n-1}{2}$ 个。代入方差恒等式，得 $\\binom n2/6+2n\\binom{n-1}{2}/36=n(n^2-1)/36$。"
+        ],
+        "credit": "Independently adapted from Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0)",
+        "topics": [
+          {
+            "en": "Indicator variables",
+            "zh": "指示变量"
+          },
+          {
+            "en": "Pairwise independence",
+            "zh": "两两独立"
+          },
+          {
+            "en": "Variance and covariance",
+            "zh": "方差与协方差"
+          }
+        ]
+      }
+    ]
+  }
+}
