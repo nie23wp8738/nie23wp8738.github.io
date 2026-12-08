@@ -1,0 +1,212 @@
+{
+  "usamo-2005-q1": {
+    "summary": "Classify the composite positive integers $n$ for which all divisors $d>1$ can be placed around a circle so that every adjacent pair has greatest common divisor greater than $1$.",
+    "summaryZh": "求所有满足下列条件的合正整数 $n$：可以把 $n$ 的全部大于 $1$ 的正因数排在一个圆周上，使任意两个相邻因数的最大公因数都大于 $1$。",
+    "answer": "Every composite positive integer except $n=pq$, where $p$ and $q$ are distinct primes.",
+    "answerZh": "除两个不同素数乘积 $n=pq$ 以外的所有合正整数。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2005_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Group divisors by their smallest prime factor",
+        "titleZh": "按最小素因子分组构造圆排列",
+        "credit": "2005 USAMO problem (MAA); site-original bilingual exposition by DR.WANG, independently checked against the archived official MAA solution and Evan Chen's USAMO 2005 notes.",
+        "topics": [
+          {"en": "Prime factorisation", "zh": "素因数分解"},
+          {"en": "Constructive combinatorics", "zh": "构造性组合"},
+          {"en": "Hamiltonian cycles", "zh": "哈密顿圈"}
+        ],
+        "steps": [
+          "If $n=pq$ for distinct primes $p,q$, the divisors greater than $1$ are $p,q,pq$. In any circular order of three objects, $p$ and $q$ are adjacent, but $\\gcd(p,q)=1$. Hence these and only these candidates must be excluded.",
+          "A prime power $n=p^e$ with $e\\ge2$ works immediately: every two divisors greater than $1$ share the prime $p$, so any circular order is valid.",
+          "Now write $$n=p_1^{e_1}p_2^{e_2}\\cdots p_r^{e_r},\\qquad p_1<p_2<\\cdots<p_r,$$ where either $r\\ge3$, or $r=2$ and at least one exponent exceeds $1$. Begin with the circular skeleton $$n,\\ p_1p_2,\\ p_2p_3,\\ldots,\\ p_{r-1}p_r.$$ For $r=2$ this simply means the two distinct anchors $n$ and $p_1p_2$.",
+          "Between $n$ and $p_1p_2$, insert every unused divisor whose smallest prime factor is $p_1$. For $2\\le i<r$, insert between $p_{i-1}p_i$ and $p_ip_{i+1}$ every unused divisor whose smallest prime factor is $p_i$. Finally, between $p_{r-1}p_r$ and $n$, insert the unused divisors whose smallest prime factor is $p_r$.",
+          "Every divisor greater than $1$ has a unique smallest prime factor, so it appears exactly once. Consecutive divisors inside the $i$th block share $p_i$, and each endpoint of that block also contains $p_i$. The closing pair shares $p_r$ as well. Thus the construction works in every remaining case, completing the classification."
+        ],
+        "stepsZh": [
+          "若 $n=pq$，其中 $p,q$ 是不同素数，则大于 $1$ 的因数只有 $p,q,pq$。三个数无论怎样排成圆圈，$p$ 与 $q$ 都会相邻，但 $\\gcd(p,q)=1$，所以这类数不满足条件。",
+          "若 $n=p^e$ 且 $e\\ge2$，则任意两个大于 $1$ 的因数都含有素因子 $p$，任意圆排列都符合要求。",
+          "现设 $$n=p_1^{e_1}p_2^{e_2}\\cdots p_r^{e_r},\\qquad p_1<p_2<\\cdots<p_r,$$ 其中 $r\\ge3$，或 $r=2$ 且至少一个指数大于 $1$。先在圆周上依次放置骨架 $$n,\\ p_1p_2,\\ p_2p_3,\\ldots,\\ p_{r-1}p_r.$$ 当 $r=2$ 时，骨架就是两个不同的端点 $n$ 与 $p_1p_2$。",
+          "在 $n$ 与 $p_1p_2$ 之间放入所有尚未使用、最小素因子为 $p_1$ 的因数。对 $2\\le i<r$，在 $p_{i-1}p_i$ 与 $p_ip_{i+1}$ 之间放入所有尚未使用、最小素因子为 $p_i$ 的因数。最后在 $p_{r-1}p_r$ 与 $n$ 之间放入最小素因子为 $p_r$ 的其余因数。",
+          "每个大于 $1$ 的因数都有唯一的最小素因子，因此恰好被放置一次。同一组内相邻两数都含 $p_i$，该组两端的骨架数也含 $p_i$；最后一组闭合处同样共享 $p_r$。故除 $pq$ 型以外的所有合数都有所需排列。"
+        ]
+      }
+    ]
+  },
+  "usamo-2005-q2": {
+    "summary": "Prove that no integers $x,y,z$ satisfy simultaneously $$x^6+x^3+x^3y+y=147^{157}$$ and $$x^3+x^3y+y^2+y+z^9=157^{147}.$$",
+    "summaryZh": "证明不存在整数 $x,y,z$ 同时满足 $$x^6+x^3+x^3y+y=147^{157}$$ 与 $$x^3+x^3y+y^2+y+z^9=157^{147}.$$",
+    "answer": "The system has no integer solutions.",
+    "answerZh": "该方程组没有整数解。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2005_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Combine the equations and reduce modulo $19$",
+        "titleZh": "合并方程并模 $19$ 排除",
+        "credit": "2005 USAMO problem (MAA); site-original bilingual exposition by DR.WANG, checked against both modular solutions in the archived official MAA paper and Evan Chen's notes.",
+        "topics": [
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Power residues", "zh": "幂剩余"},
+          {"en": "Fermat's little theorem", "zh": "费马小定理"}
+        ],
+        "steps": [
+          "Add the two equations and then add $1$. The left-hand side becomes a square plus a ninth power: $$\\bigl(x^3+y+1\\bigr)^2+z^9=147^{157}+157^{147}+1.\\tag{1}$$",
+          "Modulo $19$, Fermat's theorem reduces the exponents modulo $18$. Direct modular exponentiation gives $$147^{157}+157^{147}+1\\equiv(-5)^{13}+5^3+1\\equiv2+11+1\\equiv14\\pmod{19}.\\tag{2}$$",
+          "For any integer $u$, its ninth power modulo $19$ is $0,1$, or $-1$: if $19\\nmid u$, then $(u^9)^2=u^{18}\\equiv1$, while $u^9\\equiv0$ when $19\\mid u$.",
+          "The quadratic residues modulo $19$ are $$0,1,4,9,16,6,17,11,7,5.$$ If (1) held, the square $(x^3+y+1)^2$ would therefore have to be one of $14,13,15$ modulo $19$, according as $z^9$ is $0,1,-1$. None is a quadratic residue.",
+          "This contradiction modulo $19$ rules out every integer triple $(x,y,z)$, so the system has no integer solution."
+        ],
+        "stepsZh": [
+          "把两个方程相加，再在两边加 $1$。左边可配成一个平方与一个九次幂之和：$$\\bigl(x^3+y+1\\bigr)^2+z^9=147^{157}+157^{147}+1.\\tag{1}$$",
+          "模 $19$ 使用费马小定理，把指数按 $18$ 化简。直接计算得 $$147^{157}+157^{147}+1\\equiv(-5)^{13}+5^3+1\\equiv2+11+1\\equiv14\\pmod{19}.\\tag{2}$$",
+          "任意整数 $u$ 的九次幂模 $19$ 只能是 $0,1,-1$。若 $19\\nmid u$，则 $(u^9)^2=u^{18}\\equiv1$；若 $19\\mid u$，则 $u^9\\equiv0$。",
+          "模 $19$ 的平方剩余为 $$0,1,4,9,16,6,17,11,7,5.$$ 若式 (1) 成立，则按 $z^9\\equiv0,1,-1$ 三种情况，平方数 $(x^3+y+1)^2$ 必须分别同余于 $14,13,15$，但这三个数都不在平方剩余表中。",
+          "所得模 $19$ 的矛盾排除了所有整数三元组 $(x,y,z)$，故方程组无整数解。"
+        ]
+      }
+    ]
+  },
+  "usamo-2005-q3": {
+    "summary": "In an acute triangle $ABC$, points $P,Q$ lie on side $BC$. Point $C_1$ is chosen so that $APBC_1$ is a convex cyclic quadrilateral, $QC_1\\parallel CA$, and $C_1,Q$ are on opposite sides of $AB$. Point $B_1$ is chosen so that $APCB_1$ is a convex cyclic quadrilateral, $QB_1\\parallel BA$, and $B_1,Q$ are on opposite sides of $AC$. Prove that $B_1,C_1,P,Q$ are concyclic.",
+    "summaryZh": "在锐角三角形 $ABC$ 中，点 $P,Q$ 位于边 $BC$ 上。选取点 $C_1$，使凸四边形 $APBC_1$ 共圆、$QC_1\\parallel CA$，且 $C_1,Q$ 位于直线 $AB$ 两侧；选取点 $B_1$，使凸四边形 $APCB_1$ 共圆、$QB_1\\parallel BA$，且 $B_1,Q$ 位于直线 $AC$ 两侧。证明 $B_1,C_1,P,Q$ 四点共圆。",
+    "answer": "$B_1,C_1,P,Q$ lie on one circle.",
+    "answerZh": "$B_1,C_1,P,Q$ 四点共圆。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2005_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Identify $B_1$ through an auxiliary intersection",
+        "titleZh": "用辅助交点识别 $B_1$",
+        "credit": "2005 USAMO problem (MAA); site-original bilingual expansion of the official synthetic proof by DR.WANG, checked against the archived official MAA solution and Evan Chen's notes. The auxiliary construction gives a diagram-equivalent description.",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Similar triangles", "zh": "相似三角形"},
+          {"en": "Directed angles", "zh": "有向角"},
+          {"en": "Parallel lines", "zh": "平行线"}
+        ],
+        "steps": [
+          "Let $T\\ne A$ be the second intersection of line $AC_1$ with the circumcircle of $APC$. We shall show that $T$ is exactly the constructed point $B_1$. Directed angles modulo $180^\\circ$ may be used, so the argument does not depend on whether $P$ or $Q$ occurs first along $BC$.",
+          "Because $A,P,B,C_1$ are cyclic and $A,C_1,T$ are collinear, $$\\angle PC_1T=\\angle PC_1A=\\angle PBA=\\angle CBA.$$ Because $A,P,C,T$ are cyclic, $$\\angle C_1TP=\\angle ATP=\\angle ACP=\\angle ACB.$$ Hence $$\\triangle PC_1T\\sim\\triangle ABC,$$ with $P,C_1,T$ corresponding to $A,B,C$.",
+          "The similarity gives $\\angle PTC_1=\\angle ACB$. Since $QP$ lies on $BC$ and $QC_1\\parallel CA$, the angle $\\angle PQC_1$ is supplementary to $\\angle ACB$. Thus $$\\angle PTC_1+\\angle PQC_1=180^\\circ,$$ and $P,Q,C_1,T$ are concyclic.",
+          "In this new circle, $$\\angle TQC_1=\\angle TPC_1.$$ The similarity from the second step gives $\\angle TPC_1=\\angle BAC$. Since $QC_1\\parallel CA$, it follows that $TQ\\parallel AB$.",
+          "Now $T$ lies on the circumcircle of $APC$ and on the line through $Q$ parallel to $AB$. The convexity and opposite-side conditions in the problem select the same non-$Q$ branch as the construction of $B_1$, so $T=B_1$.",
+          "We already proved that $P,Q,C_1,T$ are concyclic. Substituting $T=B_1$ yields the required cyclic quadrilateral $PQC_1B_1$."
+        ],
+        "stepsZh": [
+          "令 $T\\ne A$ 为直线 $AC_1$ 与三角形 $APC$ 外接圆的第二个交点。下面证明 $T$ 正是题设构造的 $B_1$。可统一使用模 $180^\\circ$ 的有向角，因此论证不依赖 $P,Q$ 在 $BC$ 上的先后次序。",
+          "由 $A,P,B,C_1$ 共圆以及 $A,C_1,T$ 共线，$$\\angle PC_1T=\\angle PC_1A=\\angle PBA=\\angle CBA.$$ 又由 $A,P,C,T$ 共圆，$$\\angle C_1TP=\\angle ATP=\\angle ACP=\\angle ACB.$$ 因而 $$\\triangle PC_1T\\sim\\triangle ABC,$$ 对应关系为 $P,C_1,T$ 分别对应 $A,B,C$。",
+          "由相似关系，$\\angle PTC_1=\\angle ACB$。因为 $QP$ 位于直线 $BC$ 上且 $QC_1\\parallel CA$，角 $\\angle PQC_1$ 与 $\\angle ACB$ 互补。因此 $$\\angle PTC_1+\\angle PQC_1=180^\\circ,$$ 从而 $P,Q,C_1,T$ 共圆。",
+          "在这个新圆中，$$\\angle TQC_1=\\angle TPC_1.$$ 第二步的相似关系又给出 $\\angle TPC_1=\\angle BAC$。结合 $QC_1\\parallel CA$，可知 $TQ\\parallel AB$。",
+          "点 $T$ 既在三角形 $APC$ 的外接圆上，又在过 $Q$ 且平行于 $AB$ 的直线上。题设的凸性和异侧条件选取的正是与 $B_1$ 构造相同的非退化分支，因此 $T=B_1$。",
+          "前面已经证明 $P,Q,C_1,T$ 共圆。代入 $T=B_1$，即得 $P,Q,C_1,B_1$ 四点共圆。"
+        ]
+      }
+    ]
+  },
+  "usamo-2005-q4": {
+    "summary": "A square table has four legs $L_1,L_2,L_3,L_4$, each initially of integer length $n$. From leg $L_i$ cut a nonnegative integer length $k_i$ (allowing a remaining length of $0$). Count the ordered quadruples $(k_1,k_2,k_3,k_4)$ for which the four new leg ends can simultaneously touch one plane, so the table is stable.",
+    "summaryZh": "一张正方形桌子的四条腿 $L_1,L_2,L_3,L_4$ 原长均为正整数 $n$。从第 $i$ 条腿末端截去非负整数长度 $k_i$（允许剩余长度为 $0$）。求使四条腿的新端点能够同时落在同一平面上、从而桌子稳定的有序四元组 $(k_1,k_2,k_3,k_4)$ 数量。",
+    "answer": "$$\\frac{(n+1)(2n^2+4n+3)}{3}.$$",
+    "answerZh": "$$\\frac{(n+1)(2n^2+4n+3)}{3}.$$",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2005_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Coplanarity becomes equality of opposite sums",
+        "titleZh": "把共面条件化为对边长度和相等",
+        "credit": "2005 USAMO problem (MAA); site-original bilingual coordinate exposition by DR.WANG, checked against the archived official MAA solution and Evan Chen's notes.",
+        "topics": [
+          {"en": "Coplanar points", "zh": "空间共面"},
+          {"en": "Counting by a shared sum", "zh": "按公共和分类计数"},
+          {"en": "Sums of squares", "zh": "平方和公式"}
+        ],
+        "steps": [
+          "Turn the table upside down and place the four corners of its top at $(1,0),(0,1),(-1,0),(0,-1)$. If the remaining leg lengths are $\\ell_i=n-k_i$, the four leg ends have coordinates $$(1,0,\\ell_1),\\ (0,1,\\ell_2),\\ (-1,0,\\ell_3),\\ (0,-1,\\ell_4).$$ Here $0\\le k_i,\\ell_i\\le n$.",
+          "A plane $z=ax+by+c$ through these four vertical lines gives $$\\ell_1=a+c,\\quad \\ell_2=b+c,\\quad \\ell_3=-a+c,\\quad \\ell_4=-b+c.$$ Thus the four endpoints are coplanar exactly when $$\\ell_1+\\ell_3=\\ell_2+\\ell_4,$$ equivalently $$k_1+k_3=k_2+k_4.\\tag{1}$$",
+          "For $0\\le r\\le2n$, let $a_r$ be the number of ordered pairs $(u,v)$ with $0\\le u,v\\le n$ and $u+v=r$. Then $$a_r=\\begin{cases}r+1,&0\\le r\\le n,\\\\2n-r+1,&n<r\\le2n.\\end{cases}$$",
+          "For a fixed common value $r$ in (1), there are $a_r$ choices for $(k_1,k_3)$ and independently $a_r$ choices for $(k_2,k_4)$. Hence the required number is $$\\sum_{r=0}^{2n}a_r^2=1^2+2^2+\\cdots+n^2+(n+1)^2+n^2+\\cdots+1^2.$$",
+          "Using $\\sum_{j=1}^{n}j^2=n(n+1)(2n+1)/6$, this becomes $$2\\sum_{j=1}^{n}j^2+(n+1)^2=\\boxed{\\frac{(n+1)(2n^2+4n+3)}3}.$$"
+        ],
+        "stepsZh": [
+          "把桌子倒置，并把桌面四个顶点置于 $(1,0),(0,1),(-1,0),(0,-1)$。若截后腿长为 $\\ell_i=n-k_i$，则四个腿端点的坐标为 $$(1,0,\\ell_1),\\ (0,1,\\ell_2),\\ (-1,0,\\ell_3),\\ (0,-1,\\ell_4),$$ 其中 $0\\le k_i,\\ell_i\\le n$。",
+          "若四点位于平面 $z=ax+by+c$ 上，则 $$\\ell_1=a+c,\\quad \\ell_2=b+c,\\quad \\ell_3=-a+c,\\quad \\ell_4=-b+c.$$ 因而四端点共面的充要条件为 $$\\ell_1+\\ell_3=\\ell_2+\\ell_4,$$ 等价地，$$k_1+k_3=k_2+k_4.\\tag{1}$$",
+          "对 $0\\le r\\le2n$，记 $a_r$ 为满足 $0\\le u,v\\le n$ 且 $u+v=r$ 的有序对 $(u,v)$ 数量。于是 $$a_r=\\begin{cases}r+1,&0\\le r\\le n,\\\\2n-r+1,&n<r\\le2n.\\end{cases}$$",
+          "固定式 (1) 的公共和 $r$ 后，$(k_1,k_3)$ 有 $a_r$ 种选择，$(k_2,k_4)$ 也独立地有 $a_r$ 种选择。因此所求总数为 $$\\sum_{r=0}^{2n}a_r^2=1^2+2^2+\\cdots+n^2+(n+1)^2+n^2+\\cdots+1^2.$$",
+          "代入平方和公式 $\\sum_{j=1}^{n}j^2=n(n+1)(2n+1)/6$，得到 $$2\\sum_{j=1}^{n}j^2+(n+1)^2=\\boxed{\\frac{(n+1)(2n^2+4n+3)}3}.$$"
+        ]
+      }
+    ]
+  },
+  "usamo-2005-q5": {
+    "summary": "Let $n>1$. Among $2n$ planar points with no three collinear, exactly $n$ are blue and $n$ are red. A line through one point of each colour is called balancing when, in each of its two open half-planes, the numbers of blue and red points are equal. Prove that at least two balancing lines exist.",
+    "summaryZh": "设 $n>1$。平面上给定 $2n$ 个点，任意三点不共线，其中恰有 $n$ 个蓝点和 $n$ 个红点。一条经过一蓝点和一红点的直线称为平衡线，如果在它两侧的每个开半平面内，蓝点数都等于红点数。证明至少存在两条平衡线。",
+    "answer": "There are at least two distinct balancing lines.",
+    "answerZh": "至少存在两条不同的平衡线。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2005_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Rotate a supporting line about each hull vertex",
+        "titleZh": "绕每个凸包顶点旋转支撑线",
+        "credit": "2005 USAMO problem (MAA); site-original bilingual exposition by DR.WANG, checked against the archived official MAA solution and Evan Chen's convex-hull argument.",
+        "topics": [
+          {"en": "Convex hull", "zh": "凸包"},
+          {"en": "Discrete intermediate value principle", "zh": "离散介值原理"},
+          {"en": "Rotating lines", "zh": "旋转直线"}
+        ],
+        "steps": [
+          "We prove the stronger statement that every vertex $R$ of the convex hull lies on a balancing line. Assume first that $R$ is red; the blue case is obtained by exchanging the colours.",
+          "Choose a supporting line through $R$ with all other points strictly on one side, and rotate it about $R$ through the half-turn that encounters all other points. Label the blue points $B_1,\\ldots,B_n$ in the order in which the rotating line meets them.",
+          "Immediately before meeting $B_i$, let $b_i$ and $r_i$ be the numbers of already crossed blue and red points, excluding $R$. Then $$b_i=i-1,\\qquad0\\le r_1\\le r_2\\le\\cdots\\le r_n\\le n-1.$$ Put $d_i=r_i-b_i$.",
+          "We have $d_1=r_1\\ge0$ and $d_n=r_n-(n-1)\\le0$. Moreover $$d_i-d_{i+1}=(r_i-r_{i+1})+1\\le1,$$ so the integer sequence cannot jump from a positive value to a negative value without attaining $0$. Hence $d_i=0$ for some $i$.",
+          "For this index, one side of line $RB_i$ contains $b_i=r_i$ blue and red points. The other side contains $n-1-b_i$ blue and $n-1-r_i$ red points, also equal. Since the line itself contains the red point $R$ and blue point $B_i$, it is balancing.",
+          "Thus every convex-hull vertex lies on a balancing line. The convex hull has at least three vertices, while no line contains three of the given points. Consequently these vertices cannot all be served by one line, and at least two distinct balancing lines exist."
+        ],
+        "stepsZh": [
+          "先证明更强的结论：凸包的每个顶点 $R$ 都位于某条平衡线上。先设 $R$ 为红点；若 $R$ 为蓝点，只需交换两种颜色。",
+          "取一条经过 $R$ 的支撑线，使其余各点严格位于同一侧，再让该直线绕 $R$ 旋转半周并依次扫过其余点。按相遇顺序把所有蓝点记为 $B_1,\\ldots,B_n$。",
+          "在扫到 $B_i$ 之前，记已经扫过的蓝点数、红点数分别为 $b_i,r_i$，且不计 $R$。于是 $$b_i=i-1,\\qquad0\\le r_1\\le r_2\\le\\cdots\\le r_n\\le n-1.$$ 令 $d_i=r_i-b_i$。",
+          "有 $d_1=r_1\\ge0$，而 $d_n=r_n-(n-1)\\le0$。此外 $$d_i-d_{i+1}=(r_i-r_{i+1})+1\\le1,$$ 所以整数序列不可能从正数越过 $0$ 直接跳到负数。因此某个 $i$ 满足 $d_i=0$。",
+          "对此指标，直线 $RB_i$ 的一侧含有 $b_i=r_i$ 个蓝点和红点；另一侧分别含有 $n-1-b_i$ 个蓝点与 $n-1-r_i$ 个红点，也相等。直线上恰有红点 $R$ 和蓝点 $B_i$，故它是一条平衡线。",
+          "所以每个凸包顶点都在一条平衡线上。凸包至少有三个顶点，而题设保证任意直线至多经过两个给定点，因此不可能由同一条线覆盖所有这些顶点，至少存在两条不同的平衡线。"
+        ]
+      }
+    ]
+  },
+  "usamo-2005-q6": {
+    "summary": "For a positive integer $m$, write $s(m)$ for its decimal digit sum. Call a set $S$ of positive integers $k$-stable if every nonempty subset $X\\subseteq S$ satisfies $$s\\!\\left(\\sum_{x\\in X}x\\right)=k.$$ For $n\\ge2$, let $f(n)$ be the least $k$ for which a $k$-stable set of $n$ integers exists. Prove that fixed constants $0<C_1<C_2$ can be chosen so that $$C_1\\log_{10}n\\le f(n)\\le C_2\\log_{10}n$$ for every $n\\ge2$.",
+    "summaryZh": "对正整数 $m$，记 $s(m)$ 为其十进制各位数字之和。若正整数集合 $S$ 的每个非空子集 $X\\subseteq S$ 都满足 $$s\\!\\left(\\sum_{x\\in X}x\\right)=k,$$ 则称 $S$ 为 $k$-稳定集合。对 $n\\ge2$，令 $f(n)$ 为存在含 $n$ 个整数的 $k$-稳定集合时最小的 $k$。证明存在与 $n$ 无关的常数 $0<C_1<C_2$，使所有 $n\\ge2$ 都满足 $$C_1\\log_{10}n\\le f(n)\\le C_2\\log_{10}n.$$",
+    "answer": "One may take $C_1=9/2$ and $C_2=45$; in particular $f(n)=\\Theta(\\log_{10}n)$.",
+    "answerZh": "可取 $C_1=9/2$、$C_2=45$；特别地，$f(n)=\\Theta(\\log_{10}n)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2005_USAMO_Problems/Problem_6",
+    "methods": [
+      {
+        "title": "A repunit construction and two subset-sum lemmas",
+        "titleZh": "循环 9 构造与两个子集和引理",
+        "credit": "2005 USAMO problem (MAA); site-original bilingual expansion by DR.WANG, checked against the archived official MAA solution and Evan Chen's notes. The constants are made explicit here.",
+        "topics": [
+          {"en": "Digit sums", "zh": "数字和"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Subset sums", "zh": "子集和"},
+          {"en": "Asymptotic bounds", "zh": "渐近界"}
+        ],
+        "steps": [
+          "For the upper bound, let $p$ be the least positive integer with $$10^p\\ge\\frac{n(n+1)}2,$$ and define the $n$-element set $$S=\\{10^p-1,\\ 2(10^p-1),\\ldots,\\ n(10^p-1)\\}.$$",
+          "Every nonempty subset sum equals $t(10^p-1)$ for some $1\\le t\\le n(n+1)/2\\le10^p$. Write $$t(10^p-1)=(t-1)10^p+(10^p-t).$$ The lower block $10^p-t$ is the $p$-digit complement of $t-1$, so the two blocks have total digit sum $9p$. Thus $S$ is $9p$-stable and $f(n)\\le9p$.",
+          "Minimality of $p$ gives $10^p<5n(n+1)$. For $n\\ge2$, $5(n+1)<n^4$, hence $10^p<n^5$ and $$f(n)\\le9p<45\\log_{10}n.\\tag{1}$$",
+          "For the lower bound, first note that every member $a\\in S$ satisfies $a\\equiv s(a)=k\\pmod9$. Applying stability to two distinct members $a,b$ also gives $a+b\\equiv k\\pmod9$. Subtraction yields $b\\equiv0\\pmod9$, and hence $k\\equiv0\\pmod9$. Therefore any stable set with at least two elements has $k\\ge9$.",
+          "We need two lemmas. First, among any $m$ integers there is a nonempty subset whose sum is divisible by $m$: order them as $a_1,\\ldots,a_m$ and inspect the $m$ partial sums modulo $m$. If one is $0$ we are done; otherwise two have the same residue, and their difference is the sum of a nonempty consecutive subcollection.",
+          "Second, every positive multiple $M$ of $10^q-1$ has $s(M)\\ge9q$. If not, choose the least counterexample. It is larger than $10^q-1$. If its highest occupied decimal place is $10^r$ with $r\\ge q$, then $$N=M-10^{r-q}(10^q-1)=M-10^r+10^{r-q}$$ is a smaller positive multiple. Decreasing the leading digit lowers the digit sum by $1$, and adding $10^{r-q}$ increases it by at most $1$, so $s(N)\\le s(M)<9q$, a contradiction.",
+          "Let $q$ be the largest nonnegative integer satisfying $10^q-1\\le n$. If $q\\ge1$, apply the first lemma to any $10^q-1$ elements of a $k$-stable $n$-element set. Their nonempty subset sum is a positive multiple of $10^q-1$, so the second lemma gives $k\\ge9q$. When $q=0$, the already proved bound $k\\ge9$ also implies $k\\ge9q$.",
+          "Since $n<10^{q+1}$, we have $q+1>\\log_{10}n$. Combining $k\\ge9q$ with $k\\ge9$ yields $$f(n)=k\\ge\\max(9q,9)\\ge\\frac{9(q+1)}2>\\frac92\\log_{10}n.\\tag{2}$$ Equations (1) and (2) prove the claim with $C_1=9/2$ and $C_2=45$."
+        ],
+        "stepsZh": [
+          "先证上界。取满足 $$10^p\\ge\\frac{n(n+1)}2$$ 的最小正整数 $p$，并构造含 $n$ 个元素的集合 $$S=\\{10^p-1,\\ 2(10^p-1),\\ldots,\\ n(10^p-1)\\}.$$",
+          "任意非空子集和都可写成 $t(10^p-1)$，其中 $1\\le t\\le n(n+1)/2\\le10^p$。又有 $$t(10^p-1)=(t-1)10^p+(10^p-t).$$ 低位块 $10^p-t$ 正好是 $t-1$ 的 $p$ 位补数，所以两个数块的数字和之和恒为 $9p$。因此 $S$ 是 $9p$-稳定集合，$f(n)\\le9p$。",
+          "$p$ 的最小性给出 $10^p<5n(n+1)$。当 $n\\ge2$ 时，$5(n+1)<n^4$，所以 $10^p<n^5$，从而 $$f(n)\\le9p<45\\log_{10}n.\\tag{1}$$",
+          "再证下界。对稳定集合中的每个元素 $a$，有 $a\\equiv s(a)=k\\pmod9$。对两个不同元素 $a,b$ 使用稳定性，又有 $a+b\\equiv k\\pmod9$。相减得 $b\\equiv0\\pmod9$，进而 $k\\equiv0\\pmod9$。因此只要稳定集合至少含两个元素，就有 $k\\ge9$。",
+          "需要两个引理。第一，任意 $m$ 个整数中都存在非空子集，其和能被 $m$ 整除。把它们排成 $a_1,\\ldots,a_m$，考察模 $m$ 的 $m$ 个部分和；若有一个为 $0$ 即得结论，否则两个部分和同余，它们之差就是一个非空连续子集的和。",
+          "第二，$10^q-1$ 的每个正倍数 $M$ 都满足 $s(M)\\ge9q$。否则取最小反例。它大于 $10^q-1$。若其最高非零位为 $10^r$，其中 $r\\ge q$，则 $$N=M-10^{r-q}(10^q-1)=M-10^r+10^{r-q}$$ 是更小的正倍数。最高位减 $1$ 使数字和减少 $1$，再加 $10^{r-q}$ 至多使数字和增加 $1$，故 $s(N)\\le s(M)<9q$，矛盾。",
+          "令 $q$ 为满足 $10^q-1\\le n$ 的最大非负整数。若 $q\\ge1$，在任意 $k$-稳定的 $n$ 元集合中取 $10^q-1$ 个元素，对它们应用第一个引理，可得一个非空子集，其和为 $10^q-1$ 的正倍数；第二个引理于是给出 $k\\ge9q$。若 $q=0$，前面得到的 $k\\ge9$ 当然也蕴含 $k\\ge9q$。",
+          "由于 $n<10^{q+1}$，有 $q+1>\\log_{10}n$。结合 $k\\ge9q$ 与 $k\\ge9$，得到 $$f(n)=k\\ge\\max(9q,9)\\ge\\frac{9(q+1)}2>\\frac92\\log_{10}n.\\tag{2}$$ 式 (1)、(2) 证明可取 $C_1=9/2$、$C_2=45$。"
+        ]
+      }
+    ]
+  }
+}
