@@ -1,0 +1,214 @@
+{
+  "imo-1995-q1": {
+    "summary": "Four distinct collinear points occur in the order $A,B,C,D$. The circles with diameters $AC$ and $BD$ meet at $X,Y$, and $XY$ meets $BC$ at $Z$. Choose $P\\in XY$, $P\\ne Z$. Line $CP$ meets the first circle again at $M$, and line $BP$ meets the second circle again at $N$. Prove that $AM,DN,XY$ are concurrent.",
+    "summaryZh": "四个不同共线点依次为 $A,B,C,D$。以 $AC,BD$ 为直径的两圆交于 $X,Y$，直线 $XY$ 与 $BC$ 交于 $Z$。在 $XY$ 上任取 $P\\ne Z$；直线 $CP$ 与第一圆再次交于 $M$，直线 $BP$ 与第二圆再次交于 $N$。证明 $AM,DN,XY$ 三线共点。",
+    "answer": "$AM$ and $DN$ meet $XY$ at the same point.",
+    "answerZh": "$AM$ 与 $DN$ 在 $XY$ 上交于同一点。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1995/1995_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Put the radical axis on a coordinate axis",
+        "titleZh": "把根轴设为坐标轴",
+        "topics": [
+          {"en": "Radical axis", "zh": "根轴"},
+          {"en": "Thales' theorem", "zh": "泰勒斯定理"},
+          {"en": "Coordinate geometry", "zh": "解析几何"}
+        ],
+        "steps": [
+          "The two circle centers lie on line $AD$, and their common chord $XY$ is perpendicular to the line of centers. Hence $XY\\perp AD$. The radical-axis point $Z=XY\\cap AD$ lies inside both circles and therefore strictly between $B$ and $C$.",
+          "Take $Z=(0,0)$, line $AD$ as the $x$-axis, and $XY$ as the $y$-axis. Write $$A=(-a,0),\\ B=(-b,0),\\ C=(c,0),\\ D=(d,0),\\ P=(0,p),$$ where $a>b>0$, $d>c>0$, and $p\\ne0$.",
+          "Applying the intersecting-chords theorem at $Z$ in the two circles gives $$ZA\\cdot ZC=ZX\\cdot ZY=ZB\\cdot ZD,$$ so $$ac=bd.\\tag{1}$$",
+          "Since $AC$ is a diameter and $M$ lies on its circle, $\\angle AMC=90^\\circ$. Thus $AM\\perp CP$. A direction vector for $CP$ is $(-c,p)$, so the line through $A$ perpendicular to it has equation $$-c(x+a)+py=0.$$",
+          "Likewise $\\angle BND=90^\\circ$, hence $DN\\perp BP$. A direction vector for $BP$ is $(b,p)$, so $$b(x-d)+py=0$$ is the equation of $DN$.",
+          "On $XY$ one has $x=0$. The two equations show that $AM$ and $DN$ meet $XY$ at $(0,ac/p)$ and $(0,bd/p)$, respectively. These points coincide by (1), proving the required concurrence. The argument also covers $P=X$ or $P=Y$."
+        ],
+        "stepsZh": [
+          "两圆圆心都在直线 $AD$ 上，而公共弦 $XY$ 垂直于圆心连线，因此 $XY\\perp AD$。根轴与 $AD$ 的交点 $Z$ 位于两圆内部，从而严格位于 $B,C$ 之间。",
+          "取 $Z=(0,0)$，以 $AD$ 为 $x$ 轴、$XY$ 为 $y$ 轴。记 $$A=(-a,0),\\ B=(-b,0),\\ C=(c,0),\\ D=(d,0),\\ P=(0,p),$$ 其中 $a>b>0$、$d>c>0$、$p\\ne0$。",
+          "在两个圆内分别对点 $Z$ 使用相交弦定理，得到 $$ZA\\cdot ZC=ZX\\cdot ZY=ZB\\cdot ZD,$$ 因而 $$ac=bd.\\tag{1}$$",
+          "因为 $AC$ 是直径且 $M$ 在该圆上，所以 $\\angle AMC=90^\\circ$，即 $AM\\perp CP$。$CP$ 的方向向量为 $(-c,p)$，故经过 $A$ 且垂直于它的直线方程为 $$-c(x+a)+py=0.$$",
+          "同理，$\\angle BND=90^\\circ$，所以 $DN\\perp BP$。$BP$ 的方向向量为 $(b,p)$，从而 $DN$ 的方程为 $$b(x-d)+py=0.$$",
+          "在 $XY$ 上有 $x=0$。由两个方程，$AM,DN$ 与 $XY$ 的交点分别为 $(0,ac/p)$ 与 $(0,bd/p)$；由式（1）两点相同，三线共点得证。论证也包含 $P=X$ 或 $P=Y$ 的情形。"
+        ],
+        "credit": "Official IMO 1995 problem; site-original bilingual coordinate proof, checked against the standard radical-axis solution."
+      }
+    ]
+  },
+  "imo-1995-q2": {
+    "summary": "Let $a,b,c$ be positive real numbers with $abc=1$. Prove $$\\frac1{a^3(b+c)}+\\frac1{b^3(c+a)}+\\frac1{c^3(a+b)}\\ge\\frac32.$$",
+    "summaryZh": "设 $a,b,c$ 为满足 $abc=1$ 的正实数。证明 $$\\frac1{a^3(b+c)}+\\frac1{b^3(c+a)}+\\frac1{c^3(a+b)}\\ge\\frac32.$$",
+    "answer": "The lower bound is $3/2$, with equality exactly at $a=b=c=1$.",
+    "answerZh": "下界为 $3/2$，且等号当且仅当 $a=b=c=1$ 时成立。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1995/1995_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reciprocal substitution followed by Cauchy",
+        "titleZh": "倒数代换后使用柯西不等式",
+        "topics": [
+          {"en": "Cauchy-Schwarz inequality", "zh": "柯西不等式"},
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"},
+          {"en": "Reciprocal substitution", "zh": "倒数代换"}
+        ],
+        "steps": [
+          "Set $x=1/a$, $y=1/b$, and $z=1/c$. Then $xyz=1$.",
+          "Using $yz=1/x$, transform the first summand as $$\\frac1{a^3(b+c)}=\\frac{x^3}{1/y+1/z}=\\frac{x^3yz}{y+z}=\\frac{x^2}{y+z}.$$ The other two terms transform cyclically.",
+          "Therefore the left side equals $$S=\\frac{x^2}{y+z}+\\frac{y^2}{z+x}+\\frac{z^2}{x+y}.$$",
+          "By Cauchy-Schwarz in Engel form, $$S\\bigl((y+z)+(z+x)+(x+y)\\bigr)\\ge(x+y+z)^2.$$",
+          "The second factor is $2(x+y+z)$, so positivity gives $$S\\ge\\frac{x+y+z}{2}.$$",
+          "Finally AM-GM and $xyz=1$ give $x+y+z\\ge3\\sqrt[3]{xyz}=3$. Thus $S\\ge3/2$. Equality in both inequalities requires $x=y=z=1$, equivalently $a=b=c=1$."
+        ],
+        "stepsZh": [
+          "令 $x=1/a$、$y=1/b$、$z=1/c$，则 $xyz=1$。",
+          "利用 $yz=1/x$，把第一项化为 $$\\frac1{a^3(b+c)}=\\frac{x^3}{1/y+1/z}=\\frac{x^3yz}{y+z}=\\frac{x^2}{y+z}.$$ 其余两项循环同理。",
+          "因此原式左端等于 $$S=\\frac{x^2}{y+z}+\\frac{y^2}{z+x}+\\frac{z^2}{x+y}.$$",
+          "由柯西不等式的 Engel 形式，$$S\\bigl((y+z)+(z+x)+(x+y)\\bigr)\\ge(x+y+z)^2.$$",
+          "第二个因子为 $2(x+y+z)$，由正性可约去，得到 $$S\\ge\\frac{x+y+z}{2}.$$",
+          "最后由 AM-GM 和 $xyz=1$，$x+y+z\\ge3\\sqrt[3]{xyz}=3$，故 $S\\ge3/2$。两个不等式同时取等当且仅当 $x=y=z=1$，即 $a=b=c=1$。"
+        ],
+        "credit": "Official IMO 1995 problem; site-original bilingual Cauchy-AM-GM proof."
+      }
+    ]
+  },
+  "imo-1995-q3": {
+    "summary": "Determine all integers $n>3$ for which there exist $n$ planar points $A_1,\\ldots,A_n$, no three collinear, and real numbers $r_1,\\ldots,r_n$ such that every triangle $A_iA_jA_k$ has area $r_i+r_j+r_k$.",
+    "summaryZh": "求所有整数 $n>3$，使平面上存在 $n$ 个任意三点不共线的点 $A_1,\\ldots,A_n$，以及实数 $r_1,\\ldots,r_n$，满足每个三角形 $A_iA_jA_k$ 的面积都等于 $r_i+r_j+r_k$。",
+    "answer": "$n=4$ only.",
+    "answerZh": "仅有 $n=4$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1995/1995_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Classify the convex hull of five points",
+        "titleZh": "按五点凸包的顶点数分类",
+        "topics": [
+          {"en": "Convex hull", "zh": "凸包"},
+          {"en": "Area decomposition", "zh": "面积分割"},
+          {"en": "Case analysis", "zh": "分类讨论"}
+        ],
+        "steps": [
+          "For $n=4$, take a unit square and assign $r_i=1/6$ to each vertex. Every triangle of three vertices has area $1/2$, so $n=4$ works. It remains to exclude five points; that also excludes every larger $n$ by taking any five-point subset.",
+          "Write $[XYZ]=x+y+z$, where lower-case letters denote the assigned numbers. Two facts follow from area addition. For a convex quadrilateral $XYZW$ in cyclic order, comparing its diagonal decompositions gives $x+z=y+w$. If $P$ lies inside $\\triangle XYZ$, comparing the whole area with the three subtriangles gives $$x+y+z+3p=0,\\tag{1}$$ so $p<0$.",
+          "If the five-point convex hull is a triangle $ABC$, the two interior points $P,Q$ satisfy $p=q=-(a+b+c)/3$ by (1). Hence $$[APQ]+[BPQ]+[CPQ]=a+b+c+3p+3q=-(a+b+c)<0,$$ contradicting positivity.",
+          "If the hull is a quadrilateral $ABCD$ with interior point $P$, relabel cyclically so that $P$ lies inside both $ABC$ and $ABD$. Formula (1) gives $c=d$, while the quadrilateral relation gives $a=b$. Put $a=b=x$, $c=d=y$. Then $2x+y+3p=0$. Computing the quadrilateral area by a diagonal and by the four triangles from $P$ gives $3(x+y)=4(x+y+p)$, or $x+y+4p=0$. Thus $x=p<0$, and $[ABP]=3p<0$, impossible.",
+          "If the hull is a pentagon $ABCDE$, apply the quadrilateral relation to $ABCD,ABCE,ABDE,ACDE$. The resulting equations force $$a=b=c=d=e.$$ Therefore $[ABC]=[ABD]=[ABE]$.",
+          "The last three triangles have common base $AB$, and $C,D,E$ lie on the same side of its line because $AB$ is a hull edge. Equal areas force equal perpendicular distances to $AB$, so $C,D,E$ lie on one line parallel to $AB$, contradicting the no-three-collinear condition.",
+          "All possible convex hulls of five points lead to contradictions. Hence no $n\\ge5$ works, while the square construction proves that the unique answer is $n=4$."
+        ],
+        "stepsZh": [
+          "当 $n=4$ 时，取单位正方形四个顶点，并令每个 $r_i=1/6$。任取三个顶点所得三角形面积都是 $1/2$，所以 $n=4$ 可行。以下只需排除五点；因为更大的可行构型任选五点仍应可行，这也会排除所有更大的 $n$。",
+          "记 $[XYZ]=x+y+z$，其中小写字母表示相应点所配的实数。面积相加给出两个结论：若 $XYZW$ 依次构成凸四边形，比较两条对角线的分割可得 $x+z=y+w$；若 $P$ 位于 $\\triangle XYZ$ 内，则比较整体与三个小三角形可得 $$x+y+z+3p=0,\\tag{1}$$ 特别地 $p<0$。",
+          "若五点凸包为三角形 $ABC$，两个内点 $P,Q$ 由式（1）满足 $p=q=-(a+b+c)/3$。于是 $$[APQ]+[BPQ]+[CPQ]=a+b+c+3p+3q=-(a+b+c)<0,$$ 与面积均为正矛盾。",
+          "若凸包为四边形 $ABCD$，内点为 $P$，可循环重命名使 $P$ 同时位于 $ABC,ABD$ 内。式（1）给出 $c=d$，四边形关系给出 $a=b$。令 $a=b=x$、$c=d=y$，则 $2x+y+3p=0$。分别用一条对角线及从 $P$ 出发的四个三角形计算四边形面积，得到 $3(x+y)=4(x+y+p)$，即 $x+y+4p=0$。故 $x=p<0$，进而 $[ABP]=3p<0$，矛盾。",
+          "若凸包为五边形 $ABCDE$，分别对四边形 $ABCD,ABCE,ABDE,ACDE$ 使用上述关系，所得方程迫使 $$a=b=c=d=e.$$ 因此 $[ABC]=[ABD]=[ABE]$。",
+          "这三个三角形有共同底边 $AB$，且因 $AB$ 是凸包边，$C,D,E$ 都在直线 $AB$ 同一侧。面积相等说明它们到 $AB$ 的垂直距离相等，于是 $C,D,E$ 位于一条平行于 $AB$ 的直线上，与任意三点不共线矛盾。",
+          "五点凸包的所有可能性均被排除，所以 $n\\ge5$ 都不成立；结合正方形构造，唯一答案为 $n=4$。"
+        ],
+        "credit": "Official IMO 1995 problem; site-original expanded bilingual convex-hull proof, checked against the Scholes archive solution."
+      }
+    ]
+  },
+  "imo-1995-q4": {
+    "summary": "Find the maximum possible $x_0$ for a sequence of positive reals $x_0,x_1,\\ldots,x_{1995}$ with $x_0=x_{1995}$ and $$x_{i-1}+\\frac2{x_{i-1}}=2x_i+\\frac1{x_i}\\qquad(1\\le i\\le1995).$$",
+    "summaryZh": "求 $x_0$ 的最大可能值，使存在正实数列 $x_0,x_1,\\ldots,x_{1995}$，满足 $x_0=x_{1995}$，且 $$x_{i-1}+\\frac2{x_{i-1}}=2x_i+\\frac1{x_i}\\qquad(1\\le i\\le1995).$$",
+    "answer": "$2^{997}$.",
+    "answerZh": "$2^{997}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1995/1995_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Factor each step and take logarithms",
+        "titleZh": "逐步因式分解并取对数",
+        "topics": [
+          {"en": "Recurrence relations", "zh": "递推关系"},
+          {"en": "Affine transformations", "zh": "仿射变换"},
+          {"en": "Parity", "zh": "奇偶性"}
+        ],
+        "steps": [
+          "Multiply the recurrence by $x_{i-1}x_i$ and factor: $$(x_{i-1}-2x_i)(x_{i-1}x_i-1)=0.$$ Thus at each step either $x_i=x_{i-1}/2$ or $x_i=1/x_{i-1}$.",
+          "Put $y_i=\\log_2x_i$. The two moves become $$y_i=y_{i-1}-1\\quad\\text{or}\\quad y_i=-y_{i-1}.$$ Let $s$ be the number of subtractions and $r$ the number of negations, so $s+r=1995$.",
+          "After composing all moves, $$y_{1995}=(-1)^r y_0+c,$$ where $c$ is a sum of $s$ signs $\\pm1$. Hence $|c|\\le s$ and $c\\equiv s\\pmod2$.",
+          "If $r$ were even, the closing condition $y_{1995}=y_0$ would force $c=0$, whence $s$ would be even. But then $r+s$ would be even, contradicting $1995$. Therefore $r$ is odd.",
+          "Now $r\\ge1$, so $s\\le1994$, and closure gives $2y_0=c\\le s\\le1994$. Thus $y_0\\le997$ and $$x_0\\le2^{997}.$$",
+          "The bound is attained by $$x_i=2^{997-i}\\quad(0\\le i\\le1994),\\qquad x_{1995}=2^{997}.$$ The first $1994$ moves halve the term, while the last takes the reciprocal of $x_{1994}=2^{-997}$. Hence every recurrence holds and the maximum is $2^{997}$."
+        ],
+        "stepsZh": [
+          "把递推式乘以 $x_{i-1}x_i$ 并因式分解：$$(x_{i-1}-2x_i)(x_{i-1}x_i-1)=0.$$ 因而每一步都有 $x_i=x_{i-1}/2$ 或 $x_i=1/x_{i-1}$。",
+          "令 $y_i=\\log_2x_i$，两种变换成为 $$y_i=y_{i-1}-1\\quad\\text{或}\\quad y_i=-y_{i-1}.$$ 设减一操作有 $s$ 次、变号操作有 $r$ 次，则 $s+r=1995$。",
+          "复合全部操作后，$$y_{1995}=(-1)^r y_0+c,$$ 其中 $c$ 是 $s$ 个 $\\pm1$ 之和。因此 $|c|\\le s$，且 $c\\equiv s\\pmod2$。",
+          "若 $r$ 为偶数，闭合条件 $y_{1995}=y_0$ 将推出 $c=0$，进而 $s$ 为偶数；于是 $r+s$ 为偶数，与 $1995$ 矛盾。所以 $r$ 必为奇数。",
+          "此时 $r\\ge1$，故 $s\\le1994$；闭合条件给出 $2y_0=c\\le s\\le1994$。所以 $y_0\\le997$，即 $$x_0\\le2^{997}.$$",
+          "下界可由如下数列达到：$$x_i=2^{997-i}\\quad(0\\le i\\le1994),\\qquad x_{1995}=2^{997}.$$ 前 $1994$ 步均为减半，最后一步把 $x_{1994}=2^{-997}$ 取倒数。因此所有递推式均成立，最大值为 $2^{997}$。"
+        ],
+        "credit": "Official IMO 1995 problem; site-original bilingual logarithmic proof, independently checked by composing the two allowed moves."
+      }
+    ]
+  },
+  "imo-1995-q5": {
+    "summary": "A convex hexagon $ABCDEF$ satisfies $AB=BC=CD$, $DE=EF=FA$, and $\\angle BCD=\\angle EFA=60^\\circ$. Interior points $G,H$ satisfy $\\angle AGB=\\angle DHE=120^\\circ$. Prove $$AG+GB+GH+DH+HE\\ge CF.$$",
+    "summaryZh": "凸六边形 $ABCDEF$ 满足 $AB=BC=CD$、$DE=EF=FA$，且 $\\angle BCD=\\angle EFA=60^\\circ$。内点 $G,H$ 满足 $\\angle AGB=\\angle DHE=120^\\circ$。证明 $$AG+GB+GH+DH+HE\\ge CF.$$",
+    "answer": "$AG+GB+GH+DH+HE\\ge CF$.",
+    "answerZh": "$AG+GB+GH+DH+HE\\ge CF$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1995/1995_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Reflect, rotate, and straighten the five lengths",
+        "titleZh": "反射、旋转并把五段长度拉成折线",
+        "topics": [
+          {"en": "Equilateral triangles", "zh": "等边三角形"},
+          {"en": "Rigid transformations", "zh": "刚性变换"},
+          {"en": "Triangle inequality", "zh": "三角不等式"}
+        ],
+        "steps": [
+          "Because $BC=CD$ and $\\angle BCD=60^\\circ$, triangle $BCD$ is equilateral. Likewise $EFA$ is equilateral. Hence $AB=BD$ and $EA=ED$, so both $B,E$ lie on the perpendicular bisector of $AD$.",
+          "Reflection in $BE$ therefore interchanges $A,D$. Let $P,Q$ be the reflections of $C,F$ in $BE$. Reflecting the two equilateral triangles shows that $ABP$ and $DEQ$ are equilateral, while reflection preserves distance, so $$PQ=CF.$$",
+          "Rotate the plane about $A$ through $60^\\circ$ in the direction sending $B$ to $P$, and denote the image of $G$ by $G_1$. Then $PG_1=BG$.",
+          "Also $AG=AG_1$ and $\\angle GAG_1=60^\\circ$, so triangle $AGG_1$ is equilateral and $$G_1G=AG.$$ The given $120^\\circ$ angle selects the rotation orientation that places these segments in the required chain.",
+          "Similarly rotate about $D$ through $60^\\circ$ in the direction sending $E$ to $Q$, and let $H_1$ be the image of $H$. Then $$HH_1=DH,\\qquad H_1Q=HE.$$",
+          "Apply the polygonal triangle inequality to the path $P\\to G_1\\to G\\to H\\to H_1\\to Q$: $$CF=PQ\\le PG_1+G_1G+GH+HH_1+H_1Q=GB+AG+GH+DH+HE.$$ This is exactly the desired inequality."
+        ],
+        "stepsZh": [
+          "由 $BC=CD$ 且 $\\angle BCD=60^\\circ$，三角形 $BCD$ 为等边三角形；同理 $EFA$ 也为等边三角形。因此 $AB=BD$、$EA=ED$，所以 $B,E$ 都在 $AD$ 的垂直平分线上。",
+          "于是关于 $BE$ 的反射交换 $A,D$。设 $P,Q$ 分别为 $C,F$ 关于 $BE$ 的对称点。反射两个等边三角形可知 $ABP,DEQ$ 都是等边三角形；又因反射保距，$$PQ=CF.$$",
+          "以 $A$ 为中心作 $60^\\circ$ 旋转，方向取为把 $B$ 送到 $P$，并把 $G$ 的像记为 $G_1$。由旋转保距，$PG_1=BG$。",
+          "又有 $AG=AG_1$ 且 $\\angle GAG_1=60^\\circ$，所以三角形 $AGG_1$ 为等边三角形，$$G_1G=AG.$$ 题设的 $120^\\circ$ 角保证所选旋转方向把这些线段接成所需折线。",
+          "同理，以 $D$ 为中心作把 $E$ 送到 $Q$ 的 $60^\\circ$ 旋转，设 $H$ 的像为 $H_1$，则 $$HH_1=DH,\\qquad H_1Q=HE.$$",
+          "对折线路径 $P\\to G_1\\to G\\to H\\to H_1\\to Q$ 使用三角不等式：$$CF=PQ\\le PG_1+G_1G+GH+HH_1+H_1Q=GB+AG+GH+DH+HE.$$ 这正是所证不等式。"
+        ],
+        "credit": "Official IMO 1995 problem; bilingual expansion of the reflection-rotation solution checked against the Scholes archive."
+      }
+    ]
+  },
+  "imo-1995-q6": {
+    "summary": "Let $p$ be an odd prime. How many $p$-element subsets of $\\{1,2,\\ldots,2p\\}$ have element sum divisible by $p$?",
+    "summaryZh": "设 $p$ 为奇素数。集合 $\\{1,2,\\ldots,2p\\}$ 的 $p$ 元子集中，有多少个子集的元素和能被 $p$ 整除？",
+    "answer": "$\\displaystyle\\frac{\\binom{2p}{p}+2p-2}{p}$.",
+    "answerZh": "$\\displaystyle\\frac{\\binom{2p}{p}+2p-2}{p}$。",
+    "sourceUrl": "https://www.imo-official.org/assets/documents/problems/1995/1995_eng.pdf#page=1",
+    "methods": [
+      {
+        "title": "Partition subsets into cyclic orbits",
+        "titleZh": "把子集分成循环置换轨道",
+        "topics": [
+          {"en": "Group actions", "zh": "群作用"},
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Orbit counting", "zh": "轨道计数"}
+        ],
+        "steps": [
+          "Split the ground set into $L=\\{1,\\ldots,p\\}$ and $R=\\{p+1,\\ldots,2p\\}$. The two exceptional $p$-subsets $L,R$ both have sum divisible by $p$ because $p$ is odd.",
+          "Every other $p$-subset contains exactly $k$ elements of $L$ for some $1\\le k\\le p-1$. Let $T$ cyclically send $1\\mapsto2\\mapsto\\cdots\\mapsto p\\mapsto1$ and fix every element of $R$.",
+          "Modulo $p$, applying $T$ increases each selected element of $L$ by $1$ and leaves the other elements fixed. Therefore $$s(T(A))\\equiv s(A)+k\\pmod p,$$ and more generally $s(T^j(A))\\equiv s(A)+jk\\pmod p$.",
+          "Since $p$ is prime and $1\\le k<p$, the residues for $j=0,1,\\ldots,p-1$ are all distinct. Thus the orbit of $A$ has $p$ distinct subsets, and exactly one member has sum divisible by $p$.",
+          "These orbits partition all $\\binom{2p}{p}-2$ nonexceptional subsets, so they contribute exactly $$(\\binom{2p}{p}-2)/p$$ qualifying subsets.",
+          "Adding the two exceptional subsets gives $$2+\\frac{\\binom{2p}{p}-2}{p}=\\boxed{\\frac{\\binom{2p}{p}+2p-2}{p}}.$$"
+        ],
+        "stepsZh": [
+          "把原集合分成 $L=\\{1,\\ldots,p\\}$ 与 $R=\\{p+1,\\ldots,2p\\}$。两个特殊的 $p$ 元子集 $L,R$ 的元素和都能被 $p$ 整除，因为 $p$ 为奇数。",
+          "其余每个 $p$ 元子集恰含 $L$ 中的 $k$ 个元素，其中 $1\\le k\\le p-1$。定义置换 $T$：在 $L$ 上循环作用 $1\\mapsto2\\mapsto\\cdots\\mapsto p\\mapsto1$，并固定 $R$ 的每个元素。",
+          "模 $p$ 意义下，应用 $T$ 使每个被选中的 $L$ 元素增加 $1$，其余元素不变。因此 $$s(T(A))\\equiv s(A)+k\\pmod p,$$ 更一般地，$s(T^j(A))\\equiv s(A)+jk\\pmod p$。",
+          "由于 $p$ 为素数且 $1\\le k<p$，当 $j=0,1,\\ldots,p-1$ 时这些剩余类互不相同。因此 $A$ 的轨道含 $p$ 个不同子集，其中恰有一个的元素和能被 $p$ 整除。",
+          "这些轨道分割全部 $\\binom{2p}{p}-2$ 个非特殊子集，所以它们共贡献 $$(\\binom{2p}{p}-2)/p$$ 个符合条件的子集。",
+          "再加上两个特殊子集，所求数目为 $$2+\\frac{\\binom{2p}{p}-2}{p}=\\boxed{\\frac{\\binom{2p}{p}+2p-2}{p}}.$$"
+        ],
+        "credit": "Official IMO 1995 problem; site-original bilingual orbit-counting proof, checked against the standard cyclic-shift solution."
+      }
+    ]
+  }
+}
