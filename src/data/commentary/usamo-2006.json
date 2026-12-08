@@ -1,0 +1,219 @@
+{
+  "usamo-2006-q1": {
+    "summary": "Let $p$ be prime and let $0<s<p$ be an integer. Prove that there are integers $0<m<n<p$ satisfying $$\\left\\{\\frac{sm}{p}\\right\\}<\\left\\{\\frac{sn}{p}\\right\\}<\\frac{s}{p}$$ if and only if $s\\nmid(p-1)$. Here $\\{x\\}=x-\\lfloor x\\rfloor$ is the fractional part of $x$.",
+    "summaryZh": "设 $p$ 为素数，整数 $s$ 满足 $0<s<p$。证明：存在整数 $0<m<n<p$ 使得 $$\\left\\{\\frac{sm}{p}\\right\\}<\\left\\{\\frac{sn}{p}\\right\\}<\\frac{s}{p}$$ 当且仅当 $s\\nmid(p-1)$。其中 $\\{x\\}=x-\\lfloor x\\rfloor$ 表示 $x$ 的小数部分。",
+    "answer": "Such $m,n$ exist exactly when $s$ does not divide $p-1$.",
+    "answerZh": "这样的 $m,n$ 存在当且仅当 $s$ 不整除 $p-1$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2006_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Order the small residues",
+        "titleZh": "排列小于 $s$ 的余数",
+        "credit": "2006 USAMO problem (MAA); original bilingual exposition by DR.WANG, checked against the official MAA solutions and Evan Chen's solution notes.",
+        "topics": [
+          {"en": "Modular residues", "zh": "模余数"},
+          {"en": "Fractional parts", "zh": "小数部分"},
+          {"en": "Ceiling function", "zh": "上取整函数"}
+        ],
+        "steps": [
+          "Because $1\\le x<p$ and $p\\nmid s$, the fractional part $\\{sx/p\\}$ is $r/p$, where $r$ is the nonzero residue of $sx$ modulo $p$. Thus the values below $s/p$ correspond exactly to the residues $1,2,\\ldots,s-1$.",
+          "First suppose $s\\mid(p-1)$ and put $d=(p-1)/s$. For $1\\le j<s$, $$s(p-jd)=sp-j(p-1)\\equiv j\\pmod p.$$ Hence residue $j$ occurs at the unique index $p-jd$.",
+          "As $j$ increases, the index $p-jd$ decreases. Therefore, among all indices whose fractional parts are below $s/p$, a smaller fractional part always occurs at a larger index. It is impossible to have both $m<n$ and $\\{sm/p\\}<\\{sn/p\\}<s/p$.",
+          "Conversely, suppose $s\\nmid(p-1)$ and set $m=\\lceil p/s\\rceil$. For $1\\le x<m$, one has $sx<p$ and hence $\\{sx/p\\}=sx/p\\ge s/p$. At $x=m$, $$0<sm-p<s,$$ so $m$ is the first positive index whose fractional part is below $s/p$.",
+          "There is a unique $n\\in\\{1,\\ldots,p-1\\}$ such that $sn\\equiv s-1\\pmod p$. Its fractional part is $(s-1)/p<s/p$, so the minimality of $m$ gives $n\\ge m$. Equality would imply $sm-p=s-1$, or $(m-1)s=p-1$, contrary to $s\\nmid(p-1)$. Hence $n>m$.",
+          "Finally, $sm-p$ is an integer in $\\{1,\\ldots,s-1\\}$ but is not $s-1$, so $$\\left\\{\\frac{sm}{p}\\right\\}=\\frac{sm-p}{p}<\\frac{s-1}{p}=\\left\\{\\frac{sn}{p}\\right\\}<\\frac{s}{p}.$$ These $m,n$ have all the required properties."
+        ],
+        "stepsZh": [
+          "因为 $1\\le x<p$ 且 $p\\nmid s$，小数部分 $\\{sx/p\\}$ 等于 $r/p$，其中 $r$ 是 $sx$ 模 $p$ 的非零余数。因此小于 $s/p$ 的值恰好对应余数 $1,2,\\ldots,s-1$。",
+          "先设 $s\\mid(p-1)$，并令 $d=(p-1)/s$。对 $1\\le j<s$，$$s(p-jd)=sp-j(p-1)\\equiv j\\pmod p.$$ 所以余数 $j$ 对应的唯一指标是 $p-jd$。",
+          "随着 $j$ 增大，指标 $p-jd$ 反而减小。因此在小数部分小于 $s/p$ 的所有指标中，较小的小数部分总在较大的指标处出现，不可能同时满足 $m<n$ 与 $\\{sm/p\\}<\\{sn/p\\}<s/p$。",
+          "反过来，设 $s\\nmid(p-1)$，取 $m=\\lceil p/s\\rceil$。当 $1\\le x<m$ 时，$sx<p$，故 $\\{sx/p\\}=sx/p\\ge s/p$；而在 $x=m$ 时，$$0<sm-p<s,$$ 所以 $m$ 是第一个使小数部分小于 $s/p$ 的正指标。",
+          "存在唯一的 $n\\in\\{1,\\ldots,p-1\\}$ 使 $sn\\equiv s-1\\pmod p$。它的小数部分为 $(s-1)/p<s/p$，由 $m$ 的最小性知 $n\\ge m$。若 $n=m$，则 $sm-p=s-1$，即 $(m-1)s=p-1$，这与 $s\\nmid(p-1)$ 矛盾。因此 $n>m$。",
+          "$sm-p$ 是 $\\{1,\\ldots,s-1\\}$ 中的整数，但不等于 $s-1$，所以 $$\\left\\{\\frac{sm}{p}\\right\\}=\\frac{sm-p}{p}<\\frac{s-1}{p}=\\left\\{\\frac{sn}{p}\\right\\}<\\frac{s}{p}.$$ 这就构造出了所需的 $m,n$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2006-q2": {
+    "summary": "For a positive integer $k$, find the minimum value of $N$ for which there is a set of $2k+1$ distinct positive integers whose total sum is greater than $N$, while every $k$-element subset has sum at most $N/2$.",
+    "summaryZh": "给定正整数 $k$，求 $N$ 的最小值，使得存在一个由 $2k+1$ 个互不相同的正整数组成的集合，其总和大于 $N$，但任意 $k$ 元子集的元素和至多为 $N/2$。",
+    "answer": "$N=2k^3+3k^2+3k=k(2k^2+3k+3)$.",
+    "answerZh": "$N=2k^3+3k^2+3k=k(2k^2+3k+3)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2006_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Match the two middle-element bounds",
+        "titleZh": "比较中间项的上下界",
+        "credit": "2006 USAMO problem (MAA); original bilingual exposition by DR.WANG, checked against the official MAA solution.",
+        "topics": [
+          {"en": "Extremal construction", "zh": "极值构造"},
+          {"en": "Ordered integer sets", "zh": "有序整数集合"},
+          {"en": "Bounding sums", "zh": "和式估计"}
+        ],
+        "steps": [
+          "Let $$N_0=2k^3+3k^2+3k$$ and take the consecutive set $$A=\\{k^2+1,k^2+2,\\ldots,k^2+2k+1\\}.$$ Its total is $$(2k+1)(k^2+k+1)=N_0+1>N_0.$$",
+          "The largest possible sum of a $k$-element subset of $A$ is the sum of its largest $k$ entries: $$\\sum_{j=k+2}^{2k+1}(k^2+j)=\\frac{N_0}{2}.$$ Thus $N_0$ is attainable.",
+          "For the lower bound, suppose $N<N_0$ works and list the set as $$a_1<a_2<\\cdots<a_{2k+1}.$$ The largest $k$ elements have sum at most $N/2$, while the first $k+1$ elements have sum greater than $N/2$, because the total sum exceeds $N$.",
+          "Distinctness gives $a_{k+1+j}\\ge a_{k+1}+j$ for $1\\le j\\le k$. Therefore $$k a_{k+1}+\\frac{k(k+1)}2\\le\\sum_{j=k+2}^{2k+1}a_j\\le\\frac N2,$$ or $$2k a_{k+1}\\le N-k^2-k.\\tag{1}$$",
+          "Since $N<N_0$, inequality (1) gives $a_{k+1}<k^2+k+1$, hence the integral middle term satisfies $a_{k+1}\\le k^2+k$. Combining this with (1), $$2(k+1)a_{k+1}\\le N-k^2-k+2(k^2+k)=N+k^2+k.\\tag{2}$$",
+          "On the other hand, the first $k+1$ distinct positive integers ending at $a_{k+1}$ are at most $a_{k+1}-k,\\ldots,a_{k+1}$. Hence $$\\frac N2<\\sum_{j=1}^{k+1}a_j\\le(k+1)a_{k+1}-\\frac{k(k+1)}2,$$ which says $$2(k+1)a_{k+1}>N+k^2+k,$$ contradicting (2). Therefore no smaller $N$ works, and $N=N_0$."
+        ],
+        "stepsZh": [
+          "令 $$N_0=2k^3+3k^2+3k,$$ 并取连续整数集合 $$A=\\{k^2+1,k^2+2,\\ldots,k^2+2k+1\\}.$$ 它的总和为 $$(2k+1)(k^2+k+1)=N_0+1>N_0.$$",
+          "$A$ 的任意 $k$ 元子集中，最大元素和由最大的 $k$ 个元素取得：$$\\sum_{j=k+2}^{2k+1}(k^2+j)=\\frac{N_0}{2}.$$ 因此 $N_0$ 确实可行。",
+          "为证下界，反设某个 $N<N_0$ 可行，并将集合写成 $$a_1<a_2<\\cdots<a_{2k+1}.$$ 最大的 $k$ 个元素之和至多为 $N/2$；而由于总和大于 $N$，前 $k+1$ 个元素之和必大于 $N/2$。",
+          "由互异性，$1\\le j\\le k$ 时 $a_{k+1+j}\\ge a_{k+1}+j$。因此 $$k a_{k+1}+\\frac{k(k+1)}2\\le\\sum_{j=k+2}^{2k+1}a_j\\le\\frac N2,$$ 即 $$2k a_{k+1}\\le N-k^2-k.\\tag{1}$$",
+          "由 $N<N_0$ 和式 (1)，得 $a_{k+1}<k^2+k+1$；中间项是整数，故 $a_{k+1}\\le k^2+k$。再结合式 (1)，$$2(k+1)a_{k+1}\\le N-k^2-k+2(k^2+k)=N+k^2+k.\\tag{2}$$",
+          "另一方面，以 $a_{k+1}$ 结尾的 $k+1$ 个互异正整数最多为 $a_{k+1}-k,\\ldots,a_{k+1}$，故 $$\\frac N2<\\sum_{j=1}^{k+1}a_j\\le(k+1)a_{k+1}-\\frac{k(k+1)}2.$$ 这等价于 $$2(k+1)a_{k+1}>N+k^2+k,$$ 与式 (2) 矛盾。因此任何更小的 $N$ 都不可行，答案为 $N=N_0$。"
+        ]
+      }
+    ]
+  },
+  "usamo-2006-q3": {
+    "summary": "For an integer $m$, let $P(m)$ be its greatest prime divisor, with $P(\\pm1)=1$ and $P(0)=\\infty$. Find all polynomials $f\\in\\mathbb Z[x]$ for which the sequence $$P(f(n^2))-2n\\qquad(n\\ge0)$$ is bounded above. In particular, $f(n^2)\\ne0$ for every $n\\ge0$.",
+    "summaryZh": "对整数 $m$，令 $P(m)$ 表示其最大素因子，并约定 $P(\\pm1)=1$、$P(0)=\\infty$。求所有整数系数多项式 $f\\in\\mathbb Z[x]$，使数列 $$P(f(n^2))-2n\\qquad(n\\ge0)$$ 有上界。特别地，必须对所有 $n\\ge0$ 都有 $f(n^2)\\ne0$。",
+    "answer": "Exactly $$f(x)=c\\prod_{j=1}^{r}(4x-a_j^2),$$ where $c$ is a nonzero integer, $r\\ge0$, and every $a_j$ is an odd positive integer (repetitions are allowed).",
+    "answerZh": "恰为 $$f(x)=c\\prod_{j=1}^{r}(4x-a_j^2),$$ 其中 $c$ 是非零整数，$r\\ge0$，每个 $a_j$ 都是奇正整数（允许重复）。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2006_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Turn bounded prime divisors into forced roots",
+        "titleZh": "由素因子上界逼出多项式根",
+        "credit": "2006 USAMO problem (MAA); original bilingual exposition by DR.WANG, checked against the official MAA solution and Evan Chen's notes.",
+        "topics": [
+          {"en": "Polynomial prime divisors", "zh": "多项式值的素因子"},
+          {"en": "Congruences", "zh": "同余"},
+          {"en": "Gauss's lemma", "zh": "高斯引理"},
+          {"en": "Polynomial factorisation", "zh": "多项式分解"}
+        ],
+        "steps": [
+          "First verify sufficiency. If $f(x)=c\\prod_j(4x-a_j^2)$, then $$f(n^2)=c\\prod_j(2n-a_j)(2n+a_j).$$ Every prime divisor not already dividing $c$ is at most $2n+\\max_j a_j$. The finitely many prime divisors of $c$ cause only a fixed additional bound, so $P(f(n^2))-2n$ is bounded. Oddness of the $a_j$ ensures that no factor vanishes at an integer square.",
+          "We use the elementary fact that a nonconstant polynomial $h\\in\\mathbb Z[x]$ has infinitely many prime divisors among its integer values. If $h(0)=0$, every prime divides $h(p)$. Otherwise set $g(x)=h(h(0)x)/h(0)\\in\\mathbb Z[x]$, so $g(0)=1$. For large $N$, any prime divisor of $g(N!)$ exceeds $N$: a prime at most $N$ would divide both $N!$ and $g(N!)-g(0)$, hence would divide $1$. Thus arbitrarily large prime divisors occur.",
+          "Now let $f$ have the required property, say $$P(f(n^2))\\le2n+M.$$ Applying the fact above to $h(x)=f(x^2)$ supplies infinitely many distinct odd primes $q$ and integers $u$ with $q\\mid f(u^2)$. Replace $u$ by the least absolute residue $r$ modulo $q$; then $0\\le r\\le(q-1)/2$ and $q\\mid f(r^2)$.",
+          "The assumed bound gives $$2r+1\\le q\\le P(f(r^2))\\le2r+M.$$ Hence $a=q-2r$ is one of the finitely many integers $1,\\ldots,M$. For some fixed $a$, the relation $q-2r=a$ holds for infinitely many of these primes. Because $q$ is odd, this $a$ is odd.",
+          "For those infinitely many $q$, $r=(q-a)/2$ and therefore $$r^2\\equiv\\frac{a^2}{4}\\pmod q.$$ If $d=\\deg f$, the integer $4^d f(a^2/4)$ is divisible by every such $q$, so it must be zero. Thus $a^2/4$ is a root of $f$.",
+          "Gauss's lemma now gives $$f(x)=(4x-a^2)g(x)$$ with $g\\in\\mathbb Z[x]$. Every prime divisor of $g(n^2)$ also divides $f(n^2)$, so $g$ satisfies the same boundedness condition. Repeating this degree-reducing argument ends with a nonzero integer constant $c$ and yields $$f(x)=c\\prod_{j=1}^{r}(4x-a_j^2).$$",
+          "Finally, each forced $a_j$ is odd; if it were even, $a_j^2/4$ would itself be an integer square and $f(n^2)$ would vanish there. This proves both the necessity and the stated complete classification."
+        ],
+        "stepsZh": [
+          "先验证充分性。若 $f(x)=c\\prod_j(4x-a_j^2)$，则 $$f(n^2)=c\\prod_j(2n-a_j)(2n+a_j).$$ 不整除 $c$ 的任何素因子都至多为 $2n+\\max_j a_j$；而 $c$ 的素因子只有有限多个，只贡献一个固定上界。因此 $P(f(n^2))-2n$ 有界。$a_j$ 为奇数还保证所有因子在整数平方处都不为零。",
+          "需要用到一个初等事实：任意非常数 $h\\in\\mathbb Z[x]$ 的整数值中会出现无穷多个不同素因子。若 $h(0)=0$，则每个素数都整除 $h(p)$。否则令 $g(x)=h(h(0)x)/h(0)\\in\\mathbb Z[x]$，于是 $g(0)=1$。当 $N$ 足够大时，$g(N!)$ 的任一素因子都大于 $N$；否则该素数同时整除 $N!$ 与 $g(N!)-g(0)$，从而整除 $1$。所以会出现任意大的素因子。",
+          "现设 $f$ 满足题意，并取常数 $M$ 使 $$P(f(n^2))\\le2n+M.$$ 对 $h(x)=f(x^2)$ 使用上述事实，可得到无穷多个不同奇素数 $q$ 以及整数 $u$，使 $q\\mid f(u^2)$。把 $u$ 换成模 $q$ 的最小绝对余数 $r$，则 $0\\le r\\le(q-1)/2$ 且 $q\\mid f(r^2)$。",
+          "由假设，$$2r+1\\le q\\le P(f(r^2))\\le2r+M.$$ 因而 $a=q-2r$ 只能取 $1,\\ldots,M$ 中的有限多个值。抽取一个无限子列，可使同一个 $a$ 满足 $q-2r=a$；由于 $q$ 为奇数，$a$ 也是奇数。",
+          "对这个无限子列，$r=(q-a)/2$，从而 $$r^2\\equiv\\frac{a^2}{4}\\pmod q.$$ 若 $d=\\deg f$，则整数 $4^d f(a^2/4)$ 被无穷多个素数 $q$ 整除，只能等于零。因此 $a^2/4$ 是 $f$ 的一个根。",
+          "由高斯引理，$$f(x)=(4x-a^2)g(x),\\qquad g\\in\\mathbb Z[x].$$ $g(n^2)$ 的每个素因子也整除 $f(n^2)$，所以 $g$ 仍满足同一个有界条件。不断重复这个降次数过程，最后得到非零整数常数 $c$，并有 $$f(x)=c\\prod_{j=1}^{r}(4x-a_j^2).$$",
+          "最后，每个被逼出的 $a_j$ 必为奇数；若它是偶数，则 $a_j^2/4$ 本身就是整数平方，$f(n^2)$ 会在该处取零。这就完成了必要性证明和全部分类。"
+        ]
+      }
+    ]
+  },
+  "usamo-2006-q4": {
+    "summary": "Find all positive integers $n$ for which there are an integer $k\\ge2$ and positive rational numbers $a_1,\\ldots,a_k$ satisfying $$a_1+\\cdots+a_k=a_1a_2\\cdots a_k=n.$$",
+    "summaryZh": "求所有正整数 $n$，使得存在整数 $k\\ge2$ 和正有理数 $a_1,\\ldots,a_k$，满足 $$a_1+\\cdots+a_k=a_1a_2\\cdots a_k=n.$$",
+    "answer": "$n=4$ and every integer $n\\ge6$; equivalently, all positive integers except $1,2,3,5$.",
+    "answerZh": "$n=4$ 以及所有 $n\\ge6$；等价地，除 $1,2,3,5$ 外的全部正整数。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2006_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "AM-GM obstruction and explicit constructions",
+        "titleZh": "均值不等式排除与显式构造",
+        "credit": "2006 USAMO problem (MAA); original bilingual exposition by DR.WANG, checked against the official MAA solution.",
+        "topics": [
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"},
+          {"en": "Rational constructions", "zh": "有理数构造"},
+          {"en": "Quadratic discriminant", "zh": "二次方程判别式"}
+        ],
+        "steps": [
+          "We first construct every claimed value. For $n=4$, use $(2,2)$. If $n\\ge6$ is even, take $k=n/2$ and $$\\left(\\frac n2,2,\\underbrace{1,\\ldots,1}_{n/2-2}\\right).$$ Its sum and product are both $n$.",
+          "If $n\\ge9$ is odd, take $k=(n-3)/2$ and $$\\left(\\frac n2,\\frac12,4,\\underbrace{1,\\ldots,1}_{(n-9)/2}\\right).$$ The sum is $n/2+1/2+4+(n-9)/2=n$, and the product is also $n$. The remaining value $n=7$ is supplied by $$\\left(\\frac43,\\frac76,\\frac92\\right),$$ whose sum and product are both $7$.",
+          "It remains to exclude $n=1,2,3,5$. Suppose first that $k\\ge3$. By AM-GM, $$\\frac nk=\\frac{a_1+\\cdots+a_k}{k}\\ge(a_1\\cdots a_k)^{1/k}=n^{1/k},$$ so $$n\\ge k^{k/(k-1)}.$$",
+          "For $k=3$, the right side is $3\\sqrt3>5$; for $k=4$, it is $4\\sqrt[3]4>5$; and for $k\\ge5$, it is greater than $k\\ge5$. Hence a representation with $k\\ge3$ forces $n>5$.",
+          "Finally let $k=2$. The equations $a_1+a_2=a_1a_2=n$ make $a_1,a_2$ the roots of $$x^2-nx+n=0.$$ Rational roots require the integer discriminant $n^2-4n$ to be a square. It is negative for $n=1,2,3$; for $n=5$ it equals $5$, not a square. Thus none of $1,2,3,5$ works, completing the classification."
+        ],
+        "stepsZh": [
+          "先构造所有声称可行的值。$n=4$ 时取 $(2,2)$。若偶数 $n\\ge6$，取 $k=n/2$ 以及 $$\\left(\\frac n2,2,\\underbrace{1,\\ldots,1}_{n/2-2}\\right).$$ 它的和与积都等于 $n$。",
+          "若奇数 $n\\ge9$，取 $k=(n-3)/2$ 以及 $$\\left(\\frac n2,\\frac12,4,\\underbrace{1,\\ldots,1}_{(n-9)/2}\\right).$$ 其和为 $n/2+1/2+4+(n-9)/2=n$，积也为 $n$。剩余的 $n=7$ 可取 $$\\left(\\frac43,\\frac76,\\frac92\\right),$$ 它的和与积均为 $7$。",
+          "下面排除 $n=1,2,3,5$。先设 $k\\ge3$。由均值不等式，$$\\frac nk=\\frac{a_1+\\cdots+a_k}{k}\\ge(a_1\\cdots a_k)^{1/k}=n^{1/k},$$ 所以 $$n\\ge k^{k/(k-1)}.$$",
+          "当 $k=3$ 时，右端为 $3\\sqrt3>5$；当 $k=4$ 时，右端为 $4\\sqrt[3]4>5$；当 $k\\ge5$ 时，右端严格大于 $k\\ge5$。因此只要 $k\\ge3$，就必有 $n>5$。",
+          "最后设 $k=2$。由 $a_1+a_2=a_1a_2=n$，$a_1,a_2$ 是方程 $$x^2-nx+n=0$$ 的两根。若两根为有理数，整数判别式 $n^2-4n$ 必须是完全平方数。对 $n=1,2,3$，它为负数；对 $n=5$，它等于 $5$，不是平方数。因此 $1,2,3,5$ 均不可行，分类完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-2006-q5": {
+    "summary": "A frog starts at $1$ on the number line. From a positive integer $n$, it may jump to $n+1$ or to $n+2^{v_2(n)+1}$, where $2^{v_2(n)}$ is the largest power of $2$ dividing $n$. Prove that for every integer $k\\ge2$ and every $i\\ge0$, reaching $2^ik$ requires strictly more jumps than reaching $2^i$.",
+    "summaryZh": "一只青蛙从数轴上的 $1$ 出发。若当前位置为正整数 $n$，它可以跳到 $n+1$，或跳到 $n+2^{v_2(n)+1}$，其中 $2^{v_2(n)}$ 是整除 $n$ 的最大二次幂。证明：对任意整数 $k\\ge2$ 和 $i\\ge0$，到达 $2^ik$ 所需的最少跳数严格多于到达 $2^i$ 所需的最少跳数。",
+    "answer": "Every path to $2^ik$ can be shortened, by deleting jumps, to a valid path to $2^i$; hence the claimed strict inequality holds.",
+    "answerZh": "任意到达 $2^ik$ 的路径都可通过删去若干步，化为一条更短的、到达 $2^i$ 的合法路径；因此严格不等式成立。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2006_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Delete overshooting jumps from large to small",
+        "titleZh": "按跳长从大到小删除越界步",
+        "credit": "2006 USAMO problem (MAA); original bilingual exposition by DR.WANG of the path-reduction solution, checked against the official MAA second solution and Evan Chen's notes.",
+        "topics": [
+          {"en": "$2$-adic valuation", "zh": "$2$-进赋值"},
+          {"en": "Path reduction", "zh": "路径约化"},
+          {"en": "Descending induction", "zh": "递降归纳"},
+          {"en": "Invariants", "zh": "不变量"}
+        ],
+        "steps": [
+          "Write a valid path as $$1=x_0\\xrightarrow{s_1}x_1\\xrightarrow{s_2}\\cdots\\xrightarrow{s_t}x_t,$$ where each $s_j$ is either $1$ or $2^{v_2(x_{j-1})+1}$. We begin with an arbitrary path ending at $x_t=2^ik$ and shall delete some jumps without changing the order of the others.",
+          "Deletion lemma: suppose that, after some position, we delete all jumps divisible by $2^e$, while every jump retained after that position has length less than $2^e$. Each later launching point is shifted downward by a multiple of $2^e$. If a retained non-unit jump has length $2^{r+1}<2^e$, its old and new launching points are congruent modulo $2^e$ and therefore have the same exact $2$-adic valuation $r$; unit jumps remain valid automatically. Hence the shortened path is still valid.",
+          "Process the jump lengths in descending order. For a fixed length $2^e$, delete every such jump whose endpoint in the current path lies strictly beyond the target $2^i$. Because the path moves only to the right, these are a terminal collection among jumps of that length. All larger jumps have already been processed, so the deletion lemma shows after each stage that the path remains valid.",
+          "We track the endpoint. After all jumps longer than $2^e$ have been processed, claim that the endpoint is at least $2^i$ and is divisible by $2^{\\min(i,e)}$. This is true before any deletion because the initial endpoint $2^ik$ is divisible by $2^i$.",
+          "For the descending induction step, deleting a jump of length $2^e$ is allowed only when that jump ends beyond $2^i$; after its deletion the new endpoint is therefore greater than $2^i-2^e$. The endpoint changes by a multiple of $2^e$, so it remains divisible by $2^{\\min(i,e)}$. The smallest multiple of $2^{\\min(i,e)}$ greater than $2^i-2^e$ is $2^i$ itself. Thus the endpoint cannot fall below $2^i$, proving the claim.",
+          "After all lengths greater than $1$ have been processed, delete any remaining unit jumps that would take the reduced path past $2^i$. The endpoint is then at most $2^i$, while the preceding invariant keeps it at least $2^i$; hence it is exactly $2^i$.",
+          "Since $k\\ge2$, the original endpoint $2^ik$ is strictly larger than $2^i$, so at least one jump was deleted. Thus every path to $2^ik$ produces a strictly shorter valid path to $2^i$. Applying this to a shortest path proves $$d(2^i)<d(2^ik),$$ as required."
+        ],
+        "stepsZh": [
+          "把一条合法路径写成 $$1=x_0\\xrightarrow{s_1}x_1\\xrightarrow{s_2}\\cdots\\xrightarrow{s_t}x_t,$$ 其中每个 $s_j$ 等于 $1$ 或 $2^{v_2(x_{j-1})+1}$。从任意一条终点为 $x_t=2^ik$ 的路径出发，我们保持其余各步的次序，只删除若干跳跃。",
+          "删除引理：设从路径某处以后，删去所有能被 $2^e$ 整除的跳跃，并且其后保留的每一步长度都小于 $2^e$。后续每个起跳点都只向左平移了 $2^e$ 的倍数。若某个保留的非单位跳长为 $2^{r+1}<2^e$，则新旧起跳点模 $2^e$ 同余，因而具有相同的精确 $2$-进赋值 $r$；单位跳跃当然仍合法。所以删除后的路径依然合法。",
+          "按跳长从大到小处理。固定长度 $2^e$ 时，删去当前路径中所有终点严格超过目标 $2^i$ 的此类跳跃。因为路径只向右移动，这些步在所有长度为 $2^e$ 的跳跃中构成一个尾段；而更长的步已经处理完毕，所以删除引理保证每一阶段后的路径仍合法。",
+          "考察终点。断言：处理完所有长度大于 $2^e$ 的跳跃后，终点至少为 $2^i$，并且能被 $2^{\\min(i,e)}$ 整除。开始处理前，终点为 $2^ik$，能被 $2^i$ 整除，所以断言初始成立。",
+          "作递降归纳。长度为 $2^e$ 的一步只有在它的终点超过 $2^i$ 时才会被删除；删除后，新终点仍严格大于 $2^i-2^e$。终点只改变 $2^e$ 的倍数，所以仍能被 $2^{\\min(i,e)}$ 整除。而大于 $2^i-2^e$ 的最小此类倍数正是 $2^i$。故终点不可能降到 $2^i$ 以下，断言成立。",
+          "所有长度大于 $1$ 的跳跃处理完后，再删去会使约化路径越过 $2^i$ 的单位跳。此时终点至多为 $2^i$；上一段的不变量又保证它至少为 $2^i$，所以终点恰为 $2^i$。",
+          "由于 $k\\ge2$，原终点 $2^ik$ 严格大于 $2^i$，所以至少删除了一步。因此任意到达 $2^ik$ 的路径都能化成一条严格更短、到达 $2^i$ 的合法路径。对最短路径应用此结论即得 $$d(2^i)<d(2^ik).$$"
+        ]
+      }
+    ]
+  },
+  "usamo-2006-q6": {
+    "summary": "Let $ABCD$ be a quadrilateral. Points $E\\in AD$ and $F\\in BC$ satisfy $$\\frac{AE}{ED}=\\frac{BF}{FC}.$$ Ray $FE$ meets rays $BA$ and $CD$ at $S$ and $T$, respectively. Prove that the circumcircles of $SAE$, $SBF$, $TCF$, and $TDE$ have a common point.",
+    "summaryZh": "设 $ABCD$ 为四边形，点 $E\\in AD$、$F\\in BC$ 满足 $$\\frac{AE}{ED}=\\frac{BF}{FC}.$$ 射线 $FE$ 分别与射线 $BA$、$CD$ 相交于 $S$、$T$。证明三角形 $SAE$、$SBF$、$TCF$、$TDE$ 的外接圆经过同一点。",
+    "answer": "The four circles concur at the second intersection $P$ of the circumcircles of $TCF$ and $TDE$.",
+    "answerZh": "四圆交于三角形 $TCF$ 与 $TDE$ 的外接圆除 $T$ 外的第二个交点 $P$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2006_USAMO_Problems/Problem_6",
+    "methods": [
+      {
+        "title": "Propagate one spiral similarity",
+        "titleZh": "传递同一个螺旋相似",
+        "credit": "2006 USAMO problem (MAA); original bilingual exposition by DR.WANG of the official spiral-similarity solution, checked against the official MAA solution and Evan Chen's notes.",
+        "topics": [
+          {"en": "Spiral similarity", "zh": "螺旋相似"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Directed angles", "zh": "有向角"},
+          {"en": "Ratio transfer", "zh": "比例传递"}
+        ],
+        "steps": [
+          "Let $P$ be the second intersection, other than $T$, of the circumcircles of $TCF$ and $TDE$. We shall prove that $P$ also lies on the other two circles. All angle statements below may be read as directed angles modulo $180^\\circ$, which covers every permitted configuration of the rays.",
+          "From the cyclic quadrilateral $PDET$ and the collinearity of $E,F,T$, $$\\angle PEF=\\angle PET=\\angle PDT=\\angle PDC.$$ Similarly, cyclicity of $PFCT$ gives $$\\angle PFE=\\angle PFT=\\angle PCT=\\angle PCD.$$ Hence $$\\triangle PEF\\sim\\triangle PDC.\\tag{1}$$",
+          "Similarity (1) gives $PF/PE=PC/PD$ and $\\angle FPE=\\angle CPD$. Combining the latter angle with the intervening angle $\\angle EPC$ shows $\\angle FPC=\\angle EPD$. Therefore $$\\triangle EPD\\sim\\triangle FPC.\\tag{2}$$ Geometrically, one spiral similarity centred at $P$ sends $E$ to $F$ and $D$ to $C$.",
+          "Put $\\lambda=AE/ED=BF/FC$. Since $E$ lies between $A,D$ and $F$ lies between $B,C$, $$\\overrightarrow{EA}=-\\lambda\\overrightarrow{ED},\\qquad \\overrightarrow{FB}=-\\lambda\\overrightarrow{FC}.$$ The spiral similarity in (2) sends $\\overrightarrow{ED}$ to $\\overrightarrow{FC}$; multiplying both vectors by the same real number $-\\lambda$ shows that it also sends $A$ to $B$. Thus the same similarity sends the ordered pair $(A,E)$ to $(B,F)$.",
+          "Equivalently, using $P$ as origin, there is a nonzero complex multiplier $q$ such that $$B-P=q(A-P),\\qquad F-P=q(E-P).\\tag{3}$$ Dividing the two equations in (3) also shows that the ordered triangles $PBA$ and $PFE$ are similar.",
+          "Because $S,A,B$ are collinear and $S,E,F$ are collinear, this last similarity gives $$\\angle PBS=\\angle PBA=\\angle PFE=\\angle PFS.$$ Hence $P,B,F,S$ are concyclic, so $P$ lies on the circumcircle of $SBF$.",
+          "The same similarity also gives $\\angle PAB=\\angle PEF$. Taking supplements along the two rays through $S$, $$\\angle PAS=180^\\circ-\\angle PAB=180^\\circ-\\angle PEF=\\angle PES.$$ Thus $P,A,E,S$ are concyclic, so $P$ lies on the circumcircle of $SAE$. By its definition, $P$ already lies on the circumcircles of $TCF$ and $TDE$; all four circles therefore concur at $P$."
+        ],
+        "stepsZh": [
+          "令 $P$ 为三角形 $TCF$ 与 $TDE$ 的外接圆除 $T$ 外的第二个交点。下面证明 $P$ 也在另外两个圆上。所有角均可理解为模 $180^\\circ$ 的有向角，因此论证适用于题设射线可能形成的各种位置关系。",
+          "由圆内接四边形 $PDET$ 以及 $E,F,T$ 共线，$$\\angle PEF=\\angle PET=\\angle PDT=\\angle PDC.$$ 同理，由 $PFCT$ 共圆，$$\\angle PFE=\\angle PFT=\\angle PCT=\\angle PCD.$$ 所以 $$\\triangle PEF\\sim\\triangle PDC.\\tag{1}$$",
+          "相似式 (1) 给出 $PF/PE=PC/PD$ 以及 $\\angle FPE=\\angle CPD$。在两边同时加入夹在其中的角 $\\angle EPC$，得到 $\\angle FPC=\\angle EPD$。于是 $$\\triangle EPD\\sim\\triangle FPC.\\tag{2}$$ 从几何上说，存在一个以 $P$ 为中心的螺旋相似，把 $E$ 送到 $F$、把 $D$ 送到 $C$。",
+          "记 $\\lambda=AE/ED=BF/FC$。由于 $E$ 在线段 $AD$ 上、$F$ 在线段 $BC$ 上，$$\\overrightarrow{EA}=-\\lambda\\overrightarrow{ED},\\qquad \\overrightarrow{FB}=-\\lambda\\overrightarrow{FC}.$$ 式 (2) 的螺旋相似把 $\\overrightarrow{ED}$ 送到 $\\overrightarrow{FC}$；两个向量同时乘以同一实数 $-\\lambda$，可知它也把 $A$ 送到 $B$。故同一个相似变换把有序点对 $(A,E)$ 送到 $(B,F)$。",
+          "等价地，以 $P$ 为原点，可以取某个非零复数乘子 $q$，使 $$B-P=q(A-P),\\qquad F-P=q(E-P).\\tag{3}$$ 两式相除还说明有序三角形 $PBA$ 与 $PFE$ 相似。",
+          "因为 $S,A,B$ 共线且 $S,E,F$ 共线，上述相似给出 $$\\angle PBS=\\angle PBA=\\angle PFE=\\angle PFS.$$ 所以 $P,B,F,S$ 共圆，即 $P$ 在三角形 $SBF$ 的外接圆上。",
+          "同一相似还给出 $\\angle PAB=\\angle PEF$。沿经过 $S$ 的两条射线取补角，$$\\angle PAS=180^\\circ-\\angle PAB=180^\\circ-\\angle PEF=\\angle PES.$$ 因而 $P,A,E,S$ 共圆，即 $P$ 在三角形 $SAE$ 的外接圆上。按定义，$P$ 已在 $TCF$ 与 $TDE$ 的外接圆上，所以四圆共点于 $P$。"
+        ]
+      }
+    ]
+  }
+}
