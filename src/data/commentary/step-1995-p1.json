@@ -1,0 +1,574 @@
+{
+  "step-1995-p1-q1": {
+    "summary": "(i) Solve $x^3-4x^2-x+4\\ge0$ over the reals. (ii) Determine the three straight lines in the $(x,y)$-plane on which $x^3-4x^2y-xy^2+4y^3=0$. (iii) Sketch those lines and shade every region where the same homogeneous cubic is non-negative.",
+    "summaryZh": "(i) 求实数范围内不等式 $x^3-4x^2-x+4\\ge0$ 的解集。(ii) 求 $(x,y)$ 平面上使 $x^3-4x^2y-xy^2+4y^3=0$ 成立的三条直线。(iii) 画出这三条直线，并把该齐次三次式非负的全部区域涂出。",
+    "answer": "The one-variable factorisation is $(x+1)(x-1)(x-4)$, so $-1\\le x\\le1$ or $x\\ge4$. In the plane the factorisation is $(x+y)(x-y)(x-4y)$, giving $x=-y,x=y,x=4y$. For $y>0$ the shaded ratios are $-1\\le x/y\\le1$ or $x/y\\ge4$; for $y<0$ they are $x/y\\le-1$ or $1\\le x/y\\le4$; on $y=0$, take $x\\ge0$.",
+    "answerZh": "一元式分解为 $(x+1)(x-1)(x-4)$，故解集为 $-1\\le x\\le1$ 或 $x\\ge4$。二元式分解为 $(x+y)(x-y)(x-4y)$，三条直线为 $x=-y,x=y,x=4y$。当 $y>0$ 时，阴影对应 $-1\\le x/y\\le1$ 或 $x/y\\ge4$；当 $y<0$ 时，对应 $x/y\\le-1$ 或 $1\\le x/y\\le4$；在 $y=0$ 上取 $x\\ge0$。",
+    "methods": [
+      {
+        "title": "Factor first, then transfer the sign chart to directions",
+        "titleZh": "先因式分解，再把符号表迁移到平面方向",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Polynomial factorisation",
+            "zh": "多项式因式分解"
+          },
+          {
+            "en": "Sign charts",
+            "zh": "符号表"
+          },
+          {
+            "en": "Homogeneous polynomials",
+            "zh": "齐次多项式"
+          }
+        ],
+        "steps": [
+          "Factor by grouping: $x^3-4x^2-x+4=(x-4)(x^2-1)=(x+1)(x-1)(x-4)$. The sign alternates at the simple roots $-1,1,4$ and is positive for large $x$, so the solution is $[-1,1]\\cup[4,\\infty)$.",
+          "The homogeneous expression factors in exactly the same way: $F(x,y)=x^3-4x^2y-xy^2+4y^3=(x+y)(x-y)(x-4y)$. Hence its zero set consists of $x=-y$, $x=y$, and $x=4y$.",
+          "For $y>0$, put $t=x/y$. Since $F=y^3(t+1)(t-1)(t-4)$, the upper-half-plane condition is $-1\\le t\\le1$ or $t\\ge4$. For $y<0$, the sign of $y^3$ reverses the inequality, giving $t\\le-1$ or $1\\le t\\le4$.",
+          "On $y=0$, $F=x^3$, so retain $x\\ge0$. These rules shade three alternating closed sectors; all three boundary lines are included because the inequality is non-strict."
+        ],
+        "stepsZh": [
+          "分组因式分解：$x^3-4x^2-x+4=(x-4)(x^2-1)=(x+1)(x-1)(x-4)$。三个单根为 $-1,1,4$，穿过每个单根符号改变，且充分大正数处为正，故解集是 $[-1,1]\\cup[4,\\infty)$。",
+          "齐次式同样分解为 $F(x,y)=x^3-4x^2y-xy^2+4y^3=(x+y)(x-y)(x-4y)$，所以零点集合正是三条直线 $x=-y$、$x=y$、$x=4y$。",
+          "当 $y>0$ 时令 $t=x/y$，则 $F=y^3(t+1)(t-1)(t-4)$，上半平面应取 $-1\\le t\\le1$ 或 $t\\ge4$。当 $y<0$ 时 $y^3$ 为负，不等号反向，得到 $t\\le-1$ 或 $1\\le t\\le4$。",
+          "在 $y=0$ 上，$F=x^3$，故取 $x\\ge0$。这些条件给出三个交替的闭扇形；因不等式非严格，三条边界直线都应包含。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q1"
+  },
+  "step-1995-p1-q2": {
+    "summary": "(i) Let $S=\\int \\cos x/(\\cos x+\\sin x)\\,dx$ and $T=\\int \\sin x/(\\cos x+\\sin x)\\,dx$. Find both antiderivatives by considering $S+T$ and $S-T$. (ii) Evaluate $\\int_{1/4}^{1/2}(1-4x)\\sqrt{1/x-1}\\,dx$ using $x=\\sin^2t$.",
+    "summaryZh": "(i) 设 $S=\\int \\cos x/(\\cos x+\\sin x)\\,dx$，$T=\\int \\sin x/(\\cos x+\\sin x)\\,dx$。通过考察 $S+T$ 与 $S-T$ 求出两个原函数。(ii) 使用代换 $x=\\sin^2t$ 计算 $\\int_{1/4}^{1/2}(1-4x)\\sqrt{1/x-1}\\,dx$。",
+    "answer": "$S=\\tfrac12[x+\\ln|\\cos x+\\sin x|]+C$ and $T=\\tfrac12[x-\\ln|\\cos x+\\sin x|]+C$. The definite integral is $\\tfrac12-3\\sqrt3/8=(4-3\\sqrt3)/8$.",
+    "answerZh": "$S=\\tfrac12[x+\\ln|\\cos x+\\sin x|]+C$，$T=\\tfrac12[x-\\ln|\\cos x+\\sin x|]+C$。定积分等于 $\\tfrac12-3\\sqrt3/8=(4-3\\sqrt3)/8$。",
+    "methods": [
+      {
+        "title": "Pair the antiderivatives and use a trigonometric substitution",
+        "titleZh": "配对两个原函数并作三角代换",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Paired integrals",
+            "zh": "配对积分"
+          },
+          {
+            "en": "Trigonometric substitution",
+            "zh": "三角代换"
+          },
+          {
+            "en": "Double-angle identities",
+            "zh": "倍角公式"
+          }
+        ],
+        "steps": [
+          "Adding the integrands gives $S+T=\\int1\\,dx=x+C_1$. Subtracting gives $S-T=\\int(\\cos x-\\sin x)/(\\cos x+\\sin x)\\,dx=\\ln|\\cos x+\\sin x|+C_2$.",
+          "Solving these two linear equations yields $S=\\tfrac12[x+\\ln|\\cos x+\\sin x|]+C$ and $T=\\tfrac12[x-\\ln|\\cos x+\\sin x|]+C$ on intervals where the denominator is nonzero.",
+          "For the definite integral set $x=\\sin^2t$. The limits become $\\pi/6$ and $\\pi/4$, $dx=2\\sin t\\cos t\\,dt$, and $\\sqrt{x^{-1}-1}=\\cot t$ because both sine and cosine are positive on this interval.",
+          "The integrand becomes $2\\cos^2t(1-4\\sin^2t)=\\cos2t+\\cos4t$. Thus the integral is $[\\tfrac12\\sin2t+\\tfrac14\\sin4t]_{\\pi/6}^{\\pi/4}=(4-3\\sqrt3)/8$."
+        ],
+        "stepsZh": [
+          "两被积函数相加得 $S+T=\\int1\\,dx=x+C_1$；相减得 $S-T=\\int(\\cos x-\\sin x)/(\\cos x+\\sin x)\\,dx=\\ln|\\cos x+\\sin x|+C_2$。",
+          "解这两个线性方程，在分母不为零的区间上得到 $S=\\tfrac12[x+\\ln|\\cos x+\\sin x|]+C$ 与 $T=\\tfrac12[x-\\ln|\\cos x+\\sin x|]+C$。",
+          "对定积分令 $x=\\sin^2t$，上下限变为 $\\pi/6,\\pi/4$，且 $dx=2\\sin t\\cos t\\,dt$。在该区间正弦、余弦都为正，所以 $\\sqrt{x^{-1}-1}=\\cot t$。",
+          "被积式化为 $2\\cos^2t(1-4\\sin^2t)=\\cos2t+\\cos4t$。因此积分为 $[\\tfrac12\\sin2t+\\tfrac14\\sin4t]_{\\pi/6}^{\\pi/4}=(4-3\\sqrt3)/8$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q2"
+  },
+  "step-1995-p1-q3": {
+    "summary": "(i) For a function defined at non-negative integers, prove $\\sum_{r=1}^n[f(r)-f(r-1)]=f(n)-f(0)$. (ii) Apply this with $f(r)=r^2(r+1)^2$ to find $\\sum_{r=1}^n r^3$. (iii) Sum $1^3-2^3+3^3-4^3+\\cdots+(2n+1)^3$.",
+    "summaryZh": "(i) 对定义在非负整数上的函数 $f$，证明 $\\sum_{r=1}^n[f(r)-f(r-1)]=f(n)-f(0)$。(ii) 取 $f(r)=r^2(r+1)^2$，求 $\\sum_{r=1}^n r^3$。(iii) 求和 $1^3-2^3+3^3-4^3+\\cdots+(2n+1)^3$。",
+    "answer": "The first sum telescopes. Since $f(r)-f(r-1)=4r^3$, $\\sum_{r=1}^n r^3=n^2(n+1)^2/4$. Pairing consecutive terms in the alternating sum gives $(n+1)^2(4n+1)$.",
+    "answerZh": "第一式裂项相消。由于 $f(r)-f(r-1)=4r^3$，所以 $\\sum_{r=1}^n r^3=n^2(n+1)^2/4$。将交错和中的相邻项配对可得 $(n+1)^2(4n+1)$。",
+    "methods": [
+      {
+        "title": "Make the cancellation explicit and reuse the cubic-sum formula",
+        "titleZh": "显式裂项相消并重复使用立方和公式",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Telescoping sums",
+            "zh": "裂项相消"
+          },
+          {
+            "en": "Sums of powers",
+            "zh": "幂和"
+          },
+          {
+            "en": "Pairing terms",
+            "zh": "配对求和"
+          }
+        ],
+        "steps": [
+          "Writing out $\\sum_{r=1}^n[f(r)-f(r-1)]$ shows that $f(1),\\ldots,f(n-1)$ cancel pairwise, leaving $f(n)-f(0)$.",
+          "For $f(r)=r^2(r+1)^2$, $f(r)-f(r-1)=r^2[(r+1)^2-(r-1)^2]=4r^3$. Since $f(0)=0$, summing gives $\\sum_{r=1}^nr^3=n^2(n+1)^2/4$.",
+          "Let $A=1^3-2^3+\\cdots+(2n+1)^3$. Start with all cubes through $2n+1$ and reverse the sign of every even cube: $A=\\sum_{k=1}^{2n+1}k^3-2\\sum_{m=1}^n(2m)^3$.",
+          "Substitution of the cubic-sum formula gives $A=(2n+1)^2(n+1)^2-4n^2(n+1)^2=(n+1)^2[(2n+1)^2-(2n)^2]=(n+1)^2(4n+1)$."
+        ],
+        "stepsZh": [
+          "把 $\\sum_{r=1}^n[f(r)-f(r-1)]$ 展开，$f(1),\\ldots,f(n-1)$ 都一正一负抵消，只剩 $f(n)-f(0)$。",
+          "取 $f(r)=r^2(r+1)^2$，则 $f(r)-f(r-1)=r^2[(r+1)^2-(r-1)^2]=4r^3$。又因 $f(0)=0$，求和得 $\\sum_{r=1}^nr^3=n^2(n+1)^2/4$。",
+          "令 $A=1^3-2^3+\\cdots+(2n+1)^3$。先取到 $2n+1$ 的全部立方和，再把每个偶数立方的正号改成负号：$A=\\sum_{k=1}^{2n+1}k^3-2\\sum_{m=1}^n(2m)^3$。",
+          "代入立方和公式，$A=(2n+1)^2(n+1)^2-4n^2(n+1)^2=(n+1)^2[(2n+1)^2-(2n)^2]=(n+1)^2(4n+1)$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q3"
+  },
+  "step-1995-p1-q4": {
+    "summary": "Use de Moivre's theorem and the binomial theorem, then compare imaginary parts, to prove $\\sin5\\theta=\\sin\\theta(16\\cos^4\\theta-12\\cos^2\\theta+1)$. Use the identity to evaluate $\\cos^2(\\pi/5)$ and hence find $\\cos(\\pi/5)$.",
+    "summaryZh": "使用棣莫弗定理和二项式定理，再比较虚部，证明 $\\sin5\\theta=\\sin\\theta(16\\cos^4\\theta-12\\cos^2\\theta+1)$。利用该恒等式求 $\\cos^2(\\pi/5)$，进而求 $\\cos(\\pi/5)$。",
+    "answer": "$\\cos^2(\\pi/5)=(3+\\sqrt5)/8$ and $\\cos(\\pi/5)=(1+\\sqrt5)/4$.",
+    "answerZh": "$\\cos^2(\\pi/5)=(3+\\sqrt5)/8$，$\\cos(\\pi/5)=(1+\\sqrt5)/4$。",
+    "methods": [
+      {
+        "title": "Compare imaginary parts and select the correct quadratic root",
+        "titleZh": "比较虚部并判定正确的二次方程根",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "De Moivre's theorem",
+            "zh": "棣莫弗定理"
+          },
+          {
+            "en": "Binomial expansion",
+            "zh": "二项式展开"
+          },
+          {
+            "en": "Exact trigonometric values",
+            "zh": "三角函数精确值"
+          }
+        ],
+        "steps": [
+          "Put $c=\\cos\\theta$ and $s=\\sin\\theta$. By de Moivre and the binomial theorem, the imaginary part of $(c+is)^5$ is $5c^4s-10c^2s^3+s^5$.",
+          "Factor out $s$ and replace $s^2$ by $1-c^2$: $\\sin5\\theta=s[5c^4-10c^2(1-c^2)+(1-c^2)^2]=s(16c^4-12c^2+1)$.",
+          "At $\\theta=\\pi/5$, $\\sin5\\theta=0$ but $\\sin\\theta\\ne0$. Thus $X=\\cos^2(\\pi/5)$ satisfies $16X^2-12X+1=0$, so $X=(3\\pm\\sqrt5)/8$.",
+          "Because $0<\\pi/5<\\pi/4$, $\\cos^2(\\pi/5)>1/2$, selecting $X=(3+\\sqrt5)/8$. The cosine is positive, and $(1+\\sqrt5)^2=6+2\\sqrt5$, hence $\\cos(\\pi/5)=(1+\\sqrt5)/4$."
+        ],
+        "stepsZh": [
+          "令 $c=\\cos\\theta$、$s=\\sin\\theta$。由棣美弗定理和二项式定理，$(c+is)^5$ 的虚部为 $5c^4s-10c^2s^3+s^5$。",
+          "提出 $s$ 并用 $s^2=1-c^2$：$\\sin5\\theta=s[5c^4-10c^2(1-c^2)+(1-c^2)^2]=s(16c^4-12c^2+1)$。",
+          "取 $\\theta=\\pi/5$，有 $\\sin5\\theta=0$ 而 $\\sin\\theta\\ne0$。故 $X=\\cos^2(\\pi/5)$ 满足 $16X^2-12X+1=0$，即 $X=(3\\pm\\sqrt5)/8$。",
+          "因 $0<\\pi/5<\\pi/4$，所以 $\\cos^2(\\pi/5)>1/2$，应取 $X=(3+\\sqrt5)/8$。余弦为正，且 $(1+\\sqrt5)^2=6+2\\sqrt5$，故 $\\cos(\\pi/5)=(1+\\sqrt5)/4$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q4"
+  },
+  "step-1995-p1-q5": {
+    "summary": "For a positive integer $n$, define $f(x)=nx-\\binom n2x^2/2+\\binom n3x^3/3-\\cdots+(-1)^{r+1}\\binom nrx^r/r+\\cdots+(-1)^{n+1}x^n/n$. Prove $f'(x)=[1-(1-x)^n]/x$. Deduce $f(x)=\\int_{1-x}^{1}(1-y^n)/(1-y)\\,dy$, and hence show $f(1)=1+1/2+\\cdots+1/n$.",
+    "summaryZh": "对正整数 $n$，定义 $f(x)=nx-\\binom n2x^2/2+\\binom n3x^3/3-\\cdots+(-1)^{r+1}\\binom nrx^r/r+\\cdots+(-1)^{n+1}x^n/n$。证明 $f'(x)=[1-(1-x)^n]/x$。由此推出 $f(x)=\\int_{1-x}^{1}(1-y^n)/(1-y)\\,dy$，并证明 $f(1)=1+1/2+\\cdots+1/n$。",
+    "answer": "Differentiating and using the binomial theorem gives $f'(x)=[1-(1-x)^n]/x$. Since $f(0)=0$, integration after $y=1-x$ gives the stated integral. At $x=1$, $(1-y^n)/(1-y)=1+y+\\cdots+y^{n-1}$, so $f(1)=H_n$.",
+    "answerZh": "求导并使用二项式定理可得 $f'(x)=[1-(1-x)^n]/x$。由 $f(0)=0$，再作 $y=1-x$ 的变量替换即得题设积分。取 $x=1$ 时，$(1-y^n)/(1-y)=1+y+\\cdots+y^{n-1}$，故 $f(1)=H_n$。",
+    "methods": [
+      {
+        "title": "Differentiate away the denominators, then integrate back",
+        "titleZh": "先微分消去分母，再积分还原",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Binomial theorem",
+            "zh": "二项式定理"
+          },
+          {
+            "en": "Differentiating finite sums",
+            "zh": "有限和求导"
+          },
+          {
+            "en": "Harmonic numbers",
+            "zh": "调和数"
+          }
+        ],
+        "steps": [
+          "Write $f(x)=\\sum_{r=1}^n(-1)^{r+1}\\binom nr x^r/r$. Termwise differentiation gives $f'(x)=\\sum_{r=1}^n(-1)^{r+1}\\binom nr x^{r-1}$.",
+          "Multiplying by $x$ and inserting the missing $r=0$ term, $xf'(x)=-[(1-x)^n-1]=1-(1-x)^n$. Thus $f'(x)=[1-(1-x)^n]/x$; the apparent gap at $x=0$ is removable.",
+          "Since $f(0)=0$, $f(x)=\\int_0^x[1-(1-t)^n]/t\\,dt$. With $y=1-t$, this becomes $\\int_{1-x}^1(1-y^n)/(1-y)\\,dy$.",
+          "At $x=1$, use $(1-y^n)/(1-y)=1+y+\\cdots+y^{n-1}$. Integrating termwise on $[0,1]$ gives $f(1)=1+1/2+\\cdots+1/n$."
+        ],
+        "stepsZh": [
+          "写成 $f(x)=\\sum_{r=1}^n(-1)^{r+1}\\binom nr x^r/r$。逐项微分得 $f'(x)=\\sum_{r=1}^n(-1)^{r+1}\\binom nr x^{r-1}$。",
+          "乘以 $x$ 并补入缺少的 $r=0$ 项，得到 $xf'(x)=-[(1-x)^n-1]=1-(1-x)^n$。故 $f'(x)=[1-(1-x)^n]/x$；在 $x=0$ 处只是可去间断。",
+          "因 $f(0)=0$，有 $f(x)=\\int_0^x[1-(1-t)^n]/t\\,dt$。令 $y=1-t$，化为 $\\int_{1-x}^1(1-y^n)/(1-y)\\,dy$。",
+          "取 $x=1$，利用 $(1-y^n)/(1-y)=1+y+\\cdots+y^{n-1}$，在 $[0,1]$ 上逐项积分即得 $f(1)=1+1/2+\\cdots+1/n$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q5"
+  },
+  "step-1995-p1-q6": {
+    "summary": "(i) In $y^{-2}dy/dx+y^{-1}=e^{2x}$, put $u=1/y$ and derive the general solution. (ii) Use an analogous power substitution to solve $y^{-3}dy/dx+y^{-2}=e^{2x}$, stating the interval and sign restrictions of the real solutions.",
+    "summaryZh": "(i) 对方程 $y^{-2}dy/dx+y^{-1}=e^{2x}$，令 $u=1/y$ 并求通解。(ii) 使用类似的幂函数代换求解 $y^{-3}dy/dx+y^{-2}=e^{2x}$，并说明实解的区间与符号限制。",
+    "answer": "(i) $y=1/(Ae^x-e^{2x})$ on intervals where the denominator is nonzero. (ii) With $v=1/y^2$, $v=(B-2x)e^{2x}$, so $y=\\pm e^{-x}/\\sqrt{B-2x}$ for $x<B/2$, with one fixed sign on each solution interval.",
+    "answerZh": "(i) $y=1/(Ae^x-e^{2x})$，定义区间须避开分母为零的点。(ii) 令 $v=1/y^2$，得 $v=(B-2x)e^{2x}$，所以 $y=\\pm e^{-x}/\\sqrt{B-2x}$，其中 $x<B/2$，且每个解区间上的符号固定。",
+    "methods": [
+      {
+        "title": "Linearise with reciprocal powers",
+        "titleZh": "用倒数幂代换线性化",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Bernoulli differential equations",
+            "zh": "伯努利微分方程"
+          },
+          {
+            "en": "Integrating factors",
+            "zh": "积分因子"
+          },
+          {
+            "en": "Domains of solutions",
+            "zh": "解的定义域"
+          }
+        ],
+        "steps": [
+          "For part (i), set $u=1/y$. Since $u'=-y^{-2}y'$, the equation becomes $u'-u=-e^{2x}$.",
+          "The integrating factor is $e^{-x}$, so $(ue^{-x})'=-e^x$. Hence $ue^{-x}=A-e^x$, $u=Ae^x-e^{2x}$, and $y=1/(Ae^x-e^{2x})$ wherever the denominator is nonzero.",
+          "For part (ii), set $v=1/y^2$. As $v'=-2y^{-3}y'$, the equation becomes $v'-2v=-2e^{2x}$.",
+          "Multiplication by $e^{-2x}$ gives $(ve^{-2x})'=-2$, so $v=(B-2x)e^{2x}$. Therefore $y^2=e^{-2x}/(B-2x)$.",
+          "Real nonzero solutions require $B-2x>0$, so $x<B/2$, and $y=\\pm e^{-x}/\\sqrt{B-2x}$. A solution cannot cross zero, so one sign is fixed on each interval."
+        ],
+        "stepsZh": [
+          "第 (i) 问令 $u=1/y$。由于 $u'=-y^{-2}y'$，原方程化为 $u'-u=-e^{2x}$。",
+          "积分因子为 $e^{-x}$，所以 $(ue^{-x})'=-e^x$。积分得 $ue^{-x}=A-e^x$，即 $u=Ae^x-e^{2x}$，故在分母非零的区间上 $y=1/(Ae^x-e^{2x})$。",
+          "第 (ii) 问令 $v=1/y^2$。因 $v'=-2y^{-3}y'$，方程化为 $v'-2v=-2e^{2x}$。",
+          "乘以 $e^{-2x}$ 得 $(ve^{-2x})'=-2$，所以 $v=(B-2x)e^{2x}$，从而 $y^2=e^{-2x}/(B-2x)$。",
+          "实数非零解要求 $B-2x>0$，即 $x<B/2$，且 $y=\\pm e^{-x}/\\sqrt{B-2x}$。解不能穿过零点，因此每个解区间上符号固定。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q6"
+  },
+  "step-1995-p1-q7": {
+    "summary": "Let $A,B,C$ be non-collinear. Choose an origin $O$ equidistant from them, let $G$ be the centroid, choose $Q$ so that $\\overrightarrow{GQ}=2\\overrightarrow{OG}$, and let $N$ be the midpoint of $OQ$. (i) Prove $AQ\\perp BC$ and hence that the three altitudes are concurrent. (ii) Prove that the midpoints of $AQ,BQ,CQ$ and of the three sides of $ABC$ are all equidistant from $N$.",
+    "summaryZh": "设 $A,B,C$ 不共线。选取到三点等距的原点 $O$，令 $G$ 为三角形重心，取点 $Q$ 使 $\\overrightarrow{GQ}=2\\overrightarrow{OG}$，并令 $N$ 为 $OQ$ 的中点。(i) 证明 $AQ\\perp BC$，从而证明三条高共点。(ii) 证明 $AQ,BQ,CQ$ 的中点以及三边的中点到 $N$ 的距离都相等。",
+    "answer": "The origin is the circumcentre. With position vectors $a,b,c$ of common length $R$, $q=a+b+c$ and $n=(a+b+c)/2$. Then $(q-a)\\cdot(c-b)=(b+c)\\cdot(c-b)=0$, and cyclically, so $Q$ is the orthocentre. The six midpoint displacements from $N$ are $\\pm a/2,\\pm b/2,\\pm c/2$, all of length $R/2$.",
+    "answerZh": "原点就是外心。设 $A,B,C$ 的位置向量为 $a,b,c$，共同长度为 $R$，则 $q=a+b+c$，$n=(a+b+c)/2$。于是 $(q-a)\\cdot(c-b)=(b+c)\\cdot(c-b)=0$，循环处理另两点可知 $Q$ 是垂心。六个中点相对 $N$ 的位移为 $\\pm a/2,\\pm b/2,\\pm c/2$，长度均为 $R/2$。",
+    "methods": [
+      {
+        "title": "Choose the circumcentre as origin",
+        "titleZh": "以外心为原点",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Vector geometry",
+            "zh": "向量几何"
+          },
+          {
+            "en": "Circumcentre and orthocentre",
+            "zh": "外心与垂心"
+          },
+          {
+            "en": "Nine-point circle",
+            "zh": "九点圆"
+          }
+        ],
+        "steps": [
+          "Take the point equidistant from $A,B,C$ as origin and write their position vectors as $a,b,c$, with $|a|=|b|=|c|=R$. The centroid is $g=(a+b+c)/3$.",
+          "The condition $\\overrightarrow{GQ}=2\\overrightarrow{OG}$ gives $q-g=2g$, hence $q=a+b+c$. Therefore $\\overrightarrow{AQ}=b+c$ and $\\overrightarrow{BC}=c-b$.",
+          "Their dot product is $(b+c)\\cdot(c-b)=|c|^2-|b|^2=0$, so $AQ\\perp BC$. Cyclic repetition puts $Q$ on all three altitudes, proving concurrency.",
+          "With $n=q/2$, the midpoint of $AQ$ has displacement $a/2$ from $N$, while the midpoint of $BC$ has displacement $-a/2$. Cyclically the six displacements are $\\pm a/2,\\pm b/2,\\pm c/2$, all of length $R/2$."
+        ],
+        "stepsZh": [
+          "取到 $A,B,C$ 等距的点为原点，三点位置向量记为 $a,b,c$，则 $|a|=|b|=|c|=R$。重心位置向量为 $g=(a+b+c)/3$。",
+          "条件 $\\overrightarrow{GQ}=2\\overrightarrow{OG}$ 给出 $q-g=2g$，故 $q=a+b+c$。于是 $\\overrightarrow{AQ}=b+c$，$\\overrightarrow{BC}=c-b$。",
+          "点积 $(b+c)\\cdot(c-b)=|c|^2-|b|^2=0$，所以 $AQ\\perp BC$。循环同理可知 $Q$ 同时位于三条高上，从而三高共点。",
+          "由于 $n=q/2$，$AQ$ 中点相对 $N$ 的位移为 $a/2$，而 $BC$ 中点的位移为 $-a/2$。循环可得六个位移为 $\\pm a/2,\\pm b/2,\\pm c/2$，长度都为 $R/2$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q7"
+  },
+  "step-1995-p1-q8": {
+    "summary": "Find functions $f,g,h$ on $0<x<1$ such that every one of $y=x$, $y=1$ and $y=x^{-1}$ satisfies $y''+f(x)y'+g(x)y=h(x)$. With those functions fixed, determine the necessary and sufficient condition on real constants $a,b,c$ for $y=ax+b+c/x$ to satisfy the same inhomogeneous equation.",
+    "summaryZh": "在 $0<x<1$ 上求函数 $f,g,h$，使 $y=x$、$y=1$、$y=x^{-1}$ 都满足 $y''+f(x)y'+g(x)y=h(x)$。固定所得函数后，求实常数 $a,b,c$ 应满足的充要条件，使 $y=ax+b+c/x$ 也满足同一非齐次方程。",
+    "answer": "$f(x)=2/[x(1-x)]$ and $g(x)=h(x)=2/[x(1-x)^2]$. By linearity, $ax+b+c/x$ is a solution exactly when $a+b+c=1$.",
+    "answerZh": "$f(x)=2/[x(1-x)]$，$g(x)=h(x)=2/[x(1-x)^2]$。由线性性，$ax+b+c/x$ 成为解的充要条件是 $a+b+c=1$。",
+    "methods": [
+      {
+        "title": "Substitute the three solutions and exploit linearity",
+        "titleZh": "代入三个特解并利用线性性",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Linear differential operators",
+            "zh": "线性微分算子"
+          },
+          {
+            "en": "Simultaneous equations",
+            "zh": "联立方程"
+          },
+          {
+            "en": "Superposition",
+            "zh": "叠加原理"
+          }
+        ],
+        "steps": [
+          "Let $L[y]=y''+fy'+gy$. From $L[1]=h$ obtain $g=h$. From $L[x]=h$ obtain $f+xg=h$, hence $f=(1-x)g$.",
+          "For $y=x^{-1}$, $y'=-x^{-2}$ and $y''=2x^{-3}$. Substitution gives $2/x^3-f/x^2+g/x=h$.",
+          "Insert $h=g$ and $f=(1-x)g$, then multiply by $x^3$: $2=gx(1-x)^2$. Thus $g=h=2/[x(1-x)^2]$ and $f=2/[x(1-x)]$ on $0<x<1$.",
+          "Linearity gives $L[ax+b+c/x]=(a+b+c)h$. Since $h$ never vanishes on the interval, this equals the required right-hand side $h$ exactly when $a+b+c=1$."
+        ],
+        "stepsZh": [
+          "令 $L[y]=y''+fy'+gy$。由 $L[1]=h$ 得 $g=h$；由 $L[x]=h$ 得 $f+xg=h$，所以 $f=(1-x)g$。",
+          "对 $y=x^{-1}$，有 $y'=-x^{-2}$、$y''=2x^{-3}$。代入得到 $2/x^3-f/x^2+g/x=h$。",
+          "再代入 $h=g$、$f=(1-x)g$，并乘以 $x^3$，得 $2=gx(1-x)^2$。故在 $0<x<1$ 上，$g=h=2/[x(1-x)^2]$，$f=2/[x(1-x)]$。",
+          "由线性性，$L[ax+b+c/x]=(a+b+c)h$。区间上 $h$ 不为零，因此它等于所需右端 $h$ 当且仅当 $a+b+c=1$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q8"
+  },
+  "step-1995-p1-q9": {
+    "summary": "A particle is projected from $O$ with speed $\\sqrt{2gh}$, where $g$ is gravitational acceleration. Prove that no choice of projection angle lets it reach a point above $x^2=4h(h-y)$, where $x$ is horizontal distance and $y$ is vertical displacement from $O$. State the modelling assumptions required.",
+    "summaryZh": "质点从 $O$ 点以速率 $\\sqrt{2gh}$ 斜抛，其中 $g$ 为重力加速度。证明无论选择何种抛射角，质点都不能到达抛物线 $x^2=4h(h-y)$ 上方的点，其中 $x$ 为相对 $O$ 的水平距离，$y$ 为竖直位移。说明所需的建模假设。",
+    "answer": "Writing $t=\\tan\\theta$, the trajectory height at horizontal distance $x$ is $y=xt-x^2(1+t^2)/(4h)=h-x^2/(4h)-(x-2ht)^2/(4h)\\le h-x^2/(4h)$. The assumptions include a point particle, no air resistance, constant uniform gravity, and a flat non-rotating reference frame.",
+    "answerZh": "令 $t=\\tan\\theta$，水平距离为 $x$ 时的高度为 $y=xt-x^2(1+t^2)/(4h)=h-x^2/(4h)-(x-2ht)^2/(4h)\\le h-x^2/(4h)$。假设包括质点模型、忽略空气阻力、重力场恒定且均匀，以及采用平直不旋转的参考系。",
+    "methods": [
+      {
+        "title": "Complete the square over all launch angles",
+        "titleZh": "对所有发射角完成平方",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Projectile motion",
+            "zh": "抛体运动"
+          },
+          {
+            "en": "Completing the square",
+            "zh": "配方法"
+          },
+          {
+            "en": "Trajectory envelopes",
+            "zh": "轨迹包络线"
+          }
+        ],
+        "steps": [
+          "Let the launch angle be $\\theta$ and speed $u=\\sqrt{2gh}$. Then $x=ut\\cos\\theta$ and $y=ut\\sin\\theta-\\tfrac12gt^2$.",
+          "For nonvertical launches eliminate time and put $T=\\tan\\theta$: $y=xT-x^2(1+T^2)/(4h)$.",
+          "Complete the square: $y=h-x^2/(4h)-(x-2hT)^2/(4h)\\le h-x^2/(4h)$. Equality occurs for $T=x/(2h)$, so the boundary is exactly $x^2=4h(h-y)$. A vertical launch reaches at most $y=h$, consistent with the vertex.",
+          "The conclusion assumes a point particle, constant uniform gravity, no air resistance or other forces, a flat nonrotating frame, and an unobstructed trajectory."
+        ],
+        "stepsZh": [
+          "设发射角为 $\\theta$，初速 $u=\\sqrt{2gh}$。则 $x=ut\\cos\\theta$，$y=ut\\sin\\theta-\\tfrac12gt^2$。",
+          "对非竖直发射消去时间并令 $T=\\tan\\theta$，得 $y=xT-x^2(1+T^2)/(4h)$。",
+          "配方得 $y=h-x^2/(4h)-(x-2hT)^2/(4h)\\le h-x^2/(4h)$。当 $T=x/(2h)$ 时取等号，故边界恰为 $x^2=4h(h-y)$。竖直发射最高到 $y=h$，与抛物线顶点一致。",
+          "结论依赖以下模型：质点、恒定均匀重力场、无空气阻力及其他外力、平坦且不旋转的参考系，以及运动路径无遮挡。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q9"
+  },
+  "step-1995-p1-q10": {
+    "summary": "A ball of mass $m$ hangs from a light elastic string of natural length $l$ and modulus $\\lambda$. First find the equilibrium length. It is then projected downward from equilibrium with speed $u_0$; show that at displacement $x$ below equilibrium its speed $v$ satisfies $v^2+(\\lambda/lm)x^2=u_0^2$. A horizontal surface lies $h$ below equilibrium, with $\\lambda h^2<lmu_0^2$, and impacts have restitution coefficient $e$. Find the upward speeds $u_1,u_2$ when the ball next passes equilibrium after the first and second bounces.",
+    "summaryZh": "质量为 $m$ 的小球悬挂在自然长为 $l$、弹性模量为 $\\lambda$ 的轻弹性绳下。先求平衡时绳长。再从平衡位置以速率 $u_0$ 向下抛出小球；证明它在平衡位置下方位移 $x$ 处的速率 $v$ 满足 $v^2+(\\lambda/lm)x^2=u_0^2$。在平衡位置下方 $h$ 处放置水平面，且 $\\lambda h^2<lmu_0^2$，碰撞恢复系数为 $e$。求第一次、第二次反弹后小球再次通过平衡位置时的向上速率 $u_1,u_2$。",
+    "answer": "The equilibrium length is $l(1+mg/\\lambda)$. Energy about equilibrium gives $v^2+(\\lambda/lm)x^2=u_0^2$. The two return speeds satisfy $u_1^2=e^2u_0^2+(\\lambda h^2/lm)(1-e^2)$ and $u_2^2=e^4u_0^2+(\\lambda h^2/lm)(1-e^4)$.",
+    "answerZh": "平衡时绳长为 $l(1+mg/\\lambda)$。以平衡位置为基准使用能量关系，得 $v^2+(\\lambda/lm)x^2=u_0^2$。两次返回平衡位置的速率满足 $u_1^2=e^2u_0^2+(\\lambda h^2/lm)(1-e^2)$，$u_2^2=e^4u_0^2+(\\lambda h^2/lm)(1-e^4)$。",
+    "methods": [
+      {
+        "title": "Measure from equilibrium and iterate the bounce energy",
+        "titleZh": "以平衡位置为原点并迭代碰撞能量",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Elastic strings",
+            "zh": "弹性绳"
+          },
+          {
+            "en": "Conservation of energy",
+            "zh": "能量守恒"
+          },
+          {
+            "en": "Coefficient of restitution",
+            "zh": "恢复系数"
+          }
+        ],
+        "steps": [
+          "If the equilibrium extension is $e_0$, Hooke's law and vertical balance give $\\lambda e_0/l=mg$. Hence the equilibrium length is $l+e_0=l(1+mg/\\lambda)$.",
+          "Measure downward displacement $x$ from equilibrium. The weight cancels the equilibrium part of the tension, so $m\\ddot x=-\\lambda x/l$. With $\\omega^2=\\lambda/(lm)$, integration gives $v^2+\\omega^2x^2=u_0^2$.",
+          "At the surface $x=h$, the first impact speed satisfies $w_0^2=u_0^2-\\omega^2h^2>0$. Restitution changes it to upward speed $ew_0$ immediately after impact.",
+          "Conserving energy from $x=h$ back to $x=0$ gives $u_1^2=e^2w_0^2+\\omega^2h^2=e^2u_0^2+\\omega^2h^2(1-e^2)$. Motion above equilibrium is conservative even if the string becomes slack, so the ball returns to $x=0$ with the same speed $u_1$.",
+          "Repeat the same calculation: $u_2^2=e^2u_1^2+\\omega^2h^2(1-e^2)=e^4u_0^2+\\omega^2h^2(1-e^4)$, where $\\omega^2=\\lambda/(lm)$."
+        ],
+        "stepsZh": [
+          "若平衡伸长量为 $e_0$，胡克定律和平衡条件给出 $\\lambda e_0/l=mg$。故平衡时总长度为 $l+e_0=l(1+mg/\\lambda)$。",
+          "从平衡位置向下量位移 $x$。重力与平衡张力相消，故 $m\\ddot x=-\\lambda x/l$。令 $\\omega^2=\\lambda/(lm)$，积分得 $v^2+\\omega^2x^2=u_0^2$。",
+          "在平面 $x=h$ 处，第一次碰撞前速度满足 $w_0^2=u_0^2-\\omega^2h^2>0$。由恢复系数，碰后立即以速率 $ew_0$ 向上。",
+          "从 $x=h$ 回到 $x=0$ 使用能量守恒，得 $u_1^2=e^2w_0^2+\\omega^2h^2=e^2u_0^2+\\omega^2h^2(1-e^2)$。即使绳在平衡点上方松弛，运动仍保守，球返回 $x=0$ 时速率仍为 $u_1$。",
+          "重复同一过程：$u_2^2=e^2u_1^2+\\omega^2h^2(1-e^2)=e^4u_0^2+\\omega^2h^2(1-e^4)$，其中 $\\omega^2=\\lambda/(lm)$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q10"
+  },
+  "step-1995-p1-q11": {
+    "summary": "Two identical uniform cylinders of mass $m$ rest side by side in contact on a horizontal plane. A third identical cylinder rests symmetrically on top of them, with all three axes parallel. Every contacting surface has the same coefficient of friction $\\mu$. Determine the least possible $\\mu$ for equilibrium.",
+    "summaryZh": "两个质量均为 $m$ 的相同均匀圆柱在水平面上并排相切，第三个相同圆柱对称地放在它们上方，三个圆柱的轴互相平行。所有接触面的摩擦系数均为 $\\mu$。求系统能够平衡的最小 $\\mu$。",
+    "answer": "Resolving the symmetric contact forces and applying limiting friction at both the cylinder-cylinder and cylinder-plane contacts gives $\\mu_{\\min}=2-\\sqrt3$.",
+    "answerZh": "对称分解各接触力，并在圆柱之间及圆柱与地面之间同时使用极限摩擦条件，可得 $\\mu_{\\min}=2-\\sqrt3$。",
+    "methods": [
+      {
+        "title": "Balance one lower cylinder and compare both friction limits",
+        "titleZh": "对一个下层圆柱列平衡并比较两处摩擦极限",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Static equilibrium",
+            "zh": "静力平衡"
+          },
+          {
+            "en": "Limiting friction",
+            "zh": "极限摩擦力"
+          },
+          {
+            "en": "Resolving contact forces",
+            "zh": "接触力分解"
+          }
+        ],
+        "steps": [
+          "In cross-section the three centres form an equilateral triangle. For the right lower cylinder let $N$ be the normal reaction from the top cylinder, $G$ the tangential friction there, and let ground friction be $F$.",
+          "Taking moments about the lower cylinder's centre removes its weight and both normal reactions. The two tangential forces have equal lever arm, so $F=G$.",
+          "Horizontal balance, when the lower cylinders exert no mutual push, is $N/2=F+(\\sqrt3/2)G$. Hence $G/N=1/(2+\\sqrt3)=2-\\sqrt3$, so the upper contact requires $\\mu\\ge2-\\sqrt3$.",
+          "For the top cylinder, vertical balance gives $2[(\\sqrt3/2)N+G/2]=mg$, whence $N=mg/2$. Whole-system balance gives ground normal $R=3mg/2$ at each side, so $F/R=(2-\\sqrt3)/3$, a weaker condition.",
+          "Any additional horizontal push between the lower cylinders increases the friction-to-normal ratio required at their upper contacts; its least possible value is attained with zero push. Therefore $\\mu_{\\min}=2-\\sqrt3$."
+        ],
+        "stepsZh": [
+          "在横截面中三个圆心构成等边三角形。对右下圆柱，记上方圆柱施加的法向力为 $N$、该处切向摩擦为 $G$，地面摩擦为 $F$。",
+          "绕下方圆柱圆心取矩，重力和两处法向力均无力矩；两切向力力臂相等，故 $F=G$。",
+          "当两个下层圆柱之间没有额外推力时，水平平衡为 $N/2=F+(\\sqrt3/2)G$。因此 $G/N=1/(2+\\sqrt3)=2-\\sqrt3$，上方接触要求 $\\mu\\ge2-\\sqrt3$。",
+          "对上方圆柱竖直平衡：$2[(\\sqrt3/2)N+G/2]=mg$，所以 $N=mg/2$。整体竖直平衡给出每侧地面支持力 $R=3mg/2$，于是 $F/R=(2-\\sqrt3)/3$，条件更弱。",
+          "若两个下层圆柱之间还有水平推力，上方接触所需的摩擦力与法向力之比只会增大；最小值在推力为零时取得。因此 $\\mu_{\\min}=2-\\sqrt3$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q11"
+  },
+  "step-1995-p1-q12": {
+    "summary": "A school has $n$ pupils, $r$ of whom play hockey, with $n\\ge r\\ge2$. The pupils stand in a uniformly random order. Find the probabilities that (i) both end positions are occupied by hockey players; (ii) all hockey players form one consecutive block; (iii) no two hockey players are adjacent, stating separately when this last event is impossible.",
+    "summaryZh": "某校有 $n$ 名学生，其中 $r$ 名打曲棍球，且 $n\\ge r\\ge2$。所有学生等概率随机排成一列。求下列事件的概率：(i) 队列两端都是曲棍球运动员；(ii) 所有曲棍球运动员连续站在一起；(iii) 任意两名曲棍球运动员都不相邻，并分别说明最后一个事件何时不可能。",
+    "answer": "The probabilities are (i) $r(r-1)/[n(n-1)]$; (ii) $(n-r+1)/\\binom nr$; (iii) $\\binom{n-r+1}{r}/\\binom nr$ when $n\\ge2r-1$, and $0$ otherwise.",
+    "answerZh": "三项概率依次为：(i) $r(r-1)/[n(n-1)]$；(ii) $(n-r+1)/\\binom nr$；(iii) 当 $n\\ge2r-1$ 时为 $\\binom{n-r+1}{r}/\\binom nr$，否则为 $0$。",
+    "methods": [
+      {
+        "title": "Reduce random orders to uniformly chosen hockey positions",
+        "titleZh": "把随机排列化为等可能的曲棍球位置集合",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Random arrangements",
+            "zh": "随机排列"
+          },
+          {
+            "en": "Block method",
+            "zh": "捆绑法"
+          },
+          {
+            "en": "Gap method",
+            "zh": "间隔法"
+          }
+        ],
+        "steps": [
+          "Every set of $r$ positions for the hockey players is equally likely among the $\\binom nr$ choices. For the two ends, sequential selection gives probability $(r/n)((r-1)/(n-1))=r(r-1)/[n(n-1)]$.",
+          "A consecutive block of $r$ positions can begin in $n-r+1$ places. Thus the probability that all hockey players stand together is $(n-r+1)/\\binom nr$.",
+          "Arrange the $n-r$ other pupils first. They create $n-r+1$ gaps, including the two end gaps. No two hockey players are adjacent exactly when they occupy $r$ distinct gaps.",
+          "There are $\\binom{n-r+1}{r}$ such choices, so the probability is $\\binom{n-r+1}{r}/\\binom nr$ when $r\\le n-r+1$, equivalently $n\\ge2r-1$. Otherwise it is $0$."
+        ],
+        "stepsZh": [
+          "曲棍球选手所占的任意 $r$ 个位置在 $\\binom nr$ 种选择中等可能。两端均为曲棍球选手的概率依次为 $(r/n)((r-1)/(n-1))=r(r-1)/[n(n-1)]$。",
+          "长度为 $r$ 的连续位置块可以从 $n-r+1$ 个位置开始，所以所有曲棍球选手连成一块的概率为 $(n-r+1)/\\binom nr$。",
+          "先排好其余 $n-r$ 名学生，他们形成 $n-r+1$ 个空隙，包括左右两端。任意两名曲棍球选手不相邻，当且仅当他们分别占据 $r$ 个不同空隙。",
+          "可选空隙数为 $\\binom{n-r+1}{r}$，故当 $r\\le n-r+1$，即 $n\\ge2r-1$ 时，概率为 $\\binom{n-r+1}{r}/\\binom nr$；否则为 $0$。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q12"
+  },
+  "step-1995-p1-q13": {
+    "summary": "The number of cancerous cells on each microscope slide is Poisson with mean $\\mu$. Each cell is detected and marked independently with probability $p$. (i) Prove that the number marked on one slide is Poisson with mean $p\\mu$. (ii) Prove that the probability that the second marked cell occurs on slide $k$ is $Q=e^{-\\mu p(k-1)}\\{(1+k\\mu p)(1-e^{-\\mu p})-\\mu p\\}$.",
+    "summaryZh": "每张显微镜载玻片上的癌细胞数服从均值为 $\\mu$ 的泊松分布；每个细胞被独立发现并标记的概率为 $p$。(i) 证明一张玻片上被标记的细胞数服从均值为 $p\\mu$ 的泊松分布。(ii) 证明第二个被标记细胞出现在第 $k$ 张玻片上的概率为 $Q=e^{-\\mu p(k-1)}\\{(1+k\\mu p)(1-e^{-\\mu p})-\\mu p\\}$。",
+    "answer": "Independent thinning gives $M\\sim\\mathrm{Poisson}(p\\mu)$ on each slide. Writing $a=p\\mu$, the event in (ii) is the disjoint union of: zero marks on the first $k-1$ slides and at least two on slide $k$; or exactly one mark before slide $k$ and at least one on slide $k$. Summing these cases gives the stated $Q$.",
+    "answerZh": "独立稀疏化给出每张玻片上的标记数 $M\\sim\\mathrm{Poisson}(p\\mu)$。令 $a=p\\mu$，第二问事件可不交地分为：前 $k-1$ 张没有标记且第 $k$ 张至少两个；或第 $k$ 张之前恰有一个标记且第 $k$ 张至少一个。两种情形相加即得题设 $Q$。",
+    "methods": [
+      {
+        "title": "Thin the Poisson count, then split the stopping event into two cases",
+        "titleZh": "先作泊松稀疏化，再把停止事件分成两种情形",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Poisson thinning",
+            "zh": "泊松稀疏化"
+          },
+          {
+            "en": "Generating functions",
+            "zh": "生成函数"
+          },
+          {
+            "en": "Disjoint cases",
+            "zh": "不交分类"
+          }
+        ],
+        "steps": [
+          "Let $N\\sim\\operatorname{Poisson}(\\mu)$ be the true cell count and $M\\mid N=n\\sim\\operatorname{Binomial}(n,p)$ the marked count. Summing over $n\\ge m$ gives $P(M=m)=e^{-\\mu p}(\\mu p)^m/m!$, so $M\\sim\\operatorname{Poisson}(\\mu p)$.",
+          "Put $\\lambda=\\mu p$. The marked counts $M_i$ on different slides are independent $\\operatorname{Poisson}(\\lambda)$. Hence $S=M_1+\\cdots+M_{k-1}\\sim\\operatorname{Poisson}((k-1)\\lambda)$ and is independent of $M_k$.",
+          "The second mark lies on slide $k$ in exactly two disjoint cases: $S=0$ and $M_k\\ge2$, or $S=1$ and $M_k\\ge1$. Their probabilities are $e^{-(k-1)\\lambda}(1-e^{-\\lambda}-\\lambda e^{-\\lambda})$ and $(k-1)\\lambda e^{-(k-1)\\lambda}(1-e^{-\\lambda})$.",
+          "Adding and simplifying gives $Q=e^{-(k-1)\\lambda}\\{(1+k\\lambda)(1-e^{-\\lambda})-\\lambda\\}$. Substituting $\\lambda=\\mu p$ is the stated formula."
+        ],
+        "stepsZh": [
+          "令真实细胞数 $N\\sim\\operatorname{Poisson}(\\mu)$，给定 $N=n$ 时标记数 $M\\mid N=n\\sim\\operatorname{Binomial}(n,p)$。对 $n\\ge m$ 求和得 $P(M=m)=e^{-\\mu p}(\\mu p)^m/m!$，故 $M\\sim\\operatorname{Poisson}(\\mu p)$。",
+          "令 $\\lambda=\\mu p$。不同玻片上的标记数 $M_i$ 相互独立且服从 $\\operatorname{Poisson}(\\lambda)$。因此 $S=M_1+\\cdots+M_{k-1}\\sim\\operatorname{Poisson}((k-1)\\lambda)$，并与 $M_k$ 独立。",
+          "第二个标记落在第 $k$ 张玻片上恰有两个互斥情形：$S=0,M_k\\ge2$，或 $S=1,M_k\\ge1$。概率分别为 $e^{-(k-1)\\lambda}(1-e^{-\\lambda}-\\lambda e^{-\\lambda})$ 与 $(k-1)\\lambda e^{-(k-1)\\lambda}(1-e^{-\\lambda})$。",
+          "相加并化简得 $Q=e^{-(k-1)\\lambda}\\{(1+k\\lambda)(1-e^{-\\lambda})-\\lambda\\}$。代回 $\\lambda=\\mu p$ 即为所求。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q13"
+  },
+  "step-1995-p1-q14": {
+    "summary": "(i) Maximise $\\sqrt{p(1-p)}$ for $0\\le p\\le1$. (ii) A population has female proportion $p$. A random sample of size $n$ produces the sample proportion $\\hat p$. Using a normal approximation, choose $n$ so that $P(|\\hat p-p|>0.01)<0.01$ without knowing $p$. (iii) Discuss how the required sample size changes when estimating the proportion who are (a) left-handed and (b) millionaires.",
+    "summaryZh": "(i) 在 $0\\le p\\le1$ 上求 $\\sqrt{p(1-p)}$ 的最大值。(ii) 某总体中女性比例为 $p$，容量为 $n$ 的随机样本给出样本比例 $\\hat p$。在未知 $p$ 的情况下，使用正态近似选择 $n$，使 $P(|\\hat p-p|>0.01)<0.01$。(iii) 讨论改为估计 (a) 左撇子比例和 (b) 百万富翁比例时，所需样本量会怎样变化。",
+    "answer": "(i) The maximum is $1/2$, attained at $p=1/2$. (ii) Using the two-sided 99% critical value $2.576$ and the worst-case variance $p(1-p)\\le1/4$ gives $n>128.8^2=16589.44$, hence $n=16590$ (about $16600$). (iii) Prior knowledge that left-handedness is near $10\\%$ reduces the absolute-error sample size. For a very rare group, an absolute error of $0.01$ is uninformative; meaningful relative precision requires a much larger sample, and Poisson or exact binomial methods may replace the normal approximation.",
+    "answerZh": "(i) 最大值为 $1/2$，在 $p=1/2$ 处取得。(ii) 使用双侧 $99\\%$ 临界值 $2.576$ 以及最坏情形方差界 $p(1-p)\\le1/4$，得 $n>128.8^2=16589.44$，故取 $n=16590$（约 $16600$）。(iii) 已知左撇子比例约为 $10\\%$ 时，按绝对误差计算的样本量可以减少。对极稀有群体，绝对误差 $0.01$ 没有实际意义；若要求有意义的相对精度，样本量会大幅增加，并可能需要泊松近似或精确二项方法代替正态近似。",
+    "methods": [
+      {
+        "title": "Use the worst-case binomial variance",
+        "titleZh": "使用二项比例的最坏方差",
+        "credit": "Problem outline independently rewritten from 1995 STEP Paper 1; solution independently adapted and checked against Keith McNulty, Beyond STEP 1995 Worked Solutions (CC0 1.0).",
+        "topics": [
+          {
+            "en": "Binomial proportions",
+            "zh": "二项比例"
+          },
+          {
+            "en": "Normal approximation",
+            "zh": "正态近似"
+          },
+          {
+            "en": "Worst-case variance",
+            "zh": "最坏情形方差"
+          },
+          {
+            "en": "Rare-event estimation",
+            "zh": "稀有事件估计"
+          }
+        ],
+        "steps": [
+          "Complete the square: $p(1-p)=1/4-(p-1/2)^2\\le1/4$. Therefore $\\sqrt{p(1-p)}\\le1/2$, with equality at $p=1/2$.",
+          "For $X\\sim\\operatorname{Binomial}(n,p)$ and $\\hat p=X/n$, the normal approximation gives $\\hat p\\approx N(p,p(1-p)/n)$. A two-sided error probability below $0.01$ uses the $0.995$ normal quantile $z=2.576$.",
+          "Thus require $0.01\\sqrt n/\\sqrt{p(1-p)}>2.576$. To make this hold for unknown $p$, use $\\sqrt{p(1-p)}\\le1/2$, obtaining $\\sqrt n>128.8$.",
+          "Hence $n>128.8^2=16589.44$, so the normal-approximation answer is $n=16590$ (about $16600$).",
+          "For left-handedness, prior knowledge that $p$ is near $0.1$ lowers $p(1-p)$ and the absolute-error sample size. For millionaires, an absolute tolerance $0.01$ is not meaningful when $p$ is tiny; useful relative precision demands a much larger sample, and Poisson or exact binomial inference may be preferable."
+        ],
+        "stepsZh": [
+          "配方得 $p(1-p)=1/4-(p-1/2)^2\\le1/4$。因此 $\\sqrt{p(1-p)}\\le1/2$，等号在 $p=1/2$ 时成立。",
+          "若 $X\\sim\\operatorname{Binomial}(n,p)$、$\\hat p=X/n$，正态近似给出 $\\hat p\\approx N(p,p(1-p)/n)$。双侧误差概率小于 $0.01$ 应使用标准正态分位数 $z_{0.995}=2.576$。",
+          "所以要求 $0.01\\sqrt n/\\sqrt{p(1-p)}>2.576$。为使未知 $p$ 的所有情形都成立，利用 $\\sqrt{p(1-p)}\\le1/2$，得到 $\\sqrt n>128.8$。",
+          "因此 $n>128.8^2=16589.44$，按正态近似取 $n=16590$（约 $16600$）。",
+          "估计左撇子比例时，已知 $p$ 约为 $0.1$ 会降低 $p(1-p)$，从而减少绝对误差所需样本量。估计百万富翁等极小比例时，绝对误差 $0.01$ 没有实际意义；有意义的相对精度需要远大得多的样本，并宜考虑泊松或精确二项方法。"
+        ]
+      }
+    ],
+    "sourceUrl": "https://step.maths.org/questions/95-s1-q14"
+  }
+}

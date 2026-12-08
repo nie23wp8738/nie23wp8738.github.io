@@ -1,0 +1,302 @@
+{
+  "step-2021-p2-q1": {
+    "summary": "Starting from the addition formulae, derive product-to-sum identities for $\\cos a\\cos3a$ and $\\sin a\\cos3a$. (i) Solve $4\\cos x\\cos2x\\cos3x=1$ on $0\\le x\\le\\pi$. (ii) For $\\tan x=\\tan2x\\tan3x\\tan4x$, prove that $\\cos6x=1/2$ or $\\sin4x=0$, then find every solution on the same interval while excluding points where a tangent is undefined.",
+    "summaryZh": "从和差公式出发，推导 $\\cos a\\cos3a$ 与 $\\sin a\\cos3a$ 的积化和差恒等式。(i) 在 $0\\le x\\le\\pi$ 上解 $4\\cos x\\cos2x\\cos3x=1$。(ii) 对方程 $\\tan x=\\tan2x\\tan3x\\tan4x$，证明必有 $\\cos6x=1/2$ 或 $\\sin4x=0$，再排除正切函数无定义的点并求出同一区间内的全部解。",
+    "answer": "(i) $x=\\pi/8,\\pi/3,3\\pi/8,5\\pi/8,2\\pi/3,7\\pi/8$. (ii) $x=0,\\pi/18,5\\pi/18,7\\pi/18,11\\pi/18,13\\pi/18,17\\pi/18,\\pi$.",
+    "answerZh": "(i) $x=\\pi/8,\\pi/3,3\\pi/8,5\\pi/8,2\\pi/3,7\\pi/8$。(ii) $x=0,\\pi/18,5\\pi/18,7\\pi/18,11\\pi/18,13\\pi/18,17\\pi/18,\\pi$。",
+    "methods": [{
+      "title": "Convert products to sums and check the domains at the end",
+      "titleZh": "积化和差，最后统一检查定义域",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Product-to-sum identities","zh":"积化和差"},{"en":"Trigonometric equations","zh":"三角方程"},{"en":"Domain restrictions","zh":"定义域限制"}],
+      "steps": [
+        "Adding the formulae for $\\cos(A+B)$ and $\\cos(A-B)$ gives $\\cos a\\cos3a=\\tfrac12(\\cos4a+\\cos2a)$. Similarly, $\\sin a\\cos3a=\\tfrac12(\\sin4a-\\sin2a)$ and $\\cos a\\sin3a=\\tfrac12(\\sin4a+\\sin2a)$.",
+        "For (i), put $c=\\cos2x$. Then the equation becomes $2c(2c^2+c-1)=1$, or $(2c+1)(2c^2-1)=0$. Thus $c=-1/2$ or $c=\\pm1/\\sqrt2$. Solving $0\\le2x\\le2\\pi$ gives the six stated values.",
+        "For (ii), first note that $\\cos x\\cos2x\\cos3x\\cos4x\\ne0$. Clearing the tangent denominators and using the two sine product identities reduces the equation to $\\sin4x(\\cos6x-\\tfrac12)=0$.",
+        "The factor $\\sin4x=0$ gives $0,\\pi/4,\\pi/2,3\\pi/4,\\pi$; the middle three make at least one tangent undefined, leaving $0,\\pi$. The equation $\\cos6x=1/2$ gives $x=(6k\\pm1)\\pi/18$ in the interval, namely the other six listed values, and none makes any required cosine zero."
+      ],
+      "stepsZh": [
+        "将 $\\cos(A+B)$ 与 $\\cos(A-B)$ 相加，得 $\\cos a\\cos3a=\\tfrac12(\\cos4a+\\cos2a)$。同理可得 $\\sin a\\cos3a=\\tfrac12(\\sin4a-\\sin2a)$ 以及 $\\cos a\\sin3a=\\tfrac12(\\sin4a+\\sin2a)$。",
+        "对 (i) 令 $c=\\cos2x$，原方程化为 $2c(2c^2+c-1)=1$，即 $(2c+1)(2c^2-1)=0$。因此 $c=-1/2$ 或 $c=\\pm1/\\sqrt2$；在 $0\\le2x\\le2\\pi$ 上逐一求解，得到所列六个值。",
+        "对 (ii)，原方程有意义要求 $\\cos x\\cos2x\\cos3x\\cos4x\\ne0$。清除正切分母，再使用上面的两个正弦积化和差公式，可将方程化为 $\\sin4x(\\cos6x-\\tfrac12)=0$。",
+        "$\\sin4x=0$ 给出 $0,\\pi/4,\\pi/2,3\\pi/4,\\pi$，其中中间三点会使某个正切无定义，故只保留 $0,\\pi$。而 $\\cos6x=1/2$ 在区间内给出 $x=(6k\\pm1)\\pi/18$ 的六个值；逐项检查后，所需余弦均不为零。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q2": {
+    "summary": "For possibly complex $a,b,c$: (i) derive the necessary relation among $p=a+b$, $q=a^2+b^2$ and $r=a^3+b^3$; (ii) prove the converse using a quadratic; (iii) apply the two-variable result after removing one of three distinct numbers whose first three power sums are $s,t,u$ and whose product is $v$, obtaining a cubic and a symmetric identity; (iv) solve the case $(s,t,u,v)=(3,1,-3,2)$ and verify every condition.",
+    "summaryZh": "设 $a,b,c$ 可为复数：(i) 对 $p=a+b$、$q=a^2+b^2$、$r=a^3+b^3$ 推导必要关系；(ii) 借助一个二次方程证明其逆命题；(iii) 对三个互异数的前三个幂和 $s,t,u$ 及乘积 $v$，去掉其中一个数后使用二元结论，得到一个三次方程和一个对称恒等式；(iv) 解出 $(s,t,u,v)=(3,1,-3,2)$ 的情形并逐项验证。",
+    "answer": "$3pq-p^3=2r$. The three-variable identity is $s^3-3st+2u=6v$. In the numerical case one may take $(a,b,c)=(1,1+i,1-i)$ in any order.",
+    "answerZh": "$3pq-p^3=2r$。三元恒等式为 $s^3-3st+2u=6v$。数值情形可取 $(a,b,c)=(1,1+i,1-i)$，次序任意。",
+    "methods": [{
+      "title": "Express power sums through elementary symmetric quantities",
+      "titleZh": "用基本对称量表示幂和",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Symmetric polynomials","zh":"对称多项式"},{"en":"Vieta's formulae","zh":"韦达定理"},{"en":"Complex roots","zh":"复根"}],
+      "steps": [
+        "From $p^2=q+2ab$, obtain $ab=(p^2-q)/2$. Then $r=(a+b)^3-3ab(a+b)=(3pq-p^3)/2$, proving $3pq-p^3=2r$.",
+        "Conversely, let $a,b$ be the roots of $x^2-px+(p^2-q)/2=0$. Vieta gives $a+b=p$ and $ab=(p^2-q)/2$, hence $a^2+b^2=q$; the assumed relation then gives $a^3+b^3=r$.",
+        "For three numbers, set $p=s-c$, $q=t-c^2$, $r=u-c^3$. Substitution in the two-variable identity yields $6c^3-6sc^2+3(s^2-t)c+3st-s^3-2u=0$. Symmetry shows that $a,b$ are the other roots. Because the three are distinct, the cubic is $6(x-a)(x-b)(x-c)$; comparing constant terms gives $s^3-3st+2u=6v$.",
+        "With $(s,t,u,v)=(3,1,-3,2)$, the cubic reduces to $x^3-3x^2+4x-2=(x-1)((x-1)^2+1)$. Its roots are $1,1+i,1-i$; direct calculation gives sum $3$, square-sum $1$, cube-sum $-3$ and product $2$."
+      ],
+      "stepsZh": [
+        "由 $p^2=q+2ab$ 得 $ab=(p^2-q)/2$。于是 $r=(a+b)^3-3ab(a+b)=(3pq-p^3)/2$，即 $3pq-p^3=2r$。",
+        "反过来，令 $a,b$ 为 $x^2-px+(p^2-q)/2=0$ 的两根。由韦达定理，$a+b=p$、$ab=(p^2-q)/2$，从而 $a^2+b^2=q$；再利用题设关系可得 $a^3+b^3=r$。",
+        "三元情形令 $p=s-c$、$q=t-c^2$、$r=u-c^3$。代入二元恒等式得到 $6c^3-6sc^2+3(s^2-t)c+3st-s^3-2u=0$。由对称性，另外两根为 $a,b$；又因三数互异，该三次式等于 $6(x-a)(x-b)(x-c)$。比较常数项便得 $s^3-3st+2u=6v$。",
+        "代入 $(s,t,u,v)=(3,1,-3,2)$ 后，三次方程化为 $x^3-3x^2+4x-2=(x-1)((x-1)^2+1)$。三根为 $1,1+i,1-i$；直接计算可验证和为 $3$、平方和为 $1$、立方和为 $-3$、乘积为 $2$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q3": {
+    "summary": "Using $[x]$ for the floor and $\\{x\\}$ for the fractional part, solve three systems: (i) $[x]+\\{y\\}=4.9$, $\\{x\\}+[y]=-1.4$; (ii) $x+[y]+\\{z\\}=3.9$, $\\{x\\}+y+[z]=5.3$, $[x]+\\{y\\}+z=5$; (iii) the same three right-hand sides after doubling every occurrence of the integer and fractional parts of $y$.",
+    "summaryZh": "以 $[x]$ 表示下取整、$\\{x\\}$ 表示小数部分，求解三组方程：(i) $[x]+\\{y\\}=4.9$，$\\{x\\}+[y]=-1.4$；(ii) $x+[y]+\\{z\\}=3.9$，$\\{x\\}+y+[z]=5.3$，$[x]+\\{y\\}+z=5$；(iii) 在相同三个右端常数下，把所有与 $y$ 有关的整数部分和小数部分系数改为 $2$。",
+    "answer": "(i) $(x,y)=(4.6,-1.1)$. (ii) $(x,y,z)=(1.1,2.2,3.8)$. (iii) $(x,y,z)=(1.1,1.1,3.8)$ or $(1.1,1.6,2.8)$.",
+    "answerZh": "(i) $(x,y)=(4.6,-1.1)$。(ii) $(x,y,z)=(1.1,2.2,3.8)$。(iii) $(x,y,z)=(1.1,1.1,3.8)$ 或 $(1.1,1.6,2.8)$。",
+    "methods": [{
+      "title": "Separate each integer part from its fractional remainder",
+      "titleZh": "把整数部分与小数余量分离",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Floor function","zh":"下取整函数"},{"en":"Fractional parts","zh":"小数部分"},{"en":"Simultaneous equations","zh":"联立方程"}],
+      "steps": [
+        "An equality $N+f=c$ with integer $N$ and $0\\le f<1$ forces $N=[c]$ and $f=\\{c\\}$. Applying this twice in (i) gives $[x]=4$, $\\{x\\}=0.6$, $[y]=-2$, $\\{y\\}=0.9$, hence $(4.6,-1.1)$.",
+        "In (ii), adding the three equations gives $x+y+z=7.1$. Subtracting the original equations in turn yields $\\{y\\}+[z]=3.2$, $[x]+\\{z\\}=1.8$, and $\\{x\\}+[y]=2.1$. The integer-plus-fraction rule gives $[z]=3,\\{y\\}=0.2,[x]=1,\\{z\\}=0.8,[y]=2,\\{x\\}=0.1$.",
+        "For (iii), addition gives $x+2y+z=7.1$. Subtraction gives $2\\{y\\}+[z]=3.2$, $[x]+\\{z\\}=1.8$, $\\{x\\}+2[y]=2.1$. Thus $[x]=1,\\{x\\}=0.1,\\{z\\}=0.8,[y]=1$.",
+        "Now $2\\{y\\}$ lies in $[0,2)$, so the first remaining equation has two possibilities: $([z],\\{y\\})=(3,0.1)$ or $(2,0.6)$. Recombining and substituting back gives exactly the two listed triples."
+      ],
+      "stepsZh": [
+        "若 $N$ 为整数且 $0\\le f<1$，则 $N+f=c$ 强制 $N=[c]$、$f=\\{c\\}$。在 (i) 中两次应用，得到 $[x]=4$、$\\{x\\}=0.6$、$[y]=-2$、$\\{y\\}=0.9$，故解为 $(4.6,-1.1)$。",
+        "在 (ii) 中把三式相加，得 $x+y+z=7.1$。再分别减去原三式，得到 $\\{y\\}+[z]=3.2$、$[x]+\\{z\\}=1.8$、$\\{x\\}+[y]=2.1$。利用“整数加小数部分”规则，依次得到 $[z]=3,\\{y\\}=0.2,[x]=1,\\{z\\}=0.8,[y]=2,\\{x\\}=0.1$。",
+        "对 (iii)，三式相加得到 $x+2y+z=7.1$；再相减得到 $2\\{y\\}+[z]=3.2$、$[x]+\\{z\\}=1.8$、$\\{x\\}+2[y]=2.1$。因此 $[x]=1,\\{x\\}=0.1,\\{z\\}=0.8,[y]=1$。",
+        "注意此时 $2\\{y\\}$ 的范围是 $[0,2)$，故最后一式有两种可能：$([z],\\{y\\})=(3,0.1)$ 或 $(2,0.6)$。重新拼合并代回原方程，恰得所列两个三元组。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q4": {
+    "summary": "Sketch $y=xe^x$ and restrict it to the largest left-extending interval $[a,\\infty)$ on which it has an inverse $g$. Use $g$ to analyse the real roots of $e^{-x}=5x$, $2x\\ln x+1=0$, $3x\\ln x+1=0$, and $x=3\\ln x$, identifying which branch is represented when two roots occur. Finally express the unique positive solution of $x^x=10$ using $g$.",
+    "summaryZh": "描绘 $y=xe^x$，并把定义域限制为使其存在反函数 $g$ 的最宽右侧区间 $[a,\\infty)$。利用 $g$ 分析 $e^{-x}=5x$、$2x\\ln x+1=0$、$3x\\ln x+1=0$ 与 $x=3\\ln x$ 的实根；若有两根，还需说明 $g$ 表示哪一支。最后用 $g$ 表示 $x^x=10$ 的唯一正根。",
+    "answer": "$a=-1$. The four equations have respectively: $g(1/5)$; no real root; two roots with the larger $e^{g(-1/3)}$; two roots with the smaller $-3g(-1/3)$. The root of $x^x=10$ is $e^{g(\\ln10)}$.",
+    "answerZh": "$a=-1$。四个方程依次为：根 $g(1/5)$；无实根；有两根且较大者为 $e^{g(-1/3)}$；有两根且较小者为 $-3g(-1/3)$。$x^x=10$ 的根为 $e^{g(\\ln10)}$。",
+    "methods": [{
+      "title": "Reduce every equation to the inverse relation $ue^u=c$",
+      "titleZh": "统一化为反函数关系 $ue^u=c$",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Inverse functions","zh":"反函数"},{"en":"Lambert W function","zh":"Lambert W 函数"},{"en":"Branch analysis","zh":"分支分析"}],
+      "steps": [
+        "For $f(x)=xe^x$, $f'(x)=(1+x)e^x$. Hence $(-1,-1/e)$ is the unique minimum; $f$ decreases before $-1$ and increases after it. The smallest admissible endpoint is $a=-1$, and $g$ is the inverse of the increasing branch, with domain $[-1/e,\\infty)$ and range $[-1,\\infty)$.",
+        "The equation $ue^u=c$ has no real solution for $c<-1/e$, two for $-1/e<c<0$, and one for $c\\ge0$; $g(c)$ always selects the root $u\\ge-1$. Thus $e^{-x}=5x$ becomes $xe^x=1/5$, giving the unique root $g(1/5)$.",
+        "For logarithmic equations put $x=e^u$. Then $2x\\ln x+1=0$ gives $ue^u=-1/2<-1/e$, so no root. The coefficient $3$ gives $ue^u=-1/3$, so there are two roots; $e^{g(-1/3)}$ is the larger because the exponential preserves order.",
+        "Rewrite $x=3\\ln x$ as $(-x/3)e^{-x/3}=-1/3$. Hence one root is $-3g(-1/3)$; multiplication by $-3$ reverses order, so this is the smaller root. Finally, $x^x=10$ gives $x\\ln x=\\ln10$; setting $x=e^u$ yields $ue^u=\\ln10$ and $x=e^{g(\\ln10)}$."
+      ],
+      "stepsZh": [
+        "对 $f(x)=xe^x$，有 $f'(x)=(1+x)e^x$，故 $(-1,-1/e)$ 是唯一极小点；函数在 $-1$ 左侧递减、右侧递增。使反函数存在的最小端点为 $a=-1$；$g$ 是右侧递增分支的反函数，定义域为 $[-1/e,\\infty)$，值域为 $[-1,\\infty)$。",
+        "方程 $ue^u=c$ 在 $c<-1/e$ 时无实根，在 $-1/e<c<0$ 时有两根，在 $c\\ge0$ 时有一根；$g(c)$ 总选取 $u\\ge-1$ 的根。因此 $e^{-x}=5x$ 化为 $xe^x=1/5$，唯一根是 $g(1/5)$。",
+        "含对数的方程令 $x=e^u$。于是 $2x\\ln x+1=0$ 化为 $ue^u=-1/2<-1/e$，无实根；系数改为 $3$ 时得到 $ue^u=-1/3$，有两根。由于指数函数保序，$e^{g(-1/3)}$ 是较大根。",
+        "把 $x=3\\ln x$ 改写为 $(-x/3)e^{-x/3}=-1/3$，故一个根为 $-3g(-1/3)$；乘以负数会反序，所以这是较小根。最后，$x^x=10$ 给出 $x\\ln x=\\ln10$；令 $x=e^u$ 后有 $ue^u=\\ln10$，故 $x=e^{g(\\ln10)}$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q5": {
+    "summary": "(i) Solve $(x-a)y'=y-x$ by setting $y=(x-a)u$, stating the interval issue at $x=a$. (ii) A curve $y=f(x)$ has the property that its tangent at $(t,f(t))$ passes through $(1,t)$ for every $t\\ne1$. Find and sketch the branch for $x<1$ from $f(0)=0$, and the branch for $x>1$ from $f(2)=2$, including stationary points and behaviour near $x=1$.",
+    "summaryZh": "(i) 令 $y=(x-a)u$ 求解 $(x-a)y'=y-x$，并说明 $x=a$ 造成的区间问题。(ii) 曲线 $y=f(x)$ 满足：对每个 $t\\ne1$，点 $(t,f(t))$ 处的切线都经过 $(1,t)$。由 $f(0)=0$ 求出并描绘 $x<1$ 的分支；由 $f(2)=2$ 求出并描绘 $x>1$ 的分支，需给出驻点及 $x\\to1$ 时的行为。",
+    "answer": "$y=a+(x-a)(C-\\ln|x-a|)$ on either side of $x=a$. For both curve branches, $f(x)=1+(x-1)(1-\\ln|x-1|)$. On $x<1$ it has a minimum $(0,0)$; on $x>1$ it has a maximum $(2,2)$. Both approach $(1,1)$ with vertical tangent, but $x=1$ is excluded.",
+    "answerZh": "在 $x=a$ 的任一侧，$y=a+(x-a)(C-\\ln|x-a|)$。曲线的两支均可写为 $f(x)=1+(x-1)(1-\\ln|x-1|)$。$x<1$ 时有极小点 $(0,0)$；$x>1$ 时有极大点 $(2,2)$。两支都以竖直切线趋近 $(1,1)$，但 $x=1$ 不在定义域内。",
+    "methods": [{
+      "title": "Turn the tangent condition into the same differential equation",
+      "titleZh": "把切线条件化为同一个微分方程",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"First-order differential equations","zh":"一阶微分方程"},{"en":"Tangent conditions","zh":"切线条件"},{"en":"Curve sketching","zh":"曲线描绘"}],
+      "steps": [
+        "On an interval not crossing $x=a$, set $y=(x-a)u$. Substitution cancels the $u$ terms and gives $u'=-x/(x-a)^2=-1/(x-a)-a/(x-a)^2$. Hence $u=-\\ln|x-a|+a/(x-a)+C$ and $y=a+(x-a)(C-\\ln|x-a|)$.",
+        "The tangent at parameter $t$ is $y=f(t)+f'(t)(x-t)$. Passing through $(1,t)$ means $(t-1)f'(t)=f(t)-t$, exactly the preceding equation with $a=1$.",
+        "For $x<1$, $f(0)=0$ gives $C=1$, so $f(x)=1+(x-1)(1-\\ln(1-x))$ and $f'(x)=-\\ln(1-x)$. Thus $(0,0)$ is the unique minimum; as $x\\to1^-$, $f(x)\\to1$ and $f'(x)\\to+\\infty$.",
+        "For $x>1$, $f(2)=2$ also gives $C=1$. Now $f'(x)=-\\ln(x-1)$, so $(2,2)$ is the unique maximum; as $x\\to1^+$ the curve again tends to $(1,1)$ with vertical tangent, while $f(x)\\to-\\infty$ as $x\\to\\infty$."
+      ],
+      "stepsZh": [
+        "在不跨过 $x=a$ 的区间上令 $y=(x-a)u$。代入后 $u$ 项抵消，得到 $u'=-x/(x-a)^2=-1/(x-a)-a/(x-a)^2$。故 $u=-\\ln|x-a|+a/(x-a)+C$，从而 $y=a+(x-a)(C-\\ln|x-a|)$。",
+        "参数为 $t$ 的切线为 $y=f(t)+f'(t)(x-t)$。它经过 $(1,t)$ 当且仅当 $(t-1)f'(t)=f(t)-t$，这正是上一问中 $a=1$ 的方程。",
+        "在 $x<1$ 上，$f(0)=0$ 给出 $C=1$，因此 $f(x)=1+(x-1)(1-\\ln(1-x))$，且 $f'(x)=-\\ln(1-x)$。唯一极小点为 $(0,0)$；当 $x\\to1^-$ 时，$f(x)\\to1$ 且 $f'(x)\\to+\\infty$。",
+        "在 $x>1$ 上，$f(2)=2$ 同样给出 $C=1$。此时 $f'(x)=-\\ln(x-1)$，故唯一极大点为 $(2,2)$；当 $x\\to1^+$ 时也以竖直切线趋向 $(1,1)$，而 $x\\to\\infty$ 时 $f(x)\\to-\\infty$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q6": {
+    "summary": "A circular road is the annulus between radii $R$ and $R+w$. Points $A,B$ on the outer edge subtend $2\\alpha$ at the centre, with $\\pi/3\\le\\alpha\\le\\pi/2$ and $0<w<R$. Show the chord leaves the road. A replacement route is an arc of a circle of radius $R+d$, internally tangent to the inner edge and subtending $2\\theta$ at its own centre. Derive $d$ and $\\sin(\\alpha-\\theta)$, justify the small-parameter approximations when $w/R\\ll1$, and compare its length with the outer-edge arc. The diagram consists of the two concentric road edges, the chord endpoints, and the second circle centre on the symmetry axis opposite the road sector.",
+    "summaryZh": "圆形道路是半径 $R$ 与 $R+w$ 之间的圆环。外边缘上的 $A,B$ 在圆心处所对圆心角为 $2\\alpha$，其中 $\\pi/3\\le\\alpha\\le\\pi/2$、$0<w<R$。先证明弦 $AB$ 会离开道路。另一路线是半径 $R+d$ 的圆弧，其圆与内边缘内切，在自身圆心处所对角为 $2\\theta$。求 $d$ 与 $\\sin(\\alpha-\\theta)$，在 $w/R\\ll1$ 时严格说明小量近似，并与外边缘圆弧比较长度。图形由两条同心道路边界、弦端点以及位于对称轴且在道路扇形另一侧的第二圆心组成。",
+    "answer": "$d=\\dfrac{w(2R+w)}{2(R-(R+w)\\cos\\alpha)}$ and $\\sin(\\alpha-\\theta)=d\\sin\\alpha/(R+d)$. If $L=2\\alpha(R+w)$ is the outer-edge length and $S=L-2\\theta(R+d)$, then $S=2(R+d)(\\alpha-\\theta)+2\\alpha(w-d)$ and $S/L\\sim\\dfrac{\\sin\\alpha-\\alpha\\cos\\alpha}{\\alpha(1-\\cos\\alpha)}\\,w/R$.",
+    "answerZh": "$d=\\dfrac{w(2R+w)}{2(R-(R+w)\\cos\\alpha)}$，且 $\\sin(\\alpha-\\theta)=d\\sin\\alpha/(R+d)$。若外边缘路线长 $L=2\\alpha(R+w)$，路程差 $S=L-2\\theta(R+d)$，则 $S=2(R+d)(\\alpha-\\theta)+2\\alpha(w-d)$，并且 $S/L\\sim\\dfrac{\\sin\\alpha-\\alpha\\cos\\alpha}{\\alpha(1-\\cos\\alpha)}\\,w/R$。",
+    "methods": [{
+      "title": "Use one centre triangle, then expand to first order",
+      "titleZh": "集中研究圆心三角形，再作一阶展开",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Circle geometry","zh":"圆几何"},{"en":"Cosine and sine rules","zh":"正弦定理与余弦定理"},{"en":"Asymptotic approximation","zh":"渐近近似"}],
+      "steps": [
+        "The midpoint of chord $AB$ is at distance $(R+w)\\cos\\alpha\\le(R+w)/2<R$ from the road centre, so the straight chord passes inside the inner boundary and cannot stay on the road.",
+        "Let $O'$ be the centre of the new arc. Internal tangency gives $OO'=d$. In triangle $AOO'$, the sides are $R+w,d,R+d$ and the angle at $O$ is $\\pi-\\alpha$. The cosine rule yields $d=w(2R+w)/[2(R-(R+w)\\cos\\alpha)]$; the sine rule yields $\\sin(\\alpha-\\theta)=d\\sin\\alpha/(R+d)$.",
+        "Put $\\varepsilon=w/R$. Since $\\cos\\alpha\\le1/2$, the dimensionless formula for $d/R$ has a denominator bounded away from zero; hence $d/R=O(\\varepsilon)$. The sine-rule formula and $0<\\alpha-\\theta<\\pi/2$ then give $\\alpha-\\theta=O(\\varepsilon)$.",
+        "The two arc lengths are $L=2\\alpha(R+w)$ and $2\\theta(R+d)$. Subtracting and adding $2\\alpha(R+d)$ gives the exact stated expression for $S$. To first order, $d\\sim w/(1-\\cos\\alpha)$ and $\\alpha-\\theta\\sim d\\sin\\alpha/(R+d)$; substitution and $L\\sim2\\alpha R$ give the stated ratio."
+      ],
+      "stepsZh": [
+        "弦 $AB$ 的中点到道路圆心的距离为 $(R+w)\\cos\\alpha\\le(R+w)/2<R$，所以直线弦进入内边界以内，不能始终位于道路上。",
+        "设新圆弧圆心为 $O'$。内切条件给出 $OO'=d$。在三角形 $AOO'$ 中，三边为 $R+w,d,R+d$，圆心 $O$ 处的角为 $\\pi-\\alpha$。余弦定理给出 $d=w(2R+w)/[2(R-(R+w)\\cos\\alpha)]$；正弦定理给出 $\\sin(\\alpha-\\theta)=d\\sin\\alpha/(R+d)$。",
+        "令 $\\varepsilon=w/R$。由于 $\\cos\\alpha\\le1/2$，$d/R$ 的无量纲表达式分母有正的统一下界，故 $d/R=O(\\varepsilon)$。再结合正弦定理及 $0<\\alpha-\\theta<\\pi/2$，得到 $\\alpha-\\theta=O(\\varepsilon)$。",
+        "两条圆弧长分别为 $L=2\\alpha(R+w)$ 与 $2\\theta(R+d)$。相减时加减 $2\\alpha(R+d)$，即得题中 $S$ 的精确式。一阶近似下，$d\\sim w/(1-\\cos\\alpha)$、$\\alpha-\\theta\\sim d\\sin\\alpha/(R+d)$，再用 $L\\sim2\\alpha R$，得到所列比例。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q7": {
+    "summary": "(i) A planar rotation matrix $R$ has the property that $R+I$ is also a rotation. Determine its angle and prove $R^3=I$. (ii) For a real $2\\times2$ matrix $S\\ne I$ with $S^3=I$, prove $\\det S=1$, establish $S^2=(a+d)S-I$ when $S=(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix})$, and find its trace. (iii) If in addition $S+I$ is a rotation, prove $S$ itself is a rotation and determine its possible angles.",
+    "summaryZh": "(i) 平面旋转矩阵 $R$ 满足 $R+I$ 也是旋转矩阵，求其旋转角并证明 $R^3=I$。(ii) 对满足 $S\\ne I$、$S^3=I$ 的实 $2\\times2$ 矩阵 $S$，证明 $\\det S=1$；若 $S=(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix})$，证明 $S^2=(a+d)S-I$ 并求其迹。(iii) 若再有 $S+I$ 是旋转矩阵，证明 $S$ 本身也是旋转矩阵并求所有可能旋转角。",
+    "answer": "The possible angles are $120^\\circ$ and $240^\\circ$. Every non-identity real $S$ with $S^3=I$ has $\\det S=1$ and $\\operatorname{tr}S=-1$; the extra condition that $S+I$ is a rotation forces $S$ to be one of those two rotations.",
+    "answerZh": "可能旋转角为 $120^\\circ$ 与 $240^\\circ$。任一满足 $S^3=I$ 的非单位实矩阵都有 $\\det S=1$、$\\operatorname{tr}S=-1$；附加条件 $S+I$ 为旋转矩阵时，$S$ 必为上述两种旋转之一。",
+    "methods": [{
+      "title": "Exploit the rigid form of a two-dimensional rotation",
+      "titleZh": "利用二维旋转矩阵的刚性形式",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Rotation matrices","zh":"旋转矩阵"},{"en":"Determinants and trace","zh":"行列式与迹"},{"en":"Cayley-Hamilton relation","zh":"Cayley–Hamilton 关系"}],
+      "steps": [
+        "Write $R=(\\begin{smallmatrix}c&-s\\\\s&c\\end{smallmatrix})$. Then $R+I$ has the rotation pattern, and its columns have unit length exactly when $(1+c)^2+s^2=1$, giving $c=-1/2$. Thus the angle is $120^\\circ$ or $240^\\circ$, and cubing makes a whole number of turns, so $R^3=I$.",
+        "For general $S$, $(\\det S)^3=\\det(S^3)=1$ and $\\det S$ is real, so $\\det S=1$. Direct multiplication, using $ad-bc=1$, gives $S^2=(a+d)S-I$.",
+        "Let $t=a+d$. Multiplying by $S$ gives $S^3=(t^2-1)S-tI$. Since $S^3=I$, $(t^2-1)S=(t+1)I$. If $t^2\\ne1$, this would make $S$ a scalar matrix and then force $S=I$, a contradiction. Hence $t^2=1$, and the displayed equation forces $t=-1$.",
+        "If $S+I$ is rotation through $\\theta$, then $S=(\\begin{smallmatrix}\\cos\\theta-1&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta-1\\end{smallmatrix})$. Trace $-1$ gives $\\cos\\theta=1/2$. Consequently $S$ has cosine $-1/2$ and sine $\\pm\\sqrt3/2$, so it is rotation through $120^\\circ$ or $240^\\circ$."
+      ],
+      "stepsZh": [
+        "写成 $R=(\\begin{smallmatrix}c&-s\\\\s&c\\end{smallmatrix})$。矩阵 $R+I$ 已有旋转矩阵的排列形式，其列向量为单位向量当且仅当 $(1+c)^2+s^2=1$，故 $c=-1/2$。于是旋转角是 $120^\\circ$ 或 $240^\\circ$；三次旋转为整数圈，故 $R^3=I$。",
+        "对一般的 $S$，$(\\det S)^3=\\det(S^3)=1$，且 $\\det S$ 为实数，所以 $\\det S=1$。直接相乘并使用 $ad-bc=1$，得到 $S^2=(a+d)S-I$。",
+        "令 $t=a+d$。在上式右乘 $S$，得 $S^3=(t^2-1)S-tI$。由 $S^3=I$，有 $(t^2-1)S=(t+1)I$。若 $t^2\\ne1$，则 $S$ 必为数量矩阵，进而由三次幂条件推出 $S=I$，矛盾。因此 $t^2=1$，原式又强制 $t=-1$。",
+        "若 $S+I$ 表示旋转角 $\\theta$，则 $S=(\\begin{smallmatrix}\\cos\\theta-1&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta-1\\end{smallmatrix})$。迹为 $-1$ 给出 $\\cos\\theta=1/2$，从而 $S$ 的余弦为 $-1/2$、正弦为 $\\pm\\sqrt3/2$，即旋转 $120^\\circ$ 或 $240^\\circ$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q8": {
+    "summary": "For $n\\ge2$, differentiate $t^n(1-t)^n$ twice to obtain a specified factorisation. Define $T_n=\\int_0^1 t^n(1-t)^n e^t/n!\\,dt$ and derive a two-step recurrence by integrating by parts twice. Evaluate $T_0,T_1$, prove $T_n=a_n+b_ne$ with integer coefficients, bound $T_n$, and—assuming every $b_n\\ne0$—deduce a rational sequence converging to $e$.",
+    "summaryZh": "对 $n\\ge2$，把 $t^n(1-t)^n$ 求二阶导并得到题定因式分解。定义 $T_n=\\int_0^1 t^n(1-t)^n e^t/n!\\,dt$，通过两次分部积分推导二阶递推。计算 $T_0,T_1$，证明 $T_n=a_n+b_ne$ 且系数为整数，估计 $T_n$ 的范围，并在每个 $b_n\\ne0$ 的假设下推出一个收敛到 $e$ 的有理数列。",
+    "answer": "$T_n=T_{n-2}-2(2n-1)T_{n-1}$, $T_0=e-1$, $T_1=3-e$, and $0<T_n<e/n!$. Writing $T_n=a_n+b_ne$ with integers gives $-a_n/b_n\\to e$.",
+    "answerZh": "$T_n=T_{n-2}-2(2n-1)T_{n-1}$，$T_0=e-1$，$T_1=3-e$，且 $0<T_n<e/n!$。若以整数写成 $T_n=a_n+b_ne$，则 $-a_n/b_n\\to e$。",
+    "methods": [{
+      "title": "Make the boundary terms vanish and squeeze the remainder",
+      "titleZh": "消去边界项，再夹逼余项",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Integration by parts","zh":"分部积分"},{"en":"Recurrence relations","zh":"递推关系"},{"en":"Rational approximation","zh":"有理逼近"}],
+      "steps": [
+        "Let $u=t(1-t)$. Since $u'=1-2t$, $(u')^2=1-4u$, and $u''=-2$, differentiating $u^n$ twice gives $n t^{n-2}(1-t)^{n-2}[(n-1)-2(2n-1)t(1-t)]$.",
+        "For $f=t^n(1-t)^n$, both $f$ and $f'$ vanish at $0,1$ when $n\\ge2$. Two integrations by parts therefore give $n!T_n=\\int_0^1f''e^t dt$. Substituting the derivative formula and recognising the two lower-index integrals yields $T_n=T_{n-2}-2(2n-1)T_{n-1}$.",
+        "Direct integration gives $T_0=e-1$ and $T_1=3-e$. These have the form $a_n+b_ne$ with integers, and the recurrence has integer coefficients, so strong induction proves this form for every $n$.",
+        "On $0<t<1$, the integrand is positive and less than $e/n!$, hence $0<T_n<e/n!$. Since $b_n$ is a nonzero integer, $|b_n|\\ge1$ and $|-a_n/b_n-e|=|T_n/b_n|<e/n!\\to0$."
+      ],
+      "stepsZh": [
+        "令 $u=t(1-t)$。由 $u'=1-2t$、$(u')^2=1-4u$、$u''=-2$，对 $u^n$ 求两次导数，得到 $n t^{n-2}(1-t)^{n-2}[(n-1)-2(2n-1)t(1-t)]$。",
+        "令 $f=t^n(1-t)^n$。当 $n\\ge2$ 时，$f$ 与 $f'$ 在 $0,1$ 处均为零，所以两次分部积分给出 $n!T_n=\\int_0^1f''e^t dt$。代入导数公式并识别两个低阶积分，得到 $T_n=T_{n-2}-2(2n-1)T_{n-1}$。",
+        "直接积分得到 $T_0=e-1$、$T_1=3-e$。它们都具有整数系数形式 $a_n+b_ne$；递推系数也是整数，因此强归纳法说明所有 $n$ 都保持此形式。",
+        "在 $0<t<1$ 上，被积函数为正且小于 $e/n!$，故 $0<T_n<e/n!$。由于 $b_n$ 是非零整数，$|b_n|\\ge1$，于是 $|-a_n/b_n-e|=|T_n/b_n|<e/n!\\to0$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q9": {
+    "summary": "Masses $m_1>m_2$ hang from the two ends of a light string over smooth pulleys $Q,R$ at the same height. A mass $M$ is attached at an intermediate point $P$; the two rising string sections make acute angles $\\theta_1,\\theta_2$ with the vertical, and $S$ is vertically above $P$ on $QR$. In equilibrium, prove the admissible range for $M$ and the ratio in which $S$ divides $QR$. Then impose $M^2=m_1^2+m_2^2$, determine $\\theta_1+\\theta_2$ and find $QR:SP$. The diagram is equivalently described by this pulley–string geometry and the three concurrent forces $m_1g,m_2g,Mg$ at $P$.",
+    "summaryZh": "质量 $m_1>m_2$ 的两质点悬挂在一根轻绳两端，轻绳跨过同高的光滑滑轮 $Q,R$。质量为 $M$ 的质点固定在绳上中间点 $P$，两段上升绳与竖直方向的锐角分别为 $\\theta_1,\\theta_2$，$S$ 是 $QR$ 上位于 $P$ 正上方的点。在平衡条件下，证明 $M$ 的取值范围及 $S$ 分割 $QR$ 的比。再令 $M^2=m_1^2+m_2^2$，求 $\\theta_1+\\theta_2$ 以及 $QR:SP$。图形可等价理解为上述滑轮—轻绳构型，以及 $P$ 点处大小为 $m_1g,m_2g,Mg$ 的三个共点力。",
+    "answer": "$\\sqrt{m_1^2-m_2^2}<M<m_1+m_2$. If $QS:SR=r:1$, then $r=(M^2-m_1^2+m_2^2)/(M^2-m_2^2+m_1^2)$. Under $M^2=m_1^2+m_2^2$, $\\theta_1+\\theta_2=90^\\circ$ and $QR:SP=(m_1^2+m_2^2):m_1m_2$.",
+    "answerZh": "$\\sqrt{m_1^2-m_2^2}<M<m_1+m_2$。若 $QS:SR=r:1$，则 $r=(M^2-m_1^2+m_2^2)/(M^2-m_2^2+m_1^2)$。在 $M^2=m_1^2+m_2^2$ 下，$\\theta_1+\\theta_2=90^\\circ$，且 $QR:SP=(m_1^2+m_2^2):m_1m_2$。",
+    "methods": [{
+      "title": "Close the three forces into a triangle",
+      "titleZh": "把三个力首尾相接成力三角形",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Statics","zh":"静力学"},{"en":"Triangle of forces","zh":"力三角形"},{"en":"Resolving forces","zh":"力的分解"}],
+      "steps": [
+        "Smooth pulleys make the two tensions $m_1g$ and $m_2g$. Resolving at $P$ gives $m_1\\sin\\theta_1=m_2\\sin\\theta_2$ and $m_1\\cos\\theta_1+m_2\\cos\\theta_2=M$.",
+        "The three forces form a nondegenerate triangle of side lengths $m_1g,m_2g,Mg$, giving $M<m_1+m_2$. The cosine rule gives $\\cos\\theta_2=(M^2+m_2^2-m_1^2)/(2Mm_2)$. Since $\\theta_2$ is acute, this is positive, so $M^2>m_1^2-m_2^2$.",
+        "If $h=SP$, then $QS=h\\tan\\theta_1$ and $SR=h\\tan\\theta_2$. Use the horizontal balance and the cosine-rule expressions for both angles to simplify $QS/SR$ to $(M^2-m_1^2+m_2^2)/(M^2-m_2^2+m_1^2)$.",
+        "Squaring and adding the resolved equations gives $M^2=m_1^2+m_2^2+2m_1m_2\\cos(\\theta_1+\\theta_2)$. Under the extra condition, the angle sum is $90^\\circ$. Then $\\tan\\theta_1=m_2/m_1$ and $\\tan\\theta_2=m_1/m_2$, so $QR/SP=(m_1^2+m_2^2)/(m_1m_2)$."
+      ],
+      "stepsZh": [
+        "光滑滑轮使两侧张力分别为 $m_1g$ 与 $m_2g$。在 $P$ 点水平、竖直分解，得 $m_1\\sin\\theta_1=m_2\\sin\\theta_2$ 以及 $m_1\\cos\\theta_1+m_2\\cos\\theta_2=M$。",
+        "三个力构成边长为 $m_1g,m_2g,Mg$ 的非退化三角形，故 $M<m_1+m_2$。余弦定理给出 $\\cos\\theta_2=(M^2+m_2^2-m_1^2)/(2Mm_2)$。因 $\\theta_2$ 为锐角，该值为正，于是 $M^2>m_1^2-m_2^2$。",
+        "若 $h=SP$，则 $QS=h\\tan\\theta_1$、$SR=h\\tan\\theta_2$。使用水平平衡式和两个角的余弦定理表达式，化简可得 $QS/SR=(M^2-m_1^2+m_2^2)/(M^2-m_2^2+m_1^2)$。",
+        "把两个分解方程平方后相加，得到 $M^2=m_1^2+m_2^2+2m_1m_2\\cos(\\theta_1+\\theta_2)$。附加条件使角和为 $90^\\circ$。于是 $\\tan\\theta_1=m_2/m_1$、$\\tan\\theta_2=m_1/m_2$，从而 $QR/SP=(m_1^2+m_2^2)/(m_1m_2)$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q10": {
+    "summary": "A train accelerates west with magnitude $a$. In train-fixed axes (east $x$, upward $y$), a bead is released from the origin on a smooth wire $ky=x^2$. Explain why it moves relative to the train; derive the work–energy identity $\\dot x(\\ddot x-a)+\\dot y(\\ddot y+g)=0$ and its first integral; then find the maximum height, the position of maximum relative speed, and that speed.",
+    "summaryZh": "列车以大小为 $a$ 的加速度向西运动。在随车坐标系中（$x$ 轴向东、$y$ 轴向上），一小珠从光滑导线 $ky=x^2$ 的原点处释放。说明它为何不能相对列车静止；推导功—能关系 $\\dot x(\\ddot x-a)+\\dot y(\\ddot y+g)=0$ 及其第一积分；再求最大高度、相对速度最大时的位置及该最大速度。",
+    "answer": "The conserved quantity is $\\tfrac12(\\dot x^2+\\dot y^2)-ax+gy=0$. The maximum height is $b=a^2k/g^2$, attained at $x=ak/g$. The relative speed is maximal at $x=ak/(2g)$ and equals $a\\sqrt{k/(2g)}$.",
+    "answerZh": "守恒量为 $\\tfrac12(\\dot x^2+\\dot y^2)-ax+gy=0$。最大高度为 $b=a^2k/g^2$，在 $x=ak/g$ 处达到。相对速度在 $x=ak/(2g)$ 处最大，最大值为 $a\\sqrt{k/(2g)}$。",
+    "methods": [{
+      "title": "Use true acceleration, then eliminate the normal reaction",
+      "titleZh": "使用真实加速度，再消去支持力",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Non-inertial frames","zh":"非惯性参考系"},{"en":"Energy integral","zh":"能量积分"},{"en":"Constrained motion","zh":"约束运动"}],
+      "steps": [
+        "The train acceleration is $-a\\mathbf i$, so the bead's ground-frame acceleration is $(\\ddot x-a)\\mathbf i+\\ddot y\\mathbf j$. At the origin both gravity and the smooth-wire reaction are vertical, so they cannot supply the horizontal acceleration $-a$ needed to remain fixed in the train; the bead must move east relative to it.",
+        "Newton's law is $m(\\ddot x-a)\\mathbf i+m\\ddot y\\mathbf j=\\mathbf N-mg\\mathbf j$. Dot with the relative velocity $\\dot x\\mathbf i+\\dot y\\mathbf j$, which is tangent to the wire and perpendicular to $\\mathbf N$. This gives the required differential identity.",
+        "The identity is the derivative of $\\tfrac12(\\dot x^2+\\dot y^2)-ax+gy$. Initial position and speed are zero, so the constant is zero. With $y=x^2/k$ and relative speed $v$, $v^2=2ax-2gx^2/k$.",
+        "The nonnegative quadratic has roots $0$ and $ak/g$, so the turning point is $x=ak/g$ and $b=x^2/k=a^2k/g^2$. Its vertex is at $x=ak/(2g)$, where $v^2=a^2k/(2g)$, giving the stated maximum speed."
+      ],
+      "stepsZh": [
+        "列车加速度为 $-a\\mathbf i$，故小珠相对地面的加速度是 $(\\ddot x-a)\\mathbf i+\\ddot y\\mathbf j$。在原点，重力和光滑导线的支持力都沿竖直方向，无法提供保持随车静止所需的水平加速度 $-a$；所以小珠必相对列车向东移动。",
+        "牛顿第二定律为 $m(\\ddot x-a)\\mathbf i+m\\ddot y\\mathbf j=\\mathbf N-mg\\mathbf j$。与相对速度 $\\dot x\\mathbf i+\\dot y\\mathbf j$ 点乘；该速度沿导线切线，因而与支持力 $\\mathbf N$ 垂直，便得到题设微分恒等式。",
+        "该恒等式正是 $\\tfrac12(\\dot x^2+\\dot y^2)-ax+gy$ 的时间导数。初始位置和速度均为零，所以常数为零。代入 $y=x^2/k$，若相对速度为 $v$，则 $v^2=2ax-2gx^2/k$。",
+        "此非负二次式的两个根为 $0$ 与 $ak/g$，故转折位置为 $x=ak/g$，最大高度 $b=x^2/k=a^2k/g^2$。抛物线顶点在 $x=ak/(2g)$，此处 $v^2=a^2k/(2g)$，得到所列最大速度。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q11": {
+    "summary": "In the classic displaced-passenger process, passenger $T_1$ chooses uniformly from all $n$ seats; each later $T_r$ takes assigned seat $S_r$ if available and otherwise chooses uniformly among free seats. Compute the probability $P_n$ that the last passenger receives $S_n$, prove the recurrence obtained by conditioning on $T_1$'s choice and solve it by induction. Then determine $Q_n$, the probability that $T_{n-1}$ receives $S_{n-1}$.",
+    "summaryZh": "在错位乘客模型中，第一位乘客 $T_1$ 在全部 $n$ 个座位中等概率任选；此后 $T_r$ 若自己的 $S_r$ 空着就坐下，否则在剩余座位中等概率任选。计算末位乘客坐到 $S_n$ 的概率 $P_n$，通过对 $T_1$ 的选择分类建立递推并用归纳法求解；再求倒数第二位乘客坐到 $S_{n-1}$ 的概率 $Q_n$。",
+    "answer": "$P_n=1/2$ for every $n\\ge2$. For the penultimate passenger, $Q_2=1/2$ and $Q_n=2/3$ for $n\\ge3$.",
+    "answerZh": "对所有 $n\\ge2$，$P_n=1/2$。对倒数第二位乘客，$Q_2=1/2$，且当 $n\\ge3$ 时 $Q_n=2/3$。",
+    "methods": [{
+      "title": "Condition on the first random seat and recognise a smaller copy",
+      "titleZh": "按第一次随机选座分类，并识别缩小后的同型过程",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"Conditional probability","zh":"条件概率"},{"en":"Recurrence relations","zh":"递推关系"},{"en":"Strong induction","zh":"强归纳法"}],
+      "steps": [
+        "Directly, $P_2=1/2$ and $P_3=1/3+1/6=1/2$. If $T_1$ takes $S_k$ for $2\\le k\\le n-1$, then $T_k$ becomes the next random chooser among $S_1,S_{k+1},\\ldots,S_n$. After relabelling this is the original process with $n-k+1$ seats, so the conditional probability is $P_{n-k+1}$.",
+        "Conditioning on all $n$ choices of $T_1$ gives $P_n=n^{-1}(1+\\sum_{r=2}^{n-1}P_r)$. If all earlier $P_r=1/2$, the right-hand side is $n^{-1}(1+(n-2)/2)=1/2$. Strong induction proves $P_n=1/2$.",
+        "For $Q_n$ with $n\\ge3$, the first passenger taking $S_1$ or $S_n$ lets $T_{n-1}$ keep its seat, taking $S_{n-1}$ prevents it, and taking $S_k$ with $2\\le k\\le n-2$ produces a smaller copy contributing $Q_{n-k+1}$. Hence $Q_n=n^{-1}(2+\\sum_{m=3}^{n-1}Q_m)$.",
+        "The recurrence gives $Q_3=2/3$. Assuming $Q_m=2/3$ for $3\\le m<n$ yields $Q_n=n^{-1}(2+2(n-3)/3)=2/3$. The exceptional case $n=2$ concerns $T_1$ itself and has probability $1/2$."
+      ],
+      "stepsZh": [
+        "直接计算得 $P_2=1/2$、$P_3=1/3+1/6=1/2$。若 $T_1$ 取走 $S_k$，其中 $2\\le k\\le n-1$，则 $T_k$ 成为下一位在 $S_1,S_{k+1},\\ldots,S_n$ 中随机选座的人。重新标号后，这正是含 $n-k+1$ 个座位的同型过程，故条件概率为 $P_{n-k+1}$。",
+        "对 $T_1$ 的 $n$ 种选择分类，得到 $P_n=n^{-1}(1+\\sum_{r=2}^{n-1}P_r)$。若先前所有 $P_r=1/2$，右端等于 $n^{-1}(1+(n-2)/2)=1/2$。强归纳法即得 $P_n=1/2$。",
+        "对 $n\\ge3$ 的 $Q_n$：第一位乘客选择 $S_1$ 或 $S_n$ 时，$T_{n-1}$ 都能保住座位；选择 $S_{n-1}$ 时必失败；选择 $S_k$（$2\\le k\\le n-2$）时，缩小过程贡献 $Q_{n-k+1}$。因此 $Q_n=n^{-1}(2+\\sum_{m=3}^{n-1}Q_m)$。",
+        "递推先给出 $Q_3=2/3$。若 $3\\le m<n$ 时均有 $Q_m=2/3$，则 $Q_n=n^{-1}(2+2(n-3)/3)=2/3$。例外 $n=2$ 中所讨论的人本身就是 $T_1$，概率为 $1/2$。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  },
+  "step-2021-p2-q12": {
+    "summary": "(i) Repeated independent games may be won by A with probability $p_A$, by B with $p_B$, or drawn; find the probability that A is first to win a game. (ii) With no draws and single-game probabilities $p$ and $q=1-p$, a match ends when one player leads by two wins; prove it lasts an even number of games and find A's win probability. (iii) Starting with one token and stopping at zero or four, compare a cautious strategy (gain or lose one token) with a bold strategy (double or lose all tokens), and identify which is better according to $p$.",
+    "summaryZh": "(i) 独立重复比赛中，A 以概率 $p_A$ 获胜，B 以概率 $p_B$ 获胜，其余为和局；求 A 先赢一局的概率。(ii) 无和局，单局胜率为 $p$ 与 $q=1-p$，当一方领先两局时比赛结束；证明总局数为偶数并求 A 的最终胜率。(iii) 初始有一个筹码，达到四个获胜、降至零失败；比较谨慎策略（每轮加一或减一）与大胆策略（筹码翻倍或全部失去），并按 $p$ 的范围判断哪种更优。",
+    "answer": "(i) $p_A/(p_A+p_B)$. (ii) $p^2/(p^2+q^2)$. (iii) $P_{\\rm cautious}=p^3/(p^2+q^2)$ and $P_{\\rm bold}=p^2$; cautious is better for $1/2<p<1$, bold for $0<p<1/2$, and they tie at $p=1/2$.",
+    "answerZh": "(i) $p_A/(p_A+p_B)$。(ii) $p^2/(p^2+q^2)$。(iii) $P_{\\rm cautious}=p^3/(p^2+q^2)$，$P_{\\rm bold}=p^2$；当 $1/2<p<1$ 时谨慎策略更优，当 $0<p<1/2$ 时大胆策略更优，$p=1/2$ 时相同。",
+    "methods": [{
+      "title": "Use first-step equations at every reset state",
+      "titleZh": "在每个重置状态建立首步方程",
+      "credit": "Problem outline independently rewritten from the 2021 STEP Paper 2; solution independently adapted and checked against Keith McNulty, Beyond STEP 2021 Worked Solutions (CC0 1.0).",
+      "topics": [{"en":"First-step analysis","zh":"首步分析"},{"en":"Random walks","zh":"随机游走"},{"en":"Gambler's ruin","zh":"赌徒破产"}],
+      "steps": [
+        "Let $P$ be A's match-win probability in (i). Conditioning on the next game gives $P=p_A+(1-p_A-p_B)P$, so $P=p_A/(p_A+p_B)$.",
+        "In (ii), the lead changes by $\\pm1$ and absorption occurs at $\\pm2$, so the number of games must be even. Group games in pairs: AA wins for A with probability $p^2$, BB loses with $q^2$, and AB or BA returns to level with probability $2pq$. Thus $P=p^2+2pqP=p^2/(p^2+q^2)$.",
+        "In the cautious token game, from two tokens the chance of reaching four before zero is exactly the part-(ii) probability. Starting from one token requires first winning a round, so $P_{\\rm cautious}=p\\cdot p^2/(p^2+q^2)=p^3/(p^2+q^2)$. Bold play wins only through two consecutive wins, so $P_{\\rm bold}=p^2$.",
+        "Their ratio is $p/(p^2+q^2)$. It exceeds one exactly when $p>p^2+q^2$, equivalently $pq>q^2$, hence $p>q$ or $p>1/2$. The reverse inequality gives the bold-play range, with equality at $p=1/2$."
+      ],
+      "stepsZh": [
+        "令 $P$ 为 (i) 中 A 最终赢得比赛的概率。按下一局结果分类，$P=p_A+(1-p_A-p_B)P$，故 $P=p_A/(p_A+p_B)$。",
+        "在 (ii) 中，领先差每局改变 $\\pm1$，并在 $\\pm2$ 时吸收，所以总局数必为偶数。把比赛按两局分组：AA 以概率 $p^2$ 使 A 获胜，BB 以概率 $q^2$ 使 A 失败，AB 或 BA 以概率 $2pq$ 回到平局。于是 $P=p^2+2pqP=p^2/(p^2+q^2)$。",
+        "谨慎筹码游戏从两个筹码出发时，在四与零之间的胜率正是 (ii) 的结果；从一个筹码开始还必须先赢一轮，故 $P_{\\rm cautious}=p\\cdot p^2/(p^2+q^2)=p^3/(p^2+q^2)$。大胆策略只有连续赢两轮才能成功，故 $P_{\\rm bold}=p^2$。",
+        "二者之比为 $p/(p^2+q^2)$。它大于一当且仅当 $p>p^2+q^2$，等价于 $pq>q^2$，即 $p>q$ 或 $p>1/2$。反向不等式给出大胆策略更优的区间，$p=1/2$ 时两者相同。"
+      ]
+    }],
+    "sourceUrl": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip"
+  }
+}
