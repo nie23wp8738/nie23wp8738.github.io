@@ -1,0 +1,161 @@
+{
+  "usamo-1993-q1": {
+    "summary": "For an integer $n\\ge2$, let $a,b$ be positive real numbers satisfying $a^n=a+1$ and $b^{2n}=b+3a$. Determine which of $a$ and $b$ is larger, and prove the comparison.",
+    "summaryZh": "设整数 $n\\ge2$，正实数 $a,b$ 满足 $a^n=a+1$ 与 $b^{2n}=b+3a$。判断 $a,b$ 的大小关系，并加以证明。",
+    "answer": "$a>b$.",
+    "answerZh": "$a>b$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1993_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "Normalize by $a$ and force a contradiction",
+        "titleZh": "用 $a$ 归一化并导出矛盾",
+        "credit": "Original bilingual exposition by DR.WANG, independently checked against the 1993 USAMO problem archive.",
+        "topics": [
+          {"en": "Inequalities", "zh": "不等式"},
+          {"en": "Normalization", "zh": "归一化"},
+          {"en": "Contradiction", "zh": "反证法"}
+        ],
+        "steps": [
+          "The equation $a^n=a+1$ implies $a>1$. Squaring it gives $$a^{2n}=(a+1)^2=a^2+2a+1>4a,$$ because the difference is $(a-1)^2>0$.",
+          "Assume for contradiction that $b\\ge a$, and set $t=b/a\\ge1$. Dividing the equation for $b$ by $a^{2n}$ and using the strict estimate above yields $$t^{2n}=\\frac{b+3a}{a^{2n}}<\\frac{b+3a}{4a}=\\frac{t+3}{4}.$$",
+          "For $t\\ge1$, we have $(t+3)/4\\le t$. Hence $t^{2n}<t$. On the other hand, $2n>1$ and $t\\ge1$ give $t^{2n}\\ge t$, a contradiction.",
+          "Therefore $b\\ge a$ is impossible, and the required comparison is $a>b$."
+        ],
+        "stepsZh": [
+          "由 $a^n=a+1$ 可知 $a>1$。两边平方得 $$a^{2n}=(a+1)^2=a^2+2a+1>4a,$$ 因为两边之差为 $(a-1)^2>0$。",
+          "反设 $b\\ge a$，并令 $t=b/a\\ge1$。把关于 $b$ 的方程除以 $a^{2n}$，再用上面的严格估计，得到 $$t^{2n}=\\frac{b+3a}{a^{2n}}<\\frac{b+3a}{4a}=\\frac{t+3}{4}.$$",
+          "当 $t\\ge1$ 时，$(t+3)/4\\le t$，故 $t^{2n}<t$。但 $2n>1$ 且 $t\\ge1$ 又推出 $t^{2n}\\ge t$，矛盾。",
+          "所以 $b\\ge a$ 不可能，必有 $a>b$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1993-q2": {
+    "summary": "The diagonals $AC$ and $BD$ of a convex quadrilateral $ABCD$ meet perpendicularly at $E$. Reflect $E$ across each of the four side lines $AB,BC,CD,DA$. Prove that the four reflected points lie on one circle.",
+    "summaryZh": "凸四边形 $ABCD$ 的对角线 $AC,BD$ 垂直相交于 $E$。把 $E$ 分别关于四条边所在直线 $AB,BC,CD,DA$ 对称。证明所得四个对称点共圆。",
+    "answer": "The four reflections are concyclic.",
+    "answerZh": "四个对称点共圆。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1993_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Reduce the reflections to four perpendicular feet",
+        "titleZh": "把对称点化为四个垂足",
+        "credit": "Original bilingual angle-chasing exposition by DR.WANG, independently checked against the 1993 USAMO solution archive.",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Reflections", "zh": "轴对称"},
+          {"en": "Angle chasing", "zh": "角度追踪"}
+        ],
+        "steps": [
+          "Let $P,Q,R,S$ be the perpendicular feet from $E$ to $AB,BC,CD,DA$, respectively. The four reflected points are the images of $P,Q,R,S$ under the homothety centered at $E$ with factor $2$. A homothety preserves concyclicity, so it is enough to prove that $P,Q,R,S$ are concyclic.",
+          "Because $EP\\perp AB$ and $EQ\\perp BC$, the points $E,P,B,Q$ are concyclic. Hence $$\\angle PQE=\\angle PBE.$$ Likewise, $E,P,A,S$ are concyclic, so $$\\angle PSE=\\angle PAE.$$ These two angles are the acute angles of the right triangle $AEB$; therefore $$\\angle PQE+\\angle PSE=90^\\circ.$$",
+          "Similarly, $E,Q,C,R$ and $E,R,D,S$ are cyclic. Thus $$\\angle EQR=\\angle ECR,\\qquad \\angle ESR=\\angle EDR.$$ These are the acute angles of the right triangle $CED$, so $$\\angle EQR+\\angle ESR=90^\\circ.$$",
+          "Adding the two relations gives $$\\angle PQR+\\angle PSR=180^\\circ.$$ Opposite angles of $PQRS$ are supplementary, hence $P,Q,R,S$ are concyclic. Their four images under the factor-$2$ homothety are therefore concyclic as well."
+        ],
+        "stepsZh": [
+          "设 $P,Q,R,S$ 分别为 $E$ 到 $AB,BC,CD,DA$ 的垂足。四个对称点恰是 $P,Q,R,S$ 在以 $E$ 为中心、比例为 $2$ 的位似下的像。位似保持共圆性，因此只需证明 $P,Q,R,S$ 共圆。",
+          "由于 $EP\\perp AB$ 且 $EQ\\perp BC$，四点 $E,P,B,Q$ 共圆，故 $$\\angle PQE=\\angle PBE.$$ 同理，$E,P,A,S$ 共圆，从而 $$\\angle PSE=\\angle PAE.$$ 这两个角是直角三角形 $AEB$ 的两个锐角，所以 $$\\angle PQE+\\angle PSE=90^\\circ.$$",
+          "类似地，$E,Q,C,R$ 与 $E,R,D,S$ 分别共圆。因此 $$\\angle EQR=\\angle ECR,\\qquad \\angle ESR=\\angle EDR.$$ 右边是直角三角形 $CED$ 的两个锐角，故 $$\\angle EQR+\\angle ESR=90^\\circ.$$",
+          "把两式相加，得到 $$\\angle PQR+\\angle PSR=180^\\circ.$$ 四边形 $PQRS$ 的一对对角互补，所以四点共圆。经比例为 $2$ 的位似后，题目中的四个对称点也共圆。"
+        ]
+      }
+    ]
+  },
+  "usamo-1993-q3": {
+    "summary": "A function $f:[0,1]\\to\\mathbb R$ satisfies $f(x)\\ge0$, $f(1)=1$, and $$f(x)+f(y)\\le f(x+y)$$ whenever $x,y\\ge0$ and $x+y\\le1$. Find the least constant $c$ such that every such function obeys $f(x)\\le cx$ for all $x\\in[0,1]$.",
+    "summaryZh": "函数 $f:[0,1]\\to\\mathbb R$ 满足 $f(x)\\ge0$、$f(1)=1$，并且当 $x,y\\ge0$、$x+y\\le1$ 时有 $$f(x)+f(y)\\le f(x+y).$$ 求最小常数 $c$，使每个这样的函数都对所有 $x\\in[0,1]$ 满足 $f(x)\\le cx$。",
+    "answer": "$c=2$.",
+    "answerZh": "$c=2$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1993_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Dyadic amplification and a sharp step-function example",
+        "titleZh": "二进放大与取到下界的阶跃函数",
+        "credit": "Original bilingual exposition by DR.WANG, independently checked against the 1993 USAMO solution archive.",
+        "topics": [
+          {"en": "Superadditive functions", "zh": "超可加函数"},
+          {"en": "Dyadic scaling", "zh": "二进尺度"},
+          {"en": "Sharp constants", "zh": "最佳常数"}
+        ],
+        "steps": [
+          "Putting $x=y=0$ gives $2f(0)\\le f(0)$, so $f(0)=0$. Also, for every $x\\in[0,1]$, $$f(x)+f(1-x)\\le f(1)=1.$$ Nonnegativity therefore gives $f(x)\\le1$.",
+          "If $x>1/2$, then $f(x)\\le1<2x$. Now take $0<x\\le1/2$, and choose the integer $m\\ge1$ such that $$2^{-(m+1)}<x\\le2^{-m}.$$ Repeatedly applying $2f(t)\\le f(2t)$ gives $$2^m f(x)\\le f(2^m x)\\le1.$$",
+          "Thus $f(x)\\le2^{-m}<2x$. Together with the cases $x=0$ and $x>1/2$, this proves $f(x)\\le2x$ throughout $[0,1]$, so $c=2$ is sufficient.",
+          "To prove sharpness, define $f(x)=0$ for $0\\le x\\le1/2$ and $f(x)=1$ for $1/2<x\\le1$. This function satisfies all the hypotheses: if either summand exceeds $1/2$, the sum does too, while if neither does, the left side is $0$. For $x$ approaching $1/2$ from above, $f(x)/x=1/x$ approaches $2$. Hence no $c<2$ works, and the least constant is $2$."
+        ],
+        "stepsZh": [
+          "取 $x=y=0$，得 $2f(0)\\le f(0)$，故 $f(0)=0$。又对每个 $x\\in[0,1]$，都有 $$f(x)+f(1-x)\\le f(1)=1.$$ 结合非负性可知 $f(x)\\le1$。",
+          "若 $x>1/2$，则 $f(x)\\le1<2x$。现设 $0<x\\le1/2$，取整数 $m\\ge1$ 使 $$2^{-(m+1)}<x\\le2^{-m}.$$ 反复使用 $2f(t)\\le f(2t)$，得到 $$2^m f(x)\\le f(2^m x)\\le1.$$",
+          "因此 $f(x)\\le2^{-m}<2x$。再结合 $x=0$ 与 $x>1/2$ 的情形，得到整个区间上都有 $f(x)\\le2x$，所以 $c=2$ 足够。",
+          "为证明这是最佳常数，定义：当 $0\\le x\\le1/2$ 时 $f(x)=0$，当 $1/2<x\\le1$ 时 $f(x)=1$。该函数满足所有条件：若某个加数大于 $1/2$，则两数之和也大于 $1/2$；若两者都不大于 $1/2$，左边为 $0$。当 $x$ 从右侧趋近 $1/2$ 时，$f(x)/x=1/x$ 趋近 $2$。故任何 $c<2$ 都不成立，最小常数为 $2$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1993-q4": {
+    "summary": "Let $a,b$ be positive odd integers. Define $f_1=a$, $f_2=b$, and for $n\\ge3$ let $f_n$ be the greatest odd divisor of $f_{n-1}+f_{n-2}$. Prove that the sequence is eventually constant, and determine its eventual value in terms of $a$ and $b$.",
+    "summaryZh": "设 $a,b$ 为正奇数。定义 $f_1=a,f_2=b$；当 $n\\ge3$ 时，令 $f_n$ 为 $f_{n-1}+f_{n-2}$ 的最大奇因子。证明该数列最终为常数，并用 $a,b$ 表示这个最终常值。",
+    "answer": "The sequence is eventually constant at $\\gcd(a,b)$.",
+    "answerZh": "该数列最终恒等于 $\\gcd(a,b)$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1993_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Descending maxima and an invariant gcd",
+        "titleZh": "下降的最大值与不变的最大公因数",
+        "credit": "Original bilingual exposition by DR.WANG, independently checked against the 1993 USAMO solution archive.",
+        "topics": [
+          {"en": "Odd parts", "zh": "最大奇因子"},
+          {"en": "Greatest common divisors", "zh": "最大公因数"},
+          {"en": "Descent", "zh": "递降法"}
+        ],
+        "steps": [
+          "Every term is a positive odd integer. If two consecutive terms are distinct odd numbers $x,y$, then $x+y$ is even, so its greatest odd divisor is at most $(x+y)/2$. Consequently the next term is strictly smaller than $\\max(x,y)$.",
+          "Let $M_n=\\max(f_{n-1},f_n)$. Whenever $f_{n-1}\\ne f_n$, the preceding observation shows that within at most two further steps the maximum of the consecutive pair decreases strictly. Since the $M_n$ are positive integers, this descent cannot continue forever. Thus some consecutive terms are equal, say $f_r=f_{r+1}=L$.",
+          "The greatest odd divisor of $2L$ is $L$, so $f_{r+2}=L$; induction gives $f_n=L$ for every $n\\ge r$. This proves eventual constancy.",
+          "It remains to identify $L$. If $x,y$ are odd and $z$ is the greatest odd divisor of $x+y$, then $$\\gcd(y,z)=\\gcd(y,x+y)=\\gcd(x,y),$$ because deleting a power of $2$ from $x+y$ does not affect its gcd with the odd number $y$. Hence $\\gcd(f_{n-1},f_n)$ is invariant and always equals $\\gcd(a,b)$.",
+          "For the eventual pair $(L,L)$ this invariant equals $L$. Therefore $$L=\\gcd(a,b),$$ which is the required eventual value."
+        ],
+        "stepsZh": [
+          "每一项都是正奇数。若相邻两项是不同的奇数 $x,y$，则 $x+y$ 为偶数，其最大奇因子至多为 $(x+y)/2$。因此下一项严格小于 $\\max(x,y)$。",
+          "令 $M_n=\\max(f_{n-1},f_n)$。只要 $f_{n-1}\\ne f_n$，由上一段可知在至多再走两步后，相邻两项的最大值必严格下降。$M_n$ 都是正整数，这种下降不可能无限继续。因此某处必有相邻两项相等，设 $f_r=f_{r+1}=L$。",
+          "$2L$ 的最大奇因子就是 $L$，所以 $f_{r+2}=L$；归纳可得所有 $n\\ge r$ 都有 $f_n=L$。这就证明了数列最终为常数。",
+          "下面确定 $L$。若 $x,y$ 为奇数，$z$ 是 $x+y$ 的最大奇因子，则 $$\\gcd(y,z)=\\gcd(y,x+y)=\\gcd(x,y),$$ 因为从 $x+y$ 中除去若干个因子 $2$，不会改变它与奇数 $y$ 的最大公因数。因此 $\\gcd(f_{n-1},f_n)$ 始终不变，并恒等于 $\\gcd(a,b)$。",
+          "当相邻两项最终变成 $(L,L)$ 时，这个不变量就是 $L$。故 $$L=\\gcd(a,b),$$ 即为所求最终常值。"
+        ]
+      }
+    ]
+  },
+  "usamo-1993-q5": {
+    "summary": "Let $a_0,a_1,\\ldots,a_n$ be positive real numbers, where $n>1$, and suppose $$a_{i-1}a_{i+1}\\le a_i^2\\qquad(1\\le i\\le n-1).$$ Prove that $$\\frac{a_0+\\cdots+a_n}{n+1}\\,\\frac{a_1+\\cdots+a_{n-1}}{n-1}\\ge \\frac{a_0+\\cdots+a_{n-1}}n\\,\\frac{a_1+\\cdots+a_n}n.$$",
+    "summaryZh": "设 $n>1$，正实数 $a_0,a_1,\\ldots,a_n$ 满足 $$a_{i-1}a_{i+1}\\le a_i^2\\qquad(1\\le i\\le n-1).$$ 证明 $$\\frac{a_0+\\cdots+a_n}{n+1}\\,\\frac{a_1+\\cdots+a_{n-1}}{n-1}\\ge \\frac{a_0+\\cdots+a_{n-1}}n\\,\\frac{a_1+\\cdots+a_n}n.$$",
+    "answer": "The stated inequality holds for every positive log-concave sequence.",
+    "answerZh": "题述不等式对每个正的对数凹数列都成立。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1993_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Convert to an endpoint bound and use log-concavity",
+        "titleZh": "化为端点估计并使用对数凹性",
+        "credit": "Original bilingual exposition by DR.WANG, independently checked against the 1993 USAMO solution archive.",
+        "topics": [
+          {"en": "Log-concave sequences", "zh": "对数凹数列"},
+          {"en": "Cauchy-Schwarz inequality", "zh": "柯西—施瓦茨不等式"},
+          {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"}
+        ],
+        "steps": [
+          "Put $x=a_0$, $y=a_n$, and $C=a_1+\\cdots+a_{n-1}$. Also set $$A=C+x=\\sum_{i=0}^{n-1}a_i,\\qquad B=C+y=\\sum_{i=1}^{n}a_i.$$ Since $C(C+x+y)=AB-xy$, clearing denominators shows that the desired inequality is equivalent to $$AB\\ge n^2xy.$$",
+          "The hypothesis says that the sequence $\\log a_i$ is concave. Hence every interior term lies above the chord joining the endpoints: $$a_i\\ge a_0^{(n-i)/n}a_n^{i/n}\\qquad(1\\le i\\le n-1).$$ Multiplying these inequalities gives $$\\prod_{i=1}^{n-1}a_i\\ge(a_0a_n)^{(n-1)/2}.$$",
+          "By Cauchy-Schwarz, $$AB=\\left(\\sum_{i=0}^{n-1}a_i\\right)\\left(\\sum_{i=0}^{n-1}a_{i+1}\\right)\\ge\\left(\\sum_{i=0}^{n-1}\\sqrt{a_i a_{i+1}}\\right)^2.$$",
+          "Apply AM-GM to the $n$ terms under the final sum. Their product is $$\\prod_{i=0}^{n-1}\\sqrt{a_i a_{i+1}}=\\sqrt{a_0a_n}\\prod_{i=1}^{n-1}a_i\\ge(a_0a_n)^{n/2}.$$ Therefore $$\\sum_{i=0}^{n-1}\\sqrt{a_i a_{i+1}}\\ge n\\sqrt{a_0a_n}.$$",
+          "Combining the last two estimates gives $AB\\ge n^2a_0a_n=n^2xy$, exactly the equivalent inequality obtained in the first step. This completes the proof."
+        ],
+        "stepsZh": [
+          "令 $x=a_0$、$y=a_n$、$C=a_1+\\cdots+a_{n-1}$，并记 $$A=C+x=\\sum_{i=0}^{n-1}a_i,\\qquad B=C+y=\\sum_{i=1}^{n}a_i.$$ 由于 $C(C+x+y)=AB-xy$，把原不等式清除分母后可知，它等价于 $$AB\\ge n^2xy.$$",
+          "题设说明数列 $\\log a_i$ 是凹的。因此每个中间项都不低于连接两个端点的弦：$$a_i\\ge a_0^{(n-i)/n}a_n^{i/n}\\qquad(1\\le i\\le n-1).$$ 把这些不等式相乘，得到 $$\\prod_{i=1}^{n-1}a_i\\ge(a_0a_n)^{(n-1)/2}.$$",
+          "由柯西—施瓦茨不等式，$$AB=\\left(\\sum_{i=0}^{n-1}a_i\\right)\\left(\\sum_{i=0}^{n-1}a_{i+1}\\right)\\ge\\left(\\sum_{i=0}^{n-1}\\sqrt{a_i a_{i+1}}\\right)^2.$$",
+          "对最后求和中的 $n$ 项使用 AM-GM。它们的乘积为 $$\\prod_{i=0}^{n-1}\\sqrt{a_i a_{i+1}}=\\sqrt{a_0a_n}\\prod_{i=1}^{n-1}a_i\\ge(a_0a_n)^{n/2}.$$ 因而 $$\\sum_{i=0}^{n-1}\\sqrt{a_i a_{i+1}}\\ge n\\sqrt{a_0a_n}.$$",
+          "合并最后两个估计，即得 $AB\\ge n^2a_0a_n=n^2xy$，这正是第一步得到的等价不等式，证明完成。"
+        ]
+      }
+    ]
+  }
+}
