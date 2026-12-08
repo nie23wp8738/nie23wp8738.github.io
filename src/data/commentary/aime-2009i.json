@@ -1,0 +1,371 @@
+{
+  "aime-2009i-q1": {
+    "summary": "A three-digit number is called geometric when its three distinct digits, read from left to right, form a geometric sequence. Find the difference between the largest and smallest such numbers.",
+    "summaryZh": "若一个三位数的三个互不相同的数字从左到右构成等比数列，就称它为几何数。求最大几何数与最小几何数之差。",
+    "answer": "840",
+    "answerZh": "840",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/1",
+    "methods": [{
+      "title": "Classify the possible digit ratios",
+      "titleZh": "分类讨论数字的公比",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Geometric sequence","zh":"等比数列"},{"en":"Digits","zh":"数位"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "Write the digits as $a,ar,ar^2$. For the largest number the hundreds digit should be $9$. Requiring the other two terms to be distinct integer digits leaves $(9,6,4)$ and $(9,3,1)$, so the largest is $964$.",
+        "For the smallest number take $a=1$. Then $r$ must be an integer and $r^2$ a digit. The only distinct-digit choices are $r=2,3$, giving $124$ and $139$; hence the smallest is $124$.",
+        "Therefore the required difference is $964-124=840$."
+      ],
+      "stepsZh": [
+        "把三个数字写成 $a,ar,ar^2$。要使数最大，百位应取 $9$。要求另外两项仍是互不相同的整数数字，只可能得到 $(9,6,4)$ 或 $(9,3,1)$，所以最大数为 $964$。",
+        "要使数最小，取 $a=1$。此时公比必须为整数，且 $r^2$ 仍为一位数。满足数字互异的只有 $r=2,3$，对应 $124,139$，所以最小数为 $124$。",
+        "所求差为 $964-124=840$。"
+      ]
+    }]
+  },
+  "aime-2009i-q2": {
+    "summary": "A complex number $z$ has imaginary part $164$. For some positive integer $n$, $\\frac{z}{z+n}=4i$. Find $n$.",
+    "summaryZh": "复数 $z$ 的虚部为 $164$。存在正整数 $n$ 使 $\\frac{z}{z+n}=4i$。求 $n$。",
+    "answer": "697",
+    "answerZh": "697",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/2",
+    "methods": [{
+      "title": "Compare real and imaginary parts",
+      "titleZh": "比较实部与虚部",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Algebraic manipulation","zh":"代数变形"}],
+      "steps": [
+        "Let $z=a+164i$. Clearing the denominator gives $a+164i=4i(a+n+164i)$.",
+        "The right side is $-656+4(a+n)i$. Comparing real parts gives $a=-656$.",
+        "Comparing imaginary parts gives $164=4(a+n)$, so $a+n=41$ and $n=41+656=697$."
+      ],
+      "stepsZh": [
+        "设 $z=a+164i$。清除分母得到 $a+164i=4i(a+n+164i)$。",
+        "右边展开为 $-656+4(a+n)i$。比较实部得 $a=-656$。",
+        "比较虚部得 $164=4(a+n)$，所以 $a+n=41$，从而 $n=41+656=697$。"
+      ]
+    }]
+  },
+  "aime-2009i-q3": {
+    "summary": "A coin lands heads with probability $p$ and tails with probability $1-p$, both positive, independently on each flip. In eight flips, the probability of exactly three heads is $\\frac1{25}$ of the probability of exactly five heads. If $p=\\frac mn$ in lowest terms, find $m+n$.",
+    "summaryZh": "一枚硬币每次独立抛掷，正面概率为 $p$、反面概率为 $1-p$，两者均为正。在八次抛掷中，恰有三次正面的概率是恰有五次正面概率的 $\\frac1{25}$。若最简分数 $p=\\frac mn$，求 $m+n$。",
+    "answer": "011",
+    "answerZh": "011",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/3",
+    "methods": [{
+      "title": "Take the ratio of binomial probabilities",
+      "titleZh": "比较二项分布概率",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Binomial probability","zh":"二项分布"},{"en":"Ratio","zh":"比值"}],
+      "steps": [
+        "The condition is $\\binom83p^3(1-p)^5=\\frac1{25}\\binom85p^5(1-p)^3$.",
+        "Since $\\binom83=\\binom85$ and $0<p<1$, cancellation gives $(1-p)^2=p^2/25$.",
+        "Both sides have positive square roots, so $1-p=p/5$. Thus $p=5/6$ and $m+n=5+6=11$, recorded as $011$."
+      ],
+      "stepsZh": [
+        "题设给出 $\\binom83p^3(1-p)^5=\\frac1{25}\\binom85p^5(1-p)^3$。",
+        "由于 $\\binom83=\\binom85$ 且 $0<p<1$，约分后得到 $(1-p)^2=p^2/25$。",
+        "两边取正平方根得 $1-p=p/5$，所以 $p=5/6$，$m+n=11$，按 AIME 格式记为 $011$。"
+      ]
+    }]
+  },
+  "aime-2009i-q4": {
+    "summary": "In parallelogram $ABCD$, point $M$ lies on $AB$ with $AM/AB=17/1000$, and $N$ lies on $AD$ with $AN/AD=17/2009$. Line $MN$ meets diagonal $AC$ at $P$. Find $AC/AP$.",
+    "summaryZh": "在平行四边形 $ABCD$ 中，点 $M$ 在 $AB$ 上且 $AM/AB=17/1000$；点 $N$ 在 $AD$ 上且 $AN/AD=17/2009$。直线 $MN$ 与对角线 $AC$ 交于 $P$。求 $AC/AP$。",
+    "answer": "177",
+    "answerZh": "177",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/4",
+    "methods": [{
+      "title": "Use affine coordinates",
+      "titleZh": "使用仿射坐标",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Vectors","zh":"向量"},{"en":"Parallelogram","zh":"平行四边形"}],
+      "steps": [
+        "Put $A$ at the origin and write $\\mathbf b=\\overrightarrow{AB}$ and $\\mathbf d=\\overrightarrow{AD}$. Then $C=\\mathbf b+\\mathbf d$, $M=\\frac{17}{1000}\\mathbf b$, and $N=\\frac{17}{2009}\\mathbf d$.",
+        "Let $P=s(\\mathbf b+\\mathbf d)=tM+(1-t)N$. Matching the two independent vector coefficients gives $s=17t/1000$ and $s=17(1-t)/2009$.",
+        "Thus $t=1000s/17$ and $1-t=2009s/17$. Adding yields $1=3009s/17$, hence $AC/AP=1/s=3009/17=177$."
+      ],
+      "stepsZh": [
+        "以 $A$ 为原点，记 $\\mathbf b=\\overrightarrow{AB}$、$\\mathbf d=\\overrightarrow{AD}$。则 $C=\\mathbf b+\\mathbf d$，$M=\\frac{17}{1000}\\mathbf b$，$N=\\frac{17}{2009}\\mathbf d$。",
+        "设 $P=s(\\mathbf b+\\mathbf d)=tM+(1-t)N$。比较两个独立向量的系数，得到 $s=17t/1000$ 与 $s=17(1-t)/2009$。",
+        "因此 $t=1000s/17$、$1-t=2009s/17$。相加得 $1=3009s/17$，故 $AC/AP=1/s=3009/17=177$。"
+      ]
+    }]
+  },
+  "aime-2009i-q5": {
+    "summary": "Triangle $ABC$ has $AC=450$ and $BC=300$. Point $K$ is the midpoint of $AC$, and $L$ lies on $AB$ so that $CL$ bisects angle $C$. Lines $BK$ and $CL$ meet at $P$. On line $BK$, choose $M$ so that $K$ is the midpoint of $PM$. If $AM=180$, find $LP$.",
+    "summaryZh": "三角形 $ABC$ 中，$AC=450$、$BC=300$。点 $K$ 是 $AC$ 的中点，点 $L$ 在 $AB$ 上且 $CL$ 平分角 $C$。直线 $BK$ 与 $CL$ 交于 $P$。在直线 $BK$ 上取点 $M$，使 $K$ 为 $PM$ 的中点。若 $AM=180$，求 $LP$。",
+    "answer": "072",
+    "answerZh": "072",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/5",
+    "methods": [{
+      "title": "Create a parallelogram and use similarity",
+      "titleZh": "构造平行四边形并利用相似",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Parallelogram","zh":"平行四边形"},{"en":"Similarity","zh":"相似"},{"en":"Angle-bisector theorem","zh":"角平分线定理"}],
+      "steps": [
+        "Since $K$ is the midpoint of both $AC$ and $PM$, the diagonals of quadrilateral $APCM$ bisect each other. Hence $APCM$ is a parallelogram and $AM\\parallel CP$.",
+        "Because $B,P,M$ are collinear and $C,P,L$ are collinear, triangles $BLP$ and $BAM$ are similar. Therefore $LP/AM=BL/BA$.",
+        "The angle-bisector theorem in triangle $ABC$ gives $AL/LB=AC/BC=3/2$, hence $BL/BA=2/5$.",
+        "Thus $LP=(2/5)\\cdot180=72$, recorded as $072$."
+      ],
+      "stepsZh": [
+        "点 $K$ 同时是 $AC$ 与 $PM$ 的中点，所以四边形 $APCM$ 的两条对角线互相平分。故它是平行四边形，$AM\\parallel CP$。",
+        "又因 $B,P,M$ 共线且 $C,P,L$ 共线，三角形 $BLP$ 与 $BAM$ 相似，因此 $LP/AM=BL/BA$。",
+        "在三角形 $ABC$ 中应用角平分线定理：$AL/LB=AC/BC=3/2$，所以 $BL/BA=2/5$。",
+        "于是 $LP=(2/5)\\cdot180=72$，按 AIME 格式记为 $072$。"
+      ]
+    }]
+  },
+  "aime-2009i-q6": {
+    "summary": "How many positive integers $N<1000$ can be written as $x^{\\lfloor x\\rfloor}$ for some real number $x$? Here $\\lfloor x\\rfloor$ is the greatest integer not exceeding $x$.",
+    "summaryZh": "有多少个小于 $1000$ 的正整数 $N$，可以对某个实数 $x$ 写成 $N=x^{\\lfloor x\\rfloor}$？其中 $\\lfloor x\\rfloor$ 表示不超过 $x$ 的最大整数。",
+    "answer": "412",
+    "answerZh": "412",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/6",
+    "methods": [{
+      "title": "Count the integer values on each floor interval",
+      "titleZh": "逐个取整区间计数",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Floor function","zh":"取整函数"},{"en":"Counting integers","zh":"整数计数"}],
+      "steps": [
+        "If $\\lfloor x\\rfloor=k\\ge1$, then $x\\in[k,k+1)$ and $x^k$ increases continuously from $k^k$ to $(k+1)^k$. Thus the attainable integers are $k^k,\\ldots,(k+1)^k-1$, a total of $(k+1)^k-k^k$.",
+        "For $k=1,2,3,4$ the counts are $1,5,37,369$ respectively, and the largest produced value is $624<1000$.",
+        "For $k=5$ the smallest value is $5^5=3125$, so no later interval contributes. Values with $x<1$ produce no new positive integer beyond $1$.",
+        "The total is $1+5+37+369=412$."
+      ],
+      "stepsZh": [
+        "若 $\\lfloor x\\rfloor=k\\ge1$，则 $x\\in[k,k+1)$，且 $x^k$ 从 $k^k$ 连续递增趋向 $(k+1)^k$。因此可取的整数为 $k^k,\\ldots,(k+1)^k-1$，共有 $(k+1)^k-k^k$ 个。",
+        "$k=1,2,3,4$ 时，个数依次为 $1,5,37,369$，其中最大值为 $624<1000$。",
+        "$k=5$ 时最小值已是 $5^5=3125$，以后都不贡献。$x<1$ 时也不会产生除 $1$ 之外的新正整数。",
+        "总数为 $1+5+37+369=412$。"
+      ]
+    }]
+  },
+  "aime-2009i-q7": {
+    "summary": "A sequence satisfies $a_1=1$ and $5^{a_{n+1}-a_n}-1=\\frac1{n+2/3}$ for $n\\ge1$. Find the least integer $k>1$ for which $a_k$ is an integer.",
+    "summaryZh": "数列满足 $a_1=1$，且对 $n\\ge1$ 有 $5^{a_{n+1}-a_n}-1=\\frac1{n+2/3}$。求使 $a_k$ 为整数的最小整数 $k>1$。",
+    "answer": "041",
+    "answerZh": "041",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/7",
+    "methods": [{
+      "title": "Telescope the exponent increments",
+      "titleZh": "将指数增量连乘消去",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Telescoping product","zh":"裂项连乘"},{"en":"Logarithms","zh":"对数"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Rewrite the recurrence as $5^{a_{n+1}-a_n}=\\frac{3n+5}{3n+2}$.",
+        "Multiplying from $n=1$ through $k-1$ telescopes to $5^{a_k-a_1}=\\frac{3k+2}{5}$. Since $a_1=1$, this gives $a_k=\\log_5(3k+2)$.",
+        "Thus $3k+2$ must be a power of $5$. Powers with the required residue $2\\pmod3$ have odd exponent. The case $5^1$ gives the excluded $k=1$; the next is $5^3=125=3\\cdot41+2$.",
+        "Therefore $k=41$, recorded as $041$."
+      ],
+      "stepsZh": [
+        "把递推式改写为 $5^{a_{n+1}-a_n}=\\frac{3n+5}{3n+2}$。",
+        "从 $n=1$ 连乘到 $k-1$，分子分母依次消去，得到 $5^{a_k-a_1}=\\frac{3k+2}{5}$。结合 $a_1=1$，有 $a_k=\\log_5(3k+2)$。",
+        "因此 $3k+2$ 必须是 $5$ 的幂。模 $3$ 为 $2$ 的 $5$ 的幂对应奇数指数。$5^1$ 给出被排除的 $k=1$；下一个是 $5^3=125=3\\cdot41+2$。",
+        "故 $k=41$，按 AIME 格式记为 $041$。"
+      ]
+    }]
+  },
+  "aime-2009i-q8": {
+    "summary": "Let $S=\\{2^0,2^1,\\ldots,2^{10}\\}$. Form every distinct positive difference of two elements of $S$, and let $N$ be the sum of these differences. Find the remainder when $N$ is divided by $1000$.",
+    "summaryZh": "设 $S=\\{2^0,2^1,\\ldots,2^{10}\\}$。取集合中两元素产生的所有不同正差，并令 $N$ 为这些差之和。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "398",
+    "answerZh": "398",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/8",
+    "methods": [{
+      "title": "Collect coefficients of each power of two",
+      "titleZh": "统计每个二次幂的系数",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Summation","zh":"求和"},{"en":"Powers of two","zh":"二的幂"},{"en":"Pairing","zh":"配对计数"}],
+      "steps": [
+        "For $j>i$, $2^j-2^i=2^i(2^{j-i}-1)$. The exponent of $2$ determines $i$ and then the odd factor determines $j$, so all pair differences are distinct.",
+        "In the sum, $2^k$ occurs positively with each of the $k$ smaller powers and negatively with each of the $10-k$ larger powers. Hence $N=\\sum_{k=0}^{10}(2k-10)2^k$.",
+        "Use $\\sum_{k=0}^{10}2^k=2^{11}-1$ and $\\sum_{k=0}^{10}k2^k=9\\cdot2^{11}+2$. Then $N=8\\cdot2^{11}+14=16398$.",
+        "The requested remainder is $398$."
+      ],
+      "stepsZh": [
+        "当 $j>i$ 时，$2^j-2^i=2^i(2^{j-i}-1)$。因子中 $2$ 的指数唯一确定 $i$，奇数因子再确定 $j$，所以各对产生的正差互不相同。",
+        "在总和中，$2^k$ 对每个较小幂贡献一次正号，共 $k$ 次；对每个较大幂贡献一次负号，共 $10-k$ 次。因此 $N=\\sum_{k=0}^{10}(2k-10)2^k$。",
+        "利用 $\\sum_{k=0}^{10}2^k=2^{11}-1$ 与 $\\sum_{k=0}^{10}k2^k=9\\cdot2^{11}+2$，得到 $N=8\\cdot2^{11}+14=16398$。",
+        "所求余数为 $398$。"
+      ]
+    }]
+  },
+  "aime-2009i-q9": {
+    "summary": "Three ordered prizes $A,B,C$ each cost a whole number of dollars from 1 through 9999. The seven digits used by their three prices are four $1$s and three $3$s. How many ordered triples of prices are consistent with this information?",
+    "summaryZh": "按顺序排列的三件奖品 $A,B,C$，价格都是 1 至 9999 美元之间的整数。三个价格合计使用七个数字：四个 $1$ 和三个 $3$。共有多少组三个有序价格与提示相符？",
+    "answer": "420",
+    "answerZh": "420",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/9",
+    "methods": [{
+      "title": "Arrange the digits, then place two cuts",
+      "titleZh": "先排列数字，再放置两个分隔点",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Multiset permutations","zh":"多重集排列"},{"en":"Compositions","zh":"有序分拆"}],
+      "steps": [
+        "Concatenate the prices of $A,B,C$. The seven-character string is an arrangement of four $1$s and three $3$s, so there are $\\frac{7!}{4!3!}=35$ strings.",
+        "Cut a string into three nonempty consecutive blocks, each of length at most $4$. The ordered block lengths are the permutations of $(1,2,4)$, $(2,2,3)$, and $(1,3,3)$.",
+        "These give $6+3+3=12$ cuts. No leading-zero issue occurs, so every string-cut pair gives exactly one ordered price triple.",
+        "The total is $35\\cdot12=420$."
+      ],
+      "stepsZh": [
+        "把 $A,B,C$ 的价格按顺序连接。所得七位字符串由四个 $1$ 与三个 $3$ 排列而成，共有 $\\frac{7!}{4!3!}=35$ 种。",
+        "用两个分隔点把字符串切成三个非空连续段，每段长度不超过 $4$。有序段长只能是 $(1,2,4)$、$(2,2,3)$、$(1,3,3)$ 的排列。",
+        "对应切法数为 $6+3+3=12$。没有前导零问题，所以每个字符串与切法唯一确定一组有序价格。",
+        "总数为 $35\\cdot12=420$。"
+      ]
+    }]
+  },
+  "aime-2009i-q10": {
+    "summary": "A committee consists of five Martians, five Venusians, and five Earthlings seated in numbered chairs $1$ through $15$ around a circle. Chair $1$ must hold a Martian and chair $15$ an Earthling. No Earthling may sit immediately to the left of a Martian, no Martian immediately to the left of a Venusian, and no Venusian immediately to the left of an Earthling. If the number of seatings is $N(5!)^3$, find $N$.",
+    "summaryZh": "一个委员会由 5 名火星人、5 名金星人和 5 名地球人组成，围坐在顺时针编号 $1$ 至 $15$ 的圆桌旁。第 $1$ 椅必须坐火星人，第 $15$ 椅必须坐地球人。地球人不能紧坐在火星人左侧，火星人不能紧坐在金星人左侧，金星人不能紧坐在地球人左侧。若座次总数为 $N(5!)^3$，求 $N$。",
+    "answer": "346",
+    "answerZh": "346",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/10",
+    "methods": [{
+      "title": "Count species blocks before assigning individuals",
+      "titleZh": "先计数族群区块，再安排个人",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Restricted arrangements","zh":"限制排列"},{"en":"Compositions","zh":"有序分拆"}],
+      "steps": [
+        "First count only the planet label in each chair. Once a label pattern is fixed, the five members of each planet can be assigned in $5!$ ways, explaining the factor $(5!)^3$.",
+        "The forbidden adjacencies force the maximal blocks, read from chair $1$ onward, to repeat in the order Martian, Venusian, Earthling. Suppose this three-block cycle occurs $k$ times, where $1\\le k\\le5$.",
+        "For each planet, splitting its five positions into $k$ ordered nonempty blocks can be done in $\\binom4{k-1}$ ways. The three planets split independently.",
+        "Thus $N=\\sum_{k=1}^5\\binom4{k-1}^3=1^3+4^3+6^3+4^3+1^3=346$."
+      ],
+      "stepsZh": [
+        "先只记录每把椅子上的族群。族群模式确定后，每个族群的 5 名成员可用 $5!$ 种方式填入，因此总数含因子 $(5!)^3$。",
+        "相邻限制迫使从第 $1$ 椅开始的极大连续区块按“火星—金星—地球”循环。设这个三段循环出现 $k$ 次，其中 $1\\le k\\le5$。",
+        "每个族群的 5 个位置分成 $k$ 个有序非空区块，有 $\\binom4{k-1}$ 种；三个族群彼此独立。",
+        "所以 $N=\\sum_{k=1}^5\\binom4{k-1}^3=1^3+4^3+6^3+4^3+1^3=346$。"
+      ]
+    }]
+  },
+  "aime-2009i-q11": {
+    "summary": "Let $O$ be the origin. Points $P$ and $Q$ are distinct points with nonnegative integer coordinates satisfying $41x+y=2009$. How many distinct triangles $OPQ$ have positive integer area?",
+    "summaryZh": "设 $O$ 为原点。点 $P,Q$ 是满足 $41x+y=2009$ 的两个不同的非负整数坐标点。面积为正整数的不同三角形 $OPQ$ 有多少个？",
+    "answer": "600",
+    "answerZh": "600",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/11",
+    "methods": [{
+      "title": "Parameterize the lattice points and use a determinant",
+      "titleZh": "参数化格点并计算行列式",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Lattice points","zh":"格点"},{"en":"Determinant area","zh":"行列式面积"},{"en":"Parity","zh":"奇偶性"}],
+      "steps": [
+        "The nonnegative lattice points are $P_i=(i,2009-41i)$ for $i=0,1,\\ldots,49$, giving $50$ points.",
+        "For $i\\ne j$, the determinant of $P_i$ and $P_j$ has absolute value $2009|i-j|$. Hence $[OP_iP_j]=\\frac{2009}{2}|i-j|$.",
+        "Since $2009$ is odd, the area is an integer exactly when $i-j$ is even. The area is automatically positive because the points are distinct.",
+        "Among the indices there are $25$ even and $25$ odd values, so the count is $\\binom{25}{2}+\\binom{25}{2}=600$."
+      ],
+      "stepsZh": [
+        "所有非负整数坐标点可写成 $P_i=(i,2009-41i)$，其中 $i=0,1,\\ldots,49$，共 $50$ 个。",
+        "当 $i\\ne j$ 时，向量 $P_i,P_j$ 的行列式绝对值为 $2009|i-j|$，所以 $[OP_iP_j]=\\frac{2009}{2}|i-j|$。",
+        "因为 $2009$ 为奇数，面积为整数当且仅当 $i-j$ 为偶数。两点不同已保证面积为正。",
+        "指标中有 $25$ 个偶数和 $25$ 个奇数，因此总数为 $\\binom{25}{2}+\\binom{25}{2}=600$。"
+      ]
+    }]
+  },
+  "aime-2009i-q12": {
+    "summary": "Right triangle $ABC$ has hypotenuse $AB$, legs $AC=12$ and $BC=35$, and altitude $CD$ to $AB$. Let $\\omega$ be the circle with diameter $CD$. A point $I$ outside triangle $ABC$ is chosen so that $AI$ and $BI$ are tangent to $\\omega$. The ratio of the perimeter of triangle $ABI$ to $AB$ is $m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "直角三角形 $ABC$ 的斜边为 $AB$，两直角边 $AC=12$、$BC=35$，$CD$ 是到 $AB$ 的高。以 $CD$ 为直径作圆 $\\omega$。在三角形外取点 $I$，使 $AI,BI$ 都与 $\\omega$ 相切。三角形 $ABI$ 的周长与 $AB$ 的比为最简分数 $m/n$，求 $m+n$。",
+    "answer": "011",
+    "answerZh": "011",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/12",
+    "methods": [{
+      "title": "Recognize an incircle and compare two area formulas",
+      "titleZh": "识别内切圆并比较两种面积公式",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Tangency","zh":"相切"},{"en":"Inradius","zh":"内切圆半径"},{"en":"Heron's formula","zh":"海伦公式"}],
+      "steps": [
+        "Since $CD\\perp AB$ and $D$ is an endpoint of the diameter, $AB$ is tangent to $\\omega$ at $D$. Together with $AI$ and $BI$, the circle is the incircle of triangle $ABI$.",
+        "Let the tangent lengths from $A,B,I$ be $y,z,x$ respectively. Then $AB=y+z$, $AI=y+x$, $BI=z+x$, and the semiperimeter is $s=x+y+z$.",
+        "The altitude theorem gives $CD^2=AD\\cdot DB=yz$, so the inradius is $r=CD/2=\\sqrt{yz}/2$. Heron's formula gives the same area as $\\sqrt{sxyz}$, while the inradius formula gives $rs=s\\sqrt{yz}/2$.",
+        "Equating and squaring yields $s=4x$. Thus $AB=y+z=s-x=3x$, while the perimeter is $2s=8x$. The ratio is $8/3$, so $m+n=11$, recorded as $011$."
+      ],
+      "stepsZh": [
+        "因为 $CD\\perp AB$ 且 $D$ 是直径端点，所以 $AB$ 在 $D$ 处与圆 $\\omega$ 相切。结合 $AI,BI$，圆 $\\omega$ 正是三角形 $ABI$ 的内切圆。",
+        "设从 $A,B,I$ 引出的切线长分别为 $y,z,x$。则 $AB=y+z$、$AI=y+x$、$BI=z+x$，半周长为 $s=x+y+z$。",
+        "直角三角形的高满足 $CD^2=AD\\cdot DB=yz$，所以内切圆半径 $r=CD/2=\\sqrt{yz}/2$。海伦公式给出面积 $\\sqrt{sxyz}$，而内切圆公式给出 $rs=s\\sqrt{yz}/2$。",
+        "两式相等并平方，得到 $s=4x$。因此 $AB=y+z=s-x=3x$，周长为 $2s=8x$，比值为 $8/3$，故 $m+n=11$，记为 $011$。"
+      ]
+    }]
+  },
+  "aime-2009i-q13": {
+    "summary": "A sequence of positive integers satisfies $a_{n+2}=\\frac{a_n+2009}{1+a_{n+1}}$ for every $n\\ge1$. Find the minimum possible value of $a_1+a_2$.",
+    "summaryZh": "正整数数列满足对每个 $n\\ge1$ 都有 $a_{n+2}=\\frac{a_n+2009}{1+a_{n+1}}$。求 $a_1+a_2$ 的最小可能值。",
+    "answer": "090",
+    "answerZh": "090",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/13",
+    "methods": [{
+      "title": "Force two-periodicity by infinite descent",
+      "titleZh": "用无限递降迫使二周期",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Recursion","zh":"递推"},{"en":"Infinite descent","zh":"无限递降"},{"en":"Factorization","zh":"因数分解"}],
+      "steps": [
+        "Clear denominators: $a_{n+2}(1+a_{n+1})=a_n+2009$. Comparing consecutive instances gives $a_{n+2}-a_n=(a_{n+2}+1)(a_{n+3}-a_{n+1})$.",
+        "If one difference $a_{n+2}-a_n$ were nonzero, every subsequent same-parity difference would be nonzero and have strictly smaller positive absolute value, because $a_{n+2}+1\\ge2$. This would create an infinite decreasing sequence of positive integers, impossible.",
+        "Hence $a_{n+2}=a_n$ for all $n$. Substitution into the recurrence gives $a_1a_2=2009=7^2\\cdot41$; conversely any positive factor pair produces a valid two-periodic sequence.",
+        "The factor pair with minimum sum is $41$ and $49$, so the minimum is $90$, recorded as $090$."
+      ],
+      "stepsZh": [
+        "清除分母：$a_{n+2}(1+a_{n+1})=a_n+2009$。比较相邻两个等式得到 $a_{n+2}-a_n=(a_{n+2}+1)(a_{n+3}-a_{n+1})$。",
+        "若某个差 $a_{n+2}-a_n$ 非零，则后续同奇偶位置的差都非零；又因 $a_{n+2}+1\\ge2$，这些差的绝对值会形成无限严格递减的正整数列，矛盾。",
+        "所以对所有 $n$ 都有 $a_{n+2}=a_n$。代回递推式得到 $a_1a_2=2009=7^2\\cdot41$；反之任一正因数对都给出合法二周期数列。",
+        "和最小的因数对为 $41,49$，所以最小值为 $90$，记为 $090$。"
+      ]
+    }]
+  },
+  "aime-2009i-q14": {
+    "summary": "For $t=1,2,3,4$, let $S_t=\\sum_{i=1}^{350}a_i^t$, where each $a_i$ is one of $1,2,3,4$. Given $S_1=513$ and $S_4=4745$, find the minimum possible value of $S_2$.",
+    "summaryZh": "对 $t=1,2,3,4$，定义 $S_t=\\sum_{i=1}^{350}a_i^t$，其中每个 $a_i\\in\\{1,2,3,4\\}$。已知 $S_1=513$、$S_4=4745$，求 $S_2$ 的最小可能值。",
+    "answer": "905",
+    "answerZh": "905",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/14",
+    "methods": [{
+      "title": "Solve for the four multiplicities",
+      "titleZh": "求四种取值的出现次数",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Linear Diophantine equations","zh":"线性丢番图方程"},{"en":"Optimization","zh":"最优化"}],
+      "steps": [
+        "Let $m_j$ be the number of terms equal to $j$. Then $m_1+m_2+m_3+m_4=350$, $m_1+2m_2+3m_3+4m_4=513$, and $m_1+16m_2+81m_3+256m_4=4745$.",
+        "Subtract the first equation from the next two and eliminate $m_2$. This gives $5m_3+21m_4=195$.",
+        "Nonnegative integrality forces $m_4$ to be a multiple of $5$. The only feasible solutions are $(m_1,m_2,m_3,m_4)=(226,85,39,0)$ and $(215,112,18,5)$.",
+        "They give $S_2=m_1+4m_2+9m_3+16m_4$ equal to $917$ and $905$. Therefore the minimum is $905$."
+      ],
+      "stepsZh": [
+        "令 $m_j$ 表示等于 $j$ 的项数。则 $m_1+m_2+m_3+m_4=350$，$m_1+2m_2+3m_3+4m_4=513$，$m_1+16m_2+81m_3+256m_4=4745$。",
+        "后两个方程分别减去第一个，再消去 $m_2$，得到 $5m_3+21m_4=195$。",
+        "非负整数条件要求 $m_4$ 是 $5$ 的倍数。仅有两组可行解：$(226,85,39,0)$ 与 $(215,112,18,5)$。",
+        "代入 $S_2=m_1+4m_2+9m_3+16m_4$，分别得到 $917$ 与 $905$，所以最小值为 $905$。"
+      ]
+    }]
+  },
+  "aime-2009i-q15": {
+    "summary": "Triangle $ABC$ has $AB=10$, $BC=14$, and $CA=16$. Point $D$ lies inside segment $BC$. Let $I_B$ and $I_C$ be the incenters of triangles $ABD$ and $ACD$. The circumcircles of $BI_BD$ and $CI_CD$ meet again at $P\\ne D$. As $D$ varies, the maximum area of triangle $BPC$ is $a-b\\sqrt c$, where $c$ is squarefree. Find $a+b+c$.",
+    "summaryZh": "三角形 $ABC$ 中，$AB=10$、$BC=14$、$CA=16$。点 $D$ 位于线段 $BC$ 内部。分别记三角形 $ABD,ACD$ 的内心为 $I_B,I_C$。三角形 $BI_BD$ 与 $CI_CD$ 的外接圆除 $D$ 外还交于 $P$。当 $D$ 变化时，三角形 $BPC$ 的最大面积写成 $a-b\\sqrt c$，其中 $c$ 无平方因子。求 $a+b+c$。",
+    "answer": "150",
+    "answerZh": "150",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2009I/problem/15",
+    "methods": [{
+      "title": "Find the fixed angle and maximize on its arc",
+      "titleZh": "确定不变量角并在定圆弧上取最大值",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.",
+      "topics": [{"en":"Incenter angles","zh":"内心角"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Law of cosines","zh":"余弦定理"},{"en":"Optimization","zh":"最优化"}],
+      "steps": [
+        "The cosine rule in triangle $ABC$ gives $\\cos A=(10^2+16^2-14^2)/(2\\cdot10\\cdot16)=1/2$, so $A=60^\\circ$.",
+        "In the two smaller triangles, $\\angle BI_BD=90^\\circ+\\frac12\\angle BAD$ and $\\angle CI_CD=90^\\circ+\\frac12\\angle DAC$. Their sum is $180^\\circ+A/2=210^\\circ$.",
+        "Using the two cyclic quadrilaterals and the position of their second intersection below $BC$, $\\angle BPC=(180^\\circ-\\angle BI_BD)+(180^\\circ-\\angle CI_CD)=150^\\circ$. Thus $P$ lies on a fixed arc through $B,C$ as $D$ varies.",
+        "For the fixed chord $BC=14$, the altitude and hence the area of $BPC$ are largest at the midpoint of this arc, where $BP=CP=x$. The cosine rule gives $14^2=x^2+x^2-2x^2\\cos150^\\circ=(2+\\sqrt3)x^2$.",
+        "Therefore $x^2=196(2-\\sqrt3)$ and the maximum area is $\\frac12x^2\\sin150^\\circ=49(2-\\sqrt3)=98-49\\sqrt3$. Hence $a+b+c=98+49+3=150$."
+      ],
+      "stepsZh": [
+        "在三角形 $ABC$ 中用余弦定理：$\\cos A=(10^2+16^2-14^2)/(2\\cdot10\\cdot16)=1/2$，所以 $A=60^\\circ$。",
+        "在两个小三角形中，$\\angle BI_BD=90^\\circ+\\frac12\\angle BAD$，$\\angle CI_CD=90^\\circ+\\frac12\\angle DAC$。两角之和为 $180^\\circ+A/2=210^\\circ$。",
+        "利用两个圆内接四边形以及第二交点位于 $BC$ 下方，可得 $\\angle BPC=(180^\\circ-\\angle BI_BD)+(180^\\circ-\\angle CI_CD)=150^\\circ$。因此当 $D$ 变化时，$P$ 位于一条经过 $B,C$ 的固定圆弧上。",
+        "对固定弦 $BC=14$，当 $P$ 是该圆弧中点、即 $BP=CP=x$ 时，高及面积最大。余弦定理给出 $14^2=x^2+x^2-2x^2\\cos150^\\circ=(2+\\sqrt3)x^2$。",
+        "于是 $x^2=196(2-\\sqrt3)$，最大面积为 $\\frac12x^2\\sin150^\\circ=49(2-\\sqrt3)=98-49\\sqrt3$。故 $a+b+c=98+49+3=150$。"
+      ]
+    }]
+  }
+}
