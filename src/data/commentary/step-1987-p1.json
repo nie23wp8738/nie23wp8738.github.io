@@ -1,0 +1,386 @@
+{
+  "step-1987-p1-q1": {
+    "summary": "Let $f(x)=e^{ax}\\cos bx$, where $a,b>0$. Find all stationary points; prove that the stationary values with $x>0$ form a geometric progression of common ratio $-e^{a\\pi/b}$; and sketch the graph.",
+    "summaryZh": "设 $f(x)=e^{ax}\\cos bx$，其中 $a,b>0$。求全部驻点；证明 $x>0$ 的驻点函数值构成公比为 $-e^{a\\pi/b}$ 的等比数列；并作出函数草图。",
+    "answer": "If $\\alpha=\\arctan(a/b)\\in(0,\\pi/2)$, the stationary points are $x_n=(\\alpha+n\\pi)/b$ and $f(x_n)=(-1)^n b e^{a(\\alpha+n\\pi)/b}/\\sqrt{a^2+b^2}$. For $x>0$, $n=0,1,2,\\ldots$, so the ratio is $-e^{a\\pi/b}$.",
+    "answerZh": "令 $\\alpha=\\arctan(a/b)\\in(0,\\pi/2)$，则驻点为 $x_n=(\\alpha+n\\pi)/b$，且 $f(x_n)=(-1)^n b e^{a(\\alpha+n\\pi)/b}/\\sqrt{a^2+b^2}$。当 $x>0$ 时 $n=0,1,2,\\ldots$，故公比为 $-e^{a\\pi/b}$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q1",
+    "methods": [{
+      "title": "Phase angle and the exponential envelope", "titleZh": "相位角与指数包络",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Differentiation","zh":"微分"},{"en":"Trigonometric equations","zh":"三角方程"},{"en":"Curve sketching","zh":"函数作图"}],
+      "steps": [
+        "$f'(x)=e^{ax}(a\\cos bx-b\\sin bx)$. Thus $f'(x)=0$ exactly when $\\tan bx=a/b$. Put $\\alpha=\\arctan(a/b)$ to obtain $x_n=(\\alpha+n\\pi)/b$, $n\\in\\mathbb Z$.",
+        "Since $\\cos(\\alpha+n\\pi)=(-1)^n\\cos\\alpha$ and $\\cos\\alpha=b/\\sqrt{a^2+b^2}$, substitution gives $f(x_n)=(-1)^n b e^{a(\\alpha+n\\pi)/b}/\\sqrt{a^2+b^2}$.",
+        "$x_n>0$ iff $n\\ge0$. Dividing consecutive values gives $f(x_{n+1})/f(x_n)=-e^{a\\pi/b}$, proving the geometric progression.",
+        "$f''(x_n)=-(a^2+b^2)f(x_n)$, so positive and negative stationary values alternate between maxima and minima. The graph oscillates between the envelopes $y=\\pm e^{ax}$, tending to $0$ as $x\\to-\\infty$ and growing in amplitude as $x\\to\\infty$; it passes through $(0,1)$."
+      ],
+      "stepsZh": [
+        "$f'(x)=e^{ax}(a\\cos bx-b\\sin bx)$，所以 $f'(x)=0$ 当且仅当 $\\tan bx=a/b$。令 $\\alpha=\\arctan(a/b)$，得到 $x_n=(\\alpha+n\\pi)/b$，$n\\in\\mathbb Z$。",
+        "由 $\\cos(\\alpha+n\\pi)=(-1)^n\\cos\\alpha$ 及 $\\cos\\alpha=b/\\sqrt{a^2+b^2}$，代入得 $f(x_n)=(-1)^n b e^{a(\\alpha+n\\pi)/b}/\\sqrt{a^2+b^2}$。",
+        "$x_n>0$ 等价于 $n\\ge0$。相邻两项相除得 $f(x_{n+1})/f(x_n)=-e^{a\\pi/b}$，故为所求等比数列。",
+        "$f''(x_n)=-(a^2+b^2)f(x_n)$，所以正、负驻点值交替对应极大和极小。图像在包络线 $y=\\pm e^{ax}$ 之间振荡，$x\\to-\\infty$ 时趋于 $0$，$x\\to\\infty$ 时振幅增大，并经过 $(0,1)$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q2": {
+    "summary": "The annulus between concentric circles of radii $R+r$ and $R-r$ contains $n$ congruent circles of radius $r$. Each small circle touches both boundary circles and its two neighbours. Find the relation among $n,R,r$. If $Y$ is the part of the annulus outside the small circles and next to the inner boundary, prove $Y=nr\\sqrt{R^2-r^2}-\\pi(R-r)^2-n\\pi r^2(1/2-1/n)$. Find the analogous outer area $X$, the total small-circle area $Z$, and $\\lim_{n\\to\\infty}(X+Y)/Z$.",
+    "summaryZh": "半径为 $R+r$ 与 $R-r$ 的同心圆之间放置 $n$ 个半径均为 $r$ 的圆；每个小圆同时与两条边界圆及相邻两个小圆相切。求 $n,R,r$ 的关系。设 $Y$ 为环域内、小圆外且靠近内边界的总面积，证明 $Y=nr\\sqrt{R^2-r^2}-\\pi(R-r)^2-n\\pi r^2(1/2-1/n)$；再求靠近外边界的对应面积 $X$、小圆总面积 $Z$，以及 $\\lim_{n\\to\\infty}(X+Y)/Z$。",
+    "answer": "$r=R\\sin(\\pi/n)$; $X=\\pi(R+r)^2-nr\\sqrt{R^2-r^2}-n\\pi r^2(1/2+1/n)$, $Z=n\\pi r^2$, and the limit is $4/\\pi-1$.",
+    "answerZh": "$r=R\\sin(\\pi/n)$；$X=\\pi(R+r)^2-nr\\sqrt{R^2-r^2}-n\\pi r^2(1/2+1/n)$，$Z=n\\pi r^2$，极限为 $4/\\pi-1$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q2",
+    "methods": [{
+      "title": "Regular polygon of centres and sector areas", "titleZh": "圆心正多边形与扇形面积",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Circle geometry","zh":"圆几何"},{"en":"Area decomposition","zh":"面积分割"},{"en":"Limits","zh":"极限"}],
+      "steps": [
+        "The $n$ small-circle centres lie on the circle of radius $R$ and form a regular $n$-gon. A side has length $2R\\sin(\\pi/n)$ but also equals $2r$, hence $r=R\\sin(\\pi/n)$.",
+        "Joining the centres to the common centre partitions the regular polygon into $n$ isosceles triangles. Its area is $n(R\\cos(\\pi/n))r=nr\\sqrt{R^2-r^2}$. Subtracting the inner disc and the inward portions of the small discs gives the stated $Y$.",
+        "The corresponding region outside the polygon but inside the outer circle gives $X=\\pi(R+r)^2-nr\\sqrt{R^2-r^2}-n\\pi r^2(1/2+1/n)$. The total area of the $n$ small discs is $Z=n\\pi r^2$.",
+        "Adding cancels the polygon terms and yields $(X+Y)/Z=4R/(nr)-1=4/[n\\sin(\\pi/n)]-1$. Since $n\\sin(\\pi/n)\\to\\pi$, the limit is $4/\\pi-1$."
+      ],
+      "stepsZh": [
+        "$n$ 个小圆圆心位于半径为 $R$ 的同一圆上，并组成正 $n$ 边形。其边长既是 $2R\\sin(\\pi/n)$，又是 $2r$，故 $r=R\\sin(\\pi/n)$。",
+        "把各圆心与共同圆心相连，正多边形分成 $n$ 个等腰三角形，其面积为 $n(R\\cos(\\pi/n))r=nr\\sqrt{R^2-r^2}$。减去内圆盘和各小圆朝内的部分，即得到题设的 $Y$。",
+        "同理，正多边形外、外边界圆内的部分给出 $X=\\pi(R+r)^2-nr\\sqrt{R^2-r^2}-n\\pi r^2(1/2+1/n)$。$n$ 个小圆总面积为 $Z=n\\pi r^2$。",
+        "相加后正多边形面积项消去，得到 $(X+Y)/Z=4R/(nr)-1=4/[n\\sin(\\pi/n)]-1$。因 $n\\sin(\\pi/n)\\to\\pi$，极限为 $4/\\pi-1$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q3": {
+    "summary": "Using $y(x)=xv(x)$ in $x^3v'(x)+x^2v=(1+x^2v^2)/((1+x^2)v)$, find the solution satisfying $v(1)=1$ and its limit as $x$ becomes large.",
+    "summaryZh": "在微分方程 $x^3v'(x)+x^2v=(1+x^2v^2)/((1+x^2)v)$ 中令 $y(x)=xv(x)$，求满足 $v(1)=1$ 的解，并求 $x$ 变大时的极限。",
+    "answer": "$v(x)=\\sqrt{3x^2-1}/[x\\sqrt{1+x^2}]$ on the interval containing $1$, namely $x>1/\\sqrt3$; $v(x)\\to0$ as $x\\to\\infty$.",
+    "answerZh": "在包含 $x=1$ 的解区间 $x>1/\\sqrt3$ 上，$v(x)=\\sqrt{3x^2-1}/[x\\sqrt{1+x^2}]$；且 $x\\to\\infty$ 时 $v(x)\\to0$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q3",
+    "methods": [{
+      "title": "Convert to a separable equation", "titleZh": "化为可分离变量方程",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Differential equations","zh":"微分方程"},{"en":"Substitution","zh":"换元法"},{"en":"Initial conditions","zh":"初始条件"}],
+      "steps": [
+        "With $y=xv$, $y'=v+xv'$. The left side is $x^2y'$, while $x^2v^2=y^2$; after cancellation the equation becomes $y(1+y^2)^{-1}dy/dx=[x(1+x^2)]^{-1}$.",
+        "Integrating gives $\\tfrac12\\log(1+y^2)=\\log x-\\tfrac12\\log(1+x^2)+C$, hence $1+y^2=Ax^2/(1+x^2)$.",
+        "$v(1)=1$ gives $y(1)=1$ and therefore $A=4$. Thus $v^2=(3x^2-1)/[x^2(1+x^2)]$; the initial value chooses the positive square root on $x>1/\\sqrt3$.",
+        "The numerator grows like $\\sqrt3x$ and the denominator like $x^2$, so $v(x)\\sim\\sqrt3/x$ and the required limit is $0$."
+      ],
+      "stepsZh": [
+        "令 $y=xv$，则 $y'=v+xv'$。原方程左端为 $x^2y'$，且 $x^2v^2=y^2$；约简后得到 $y(1+y^2)^{-1}dy/dx=[x(1+x^2)]^{-1}$。",
+        "积分得 $\\tfrac12\\log(1+y^2)=\\log x-\\tfrac12\\log(1+x^2)+C$，从而 $1+y^2=Ax^2/(1+x^2)$。",
+        "$v(1)=1$ 给出 $y(1)=1$，故 $A=4$。于是 $v^2=(3x^2-1)/[x^2(1+x^2)]$；初值确定在 $x>1/\\sqrt3$ 上取正平方根。",
+        "分子渐近于 $\\sqrt3x$，分母渐近于 $x^2$，故 $v(x)\\sim\\sqrt3/x$，所求极限为 $0$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q4": {
+    "summary": "Sum $\\log_2e-\\log_4e+\\log_{16}e-\\cdots+(-1)^n\\log_{2^{2^n}}e+\\cdots$ and prove that the result is $1/\\ln(2\\sqrt2)$.",
+    "summaryZh": "求无穷级数 $\\log_2e-\\log_4e+\\log_{16}e-\\cdots+(-1)^n\\log_{2^{2^n}}e+\\cdots$ 的和，并证明结果为 $1/\\ln(2\\sqrt2)$。",
+    "answer": "$1/\\ln(2\\sqrt2)=2/(3\\ln2)$.",
+    "answerZh": "$1/\\ln(2\\sqrt2)=2/(3\\ln2)$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q4",
+    "methods": [{
+      "title": "Change of base and a geometric series", "titleZh": "换底公式与等比级数",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Infinite geometric series","zh":"无穷等比级数"}],
+      "steps": [
+        "By change of base, $\\log_{2^{2^n}}e=1/\\ln(2^{2^n})=1/(2^n\\ln2)$.",
+        "Therefore the series is $(1/\\ln2)\\sum_{n=0}^{\\infty}(-1/2)^n$.",
+        "The geometric sum is $1/(1+1/2)=2/3$, so the value is $2/(3\\ln2)$.",
+        "Finally $\\ln(2\\sqrt2)=\\ln(2^{3/2})=(3/2)\\ln2$, whose reciprocal is the same number."
+      ],
+      "stepsZh": [
+        "由换底公式，$\\log_{2^{2^n}}e=1/\\ln(2^{2^n})=1/(2^n\\ln2)$。",
+        "所以原级数等于 $(1/\\ln2)\\sum_{n=0}^{\\infty}(-1/2)^n$。",
+        "等比级数之和为 $1/(1+1/2)=2/3$，故总和为 $2/(3\\ln2)$。",
+        "又 $\\ln(2\\sqrt2)=\\ln(2^{3/2})=(3/2)\\ln2$，其倒数正是同一结果。"
+      ]
+    }]
+  },
+  "step-1987-p1-q5": {
+    "summary": "Use $x=\\alpha\\cos^2\\theta+\\beta\\sin^2\\theta$ to prove that $\\int_\\alpha^\\beta[(x-\\alpha)(\\beta-x)]^{-1/2}dx=\\pi$ when $\\alpha<\\beta$. Find the value when $\\alpha>\\beta$. Also prove, for $0<\\alpha<\\beta$, that $\\int_\\alpha^\\beta[x\\sqrt{(x-\\alpha)(\\beta-x)}]^{-1}dx=\\pi/\\sqrt{\\alpha\\beta}$.",
+    "summaryZh": "用换元 $x=\\alpha\\cos^2\\theta+\\beta\\sin^2\\theta$ 证明：当 $\\alpha<\\beta$ 时，$\\int_\\alpha^\\beta[(x-\\alpha)(\\beta-x)]^{-1/2}dx=\\pi$；求 $\\alpha>\\beta$ 时该积分的值。并证明当 $0<\\alpha<\\beta$ 时，$\\int_\\alpha^\\beta[x\\sqrt{(x-\\alpha)(\\beta-x)}]^{-1}dx=\\pi/\\sqrt{\\alpha\\beta}$。",
+    "answer": "The first integral is $\\pi$ for $\\alpha<\\beta$ and $-\\pi$ for $\\alpha>\\beta$; the weighted integral is $\\pi/\\sqrt{\\alpha\\beta}$.",
+    "answerZh": "第一个积分在 $\\alpha<\\beta$ 时为 $\\pi$，在 $\\alpha>\\beta$ 时为 $-\\pi$；带权积分为 $\\pi/\\sqrt{\\alpha\\beta}$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q5",
+    "methods": [{
+      "title": "A sine-squared substitution", "titleZh": "平方正弦换元",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Definite integrals","zh":"定积分"},{"en":"Trigonometric substitution","zh":"三角换元"}],
+      "steps": [
+        "For $0\\le\\theta\\le\\pi/2$, $x-\\alpha=(\\beta-\\alpha)\\sin^2\\theta$, $\\beta-x=(\\beta-\\alpha)\\cos^2\\theta$, and $dx=2(\\beta-\\alpha)\\sin\\theta\\cos\\theta d\\theta$.",
+        "When $\\alpha<\\beta$, the first integrand times $dx$ is simply $2d\\theta$, and the limits are $0$ to $\\pi/2$; the value is $\\pi$. Reversing the endpoint order when $\\alpha>\\beta$ changes only the sign, giving $-\\pi$.",
+        "The second integral becomes $2\\int_0^{\\pi/2}d\\theta/(\\alpha\\cos^2\\theta+\\beta\\sin^2\\theta)$.",
+        "Put $t=\\tan\\theta$. The last expression is $2\\int_0^\\infty dt/(\\alpha+\\beta t^2)=2[\\arctan(t\\sqrt{\\beta/\\alpha})/\\sqrt{\\alpha\\beta}]_0^\\infty=\\pi/\\sqrt{\\alpha\\beta}$."
+      ],
+      "stepsZh": [
+        "当 $0\\le\\theta\\le\\pi/2$ 时，$x-\\alpha=(\\beta-\\alpha)\\sin^2\\theta$、$\\beta-x=(\\beta-\\alpha)\\cos^2\\theta$，且 $dx=2(\\beta-\\alpha)\\sin\\theta\\cos\\theta d\\theta$。",
+        "若 $\\alpha<\\beta$，第一个被积式乘 $dx$ 后恰为 $2d\\theta$，上下限为 $0$ 与 $\\pi/2$，故积分为 $\\pi$。若 $\\alpha>\\beta$，端点方向反转，只改变符号，结果为 $-\\pi$。",
+        "第二个积分化为 $2\\int_0^{\\pi/2}d\\theta/(\\alpha\\cos^2\\theta+\\beta\\sin^2\\theta)$。",
+        "再令 $t=\\tan\\theta$，得到 $2\\int_0^\\infty dt/(\\alpha+\\beta t^2)=2[\\arctan(t\\sqrt{\\beta/\\alpha})/\\sqrt{\\alpha\\beta}]_0^\\infty=\\pi/\\sqrt{\\alpha\\beta}$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q6": {
+    "summary": "Let $y=f(x)$, $0\\le x\\le a$, be continuous, one-to-one in the first quadrant, and pass through the origin; write its inverse as $x=g(y)$. With $F(s)=\\int_0^sf(x)dx$ and $G(t)=\\int_0^tg(y)dy$, prove geometrically that $F(s)+G(t)\\ge st$ and state the equality condition. Apply this to $f(x)=\\sin x$ on $[0,\\pi/2]$ to prove $\\int_0^t\\sin^{-1}y dy=t\\sin^{-1}t-[1-\\cos(\\sin^{-1}t)]$, and verify by differentiation.",
+    "summaryZh": "设 $y=f(x)$ 在 $0\\le x\\le a$ 上连续且一一对应，图像位于第一象限并经过原点；其反函数写作 $x=g(y)$。定义 $F(s)=\\int_0^sf(x)dx$、$G(t)=\\int_0^tg(y)dy$，用几何方法证明 $F(s)+G(t)\\ge st$ 并说明等号条件。再对 $[0,\\pi/2]$ 上的 $f(x)=\\sin x$ 应用此结论，证明 $\\int_0^t\\sin^{-1}y dy=t\\sin^{-1}t-[1-\\cos(\\sin^{-1}t)]$，并用求导检验。",
+    "answer": "Equality holds iff $t=f(s)$ (equivalently $s=g(t)$). The integral is $t\\arcsin t-1+\\sqrt{1-t^2}$ for $0\\le t\\le1$.",
+    "answerZh": "等号当且仅当 $t=f(s)$（等价地 $s=g(t)$）成立。对 $0\\le t\\le1$，积分为 $t\\arcsin t-1+\\sqrt{1-t^2}$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q6",
+    "methods": [{
+      "title": "Area under a function and its inverse", "titleZh": "函数与反函数下的面积",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Inverse functions","zh":"反函数"},{"en":"Integral inequalities","zh":"积分不等式"},{"en":"Geometric area","zh":"几何面积"}],
+      "steps": [
+        "The hypotheses force $f$ to be increasing. In the rectangle $[0,s]\\times[0,t]$, the area below $y=f(x)$ contributes to $F(s)$ and the area to the left of $x=g(y)$ contributes to $G(t)$; together they cover the rectangle.",
+        "Hence $F(s)+G(t)\\ge st$. There is neither overlap nor uncovered excess precisely when the corner $(s,t)$ lies on the curve, i.e. $t=f(s)$ or $s=g(t)$.",
+        "For $f(x)=\\sin x$, choose $s=\\arcsin t$. Equality gives $\\int_0^s\\sin x dx+\\int_0^t\\arcsin y dy=st$.",
+        "Since $\\int_0^s\\sin x dx=1-\\cos s$, rearrangement gives the stated formula, equal to $t\\arcsin t-1+\\sqrt{1-t^2}$. Differentiating yields $\\arcsin t$ because the two $t/\\sqrt{1-t^2}$ terms cancel, and both sides vanish at $t=0$."
+      ],
+      "stepsZh": [
+        "题设条件迫使 $f$ 单调递增。在矩形 $[0,s]\\times[0,t]$ 中，曲线 $y=f(x)$ 下方的面积计入 $F(s)$，曲线 $x=g(y)$ 左方的面积计入 $G(t)$；二者合起来覆盖整个矩形。",
+        "因此 $F(s)+G(t)\\ge st$。恰好没有重叠或多余面积时，矩形右上角 $(s,t)$ 在曲线上，即 $t=f(s)$，等价于 $s=g(t)$。",
+        "取 $f(x)=\\sin x$ 并令 $s=\\arcsin t$，等号给出 $\\int_0^s\\sin x dx+\\int_0^t\\arcsin y dy=st$。",
+        "因 $\\int_0^s\\sin x dx=1-\\cos s$，移项得到题设公式，也即 $t\\arcsin t-1+\\sqrt{1-t^2}$。对其求导，两个 $t/\\sqrt{1-t^2}$ 项抵消，余下 $\\arcsin t$；且 $t=0$ 时两边均为零。"
+      ]
+    }]
+  },
+  "step-1987-p1-q7": {
+    "summary": "Sum $\\sin(2\\pi/23)+\\sin(6\\pi/23)+\\cdots+\\sin(42\\pi/23)$ and the same eleven terms with alternating signs $+,-,+,-,\\ldots,+$. Give each answer as the tangent of one angle, without relying on a purely numerical calculation.",
+    "summaryZh": "求 $\\sin(2\\pi/23)+\\sin(6\\pi/23)+\\cdots+\\sin(42\\pi/23)$，以及同样十一项按 $+,-,+,-,\\ldots,+$ 交替取号所得的和；每个答案均写成单个角的正切形式，不能只依赖数值计算。",
+    "answer": "The sums are $\\tfrac12\\tan(\\pi/23)$ and $-\\tfrac12\\tan(2\\pi/23)$, respectively.",
+    "answerZh": "两式分别为 $\\tfrac12\\tan(\\pi/23)$ 与 $-\\tfrac12\\tan(2\\pi/23)$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q7",
+    "methods": [{
+      "title": "Finite sine progressions", "titleZh": "有限正弦等差级数",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Trigonometric sums","zh":"三角和"},{"en":"Finite geometric series","zh":"有限等比级数"},{"en":"Complex numbers","zh":"复数"}],
+      "steps": [
+        "Write $\\theta=2\\pi/23$. Multiplying the first sum $S$ by $2\\sin\\theta$ and using $2\\sin\\theta\\sin((2k+1)\\theta)=\\cos(2k\\theta)-\\cos((2k+2)\\theta)$ makes the eleven terms telescope.",
+        "This gives $2S\\sin\\theta=1-\\cos(22\\theta)=1-\\cos(2\\pi/23)=1-\\cos\\theta$. Hence $S=(1-\\cos\\theta)/(2\\sin\\theta)=\\tfrac12\\tan(\\theta/2)=\\tfrac12\\tan(\\pi/23)$.",
+        "For the alternating sum, take imaginary parts of $e^{i\\theta}\\sum_{k=0}^{10}(-e^{2i\\theta})^k$. The finite geometric sum is $e^{i\\theta}[1+e^{22i\\theta}]/[1+e^{2i\\theta}]$.",
+        "Since $23\\theta=2\\pi$, rewrite $1+e^{22i\\theta}=1+e^{-i\\theta}=2\\cos(\\theta/2)e^{-i\\theta/2}$ and $1+e^{2i\\theta}=2\\cos\\theta e^{i\\theta}$. The imaginary part is $-\\cos(\\theta/2)\\sin(\\theta/2)/\\cos\\theta=-\\tfrac12\\tan\\theta=-\\tfrac12\\tan(2\\pi/23)$."
+      ],
+      "stepsZh": [
+        "令 $\\theta=2\\pi/23$。把第一个和 $S$ 乘以 $2\\sin\\theta$，并用 $2\\sin\\theta\\sin((2k+1)\\theta)=\\cos(2k\\theta)-\\cos((2k+2)\\theta)$，十一项即望远镜消去。",
+        "于是 $2S\\sin\\theta=1-\\cos(22\\theta)=1-\\cos(2\\pi/23)=1-\\cos\\theta$。故 $S=(1-\\cos\\theta)/(2\\sin\\theta)=\\tfrac12\\tan(\\theta/2)=\\tfrac12\\tan(\\pi/23)$。",
+        "对交错和，取 $e^{i\\theta}\\sum_{k=0}^{10}(-e^{2i\\theta})^k$ 的虚部。有限等比级数化为 $e^{i\\theta}[1+e^{22i\\theta}]/[1+e^{2i\\theta}]$。",
+        "由 $23\\theta=2\\pi$，有 $1+e^{22i\\theta}=1+e^{-i\\theta}=2\\cos(\\theta/2)e^{-i\\theta/2}$，且 $1+e^{2i\\theta}=2\\cos\\theta e^{i\\theta}$。取虚部得 $-\\cos(\\theta/2)\\sin(\\theta/2)/\\cos\\theta=-\\tfrac12\\tan\\theta=-\\tfrac12\\tan(2\\pi/23)$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q8": {
+    "summary": "Explain why substituting $x=1/t$ does not prove that $\\int_{-1}^1(1+x^2)^{-2}dx$ equals $\\int_{-1}^1-t^2(1+t^2)^{-2}dt$. Evaluate both integrals correctly.",
+    "summaryZh": "解释为何换元 $x=1/t$ 不能证明 $\\int_{-1}^1(1+x^2)^{-2}dx$ 与 $\\int_{-1}^1-t^2(1+t^2)^{-2}dt$ 相等，并正确计算两个积分。",
+    "answer": "The values are $\\pi/4+1/2$ and $1/2-\\pi/4$. The substitution maps $[-1,1]\\setminus\\{0\\}$ to the two exterior rays, not back to $[-1,1]$, and is singular at $0$.",
+    "answerZh": "两积分分别为 $\\pi/4+1/2$ 与 $1/2-\\pi/4$。该换元把 $[-1,1]\\setminus\\{0\\}$ 映到两条外侧射线，而非原区间，且在 $0$ 处奇异。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q8",
+    "methods": [{
+      "title": "Track the domain before integrating", "titleZh": "先核对换元后的定义域",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Change of variables","zh":"变量替换"},{"en":"Definite integrals","zh":"定积分"},{"en":"Improper integrals","zh":"反常积分"}],
+      "steps": [
+        "$x=1/t$ is undefined at $t=0$. Moreover, $x\\in[-1,0)\\cup(0,1]$ corresponds to $t\\in(-\\infty,-1]\\cup[1,\\infty)$, so it cannot transform one displayed integral over $[-1,1]$ into the other.",
+        "For the first integral put $x=\\tan u$. The limits become $-\\pi/4$ and $\\pi/4$, and the integrand becomes $\\cos^2u$. Thus the value is $[u/2+\\sin2u/4]_{-\\pi/4}^{\\pi/4}=\\pi/4+1/2$.",
+        "Use $-t^2/(1+t^2)^2=1/(1+t^2)^2-1/(1+t^2)$ for the second integral.",
+        "The first term has the value just found, while $\\int_{-1}^1dt/(1+t^2)=\\pi/2$. Their difference is $1/2-\\pi/4$."
+      ],
+      "stepsZh": [
+        "$x=1/t$ 在 $t=0$ 处无定义；并且 $x\\in[-1,0)\\cup(0,1]$ 对应 $t\\in(-\\infty,-1]\\cup[1,\\infty)$，所以它不能把一个定义在 $[-1,1]$ 上的所列积分变成另一个。",
+        "第一个积分令 $x=\\tan u$，上下限变为 $-\\pi/4$ 与 $\\pi/4$，被积式化为 $\\cos^2u$。故结果为 $[u/2+\\sin2u/4]_{-\\pi/4}^{\\pi/4}=\\pi/4+1/2$。",
+        "对第二个积分使用恒等式 $-t^2/(1+t^2)^2=1/(1+t^2)^2-1/(1+t^2)$。",
+        "第一项就是刚求出的值，而 $\\int_{-1}^1dt/(1+t^2)=\\pi/2$；相减得到 $1/2-\\pi/4$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q9": {
+    "summary": "Triangle $ABC$ has vertex position vectors $\\mathbf a,\\mathbf b,\\mathbf c$. Prove that a point $P$ on $AB$ is $\\rho\\mathbf a+\\sigma\\mathbf b$, where $\\rho,\\sigma\\ge0$ and $\\rho+\\sigma=1$. Parametrise a point on $PC$ and deduce the barycentric description $\\lambda\\mathbf a+\\mu\\mathbf b+\\nu\\mathbf c$ for every point inside the triangle. Sketch the locus in (i) $\\lambda+\\mu+\\nu=-1$ with all three coefficients non-positive, and (ii) $\\lambda+\\mu+\\nu=1$ with $\\mu,\\nu\\le0$.",
+    "summaryZh": "三角形 $ABC$ 三个顶点相对于同一平面原点的位置向量为 $\\mathbf a,\\mathbf b,\\mathbf c$。证明线段 $AB$ 上的点 $P$ 可写为 $\\rho\\mathbf a+\\sigma\\mathbf b$，其中 $\\rho,\\sigma\\ge0$ 且 $\\rho+\\sigma=1$；再表示线段 $PC$ 上的点，并推出三角形内任一点均为 $\\lambda\\mathbf a+\\mu\\mathbf b+\\nu\\mathbf c$，其中三个系数非负且和为 $1$。最后描述并作出以下轨迹：(i) 系数和为 $-1$ 且均不大于 $0$；(ii) 系数和为 $1$ 且 $\\mu,\\nu\\le0$。",
+    "answer": "(i) The closed triangle with vertices $-\\mathbf a,-\\mathbf b,-\\mathbf c$, the half-turn image of $ABC$ about the origin. (ii) The closed infinite wedge with vertex $A$, bounded by the rays obtained by extending $BA$ and $CA$ beyond $A$.",
+    "answerZh": "(i) 以 $-\\mathbf a,-\\mathbf b,-\\mathbf c$ 为顶点的闭三角形，即 $ABC$ 绕原点旋转 $180^\\circ$ 的像；(ii) 以 $A$ 为顶点、由 $BA$ 与 $CA$ 穿过 $A$ 后的延长射线围成的闭无限角域。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q9",
+    "methods": [{
+      "title": "Barycentric coordinates and affine cones", "titleZh": "重心坐标与仿射锥",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Vectors","zh":"向量"},{"en":"Barycentric coordinates","zh":"重心坐标"},{"en":"Geometric loci","zh":"几何轨迹"}],
+      "steps": [
+        "A point a fraction $t\\in[0,1]$ from $A$ to $B$ has vector $\\mathbf a+t(\\mathbf b-\\mathbf a)=(1-t)\\mathbf a+t\\mathbf b$. Thus take $\\rho=1-t,\\sigma=t$; the converse is immediate.",
+        "A point a fraction $s$ from $P$ to $C$ is $(1-s)(\\rho\\mathbf a+\\sigma\\mathbf b)+s\\mathbf c$. Hence $\\lambda=(1-s)\\rho$, $\\mu=(1-s)\\sigma$, $\\nu=s$ are non-negative and sum to $1$. Every interior point lies on some segment from $C$ to the opposite side, so every point is obtained.",
+        "In (i), write $\\lambda=-\\lambda'$, $\\mu=-\\mu'$, $\\nu=-\\nu'$. The primed coefficients are barycentric coordinates in $ABC$, so the locus is the negative of that triangle: the closed triangle with vertices $-\\mathbf a,-\\mathbf b,-\\mathbf c$.",
+        "In (ii), put $\\mu=-m,\\nu=-n$ with $m,n\\ge0$ and $\\lambda=1+m+n$. The vector becomes $\\mathbf a+m(\\mathbf a-\\mathbf b)+n(\\mathbf a-\\mathbf c)$, which fills the closed wedge from $A$ in the directions opposite to $AB$ and $AC$."
+      ],
+      "stepsZh": [
+        "从 $A$ 沿 $AB$ 走比例 $t\\in[0,1]$ 所得点的位置向量为 $\\mathbf a+t(\\mathbf b-\\mathbf a)=(1-t)\\mathbf a+t\\mathbf b$。故取 $\\rho=1-t,\\sigma=t$；反向结论也显然成立。",
+        "从 $P$ 沿 $PC$ 走比例 $s$ 的点为 $(1-s)(\\rho\\mathbf a+\\sigma\\mathbf b)+s\\mathbf c$。于是 $\\lambda=(1-s)\\rho$、$\\mu=(1-s)\\sigma$、$\\nu=s$ 均非负且和为 $1$。三角形内任一点都位于从 $C$ 到对边某点的线段上，故全部点均可取得。",
+        "在 (i) 中令 $\\lambda=-\\lambda'$、$\\mu=-\\mu'$、$\\nu=-\\nu'$。带撇系数正是 $ABC$ 内点的重心坐标，故轨迹为该三角形取负：顶点为 $-\\mathbf a,-\\mathbf b,-\\mathbf c$ 的闭三角形。",
+        "在 (ii) 中令 $\\mu=-m,\\nu=-n$，其中 $m,n\\ge0$，则 $\\lambda=1+m+n$。位置向量化为 $\\mathbf a+m(\\mathbf a-\\mathbf b)+n(\\mathbf a-\\mathbf c)$，恰好充满从 $A$ 沿 $AB,AC$ 反方向展开的闭无限角域。"
+      ]
+    }]
+  },
+  "step-1987-p1-q10": {
+    "summary": "A rubber band of natural length $2\\pi$ and modulus $\\lambda$ encircles a smooth horizontal cylinder of unit radius. A particle of mass $m$ attached at the band's lowest point hangs in equilibrium a vertical distance $x$ below the cylinder axis. Find the stretched length in terms of $x$ and determine $\\lambda$ when $x=2$. In cross-section, the two straight band segments from the particle are tangents to the unit circle and the remaining band follows the major arc between the tangent points.",
+    "summaryZh": "一条原长为 $2\\pi$、弹性模量为 $\\lambda$ 的橡皮带环绕半径为 $1$、轴线水平的光滑圆柱。质量为 $m$ 的质点系在带的最低点，并在圆柱轴线下方竖直距离 $x$ 处平衡。求橡皮带的伸长后总长，并在 $x=2$ 时求 $\\lambda$。在横截面中，从质点到圆周的两段为切线，其余橡皮带沿两切点之间不经过底部的优弧贴住圆柱。",
+    "answer": "$L=2\\sqrt{x^2-1}+2\\pi-2\\arccos(1/x)$ for $x>1$. When $x=2$, $\\lambda=\\sqrt3\\pi mg/(3\\sqrt3-\\pi)$.",
+    "answerZh": "当 $x>1$ 时，$L=2\\sqrt{x^2-1}+2\\pi-2\\arccos(1/x)$。当 $x=2$ 时，$\\lambda=\\sqrt3\\pi mg/(3\\sqrt3-\\pi)$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q10",
+    "methods": [{
+      "title": "Tangent geometry and elastic equilibrium", "titleZh": "切线几何与弹性平衡",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Elastic strings","zh":"弹性绳"},{"en":"Statics","zh":"静力学"},{"en":"Circle tangents","zh":"圆的切线"}],
+      "steps": [
+        "Let a tangent point be $A$, the cylinder centre be $O$, and the particle be $P$. Since $OA\\perp AP$, $OP=x$ and $OA=1$ give $AP=\\sqrt{x^2-1}$ and, for $\\alpha=\\angle AOP$, $\\cos\\alpha=1/x$.",
+        "The band has two straight tangent pieces and a contact arc of angle $2\\pi-2\\alpha$. Thus $L=2\\sqrt{x^2-1}+2\\pi-2\\arccos(1/x)$.",
+        "Smooth contact makes the tension $T$ constant. If $\\beta$ is the angle each tangent makes with the upward vertical, then $\\cos\\beta=\\sqrt{x^2-1}/x$ and vertical equilibrium gives $2T\\cos\\beta=mg$, so $T=mgx/[2\\sqrt{x^2-1}]$.",
+        "At $x=2$, $T=mg/\\sqrt3$ and $L-2\\pi=2\\sqrt3-2\\pi/3$. Hooke's law $T=\\lambda(L-2\\pi)/(2\\pi)$ gives $\\lambda=\\sqrt3\\pi mg/(3\\sqrt3-\\pi)$."
+      ],
+      "stepsZh": [
+        "设切点为 $A$、圆柱中心为 $O$、质点为 $P$。因 $OA\\perp AP$，且 $OP=x,OA=1$，故 $AP=\\sqrt{x^2-1}$；若 $\\alpha=\\angle AOP$，则 $\\cos\\alpha=1/x$。",
+        "橡皮带包含两段相同切线和圆心角为 $2\\pi-2\\alpha$ 的接触弧，所以 $L=2\\sqrt{x^2-1}+2\\pi-2\\arccos(1/x)$。",
+        "接触面光滑，故全带张力 $T$ 相同。若每条切线与向上竖直方向夹角为 $\\beta$，则 $\\cos\\beta=\\sqrt{x^2-1}/x$。竖直平衡给出 $2T\\cos\\beta=mg$，故 $T=mgx/[2\\sqrt{x^2-1}]$。",
+        "当 $x=2$ 时，$T=mg/\\sqrt3$，且 $L-2\\pi=2\\sqrt3-2\\pi/3$。由胡克定律 $T=\\lambda(L-2\\pi)/(2\\pi)$，得到 $\\lambda=\\sqrt3\\pi mg/(3\\sqrt3-\\pi)$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q11": {
+    "summary": "A smooth sphere of radius $r$ is fixed on a horizontal floor. A particle of mass $m$ is gently displaced from rest at the top and slides on the outside. Find the angle its velocity makes with the horizontal when contact is lost, and find the vertical component of its momentum when it strikes the floor.",
+    "summaryZh": "半径为 $r$ 的光滑球固定在水平地面上。质量为 $m$ 的质点从球顶平衡位置被轻推后，由静止沿球面外侧下滑。求失去接触时速度与水平方向的夹角，并求质点撞击地面时动量的竖直分量。",
+    "answer": "Contact is lost at $\\cos\\theta=2/3$, so the velocity is $\\arccos(2/3)$ below the horizontal. The impact vertical momentum is downward with magnitude $10m\\sqrt{3gr}/9$.",
+    "answerZh": "在 $\\cos\\theta=2/3$ 时失去接触，速度方向为水平线下方 $\\arccos(2/3)$。落地时竖直动量向下，大小为 $10m\\sqrt{3gr}/9$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q11",
+    "methods": [{
+      "title": "Energy and radial dynamics", "titleZh": "能量守恒与径向动力学",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Circular motion","zh":"圆周运动"},{"en":"Conservation of energy","zh":"能量守恒"},{"en":"Projectile motion","zh":"抛体运动"}],
+      "steps": [
+        "Let $\\theta$ be the angle of the radius to the particle from the upward vertical. Energy conservation while on the sphere gives $v^2=2gr(1-\\cos\\theta)$.",
+        "Resolving toward the centre gives $mg\\cos\\theta-R=mv^2/r$, so $R=mg(3\\cos\\theta-2)$. Contact is lost at $R=0$: $\\cos\\theta=2/3$ and $v^2=2gr/3$.",
+        "The tangent velocity makes the same angle $\\theta$ below the horizontal. Its horizontal component remains constant during the free flight, and its square is $v^2\\cos^2\\theta=8gr/27$.",
+        "The particle falls from the sphere top, height $2r$, to the floor, so its impact speed $V$ satisfies $V^2=4gr$. Therefore the vertical component satisfies $V_y^2=4gr-8gr/27=100gr/27$, giving downward momentum $mV_y=10m\\sqrt{3gr}/9$."
+      ],
+      "stepsZh": [
+        "设质点所在半径与向上竖直方向夹角为 $\\theta$。在球面上运动时由能量守恒得 $v^2=2gr(1-\\cos\\theta)$。",
+        "沿指向球心方向列式：$mg\\cos\\theta-R=mv^2/r$，故 $R=mg(3\\cos\\theta-2)$。当 $R=0$ 时失去接触，于是 $\\cos\\theta=2/3$ 且 $v^2=2gr/3$。",
+        "切向速度与水平线向下的夹角也为 $\\theta$。自由飞行时水平速度不变，其平方为 $v^2\\cos^2\\theta=8gr/27$。",
+        "从球顶到地面的总下降高度为 $2r$，故落地总速度满足 $V^2=4gr$。于是竖直分量平方为 $V_y^2=4gr-8gr/27=100gr/27$，向下动量大小为 $mV_y=10m\\sqrt{3gr}/9$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q12": {
+    "summary": "A particle starts at the edge of the top of a staircase whose steps have width $2d$ and height $h$. It is kicked horizontally, perpendicular to the step edges. Its first and second impacts are exactly at the centres of the first and second steps below. Find the coefficient of restitution with the steps and decide whether it can continue hitting the centre of every successive step. The impacts are with horizontal step surfaces, so horizontal speed is unchanged.",
+    "summaryZh": "一质点位于楼梯顶端边缘；每级台阶宽 $2d$、高 $h$。质点沿垂直于台阶边缘的水平方向被踢出，第一次和第二次碰撞恰好落在从上往下第一、第二级台阶的中心。求质点与台阶间的恢复系数，并判断它能否继续依次落在此后每级台阶的中心。碰撞面均为水平面，因此水平速度不变。",
+    "answer": "The coefficient of restitution is $e=3/4$. It cannot keep landing at successive centres; after the second bounce its upward vertical speed is $15gt_1/16$, not the required $3gt_1/4$, and it overshoots the third centre.",
+    "answerZh": "恢复系数为 $e=3/4$。它不能继续逐级落在中心；第二次反弹后的向上速度为 $15gt_1/16$，而规律要求 $3gt_1/4$，故会越过第三级台阶中心。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q12",
+    "methods": [{
+      "title": "Projectile flight times and restitution", "titleZh": "抛体飞行时间与恢复系数",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Projectiles","zh":"抛体运动"},{"en":"Coefficient of restitution","zh":"恢复系数"},{"en":"Recurrence check","zh":"递推检验"}],
+      "steps": [
+        "Let the horizontal speed be $u$ and the first flight time be $t_1$. Reaching the first centre gives $h=gt_1^2/2$ and $d=ut_1$. The downward impact speed is $gt_1$, so the rebound speed is $egt_1$ upward.",
+        "The next centre is a horizontal distance $2d$ away, so the second flight lasts $2t_1$. Its vertical displacement is $-h=egt_1(2t_1)-g(2t_1)^2/2$. Using $gt_1^2=2h$ gives $e=3/4$.",
+        "For every later centre-to-centre flight, the time would again be $2t_1$ and the fall $h$. Hence the required upward launch speed after every bounce would be $w=3gt_1/4$.",
+        "At the second step the incoming vertical velocity is $3gt_1/4-2gt_1=-5gt_1/4$. Restitution gives the next upward speed $(3/4)(5gt_1/4)=15gt_1/16$, larger than the required value; therefore the next landing is beyond the third centre and the pattern cannot continue."
+      ],
+      "stepsZh": [
+        "设水平速度为 $u$、第一次飞行时间为 $t_1$。落到第一级中心给出 $h=gt_1^2/2$、$d=ut_1$。碰撞前向下速度为 $gt_1$，故反弹后向上速度为 $egt_1$。",
+        "下一个中心的水平距离为 $2d$，所以第二次飞行用时 $2t_1$。竖直位移满足 $-h=egt_1(2t_1)-g(2t_1)^2/2$。利用 $gt_1^2=2h$，得 $e=3/4$。",
+        "以后每次从一个中心到下一个中心，飞行时间仍应为 $2t_1$，下降高度为 $h$。因此每次碰撞后的所需向上速度都应为 $w=3gt_1/4$。",
+        "到达第二级时，竖直速度为 $3gt_1/4-2gt_1=-5gt_1/4$。再次碰撞后向上速度为 $(3/4)(5gt_1/4)=15gt_1/16$，大于所需值；故下一次落点超过第三级中心，规律不能继续。"
+      ]
+    }]
+  },
+  "step-1987-p1-q13": {
+    "summary": "A particle passes $x=0$ at $t=0$ with velocity $v_0>0$. Its force is $F=-m\\mu^2x$ for $x\\ge0$ and $F=-m\\kappa\\,dx/dt$ for $x<0$, where $\\mu,\\kappa>0$. Find its subsequent position as a function of time and sketch the $x$-$t$ graph.",
+    "summaryZh": "质点在 $t=0$ 时以速度 $v_0>0$ 通过 $x=0$。当 $x\\ge0$ 时受力 $F=-m\\mu^2x$；当 $x<0$ 时受力 $F=-m\\kappa\\,dx/dt$，其中 $\\mu,\\kappa>0$。求此后位置关于时间的函数，并作出 $x$-$t$ 图像草图。",
+    "answer": "$x=(v_0/\\mu)\\sin(\\mu t)$ for $0\\le t\\le\\pi/\\mu$, and $x=-(v_0/\\kappa)[1-e^{-\\kappa(t-\\pi/\\mu)}]$ for $t>\\pi/\\mu$. The graph is a positive half-sine followed smoothly by a decreasing curve asymptotic to $x=-v_0/\\kappa$.",
+    "answerZh": "当 $0\\le t\\le\\pi/\\mu$ 时，$x=(v_0/\\mu)\\sin(\\mu t)$；当 $t>\\pi/\\mu$ 时，$x=-(v_0/\\kappa)[1-e^{-\\kappa(t-\\pi/\\mu)}]$。图像先是正的半个正弦拱形，再光滑接上一条递减并渐近于 $x=-v_0/\\kappa$ 的曲线。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q13",
+    "methods": [{
+      "title": "Solve the two force regimes and match them", "titleZh": "分段求解并匹配两种受力阶段",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Simple harmonic motion","zh":"简谐运动"},{"en":"Linear damping","zh":"线性阻尼"},{"en":"Piecewise differential equations","zh":"分段微分方程"}],
+      "steps": [
+        "For $x\\ge0$, Newton's law is $\\ddot x=-\\mu^2x$. The initial conditions $x(0)=0$, $\\dot x(0)=v_0$ give $x=(v_0/\\mu)\\sin\\mu t$ and $\\dot x=v_0\\cos\\mu t$.",
+        "This remains in $x\\ge0$ until $T=\\pi/\\mu$, when the particle returns to $x=0$ with velocity $-v_0$.",
+        "For $t>T$ the equation is $\\ddot x=-\\kappa\\dot x$. Matching the velocity at $T$ gives $\\dot x=-v_0e^{-\\kappa(t-T)}$; integrating from $x(T)=0$ gives $x=-(v_0/\\kappa)[1-e^{-\\kappa(t-T)}]$.",
+        "The velocity stays negative, so no third regime occurs. Both position and velocity match at $T$. The graph peaks at $v_0/\\mu$ when $t=\\pi/(2\\mu)$, returns to zero at $T$, then approaches the horizontal asymptote $-v_0/\\kappa$ from above."
+      ],
+      "stepsZh": [
+        "当 $x\\ge0$ 时，牛顿第二定律为 $\\ddot x=-\\mu^2x$。由 $x(0)=0$、$\\dot x(0)=v_0$，得 $x=(v_0/\\mu)\\sin\\mu t$、$\\dot x=v_0\\cos\\mu t$。",
+        "该解一直保持 $x\\ge0$，直至 $T=\\pi/\\mu$；此时质点回到 $x=0$，速度为 $-v_0$。",
+        "当 $t>T$ 时方程为 $\\ddot x=-\\kappa\\dot x$。在 $T$ 处匹配速度得 $\\dot x=-v_0e^{-\\kappa(t-T)}$；再由 $x(T)=0$ 积分，得到 $x=-(v_0/\\kappa)[1-e^{-\\kappa(t-T)}]$。",
+        "速度始终为负，故不会再次进入第三阶段。位置和速度在 $T$ 处均连续。图像在 $t=\\pi/(2\\mu)$ 达到 $v_0/\\mu$，在 $T$ 回到零，此后从上方趋近水平渐近线 $-v_0/\\kappa$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q14": {
+    "summary": "$A,B,C$ play a tournament: the first player to win two consecutive games wins. The non-player referees; after each undecided game, that game's winner and referee play next. Each player in a game is equally likely to win, and game 1 is $A$ versus $B$. Decide whether ACB, ABB, and ACBB can be complete records. Find the probability of being undecided after 5 games; the probabilities that each player wins within 5 games; and the eventual winning probabilities, proving that $P(A)=5/14$.",
+    "summaryZh": "$A,B,C$ 进行比赛：首先连续赢两局者夺冠。每局未参赛者任裁判；若赛后尚未决出冠军，则该局胜者与该局裁判参加下一局。每局两名参赛者胜率相同，首局由 $A$ 对 $B$。判断 ACB、ABB、ACBB 能否成为完整比赛记录；求进行 5 局后仍未结束的概率、三人在不超过 5 局内夺冠的概率，以及最终夺冠概率，并证明 $P(A)=5/14$。",
+    "answer": "ACB is possible only as an unfinished prefix; ABB is impossible; ACBB is a complete record won by $B$. $P(\\text{undecided after 5})=1/16$. Within 5 games: $P(A)=11/32$, $P(B)=11/32$, $P(C)=1/4$. Eventually: $P(A)=P(B)=5/14$, $P(C)=2/7$.",
+    "answerZh": "ACB 只能是未结束的开头；ABB 不可能；ACBB 是 $B$ 在第 4 局夺冠的完整记录。5 局后仍未结束的概率为 $1/16$。5 局内夺冠概率为：$A,B$ 各 $11/32$，$C$ 为 $1/4$。最终夺冠概率为：$A,B$ 各 $5/14$，$C$ 为 $2/7$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q14",
+    "methods": [{
+      "title": "Forced cycle while the tournament remains undecided", "titleZh": "未决状态下的强制循环",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Conditional probability","zh":"条件概率"},{"en":"Geometric series","zh":"等比级数"},{"en":"State sequences","zh":"状态序列"}],
+      "steps": [
+        "After ACB nobody has two consecutive wins, so it cannot be complete. After the first A, game 2 is A versus C, so B cannot supply the second letter of ABB. In ACBB all matchups are valid and B wins games 3 and 4, so it is complete.",
+        "If game 1 is won by $X\\in\\{A,B\\}$ and $Y$ is the other player, staying undecided forces the winners to cycle $X,C,Y,X,C,Y,\\ldots$: each next game must be won by the previous referee. Thus $P(\\text{undecided after }n)=2^{-(n-1)}$, giving $1/16$ for $n=5$.",
+        "The tournament ends at game $k+1$ with probability $2^{-k}$. Reading the forced cycle for $k=1,2,3,4$ gives $P(A\\text{ wins by 5})=11/32$, the same for B, and $P(C\\text{ wins by 5})=1/4$.",
+        "For all $k\\ge1$, C wins when $k\\equiv2\\pmod3$, so $P(C)=(1/4)/(1-1/8)=2/7$. For A, the two relevant residue classes contribute $(1/4+1/16)/(1-1/8)=5/14$; symmetry gives the same for B. These probabilities sum to $1$."
+      ],
+      "stepsZh": [
+        "记录 ACB 中无人连胜两局，所以不能是完整记录。首局 A 胜后，第二局是 A 对 C，因此 ABB 的第二个字母不可能是 B。ACBB 的各局对阵均合法，且 B 连赢第 3、4 局，故为完整记录。",
+        "若首局胜者为 $X\\in\\{A,B\\}$，另一人为 $Y$，则保持未决会迫使胜者循环为 $X,C,Y,X,C,Y,\\ldots$：下一局必须由上一局裁判获胜。因此 $P(\\text{进行 }n\\text{ 局后未决})=2^{-(n-1)}$，取 $n=5$ 得 $1/16$。",
+        "比赛恰在第 $k+1$ 局结束的概率为 $2^{-k}$。读取 $k=1,2,3,4$ 时的强制循环，得到 5 局内 $A$ 夺冠概率 $11/32$，$B$ 相同，$C$ 为 $1/4$。",
+        "对所有 $k\\ge1$ 求和，$C$ 在 $k\\equiv2\\pmod3$ 时夺冠，故 $P(C)=(1/4)/(1-1/8)=2/7$。$A$ 对应的两个同余类给出 $(1/4+1/16)/(1-1/8)=5/14$；由对称性 $B$ 也为 $5/14$，三者和为 $1$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q15": {
+    "summary": "A point $P$ is chosen uniformly on the unit circle $x^2+y^2=1$. Let $X$ be its distance from $(1,0)$. Find the mean and variance of $X$, and the probability that $X$ exceeds its mean.",
+    "summaryZh": "点 $P$ 在单位圆 $x^2+y^2=1$ 上按弧长均匀随机选取。令随机变量 $X$ 为 $P$ 到 $(1,0)$ 的距离。求 $X$ 的均值、方差，以及 $X$ 大于其均值的概率。",
+    "answer": "$E[X]=4/\\pi$, $\\operatorname{Var}(X)=2-16/\\pi^2$, and $P(X>E[X])=1-(2/\\pi)\\arcsin(2/\\pi)$.",
+    "answerZh": "$E[X]=4/\\pi$，$\\operatorname{Var}(X)=2-16/\\pi^2$，且 $P(X>E[X])=1-(2/\\pi)\\arcsin(2/\\pi)$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q15",
+    "methods": [{
+      "title": "Parametrise the random chord", "titleZh": "参数化随机弦长",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Continuous distributions","zh":"连续型分布"},{"en":"Expectation and variance","zh":"期望与方差"},{"en":"Trigonometric geometry","zh":"三角几何"}],
+      "steps": [
+        "Write $P=(\\cos\\theta,\\sin\\theta)$ with $\\theta$ uniform on $[0,2\\pi)$. Then $X^2=2-2\\cos\\theta=4\\sin^2(\\theta/2)$, and because $\\theta/2\\in[0,\\pi)$, $X=2\\sin(\\theta/2)$.",
+        "$E[X]=(1/(2\\pi))\\int_0^{2\\pi}2\\sin(\\theta/2)d\\theta=4/\\pi$.",
+        "$E[X^2]=E[2-2\\cos\\theta]=2$. Therefore $\\operatorname{Var}(X)=E[X^2]-E[X]^2=2-16/\\pi^2$.",
+        "Let $\\alpha=\\arcsin(2/\\pi)$. The inequality $X>4/\\pi$ is $\\sin(\\theta/2)>2/\\pi$, so $2\\alpha<\\theta<2\\pi-2\\alpha$. Dividing this interval length by $2\\pi$ gives $1-(2/\\pi)\\arcsin(2/\\pi)$."
+      ],
+      "stepsZh": [
+        "令 $P=(\\cos\\theta,\\sin\\theta)$，其中 $\\theta$ 在 $[0,2\\pi)$ 上均匀分布。则 $X^2=2-2\\cos\\theta=4\\sin^2(\\theta/2)$；又因 $\\theta/2\\in[0,\\pi)$，故 $X=2\\sin(\\theta/2)$。",
+        "$E[X]=(1/(2\\pi))\\int_0^{2\\pi}2\\sin(\\theta/2)d\\theta=4/\\pi$。",
+        "$E[X^2]=E[2-2\\cos\\theta]=2$。因此 $\\operatorname{Var}(X)=E[X^2]-E[X]^2=2-16/\\pi^2$。",
+        "令 $\\alpha=\\arcsin(2/\\pi)$。不等式 $X>4/\\pi$ 等价于 $\\sin(\\theta/2)>2/\\pi$，即 $2\\alpha<\\theta<2\\pi-2\\alpha$。用该区间长度除以 $2\\pi$，得 $1-(2/\\pi)\\arcsin(2/\\pi)$。"
+      ]
+    }]
+  },
+  "step-1987-p1-q16": {
+    "summary": "Laputa's parliament has 60 Preservatives, who always vote the same way on a given issue, and 40 Progressives, who vote independently at random. (i) A random member has voted the same way twice on one issue; find the probability of the same vote a third time. (ii) A proportion $\\alpha$ of Preservatives now always vote against Preservative policy. An election is called if the chance of a simple majority for such policy is below $80\\%$. Using a normal approximation, estimate the least $\\alpha$ that triggers an election.",
+    "summaryZh": "Laputa 议会有 60 名 Preservatives（对同一议题始终投相同票）和 40 名 Progressives（每次独立随机投票）。(i) 随机选出的议员已在某议题上连续两次投相同票，求第三次仍投相同票的概率。(ii) 现在有比例为 $\\alpha$ 的 Preservatives 固定反对本党政策；若某项本党政策获得简单多数的概率低于 $80\\%$，领袖就宣布选举。用正态近似估计触发选举的最小 $\\alpha$。",
+    "answer": "(i) $7/8$. (ii) The least feasible proportion is $\\alpha=27/60=0.45$ (using a continuity-corrected normal approximation).",
+    "answerZh": "(i) $7/8$；(ii) 使用连续性修正的正态近似，最小可行比例为 $\\alpha=27/60=0.45$。",
+    "sourceUrl": "https://step.maths.org/questions/87-s1-q16",
+    "methods": [{
+      "title": "Bayes' rule and a continuity-corrected normal approximation", "titleZh": "贝叶斯公式与连续性修正正态近似",
+      "credit": "Problem outline independently rewritten from 1987 STEP Paper 1; solution rewritten and checked against Keith McNulty's CC0 Beyond STEP worked solutions.",
+      "topics": [{"en":"Bayes' theorem","zh":"贝叶斯定理"},{"en":"Binomial distribution","zh":"二项分布"},{"en":"Normal approximation","zh":"正态近似"}],
+      "steps": [
+        "Let $S_2$ mean that the first two votes match. A Preservative has probability $1$ of $S_2$, while a Progressive has probability $1/2$. Hence $P(S_2)=(3/5)1+(2/5)(1/2)=4/5$ and $P(\\text{Preservative}\\mid S_2)=3/4$.",
+        "Conditioning on party, the third vote matches with probability $1$ or $1/2$. Thus $P(\\text{third matches}\\mid S_2)=(3/4)1+(1/4)(1/2)=7/8$.",
+        "In (ii), let $X\\sim\\operatorname{Bin}(40,1/2)$ count Progressives voting for the policy. There are $60(1-\\alpha)$ supportive Preservatives, so a majority requires $X\\ge60\\alpha-9$. The corresponding mean and variance are $20$ and $10$.",
+        "With continuity correction, $P(\\text{majority})\\approx P[Z>(60\\alpha-29.5)/\\sqrt{10}]$. Setting this below $0.8$ uses the lower-tail quantile $-0.8416$, giving $60\\alpha>26.84$. Since $60\\alpha$ is an integer number of members, the least value is $27$, hence $\\alpha=0.45$."
+      ],
+      "stepsZh": [
+        "设 $S_2$ 表示前两次投票相同。Preservative 发生 $S_2$ 的概率为 $1$，Progressive 为 $1/2$。因此 $P(S_2)=(3/5)1+(2/5)(1/2)=4/5$，且 $P(\\text{Preservative}\\mid S_2)=3/4$。",
+        "在给定党派后，第三票与前两票相同的概率分别为 $1$ 与 $1/2$。故 $P(\\text{第三票相同}\\mid S_2)=(3/4)1+(1/4)(1/2)=7/8$。",
+        "在 (ii) 中，令 $X\\sim\\operatorname{Bin}(40,1/2)$ 表示支持政策的 Progressives 人数。支持政策的 Preservatives 有 $60(1-\\alpha)$ 人，因此获得简单多数要求 $X\\ge60\\alpha-9$。这里 $E[X]=20$、$\\operatorname{Var}(X)=10$。",
+        "作连续性修正后，$P(\\text{多数})\\approx P[Z>(60\\alpha-29.5)/\\sqrt{10}]$。令该概率低于 $0.8$，使用下侧分位数 $-0.8416$，得 $60\\alpha>26.84$。因 $60\\alpha$ 必须是整数人数，最小为 $27$，故 $\\alpha=0.45$。"
+      ]
+    }]
+  }
+}
