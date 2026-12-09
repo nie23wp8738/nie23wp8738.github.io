@@ -1,0 +1,399 @@
+{
+  "aime-1987-q1": {
+    "summary": "How many ordered pairs $(m,n)$ of nonnegative integers satisfy $m+n=1492$ with no carrying in any decimal place?",
+    "summaryZh": "有多少个非负整数有序对 $(m,n)$ 满足 $m+n=1492$，并且十进制逐位相加时任何一位都不发生进位？",
+    "answer": "300",
+    "answerZh": "300",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/1",
+    "methods": [{
+      "title": "Split each target digit independently",
+      "titleZh": "逐位独立拆分目标数字",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual solution independently rewritten and checked.",
+      "topics": [{"en":"Place value","zh":"数位值"},{"en":"Multiplication principle","zh":"乘法原理"}],
+      "steps": [
+        "Without carrying, each decimal place can be handled independently. A target digit $d$ can be written as an ordered sum of two digits in $d+1$ ways: $(0,d),(1,d-1),\\ldots,(d,0)$.",
+        "The four digits of $1492$ therefore contribute $1+1=2$, $4+1=5$, $9+1=10$, and $2+1=3$ choices.",
+        "Leading zeros are allowed because $m,n$ are merely nonnegative integers. Hence the number of ordered pairs is $2\\cdot5\\cdot10\\cdot3=300$."
+      ],
+      "stepsZh": [
+        "由于不允许进位，每一个十进制数位都可独立处理。目标数字 $d$ 可按有序方式拆成两个数字之和，共有 $(0,d),(1,d-1),\\ldots,(d,0)$，即 $d+1$ 种。",
+        "$1492$ 的四个数位依次给出 $1+1=2$、$4+1=5$、$9+1=10$、$2+1=3$ 种选择。",
+        "$m,n$ 只要求为非负整数，因此允许前导零。所求有序对数为 $2\\cdot5\\cdot10\\cdot3=300$。"
+      ]
+    }]
+  },
+  "aime-1987-q2": {
+    "summary": "One point lies on the sphere of radius $19$ centred at $(-2,-10,5)$, and another lies on the sphere of radius $87$ centred at $(12,8,-16)$. Find the greatest possible distance between the two points.",
+    "summaryZh": "一点位于以 $(-2,-10,5)$ 为球心、半径为 $19$ 的球面上，另一点位于以 $(12,8,-16)$ 为球心、半径为 $87$ 的球面上。求两点间距离的最大值。",
+    "answer": "137",
+    "answerZh": "137",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/2",
+    "methods": [{
+      "title": "Use the line through the two centres",
+      "titleZh": "沿两球心连线取极值",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual solution independently rewritten and checked.",
+      "topics": [{"en":"Distance formula","zh":"距离公式"},{"en":"Triangle inequality","zh":"三角不等式"}],
+      "steps": [
+        "The displacement between the centres is $(14,18,-21)$, whose squared length is $14^2+18^2+21^2=961$. Thus the centres are $31$ units apart.",
+        "For any chosen surface points, the triangle inequality bounds their distance by $19+31+87$.",
+        "Equality is attained by taking both points on the line of centres, on the two outward-facing sides. Therefore the maximum is $19+31+87=137$."
+      ],
+      "stepsZh": [
+        "两球心的位移向量为 $(14,18,-21)$，其长度平方为 $14^2+18^2+21^2=961$，故球心距为 $31$。",
+        "对任意两个球面点，三角不等式给出距离上界 $19+31+87$。",
+        "在两球心连线上分别取两个背向外侧的球面点即可达到该上界。因此最大距离为 $19+31+87=137$。"
+      ]
+    }]
+  },
+  "aime-1987-q3": {
+    "summary": "Call an integer $N>1$ nice when the product of all its distinct positive divisors other than $1$ and $N$ equals $N$. Find the sum of the first ten nice integers.",
+    "summaryZh": "若整数 $N>1$ 的所有互异正因数中，除去 $1$ 与 $N$ 本身后的乘积恰等于 $N$，则称 $N$ 为“nice”。求最小的十个 nice 整数之和。",
+    "answer": "182",
+    "answerZh": "182",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/3",
+    "methods": [{
+      "title": "Characterise integers with four divisors",
+      "titleZh": "转化为恰有四个因数",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual solution independently rewritten and checked.",
+      "topics": [{"en":"Divisor products","zh":"因数乘积"},{"en":"Prime factorisation","zh":"质因数分解"}],
+      "steps": [
+        "If $N$ has $d$ positive divisors, pairing each divisor with its complementary divisor shows that their product is $N^{d/2}$.",
+        "After removing $1$ and $N$, the product is $N^{d/2-1}$. Since $N>1$, this equals $N$ exactly when $d/2-1=1$, or $d=4$.",
+        "An integer has exactly four positive divisors precisely when it is $p^3$ for a prime $p$, or $pq$ for two distinct primes $p,q$.",
+        "In increasing order the first ten are $6,8,10,14,15,21,22,26,27,33$. Their sum is $182$."
+      ],
+      "stepsZh": [
+        "若 $N$ 有 $d$ 个正因数，把每个因数与其互补因数配对，可知全部正因数的乘积为 $N^{d/2}$。",
+        "除去 $1$ 与 $N$ 后，乘积为 $N^{d/2-1}$。因 $N>1$，它等于 $N$ 当且仅当 $d/2-1=1$，即 $d=4$。",
+        "恰有四个正因数的整数，恰为 $p^3$（$p$ 为素数）或 $pq$（$p,q$ 为互异素数）。",
+        "按从小到大排列，前十个为 $6,8,10,14,15,21,22,26,27,33$，其和为 $182$。"
+      ]
+    }]
+  },
+  "aime-1987-q4": {
+    "summary": "Find the area enclosed by the curve $|x-60|+|y|=|x|/4$.",
+    "summaryZh": "求曲线 $|x-60|+|y|=|x|/4$ 所围区域的面积。",
+    "answer": "480",
+    "answerZh": "480",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/4",
+    "methods": [{
+      "title": "Locate the vertices of the absolute-value kite",
+      "titleZh": "确定绝对值风筝形的顶点",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; the diagram-free bilingual solution is independently rewritten and checked.",
+      "topics": [{"en":"Absolute values","zh":"绝对值"},{"en":"Kite area","zh":"风筝形面积"}],
+      "steps": [
+        "Rearrange to $|y|=|x|/4-|x-60|$. The right side must be nonnegative.",
+        "For $x<0$ it is negative. For $0\\le x\\le60$ it equals $x/4-(60-x)=5x/4-60$, so it is nonnegative from $x=48$ onward. For $x\\ge60$ it equals $x/4-(x-60)=60-3x/4$, so it remains nonnegative through $x=80$.",
+        "The boundary vertices are $(48,0)$, $(60,15)$, $(80,0)$, and $(60,-15)$. Thus the enclosed figure is a kite with perpendicular diagonals $32$ and $30$.",
+        "Its area is $\\frac12\\cdot32\\cdot30=480$."
+      ],
+      "stepsZh": [
+        "移项得 $|y|=|x|/4-|x-60|$，右侧必须非负。",
+        "$x<0$ 时右侧为负；$0\\le x\\le60$ 时，它等于 $x/4-(60-x)=5x/4-60$，故从 $x=48$ 起非负；$x\\ge60$ 时，它等于 $x/4-(x-60)=60-3x/4$，直到 $x=80$ 仍非负。",
+        "边界四个顶点为 $(48,0)$、$(60,15)$、$(80,0)$、$(60,-15)$，围成一个两条垂直对角线长分别为 $32$ 与 $30$ 的风筝形。",
+        "面积为 $\\frac12\\cdot32\\cdot30=480$。"
+      ]
+    }]
+  },
+  "aime-1987-q5": {
+    "summary": "Integers $x,y$ satisfy $y^2+3x^2y^2=30x^2+517$. Determine $3x^2y^2$.",
+    "summaryZh": "整数 $x,y$ 满足 $y^2+3x^2y^2=30x^2+517$。求 $3x^2y^2$。",
+    "answer": "588",
+    "answerZh": "588",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/5",
+    "methods": [{
+      "title": "Factor and test the admissible divisors",
+      "titleZh": "因式分解并检查可能因数",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual derivation independently rewritten and checked.",
+      "topics": [{"en":"Diophantine equations","zh":"丢番图方程"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "Move $10(3x^2+1)$ to the left to obtain $(3x^2+1)(y^2-10)=507=3\\cdot13^2$.",
+        "Because $3x^2+1$ is positive and congruent to $1$ modulo $3$, its only possible divisor values are $1,13,169$.",
+        "The value $1$ gives $x^2=0$ and then $y^2=517$, impossible. The value $169$ gives $x^2=56$, also impossible.",
+        "Thus $3x^2+1=13$, so $x^2=4$. The other factor is $507/13=39$, giving $y^2=49$.",
+        "Therefore $3x^2y^2=3\\cdot4\\cdot49=588$."
+      ],
+      "stepsZh": [
+        "把 $10(3x^2+1)$ 移到左侧，可得 $(3x^2+1)(y^2-10)=507=3\\cdot13^2$。",
+        "$3x^2+1$ 为正数且模 $3$ 余 $1$，所以它作为 $507$ 的因数只能取 $1,13,169$。",
+        "取 $1$ 时 $x^2=0$，继而 $y^2=517$，不是平方数；取 $169$ 时 $x^2=56$，也不可能。",
+        "故 $3x^2+1=13$，从而 $x^2=4$。另一因数为 $507/13=39$，所以 $y^2=49$。",
+        "因此 $3x^2y^2=3\\cdot4\\cdot49=588$。"
+      ]
+    }]
+  },
+  "aime-1987-q6": {
+    "summary": "In rectangle $ABCD$, take $X,Y$ on $AB$ in that order and $W,Z$ on $DC$ in that order. Draw $XW$ and $YZ$; choose $P\\in XW$ and $Q\\in YZ$ with $PQ\\parallel AB$. The five segments $XP,PW,PQ,QY,QZ$ divide the rectangle into four equal-area regions. If $XY=YB+BC+CZ=ZW=WD+DA+AX$, $BC=19$, and $PQ=87$, find $AB$.",
+    "summaryZh": "在矩形 $ABCD$ 中，$X,Y$ 依次位于 $AB$ 上，$W,Z$ 依次位于 $DC$ 上。连接 $XW$、$YZ$，并取 $P\\in XW$、$Q\\in YZ$ 使 $PQ\\parallel AB$。五条线段 $XP,PW,PQ,QY,QZ$ 把矩形分成四个等面积区域。若 $XY=YB+BC+CZ=ZW=WD+DA+AX$，且 $BC=19$、$PQ=87$，求 $AB$。",
+    "answer": "193",
+    "answerZh": "193",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/6",
+    "methods": [{
+      "title": "Combine boundary lengths with equal trapezoid areas",
+      "titleZh": "结合边界长度与等面积梯形",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; the figure is replaced by a complete incidence description and the algebra is independently checked.",
+      "topics": [{"en":"Rectangle geometry","zh":"矩形几何"},{"en":"Trapezoid area","zh":"梯形面积"},{"en":"Systems of equations","zh":"方程组"}],
+      "steps": [
+        "Let $L=AB$ and let the common value in the chain of length equalities be $t$. Put $AX=x$, $YB=y$, $WD=w$, and $CZ=z$.",
+        "From $t=YB+BC+CZ$ and $t=WD+DA+AX$, and from $BC=DA=19$, we get $y+z=t-19$ and $x+w=t-19$.",
+        "Also $L=x+t+y=w+t+z$. Adding these two equations and using $(x+w)+(y+z)=2L-2t$ gives $2(t-19)=2L-2t$, hence $4t=2L+38$ and $t=(L+19)/2$.",
+        "The lower and upper central regions are trapezoids with parallel bases $t$ and $87$. Since all four regions have equal area, these two trapezoids have equal heights; their heights sum to $19$, so each height is $19/2$.",
+        "Each central trapezoid has area $\\frac12(t+87)(19/2)=19(t+87)/4$. This equals one quarter of the rectangle area, $19L/4$, so $t+87=L$.",
+        "Combining $t=(L+19)/2$ with $t=L-87$ gives $L=193$."
+      ],
+      "stepsZh": [
+        "令 $L=AB$，并把题设长度连等式的公共值记为 $t$。设 $AX=x$、$YB=y$、$WD=w$、$CZ=z$。",
+        "由 $t=YB+BC+CZ$ 与 $t=WD+DA+AX$，且 $BC=DA=19$，得到 $y+z=t-19$ 与 $x+w=t-19$。",
+        "又有 $L=x+t+y=w+t+z$。两式相加并使用 $(x+w)+(y+z)=2(t-19)$，得 $2L=2t+2(t-19)$，所以 $4t=2L+38$，即 $t=(L+19)/2$。",
+        "中间下、上两个区域都是平行边长为 $t$ 与 $87$ 的梯形。因四块面积相等，这两个梯形面积相等，故高度相等；两高度之和为 $19$，所以各为 $19/2$。",
+        "每个中间梯形面积为 $\\frac12(t+87)(19/2)=19(t+87)/4$。它等于矩形面积的四分之一 $19L/4$，故 $t+87=L$。",
+        "联立 $t=(L+19)/2$ 与 $t=L-87$，得到 $L=193$。"
+      ]
+    }]
+  },
+  "aime-1987-q7": {
+    "summary": "Let $[r,s]$ denote the least common multiple. Count the ordered triples $(a,b,c)$ of positive integers satisfying $[a,b]=1000$, $[b,c]=2000$, and $[c,a]=2000$.",
+    "summaryZh": "用 $[r,s]$ 表示最小公倍数。求满足 $[a,b]=1000$、$[b,c]=2000$、$[c,a]=2000$ 的正整数有序三元组 $(a,b,c)$ 的个数。",
+    "answer": "070",
+    "answerZh": "070",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/7",
+    "methods": [{
+      "title": "Count prime exponents independently",
+      "titleZh": "独立计算各素因子指数",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual counting argument independently rewritten and checked.",
+      "topics": [{"en":"Least common multiples","zh":"最小公倍数"},{"en":"Prime exponents","zh":"素因子指数"}],
+      "steps": [
+        "Since $1000=2^3 5^3$ and $2000=2^4 5^3$, only the primes $2$ and $5$ can occur. Their exponent choices are independent.",
+        "For the exponent of $5$, every pairwise maximum is $3$. Thus at least two of the three exponents equal $3$. There is $1$ all-$3$ choice and $3\\cdot3=9$ choices with exactly two exponents equal to $3$, for $10$ choices total.",
+        "For the exponent of $2$, $\\max(v_2(a),v_2(b))=3$, while the maxima involving $c$ are $4$. Therefore $v_2(c)=4$ and $v_2(a),v_2(b)\\in\\{0,1,2,3\\}$ with maximum $3$.",
+        "There are $4^2-3^2=7$ ordered exponent pairs of the latter kind. Hence the number of triples is $10\\cdot7=70$, recorded as $070$."
+      ],
+      "stepsZh": [
+        "因为 $1000=2^3 5^3$、$2000=2^4 5^3$，三数只可能含素因子 $2,5$，且两种素因子的指数选择彼此独立。",
+        "对素因子 $5$，三组两两最大指数都为 $3$，所以三个指数中至少两个等于 $3$。全为 $3$ 有 $1$ 种；恰有两个为 $3$ 有 $3\\cdot3=9$ 种，共 $10$ 种。",
+        "对素因子 $2$，$a,b$ 的指数最大值为 $3$，而含 $c$ 的两组最大值都为 $4$。因此 $v_2(c)=4$，且 $v_2(a),v_2(b)\\in\\{0,1,2,3\\}$、二者最大值为 $3$。",
+        "这种有序指数对共有 $4^2-3^2=7$ 个。故三元组总数为 $10\\cdot7=70$，按 AIME 格式记为 $070$。"
+      ]
+    }]
+  },
+  "aime-1987-q8": {
+    "summary": "Find the greatest positive integer $n$ for which exactly one integer $k$ satisfies $\\frac8{15}<\\frac{n}{n+k}<\\frac7{13}$.",
+    "summaryZh": "求最大的正整数 $n$，使得恰有一个整数 $k$ 满足 $\\frac8{15}<\\frac{n}{n+k}<\\frac7{13}$。",
+    "answer": "112",
+    "answerZh": "112",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/8",
+    "methods": [{
+      "title": "Count integers in an open interval",
+      "titleZh": "计算开区间中的整数个数",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; endpoint details are made explicit in the independently checked bilingual solution.",
+      "topics": [{"en":"Rational inequalities","zh":"分式不等式"},{"en":"Integer intervals","zh":"整数区间"}],
+      "steps": [
+        "The displayed fractions are positive, so $n+k>0$. Cross-multiplication gives $15n<8n+8k$ and $13n>7n+7k$.",
+        "Thus $k$ must be an integer in the open interval $(6n/7,7n/8)$, whose length is $n/56$.",
+        "For $n=112$ the interval is $(96,98)$, containing exactly the integer $97$.",
+        "If $n>112$, the interval length is greater than $2$. Every open interval of length greater than $2$ contains at least two integers, so uniqueness is impossible.",
+        "Therefore the greatest possible $n$ is $112$."
+      ],
+      "stepsZh": [
+        "题中分式为正，因此 $n+k>0$。交叉相乘得 $15n<8n+8k$ 与 $13n>7n+7k$。",
+        "故整数 $k$ 必须落在开区间 $(6n/7,7n/8)$ 内，该区间长度为 $n/56$。",
+        "$n=112$ 时，区间为 $(96,98)$，其中恰有整数 $97$。",
+        "若 $n>112$，区间长度大于 $2$；任意长度大于 $2$ 的开区间至少含两个整数，因此不可能唯一。",
+        "所以最大的 $n$ 为 $112$。"
+      ]
+    }]
+  },
+  "aime-1987-q9": {
+    "summary": "A right triangle $ABC$ has its right angle at $B$. An interior point $P$ satisfies $PA=10$, $PB=6$, and the three angles $\\angle APB,\\angle BPC,\\angle CPA$ are equal. Find $PC$.",
+    "summaryZh": "直角三角形 $ABC$ 在 $B$ 处为直角。内部点 $P$ 满足 $PA=10$、$PB=6$，且 $\\angle APB,\\angle BPC,\\angle CPA$ 三角相等。求 $PC$。",
+    "answer": "033",
+    "answerZh": "033",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/9",
+    "methods": [{
+      "title": "Translate the right angle into a dot product",
+      "titleZh": "把直角条件写成数量积",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; the diagram is replaced by full incidence data and the vector proof is independently checked.",
+      "topics": [{"en":"Vectors","zh":"向量"},{"en":"Dot products","zh":"数量积"}],
+      "steps": [
+        "The three equal angles around $P$ sum to $360^\\circ$, so each is $120^\\circ$.",
+        "Let $\\mathbf a,\\mathbf b,\\mathbf c$ be the vectors from $P$ to $A,B,C$, and write $|\\mathbf c|=x$. Then $|\\mathbf a|=10$, $|\\mathbf b|=6$ and the pairwise $120^\\circ$ angles give $\\mathbf a\\cdot\\mathbf b=-30$, $\\mathbf b\\cdot\\mathbf c=-3x$, and $\\mathbf a\\cdot\\mathbf c=-5x$.",
+        "Because $AB\\perp BC$, the vectors $\\mathbf a-\\mathbf b$ and $\\mathbf c-\\mathbf b$ have zero dot product.",
+        "Expanding $(\\mathbf a-\\mathbf b)\\cdot(\\mathbf c-\\mathbf b)=0$ gives $-5x-(-30)-(-3x)+36=0$, or $66-2x=0$.",
+        "Hence $PC=x=33$, recorded as $033$."
+      ],
+      "stepsZh": [
+        "围绕点 $P$ 的三个相等角之和为 $360^\\circ$，所以每个角都是 $120^\\circ$。",
+        "令 $\\mathbf a,\\mathbf b,\\mathbf c$ 分别为从 $P$ 指向 $A,B,C$ 的向量，并设 $|\\mathbf c|=x$。则 $|\\mathbf a|=10$、$|\\mathbf b|=6$，由两两夹角为 $120^\\circ$ 得 $\\mathbf a\\cdot\\mathbf b=-30$、$\\mathbf b\\cdot\\mathbf c=-3x$、$\\mathbf a\\cdot\\mathbf c=-5x$。",
+        "因为 $AB\\perp BC$，向量 $\\mathbf a-\\mathbf b$ 与 $\\mathbf c-\\mathbf b$ 的数量积为零。",
+        "展开 $(\\mathbf a-\\mathbf b)\\cdot(\\mathbf c-\\mathbf b)=0$，得 $-5x-(-30)-(-3x)+36=0$，即 $66-2x=0$。",
+        "故 $PC=x=33$，按 AIME 格式记为 $033$。"
+      ]
+    }]
+  },
+  "aime-1987-q10": {
+    "summary": "An upward-moving escalator shows a fixed number of steps. Al walks downward at three times Bob's walking speed and counts $150$ steps; Bob walks upward and counts $75$ steps. Find the number of visible steps.",
+    "summaryZh": "一部向上运行的自动扶梯始终露出固定数量的台阶。Al 以 Bob 三倍的步行速度向下走并数到 $150$ 级；Bob 向上走并数到 $75$ 级。求任一时刻可见的台阶数。",
+    "answer": "120",
+    "answerZh": "120",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/10",
+    "methods": [{
+      "title": "Write two relative-speed equations",
+      "titleZh": "建立两个相对速度方程",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual rate model independently rewritten and checked.",
+      "topics": [{"en":"Relative speed","zh":"相对速度"},{"en":"Systems of equations","zh":"方程组"}],
+      "steps": [
+        "Let Bob climb at $b$ steps per unit time, let the escalator move upward at $e$, and let $N$ be the visible number of steps.",
+        "Bob's trip lasts $75/b$, while his net upward speed relative to the fixed staircase is $b+e$. Hence $N=75(1+e/b)$.",
+        "Al walks downward at speed $3b$ and takes time $150/(3b)=50/b$. His net downward speed is $3b-e$, so $N=150-50e/b$.",
+        "Equating the two expressions gives $75+75e/b=150-50e/b$, hence $e/b=3/5$.",
+        "Therefore $N=75(1+3/5)=120$."
+      ],
+      "stepsZh": [
+        "设 Bob 每单位时间走 $b$ 级，扶梯向上速度为 $e$，可见台阶数为 $N$。",
+        "Bob 用时 $75/b$，相对于固定楼梯的向上合速度为 $b+e$，故 $N=75(1+e/b)$。",
+        "Al 向下速度为 $3b$，用时 $150/(3b)=50/b$；其向下合速度为 $3b-e$，故 $N=150-50e/b$。",
+        "联立得 $75+75e/b=150-50e/b$，所以 $e/b=3/5$。",
+        "因此 $N=75(1+3/5)=120$。"
+      ]
+    }]
+  },
+  "aime-1987-q11": {
+    "summary": "Find the greatest number $k$ for which $3^{11}$ can be written as a sum of $k$ consecutive positive integers.",
+    "summaryZh": "求最大的 $k$，使 $3^{11}$ 能表示为 $k$ 个连续正整数之和。",
+    "answer": "486",
+    "answerZh": "486",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/11",
+    "methods": [{
+      "title": "Factor twice the target sum",
+      "titleZh": "分解目标和的两倍",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; positivity and parity checks are explicit in this independent bilingual derivation.",
+      "topics": [{"en":"Consecutive sums","zh":"连续整数和"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "If the first term is $a\\ge1$, then $3^{11}=k(2a+k-1)/2$, so $2\\cdot3^{11}=k(2a+k-1)$.",
+        "Thus $k$ must be a divisor of $2\\cdot3^{11}$, hence has the form $3^j$ or $2\\cdot3^j$.",
+        "Take $k=2\\cdot3^5=486$. The complementary factor is $3^6=729$, so $2a+485=729$ and $a=122>0$. Thus this length is attainable.",
+        "The next larger possible divisor is $3^6=729$, whose complementary factor is $486$; it gives $2a+728=486$ and hence $a<1$. Every still larger divisor has an even smaller complementary factor relative to $k-1$, so it also gives a nonpositive start.",
+        "Therefore the greatest length is $486$."
+      ],
+      "stepsZh": [
+        "若首项为 $a\\ge1$，则 $3^{11}=k(2a+k-1)/2$，所以 $2\\cdot3^{11}=k(2a+k-1)$。",
+        "因此 $k$ 必为 $2\\cdot3^{11}$ 的因数，形如 $3^j$ 或 $2\\cdot3^j$。",
+        "取 $k=2\\cdot3^5=486$，另一因数为 $3^6=729$，于是 $2a+485=729$，得到 $a=122>0$，故此长度可以达到。",
+        "下一个更大的候选因数是 $3^6=729$，互补因数为 $486$；此时 $2a+728=486$，导致 $a<1$。更大的因数对应的互补因数相对 $k-1$ 更小，同样只能得到非正首项。",
+        "所以最大的长度为 $486$。"
+      ]
+    }]
+  },
+  "aime-1987-q12": {
+    "summary": "Let $m$ be the smallest integer for which $\\sqrt[3]{m}=n+r$, where $n$ is a positive integer and $0<r<1/1000$. Determine $n$.",
+    "summaryZh": "设 $m$ 是满足 $\\sqrt[3]{m}=n+r$ 的最小整数，其中 $n$ 为正整数且 $0<r<1/1000$。求 $n$。",
+    "answer": "019",
+    "answerZh": "019",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/12",
+    "methods": [{
+      "title": "Test the first integer above each cube",
+      "titleZh": "检查每个完全立方数后的第一个整数",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; monotonicity and minimality are made explicit in the independent bilingual solution.",
+      "topics": [{"en":"Perfect powers","zh":"完全幂"},{"en":"Bounding","zh":"估计与夹逼"}],
+      "steps": [
+        "For a fixed integer part $n$, the smallest possible integer $m$ strictly above $n^3$ is $m=n^3+1$. It works exactly when $n^3+1<(n+0.001)^3$.",
+        "Expanding gives the condition $1<0.003n^2+0.000003n+10^{-9}$.",
+        "At $n=18$ the right side is $0.972054001<1$, while at $n=19$ it is $1.083057001>1$.",
+        "The right side increases with positive $n$, so all smaller $n$ fail. For larger $n$, even the smallest candidate $n^3+1$ exceeds the working candidate at $n=19$.",
+        "Thus the smallest qualifying $m$ has integer part $n=19$, recorded as $019$."
+      ],
+      "stepsZh": [
+        "固定整数部分 $n$ 后，严格大于 $n^3$ 的最小整数是 $m=n^3+1$。它满足条件当且仅当 $n^3+1<(n+0.001)^3$。",
+        "展开得 $1<0.003n^2+0.000003n+10^{-9}$。",
+        "$n=18$ 时右侧为 $0.972054001<1$；$n=19$ 时右侧为 $1.083057001>1$。",
+        "右侧随正整数 $n$ 递增，因此所有更小的 $n$ 均失败；而更大的 $n$ 所对应的最小候选 $n^3+1$ 也比 $n=19$ 时更大。",
+        "所以最小可行的 $m$ 对应 $n=19$，按 AIME 格式记为 $019$。"
+      ]
+    }]
+  },
+  "aime-1987-q13": {
+    "summary": "A bubble pass compares adjacent entries from left to right, swapping exactly when the right entry is smaller. Forty distinct real numbers are placed in uniformly random order. Find $p+q$ if the probability that the entry initially in position $20$ finishes one pass in position $30$ is $p/q$ in lowest terms.",
+    "summaryZh": "一次冒泡过程从左到右依次比较相邻项，仅当右项较小时交换。把 $40$ 个互异实数随机排列。若初始位于第 $20$ 位的数经过一次冒泡后恰停在第 $30$ 位的概率为最简分数 $p/q$，求 $p+q$。",
+    "answer": "931",
+    "answerZh": "931",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/13",
+    "methods": [{
+      "title": "Characterise the two largest ranks among the first 31 entries",
+      "titleZh": "刻画前 31 项中的前两大元素",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; the process condition is independently reconstructed and checked.",
+      "topics": [{"en":"Random permutations","zh":"随机排列"},{"en":"Bubble sort","zh":"冒泡排序"}],
+      "steps": [
+        "During a left-to-right pass, an entry moves right across the next entry exactly while it is larger. For the original $r_{20}$ to reach position $30$, it must exceed every other original entry among positions $1$ through $30$.",
+        "It stops at position $30$ exactly when the next original entry $r_{31}$ is larger than it.",
+        "Consequently, among the first $31$ original entries, $r_{31}$ must be the largest and $r_{20}$ must be the second largest. This condition is also sufficient.",
+        "In a random relative ordering, the probability that a specified entry is largest is $1/31$; conditional on that, the probability that another specified entry is second largest is $1/30$.",
+        "Thus the probability is $1/(31\\cdot30)=1/930$, so $p+q=1+930=931$."
+      ],
+      "stepsZh": [
+        "在从左向右的一次冒泡中，一个元素只要大于右侧下一元素，就会继续向右移动。要使原来的 $r_{20}$ 到达第 $30$ 位，它必须大于原来前 $30$ 项中的其余每一项。",
+        "它恰在第 $30$ 位停止，当且仅当原来的下一项 $r_{31}$ 比它大。",
+        "因此在原来的前 $31$ 项中，$r_{31}$ 必须最大，$r_{20}$ 必须第二大；这一条件也充分。",
+        "随机相对次序中，指定元素为最大值的概率是 $1/31$；在此条件下，另一指定元素为第二大值的概率为 $1/30$。",
+        "故概率为 $1/(31\\cdot30)=1/930$，所以 $p+q=1+930=931$。"
+      ]
+    }]
+  },
+  "aime-1987-q14": {
+    "summary": "Evaluate $\\dfrac{(10^4+324)(22^4+324)(34^4+324)(46^4+324)(58^4+324)}{(4^4+324)(16^4+324)(28^4+324)(40^4+324)(52^4+324)}$.",
+    "summaryZh": "计算 $\\dfrac{(10^4+324)(22^4+324)(34^4+324)(46^4+324)(58^4+324)}{(4^4+324)(16^4+324)(28^4+324)(40^4+324)(52^4+324)}$。",
+    "answer": "373",
+    "answerZh": "373",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/14",
+    "methods": [{
+      "title": "Factor each term into a telescoping product",
+      "titleZh": "因式分解形成连锁约分",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; the Sophie Germain factorisation and cancellation are independently checked.",
+      "topics": [{"en":"Sophie Germain identity","zh":"Sophie Germain 恒等式"},{"en":"Telescoping products","zh":"连锁乘积"}],
+      "steps": [
+        "Define $g(x)=x^2+6x+18$. Since $324=4\\cdot3^4$, Sophie Germain's identity gives $x^4+324=(x^2-6x+18)(x^2+6x+18)=g(x-6)g(x)$.",
+        "For numerator inputs $10,22,34,46,58$, these factors collectively are $g(4),g(10),g(16),\\ldots,g(58)$, with arguments increasing by $6$.",
+        "For denominator inputs $4,16,28,40,52$, the factors collectively are $g(-2),g(4),g(10),\\ldots,g(52)$.",
+        "All common factors cancel, leaving $g(58)/g(-2)$.",
+        "Now $g(58)=58^2+6\\cdot58+18=3730$ and $g(-2)=4-12+18=10$, so the value is $373$."
+      ],
+      "stepsZh": [
+        "定义 $g(x)=x^2+6x+18$。因 $324=4\\cdot3^4$，Sophie Germain 恒等式给出 $x^4+324=(x^2-6x+18)(x^2+6x+18)=g(x-6)g(x)$。",
+        "分子中的 $x=10,22,34,46,58$ 依次贡献 $g(4),g(10),g(16),\\ldots,g(58)$，自变量每次增加 $6$。",
+        "分母中的 $x=4,16,28,40,52$ 依次贡献 $g(-2),g(4),g(10),\\ldots,g(52)$。",
+        "所有公共因子约去，只剩 $g(58)/g(-2)$。",
+        "$g(58)=58^2+6\\cdot58+18=3730$，$g(-2)=4-12+18=10$，故结果为 $373$。"
+      ]
+    }]
+  },
+  "aime-1987-q15": {
+    "summary": "In right triangle $ABC$ with right angle at $C$, square $S_1$ has a vertex at $C$, sides along $CA,CB$, and its opposite vertex on $AB$. Square $S_2$ has one side on $AB$, the opposite side parallel to $AB$, and the endpoints of that opposite side on $CA,CB$. If the areas of $S_1,S_2$ are $441$ and $440$, respectively, find $AC+CB$.",
+    "summaryZh": "在以 $C$ 为直角顶点的直角三角形 $ABC$ 中，正方形 $S_1$ 的一个顶点为 $C$，两边分别沿 $CA,CB$，对角顶点位于 $AB$；正方形 $S_2$ 的一边位于 $AB$ 上，对边与 $AB$ 平行，且该对边的两个端点分别位于 $CA,CB$ 上。若 $S_1,S_2$ 的面积分别为 $441,440$，求 $AC+CB$。",
+    "answer": "462",
+    "answerZh": "462",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1987/problem/15",
+    "methods": [{
+      "title": "Relate the two square sizes by similarity",
+      "titleZh": "用相似关系联系两个正方形",
+      "credit": "1987 AIME problem archived by LIVE by Po-Shen Loh with MAA permission; the two diagram configurations are stated explicitly and the derivation is independently checked.",
+      "topics": [{"en":"Similar triangles","zh":"相似三角形"},{"en":"Inscribed squares","zh":"内接正方形"}],
+      "steps": [
+        "Let the leg lengths be $a=AC$, $b=CB$, put $p=a+b$, $q=ab$, and let the hypotenuse be $c$.",
+        "Square $S_1$ has side $21$. Similar triangles along the two legs give the standard relation $21=ab/(a+b)$, so $q=21p$.",
+        "Since $c^2=a^2+b^2=p^2-2q$, we have $c^2=p(p-42)$.",
+        "The altitude from $C$ to $AB$ is $h=q/c$. If $t$ is the side of $S_2$, a cross-section parallel to $AB$ at distance $t$ from $AB$ has length $c(1-t/h)$; it is the opposite side of the square, so $t=c(1-t/h)$. Hence $t=ch/(c+h)$.",
+        "Substituting $h=q/c=21p/c$ and $c^2=p(p-42)$ simplifies this to $t=21c/(p-21)$.",
+        "Because $t^2=440$, $$440=\\frac{441p(p-42)}{(p-21)^2}=441\\left(1-\\frac{441}{(p-21)^2}\\right).$$ Thus $(p-21)^2=441^2$.",
+        "Both legs are positive and $c^2=p(p-42)>0$, so $p>42$. Therefore $p-21=441$ and $p=462$."
+      ],
+      "stepsZh": [
+        "设两直角边长为 $a=AC$、$b=CB$，令 $p=a+b$、$q=ab$，斜边长为 $c$。",
+        "正方形 $S_1$ 的边长为 $21$。沿两直角边使用相似三角形，得到标准关系 $21=ab/(a+b)$，所以 $q=21p$。",
+        "由 $c^2=a^2+b^2=p^2-2q$，得到 $c^2=p(p-42)$。",
+        "从 $C$ 到 $AB$ 的高为 $h=q/c$。若 $S_2$ 边长为 $t$，距 $AB$ 为 $t$ 的平行截线长度为 $c(1-t/h)$；它正是正方形的对边，故 $t=c(1-t/h)$，从而 $t=ch/(c+h)$。",
+        "代入 $h=q/c=21p/c$ 与 $c^2=p(p-42)$，可化为 $t=21c/(p-21)$。",
+        "因为 $t^2=440$，所以 $$440=\\frac{441p(p-42)}{(p-21)^2}=441\\left(1-\\frac{441}{(p-21)^2}\\right).$$ 因此 $(p-21)^2=441^2$。",
+        "两直角边为正，且 $c^2=p(p-42)>0$，故 $p>42$。于是 $p-21=441$，得到 $p=462$。"
+      ]
+    }]
+  }
+}
