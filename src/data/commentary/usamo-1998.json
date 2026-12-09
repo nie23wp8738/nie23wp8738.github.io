@@ -1,0 +1,190 @@
+{
+  "usamo-1998-q1": {
+    "summary": "The integers $1,2,\\ldots,1998$ are split into $999$ disjoint pairs. In every pair the absolute difference is either $1$ or $6$. Prove that the sum of all $999$ differences has units digit $9$.",
+    "summaryZh": "把整数 $1,2,\\ldots,1998$ 分成 $999$ 个互不相交的数对，每一对两数之差的绝对值均为 $1$ 或 $6$。证明这 $999$ 个差的总和个位数字为 $9$。",
+    "answer": "The sum is congruent to $9\\pmod {10}$.",
+    "answerZh": "该总和模 $10$ 余 $9$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1998-notes.pdf#page=3",
+    "methods": [{
+      "title": "Determine the sum modulo 2 and modulo 5",
+      "titleZh": "分别确定总和模 2 与模 5 的余数",
+      "credit": "MAA USAMO 1998 problem; original bilingual exposition by DR.WANG, independently checked against Evan Chen's USAMO 1998 solution notes.",
+      "topics": [
+        {"en": "Modular arithmetic", "zh": "模运算"},
+        {"en": "Parity", "zh": "奇偶性"},
+        {"en": "Chinese remainder theorem", "zh": "中国剩余定理"}
+      ],
+      "steps": [
+        "Let $S$ be the sum. Since $|x-y|\\equiv x+y\\pmod2$, summing over all pairs gives $$S\\equiv1+2+\\cdots+1998=999\\cdot1999\\equiv1\\pmod2.$$ Thus $S$ is odd.",
+        "Each allowed difference, whether $1$ or $6$, is congruent to $1$ modulo $5$. Therefore $$S\\equiv999\\equiv4\\pmod5.$$",
+        "The only odd residue class modulo $10$ that is congruent to $4$ modulo $5$ is $9$. Hence $S\\equiv9\\pmod {10}$, so its units digit is $9$."
+      ],
+      "stepsZh": [
+        "设 $S$ 为所有差的绝对值之和。因为 $|x-y|\\equiv x+y\\pmod2$，对全部数对求和得到 $$S\\equiv1+2+\\cdots+1998=999\\cdot1999\\equiv1\\pmod2.$$ 因而 $S$ 为奇数。",
+        "允许的差只有 $1$ 与 $6$，二者模 $5$ 都余 $1$。所以 $$S\\equiv999\\equiv4\\pmod5.$$",
+        "模 $10$ 的剩余类中，唯一既是奇数又模 $5$ 余 $4$ 的是 $9$。故 $S\\equiv9\\pmod {10}$，即个位数字为 $9$。"
+      ]
+    }]
+  },
+  "usamo-1998-q2": {
+    "summary": "Two circles $\\mathcal C_1,\\mathcal C_2$ have the same centre, with $\\mathcal C_2$ inside $\\mathcal C_1$. From $A\\in\\mathcal C_1$, the line tangent to $\\mathcal C_2$ at $B$ meets $\\mathcal C_1$ again at $C$ along ray $AB$; $D$ is the midpoint of $AB$. Another line through $A$ cuts $\\mathcal C_2$ at $E,F$. The perpendicular bisectors of $DE$ and $CF$ meet at a point $M$ on line $AB$. Determine $AM/MC$.",
+    "summaryZh": "同心圆 $\\mathcal C_1,\\mathcal C_2$ 中，$\\mathcal C_2$ 位于 $\\mathcal C_1$ 内部。从 $A\\in\\mathcal C_1$ 作 $\\mathcal C_2$ 在 $B$ 点的切线，射线 $AB$ 再次与 $\\mathcal C_1$ 交于 $C$；$D$ 为 $AB$ 中点。另一条过 $A$ 的直线与 $\\mathcal C_2$ 交于 $E,F$。线段 $DE$ 与 $CF$ 的垂直平分线交于直线 $AB$ 上的点 $M$。求 $AM/MC$。",
+    "answer": "$AM/MC=5/3$.",
+    "answerZh": "$AM/MC=5/3$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1998-notes.pdf#page=4",
+    "methods": [{
+      "title": "Power of a point and a common circumcentre",
+      "titleZh": "点幂与公共外心",
+      "credit": "MAA USAMO 1998 problem; original bilingual exposition by DR.WANG, expanded and independently checked from Evan Chen's USAMO 1998 solution notes.",
+      "topics": [
+        {"en": "Power of a point", "zh": "点幂"},
+        {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+        {"en": "Perpendicular bisectors", "zh": "垂直平分线"}
+      ],
+      "steps": [
+        "Let $O$ be the common centre. Since $OB\\perp AC$, the perpendicular from the centre of $\\mathcal C_1$ bisects chord $AC$. Hence $B$ is the midpoint of $AC$. If $AB=t$, then $AC=2t$ and $AD=t/2$.",
+        "The tangent--secant theorem for $\\mathcal C_2$ gives $$AE\\cdot AF=AB^2=t^2=AD\\cdot AC.$$ By the converse of the intersecting-chords theorem, $C,D,E,F$ lie on one circle.",
+        "The point $M$ lies on the perpendicular bisectors of the two chords $DE$ and $CF$ of this circle. Therefore $M$ is its centre and, in particular, $MC=MD$.",
+        "The points $C,D,M$ all lie on line $AB$, so $M$ is the midpoint of $CD$. Measuring from $A$, $$AM=\\frac{AC+AD}{2}=\\frac{2t+t/2}{2}=\\frac{5t}{4},\\qquad MC=2t-\\frac{5t}{4}=\\frac{3t}{4}.$$",
+        "Consequently $$\\frac{AM}{MC}=\\frac{5t/4}{3t/4}=\\frac53.$$"
+      ],
+      "stepsZh": [
+        "设两圆公共圆心为 $O$。因为 $OB\\perp AC$，大圆圆心到弦 $AC$ 的垂线平分该弦，所以 $B$ 为 $AC$ 中点。令 $AB=t$，则 $AC=2t$、$AD=t/2$。",
+        "对小圆使用切割线定理，$$AE\\cdot AF=AB^2=t^2=AD\\cdot AC.$$ 由相交弦定理的逆定理，$C,D,E,F$ 四点共圆。",
+        "$M$ 位于这个圆的两条弦 $DE$、$CF$ 的垂直平分线上，因此 $M$ 就是该圆圆心，特别地有 $MC=MD$。",
+        "$C,D,M$ 又都在直线 $AB$ 上，故 $M$ 为 $CD$ 中点。沿射线从 $A$ 量起，$$AM=\\frac{AC+AD}{2}=\\frac{2t+t/2}{2}=\\frac{5t}{4},\\qquad MC=2t-\\frac{5t}{4}=\\frac{3t}{4}.$$",
+        "所以 $$\\frac{AM}{MC}=\\frac{5t/4}{3t/4}=\\frac53.$$"
+      ]
+    }]
+  },
+  "usamo-1998-q3": {
+    "summary": "Let $a_0,a_1,\\ldots,a_n\\in(0,\\pi/2)$ and suppose $$\\sum_{i=0}^n\\tan\\left(a_i-\\frac\\pi4\\right)\\ge n-1.$$ Prove that $$\\prod_{i=0}^n\\tan a_i\\ge n^{n+1}.$$",
+    "summaryZh": "设 $a_0,a_1,\\ldots,a_n\\in(0,\\pi/2)$，并且 $$\\sum_{i=0}^n\\tan\\left(a_i-\\frac\\pi4\\right)\\ge n-1.$$ 证明 $$\\prod_{i=0}^n\\tan a_i\\ge n^{n+1}.$$",
+    "answer": "The product is at least $n^{n+1}$; equality occurs when $\\tan a_0=\\cdots=\\tan a_n=n$.",
+    "answerZh": "乘积至少为 $n^{n+1}$；当 $\\tan a_0=\\cdots=\\tan a_n=n$ 时取等。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1998-notes.pdf#page=5",
+    "methods": [{
+      "title": "Normalize the tangent shifts and multiply AM-GM inequalities",
+      "titleZh": "归一化正切差并连乘均值不等式",
+      "credit": "MAA USAMO 1998 problem; original bilingual exposition by DR.WANG, with all indices and equality conditions independently checked against Evan Chen's USAMO 1998 notes.",
+      "topics": [
+        {"en": "AM-GM inequality", "zh": "算术—几何平均不等式"},
+        {"en": "Trigonometric substitution", "zh": "三角代换"},
+        {"en": "Product inequalities", "zh": "乘积不等式"}
+      ],
+      "steps": [
+        "Put $$x_i=\\tan\\left(a_i-\\frac\\pi4\\right),\\qquad y_i=\\frac{1-x_i}{2}.$$ Since $a_i\\in(0,\\pi/2)$, we have $-1<x_i<1$ and hence $0<y_i<1$.",
+        "The hypothesis becomes $$\\sum_{i=0}^n y_i=\\frac{n+1-\\sum_i x_i}{2}\\le1.$$ The tangent addition formula also gives $$\\tan a_i=\\frac{1+x_i}{1-x_i}=\\frac{1-y_i}{y_i}.$$",
+        "For each fixed $i$, AM-GM gives $$1-y_i\\ge\\sum_{j\\ne i}y_j\\ge n\\left(\\prod_{j\\ne i}y_j\\right)^{1/n}.$$ Thus $$\\left(\\frac{1-y_i}{y_i}\\right)^n\\ge n^n\\frac{\\prod_{j\\ne i}y_j}{y_i^n}.\\tag{1}$$",
+        "Multiply (1) for $i=0,1,\\ldots,n$. Each $y_r$ occurs exactly $n$ times in the numerators and exactly $n$ times in the denominators, so all such factors cancel. Therefore $$\\left(\\prod_{i=0}^n\\frac{1-y_i}{y_i}\\right)^n\\ge n^{n(n+1)}.$$",
+        "Taking the positive $n$th root and returning to $a_i$ proves the claim. Equality requires $y_0=\\cdots=y_n=1/(n+1)$, equivalently $\\tan a_i=n$ for every $i$."
+      ],
+      "stepsZh": [
+        "令 $$x_i=\\tan\\left(a_i-\\frac\\pi4\\right),\\qquad y_i=\\frac{1-x_i}{2}.$$ 因为 $a_i\\in(0,\\pi/2)$，所以 $-1<x_i<1$，进而 $0<y_i<1$。",
+        "题设条件化为 $$\\sum_{i=0}^n y_i=\\frac{n+1-\\sum_i x_i}{2}\\le1.$$ 正切加法公式还给出 $$\\tan a_i=\\frac{1+x_i}{1-x_i}=\\frac{1-y_i}{y_i}.$$",
+        "固定 $i$。由 AM-GM，$$1-y_i\\ge\\sum_{j\\ne i}y_j\\ge n\\left(\\prod_{j\\ne i}y_j\\right)^{1/n}.$$ 因此 $$\\left(\\frac{1-y_i}{y_i}\\right)^n\\ge n^n\\frac{\\prod_{j\\ne i}y_j}{y_i^n}.\\tag{1}$$",
+        "将 (1) 对 $i=0,1,\\ldots,n$ 全部相乘。右边每个 $y_r$ 在分子、分母中都恰好出现 $n$ 次，因此完全约去。于是 $$\\left(\\prod_{i=0}^n\\frac{1-y_i}{y_i}\\right)^n\\ge n^{n(n+1)}.$$",
+        "取正的 $n$ 次方根并代回 $a_i$ 即得结论。等号要求 $y_0=\\cdots=y_n=1/(n+1)$，等价于每个 $\\tan a_i=n$。"
+      ]
+    }]
+  },
+  "usamo-1998-q4": {
+    "summary": "A $98\\times98$ checkerboard initially has alternating colours. One move reverses every square in any grid-aligned rectangular block. Determine, with proof, the fewest moves that can make all $9604$ squares the same colour.",
+    "summaryZh": "一个 $98\\times98$ 棋盘按黑白相间方式着色。每次可选取边界沿网格线的任意矩形，并将其中所有方格颜色翻转。求把全部 $9604$ 个方格变成同色所需的最少操作次数，并证明结论。",
+    "answer": "$98$ moves.",
+    "answerZh": "最少需要 $98$ 次。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1998-notes.pdf#page=6",
+    "methods": [{
+      "title": "Two-dimensional XOR differences",
+      "titleZh": "二维异或差分",
+      "credit": "MAA USAMO 1998 problem; original bilingual exposition by DR.WANG. The construction was checked against the official solution and Evan Chen's notes; the lower bound is supplied here by a complete two-dimensional difference argument.",
+      "topics": [
+        {"en": "Invariants", "zh": "不变量"},
+        {"en": "Binary difference arrays", "zh": "二进制差分数组"},
+        {"en": "Extremal counting", "zh": "极值计数"}
+      ],
+      "steps": [
+        "Encode colours by $0,1$ and work modulo $2$. If the final colour is fixed, let $F_{ij}$ record whether square $(i,j)$ must be flipped an odd number of times. Thus $F$ is either the original checkerboard pattern or its complement.",
+        "Pad $F$ by zeros outside the board and form its two-dimensional XOR difference $$D_{ij}=F_{ij}+F_{i-1,j}+F_{i,j-1}+F_{i-1,j-1}\\pmod2$$ for $1\\le i,j\\le99$. A rectangular move changes $D$ only at the four corners of that rectangle, so one move can account for at most four nonzero entries of $D$.",
+        "Inside the board, every $2\\times2$ block of a checkerboard contains two $1$'s, hence the corresponding entry of $D$ is $0$. Along each of the four outer sides, excluding the corners, adjacent checkerboard entries differ, giving $4(98-1)$ nonzero entries. Exactly two of the four corner entries are also nonzero. Therefore $D$ has $$4\\cdot97+2=390$$ nonzero entries.",
+        "Consequently any solution needs at least $\\lceil390/4\\rceil=98$ moves. This count is the same for the complementary target pattern, since complementing swaps which two corner entries are nonzero.",
+        "The bound is attainable: flip each of the $49$ even-numbered rows and each of the $49$ even-numbered columns. A square is then flipped according to the parity of its row and column, exactly cancelling the original checkerboard parity. Hence all squares have one colour after $49+49=98$ moves."
+      ],
+      "stepsZh": [
+        "用 $0,1$ 表示两种颜色，并在模 $2$ 下计算。固定最终颜色后，令 $F_{ij}$ 表示方格 $(i,j)$ 是否需要被翻转奇数次。于是 $F$ 或为原棋盘的黑白相间图案，或为其补图。",
+        "在棋盘外补零，定义二维异或差分 $$D_{ij}=F_{ij}+F_{i-1,j}+F_{i,j-1}+F_{i-1,j-1}\\pmod2,$$ 其中 $1\\le i,j\\le99$。一次矩形翻转只会改变 $D$ 中对应矩形四个角的位置，因此一次操作至多处理 $D$ 的四个非零项。",
+        "棋盘内部每个 $2\\times2$ 小块恰有两个 $1$，所以相应差分为 $0$。在四条外边上去掉角点后，相邻棋盘格颜色都不同，产生 $4(98-1)$ 个非零项；四个角中还恰有两个非零。因此 $D$ 一共有 $$4\\cdot97+2=390$$ 个非零项。",
+        "所以任何方案至少需要 $\\lceil390/4\\rceil=98$ 次。若选择另一种最终颜色，只会交换四角中哪两个非零，计数不变。",
+        "这个下界可以达到：分别翻转全部 $49$ 个偶数编号行和全部 $49$ 个偶数编号列。每个方格的翻转奇偶性恰好抵消其原来的行列奇偶着色，所以 $49+49=98$ 次后全盘同色。"
+      ]
+    }]
+  },
+  "usamo-1998-q5": {
+    "summary": "For every integer $n\\ge2$, construct a set $S$ of $n$ integers such that, for every two distinct $a,b\\in S$, the square $(a-b)^2$ divides the product $ab$.",
+    "summaryZh": "证明：对每个整数 $n\\ge2$，都能构造一个含 $n$ 个整数的集合 $S$，使任意不同的 $a,b\\in S$ 都满足 $(a-b)^2\\mid ab$。",
+    "answer": "Such a set exists for every $n\\ge2$; an inductive construction is given below.",
+    "answerZh": "对每个 $n\\ge2$ 都存在这样的集合；下面给出归纳构造。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1998-notes.pdf#page=7",
+    "methods": [{
+      "title": "Translate a valid set and adjoin zero",
+      "titleZh": "平移已有集合并添入零",
+      "credit": "MAA USAMO 1998 problem; original bilingual exposition by DR.WANG, based on the official Bjorn Poonen induction and with every divisibility step checked directly.",
+      "topics": [
+        {"en": "Constructive induction", "zh": "构造性归纳"},
+        {"en": "Divisibility", "zh": "整除"},
+        {"en": "Least common multiples", "zh": "最小公倍数"}
+      ],
+      "steps": [
+        "For $n=2$, take $S_2=\\{0,1\\}$. Its only product involving two distinct elements is $0$, so the required divisibility holds.",
+        "Assume a valid set $S_n$ of $n$ distinct nonnegative integers has been constructed. Let $$L=\\mathop{\\rm lcm}_{a\\ne b\\in S_n}(a-b)^2.$$ Then every squared difference in $S_n$ divides $L$.",
+        "Define $$S_{n+1}=\\{0\\}\\cup\\{L+a:a\\in S_n\\}.$$ The shifted elements are positive and distinct, so this set has exactly $n+1$ elements.",
+        "For two shifted elements $L+a$ and $L+b$, their squared difference is still $(a-b)^2$. Moreover, $$(L+a)(L+b)=L^2+L(a+b)+ab.$$ The first two terms are divisible by $(a-b)^2$ because $(a-b)^2\\mid L$, and the last is divisible by it because $S_n$ is valid.",
+        "For a pair containing the newly adjoined $0$, the product is $0$ and is divisible by every nonzero squared difference. Thus $S_{n+1}$ is valid, completing the induction for all $n\\ge2$."
+      ],
+      "stepsZh": [
+        "当 $n=2$ 时取 $S_2=\\{0,1\\}$。唯一一对不同元素的乘积为 $0$，因此整除条件成立。",
+        "假设已经构造出由 $n$ 个互不相同的非负整数组成的合法集合 $S_n$。令 $$L=\\mathop{\\rm lcm}_{a\\ne b\\in S_n}(a-b)^2.$$ 则 $S_n$ 中每个平方差都整除 $L$。",
+        "定义 $$S_{n+1}=\\{0\\}\\cup\\{L+a:a\\in S_n\\}.$$ 平移后的元素均为正数且彼此不同，所以该集合恰有 $n+1$ 个元素。",
+        "对两个平移后的元素 $L+a,L+b$，其平方差仍为 $(a-b)^2$。同时 $$(L+a)(L+b)=L^2+L(a+b)+ab.$$ 因 $(a-b)^2\\mid L$，前两项都可被它整除；又因 $S_n$ 合法，最后一项 $ab$ 也可被它整除。",
+        "若一对元素含新加入的 $0$，其乘积为 $0$，当然能被非零平方差整除。因此 $S_{n+1}$ 合法，归纳完成。"
+      ]
+    }]
+  },
+  "usamo-1998-q6": {
+    "summary": "Let $n\\ge5$. Among convex $n$-gons $A_1A_2\\cdots A_n$, determine the largest possible number of cyclically consecutive four-vertex quadrilaterals $A_iA_{i+1}A_{i+2}A_{i+3}$ that possess an incircle (indices are modulo $n$).",
+    "summaryZh": "设 $n\\ge5$。在所有凸 $n$ 边形 $A_1A_2\\cdots A_n$ 中，求最多能有多少个由连续四个顶点组成的四边形 $A_iA_{i+1}A_{i+2}A_{i+3}$ 存在内切圆（下标按模 $n$ 计算）。",
+    "answer": "$\\lfloor n/2\\rfloor$.",
+    "answerZh": "$\\lfloor n/2\\rfloor$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1998-notes.pdf#page=8",
+    "methods": [{
+      "title": "Forbid adjacent successes, then build alternating tangential trapezoids",
+      "titleZh": "排除相邻成功项，再交替构造内切梯形",
+      "credit": "MAA USAMO 1998 problem; original bilingual exposition by DR.WANG, expanded from the official construction in Mathematical Olympiads 1998-1999 and checked against Evan Chen's notes.",
+      "topics": [
+        {"en": "Pitot's theorem", "zh": "皮托定理"},
+        {"en": "Triangle inequality", "zh": "三角不等式"},
+        {"en": "Extremal constructions", "zh": "极值构造"}
+      ],
+      "steps": [
+        "Suppose two adjacent quadrilaterals $ABCD$ and $BCDE$ both have incircles. Pitot's theorem gives $$AB+CD=BC+AD,\\qquad BC+DE=CD+BE,$$ hence $AB+DE=AD+BE$.",
+        "Let diagonals $AD$ and $BE$ meet at $O$ inside the convex pentagon $ABCDE$. The strict triangle inequalities in triangles $AOB$ and $DOE$ give $$AO+OB>AB,\\qquad DO+OE>DE.$$ Adding yields $AD+BE>AB+DE$, contradicting the preceding equality. Thus two consecutive four-vertex quadrilaterals cannot both qualify.",
+        "The qualifying starting indices therefore form an independent set in the cycle of $n$ indices. Such a set has at most $\\lfloor n/2\\rfloor$ members, proving the upper bound.",
+        "For even $n$, put $\\theta=2\\pi/n$, choose $y=1$ and $x=1-\\cos\\theta$, and construct a convex equiangular $n$-gon whose successive side lengths alternate $y,x,y,x,\\ldots$. The vectors in the odd positions and those in the even positions each sum to zero, so the chain closes.",
+        "Every four-vertex block beginning with a side of length $y$ is an isosceles trapezoid: its two legs have length $y$, its short base has length $x$, and its other base has length $x+2y\\cos\\theta$. Since $$2y=x+(x+2y\\cos\\theta),$$ Pitot's criterion shows that it has an incircle. The blocks of the other parity would require $y=x(1-\\cos\\theta)$, incompatible with $x=y(1-\\cos\\theta)$; hence exactly $n/2$ blocks qualify.",
+        "For odd $n=2m-1$, begin with the preceding alternating construction for the even number $n+1=2m$. Label it so that the successful blocks start at $1,3,\\ldots,2m-1$. Delete $A_{2m}$. The successful blocks starting at $1,3,\\ldots,2m-5$ remain unchanged, giving $m-2$ of them.",
+        "Replace $A_{2m-1}$ by a suitable new point $X$ as follows. Inside the angle formed by the fixed lines $A_{2m-3}A_{2m-2}$ and $A_{2m-3}A_1$, choose a circle tangent to both lines. Draw from $A_{2m-2}$ and $A_1$ their second tangents to this circle; for a suitable circle in this continuous one-parameter family, those tangents meet at a point $X$ in the open region that keeps the whole polygon convex. Then $A_{2m-3}A_{2m-2}XA_1$ is tangential by construction. The parameter can be chosen away from the finitely many positions at which another affected block becomes tangential, so no extra block is created.",
+        "The odd construction has $(m-2)+1=m-1=\\lfloor n/2\\rfloor$ qualifying blocks. Together with the upper bound, the maximum for every $n\\ge5$ is $\\lfloor n/2\\rfloor$."
+      ],
+      "stepsZh": [
+        "假设相邻的两个四边形 $ABCD$ 与 $BCDE$ 都有内切圆。由皮托定理，$$AB+CD=BC+AD,\\qquad BC+DE=CD+BE,$$ 因而 $AB+DE=AD+BE$。",
+        "设对角线 $AD$ 与 $BE$ 交于凸五边形 $ABCDE$ 内部的点 $O$。在三角形 $AOB$ 与 $DOE$ 中使用严格三角不等式，$$AO+OB>AB,\\qquad DO+OE>DE.$$ 相加得到 $AD+BE>AB+DE$，与上式矛盾。因此相邻的两个连续四点四边形不可能同时满足条件。",
+        "所以满足条件的起始下标构成长度为 $n$ 的循环上的独立集，其大小至多为 $\\lfloor n/2\\rfloor$，上界得证。",
+        "当 $n$ 为偶数时，令 $\\theta=2\\pi/n$，取 $y=1$、$x=1-\\cos\\theta$，构造边长依次交替为 $y,x,y,x,\\ldots$ 的凸等角 $n$ 边形。奇数位置与偶数位置的边向量各自和为零，因此折线能够闭合。",
+        "每个从长度 $y$ 的边开始的连续四点块都是等腰梯形：两腰长为 $y$，短底长为 $x$，另一底长为 $x+2y\\cos\\theta$。由于 $$2y=x+(x+2y\\cos\\theta),$$ 皮托判据说明它有内切圆。另一种奇偶性的块若有内切圆则需 $y=x(1-\\cos\\theta)$，这与 $x=y(1-\\cos\\theta)$ 不相容；故恰有 $n/2$ 个满足条件。",
+        "当 $n=2m-1$ 为奇数时，先对偶数 $n+1=2m$ 作上述交替构造，并编号使成功的块从 $1,3,\\ldots,2m-1$ 开始。删去 $A_{2m}$ 后，从 $1,3,\\ldots,2m-5$ 开始的 $m-2$ 个块完全不变。",
+        "把 $A_{2m-1}$ 换成适当的新点 $X$。在固定直线 $A_{2m-3}A_{2m-2}$ 与 $A_{2m-3}A_1$ 所成角内，取一个同时与两直线相切的圆；再分别从 $A_{2m-2}$、$A_1$ 作该圆的另一条切线。沿角平分线连续改变圆的大小，可使这两条切线交于保持整个多边形凸性的开区域内一点 $X$。于是 $A_{2m-3}A_{2m-2}XA_1$ 按构造即有内切圆。参数还可避开使其他受影响四边形恰好相切的有限个位置，因此不会意外增加别的成功块。",
+        "奇数情形共有 $(m-2)+1=m-1=\\lfloor n/2\\rfloor$ 个成功块。结合上界，对所有 $n\\ge5$，最大值都是 $\\lfloor n/2\\rfloor$。"
+      ]
+    }]
+  }
+}
