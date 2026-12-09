@@ -1,0 +1,206 @@
+{
+  "usamo-1999-q1": {
+    "summary": "On an $n\\times n$ checkerboard, some squares contain checkers. Every empty square shares a side with a checker, and the side-adjacency graph of the occupied squares is connected. Prove that the number of checkers is at least $(n^2-2)/3$.",
+    "summaryZh": "在一个 $n\\times n$ 棋盘上放置若干棋子。每个空格都与某个有棋子的格子共边，并且所有有棋子的格子在共边邻接意义下连通。证明棋子数至少为 $(n^2-2)/3$。",
+    "answer": "At least $\\left\\lceil (n^2-2)/3\\right\\rceil$ checkers are required.",
+    "answerZh": "至少需要 $\\left\\lceil (n^2-2)/3\\right\\rceil$ 枚棋子。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1999-notes.pdf#page=3",
+    "methods": [
+      {
+        "title": "Count empty neighbours from a spanning tree",
+        "titleZh": "利用生成树计数空格邻边",
+        "credit": "MAA USAMO 1999 problem; original bilingual exposition by DR.WANG, independently expanded and checked against Evan Chen's USAMO 1999 solution notes.",
+        "topics": [
+          {"en": "Graph theory", "zh": "图论"},
+          {"en": "Spanning trees", "zh": "生成树"},
+          {"en": "Double counting", "zh": "二重计数"}
+        ],
+        "steps": [
+          "Let $V$ be the set of occupied squares and put $k=|V|$. Join two vertices when the corresponding squares share a side. The second condition says that this graph is connected, so it has a spanning tree $T$ with $k-1$ edges.",
+          "For an occupied square $v$, at least $\\deg_T(v)$ of its at most four side-neighbours are occupied. Hence it is side-adjacent to at most $4-\\deg_T(v)$ empty squares. Boundary squares only make this upper bound smaller.",
+          "Count incidences consisting of an occupied square and an adjacent empty square. The first condition gives at least one incidence for each of the $n^2-k$ empty squares. Counting from the occupied side gives at most $$\\sum_{v\\in V}(4-\\deg_T(v)).$$",
+          "The degree sum of a tree is twice its number of edges, so $$n^2-k\\le4k-\\sum_{v\\in V}\\deg_T(v)=4k-2(k-1)=2k+2.$$",
+          "Therefore $3k\\ge n^2-2$, and because $k$ is an integer, $$k\\ge\\left\\lceil\\frac{n^2-2}{3}\\right\\rceil.$$ This is the required lower bound."
+        ],
+        "stepsZh": [
+          "设 $V$ 为有棋子的格子集合，并令 $k=|V|$。若两个有棋子的格子共边，就连接对应顶点。第二个条件说明该图连通，因此它含有一棵具有 $k-1$ 条边的生成树 $T$。",
+          "对任意有棋子的格子 $v$，它至多有四个共边邻格，其中至少 $\\deg_T(v)$ 个也有棋子。因此，与 $v$ 共边的空格至多有 $4-\\deg_T(v)$ 个；若 $v$ 位于边界，这个上界只会更小。",
+          "计数“有棋子格—相邻空格”关联。由第一个条件，$n^2-k$ 个空格各自至少贡献一次关联；从有棋子的格子一侧计数，关联总数至多为 $$\\sum_{v\\in V}(4-\\deg_T(v)).$$",
+          "树的度数和等于边数的两倍，所以 $$n^2-k\\le4k-\\sum_{v\\in V}\\deg_T(v)=4k-2(k-1)=2k+2.$$",
+          "于是 $3k\\ge n^2-2$。由于 $k$ 为整数，$$k\\ge\\left\\lceil\\frac{n^2-2}{3}\\right\\rceil,$$ 即得所需下界。"
+        ]
+      }
+    ]
+  },
+  "usamo-1999-q2": {
+    "summary": "Let $ABCD$ be a convex cyclic quadrilateral. Prove that $$|AB-CD|+|AD-BC|\\ge2|AC-BD|.$$",
+    "summaryZh": "设 $ABCD$ 为凸圆内接四边形。证明 $$|AB-CD|+|AD-BC|\\ge2|AC-BD|.$$",
+    "answer": "The stated inequality holds for every convex cyclic quadrilateral.",
+    "answerZh": "该不等式对任意凸圆内接四边形成立。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1999-notes.pdf#page=4",
+    "methods": [
+      {
+        "title": "Parametrize the four triangles at the diagonal intersection",
+        "titleZh": "参数化对角线交点处的四个三角形",
+        "credit": "MAA USAMO 1999 problem; original bilingual exposition by DR.WANG, expanded from the diagonal-intersection parametrization in Evan Chen's USAMO 1999 solution notes.",
+        "topics": [
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"},
+          {"en": "Similar triangles", "zh": "相似三角形"},
+          {"en": "Triangle inequality", "zh": "三角不等式"}
+        ],
+        "steps": [
+          "Let the diagonals meet at $P$. The intersecting-chords theorem gives $AP\\cdot CP=BP\\cdot DP$, so positive numbers $p,q,r,s$ can be chosen such that $$AP=pq,\\quad BP=qs,\\quad CP=rs,\\quad DP=pr.$$",
+          "The vertical angles at $P$ and the displayed side ratios show that $\\triangle APB\\sim\\triangle DPC$ and $\\triangle APD\\sim\\triangle BPC$. Consequently there are positive $x,y$ such that $$AB=qx,\\quad CD=rx,\\quad AD=py,\\quad BC=sy.$$",
+          "Because $AC=AP+PC=pq+rs$ and $BD=BP+PD=qs+pr$, $$AC-BD=(p-s)(q-r).\\tag{1}$$ Also, $$|AB-CD|=|q-r|x,\\qquad |AD-BC|=|p-s|y.\\tag{2}$$",
+          "The three sides of $\\triangle APB$, divided by $q$, are $p,s,x$; hence the triangle inequality gives $x\\ge|p-s|$. Likewise, dividing the sides of $\\triangle APD$ by $p$ gives the side lengths $q,r,y$, so $y\\ge|q-r|$.",
+          "Using (1) and (2), each term on the left is at least $|(p-s)(q-r)|=|AC-BD|$. Adding the two estimates proves $$|AB-CD|+|AD-BC|\\ge2|AC-BD|.$$"
+        ],
+        "stepsZh": [
+          "设两条对角线交于 $P$。由相交弦定理，$AP\\cdot CP=BP\\cdot DP$，故可取正数 $p,q,r,s$，使得 $$AP=pq,\\quad BP=qs,\\quad CP=rs,\\quad DP=pr.$$",
+          "利用 $P$ 处的对顶角与上述边长比例可得 $\\triangle APB\\sim\\triangle DPC$，并且 $\\triangle APD\\sim\\triangle BPC$。因此存在正数 $x,y$ 使 $$AB=qx,\\quad CD=rx,\\quad AD=py,\\quad BC=sy.$$",
+          "因为 $AC=AP+PC=pq+rs$、$BD=BP+PD=qs+pr$，所以 $$AC-BD=(p-s)(q-r).\\tag{1}$$ 同时 $$|AB-CD|=|q-r|x,\\qquad |AD-BC|=|p-s|y.\\tag{2}$$",
+          "将 $\\triangle APB$ 的三边同时除以 $q$，得到边长 $p,s,x$，故三角不等式给出 $x\\ge|p-s|$。同理，将 $\\triangle APD$ 的三边除以 $p$，得到 $q,r,y$，所以 $y\\ge|q-r|$。",
+          "结合 (1)、(2)，左边的两项都至少为 $|(p-s)(q-r)|=|AC-BD|$。两式相加即得 $$|AB-CD|+|AD-BC|\\ge2|AC-BD|.$$"
+        ]
+      }
+    ]
+  },
+  "usamo-1999-q3": {
+    "summary": "Let $p>2$ be prime, and let $a,b,c,d$ be integers not divisible by $p$. Suppose that for every integer $r$ not divisible by $p$, $$\\left\\{\\frac{ra}{p}\\right\\}+\\left\\{\\frac{rb}{p}\\right\\}+\\left\\{\\frac{rc}{p}\\right\\}+\\left\\{\\frac{rd}{p}\\right\\}=2,$$ where $\\{x\\}=x-\\lfloor x\\rfloor$. Prove that at least two of $a+b,a+c,a+d,b+c,b+d,c+d$ are divisible by $p$.",
+    "summaryZh": "设 $p>2$ 为素数，整数 $a,b,c,d$ 均不被 $p$ 整除，并且对每个不被 $p$ 整除的整数 $r$，都有 $$\\left\\{\\frac{ra}{p}\\right\\}+\\left\\{\\frac{rb}{p}\\right\\}+\\left\\{\\frac{rc}{p}\\right\\}+\\left\\{\\frac{rd}{p}\\right\\}=2,$$ 其中 $\\{x\\}=x-\\lfloor x\\rfloor$。证明 $a+b,a+c,a+d,b+c,b+d,c+d$ 中至少有两个被 $p$ 整除。",
+    "answer": "The four residues split into two opposite pairs modulo $p$; hence at least two of the six pair sums are divisible by $p$.",
+    "answerZh": "这四个剩余类可分成两对互为相反数的剩余类，因此六个两两和中至少有两个被 $p$ 整除。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1999-notes.pdf#page=5",
+    "methods": [
+      {
+        "title": "Use a roots-of-unity filter on the residue sums",
+        "titleZh": "对剩余和使用单位根筛法",
+        "credit": "MAA USAMO 1999 problem; original bilingual exposition by DR.WANG, using Michael J. Doré's roots-of-unity argument and checked against Evan Chen's USAMO 1999 notes.",
+        "topics": [
+          {"en": "Modular arithmetic", "zh": "模运算"},
+          {"en": "Roots of unity", "zh": "单位根"},
+          {"en": "Fourier filtering", "zh": "傅里叶筛法"}
+        ],
+        "steps": [
+          "For a nonzero residue $x$, write $[x]$ for its representative in $\\{1,2,\\ldots,p-1\\}$. The hypothesis is equivalent to $$[ra]+[rb]+[rc]+[rd]=2p\\tag{1}$$ for every $r=1,\\ldots,p-1$. Reducing (1) modulo $p$ already gives $$a+b+c+d\\equiv0\\pmod p.\\tag{2}$$",
+          "Let $\\omega$ be a primitive $p$th root of unity. For every nontrivial $p$th root $z$, differentiating the geometric sum gives the useful identity $$\\sum_{k=1}^{p-1}kz^k=\\frac{p}{z-1}.\\tag{3}$$ Let $a',b',c',d'$ denote the inverses of $a,b,c,d$ modulo $p$.",
+          "Fix $m\\not\\equiv0\\pmod p$. Multiply the four terms in (1), respectively, by the common factor $\\omega^{-mr}$, but write that factor as $\\omega^{-ma'[ra]}$, $\\omega^{-mb'[rb]}$, and so on. Summing over $r=1,\\ldots,p-1$ and using (3) yields $$\\frac1{x-1}+\\frac1{y-1}+\\frac1{z-1}+\\frac1{t-1}=-2,\\tag{4}$$ where $x=\\omega^{-ma'}$, $y=\\omega^{-mb'}$, $z=\\omega^{-mc'}$, and $t=\\omega^{-md'}$.",
+          "After multiplying (4) by $(x-1)(y-1)(z-1)(t-1)$ and expanding, $$2+xyz+xyt+xzt+yzt=x+y+z+t+2xyzt.\\tag{5}$$ This identity is also valid for $m=0$. Sum (5) over all $m=0,1,\\ldots,p-1$. The sum of $\\omega^{m u}$ is $p$ when $u\\equiv0\\pmod p$ and $0$ otherwise. The left side contributes at least the constant $2p$, while the four single powers on the right contribute $0$. Therefore the last term must contribute $2p$, forcing $$a'+b'+c'+d'\\equiv0\\pmod p.\\tag{6}$$",
+          "Using (6), each triple product on the left of (5) becomes the positive-power term complementary to the omitted inverse, while $xyzt=1$. Cancelling the constants gives, for every $m$, $$\\omega^{ma'}+\\omega^{mb'}+\\omega^{mc'}+\\omega^{md'}=\\omega^{-ma'}+\\omega^{-mb'}+\\omega^{-mc'}+\\omega^{-md'}.\\tag{7}$$",
+          "Multiply (7) by $\\omega^{-ma'}$ and sum over all $m$. On the left, the term coming from $a'$ contributes $p$, and every other term contributes either $0$ or $p$. On the right, the $2a'$ term contributes $0$ because $p$ is odd and $a'\\ne0$. Hence at least one of $a'+b'$, $a'+c'$, $a'+d'$ is $0$ modulo $p$. Suppose, without loss of generality, that $a'+b'\\equiv0$. Multiplying by $ab$ gives $a+b\\equiv0\\pmod p$.",
+          "Finally (2) then gives $c+d\\equiv0\\pmod p$. Thus two of the six listed sums, namely $a+b$ and $c+d$ after relabelling, are divisible by $p$."
+        ],
+        "stepsZh": [
+          "对非零剩余类 $x$，用 $[x]$ 表示它在 $\\{1,2,\\ldots,p-1\\}$ 中的代表元。题设等价于：对 $r=1,\\ldots,p-1$，$$[ra]+[rb]+[rc]+[rd]=2p.\\tag{1}$$ 将 (1) 对 $p$ 取模，立即得到 $$a+b+c+d\\equiv0\\pmod p.\\tag{2}$$",
+          "设 $\\omega$ 为本原 $p$ 次单位根。对任意非平凡的 $p$ 次单位根 $z$，对几何级数求导可得 $$\\sum_{k=1}^{p-1}kz^k=\\frac{p}{z-1}.\\tag{3}$$ 再令 $a',b',c',d'$ 分别为 $a,b,c,d$ 在模 $p$ 意义下的逆元。",
+          "固定 $m\\not\\equiv0\\pmod p$。把 (1) 中的四项分别乘以公共因子 $\\omega^{-mr}$，并依次把该因子写成 $\\omega^{-ma'[ra]}$、$\\omega^{-mb'[rb]}$ 等形式。对 $r=1,\\ldots,p-1$ 求和并利用 (3)，得到 $$\\frac1{x-1}+\\frac1{y-1}+\\frac1{z-1}+\\frac1{t-1}=-2,\\tag{4}$$ 其中 $x=\\omega^{-ma'}$、$y=\\omega^{-mb'}$、$z=\\omega^{-mc'}$、$t=\\omega^{-md'}$。",
+          "将 (4) 乘以 $(x-1)(y-1)(z-1)(t-1)$ 并展开，得到 $$2+xyz+xyt+xzt+yzt=x+y+z+t+2xyzt.\\tag{5}$$ 当 $m=0$ 时该恒等式也成立。对 $m=0,1,\\ldots,p-1$ 将 (5) 求和。因为 $\\sum_m\\omega^{mu}$ 在 $u\\equiv0\\pmod p$ 时等于 $p$，否则等于 $0$，所以左边至少有常数项贡献的 $2p$，右边四个一次幂的和均为 $0$。因此最后一项必须贡献 $2p$，从而 $$a'+b'+c'+d'\\equiv0\\pmod p.\\tag{6}$$",
+          "利用 (6)，(5) 左边的每个三次乘积都变成“被省略的那个逆元”所对应的正指数项，并且 $xyzt=1$。约去常数后，对每个 $m$ 都有 $$\\omega^{ma'}+\\omega^{mb'}+\\omega^{mc'}+\\omega^{md'}=\\omega^{-ma'}+\\omega^{-mb'}+\\omega^{-mc'}+\\omega^{-md'}.\\tag{7}$$",
+          "将 (7) 乘以 $\\omega^{-ma'}$，再对所有 $m$ 求和。左边来自 $a'$ 的那一项贡献 $p$，其余各项贡献 $0$ 或 $p$。右边的 $2a'$ 项因为 $p$ 为奇素数且 $a'\\ne0$，贡献为 $0$。所以 $a'+b'$、$a'+c'$、$a'+d'$ 中至少一个模 $p$ 为 $0$。不妨设 $a'+b'\\equiv0$；两边乘以 $ab$ 即得 $a+b\\equiv0\\pmod p$。",
+          "最后由 (2) 可知 $c+d\\equiv0\\pmod p$。因此适当重排后，六个两两和中至少有 $a+b$ 与 $c+d$ 两个被 $p$ 整除。"
+        ]
+      }
+    ]
+  },
+  "usamo-1999-q4": {
+    "summary": "Let $a_1,a_2,\\ldots,a_n$ be real numbers with $n>3$, $$a_1+\\cdots+a_n\\ge n,\\qquad a_1^2+\\cdots+a_n^2\\ge n^2.$$ Prove that $\\max(a_1,\\ldots,a_n)\\ge2$.",
+    "summaryZh": "设 $n>3$，实数 $a_1,a_2,\\ldots,a_n$ 满足 $$a_1+\\cdots+a_n\\ge n,\\qquad a_1^2+\\cdots+a_n^2\\ge n^2.$$ 证明 $\\max(a_1,\\ldots,a_n)\\ge2$。",
+    "answer": "At least one term is at least $2$; equality is possible, for example, for $n-1$ copies of $2$ and one copy of $-(n-2)$.",
+    "answerZh": "至少有一项不小于 $2$；等号情形确实可以出现，例如 $n-1$ 项等于 $2$，另一项等于 $-(n-2)$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1999-notes.pdf#page=8",
+    "methods": [
+      {
+        "title": "Separate positive and negative parts and optimize the extreme case",
+        "titleZh": "分离正负部分并优化极端情形",
+        "credit": "MAA USAMO 1999 problem; original bilingual exposition by DR.WANG, with the extremal argument independently checked against Evan Chen's USAMO 1999 notes.",
+        "topics": [
+          {"en": "Inequalities", "zh": "不等式"},
+          {"en": "Extremal principle", "zh": "极值原理"},
+          {"en": "Positive and negative parts", "zh": "正部与负部"}
+        ],
+        "steps": [
+          "Assume for contradiction that every $a_i<2$. If all terms are nonnegative, then $a_i^2<4$ for every $i$, so $$\\sum_i a_i^2<4n\\le n^2$$ because $n\\ge4$. This contradicts the second hypothesis.",
+          "Thus at least one term is negative. Let $q$ be the number of nonnegative terms and write the sum of the absolute values of the negative terms as $M>0$. Then $q\\le n-1$. The first hypothesis and the bound $a_i<2$ give $$n+M\\le\\sum_{a_i\\ge0}a_i<2q,$$ so $$M<2q-n.\\tag{1}$$ In particular $q>n/2$.",
+          "For the negative terms, the sum of their squares is at most $M^2$, since the square of a sum of nonnegative numbers contains all their squares. For the $q$ nonnegative terms, each square is strictly less than $4$. Hence $$\\sum_i a_i^2<4q+M^2<4q+(2q-n)^2.\\tag{2}$$",
+          "For integers $q>n/2$ with $q\\le n-1$, the expression $4q+(2q-n)^2$ increases with $q$. Its largest value therefore occurs at $q=n-1$, where $$4(n-1)+(n-2)^2=n^2.$$ Thus (2) gives $\\sum_i a_i^2<n^2$, again a contradiction.",
+          "Both possible sign cases contradict the hypotheses. Therefore the assumption that all $a_i<2$ is false, and $\\max_i a_i\\ge2$."
+        ],
+        "stepsZh": [
+          "反设每个 $a_i<2$。若所有项均非负，则每个 $a_i^2<4$，从而 $$\\sum_i a_i^2<4n\\le n^2,$$ 这里用到 $n\\ge4$。这与第二个条件矛盾。",
+          "因此至少有一项为负。设非负项共有 $q$ 个，所有负项绝对值之和为 $M>0$，则 $q\\le n-1$。由第一个条件以及 $a_i<2$，$$n+M\\le\\sum_{a_i\\ge0}a_i<2q,$$ 所以 $$M<2q-n.\\tag{1}$$ 特别地，$q>n/2$。",
+          "负项的平方和不超过 $M^2$，因为若把它们的绝对值相加后平方，展开式包含所有平方项。另一方面，$q$ 个非负项的每个平方都严格小于 $4$。故 $$\\sum_i a_i^2<4q+M^2<4q+(2q-n)^2.\\tag{2}$$",
+          "当整数 $q$ 满足 $n/2<q\\le n-1$ 时，$4q+(2q-n)^2$ 随 $q$ 增大。其最大值在 $q=n-1$ 处取得，并且 $$4(n-1)+(n-2)^2=n^2.$$ 因此 (2) 给出 $\\sum_i a_i^2<n^2$，再次矛盾。",
+          "两种符号情形都导出矛盾，所以不可能所有 $a_i<2$。于是 $\\max_i a_i\\ge2$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1999-q5": {
+    "summary": "The Y2K game is played on a row of $2000$ empty squares. Two players alternately write either $S$ or $O$ in an empty square; the first player to create three consecutive letters spelling $SOS$ wins. If the board is filled without an $SOS$, the game is drawn. Prove that the second player has a winning strategy.",
+    "summaryZh": "Y2K 游戏在一排 $2000$ 个空格上进行。两名玩家轮流在一个空格中写入 $S$ 或 $O$；首先得到连续三个字母 $SOS$ 的玩家获胜。若全部格子填满仍未出现 $SOS$，则为平局。证明后手有必胜策略。",
+    "answer": "The second player can create a persistent $S\\_\\_S$ trap and can always choose a move that gives the first player no immediate win; since the trap rules out a draw, the second player must eventually win.",
+    "answerZh": "后手可以制造一个持续存在的 $S\\_\\_S$ 陷阱，并且每回合都能选择不给先手立即获胜机会的走法；陷阱又排除了平局，因此后手最终必胜。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1999-notes.pdf#page=9",
+    "methods": [
+      {
+        "title": "Create a two-cell trap and always play a safe O",
+        "titleZh": "制造双空格陷阱并始终安全地写 O",
+        "credit": "MAA USAMO 1999 problem; original bilingual exposition by DR.WANG, with the trap and parity strategy expanded from Evan Chen's USAMO 1999 solution notes.",
+        "topics": [
+          {"en": "Combinatorial games", "zh": "组合博弈"},
+          {"en": "Strategy", "zh": "博弈策略"},
+          {"en": "Parity", "zh": "奇偶性"}
+        ],
+        "steps": [
+          "Call a pattern $S\\_\\_S$ a trap: the two middle squares are empty. If a player writes in either middle square, the opponent can fill the other middle square with the appropriate letter and complete an $SOS$. Thus the first player forced to enter a trap loses on the next move.",
+          "The second player can create such a trap by her second turn. After the first move, she writes an $S$ at a square far from both ends and far from the first move. After the first player's next move, at least one of the two positions three squares to the left or right is still available with the two intervening squares empty. She writes $S$ there, producing $S\\_\\_S$.",
+          "We next show that on every later turn the second player has a move that does not give the first player an immediate win. If she herself already has a move completing $SOS$, she takes it and wins. Otherwise, the number of empty squares at the start of her turn is odd: it is $1999,1997,\\ldots$.",
+          "If an end square is empty, writing $O$ there is safe. Otherwise decompose the empty squares into maximal interior blocks. If every empty square had one empty and one occupied neighbour, every block would have length exactly $2$, making the total number of empty squares even. Therefore some empty square has two occupied neighbours or two empty neighbours.",
+          "The second player writes $O$ in such a square. If both neighbours are $S$, this move wins immediately. Otherwise it creates no new one-move completion of $SOS$: with two occupied neighbours there is no adjacent blank to fill, and with two empty neighbours neither side yet supplies the required $S$. Any winning move elsewhere would already have been available to the second player before her move. Hence the first player has no immediate win.",
+          "The trap remains until someone enters it, and a completely filled board is impossible without doing so. Thus the game cannot be a draw. The second player's strategy never allows the first player to win on the next move; since the finite game must end and cannot end in a draw, it ends with a win for the second player."
+        ],
+        "stepsZh": [
+          "把形如 $S\\_\\_S$ 的局面称为陷阱，其中中间两格为空。若某位玩家在任一中间格落子，对手便可在另一中间格填入恰当字母并组成 $SOS$。因此，第一个被迫进入陷阱的玩家会在下一步输掉。",
+          "后手可在自己的第二回合前制造陷阱。先手第一步后，后手在远离两端及该落子的位置写一个 $S$。先手再走一步后，该 $S$ 左右相距三格的两个候选位置中，至少有一侧的端点和中间两格仍为空；后手在该端点再写一个 $S$，便得到 $S\\_\\_S$。",
+          "下面证明后手以后每回合都能选择一个不会让先手立即获胜的走法。若后手当前已有一步组成 $SOS$ 的走法，就直接取胜。否则，在后手回合开始时，空格数依次为 $1999,1997,\\ldots$，始终是奇数。",
+          "若某个端点格为空，后手在该处写 $O$ 是安全的。否则把所有空格分解成极大的内部连续块。若每个空格都恰有一个空邻格和一个已填邻格，则每个空块都必须恰长为 $2$，空格总数将为偶数，矛盾。因此必有一个空格的两个邻格都已填，或两个邻格都为空。",
+          "后手在这样的格子中写 $O$。若两侧都是 $S$，她立即获胜；否则这一步不会新制造先手的一步获胜点：两侧都已填时没有相邻空位，两侧都为空时还没有一侧提供所需的 $S$。至于其他位置的获胜走法，若存在，则在后手落子前就已存在，后手本可先行取胜。因此先手没有立即获胜的走法。",
+          "只要没人进入陷阱，陷阱就一直保留；而要填满全盘，最终必有人进入陷阱，所以不可能平局。后手的策略又始终不让先手在下一步获胜。由于游戏有限且不能平局，最终只能由后手获胜。"
+        ]
+      }
+    ]
+  },
+  "usamo-1999-q6": {
+    "summary": "Let $ABCD$ be an isosceles trapezoid with $AB\\parallel CD$. The incircle of $\\triangle BCD$ touches $CD$ at $E$. A point $F$ lies on the internal angle bisector of $\\angle DAC$ and satisfies $EF\\perp CD$. The circumcircle of $\\triangle ACF$ meets line $CD$ again at $G$. Prove that $\\triangle AFG$ is isosceles.",
+    "summaryZh": "设 $ABCD$ 为等腰梯形，且 $AB\\parallel CD$。$\\triangle BCD$ 的内切圆与 $CD$ 相切于 $E$。点 $F$ 位于 $\\angle DAC$ 的内角平分线上，并满足 $EF\\perp CD$。$\\triangle ACF$ 的外接圆再次与直线 $CD$ 交于 $G$。证明 $\\triangle AFG$ 为等腰三角形。",
+    "answer": "$AF=FG$, so $\\triangle AFG$ is isosceles with vertex $F$.",
+    "answerZh": "$AF=FG$，因此 $\\triangle AFG$ 是以 $F$ 为顶点的等腰三角形。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1999-notes.pdf#page=10",
+    "methods": [
+      {
+        "title": "Identify the excenter and compare subtended chords",
+        "titleZh": "识别旁心并比较所对弦",
+        "credit": "MAA USAMO 1999 problem; original bilingual exposition by DR.WANG, with the excenter argument expanded and independently checked from Evan Chen's USAMO 1999 solution notes.",
+        "topics": [
+          {"en": "Excircles", "zh": "旁切圆"},
+          {"en": "Angle bisectors", "zh": "角平分线"},
+          {"en": "Cyclic quadrilaterals", "zh": "圆内接四边形"}
+        ],
+        "steps": [
+          "Because $ABCD$ is an isosceles trapezoid, its legs and diagonals satisfy $$AD=BC,\\qquad AC=BD.$$ In $\\triangle BCD$, the tangent length from $C$ to its incircle is $$CE=\\frac{BC+CD-BD}{2}=\\frac{AD+CD-AC}{2}.\\tag{1}$$",
+          "For $\\triangle ACD$, the contact point of the $A$-excircle with $CD$ is at distance $$s-AC=\\frac{AD+CD-AC}{2}$$ from $C$. By (1), that contact point is exactly $E$. Hence the line through $E$ perpendicular to $CD$ passes through the $A$-excenter of $\\triangle ACD$.",
+          "The $A$-excenter also lies on the internal angle bisector of $\\angle DAC$. These two lines meet at the given point $F$, so $F$ is the $A$-excenter of $\\triangle ACD$.",
+          "Therefore $CF$ is the external angle bisector at $C$ in $\\triangle ACD$. Since $C,D,G$ are collinear, in directed-angle form this says that $CF$ bisects the angle between $CA$ and $CG$: $$|\\angle ACF|=|\\angle FCG|.$$",
+          "The four points $A,C,F,G$ are concyclic. The equal inscribed angles $\\angle ACF$ and $\\angle FCG$ subtend the chords $AF$ and $FG$, respectively. Equal inscribed angles in the same circle subtend equal chords, so $$AF=FG.$$ Thus $\\triangle AFG$ is isosceles."
+        ],
+        "stepsZh": [
+          "因为 $ABCD$ 是等腰梯形，其两腰与两条对角线分别相等：$$AD=BC,\\qquad AC=BD.$$ 在 $\\triangle BCD$ 中，从 $C$ 到内切圆切点的切线长为 $$CE=\\frac{BC+CD-BD}{2}=\\frac{AD+CD-AC}{2}.\\tag{1}$$",
+          "对 $\\triangle ACD$，$A$-旁切圆在 $CD$ 上的切点到 $C$ 的距离为 $$s-AC=\\frac{AD+CD-AC}{2}.$$ 由 (1)，这个切点正是 $E$。所以过 $E$ 且垂直于 $CD$ 的直线经过 $\\triangle ACD$ 的 $A$-旁心。",
+          "$A$-旁心还位于 $\\angle DAC$ 的内角平分线上。这两条直线的交点就是题设中的 $F$，故 $F$ 为 $\\triangle ACD$ 的 $A$-旁心。",
+          "因此 $CF$ 是 $\\triangle ACD$ 在 $C$ 点的外角平分线。又因为 $C,D,G$ 共线，用有向角表述即 $CF$ 平分 $CA$ 与 $CG$ 所成的角，所以 $$|\\angle ACF|=|\\angle FCG|.$$",
+          "点 $A,C,F,G$ 共圆。圆周角 $\\angle ACF$ 与 $\\angle FCG$ 分别对应弦 $AF$ 与 $FG$；等圆周角所对的弦相等，因此 $$AF=FG.$$ 所以 $\\triangle AFG$ 为等腰三角形。"
+        ]
+      }
+    ]
+  }
+}
