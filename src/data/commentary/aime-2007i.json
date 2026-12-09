@@ -1,0 +1,351 @@
+{
+  "aime-2007i-q1": {
+    "summary": "How many positive perfect squares below $10^6$ are divisible by $24$?",
+    "summaryZh": "小于 $10^6$ 的正完全平方数中，有多少个能被 $24$ 整除？",
+    "answer": "083",
+    "answerZh": "083",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/1",
+    "methods": [{
+      "title": "Count admissible square roots",
+      "titleZh": "计数允许的平方根",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Perfect squares","zh":"完全平方数"},{"en":"Prime factorization","zh":"质因数分解"}],
+      "steps": [
+        "Write the square as $m^2$. Since $24=2^3\\cdot3$, divisibility $24\\mid m^2$ is equivalent to $12\\mid m$: $m$ must contain at least $2^2\\cdot3$.",
+        "The bound $m^2<10^6$ gives $m<1000$.",
+        "Thus $m$ may be any positive multiple of $12$ up to $996$. There are $\\lfloor999/12\\rfloor=83$ choices, recorded as $083$."
+      ],
+      "stepsZh": [
+        "把平方数写成 $m^2$。因 $24=2^3\\cdot3$，条件 $24\\mid m^2$ 等价于 $12\\mid m$：$m$ 至少含有因子 $2^2\\cdot3$。",
+        "由 $m^2<10^6$ 得 $m<1000$。",
+        "$m$ 可以是从 $12$ 到 $996$ 的任意正倍数，共 $\\lfloor999/12\\rfloor=83$ 个，按 AIME 格式记为 $083$。"
+      ]
+    }]
+  },
+  "aime-2007i-q2": {
+    "summary": "A $100$-foot walkway moves at $6$ ft/s. Al steps on at time $0$ and stands; Bob steps on $2$ seconds later and walks forward relative to it at $4$ ft/s; Cy starts beside it another $2$ seconds later at $8$ ft/s. While all three are alongside the walkway, one is exactly midway between the other two. How far from the start is that middle person?",
+    "summaryZh": "一条长 $100$ 英尺的自动步道以 $6$ 英尺/秒运行。Al 在 $0$ 时刻踏上并站立；Bob 晚 $2$ 秒踏上并相对步道以 $4$ 英尺/秒向前走；Cy 再晚 $2$ 秒从步道旁以 $8$ 英尺/秒出发。当三人都在步道范围内时，恰有一人位于另两人的中点。求此人离起点的距离。",
+    "answer": "052",
+    "answerZh": "052",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/2",
+    "methods": [{
+      "title": "Test the three possible midpoints",
+      "titleZh": "检验三种中点情形",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Relative speed","zh":"相对速度"},{"en":"Linear equations","zh":"一次方程"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "Let $t$ be seconds after Al starts. For $t\\ge4$, their positions are $A=6t$, $B=10(t-2)$, and $C=8(t-4)$.",
+        "A middle position satisfies twice itself equals the other two positions. Taking Bob as middle gives $t=4/3<4$; taking Cy as middle gives an inconsistent equation.",
+        "Taking Al as middle gives $12t=10(t-2)+8(t-4)$, so $t=26/3$. Al is then $6t=52$ feet from the start; the other two positions average to $52$."
+      ],
+      "stepsZh": [
+        "设 Al 出发后经过 $t$ 秒。对 $t\\ge4$，三人的位置分别为 $A=6t$、$B=10(t-2)$、$C=8(t-4)$。",
+        "若某人位于中间，则其位置的两倍等于另两人的位置和。假设 Bob 在中间会得 $t=4/3<4$；假设 Cy 在中间则方程无解。",
+        "假设 Al 在中间，$12t=10(t-2)+8(t-4)$，故 $t=26/3$。此时 Al 离起点 $6t=52$ 英尺，另两人的位置平均值也确为 $52$。"
+      ]
+    }]
+  },
+  "aime-2007i-q3": {
+    "summary": "Let $z=9+bi$, where $b>0$ and $i^2=-1$. The imaginary parts of $z^2$ and $z^3$ are equal. Find $b$.",
+    "summaryZh": "设 $z=9+bi$，其中 $b>0$ 且 $i^2=-1$。已知 $z^2$ 与 $z^3$ 的虚部相等，求 $b$。",
+    "answer": "015",
+    "answerZh": "015",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/3",
+    "methods": [{
+      "title": "Compare imaginary coefficients",
+      "titleZh": "比较虚部系数",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Binomial expansion","zh":"二项式展开"}],
+      "steps": [
+        "Expanding gives $z^2=(81-b^2)+18bi$.",
+        "Also $z^3=(729-27b^2)+(243b-b^3)i$.",
+        "Equating imaginary parts yields $18b=243b-b^3$. Since $b>0$, divide by $b$ to get $b^2=225$, hence $b=15$, recorded as $015$."
+      ],
+      "stepsZh": [
+        "展开得到 $z^2=(81-b^2)+18bi$。",
+        "同理 $z^3=(729-27b^2)+(243b-b^3)i$。",
+        "比较虚部得 $18b=243b-b^3$。因 $b>0$，除以 $b$ 得 $b^2=225$，所以 $b=15$，按 AIME 格式记为 $015$。"
+      ]
+    }]
+  },
+  "aime-2007i-q4": {
+    "summary": "Three planets move in the same direction on coplanar circular orbits about one star, with periods $60$, $84$, and $140$ years. The star and all three planets are collinear now. After how many years will they next be collinear?",
+    "summaryZh": "三颗行星绕同一恒星沿同方向作共面匀速圆周运动，周期分别为 $60$、$84$、$140$ 年。现在恒星与三颗行星共线，求下一次四者共线要经过多少年。",
+    "answer": "105",
+    "answerZh": "105",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/4",
+    "methods": [{
+      "title": "Use relative revolutions modulo a half-turn",
+      "titleZh": "按半圈考察相对转数",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Relative motion","zh":"相对运动"},{"en":"Least common multiple","zh":"最小公倍数"}],
+      "steps": [
+        "Collinearity with the star means that every pair of planetary angles differs by a multiple of half a revolution.",
+        "After $n$ years, the pairwise revolution differences are $n/210$, $n/210$, and $n/105$.",
+        "The first two are half-integers exactly when $n$ is a multiple of $105$; this also makes $n/105$ an integer. The least positive choice is $105$."
+      ],
+      "stepsZh": [
+        "与恒星共线等价于任意两颗行星的角位置之差都是半圈的整数倍。",
+        "经过 $n$ 年，三组相对转数分别为 $n/210$、$n/210$、$n/105$。",
+        "前两项为半整数的整数倍要求 $n$ 为 $105$ 的倍数，此时 $n/105$ 也为整数。最小正值为 $105$。"
+      ]
+    }]
+  },
+  "aime-2007i-q5": {
+    "summary": "An integer Fahrenheit temperature $T$ with $32\\le T\\le1000$ is converted by $C=\\frac59(F-32)$ and rounded to the nearest integer Celsius value. That integer is converted back to Fahrenheit and again rounded to the nearest integer. For how many $T$ is the final value equal to the original?",
+    "summaryZh": "对整数华氏温度 $T$（$32\\le T\\le1000$），先用 $C=\\frac59(F-32)$ 转为摄氏温度并四舍五入到整数，再转回华氏温度并四舍五入到整数。有多少个 $T$ 在往返转换后保持不变？",
+    "answer": "539",
+    "answerZh": "539",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/5",
+    "methods": [{
+      "title": "Parametrize by the rounded Celsius value",
+      "titleZh": "以取整后的摄氏值参数化",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Rounding","zh":"四舍五入"},{"en":"Linear functions","zh":"线性函数"}],
+      "steps": [
+        "For an integer Celsius value $c$, let $T$ be the nearest integer to $32+9c/5$. The Fahrenheit rounding error is at most $1/2$.",
+        "On converting back, that error is multiplied by $5/9$, so it is at most $5/18<1/2$. Hence the rounded Celsius value returns to $c$, and the round trip returns to $T$. Distinct $c$ give distinct $T$ because consecutive exact Fahrenheit values differ by $9/5>1$.",
+        "$c=0$ produces $T=32$, while $c=538$ produces $1000.4$, which rounds to $1000$; $c=539$ is already above the range. Thus $c=0,1,\\ldots,538$ gives $539$ temperatures."
+      ],
+      "stepsZh": [
+        "对整数摄氏温度 $c$，令 $T$ 为 $32+9c/5$ 四舍五入后的整数。第一次取整的华氏误差至多为 $1/2$。",
+        "转回摄氏时误差乘以 $5/9$，至多为 $5/18<1/2$，所以再次取整会恢复 $c$，最终也恢复 $T$。相邻整数 $c$ 的精确华氏值相差 $9/5>1$，故得到的 $T$ 互不相同。",
+        "$c=0$ 对应 $T=32$；$c=538$ 对应 $1000.4$，取整为 $1000$；$c=539$ 已超出范围。因此 $c=0,1,\\ldots,538$ 共给出 $539$ 个温度。"
+      ]
+    }]
+  },
+  "aime-2007i-q6": {
+    "summary": "A frog starts at $0$ on the number line. From any position it may jump either to the next larger multiple of $3$ or to the next larger multiple of $13$. A move sequence begins at $0$ and ends at $39$. How many such sequences are possible?",
+    "summaryZh": "一只青蛙从数轴原点 $0$ 出发。每一步可跳到当前位置之后最近的 $3$ 的倍数，或最近的 $13$ 的倍数。一个移动序列从 $0$ 开始并在 $39$ 结束。共有多少种序列？",
+    "answer": "169",
+    "answerZh": "169",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/6",
+    "methods": [{
+      "title": "Classify by visits to 13 and 26",
+      "titleZh": "按是否经过 13 与 26 分类",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Path counting","zh":"路径计数"},{"en":"Multiplication principle","zh":"乘法原理"}],
+      "steps": [
+        "To reach $13$ from $0$, the final jump to $13$ may start at $0,3,6,9,$ or $12$, giving $5$ routes. Translation gives $5$ routes from $13$ to $26$ and from $26$ to $39$.",
+        "If $13$ is skipped, the route must pass from $12$ to $15$, after which the jump to $26$ can begin at $15,18,21,$ or $24$: there are $4$ such routes. The analogous skip count is $4$ for each later block.",
+        "Classifying by visiting both, only the first, only the second, or neither of $13,26$ gives $5^3+5\\cdot4+4\\cdot5+4=125+20+20+4=169$."
+      ],
+      "stepsZh": [
+        "从 $0$ 到 $13$ 时，最后一次跳到 $13$ 可从 $0,3,6,9,12$ 出发，共 $5$ 条路径。平移后，从 $13$ 到 $26$、从 $26$ 到 $39$ 也各有 $5$ 条。",
+        "若跳过 $13$，路径必须从 $12$ 走到 $15$，之后可从 $15,18,21,24$ 中任一点跳到 $26$，共有 $4$ 条。后续区间的跳过计数同样为 $4$。",
+        "按同时经过、只经过前者、只经过后者、两者都不经过 $13,26$ 分类，总数为 $5^3+5\\cdot4+4\\cdot5+4=169$。"
+      ]
+    }]
+  },
+  "aime-2007i-q7": {
+    "summary": "Let $N=\\sum_{k=1}^{1000}k\\bigl(\\lceil\\log_{\\sqrt2}k\\rceil-\\lfloor\\log_{\\sqrt2}k\\rfloor\\bigr)$. Find the remainder when $N$ is divided by $1000$.",
+    "summaryZh": "令 $N=\\sum_{k=1}^{1000}k\\bigl(\\lceil\\log_{\\sqrt2}k\\rceil-\\lfloor\\log_{\\sqrt2}k\\rfloor\\bigr)$，求 $N$ 除以 $1000$ 的余数。",
+    "answer": "477",
+    "answerZh": "477",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/7",
+    "methods": [{
+      "title": "Remove the powers of two",
+      "titleZh": "排除二的幂",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Floor and ceiling","zh":"取整函数"},{"en":"Logarithms","zh":"对数"},{"en":"Geometric series","zh":"等比数列"}],
+      "steps": [
+        "For real $x$, $\\lceil x\\rceil-\\lfloor x\\rfloor$ is $0$ if $x$ is an integer and $1$ otherwise.",
+        "$\\log_{\\sqrt2}k$ is integral for an integer $k$ exactly when $k$ is a power of $2$. Up to $1000$ these are $2^0,2^1,\\ldots,2^9$.",
+        "Hence $N=1+2+\\cdots+1000-(1+2+\\cdots+512)=500500-(2^{10}-1)=499477$, whose remainder is $477$."
+      ],
+      "stepsZh": [
+        "对实数 $x$，当 $x$ 为整数时 $\\lceil x\\rceil-\\lfloor x\\rfloor=0$，否则等于 $1$。",
+        "对整数 $k$，$\\log_{\\sqrt2}k$ 为整数当且仅当 $k$ 是 $2$ 的幂。$1000$ 以内为 $2^0,2^1,\\ldots,2^9$。",
+        "因此 $N=1+2+\\cdots+1000-(1+2+\\cdots+512)=500500-(2^{10}-1)=499477$，余数为 $477$。"
+      ]
+    }]
+  },
+  "aime-2007i-q8": {
+    "summary": "A cubic polynomial $P(x)$ is divisible by both $Q_1(x)=x^2+(k-29)x-k$ and $Q_2(x)=2x^2+(2k-43)x+k$. Find the largest possible $k$.",
+    "summaryZh": "三次多项式 $P(x)$ 同时被 $Q_1(x)=x^2+(k-29)x-k$ 与 $Q_2(x)=2x^2+(2k-43)x+k$ 整除。求 $k$ 的最大可能值。",
+    "answer": "030",
+    "answerZh": "030",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/8",
+    "methods": [{
+      "title": "Force a common linear factor",
+      "titleZh": "迫使二次式具有公共一次因子",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Polynomial factors","zh":"多项式因式"},{"en":"Common roots","zh":"公共根"}],
+      "steps": [
+        "Two unrelated quadratics cannot both divide a cubic, so $Q_1$ and $Q_2$ must share a root $r$.",
+        "At that root, $2Q_1(r)-Q_2(r)=-15r-3k=0$, hence $r=-k/5$. Substitution into $Q_1(r)=0$ simplifies to $-4k^2+120k=0$.",
+        "Thus $k=0$ or $30$. For $k=30$, $Q_1=(x+6)(x-5)$ and $Q_2=(x+6)(2x+5)$, so both divide the cubic $(x+6)(x-5)(2x+5)$. The largest value is $30$, recorded as $030$."
+      ],
+      "stepsZh": [
+        "若两个二次式没有公共根，其乘积为四次式，不可能同时整除三次式。因此 $Q_1,Q_2$ 必有公共根 $r$。",
+        "在该根处，$2Q_1(r)-Q_2(r)=-15r-3k=0$，所以 $r=-k/5$。代回 $Q_1(r)=0$，化简得 $-4k^2+120k=0$。",
+        "故 $k=0$ 或 $30$。当 $k=30$ 时，$Q_1=(x+6)(x-5)$、$Q_2=(x+6)(2x+5)$，两者确实都整除三次式 $(x+6)(x-5)(2x+5)$。最大值为 $30$，记作 $030$。"
+      ]
+    }]
+  },
+  "aime-2007i-q9": {
+    "summary": "Right triangle $ABC$ has right angle $C$, $CA=30$, $CB=16$. Beyond $A$ and $B$, the two legs are extended. Two equal exterior circles are tangent to each other and to the hypotenuse; one is also tangent to the extension beyond $A$, and the other to the extension beyond $B$. If their common radius is $p/q$ in lowest terms, find $p+q$.",
+    "summaryZh": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$、$CA=30$、$CB=16$，两直角边分别越过 $A,B$ 延长。外部有两个等半径圆，它们彼此外切并都与斜边相切；其中一个还与越过 $A$ 的延长线相切，另一个与越过 $B$ 的延长线相切。若半径为最简分数 $p/q$，求 $p+q$。",
+    "answer": "737",
+    "answerZh": "737",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/9",
+    "methods": [{
+      "title": "Use tangent lengths and half-angle formulas",
+      "titleZh": "利用切线长与半角公式",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Half-angle formulas","zh":"半角公式"},{"en":"Right triangles","zh":"直角三角形"}],
+      "steps": [
+        "$AB=34$. If the common radius is $r$, the two tangency points on $AB$ are $2r$ apart because the centers lie on a line parallel to $AB$ and are externally tangent.",
+        "The tangent segment from $A$ to its circle has length $r\\tan(A/2)$, and similarly at $B$. Here $\\tan(A/2)=16/(34+30)=1/4$ and $\\tan(B/2)=30/(34+16)=3/5$.",
+        "Therefore $34=r/4+2r+3r/5=57r/20$, so $r=680/57$. The fraction is reduced, and $p+q=680+57=737$."
+      ],
+      "stepsZh": [
+        "$AB=34$。设公共半径为 $r$。两个圆心位于与 $AB$ 平行的直线上且彼此外切，所以斜边上的两个切点相距 $2r$。",
+        "从 $A$ 到相应切点的切线长为 $r\\tan(A/2)$，$B$ 端同理。半角公式给出 $\\tan(A/2)=16/(34+30)=1/4$，$\\tan(B/2)=30/(34+16)=3/5$。",
+        "故 $34=r/4+2r+3r/5=57r/20$，得到 $r=680/57$。该分数已最简，所以 $p+q=680+57=737$。"
+      ]
+    }]
+  },
+  "aime-2007i-q10": {
+    "summary": "In a grid with $6$ rows and $4$ columns, shade $12$ of the $24$ cells so that every row has exactly $2$ shaded cells and every column exactly $3$. If $N$ is the number of such shadings, find $N\\pmod{1000}$.",
+    "summaryZh": "在一个 $6$ 行 $4$ 列的方格中给 $24$ 个格子中的 $12$ 个着色，使每行恰有 $2$ 个着色格、每列恰有 $3$ 个。若方案数为 $N$，求 $N$ 除以 $1000$ 的余数。",
+    "answer": "860",
+    "answerZh": "860",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/10",
+    "methods": [{
+      "title": "Classify the overlap of the first two columns",
+      "titleZh": "按前两列的重合行数分类",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; the grid is fully described in words, and the bilingual solution is independently rewritten and checked.",
+      "topics": [{"en":"Combinations","zh":"组合数"},{"en":"Casework","zh":"分类计数"},{"en":"Binary matrices","zh":"零一矩阵"}],
+      "steps": [
+        "Choose the $3$ shaded rows of column $1$ in $\\binom63=20$ ways. Let $k$ be the number of rows also shaded in column $2$. Column $2$ can then be chosen in $\\binom3k\\binom3{3-k}$ ways.",
+        "After two columns, $k$ rows already contain two marks, $6-2k$ rows contain one, and $k$ contain none. Both last columns must use the empty rows; column $3$ additionally chooses $3-k$ of the singly marked rows, in $\\binom{6-2k}{3-k}$ ways. Column $4$ is forced.",
+        "Thus $N=20\\sum_{k=0}^3\\binom3k\\binom3{3-k}\\binom{6-2k}{3-k}=20(20+54+18+1)=1860$, so the requested remainder is $860$."
+      ],
+      "stepsZh": [
+        "先选第一列的 $3$ 个着色行，共 $\\binom63=20$ 种。设第二列与第一列共同着色的行数为 $k$，则第二列有 $\\binom3k\\binom3{3-k}$ 种选法。",
+        "前两列完成后，有 $k$ 行已着色两次、$6-2k$ 行着色一次、$k$ 行尚未着色。后两列都必须包含空行；第三列再从单着色行中选 $3-k$ 行，共 $\\binom{6-2k}{3-k}$ 种，第四列随之唯一确定。",
+        "所以 $N=20\\sum_{k=0}^3\\binom3k\\binom3{3-k}\\binom{6-2k}{3-k}=20(20+54+18+1)=1860$，所求余数为 $860$。"
+      ]
+    }]
+  },
+  "aime-2007i-q11": {
+    "summary": "For each positive integer $p$, let $b(p)$ be the unique positive integer $k$ satisfying $|k-\\sqrt p|<\\frac12$. If $S=\\sum_{p=1}^{2007}b(p)$, find $S\\pmod{1000}$.",
+    "summaryZh": "对每个正整数 $p$，令 $b(p)$ 为满足 $|k-\\sqrt p|<\\frac12$ 的唯一正整数 $k$。若 $S=\\sum_{p=1}^{2007}b(p)$，求 $S$ 除以 $1000$ 的余数。",
+    "answer": "955",
+    "answerZh": "955",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/11",
+    "methods": [{
+      "title": "Group integers by their nearest square root",
+      "titleZh": "按最近的整数平方根分组",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Nearest integer","zh":"最接近整数"},{"en":"Summation","zh":"求和"},{"en":"Squares","zh":"平方数"}],
+      "steps": [
+        "$b(p)=k$ exactly when $(k-1/2)^2<p<(k+1/2)^2$, which for integral $p$ becomes $k^2-k+1\\le p\\le k^2+k$. Each complete block contains $2k$ values.",
+        "Since $44^2+44=1980$, the complete blocks $k=1,\\ldots,44$ contribute $\\sum_{k=1}^{44}2k^2=2\\cdot44\\cdot45\\cdot89/6=58740$.",
+        "The remaining $27$ integers $1981$ through $2007$ have $b(p)=45$, adding $1215$. Hence $S=59955$ and the remainder is $955$."
+      ],
+      "stepsZh": [
+        "$b(p)=k$ 当且仅当 $(k-1/2)^2<p<(k+1/2)^2$。对整数 $p$，这等价于 $k^2-k+1\\le p\\le k^2+k$，每个完整区间含 $2k$ 个数。",
+        "因为 $44^2+44=1980$，$k=1,\\ldots,44$ 的完整区间贡献 $\\sum_{k=1}^{44}2k^2=2\\cdot44\\cdot45\\cdot89/6=58740$。",
+        "余下的 $1981$ 到 $2007$ 共 $27$ 个整数均有 $b(p)=45$，再贡献 $1215$。故 $S=59955$，余数为 $955$。"
+      ]
+    }]
+  },
+  "aime-2007i-q12": {
+    "summary": "In isosceles triangle $ABC$, $A=(0,0)$, $B=(20,0)$, $C$ is in the first quadrant, $AC=BC$, and $\\angle BAC=75^\\circ$. Rotate the triangle counterclockwise about $A$ until the image of $C$ lies on the positive $y$-axis. If the overlap area is $p\\sqrt2+q\\sqrt3+r\\sqrt6+s$ with integer coefficients, find $(p-q+r-s)/2$.",
+    "summaryZh": "在等腰三角形 $ABC$ 中，$A=(0,0)$、$B=(20,0)$，点 $C$ 位于第一象限，$AC=BC$ 且 $\\angle BAC=75^\\circ$。绕 $A$ 逆时针旋转三角形，直到 $C$ 的像位于正 $y$ 轴上。若原三角形与旋转后三角形的重叠面积为 $p\\sqrt2+q\\sqrt3+r\\sqrt6+s$，其中系数均为整数，求 $(p-q+r-s)/2$。",
+    "answer": "875",
+    "answerZh": "875",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/12",
+    "methods": [{
+      "title": "Subtract a similar corner triangle",
+      "titleZh": "减去相似的角部三角形",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; the intersection construction is described explicitly and the bilingual derivation is independently rewritten and checked.",
+      "topics": [{"en":"Rotation","zh":"旋转"},{"en":"Similarity","zh":"相似"},{"en":"Area decomposition","zh":"面积分割"}],
+      "steps": [
+        "The rotation angle is $15^\\circ$. Let $B',C'$ be the images, $D=AB'\\cap BC$, $E=BC\\cap B'C'$, and $F=AC\\cap B'C'$. Since $\\angle ABC=75^\\circ$, $AB'\\perp BC$, and the overlap quadrilateral $ADEF$ has area $[AB'F]-[EB'D]$.",
+        "Triangle $AB'F$ has angles $60^\\circ,75^\\circ,45^\\circ$. The sine rule gives $B'F=10\\sqrt6$, hence $[AB'F]=50(3+\\sqrt3)$.",
+        "$[ABD]=50$ and $B'D=20(1-\\cos15^\\circ)$. From $\\triangle EB'D\\sim\\triangle ABD$, $[EB'D]=50\\bigl((1-\\cos15^\\circ)/\\sin15^\\circ\\bigr)^2=50(15+8\\sqrt3-6\\sqrt6-10\\sqrt2)$.",
+        "The overlap is $500\\sqrt2-350\\sqrt3+300\\sqrt6-600$. Thus $(p,q,r,s)=(500,-350,300,-600)$ and $(p-q+r-s)/2=875$."
+      ],
+      "stepsZh": [
+        "旋转角为 $15^\\circ$。设 $B',C'$ 为 $B,C$ 的像，$D=AB'\\cap BC$、$E=BC\\cap B'C'$、$F=AC\\cap B'C'$。因 $\\angle ABC=75^\\circ$，有 $AB'\\perp BC$；重叠四边形 $ADEF$ 的面积为 $[AB'F]-[EB'D]$。",
+        "三角形 $AB'F$ 的三个角为 $60^\\circ,75^\\circ,45^\\circ$。由正弦定理 $B'F=10\\sqrt6$，所以 $[AB'F]=50(3+\\sqrt3)$。",
+        "$[ABD]=50$ 且 $B'D=20(1-\\cos15^\\circ)$。由 $\\triangle EB'D\\sim\\triangle ABD$，$[EB'D]=50\\bigl((1-\\cos15^\\circ)/\\sin15^\\circ\\bigr)^2=50(15+8\\sqrt3-6\\sqrt6-10\\sqrt2)$。",
+        "相减得重叠面积 $500\\sqrt2-350\\sqrt3+300\\sqrt6-600$。故 $(p,q,r,s)=(500,-350,300,-600)$，答案为 $875$。"
+      ]
+    }]
+  },
+  "aime-2007i-q13": {
+    "summary": "A square pyramid has base $ABCD$, apex $E$, and all eight edges of length $4$. A plane passes through the midpoints of $AE$, $BC$, and $CD$. The cross-sectional area is $\\sqrt p$. Find $p$.",
+    "summaryZh": "一个正方形棱锥以 $ABCD$ 为底、$E$ 为顶点，八条棱长均为 $4$。一平面经过 $AE$、$BC$、$CD$ 的中点，截面面积为 $\\sqrt p$。求 $p$。",
+    "answer": "080",
+    "answerZh": "080",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/13",
+    "methods": [{
+      "title": "Coordinate the pentagonal section",
+      "titleZh": "用坐标刻画五边形截面",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; the complete cross-section is given by coordinates and the bilingual derivation is independently rewritten and checked.",
+      "topics": [{"en":"Solid geometry","zh":"立体几何"},{"en":"Coordinates","zh":"空间坐标"},{"en":"Trapezoid area","zh":"梯形面积"}],
+      "steps": [
+        "Set $A=(0,0,0)$, $B=(4,0,0)$, $C=(4,4,0)$, $D=(0,4,0)$, and $E=(2,2,2\\sqrt2)$. The given midpoints $R=(1,1,\\sqrt2)$, $S=(4,2,0)$, $T=(2,4,0)$ lie in the plane $x+y+2\\sqrt2z=6$.",
+        "This plane also cuts $BE$ and $DE$ at $U=(7/2,1/2,\\sqrt2/2)$ and $V=(1/2,7/2,\\sqrt2/2)$. The section is pentagon $RUSTV$ with $RU=RV=\\sqrt7$, $US=VT=\\sqrt3$, $ST=2\\sqrt2$, and $UV=3\\sqrt2$.",
+        "Triangle $RUV$ has height $\\sqrt{5/2}$ and area $3\\sqrt5/2$. Trapezoid $USTV$ has the same height and area $5\\sqrt5/2$. The total is $4\\sqrt5=\\sqrt{80}$, so $p=80$, recorded as $080$."
+      ],
+      "stepsZh": [
+        "取 $A=(0,0,0)$、$B=(4,0,0)$、$C=(4,4,0)$、$D=(0,4,0)$、$E=(2,2,2\\sqrt2)$。指定中点 $R=(1,1,\\sqrt2)$、$S=(4,2,0)$、$T=(2,4,0)$ 都满足平面方程 $x+y+2\\sqrt2z=6$。",
+        "该平面还分别在 $U=(7/2,1/2,\\sqrt2/2)$、$V=(1/2,7/2,\\sqrt2/2)$ 处截棱 $BE,DE$。截面为五边形 $RUSTV$，且 $RU=RV=\\sqrt7$、$US=VT=\\sqrt3$、$ST=2\\sqrt2$、$UV=3\\sqrt2$。",
+        "三角形 $RUV$ 的高为 $\\sqrt{5/2}$，面积为 $3\\sqrt5/2$；梯形 $USTV$ 同高，面积为 $5\\sqrt5/2$。总面积为 $4\\sqrt5=\\sqrt{80}$，故 $p=80$，记作 $080$。"
+      ]
+    }]
+  },
+  "aime-2007i-q14": {
+    "summary": "A sequence satisfies $a_1=a_2=3$ and $a_{n+1}a_{n-1}=a_n^2+2007$ for $n\\ge2$. Find $\\left\\lfloor\\frac{a_{2007}^2+a_{2006}^2}{a_{2007}a_{2006}}\\right\\rfloor$.",
+    "summaryZh": "数列满足 $a_1=a_2=3$，且对 $n\\ge2$ 有 $a_{n+1}a_{n-1}=a_n^2+2007$。求 $\\left\\lfloor\\frac{a_{2007}^2+a_{2006}^2}{a_{2007}a_{2006}}\\right\\rfloor$。",
+    "answer": "224",
+    "answerZh": "224",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/14",
+    "methods": [{
+      "title": "Extract a linear recurrence and invariant",
+      "titleZh": "提取线性递推与不变量",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Recurrence","zh":"递推数列"},{"en":"Invariant","zh":"不变量"},{"en":"Bounds","zh":"界估计"}],
+      "steps": [
+        "$a_3=(3^2+2007)/3=672$. Comparing the recurrence at consecutive indices shows $(a_{n+1}+a_{n-1})/a_n$ is constant. Its value at $n=2$ is $(672+3)/3=225$, so $a_{n+1}=225a_n-a_{n-1}$.",
+        "Multiply $a_{n+1}+a_{n-1}=225a_n$ by $a_{n+1}$ and use $a_{n+1}a_{n-1}=a_n^2+2007$. Then $(a_{n+1}^2+a_n^2)/(a_{n+1}a_n)=225-2007/(a_{n+1}a_n)$.",
+        "The positive sequence is strictly increasing from $a_3=672$, so for the requested pair the correction lies strictly between $0$ and $1$. The ratio lies in $(224,225)$, and its floor is $224$."
+      ],
+      "stepsZh": [
+        "$a_3=(3^2+2007)/3=672$。比较相邻指标的原递推式可知 $(a_{n+1}+a_{n-1})/a_n$ 为常数。在 $n=2$ 时该常数为 $(672+3)/3=225$，故 $a_{n+1}=225a_n-a_{n-1}$。",
+        "把 $a_{n+1}+a_{n-1}=225a_n$ 乘以 $a_{n+1}$，再代入 $a_{n+1}a_{n-1}=a_n^2+2007$，得 $(a_{n+1}^2+a_n^2)/(a_{n+1}a_n)=225-2007/(a_{n+1}a_n)$。",
+        "正数列从 $a_3=672$ 起严格递增，因此在所求指标处，减去的修正量严格介于 $0$ 与 $1$。该比值位于 $(224,225)$，下取整为 $224$。"
+      ]
+    }]
+  },
+  "aime-2007i-q15": {
+    "summary": "In equilateral triangle $ABC$, point $D$ lies on $BC$ with $CD=2$, point $F$ lies on $AB$ with $FA=5$, and point $E$ lies on $CA$ with $\\angle DEF=60^\\circ$. Given $[DEF]=14\\sqrt3$, the two possible side lengths $AB$ are $p\\pm q\\sqrt r$, where $p,q$ are rational and $r$ is squarefree. Find $r$.",
+    "summaryZh": "在等边三角形 $ABC$ 中，$D$ 在 $BC$ 上且 $CD=2$，$F$ 在 $AB$ 上且 $FA=5$，$E$ 在 $CA$ 上且 $\\angle DEF=60^\\circ$。已知 $[DEF]=14\\sqrt3$，边长 $AB$ 的两个可能值为 $p\\pm q\\sqrt r$，其中 $p,q$ 为有理数、$r$ 不含平方因子。求 $r$。",
+    "answer": "989",
+    "answerZh": "989",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007I/problem/15",
+    "methods": [{
+      "title": "Combine an area equation with similarity",
+      "titleZh": "结合面积方程与相似关系",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Equilateral triangles","zh":"等边三角形"},{"en":"Similarity","zh":"相似三角形"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": [
+        "Let $s=AB$ and $t=AE$. Subtract triangles $AEF$, $BFD$, and $CDE$ from $ABC$. Using the $60^\\circ$ area formula gives $[DEF]=(\\sqrt3/4)\\bigl(5(s-t)+2t-10\\bigr)=14\\sqrt3$, hence $5(s-t)+2t=66$.",
+        "Because $\\angle DEF=60^\\circ$, the remaining angles show $\\triangle AEF\\sim\\triangle CDE$. Therefore $t/5=2/(s-t)$, or $t(s-t)=10$.",
+        "Substitute $s-t=10/t$ into the area equation: $50/t+2t=66$, so $t^2-33t+25=0$ and $t=(33\\pm\\sqrt{989})/2$.",
+        "Then $s=t+10/t=(231\\pm3\\sqrt{989})/10$. Both configurations are valid, and $989$ is squarefree, so $r=989$."
+      ],
+      "stepsZh": [
+        "设 $s=AB$、$t=AE$。从 $ABC$ 的面积中减去 $AEF$、$BFD$、$CDE$，利用夹角 $60^\\circ$ 的面积公式，得到 $[DEF]=(\\sqrt3/4)\\bigl(5(s-t)+2t-10\\bigr)=14\\sqrt3$，故 $5(s-t)+2t=66$。",
+        "由 $\\angle DEF=60^\\circ$ 及其余角关系可得 $\\triangle AEF\\sim\\triangle CDE$。因此 $t/5=2/(s-t)$，即 $t(s-t)=10$。",
+        "把 $s-t=10/t$ 代入面积方程：$50/t+2t=66$，所以 $t^2-33t+25=0$，$t=(33\\pm\\sqrt{989})/2$。",
+        "继而 $s=t+10/t=(231\\pm3\\sqrt{989})/10$。两种构形均成立，且 $989$ 不含平方因子，故 $r=989$。"
+      ]
+    }]
+  }
+}
