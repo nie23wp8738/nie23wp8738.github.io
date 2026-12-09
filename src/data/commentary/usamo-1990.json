@@ -1,0 +1,169 @@
+{
+  "usamo-1990-q1": {
+    "summary": "A licence plate is a string of six decimal digits, with leading zeros allowed. A collection is required to have Hamming distance at least $2$: every two distinct plates must differ in at least two positions. Determine, with proof, the largest possible size of such a collection.",
+    "summaryZh": "车牌由六个十进制数字组成，允许首位为零。要求任意两个不同车牌至少在两个位置上不同，即汉明距离至少为 $2$。求这样的车牌集合最多能有多少个，并证明结论。",
+    "answer": "$10^5=100000$ plates.",
+    "answerZh": "最多有 $10^5=100000$ 个车牌。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1990_USAMO_Problems/Problem_1",
+    "methods": [
+      {
+        "title": "A coordinate bound and a checksum construction",
+        "titleZh": "坐标上界与校验和构造",
+        "credit": "Original bilingual exposition by DR.WANG; the mathematical conditions were independently checked against the 1990 USAMO archive.",
+        "topics": [
+          {"en": "Hamming distance", "zh": "汉明距离"},
+          {"en": "Pigeonhole principle", "zh": "抽屉原理"},
+          {"en": "Modular constructions", "zh": "模运算构造"}
+        ],
+        "steps": [
+          "Fix the first five digits. Among the ten plates obtained by varying only the sixth digit, at most one can be selected, since any two of them differ in exactly one position. There are $10^5$ choices for the first five digits, so every admissible collection has at most $10^5$ plates.",
+          "To attain the bound, select precisely the six-digit strings $(d_1,\\ldots,d_6)$ satisfying $$d_1+d_2+\\cdots+d_6\\equiv0\\pmod {10}.$$",
+          "For every choice of $d_1,\\ldots,d_5$, exactly one digit $d_6\\in\\{0,1,\\ldots,9\\}$ satisfies the congruence. Hence the construction contains exactly $10^5$ plates.",
+          "Two selected plates cannot differ in only one position: changing that one digit to a different decimal digit changes the digit sum by a nonzero residue modulo $10$. Thus the construction has the required distance, and the maximum is $10^5$."
+        ],
+        "stepsZh": [
+          "固定前五位数字。只改变第六位得到的十个车牌中至多能选一个，因为其中任意两个恰好只在一个位置上不同。前五位共有 $10^5$ 种取法，所以任何合格集合都不超过 $10^5$ 个车牌。",
+          "下面构造达到上界的集合：选取所有满足 $$d_1+d_2+\\cdots+d_6\\equiv0\\pmod {10}$$ 的六位数字串 $(d_1,\\ldots,d_6)$。",
+          "任给 $d_1,\\ldots,d_5$，在 $\\{0,1,\\ldots,9\\}$ 中恰有一个 $d_6$ 满足该同余式。因此这个构造正好含有 $10^5$ 个车牌。",
+          "两个入选车牌不可能只在一个位置不同：若只改变一个数字且新旧数字不同，数字和会改变一个模 $10$ 非零的余数。因此构造满足距离条件，最大值就是 $10^5$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1990-q2": {
+    "summary": "Define $f_1(x)=\\sqrt{x^2+48}$ and, for $n\\ge1$, $$f_{n+1}(x)=\\sqrt{x^2+6f_n(x)},$$ where every square root is the nonnegative one. For each positive integer $n$, determine all real solutions of $f_n(x)=2x$.",
+    "summaryZh": "定义 $f_1(x)=\\sqrt{x^2+48}$，并对 $n\\ge1$ 定义 $$f_{n+1}(x)=\\sqrt{x^2+6f_n(x)},$$ 其中平方根均取非负值。对每个正整数 $n$，求方程 $f_n(x)=2x$ 的全部实数解。",
+    "answer": "For every positive integer $n$, the unique solution is $x=4$.",
+    "answerZh": "对每个正整数 $n$，唯一解都是 $x=4$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1990_USAMO_Problems/Problem_2",
+    "methods": [
+      {
+        "title": "Induct on which side of the fixed point the iterate lies",
+        "titleZh": "按固定点两侧归纳比较",
+        "credit": "Original bilingual exposition by DR.WANG; the recurrence and conclusion were independently checked against the 1990 USAMO solution archive.",
+        "topics": [
+          {"en": "Recursive functions", "zh": "递归函数"},
+          {"en": "Induction", "zh": "数学归纳法"},
+          {"en": "Inequality preservation", "zh": "不等式保持"}
+        ],
+        "steps": [
+          "Because $f_n(x)>0$, a solution must have $x>0$. Direct substitution shows $f_1(4)=8$, and if $f_n(4)=8$, then $f_{n+1}(4)=\\sqrt{16+48}=8$. Thus $x=4$ is a solution for every $n$.",
+          "Suppose $0<x<4$. For $n=1$, $$f_1(x)^2=x^2+48>4x^2$$ because $x^2<16$, so $f_1(x)>2x$.",
+          "If $f_n(x)>2x$, then $$f_{n+1}(x)^2=x^2+6f_n(x)>x^2+12x>4x^2,$$ where the last inequality is equivalent to $x<4$. Hence induction gives $f_n(x)>2x$ for every $n$.",
+          "If $x>4$, the inequalities reverse. The base case has $x^2+48<4x^2$, and $f_n(x)<2x$ implies $$f_{n+1}(x)^2<x^2+12x<4x^2.$$ Therefore $f_n(x)<2x$ for every $n$.",
+          "Values below $4$ always give a left side larger than $2x$, while values above $4$ always give a smaller one. Consequently $x=4$ is the unique real solution."
+        ],
+        "stepsZh": [
+          "由于 $f_n(x)>0$，方程的解必须满足 $x>0$。直接代入可得 $f_1(4)=8$；若 $f_n(4)=8$，则 $f_{n+1}(4)=\\sqrt{16+48}=8$。因此对每个 $n$，$x=4$ 都是解。",
+          "设 $0<x<4$。当 $n=1$ 时，$$f_1(x)^2=x^2+48>4x^2,$$ 因为 $x^2<16$，故 $f_1(x)>2x$。",
+          "若 $f_n(x)>2x$，则 $$f_{n+1}(x)^2=x^2+6f_n(x)>x^2+12x>4x^2,$$ 最后一个不等式等价于 $x<4$。所以归纳可得所有 $n$ 都有 $f_n(x)>2x$。",
+          "若 $x>4$，上述不等式全部反向。基步满足 $x^2+48<4x^2$；而 $f_n(x)<2x$ 推出 $$f_{n+1}(x)^2<x^2+12x<4x^2.$$ 因此所有 $n$ 都有 $f_n(x)<2x$。",
+          "小于 $4$ 时左边总大于 $2x$，大于 $4$ 时左边总小于 $2x$，所以唯一实数解是 $x=4$。"
+        ]
+      }
+    ]
+  },
+  "usamo-1990-q3": {
+    "summary": "Let $n$ be an odd positive integer. Prove that the $33$ consecutive integers $n,n+1,\\ldots,n+32$ can be split into a set of $14$ and a set of $19$ so that each set admits a cyclic ordering in which every pair of neighbours is relatively prime.",
+    "summaryZh": "设 $n$ 为正奇数。证明连续的 $33$ 个整数 $n,n+1,\\ldots,n+32$ 可以分成一个含 $14$ 个数的集合和一个含 $19$ 个数的集合，并且每个集合都能排成一圈，使每个数都与左右两个相邻数互质。",
+    "answer": "Such a partition and the two required cyclic orderings exist for every odd positive integer $n$.",
+    "answerZh": "对每个正奇数 $n$，所要求的分组与两个循环排列都存在。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1990_USAMO_Problems/Problem_3",
+    "methods": [
+      {
+        "title": "Use consecutive blocks and repair only the closing edge",
+        "titleZh": "使用连续数段并只修补闭合边",
+        "credit": "Original bilingual case exposition by DR.WANG, independently reconstructed and checked against a reformulated 1990 USAMO solution.",
+        "topics": [
+          {"en": "Greatest common divisors", "zh": "最大公因数"},
+          {"en": "Cyclic arrangements", "zh": "循环排列"},
+          {"en": "Congruence casework", "zh": "同余分类"}
+        ],
+        "steps": [
+          "Consecutive integers are relatively prime. Also, two odd integers differing by $2$ are relatively prime. We shall use these facts to make every adjacent pair automatic except for one closing pair whose difference is $13$ or $17$.",
+          "First suppose $13\\nmid n$. Use $$n,n+1,\\ldots,n+13$$ as the $14$-cycle in this order. Its closing pair has gcd $\\gcd(n,n+13)=\\gcd(n,13)=1$.",
+          "The remaining numbers are $n+14,\\ldots,n+32$. If $n\\not\\equiv2\\pmod {17}$, arrange them as $$n+15,n+14,n+16,n+17,\\ldots,n+32.$$ The only nonconsecutive internal pair is $n+14,n+16$; both are odd and differ by $2$. The closing pair differs by $17$ and is coprime because $17\\nmid n+15$.",
+          "If instead $n\\equiv2\\pmod {17}$, use $$n+14,n+15,\\ldots,n+30,n+32,n+31.$$ The jump from $n+30$ to $n+32$ joins odd numbers differing by $2$, and the closing pair $n+31,n+14$ is coprime because $n+14\\equiv16\\pmod {17}$.",
+          "Now suppose $13\\mid n$. Use $n+19,n+20,\\ldots,n+32$ as the $14$-cycle. Its closing gcd is $\\gcd(n+19,13)=\\gcd(6,13)=1$.",
+          "For the remaining block $n,\\ldots,n+18$, if $n\\not\\equiv16\\pmod {17}$, use $$n+1,n,n+2,n+3,\\ldots,n+18.$$ The jump $n,n+2$ is between odd numbers differing by $2$, and $\\gcd(n+18,n+1)=\\gcd(n+1,17)=1$.",
+          "Finally, if $n\\equiv16\\pmod {17}$, use $$n,n+1,\\ldots,n+16,n+18,n+17.$$ The jump by $2$ again joins two odd numbers, and the closing gcd is $\\gcd(n+17,n)=\\gcd(n,17)=1$. These cases cover every odd $n$ and complete the construction."
+        ],
+        "stepsZh": [
+          "相邻整数必互质；两个相差 $2$ 的奇数也互质。下面的排列让除一个闭合边以外的相邻关系都自动互质，而闭合边的差为 $13$ 或 $17$。",
+          "先设 $13\\nmid n$。把 $$n,n+1,\\ldots,n+13$$ 按此顺序排成含 $14$ 个数的圆。首尾两数满足 $\\gcd(n,n+13)=\\gcd(n,13)=1$。",
+          "余下的是 $n+14,\\ldots,n+32$。若 $n\\not\\equiv2\\pmod {17}$，排列为 $$n+15,n+14,n+16,n+17,\\ldots,n+32.$$ 唯一不连续的内部相邻对是 $n+14,n+16$；它们都是奇数且相差 $2$。首尾相差 $17$，而 $17\\nmid n+15$，故也互质。",
+          "若 $n\\equiv2\\pmod {17}$，则排列为 $$n+14,n+15,\\ldots,n+30,n+32,n+31.$$ 从 $n+30$ 到 $n+32$ 是两个相差 $2$ 的奇数；首尾 $n+31,n+14$ 相差 $17$，且 $n+14\\equiv16\\pmod {17}$，所以互质。",
+          "再设 $13\\mid n$。把 $n+19,n+20,\\ldots,n+32$ 排成含 $14$ 个数的圆。首尾的最大公因数为 $\\gcd(n+19,13)=\\gcd(6,13)=1$。",
+          "余下的是 $n,\\ldots,n+18$。若 $n\\not\\equiv16\\pmod {17}$，排列为 $$n+1,n,n+2,n+3,\\ldots,n+18.$$ 跳步 $n,n+2$ 连接两个相差 $2$ 的奇数，而 $\\gcd(n+18,n+1)=\\gcd(n+1,17)=1$。",
+          "最后，若 $n\\equiv16\\pmod {17}$，排列为 $$n,n+1,\\ldots,n+16,n+18,n+17.$$ 跳步仍连接两个相差 $2$ 的奇数，首尾满足 $\\gcd(n+17,n)=\\gcd(n,17)=1$。所有正奇数 $n$ 都已覆盖，构造完成。"
+        ]
+      }
+    ]
+  },
+  "usamo-1990-q4": {
+    "summary": "Fix a base $n\\ge2$. Count the positive integers whose base-$n$ representation has no repeated digit and has the property that every digit after the first differs by exactly $1$ from some earlier digit. Leading zeros are not allowed.",
+    "summaryZh": "固定整数进制 $n\\ge2$。求满足下列条件的正整数个数：其 $n$ 进制表示中没有重复数字，并且首位之后的每个数字都与此前出现过的某个数字恰好相差 $1$；首位不能为零。",
+    "answer": "$2^{n+1}-2n-2$.",
+    "answerZh": "$2^{n+1}-2n-2$。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1990_USAMO_Problems/Problem_4",
+    "methods": [
+      {
+        "title": "Grow a digit interval from its first digit",
+        "titleZh": "从首位向两侧扩张数字区间",
+        "credit": "Original bilingual bijective solution by DR.WANG; the final count was independently checked against the 1990 USAMO solution archive.",
+        "topics": [
+          {"en": "Bijections", "zh": "双射"},
+          {"en": "Binomial coefficients", "zh": "二项式系数"},
+          {"en": "Finite sums", "zh": "有限求和"}
+        ],
+        "steps": [
+          "At every stage the digits already used form an interval of consecutive integers. This is true for the first digit; afterward, a new unused digit that differs by $1$ from an earlier one must extend the current interval by one place on the left or on the right.",
+          "Fix the final digit interval $[a,b]$ and let the first digit be $s\\in[a,b]$. The digits below $s$ must then appear in the forced order $s-1,s-2,\\ldots,a$, and those above $s$ in the forced order $s+1,s+2,\\ldots,b$. Only the interleaving of these two lists is free, giving $$\\binom{b-a}{s-a}$$ representations.",
+          "If the first digit were temporarily allowed to be zero, then for a fixed interval $[a,b]$ the sum over all possible $s$ would be $$\\sum_{s=a}^{b}\\binom{b-a}{s-a}=2^{b-a}.$$ Hence the number of such digit strings over $0,1,\\ldots,n-1$ is $$\\sum_{0\\le a\\le b\\le n-1}2^{b-a}=\\sum_{k=0}^{n-1}(n-k)2^k.$$",
+          "Using $\\sum_{k=0}^{n-1}2^k=2^n-1$ and $\\sum_{k=0}^{n-1}k2^k=(n-2)2^n+2$, this total is $$2^{n+1}-n-2.$$",
+          "Exactly $n$ of these strings begin with zero: $0,01,012,\\ldots,012\\cdots(n-1)$. They are not valid positive base-$n$ representations. Subtracting them gives $$2^{n+1}-n-2-n=2^{n+1}-2n-2.$$"
+        ],
+        "stepsZh": [
+          "在构造过程的每一步，已经使用的数字都组成一个连续整数区间。首位时显然成立；以后若加入一个尚未出现、且与旧数字相差 $1$ 的新数字，它只能把当前区间向左或向右扩张一格。",
+          "固定最终数字区间 $[a,b]$，并设首位数字为 $s\\in[a,b]$。小于 $s$ 的数字只能按 $s-1,s-2,\\ldots,a$ 的顺序出现，大于 $s$ 的数字只能按 $s+1,s+2,\\ldots,b$ 的顺序出现；只有这两列的交错方式可以选择，因此共有 $$\\binom{b-a}{s-a}$$ 种表示。",
+          "暂时允许首位为零。对固定区间 $[a,b]$，把所有可能的 $s$ 相加，得到 $$\\sum_{s=a}^{b}\\binom{b-a}{s-a}=2^{b-a}.$$ 所以使用数字 $0,1,\\ldots,n-1$ 得到的这类数字串总数为 $$\\sum_{0\\le a\\le b\\le n-1}2^{b-a}=\\sum_{k=0}^{n-1}(n-k)2^k.$$",
+          "利用 $\\sum_{k=0}^{n-1}2^k=2^n-1$ 和 $\\sum_{k=0}^{n-1}k2^k=(n-2)2^n+2$，上式等于 $$2^{n+1}-n-2.$$",
+          "其中恰有 $n$ 个数字串以零开头，即 $0,01,012,\\ldots,012\\cdots(n-1)$；它们都不是合法的正整数 $n$ 进制表示。扣除后得到 $$2^{n+1}-n-2-n=2^{n+1}-2n-2.$$"
+        ]
+      }
+    ]
+  },
+  "usamo-1990-q5": {
+    "summary": "Let $ABC$ be acute. The circle with diameter $AB$ meets the full altitude line through $C$ at $P,Q$, and the circle with diameter $AC$ meets the full altitude line through $B$ at $R,S$. Prove that $P,Q,R,S$ are concyclic.",
+    "summaryZh": "设 $ABC$ 为锐角三角形。以 $AB$ 为直径的圆与过 $C$ 的整条高线交于 $P,Q$，以 $AC$ 为直径的圆与过 $B$ 的整条高线交于 $R,S$。证明 $P,Q,R,S$ 四点共圆。",
+    "answer": "All four points lie on the circle centred at $A$ with squared radius $\\vec{AB}\\cdot\\vec{AC}$.",
+    "answerZh": "四点都位于以 $A$ 为圆心、半径平方为 $\\vec{AB}\\cdot\\vec{AC}$ 的同一个圆上。",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=1990_USAMO_Problems/Problem_5",
+    "methods": [
+      {
+        "title": "Show that all four position vectors have the same norm",
+        "titleZh": "证明四个位置向量等长",
+        "credit": "Original bilingual vector exposition by DR.WANG, independently checked against a reformulated 1990 USAMO solution.",
+        "topics": [
+          {"en": "Vector geometry", "zh": "向量几何"},
+          {"en": "Thales' theorem", "zh": "泰勒斯定理"},
+          {"en": "Dot products", "zh": "数量积"}
+        ],
+        "steps": [
+          "Take $A$ as the origin and write $\\mathbf b=\\vec{AB}$ and $\\mathbf c=\\vec{AC}$. Because the triangle is acute, $\\mathbf b\\cdot\\mathbf c=|AB||AC|\\cos A>0$.",
+          "Let $\\mathbf r=\\vec{AR}$, where $R$ is either intersection of the circle with diameter $AC$ and the altitude line through $B$. Since $R$ lies on the diameter circle, $AR\\perp CR$, so $$\\mathbf r\\cdot(\\mathbf c-\\mathbf r)=0.$$ Since $R$ also lies on the altitude through $B$, $BR\\perp AC$, so $$(\\mathbf r-\\mathbf b)\\cdot\\mathbf c=0.$$",
+          "The two equations give $$|\\mathbf r|^2=\\mathbf r\\cdot\\mathbf c=\\mathbf b\\cdot\\mathbf c.$$ The same calculation applies to the other intersection $S$, hence $$AR^2=AS^2=\\mathbf b\\cdot\\mathbf c.$$",
+          "Now let $\\mathbf p=\\vec{AP}$ for either intersection of the circle with diameter $AB$ and the altitude through $C$. The diameter circle gives $\\mathbf p\\cdot(\\mathbf b-\\mathbf p)=0$, while the altitude gives $(\\mathbf p-\\mathbf c)\\cdot\\mathbf b=0$. Therefore $$|\\mathbf p|^2=\\mathbf p\\cdot\\mathbf b=\\mathbf c\\cdot\\mathbf b.$$",
+          "Thus $$AP^2=AQ^2=AR^2=AS^2=\\mathbf b\\cdot\\mathbf c>0.$$ All four points have the same positive distance from $A$, so they lie on one circle centred at $A$."
+        ],
+        "stepsZh": [
+          "以 $A$ 为原点，记 $\\mathbf b=\\vec{AB}$、$\\mathbf c=\\vec{AC}$。由于三角形为锐角三角形，$$\\mathbf b\\cdot\\mathbf c=|AB||AC|\\cos A>0.$$",
+          "设 $\\mathbf r=\\vec{AR}$，其中 $R$ 是以 $AC$ 为直径的圆与过 $B$ 的高线的任一交点。因为 $R$ 在直径圆上，所以 $AR\\perp CR$，从而 $$\\mathbf r\\cdot(\\mathbf c-\\mathbf r)=0.$$ 又因为 $R$ 在过 $B$ 的高线上，$BR\\perp AC$，故 $$(\\mathbf r-\\mathbf b)\\cdot\\mathbf c=0.$$",
+          "两式给出 $$|\\mathbf r|^2=\\mathbf r\\cdot\\mathbf c=\\mathbf b\\cdot\\mathbf c.$$ 另一个交点 $S$ 同样满足这一关系，因此 $$AR^2=AS^2=\\mathbf b\\cdot\\mathbf c.$$",
+          "再设 $\\mathbf p=\\vec{AP}$，其中 $P$ 是以 $AB$ 为直径的圆与过 $C$ 的高线的任一交点。直径圆给出 $\\mathbf p\\cdot(\\mathbf b-\\mathbf p)=0$，高线给出 $(\\mathbf p-\\mathbf c)\\cdot\\mathbf b=0$。所以 $$|\\mathbf p|^2=\\mathbf p\\cdot\\mathbf b=\\mathbf c\\cdot\\mathbf b.$$",
+          "于是 $$AP^2=AQ^2=AR^2=AS^2=\\mathbf b\\cdot\\mathbf c>0.$$ 四点到 $A$ 的距离相同且为正，因此它们共圆，圆心就是 $A$。"
+        ]
+      }
+    ]
+  }
+}
