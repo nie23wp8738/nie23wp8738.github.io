@@ -1,0 +1,576 @@
+{
+  "aime-2007ii-q1": {
+    "summary": "A commemorative plate is a five-character sequence formed from the letters of AIME and the digits of 2007. A character cannot be used more often than it occurs in those eight source characters. If every permitted sequence is used once and their number is $N$, find $N/10$.",
+    "summaryZh": "纪念车牌由 AIME 的字母和 2007 的数字组成五字符序列。每个字符在序列中的使用次数不得超过它在这八个原始字符中的出现次数。若所有允许序列各出现一次，共有 $N$ 个，求 $N/10$。",
+    "answer": "372",
+    "answerZh": "372",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/1",
+    "methods": [
+      {
+        "title": "Separate by the number of zeros",
+        "titleZh": "按数字 0 的个数分类",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Permutations",
+            "zh": "排列"
+          },
+          {
+            "en": "Casework",
+            "zh": "分类讨论"
+          }
+        ],
+        "steps": [
+          "The distinct available symbols are $A,I,M,E,2,0,7$. Only $0$ may occur twice; every other symbol may occur at most once.",
+          "With at most one zero, all five characters are distinct. The number of ordered choices is $7\\cdot6\\cdot5\\cdot4\\cdot3=2520$.",
+          "With two zeros, choose their positions in $\\binom52=10$ ways, then arrange three distinct symbols selected from the other six in $6\\cdot5\\cdot4=120$ ways. This contributes $1200$.",
+          "Thus $N=2520+1200=3720$, and $N/10=372$."
+        ],
+        "stepsZh": [
+          "可用的不同字符为 $A,I,M,E,2,0,7$。其中只有 $0$ 最多可出现两次，其余字符最多一次。",
+          "若至多使用一个 $0$，五个字符互不相同，有 $7\\cdot6\\cdot5\\cdot4\\cdot3=2520$ 个有序序列。",
+          "若使用两个 $0$，先以 $\\binom52=10$ 种方式选择其位置，再从其余六个字符中有序选取三个，共 $6\\cdot5\\cdot4=120$ 种，贡献 $1200$。",
+          "所以 $N=2520+1200=3720$，从而 $N/10=372$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q2": {
+    "summary": "Count the ordered triples $(a,b,c)$ of positive integers such that $a\\mid b$, $a\\mid c$, and $a+b+c=100$.",
+    "summaryZh": "求满足 $a\\mid b$、$a\\mid c$ 且 $a+b+c=100$ 的正整数有序三元组 $(a,b,c)$ 的数量。",
+    "answer": "200",
+    "answerZh": "200",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/2",
+    "methods": [
+      {
+        "title": "Scale out the common divisor",
+        "titleZh": "提出公共因子",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Divisibility",
+            "zh": "整除性"
+          },
+          {
+            "en": "Diophantine equations",
+            "zh": "丢番图方程"
+          }
+        ],
+        "steps": [
+          "Because $a$ divides $a,b,c$, it must divide their sum $100$. Write $b=as$ and $c=at$ with $s,t\\ge1$.",
+          "Then $a(1+s+t)=100$, so $s+t=100/a-1$. Positive solutions exist only for divisors $a$ of $100$ with $100/a\\ge3$, namely $1,2,4,5,10,20,25$.",
+          "For fixed $a$, the number of ordered positive pairs $(s,t)$ is $100/a-2$. Summing gives $(100+50+25+20+10+5+4)-2\\cdot7=214-14=200$."
+        ],
+        "stepsZh": [
+          "因为 $a$ 同时整除 $a,b,c$，所以 $a\\mid100$。令 $b=as$、$c=at$，其中 $s,t\\ge1$。",
+          "于是 $a(1+s+t)=100$，即 $s+t=100/a-1$。正整数解要求 $100/a\\ge3$，故 $a$ 只能是 $1,2,4,5,10,20,25$。",
+          "固定 $a$ 时，有序正整数对 $(s,t)$ 的数量为 $100/a-2$。总数为 $(100+50+25+20+10+5+4)-2\\cdot7=200$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q3": {
+    "summary": "Square $ABCD$ has side $13$. Points $E$ and $F$ lie outside the square with $BE=DF=5$ and $AE=CF=12$. Determine $EF^2$.",
+    "summaryZh": "正方形 $ABCD$ 的边长为 $13$。点 $E,F$ 位于正方形外部，且 $BE=DF=5$、$AE=CF=12$。求 $EF^2$。",
+    "answer": "578",
+    "answerZh": "578",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/3",
+    "methods": [
+      {
+        "title": "Build a right isosceles triangle",
+        "titleZh": "构造等腰直角三角形",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Pythagorean theorem",
+            "zh": "勾股定理"
+          },
+          {
+            "en": "Congruent triangles",
+            "zh": "全等三角形"
+          }
+        ],
+        "steps": [
+          "Since $5^2+12^2=13^2$, triangles $AEB$ and $CFD$ are right triangles, with right angles at $E$ and $F$, and are congruent.",
+          "Extend rays $EA$ and $FD$ until they meet at $G$. Complementary-angle relations from the square and the two congruent $5$-$12$-$13$ triangles show that $\\angle AGD=90^\\circ$ and $\\triangle AGD\\cong\\triangle BEA$.",
+          "Consequently $GA=5$ and $GD=12$. Hence $GE=GA+AE=17$ and $GF=GD+DF=17$.",
+          "Triangle $EGF$ is right at $G$, so $EF^2=GE^2+GF^2=17^2+17^2=578$."
+        ],
+        "stepsZh": [
+          "因为 $5^2+12^2=13^2$，三角形 $AEB$ 与 $CFD$ 都是直角三角形，直角分别在 $E,F$，且两三角形全等。",
+          "延长射线 $EA$ 与 $FD$，相交于 $G$。利用正方形的直角和两个全等的 $5$-$12$-$13$ 三角形，可得 $\\angle AGD=90^\\circ$，并且 $\\triangle AGD\\cong\\triangle BEA$。",
+          "因此 $GA=5$、$GD=12$，从而 $GE=GA+AE=17$、$GF=GD+DF=17$。",
+          "三角形 $EGF$ 在 $G$ 处为直角，所以 $EF^2=GE^2+GF^2=17^2+17^2=578$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q4": {
+    "summary": "Every worker needs a fixed amount of time for one widget and another fixed amount for one whoosit. In one hour, $100$ workers make $300$ widgets and $200$ whoosits. In two hours, $60$ workers make $240$ widgets and $300$ whoosits. In three hours, $50$ workers make $150$ widgets and $m$ whoosits. Find $m$.",
+    "summaryZh": "每名工人生产一个 widget 所需时间固定，生产一个 whoosit 所需时间也固定。$100$ 名工人一小时生产 $300$ 个 widget 和 $200$ 个 whoosit；$60$ 名工人两小时生产 $240$ 个 widget 和 $300$ 个 whoosit；$50$ 名工人三小时生产 $150$ 个 widget 和 $m$ 个 whoosit。求 $m$。",
+    "answer": "450",
+    "answerZh": "450",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/4",
+    "methods": [
+      {
+        "title": "Use worker-hours",
+        "titleZh": "用工时建立方程",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Work rates",
+            "zh": "工程问题"
+          },
+          {
+            "en": "Linear systems",
+            "zh": "线性方程组"
+          }
+        ],
+        "steps": [
+          "Let $a,b$ be the worker-hours needed for one widget and one whoosit. The first two situations give $300a+200b=100$ and $240a+300b=120$.",
+          "After simplification, $3a+2b=1$ and $4a+5b=2$. Solving yields $a=1/7$ and $b=2/7$.",
+          "The last situation provides $150$ worker-hours, so $150a+mb=150$. Substitution gives $150/7+2m/7=150$, hence $m=450$."
+        ],
+        "stepsZh": [
+          "设生产一个 widget 和一个 whoosit 分别需要 $a,b$ 个工时。前两种情况给出 $300a+200b=100$、$240a+300b=120$。",
+          "化简为 $3a+2b=1$、$4a+5b=2$，解得 $a=1/7$、$b=2/7$。",
+          "第三种情况共有 $150$ 个工时，所以 $150a+mb=150$。代入得到 $150/7+2m/7=150$，故 $m=450$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q5": {
+    "summary": "On a unit square grid, consider the line $9x+223y=2007$. How many unit squares have interiors wholly below this line and wholly in the first quadrant?",
+    "summaryZh": "在单位方格纸上画直线 $9x+223y=2007$。有多少个单位正方形的内部完全位于该直线下方且完全处于第一象限？",
+    "answer": "888",
+    "answerZh": "888",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/5",
+    "methods": [
+      {
+        "title": "Count crossed lattice squares and use symmetry",
+        "titleZh": "统计穿过的方格并利用对称",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Lattice geometry",
+            "zh": "格点几何"
+          },
+          {
+            "en": "Greatest common divisor",
+            "zh": "最大公因数"
+          },
+          {
+            "en": "Symmetry",
+            "zh": "对称性"
+          }
+        ],
+        "steps": [
+          "The intercepts are $(223,0)$ and $(0,9)$, giving a $223\\times9$ rectangle containing $2007$ unit squares.",
+          "Because $\\gcd(223,9)=1$, the segment contains no interior lattice point. It crosses the interiors of $223+9-1=231$ grid squares.",
+          "The remaining $2007-231=1776$ squares lie wholly on one side of the segment. A $180^\\circ$ rotation about the rectangle center swaps the above and below groups.",
+          "Therefore exactly half, $1776/2=888$, lie wholly below the line."
+        ],
+        "stepsZh": [
+          "直线与两坐标轴交于 $(223,0)$、$(0,9)$，相应的 $223\\times9$ 矩形共有 $2007$ 个单位方格。",
+          "由于 $\\gcd(223,9)=1$，线段不经过内部格点，穿过的方格数为 $223+9-1=231$。",
+          "其余 $2007-231=1776$ 个方格完全位于线段的一侧。绕矩形中心旋转 $180^\\circ$ 会交换直线上方与下方的两组方格。",
+          "因此完全位于直线下方的方格恰有 $1776/2=888$ 个。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q6": {
+    "summary": "A decimal integer $a_1a_2\\cdots a_k$ is parity-monotonic when $a_i<a_{i+1}$ for odd $a_i$, and $a_i>a_{i+1}$ for even $a_i$. How many four-digit parity-monotonic integers are there?",
+    "summaryZh": "若十进制整数 $a_1a_2\\cdots a_k$ 满足：$a_i$ 为奇数时 $a_i<a_{i+1}$，$a_i$ 为偶数时 $a_i>a_{i+1}$，则称其为奇偶单调数。四位奇偶单调整数共有多少个？",
+    "answer": "640",
+    "answerZh": "640",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/6",
+    "methods": [
+      {
+        "title": "Count predecessors digit by digit",
+        "titleZh": "逐位统计可接在前面的数字",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Digit restrictions",
+            "zh": "数位限制"
+          },
+          {
+            "en": "Multiplication principle",
+            "zh": "乘法原理"
+          },
+          {
+            "en": "Parity",
+            "zh": "奇偶性"
+          }
+        ],
+        "steps": [
+          "Fix a following digit $d$. A preceding digit is allowed if it is odd and smaller than $d$, or even and larger than $d$.",
+          "In each pair $(1,2),(3,4),(5,6),(7,8)$ exactly one digit is allowed before $d$. Digits $0$ and $9$ are never allowed predecessors. Thus every $d$ has exactly four predecessors, all nonzero when used as the first digit.",
+          "Choose the final digit in $10$ ways, then choose each preceding digit in $4$ ways. The total is $10\\cdot4^3=640$."
+        ],
+        "stepsZh": [
+          "固定后一位数字 $d$。前一位若为小于 $d$ 的奇数，或大于 $d$ 的偶数，就满足条件。",
+          "在 $(1,2),(3,4),(5,6),(7,8)$ 每一对中，恰有一个数字可放在 $d$ 前面；$0$ 和 $9$ 都不可能作为前驱。因此每个 $d$ 都恰有四个前驱，而且首位自动非零。",
+          "末位有 $10$ 种选择，其前的三位各有 $4$ 种选择，总数为 $10\\cdot4^3=640$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q7": {
+    "summary": "For an integer $k$, exactly $70$ positive multiples $n_i$ of $k$ satisfy $\\lfloor\\sqrt[3]{n_i}\\rfloor=k$. Find the largest value of $n_i/k$.",
+    "summaryZh": "对某个整数 $k$，恰有 $70$ 个 $k$ 的正倍数 $n_i$ 满足 $\\lfloor\\sqrt[3]{n_i}\\rfloor=k$。求 $n_i/k$ 的最大值。",
+    "answer": "553",
+    "answerZh": "553",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/7",
+    "methods": [
+      {
+        "title": "Count multiples in the cube interval",
+        "titleZh": "统计立方区间内的倍数",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Floor function",
+            "zh": "下取整函数"
+          },
+          {
+            "en": "Multiples",
+            "zh": "倍数"
+          },
+          {
+            "en": "Integer intervals",
+            "zh": "整数区间"
+          }
+        ],
+        "steps": [
+          "The floor condition is equivalent to $k^3\\le n<(k+1)^3=k^3+3k^2+3k+1$.",
+          "Writing $n=kq$, the possible integer quotients are $q=k^2,k^2+1,\\ldots,k^2+3k+3$. There are $3k+4$ of them.",
+          "Thus $3k+4=70$, so $k=22$. The largest quotient is $k^2+3k+3=484+66+3=553$."
+        ],
+        "stepsZh": [
+          "下取整条件等价于 $k^3\\le n<(k+1)^3=k^3+3k^2+3k+1$。",
+          "写成 $n=kq$ 后，整数商可取 $q=k^2,k^2+1,\\ldots,k^2+3k+3$，共有 $3k+4$ 个。",
+          "因此 $3k+4=70$，得到 $k=22$。最大商为 $k^2+3k+3=484+66+3=553$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q8": {
+    "summary": "A $4$ by $5$ sheet has full-length line segments drawn parallel to its edges, with total drawn length $2007$. A basic rectangle is bounded by adjacent drawn lines in both directions and contains no drawn segment in its interior. If $N$ is the largest possible number of basic rectangles, find $N\\bmod1000$.",
+    "summaryZh": "在一张 $4\\times5$ 的纸上画若干条与边平行、横贯纸面的线段，所有线段总长度为 $2007$。若一个矩形由两个方向上相邻的已画线围成，且内部不含已画线段，则称为基本矩形。设基本矩形数的最大值为 $N$，求 $N\\bmod1000$。",
+    "answer": "896",
+    "answerZh": "896",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/8",
+    "methods": [
+      {
+        "title": "Optimize the grid dimensions under a length constraint",
+        "titleZh": "在总长度约束下优化网格",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Quadratic optimization",
+            "zh": "二次函数最优化"
+          },
+          {
+            "en": "Modular arithmetic",
+            "zh": "模运算"
+          }
+        ],
+        "steps": [
+          "Let $h$ lines have length $4$ and $v$ lines have length $5$. Then $4h+5v=2007$, while the number of basic rectangles is $(h-1)(v-1)$.",
+          "Set $x=h-1$ and $y=v-1$. Then $4x+5y=1998$, and we maximize $xy=x(1998-4x)/5$. The continuous vertex is at $x=999/4=249.75$.",
+          "Integrality requires $x\\equiv2\\pmod5$. The nearest feasible values are $247$ and $252$; $252$ is closer to the vertex, giving $y=(1998-4\\cdot252)/5=198$.",
+          "Thus $N=252\\cdot198=49896$, whose remainder modulo $1000$ is $896$."
+        ],
+        "stepsZh": [
+          "设长度为 $4$ 的线有 $h$ 条，长度为 $5$ 的线有 $v$ 条，则 $4h+5v=2007$，基本矩形数为 $(h-1)(v-1)$。",
+          "令 $x=h-1$、$y=v-1$，则 $4x+5y=1998$，需最大化 $xy=x(1998-4x)/5$。对应抛物线顶点为 $x=999/4=249.75$。",
+          "整数条件要求 $x\\equiv2\\pmod5$。最接近顶点的候选为 $247,252$，其中 $252$ 更近；此时 $y=(1998-4\\cdot252)/5=198$。",
+          "故 $N=252\\cdot198=49896$，除以 $1000$ 的余数为 $896$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q9": {
+    "summary": "Rectangle $ABCD$ has $AB=63$ and $BC=448$. Points $E\\in AD$ and $F\\in BC$ satisfy $AE=CF=84$. The incircles of $\\triangle BEF$ and $\\triangle DEF$ touch $EF$ at $P$ and $Q$. Find $PQ$.",
+    "summaryZh": "矩形 $ABCD$ 满足 $AB=63$、$BC=448$。点 $E\\in AD$、$F\\in BC$，且 $AE=CF=84$。三角形 $BEF$、$DEF$ 的内切圆分别与 $EF$ 相切于 $P,Q$。求 $PQ$。",
+    "answer": "259",
+    "answerZh": "259",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/9",
+    "methods": [
+      {
+        "title": "Use tangent lengths from the endpoints",
+        "titleZh": "利用端点引圆切线长",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Incircle tangency",
+            "zh": "内切圆切点"
+          },
+          {
+            "en": "Semiperimeter",
+            "zh": "半周长"
+          },
+          {
+            "en": "Pythagorean theorem",
+            "zh": "勾股定理"
+          }
+        ],
+        "steps": [
+          "Using coordinates or the Pythagorean theorem, $BE=DF=\\sqrt{63^2+84^2}=105$, $BF=DE=364$, and $EF=\\sqrt{63^2+280^2}=287$.",
+          "Both triangles therefore have semiperimeter $s=(105+364+287)/2=378$.",
+          "In $\\triangle BEF$, the tangent length from $E$ to the contact point on $EF$ is $EP=s-BF=14$. Similarly, in $\\triangle DEF$, $FQ=s-DE=14$.",
+          "The points lie along $EF$, so $PQ=EF-EP-FQ=287-14-14=259$."
+        ],
+        "stepsZh": [
+          "由坐标或勾股定理，$BE=DF=\\sqrt{63^2+84^2}=105$，$BF=DE=364$，且 $EF=\\sqrt{63^2+280^2}=287$。",
+          "两个三角形的半周长均为 $s=(105+364+287)/2=378$。",
+          "在 $\\triangle BEF$ 中，从 $E$ 引出的切线段长度为 $EP=s-BF=14$；同理，在 $\\triangle DEF$ 中有 $FQ=s-DE=14$。",
+          "三点位于线段 $EF$ 上，所以 $PQ=EF-EP-FQ=287-14-14=259$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q10": {
+    "summary": "Let $S$ have six elements, and choose subsets $A,B\\subseteq S$ independently and uniformly, allowing $A=B$. The probability that $B$ is contained in $A$ or in $S-A$ equals $m/n^r$, where $n$ is prime and $\\gcd(m,n)=1$. Find $m+n+r$.",
+    "summaryZh": "集合 $S$ 有六个元素。独立且等概率地选择子集 $A,B\\subseteq S$，允许 $A=B$。若 $B\\subseteq A$ 或 $B\\subseteq S-A$ 的概率写成 $m/n^r$，其中 $n$ 为素数且 $\\gcd(m,n)=1$，求 $m+n+r$。",
+    "answer": "710",
+    "answerZh": "710",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/10",
+    "methods": [
+      {
+        "title": "Sum over the size of the first subset",
+        "titleZh": "按第一个子集的大小求和",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Subsets",
+            "zh": "子集"
+          },
+          {
+            "en": "Inclusion-exclusion",
+            "zh": "容斥原理"
+          },
+          {
+            "en": "Binomial theorem",
+            "zh": "二项式定理"
+          }
+        ],
+        "steps": [
+          "Fix $A$ with $|A|=k$. There are $2^k$ choices with $B\\subseteq A$ and $2^{6-k}$ choices with $B\\subseteq S-A$; only $B=\\varnothing$ is counted twice.",
+          "Therefore the number of successful ordered pairs is $\\sum_{k=0}^6\\binom6k(2^k+2^{6-k}-1)$. There are $2^{12}$ ordered pairs in all.",
+          "By the binomial theorem, both weighted sums equal $3^6$, while $\\sum\\binom6k=2^6$. Hence the probability is $(2\\cdot3^6-2^6)/2^{12}=697/2^{11}$.",
+          "Thus $(m,n,r)=(697,2,11)$ and $m+n+r=710$."
+        ],
+        "stepsZh": [
+          "固定 $|A|=k$。满足 $B\\subseteq A$ 的选择有 $2^k$ 个，满足 $B\\subseteq S-A$ 的有 $2^{6-k}$ 个；只有空集被重复计算。",
+          "因此成功的有序对数量为 $\\sum_{k=0}^6\\binom6k(2^k+2^{6-k}-1)$，全部有序对共有 $2^{12}$ 个。",
+          "由二项式定理，两个带权和均为 $3^6$，而 $\\sum\\binom6k=2^6$。故概率为 $(2\\cdot3^6-2^6)/2^{12}=697/2^{11}$。",
+          "所以 $(m,n,r)=(697,2,11)$，从而 $m+n+r=710$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q11": {
+    "summary": "Two parallel cylindrical tubes rest on a plane. Their radii are $72$ and $24$. The larger tube rolls without slipping toward and over the fixed smaller tube, then continues on the plane until it has completed exactly one revolution and the same marked point again touches the plane. If its net displacement is $x=a\\pi+b\\sqrt c$ with squarefree $c$, find $a+b+c$.",
+    "summaryZh": "两根平行圆柱管放在平面上，半径分别为 $72$ 和 $24$。大管无滑动地滚向并越过固定不动的小管，再在平面上继续滚动，直到恰好转完一周、原标记点再次接触平面。若净位移为 $x=a\\pi+b\\sqrt c$，其中 $c$ 无平方因子，求 $a+b+c$。",
+    "answer": "179",
+    "answerZh": "179",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/11",
+    "methods": [
+      {
+        "title": "Separate the obstacle arc from flat rolling",
+        "titleZh": "分开计算越过圆柱与平地滚动",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Rolling without slipping",
+            "zh": "无滑动滚动"
+          },
+          {
+            "en": "Arc length",
+            "zh": "弧长"
+          },
+          {
+            "en": "Special right triangles",
+            "zh": "特殊直角三角形"
+          }
+        ],
+        "steps": [
+          "When the large tube touches both the ground and the small tube, the centers are $96$ apart and differ vertically by $48$. Thus their joining segment makes a $30^\\circ$ angle with the horizontal.",
+          "The large center sweeps $120^\\circ$ about the small center, giving horizontal advance $2\\cdot96\\cos30^\\circ=96\\sqrt3$.",
+          "During this crossing, orbital turning contributes $120^\\circ$, and rolling over the radius-$24$ tube contributes another $120^\\circ\\cdot24/72=40^\\circ$. Thus $160^\\circ$ of the large tube's revolution is used.",
+          "The remaining $200^\\circ$ occurs on flat ground and advances $(200/360)(2\\pi\\cdot72)=80\\pi$. Hence $x=80\\pi+96\\sqrt3$ and $a+b+c=80+96+3=179$."
+        ],
+        "stepsZh": [
+          "当大管同时接触地面与小管时，两圆心距离为 $96$，竖直高度差为 $48$，所以圆心连线与水平线成 $30^\\circ$。",
+          "大管圆心绕小管圆心扫过 $120^\\circ$，水平前进量为 $2\\cdot96\\cos30^\\circ=96\\sqrt3$。",
+          "越过小管时，绕行贡献 $120^\\circ$ 转角；在半径 $24$ 的小管上无滑动滚动又贡献 $120^\\circ\\cdot24/72=40^\\circ$，合计使用 $160^\\circ$。",
+          "剩余 $200^\\circ$ 在平地滚动，前进 $(200/360)(2\\pi\\cdot72)=80\\pi$。故 $x=80\\pi+96\\sqrt3$，$a+b+c=179$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q12": {
+    "summary": "An increasing geometric sequence $x_0,x_1,\\ldots$ consists only of integral powers of $3$. Given $\\sum_{n=0}^7\\log_3x_n=308$ and $56\\le\\log_3(\\sum_{n=0}^7x_n)\\le57$, find $\\log_3x_{14}$.",
+    "summaryZh": "递增等比数列 $x_0,x_1,\\ldots$ 的各项都是 $3$ 的整数次幂。已知 $\\sum_{n=0}^7\\log_3x_n=308$，且 $56\\le\\log_3(\\sum_{n=0}^7x_n)\\le57$，求 $\\log_3x_{14}$。",
+    "answer": "091",
+    "answerZh": "091",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/12",
+    "methods": [
+      {
+        "title": "Write the exponents as an arithmetic progression",
+        "titleZh": "把指数写成等差数列",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Geometric sequences",
+            "zh": "等比数列"
+          },
+          {
+            "en": "Logarithms",
+            "zh": "对数"
+          },
+          {
+            "en": "Bounding",
+            "zh": "夹逼估计"
+          }
+        ],
+        "steps": [
+          "Write $x_n=3^{a+bn}$ with integers $a$ and $b\\ge1$. Summing the first eight exponents gives $8a+28b=308$, or $2a+7b=77$.",
+          "The largest of the first eight terms is $x_7=3^{a+7b}$. Also $x_7<\\sum_{n=0}^7x_n<x_7(1+1/3+1/9+\\cdots)<3x_7$.",
+          "Therefore the logarithm of the sum lies strictly between $a+7b$ and $a+7b+1$. The stated interval forces $a+7b=56$.",
+          "Combining with $2a+7b=77$ gives $a=21$, $b=5$. Hence $\\log_3x_{14}=a+14b=21+70=91$, recorded as $091$."
+        ],
+        "stepsZh": [
+          "写成 $x_n=3^{a+bn}$，其中 $a$ 为整数、$b\\ge1$ 为整数。前八项指数和给出 $8a+28b=308$，即 $2a+7b=77$。",
+          "前八项中最大者为 $x_7=3^{a+7b}$。同时 $x_7<\\sum_{n=0}^7x_n<x_7(1+1/3+1/9+\\cdots)<3x_7$。",
+          "所以该和的以 $3$ 为底对数严格位于 $a+7b$ 与 $a+7b+1$ 之间。结合题设区间，只能有 $a+7b=56$。",
+          "与 $2a+7b=77$ 联立得 $a=21$、$b=5$。故 $\\log_3x_{14}=a+14b=91$，按 AIME 格式记为 $091$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q13": {
+    "summary": "A triangular array has $k$ squares in row $k$ for $1\\le k\\le11$. Each non-bottom entry is the sum of the two entries directly below it. The eleven bottom entries are independently chosen as $0$ or $1$. For how many choices is the top entry divisible by $3$?",
+    "summaryZh": "一个三角形数阵的第 $k$ 行有 $k$ 个方格（$1\\le k\\le11$）。除最底行外，每格数字等于其下方相邻两格之和。第十一行的每格独立填 $0$ 或 $1$。有多少种填法使顶格数字能被 $3$ 整除？",
+    "answer": "640",
+    "answerZh": "640",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/13",
+    "methods": [
+      {
+        "title": "Reduce Pascal coefficients modulo three",
+        "titleZh": "把 Pascal 系数模 3 化简",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Pascal triangle",
+            "zh": "Pascal 三角形"
+          },
+          {
+            "en": "Modular arithmetic",
+            "zh": "模运算"
+          },
+          {
+            "en": "Binary choices",
+            "zh": "二元选择"
+          }
+        ],
+        "steps": [
+          "Let the bottom entries be $x_0,\\ldots,x_{10}$. Repeated summation gives the top value $\\sum_{i=0}^{10}\\binom{10}{i}x_i$.",
+          "Modulo $3$, $(1+t)^3\\equiv1+t^3$, so $(1+t)^9\\equiv1+t^9$. Multiplying by $1+t$ gives $(1+t)^{10}\\equiv1+t+t^9+t^{10}$.",
+          "Thus only $x_0+x_1+x_9+x_{10}$ matters modulo $3$. Its value is divisible by $3$ exactly when the four bits contain either zero or three ones, giving $1+\\binom43=5$ choices.",
+          "The other seven bits are free, so the total is $5\\cdot2^7=640$."
+        ],
+        "stepsZh": [
+          "设最底行数字为 $x_0,\\ldots,x_{10}$。逐层求和后，顶格数字为 $\\sum_{i=0}^{10}\\binom{10}{i}x_i$。",
+          "模 $3$ 时，$(1+t)^3\\equiv1+t^3$，从而 $(1+t)^9\\equiv1+t^9$；再乘 $1+t$ 得 $(1+t)^{10}\\equiv1+t+t^9+t^{10}$。",
+          "所以模 $3$ 只需考虑 $x_0+x_1+x_9+x_{10}$。四个二元数之和能被 $3$ 整除，当且仅当其中有零个或三个 $1$，共有 $1+\\binom43=5$ 种。",
+          "其余七个位置任意，因此总数为 $5\\cdot2^7=640$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q14": {
+    "summary": "A real-coefficient polynomial satisfies $f(0)=1$, $f(2)+f(3)=125$, and $f(x)f(2x^2)=f(2x^3+x)$ for every $x$. Find $f(5)$.",
+    "summaryZh": "实系数多项式 $f$ 满足 $f(0)=1$、$f(2)+f(3)=125$，并且对所有 $x$ 有 $f(x)f(2x^2)=f(2x^3+x)$。求 $f(5)$。",
+    "answer": "676",
+    "answerZh": "676",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/14",
+    "methods": [
+      {
+        "title": "Classify all roots of the functional equation",
+        "titleZh": "由函数方程刻画全部根",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Polynomial roots",
+            "zh": "多项式根"
+          },
+          {
+            "en": "Complex numbers",
+            "zh": "复数"
+          },
+          {
+            "en": "Functional equations",
+            "zh": "函数方程"
+          }
+        ],
+        "steps": [
+          "The numerical condition rules out a constant polynomial. Comparing leading terms in the functional equation shows that $f$ is monic. If $\\lambda$ is a root, then $2\\lambda^3+\\lambda$ is also a root.",
+          "A root with $|\\lambda|>1$ would generate roots of strictly increasing modulus, impossible for a polynomial. Hence all roots have modulus at most $1$. Since $f$ is monic and $f(0)=1$, the product of root moduli is $1$, so every root actually has modulus $1$.",
+          "The image root must also have modulus $1$, giving $|2\\lambda^3+\\lambda|=|2\\lambda^2+1|=1$. With $|\\lambda|=1$, this forces $\\lambda^2=-1$.",
+          "Real coefficients pair $i$ and $-i$ with equal multiplicity, so $f(x)=(x^2+1)^n$. Then $5^n+10^n=125$, yielding $n=2$. Therefore $f(5)=26^2=676$."
+        ],
+        "stepsZh": [
+          "数值条件排除常数多项式。比较函数方程两边最高次项可知 $f$ 为首一多项式。若 $\\lambda$ 是根，则 $2\\lambda^3+\\lambda$ 也是根。",
+          "若某根满足 $|\\lambda|>1$，反复映射会产生模严格递增的无穷多个根，与多项式矛盾。因此所有根的模至多为 $1$。又因 $f$ 首一且 $f(0)=1$，全部根模的乘积为 $1$，所以每个根的模都等于 $1$。",
+          "映射后的根也必须有模 $1$，故 $|2\\lambda^3+\\lambda|=|2\\lambda^2+1|=1$。结合 $|\\lambda|=1$，可推出 $\\lambda^2=-1$。",
+          "实系数使 $i,-i$ 成共轭对且重数相同，所以 $f(x)=(x^2+1)^n$。由 $5^n+10^n=125$ 得 $n=2$，于是 $f(5)=26^2=676$。"
+        ]
+      }
+    ]
+  },
+  "aime-2007ii-q15": {
+    "summary": "Inside a triangle with side lengths $13,14,15$, four equal circles are drawn. Three circles are tangent to the two sides at the corresponding vertices, and the fourth is externally tangent to all three. If their common radius is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在边长为 $13,14,15$ 的三角形内部画四个等圆。其中三个圆分别与各顶点相邻的两边相切，第四个圆与前三个圆都外切。若公共半径为最简分数 $m/n$，求 $m+n$。",
+    "answer": "389",
+    "answerZh": "389",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2007II/problem/15",
+    "methods": [
+      {
+        "title": "Use the homothetic triangle of circle centers",
+        "titleZh": "利用圆心三角形的位似",
+        "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+        "topics": [
+          {
+            "en": "Homothety",
+            "zh": "位似"
+          },
+          {
+            "en": "Inradius and circumradius",
+            "zh": "内切圆与外接圆半径"
+          },
+          {
+            "en": "Heron formula",
+            "zh": "海伦公式"
+          }
+        ],
+        "steps": [
+          "Let the common radius be $x$, and let $r,R$ be the inradius and circumradius of the original triangle. The centers of the three vertex circles lie on the angle bisectors.",
+          "Their triangle is homothetic to the original triangle about the incenter, with scale factor $(r-x)/r$. Its circumradius is therefore $R(r-x)/r$.",
+          "The fourth circle is tangent to all three equal circles, so its center is the circumcenter of the center triangle and its distance to each vertex is $2x$. Hence $2x=R(r-x)/r$.",
+          "For the $13$-$14$-$15$ triangle, $s=21$ and Heron's formula gives area $84$. Thus $r=84/21=4$ and $R=(13\\cdot14\\cdot15)/(4\\cdot84)=65/8$.",
+          "Solving $2x=(65/8)(4-x)/4$ gives $x=260/129$. The fraction is reduced, so $m+n=260+129=389$."
+        ],
+        "stepsZh": [
+          "设公共半径为 $x$，原三角形的内切圆、外接圆半径分别为 $r,R$。三个顶点圆的圆心都位于相应角平分线上。",
+          "这三个圆心组成的三角形以原三角形内心为位似中心，位似比为 $(r-x)/r$，故其外接圆半径为 $R(r-x)/r$。",
+          "第四个等圆与前三圆均外切，因此其圆心是圆心三角形的外心，到三个顶点圆心的距离均为 $2x$。所以 $2x=R(r-x)/r$。",
+          "对 $13$-$14$-$15$ 三角形，半周长 $s=21$，海伦公式给出面积 $84$。于是 $r=84/21=4$，且 $R=(13\\cdot14\\cdot15)/(4\\cdot84)=65/8$。",
+          "解方程 $2x=(65/8)(4-x)/4$ 得 $x=260/129$。分数已最简，所以 $m+n=389$。"
+        ]
+      }
+    ]
+  }
+}
