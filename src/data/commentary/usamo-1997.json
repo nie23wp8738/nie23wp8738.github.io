@@ -1,0 +1,182 @@
+{
+  "usamo-1997-q1": {
+    "summary": "Let $p_1,p_2,p_3,\\ldots$ be the primes in increasing order and let $0<x_0<1$. For $k\\ge1$, set $x_k=0$ if $x_{k-1}=0$, and otherwise set $$x_k=\\left\\{\\frac{p_k}{x_{k-1}}\\right\\},$$ where braces denote fractional part. Determine all $x_0$ for which the sequence eventually reaches $0$.",
+    "summaryZh": "设 $p_1,p_2,p_3,\\ldots$ 为依次排列的素数，且 $0<x_0<1$。对 $k\\ge1$，若 $x_{k-1}=0$，令 $x_k=0$；否则令 $$x_k=\\left\\{\\frac{p_k}{x_{k-1}}\\right\\},$$ 其中花括号表示小数部分。求所有使该数列最终到达 $0$ 的 $x_0$。",
+    "answer": "Exactly the rational numbers $x_0\\in(0,1)$.",
+    "answerZh": "恰好是区间 $(0,1)$ 内的所有有理数。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1997-notes.pdf#page=3",
+    "methods": [{
+      "title": "Track irrationality or the reduced denominator",
+      "titleZh": "追踪无理性或最简分母",
+      "credit": "MAA USAMO 1997 problem; original bilingual exposition by DR.WANG, independently checked against Evan Chen's USAMO 1997 solution notes.",
+      "topics": [
+        {"en": "Rational numbers", "zh": "有理数"},
+        {"en": "Fractional parts", "zh": "小数部分"},
+        {"en": "Infinite descent", "zh": "无穷递降"}
+      ],
+      "steps": [
+        "If $x_{k-1}$ is irrational, then $p_k/x_{k-1}$ is irrational. Subtracting its integer part leaves an irrational number, so $x_k$ is irrational and in particular is not $0$. Thus an irrational $x_0$ can never lead to $0$.",
+        "Conversely, suppose $x_{k-1}=a/b$ in lowest terms, where $0<a<b$. Then $$\\frac{p_k}{x_{k-1}}=\\frac{p_kb}{a}.$$ Its fractional part is either $0$, or a rational number whose reduced denominator divides $a$.",
+        "If the fractional part is nonzero, its denominator is therefore at most $a<b$, strictly smaller than the preceding reduced denominator $b$. Hence, until the sequence reaches $0$, the positive integer denominators strictly decrease.",
+        "Such a descent cannot continue indefinitely. Every rational $x_0\\in(0,1)$ must therefore produce $x_k=0$ after finitely many steps. Combining both directions gives exactly the rational starting values."
+      ],
+      "stepsZh": [
+        "若 $x_{k-1}$ 为无理数，则 $p_k/x_{k-1}$ 仍为无理数；减去其整数部分后仍是无理数，所以 $x_k$ 不可能为 $0$。因此无理的 $x_0$ 永远不会使数列到达 $0$。",
+        "反之，设 $x_{k-1}=a/b$ 已约成最简分数，其中 $0<a<b$。则 $$\\frac{p_k}{x_{k-1}}=\\frac{p_kb}{a}.$$ 它的小数部分要么为 $0$，要么是一个最简分母整除 $a$ 的有理数。",
+        "若该小数部分非零，其分母至多为 $a<b$，严格小于前一项的最简分母 $b$。所以在到达 $0$ 之前，各项的正整数分母严格递减。",
+        "正整数不可能无限严格递减，因此每个 $(0,1)$ 内的有理数 $x_0$ 都会在有限步后产生 $x_k=0$。结合两方向，答案恰为所有有理起点。"
+      ]
+    }]
+  },
+  "usamo-1997-q2": {
+    "summary": "Let $ABC$ be a triangle. Choose noncollinear points $D,E,F$ on the perpendicular bisectors of $BC,CA,AB$, respectively. Prove that the line through $A$ perpendicular to $EF$, the line through $B$ perpendicular to $FD$, and the line through $C$ perpendicular to $DE$ are concurrent.",
+    "summaryZh": "设 $ABC$ 为三角形。分别在 $BC,CA,AB$ 的垂直平分线上取不共线的点 $D,E,F$。证明：过 $A$ 且垂直于 $EF$ 的直线、过 $B$ 且垂直于 $FD$ 的直线以及过 $C$ 且垂直于 $DE$ 的直线共点。",
+    "answer": "The three lines concur at the radical centre of three circles centred at $D,E,F$.",
+    "answerZh": "三条直线共点于以 $D,E,F$ 为圆心的三个圆的根心。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1997-notes.pdf#page=4",
+    "methods": [{
+      "title": "Interpret the lines as radical axes",
+      "titleZh": "把三条直线解释为根轴",
+      "credit": "MAA USAMO 1997 problem; original bilingual exposition by DR.WANG, expanded and independently checked from Evan Chen's USAMO 1997 notes.",
+      "topics": [
+        {"en": "Radical axes", "zh": "根轴"},
+        {"en": "Perpendicular bisectors", "zh": "垂直平分线"},
+        {"en": "Concurrency", "zh": "共点"}
+      ],
+      "steps": [
+        "Because $D$ lies on the perpendicular bisector of $BC$, we have $DB=DC$. Define $\\omega_D$ to be the circle with centre $D$ through $B$ and $C$. Similarly, let $\\omega_E$ be the circle with centre $E$ through $C,A$, and let $\\omega_F$ be the circle with centre $F$ through $A,B$.",
+        "The point $A$ belongs to both $\\omega_E$ and $\\omega_F$. Their radical axis therefore passes through $A$; it is also perpendicular to the line of centres $EF$. Hence it is exactly the line through $A$ perpendicular to $EF$.",
+        "In the same way, the line through $B$ perpendicular to $FD$ is the radical axis of $\\omega_F$ and $\\omega_D$, while the line through $C$ perpendicular to $DE$ is the radical axis of $\\omega_D$ and $\\omega_E$.",
+        "Since the centres $D,E,F$ are noncollinear, these three radical axes have a unique radical centre. Therefore the three required lines are concurrent."
+      ],
+      "stepsZh": [
+        "因为 $D$ 位于 $BC$ 的垂直平分线上，所以 $DB=DC$。定义 $\\omega_D$ 为以 $D$ 为圆心并经过 $B,C$ 的圆。类似地，令 $\\omega_E$ 为以 $E$ 为圆心并经过 $C,A$ 的圆，令 $\\omega_F$ 为以 $F$ 为圆心并经过 $A,B$ 的圆。",
+        "点 $A$ 同时位于 $\\omega_E$ 与 $\\omega_F$ 上，所以两圆根轴经过 $A$；根轴又垂直于圆心连线 $EF$。因此它正是过 $A$ 且垂直于 $EF$ 的直线。",
+        "同理，过 $B$ 且垂直于 $FD$ 的直线是 $\\omega_F,\\omega_D$ 的根轴；过 $C$ 且垂直于 $DE$ 的直线是 $\\omega_D,\\omega_E$ 的根轴。",
+        "由于圆心 $D,E,F$ 不共线，这三个圆的三条两两根轴交于唯一根心。因此题设三条直线共点。"
+      ]
+    }]
+  },
+  "usamo-1997-q3": {
+    "summary": "Prove that for every integer $n$ there is a unique polynomial $Q$ whose coefficients all belong to $\\{0,1,\\ldots,9\\}$ and for which $$Q(-2)=Q(-5)=n.$$",
+    "summaryZh": "证明：对每个整数 $n$，都唯一存在一个所有系数均属于 $\\{0,1,\\ldots,9\\}$ 的多项式 $Q$，使得 $$Q(-2)=Q(-5)=n.$$",
+    "answer": "Such a polynomial exists and is unique for every integer $n$; its digits are generated by the simultaneous base $-2$ and base $-5$ recursion below.",
+    "answerZh": "对每个整数 $n$，这样的多项式都存在且唯一；其系数由下面同时针对 $-2$ 与 $-5$ 的递推唯一生成。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1997-notes.pdf#page=5",
+    "methods": [{
+      "title": "Chinese-remainder digits and a finite descent",
+      "titleZh": "中国剩余定理选位与有限递降",
+      "credit": "MAA USAMO 1997 problem; original bilingual exposition by DR.WANG. The digit recursion follows Evan Chen's notes; the terminating finite-state verification is written out explicitly here and checked independently.",
+      "topics": [
+        {"en": "Chinese remainder theorem", "zh": "中国剩余定理"},
+        {"en": "Polynomial representations", "zh": "多项式表示"},
+        {"en": "Finite descent", "zh": "有限递降"}
+      ],
+      "steps": [
+        "Start with $b_0=c_0=n$. Given integers $b_r,c_r$, choose the unique digit $d_r\\in\\{0,1,\\ldots,9\\}$ satisfying $$d_r\\equiv b_r\\pmod2,\\qquad d_r\\equiv c_r\\pmod5,$$ and put $$b_{r+1}=\\frac{b_r-d_r}{-2},\\qquad c_{r+1}=\\frac{c_r-d_r}{-5}.\\tag{1}$$ Existence and uniqueness of $d_r$ follow from the Chinese remainder theorem modulo $10$.",
+        "The congruence $b_r\\equiv c_r\\pmod3$ is preserved, because $-2\\equiv-5\\equiv1\\pmod3$; it holds initially since $b_0=c_0$. Moreover, if $|b_r|>9$, then $|b_{r+1}|\\le(|b_r|+9)/2<|b_r|$, and if $|c_r|>2$, then $|c_{r+1}|\\le(|c_r|+9)/5<|c_r|$. Hence the recursion eventually enters the finite region $|b|\\le9$, $|c|\\le2$.",
+        "For completeness, every admissible nonzero state in that region flows to $(0,0)$. Grouping states with the same successor, the complete transition list is $$\\begin{aligned}(-9,0),(-8,1),(-7,2)&\\to(7,1),\\\\(-8,-2),(-7,-1)&\\to(8,2),\\\\(-6,0)&\\to(3,0),\\\\(-5,-2),(-4,-1),(-3,0),(-2,1),(-1,2)&\\to(4,1),\\\\(-5,1),(-4,2)&\\to(3,0),\\\\(-2,-2),(-1,-1)&\\to(5,2),\\\\(1,-2),(2,-1)&\\to(1,1),\\\\(1,1),(2,2)&\\to(0,0),\\\\(3,0),(4,1),(5,2)&\\to(1,1),\\\\(4,-2),(5,-1)&\\to(2,2),\\\\(6,0)&\\to(-3,0),\\\\(7,-2),(8,-1),(9,0)&\\to(-2,1),\\\\(7,1),(8,2)&\\to(-3,0).\\end{aligned}$$ Each arrow is obtained directly from (1), so all paths end at $(0,0)$. Thus $d_r=0$ for all sufficiently large $r$.",
+        "Let $Q(x)=\\sum_{r\\ge0}d_rx^r$; the preceding step makes this a polynomial. Iterating (1) gives $$n=d_0+d_1(-2)+\\cdots+d_{R-1}(-2)^{R-1}+b_R(-2)^R,$$ and the analogous identity with $-5,c_R$. For large $R$, $b_R=c_R=0$, hence $Q(-2)=Q(-5)=n$.",
+        "Finally, any polynomial satisfying the two evaluations must have constant coefficient congruent to $n$ modulo both $2$ and $5$, so its constant digit is the uniquely determined $d_0$. After subtracting $d_0$ and dividing the two identities by $-2$ and $-5$, the same argument determines $d_1$, then $d_2$, and so on. Therefore $Q$ is unique."
+      ],
+      "stepsZh": [
+        "从 $b_0=c_0=n$ 开始。已知整数 $b_r,c_r$ 后，取唯一的数字 $d_r\\in\\{0,1,\\ldots,9\\}$，使 $$d_r\\equiv b_r\\pmod2,\\qquad d_r\\equiv c_r\\pmod5,$$ 并定义 $$b_{r+1}=\\frac{b_r-d_r}{-2},\\qquad c_{r+1}=\\frac{c_r-d_r}{-5}.\\tag{1}$$ 模 $10$ 的中国剩余定理保证 $d_r$ 存在且唯一。",
+        "同余关系 $b_r\\equiv c_r\\pmod3$ 在递推中保持，因为 $-2\\equiv-5\\equiv1\\pmod3$；初始时它显然成立。此外，若 $|b_r|>9$，则 $|b_{r+1}|\\le(|b_r|+9)/2<|b_r|$；若 $|c_r|>2$，则 $|c_{r+1}|\\le(|c_r|+9)/5<|c_r|$。所以递推最终进入有限区域 $|b|\\le9,|c|\\le2$。",
+        "为完整起见，把该区域内所有满足同余条件的非零状态列出；按相同后继合并后，完整转移表为 $$\\begin{aligned}(-9,0),(-8,1),(-7,2)&\\to(7,1),\\\\(-8,-2),(-7,-1)&\\to(8,2),\\\\(-6,0)&\\to(3,0),\\\\(-5,-2),(-4,-1),(-3,0),(-2,1),(-1,2)&\\to(4,1),\\\\(-5,1),(-4,2)&\\to(3,0),\\\\(-2,-2),(-1,-1)&\\to(5,2),\\\\(1,-2),(2,-1)&\\to(1,1),\\\\(1,1),(2,2)&\\to(0,0),\\\\(3,0),(4,1),(5,2)&\\to(1,1),\\\\(4,-2),(5,-1)&\\to(2,2),\\\\(6,0)&\\to(-3,0),\\\\(7,-2),(8,-1),(9,0)&\\to(-2,1),\\\\(7,1),(8,2)&\\to(-3,0).\\end{aligned}$$ 每个箭头都可直接由 (1) 验算，因此所有路径最终到达 $(0,0)$。故充分大的 $r$ 都有 $d_r=0$。",
+        "令 $Q(x)=\\sum_{r\\ge0}d_rx^r$；上一步保证它实际上是多项式。反复使用 (1)，得到 $$n=d_0+d_1(-2)+\\cdots+d_{R-1}(-2)^{R-1}+b_R(-2)^R,$$ 对 $-5,c_R$ 也有完全相同的恒等式。取充分大的 $R$，有 $b_R=c_R=0$，从而 $Q(-2)=Q(-5)=n$。",
+        "最后，任何满足两次代入条件的多项式，其常数项必须同时模 $2$、模 $5$ 与 $n$ 同余，所以只能是唯一确定的 $d_0$。减去 $d_0$ 后分别将两个等式除以 $-2,-5$，同一论证又唯一确定 $d_1$，再依次确定后续各位。因此 $Q$ 唯一。"
+      ]
+    }]
+  },
+  "usamo-1997-q4": {
+    "summary": "A clipping of a convex $n$-gon replaces two consecutive sides $AB,BC$ by $AM,MN,NC$, where $M,N$ are the midpoints of $AB,BC$; equivalently, triangle $MBN$ is removed. Starting from a regular hexagon $P_6$ of area $1$, perform one clipping at each stage to obtain $P_7,P_8,\\ldots$. Prove that every resulting $P_n$ has area greater than $1/3$.",
+    "summaryZh": "对凸 $n$ 边形作一次“剪角”，是把相邻两边 $AB,BC$ 替换为 $AM,MN,NC$，其中 $M,N$ 分别为 $AB,BC$ 的中点；等价地，剪去三角形 $MBN$。从面积为 $1$ 的正六边形 $P_6$ 出发，每一步任意剪角得到 $P_7,P_8,\\ldots$。证明所有所得 $P_n$ 的面积都大于 $1/3$。",
+    "answer": "Every $P_n$ retains the central region $\\triangle ACE\\cap\\triangle BDF$ of the original regular hexagon, whose area is $1/3$; it also retains positive area outside that region.",
+    "answerZh": "每个 $P_n$ 都保留原正六边形的中央区域 $\\triangle ACE\\cap\\triangle BDF$，该区域面积为 $1/3$；同时还保留其外的正面积部分。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1997-notes.pdf#page=7",
+    "methods": [{
+      "title": "Foundations of edges protect the central hexagon",
+      "titleZh": "用边的“基础”保护中央六边形",
+      "credit": "MAA USAMO 1997 problem; original bilingual exposition by DR.WANG, with the foundation invariant expanded from Evan Chen's notes and checked geometrically.",
+      "topics": [
+        {"en": "Geometric invariants", "zh": "几何不变量"},
+        {"en": "Convex polygons", "zh": "凸多边形"},
+        {"en": "Area", "zh": "面积"}
+      ],
+      "steps": [
+        "Label the original regular hexagon $ABCDEF$. Assign to each original side its own one-element foundation. Whenever two adjacent current sides are clipped, let the new segment joining their midpoints have as its foundation the union of their foundations; the two retained half-sides keep their old foundations.",
+        "Invariant: the union of the foundations of any two adjacent current sides contains at most two adjacent original sides. This is true initially. During a clipping, the only new adjacent pairs involve the new midpoint segment, and their foundation union is exactly the union belonging to the two sides just clipped, so induction proves the invariant.",
+        "A second induction gives the geometric meaning: if a current side has foundation contained in two adjacent original sides, say $AB,BC$, then that side lies in $\\triangle ABC$. It is true for original sides; a new midpoint segment joins two points already in the convex triangle $ABC$, so it remains in that triangle.",
+        "Consequently every removed clipping triangle is contained in one of the six original corner triangles $ABC,BCD,CDE,DEF,EFA,FAB$. Each such corner triangle lies on the outer side of one edge of one of the two alternate-vertex triangles $\\triangle ACE$ and $\\triangle BDF$. Therefore no clipping removes any interior point of $$K=\\triangle ACE\\cap\\triangle BDF.$$",
+        "The three long diagonals in each alternate-vertex triangle form a Star of David. A direct subdivision into congruent equilateral triangles (or a coordinate-area calculation) shows that its central hexagon $K$ has one third of the area of the original regular hexagon. Hence $[K]=1/3$.",
+        "Finally, equality of areas would force the convex polygons $P_n$ and $K$ to coincide. Every vertex created after finitely many clippings is obtained by repeated midpoint operations, so its affine coordinates relative to the original vertices are dyadic rationals. But the vertices of $K$ are trisection points of the Star-of-David diagonals and have a coefficient $1/3$. Thus $P_n\\ne K$ at every finite stage, and $[P_n]>[K]=1/3$ for every $n\\ge6$."
+      ],
+      "stepsZh": [
+        "把原正六边形记为 $ABCDEF$。给每条原始边赋予只含自身的“基础”。每次剪去两条相邻现有边的公共顶点时，新出现的中点连线的基础定义为这两条边基础的并；保留下来的两条半边仍沿用原基础。",
+        "不变量：任意两条相邻现有边的基础之并，至多包含两条相邻的原始边。初始时显然成立。一次剪角后，只有含新中点连线的相邻边对是新的，而它们的基础之并正是被剪两边原来基础的并，所以归纳成立。",
+        "再归纳可得其几何含义：若一条现有边的基础包含于两条相邻原始边（例如 $AB,BC$），则该边位于 $\\triangle ABC$ 内。原始边满足此性质；新中点连线连接凸三角形 $ABC$ 内的两点，仍完全位于其中。",
+        "因此每次剪去的三角形都包含在六个原始角部三角形 $ABC,BCD,CDE,DEF,EFA,FAB$ 之一中。每个角部三角形都位于两个隔点三角形 $\\triangle ACE,\\triangle BDF$ 的某条边的外侧。因此任何剪角都不会删去 $$K=\\triangle ACE\\cap\\triangle BDF$$ 的内部点。",
+        "两个隔点三角形的六条边组成六芒星。把图形分割成全等小等边三角形（或直接用坐标计算面积），可得中央六边形 $K$ 的面积是原正六边形面积的三分之一。因此 $[K]=1/3$。",
+        "最后，若面积恰好相等，则包含 $K$ 的凸多边形 $P_n$ 必须与 $K$ 完全重合。有限次剪角后出现的每个顶点都是反复取中点得到的，因此它相对于原顶点的仿射坐标都是二进有理数；而 $K$ 的顶点是六芒星对角线的三等分点，坐标中含系数 $1/3$。所以任意有限步都有 $P_n\\ne K$，从而对每个 $n\\ge6$，$[P_n]>[K]=1/3$。"
+      ]
+    }]
+  },
+  "usamo-1997-q5": {
+    "summary": "For positive real numbers $a,b,c$, prove $$\\frac1{a^3+b^3+abc}+\\frac1{b^3+c^3+abc}+\\frac1{c^3+a^3+abc}\\le\\frac1{abc}.$$",
+    "summaryZh": "设 $a,b,c$ 为正实数。证明 $$\\frac1{a^3+b^3+abc}+\\frac1{b^3+c^3+abc}+\\frac1{c^3+a^3+abc}\\le\\frac1{abc}.$$",
+    "answer": "The inequality holds, with equality exactly when $a=b=c$.",
+    "answerZh": "不等式成立，且等号恰在 $a=b=c$ 时取得。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1997-notes.pdf#page=8",
+    "methods": [{
+      "title": "Factor the sum-of-cubes lower bound",
+      "titleZh": "利用立方和的因式下界",
+      "credit": "MAA USAMO 1997 problem; original bilingual exposition by DR.WANG, independently checked against Evan Chen's USAMO 1997 solution notes.",
+      "topics": [
+        {"en": "Inequalities", "zh": "不等式"},
+        {"en": "Sum of cubes", "zh": "立方和"},
+        {"en": "Cyclic sums", "zh": "轮换和"}
+      ],
+      "steps": [
+        "For positive $a,b$, $$a^3+b^3-ab(a+b)=(a+b)(a-b)^2\\ge0,$$ so $a^3+b^3\\ge ab(a+b)$.",
+        "Therefore $$a^3+b^3+abc\\ge ab(a+b+c),$$ and hence $$\\frac1{a^3+b^3+abc}\\le\\frac1{ab(a+b+c)}=\\frac{c}{abc(a+b+c)}.$$",
+        "Apply the same estimate cyclically and add: $$\\sum_{\\rm cyc}\\frac1{a^3+b^3+abc}\\le\\frac{a+b+c}{abc(a+b+c)}=\\frac1{abc}.$$",
+        "Equality in all three estimates requires $a=b$, $b=c$, and $c=a$, so equality occurs exactly when $a=b=c$."
+      ],
+      "stepsZh": [
+        "对正数 $a,b$，有 $$a^3+b^3-ab(a+b)=(a+b)(a-b)^2\\ge0,$$ 所以 $a^3+b^3\\ge ab(a+b)$。",
+        "于是 $$a^3+b^3+abc\\ge ab(a+b+c),$$ 从而 $$\\frac1{a^3+b^3+abc}\\le\\frac1{ab(a+b+c)}=\\frac{c}{abc(a+b+c)}.$$",
+        "对另外两项作轮换同样估计并相加，得到 $$\\sum_{\\rm cyc}\\frac1{a^3+b^3+abc}\\le\\frac{a+b+c}{abc(a+b+c)}=\\frac1{abc}.$$",
+        "三个估计同时取等要求 $a=b$、$b=c$、$c=a$，所以等号恰在 $a=b=c$ 时成立。"
+      ]
+    }]
+  },
+  "usamo-1997-q6": {
+    "summary": "A sequence of nonnegative integers $a_1,a_2,\\ldots,a_{1997}$ satisfies $$a_i+a_j\\le a_{i+j}\\le a_i+a_j+1$$ whenever $i,j\\ge1$ and $i+j\\le1997$. Prove that there is a real number $x$ such that $$a_n=\\lfloor nx\\rfloor\\qquad(1\\le n\\le1997).$$",
+    "summaryZh": "非负整数列 $a_1,a_2,\\ldots,a_{1997}$ 满足：只要 $i,j\\ge1$ 且 $i+j\\le1997$，就有 $$a_i+a_j\\le a_{i+j}\\le a_i+a_j+1.$$ 证明存在实数 $x$，使 $$a_n=\\lfloor nx\\rfloor\\qquad(1\\le n\\le1997).$$",
+    "answer": "Such an $x$ exists; one may take $x=\\max_{1\\le m\\le1997}a_m/m$.",
+    "answerZh": "这样的 $x$ 存在；可以取 $x=\\max_{1\\le m\\le1997}a_m/m$。",
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-1997-notes.pdf#page=9",
+    "methods": [{
+      "title": "Compare all lower and upper endpoint fractions",
+      "titleZh": "比较所有区间的左右端点分数",
+      "credit": "MAA USAMO 1997 problem; original bilingual exposition by DR.WANG. The proof uses the direct induction on index sums recorded in the classical published solution and was independently checked against the defining inequalities.",
+      "topics": [
+        {"en": "Floor functions", "zh": "取整函数"},
+        {"en": "Induction", "zh": "归纳法"},
+        {"en": "Interval intersection", "zh": "区间交"}
+      ],
+      "steps": [
+        "It is enough to prove that for every $m,n\\in\\{1,\\ldots,1997\\}$, $$\\frac{a_m}{m}<\\frac{a_n+1}{n},\\qquad\\text{equivalently}\\qquad na_m<ma_n+m.\\tag{1}$$ We prove (1) by induction on $m+n$. The case $m=n$ is immediate.",
+        "Assume first that $m<n$. By induction applied to $(m,n-m)$, $$(n-m)a_m<m a_{n-m}+m.$$ Also the lower defining bound gives $a_n\\ge a_m+a_{n-m}$, so $$ma_m\\le ma_n-ma_{n-m}.$$ Adding the last two inequalities yields $na_m<ma_n+m$.",
+        "Now assume $m>n$. By induction applied to $(m-n,n)$, $$n a_{m-n}<(m-n)a_n+(m-n).$$ The upper defining bound gives $a_m\\le a_n+a_{m-n}+1$. Multiplying it by $n$ and substituting the preceding strict estimate gives $$na_m\\le na_n+n a_{m-n}+n<ma_n+m.$$ Thus (1) holds in every case.",
+        "Let $$x=\\max_{1\\le m\\le1997}\\frac{a_m}{m}.$$ From (1), for every $n$ we have $$\\frac{a_n}{n}\\le x<\\frac{a_n+1}{n}.$$ Multiplying by $n$ gives $a_n\\le nx<a_n+1$, hence $a_n=\\lfloor nx\\rfloor$ simultaneously for all $n$."
+      ],
+      "stepsZh": [
+        "只需证明对任意 $m,n\\in\\{1,\\ldots,1997\\}$，都有 $$\\frac{a_m}{m}<\\frac{a_n+1}{n},\\qquad\\text{等价地}\\qquad na_m<ma_n+m.\\tag{1}$$ 对 $m+n$ 作归纳；当 $m=n$ 时结论显然。",
+        "先设 $m<n$。对指标对 $(m,n-m)$ 使用归纳假设，得到 $$(n-m)a_m<m a_{n-m}+m.$$ 又由题设下界 $a_n\\ge a_m+a_{n-m}$，所以 $$ma_m\\le ma_n-ma_{n-m}.$$ 两式相加即得 $na_m<ma_n+m$。",
+        "再设 $m>n$。对 $(m-n,n)$ 使用归纳假设，得到 $$n a_{m-n}<(m-n)a_n+(m-n).$$ 题设上界给出 $a_m\\le a_n+a_{m-n}+1$。两边乘 $n$ 并代入上面的严格估计，得 $$na_m\\le na_n+n a_{m-n}+n<ma_n+m.$$ 因而 (1) 对所有情形成立。",
+        "令 $$x=\\max_{1\\le m\\le1997}\\frac{a_m}{m}.$$ 由 (1)，对每个 $n$ 都有 $$\\frac{a_n}{n}\\le x<\\frac{a_n+1}{n}.$$ 乘以 $n$ 得 $a_n\\le nx<a_n+1$，所以所有 $n$ 同时满足 $a_n=\\lfloor nx\\rfloor$。"
+      ]
+    }]
+  }
+}
