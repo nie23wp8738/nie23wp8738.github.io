@@ -1,0 +1,377 @@
+{
+  "aime-2010ii-q1": {
+    "summary": "Let $N$ be the greatest multiple of $36$ whose digits are all even and pairwise distinct. Find the remainder when $N$ is divided by $1000$.",
+    "summaryZh": "设 $N$ 是满足下列条件的最大整数：$N$ 是 $36$ 的倍数，所有数位均为偶数且两两不同。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "640",
+    "answerZh": "640",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/1",
+    "methods": [{
+      "title": "Use divisibility by 4 and 9",
+      "titleZh": "结合被 4 与 9 整除的判据",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Divisibility","zh":"整除性"},{"en":"Digit construction","zh":"数位构造"}],
+      "steps": [
+        "The available digits are $0,2,4,6,8$. Their total is $20$, so a multiple of $9$ cannot use all five. A valid digit sum is even and divisible by $9$, hence must be $18$.",
+        "The only possible digit sets with sum $18$ are $\\{4,6,8\\}$ and $\\{0,4,6,8\\}$. A four-digit number is larger, so use the second set.",
+        "The descending arrangement $8640$ is divisible by $4$ because its last two digits form $40$, and its digit sum is $18$, so it is divisible by $36$.",
+        "Thus $N=8640$, and $N\\bmod1000=\\boxed{640}$."
+      ],
+      "stepsZh": [
+        "可用数位为 $0,2,4,6,8$，总和为 $20$，所以不能五个全用。数位和既为偶数又应被 $9$ 整除，因此只能是 $18$。",
+        "数位和为 $18$ 的集合只有 $\\{4,6,8\\}$ 与 $\\{0,4,6,8\\}$。四位数更大，故应采用后者。",
+        "按降序排列得到 $8640$；末两位 $40$ 被 $4$ 整除，数位和 $18$ 被 $9$ 整除，所以 $8640$ 被 $36$ 整除。",
+        "因此 $N=8640$，所求余数为 $\\boxed{640}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q2": {
+    "summary": "A point $P$ is chosen uniformly from the interior of a unit square. Let $d(P)$ be its distance to the closest side. If $\\Pr(1/5\\le d(P)\\le1/3)=m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在单位正方形内部均匀随机选一点 $P$，记 $d(P)$ 为 $P$ 到最近一条边的距离。若 $\\Pr(1/5\\le d(P)\\le1/3)=m/n$ 为最简分数，求 $m+n$。",
+    "answer": "281",
+    "answerZh": "281",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/2",
+    "methods": [{
+      "title": "Subtract two concentric-square areas",
+      "titleZh": "作两个同心正方形并相减",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Geometric probability","zh":"几何概率"},{"en":"Area","zh":"面积"}],
+      "steps": [
+        "Points at distance at least $t$ from every side form a concentric square of side $1-2t$.",
+        "Thus $d(P)\\ge1/5$ gives the square of side $3/5$, while excluding $d(P)>1/3$ removes the inner square of side $1/3$.",
+        "The favorable area, and hence the probability, is $(3/5)^2-(1/3)^2=9/25-1/9=56/225$.",
+        "Therefore $m+n=56+225=\\boxed{281}$."
+      ],
+      "stepsZh": [
+        "到每条边距离都至少为 $t$ 的点构成边长 $1-2t$ 的同心正方形。",
+        "所以 $d(P)\\ge1/5$ 对应边长 $3/5$ 的正方形；再去掉满足 $d(P)>1/3$ 的边长 $1/3$ 的内部正方形。",
+        "有利区域面积即概率为 $(3/5)^2-(1/3)^2=9/25-1/9=56/225$。",
+        "故 $m+n=56+225=\\boxed{281}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q3": {
+    "summary": "Let $K$ be the product of all factors $b-a$, with repetitions, over integers $1\\le a<b\\le20$. Find the greatest positive integer $n$ such that $2^n$ divides $K$.",
+    "summaryZh": "对所有满足 $1\\le a<b\\le20$ 的整数对，把因子 $b-a$（允许重复）相乘得到 $K$。求使 $2^n\\mid K$ 的最大正整数 $n$。",
+    "answer": "150",
+    "answerZh": "150",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/3",
+    "methods": [{
+      "title": "Count each difference and its 2-adic valuation",
+      "titleZh": "统计每个差值及其二进赋值",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"2-adic valuation","zh":"二进赋值"},{"en":"Counting pairs","zh":"数对计数"}],
+      "steps": [
+        "For $v=b-a$, there are $20-v$ pairs with that difference. Hence $K=\\prod_{v=1}^{19}v^{20-v}$.",
+        "Therefore $v_2(K)=\\sum_{v=1}^{19}(20-v)v_2(v)$.",
+        "The contributions from $v=2,4,6,8,10,12,14,16,18$ are respectively $18,32,14,36,10,16,6,16,2$.",
+        "Their sum is $150$, so the largest exponent is $\\boxed{150}$."
+      ],
+      "stepsZh": [
+        "若 $v=b-a$，则差为 $v$ 的数对共有 $20-v$ 个，因此 $K=\\prod_{v=1}^{19}v^{20-v}$。",
+        "所以 $v_2(K)=\\sum_{v=1}^{19}(20-v)v_2(v)$。",
+        "$v=2,4,6,8,10,12,14,16,18$ 的贡献依次为 $18,32,14,36,10,16,6,16,2$。",
+        "相加得到 $150$，故最大指数为 $\\boxed{150}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q4": {
+    "summary": "An airport has $12$ gates in a line, $100$ feet apart. Dave's original gate is chosen uniformly; it is then changed uniformly to one of the other $11$ gates. If the probability that he walks at most $400$ feet is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "某机场有 $12$ 个排成直线的登机口，相邻间距 $100$ 英尺。Dave 的原登机口均匀随机确定，随后又均匀随机改到其余 $11$ 个登机口之一。若他步行不超过 $400$ 英尺的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer": "052",
+    "answerZh": "052",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/4",
+    "methods": [{
+      "title": "Count ordered pairs of gates",
+      "titleZh": "统计有序登机口对",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Probability","zh":"概率"},{"en":"Ordered-pair counting","zh":"有序对计数"}],
+      "steps": [
+        "There are $12\\cdot11=132$ equally likely ordered pairs of distinct old and new gates.",
+        "A walk of at most $400$ feet means the gate numbers differ by at most $4$. The numbers of qualifying destinations from gates $1$ through $12$ are $4,5,6,7,8,8,8,8,7,6,5,4$.",
+        "Thus there are $2(4+5+6+7)+4\\cdot8=76$ favorable ordered pairs.",
+        "The probability is $76/132=19/33$, so $m+n=52$, recorded as $\\boxed{052}$."
+      ],
+      "stepsZh": [
+        "不同的旧、新登机口有序对共有 $12\\cdot11=132$ 个，且等可能。",
+        "步行不超过 $400$ 英尺等价于编号之差不超过 $4$。从 $1$ 至 $12$ 号门出发的合格目的地数依次为 $4,5,6,7,8,8,8,8,7,6,5,4$。",
+        "故有利有序对数为 $2(4+5+6+7)+4\\cdot8=76$。",
+        "概率为 $76/132=19/33$，所以 $m+n=52$，按三位数记为 $\\boxed{052}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q5": {
+    "summary": "Positive $x,y,z$ satisfy $xyz=10^{81}$ and $(\\log_{10}x)(\\log_{10}yz)+(\\log_{10}y)(\\log_{10}z)=468$. Find $\\sqrt{(\\log_{10}x)^2+(\\log_{10}y)^2+(\\log_{10}z)^2}$.",
+    "summaryZh": "正数 $x,y,z$ 满足 $xyz=10^{81}$ 以及 $(\\log_{10}x)(\\log_{10}yz)+(\\log_{10}y)(\\log_{10}z)=468$。求 $\\sqrt{(\\log_{10}x)^2+(\\log_{10}y)^2+(\\log_{10}z)^2}$。",
+    "answer": "075",
+    "answerZh": "075",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/5",
+    "methods": [{
+      "title": "Convert logarithms to symmetric sums",
+      "titleZh": "把对数条件化为对称和",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Logarithms","zh":"对数"},{"en":"Symmetric identities","zh":"对称恒等式"}],
+      "steps": [
+        "Set $a=\\log_{10}x$, $b=\\log_{10}y$, and $c=\\log_{10}z$. The product condition gives $a+b+c=81$.",
+        "Since $\\log_{10}(yz)=b+c$, the second condition becomes $ab+ac+bc=468$.",
+        "Hence $a^2+b^2+c^2=(a+b+c)^2-2(ab+ac+bc)=81^2-936=5625$.",
+        "The requested nonnegative square root is $75$, recorded as $\\boxed{075}$."
+      ],
+      "stepsZh": [
+        "令 $a=\\log_{10}x$、$b=\\log_{10}y$、$c=\\log_{10}z$。由乘积条件得 $a+b+c=81$。",
+        "因为 $\\log_{10}(yz)=b+c$，第二个条件化为 $ab+ac+bc=468$。",
+        "于是 $a^2+b^2+c^2=(a+b+c)^2-2(ab+ac+bc)=81^2-936=5625$。",
+        "所求非负平方根为 $75$，按三位数记为 $\\boxed{075}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q6": {
+    "summary": "Find the smallest positive integer $n$ for which $x^4-nx+63$ factors as a product of two nonconstant polynomials with integer coefficients.",
+    "summaryZh": "求最小正整数 $n$，使多项式 $x^4-nx+63$ 可在整数系数多项式环中分解为两个非常数多项式的乘积。",
+    "answer": "008",
+    "answerZh": "008",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/6",
+    "methods": [{
+      "title": "Compare linear and quadratic factorizations",
+      "titleZh": "比较一次因子与二次因子分解",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Polynomial factorization","zh":"多项式因式分解"},{"en":"Integer casework","zh":"整数分类讨论"}],
+      "steps": [
+        "If an integer $b$ is a root, then $n=b^3+63/b$ with $b$ a positive divisor of $63$. Checking these divisors gives a minimum of $48$ at $b=3$.",
+        "Otherwise write the monic factorization as $(x^2+px+q)(x^2-px+r)$. Matching coefficients gives $q+r=p^2$, $qr=63$, and $n=p(q-r)$ after ordering $q>r$.",
+        "The factor pair $(q,r)=(9,7)$ has square sum $16$, so $p=4$ and $n=4(9-7)=8$; the other square-sum pair $(63,1)$ gives $496$.",
+        "Indeed $(x^2+4x+9)(x^2-4x+7)=x^4-8x+63$. Thus the minimum is $\\boxed{008}$."
+      ],
+      "stepsZh": [
+        "若有整数根 $b$，则 $n=b^3+63/b$，其中 $b$ 为 $63$ 的正约数。逐一检查可知最小值为 $b=3$ 时的 $48$。",
+        "否则可写成两个首一二次式 $(x^2+px+q)(x^2-px+r)$。比较系数得 $q+r=p^2$、$qr=63$；取 $q>r$ 时 $n=p(q-r)$。",
+        "因数对 $(q,r)=(9,7)$ 的和为平方数 $16$，故 $p=4$、$n=4(9-7)=8$；另一组 $(63,1)$ 给出 $496$。",
+        "确有 $(x^2+4x+9)(x^2-4x+7)=x^4-8x+63$，所以最小值为 $\\boxed{008}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q7": {
+    "summary": "Let $P(z)=z^3+az^2+bz+c$ have real coefficients. For some complex $w$, its roots are $w+3i$, $w+9i$, and $2w-4$, where $i^2=-1$. Find $|a+b+c|$.",
+    "summaryZh": "设实系数多项式 $P(z)=z^3+az^2+bz+c$ 的三个根为 $w+3i$、$w+9i$ 与 $2w-4$，其中 $w$ 为复数且 $i^2=-1$。求 $|a+b+c|$。",
+    "answer": "136",
+    "answerZh": "136",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/7",
+    "methods": [{
+      "title": "Force conjugate roots, then evaluate $P(1)$",
+      "titleZh": "利用共轭根并计算 $P(1)$",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Complex conjugate roots","zh":"复共轭根"},{"en":"Polynomial evaluation","zh":"多项式代值"}],
+      "steps": [
+        "Write $w=x+yi$. The root sum $4w+12i-4=-a$ is real, so $4y+12=0$ and $y=-3$.",
+        "The roots become $x$, $x+6i$, and $2x-4-6i$. Real coefficients force the last two to be conjugates, giving $2x-4=x$, hence $x=4$.",
+        "Thus the roots are $4,4+6i,4-6i$, and $P(1)=(-3)(-3-6i)(-3+6i)=(-3)(45)=-135$.",
+        "Since $P(1)=1+a+b+c$, we get $a+b+c=-136$ and $|a+b+c|=\\boxed{136}$."
+      ],
+      "stepsZh": [
+        "写成 $w=x+yi$。根之和 $4w+12i-4=-a$ 为实数，所以 $4y+12=0$，即 $y=-3$。",
+        "三个根变为 $x$、$x+6i$、$2x-4-6i$。实系数要求两个非实根互为共轭，因此 $2x-4=x$，得 $x=4$。",
+        "根为 $4,4+6i,4-6i$，故 $P(1)=(-3)(-3-6i)(-3+6i)=(-3)(45)=-135$。",
+        "又 $P(1)=1+a+b+c$，所以 $a+b+c=-136$，所求为 $\\boxed{136}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q8": {
+    "summary": "Count ordered pairs of nonempty disjoint sets $(\\mathcal A,\\mathcal B)$ whose union is $\\{1,2,\\ldots,12\\}$, such that $|\\mathcal A|\\notin\\mathcal A$ and $|\\mathcal B|\\notin\\mathcal B$.",
+    "summaryZh": "求有序非空集合对 $(\\mathcal A,\\mathcal B)$ 的数量，其中两集合不交、并集为 $\\{1,2,\\ldots,12\\}$，并满足 $|\\mathcal A|\\notin\\mathcal A$ 与 $|\\mathcal B|\\notin\\mathcal B$。",
+    "answer": "772",
+    "answerZh": "772",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/8",
+    "methods": [{
+      "title": "Condition on the size of the first set",
+      "titleZh": "按第一集合的大小分类",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Subset counting","zh":"子集计数"},{"en":"Complementary counting","zh":"补集计数"}],
+      "steps": [
+        "Let $k=|\\mathcal A|$, so $|\\mathcal B|=12-k$. Because the sets partition the universe, the conditions force $k\\in\\mathcal B$ and $12-k\\in\\mathcal A$.",
+        "When $k=6$, the element $6$ would have to lie in both sets, so that case is impossible.",
+        "For each other $k=1,\\ldots,11$, the two forced elements are distinct; choose the remaining $k-1$ elements of $\\mathcal A$ from the other $10$, giving $\\binom{10}{k-1}$ choices.",
+        "Hence $N=\\sum_{k=1}^{11}\\binom{10}{k-1}-\\binom{10}{5}=2^{10}-252=\\boxed{772}$."
+      ],
+      "stepsZh": [
+        "令 $k=|\\mathcal A|$，则 $|\\mathcal B|=12-k$。两集合构成全集的划分，所以条件强制 $k\\in\\mathcal B$ 且 $12-k\\in\\mathcal A$。",
+        "当 $k=6$ 时，元素 $6$ 必须同时属于两个集合，矛盾。",
+        "对其余 $k=1,\\ldots,11$，两个被强制放置的元素不同；再从剩余 $10$ 个元素中选 $k-1$ 个放入 $\\mathcal A$，共有 $\\binom{10}{k-1}$ 种。",
+        "故 $N=\\sum_{k=1}^{11}\\binom{10}{k-1}-\\binom{10}{5}=2^{10}-252=\\boxed{772}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q9": {
+    "summary": "In regular hexagon $ABCDEF$, let $G,H,I,J,K,L$ be the midpoints of $AB,BC,CD,DE,EF,FA$. The segments $AH,BI,CJ,DK,EL,FG$ bound a smaller regular hexagon. If its area divided by the area of $ABCDEF$ is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh": "在正六边形 $ABCDEF$ 中，$G,H,I,J,K,L$ 依次为边 $AB,BC,CD,DE,EF,FA$ 的中点。线段 $AH,BI,CJ,DK,EL,FG$ 围成一个较小的正六边形。若小六边形与原六边形面积之比为最简分数 $m/n$，求 $m+n$。",
+    "answer": "011",
+    "answerZh": "011",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/9",
+    "methods": [{
+      "title": "Coordinate the construction",
+      "titleZh": "为构图建立坐标",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary, equivalent coordinate description, and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Regular hexagons","zh":"正六边形"},{"en":"Area scaling","zh":"面积缩放"}],
+      "steps": [
+        "Place the center at the origin with circumradius $1$: $A=(1,0)$, $B=(1/2,\\sqrt3/2)$, $C=(-1/2,\\sqrt3/2)$, $F=(1/2,-\\sqrt3/2)$. Then $H=(0,\\sqrt3/2)$ and $G=(3/4,\\sqrt3/4)$.",
+        "A $60^\\circ$ rotation permutes the six defining segments, so the smaller hexagon is regular and concentric. One of its vertices is the intersection of $AH$ and $FG$.",
+        "The two lines are $x+2y/\\sqrt3=1$ and $y=3\\sqrt3x-2\\sqrt3$. Solving gives $(x,y)=(5/7,\\sqrt3/7)$.",
+        "Its squared distance from the center is $25/49+3/49=4/7$. Similar regular hexagons have area ratio equal to the squared circumradius ratio, so the ratio is $4/7$ and $m+n=11$, recorded as $\\boxed{011}$."
+      ],
+      "stepsZh": [
+        "以中心为原点、外接圆半径为 $1$，取 $A=(1,0)$、$B=(1/2,\\sqrt3/2)$、$C=(-1/2,\\sqrt3/2)$、$F=(1/2,-\\sqrt3/2)$。于是 $H=(0,\\sqrt3/2)$、$G=(3/4,\\sqrt3/4)$。",
+        "旋转 $60^\\circ$ 会轮换六条构造线段，所以小六边形为与原六边形同心的正六边形。其一个顶点是 $AH$ 与 $FG$ 的交点。",
+        "两直线方程为 $x+2y/\\sqrt3=1$ 与 $y=3\\sqrt3x-2\\sqrt3$，联立得交点 $(5/7,\\sqrt3/7)$。",
+        "该点到中心距离的平方为 $25/49+3/49=4/7$。相似正六边形的面积比等于外接圆半径比的平方，故面积比为 $4/7$，所以 $m+n=11$，按三位数记为 $\\boxed{011}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q10": {
+    "summary": "How many quadratic polynomials $f(x)$ with integer coefficients and integer zeros satisfy $f(0)=2010$?",
+    "summaryZh": "有多少个整系数二次多项式 $f(x)$，其两个零点均为整数且 $f(0)=2010$？",
+    "answer": "163",
+    "answerZh": "163",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/10",
+    "methods": [{
+      "title": "Distribute the squarefree prime factors",
+      "titleZh": "分配无平方因子的素因数",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Integer-root polynomials","zh":"整数根多项式"},{"en":"Prime-factor allocation","zh":"素因数分配"}],
+      "steps": [
+        "Write $f(x)=a(x-r)(x-s)$, where $r,s$ are integers and the pair $\\{r,s\\}$ is unordered. Then $ars=2010=2\\cdot3\\cdot5\\cdot67$.",
+        "First take $|r|\\ne|s|$. If exactly $k$ of the four primes go to the roots, choose them and split them between the two unordered roots in $\\binom4k2^{k-1}$ ways. Summing over $k=1,2,3,4$ gives $40$ magnitude assignments.",
+        "Each magnitude assignment admits four root-sign patterns, with the sign of $a$ then fixed, producing $4\\cdot40=160$ polynomials.",
+        "If $|r|=|s|$, squarefreeness forces both magnitudes to be $1$. The unordered pairs $(1,1),(-1,-1),(1,-1)$ give three more polynomials. Total: $160+3=\\boxed{163}$."
+      ],
+      "stepsZh": [
+        "写成 $f(x)=a(x-r)(x-s)$，其中 $r,s$ 为整数且根对 $\\{r,s\\}$ 不计次序。条件化为 $ars=2010=2\\cdot3\\cdot5\\cdot67$。",
+        "先设 $|r|\\ne|s|$。若四个素因子中恰有 $k$ 个分给两根，则选出它们并无序地分配给两根，共 $\\binom4k2^{k-1}$ 种；对 $k=1,2,3,4$ 求和得 $40$ 种绝对值分配。",
+        "每种绝对值分配有四种根的符号组合，而 $a$ 的符号随之确定，共得到 $4\\cdot40=160$ 个多项式。",
+        "若 $|r|=|s|$，由于 $2010$ 无平方因子，只能都有绝对值 $1$。无序根对 $(1,1),(-1,-1),(1,-1)$ 另给出 $3$ 个，合计 $160+3=\\boxed{163}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q11": {
+    "summary": "A T-grid is a $3\\times3$ matrix with exactly five $1$'s and four $0$'s. Among its three rows, three columns, and two long diagonals $\\{a_{13},a_{22},a_{31}\\}$ and $\\{a_{11},a_{22},a_{33}\\}$, at most one line may have all three entries equal. Count the distinct T-grids.",
+    "summaryZh": "T-grid 是一个 $3\\times3$ 矩阵，恰含五个 $1$ 和四个 $0$。在三行、三列以及两条长对角线 $\\{a_{13},a_{22},a_{31}\\}$、$\\{a_{11},a_{22},a_{33}\\}$ 这八条线中，至多一条线的三个元素全相等。求不同 T-grid 的数量。",
+    "answer": "068",
+    "answerZh": "068",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/11",
+    "methods": [{
+      "title": "Subtract grids with two constant lines",
+      "titleZh": "扣除至少有两条常值线的矩阵",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Complementary counting","zh":"补集计数"},{"en":"Incidence casework","zh":"相交关系分类"}],
+      "steps": [
+        "There are $\\binom95=126$ matrices with five $1$'s. A bad matrix must have either one all-$1$ line and a parallel all-$0$ row or column, or two crossing all-$1$ lines.",
+        "For the first type, choose the all-$1$ row or column in $6$ ways, the parallel all-$0$ line in $2$ ways, and the zero position on the remaining parallel line in $3$ ways: $6\\cdot2\\cdot3=36$.",
+        "For two crossing all-$1$ lines, the pair is a row-column pair ($9$), a row or column with a diagonal ($12$), or the two diagonals ($1$), for $22$ matrices.",
+        "These cases do not overlap and exhaust the bad grids, so the answer is $126-36-22=68$, recorded as $\\boxed{068}$."
+      ],
+      "stepsZh": [
+        "先任选五个位置放 $1$，共有 $\\binom95=126$ 个矩阵。不合格矩阵只能是：一条全 $1$ 线与一条平行的全 $0$ 行或列，或两条相交的全 $1$ 线。",
+        "第一类中，全 $1$ 行或列有 $6$ 种，平行的全 $0$ 线有 $2$ 种，剩余平行线上的 $0$ 位置有 $3$ 种，共 $6\\cdot2\\cdot3=36$ 个。",
+        "第二类中，两条全 $1$ 线可为行列相交（$9$ 种）、行或列与对角线相交（$12$ 种）、两条对角线（$1$ 种），共 $22$ 个。",
+        "两类互不重叠且穷尽坏情形，所以答案为 $126-36-22=68$，按三位数记为 $\\boxed{068}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q12": {
+    "summary": "Two noncongruent integer-sided isosceles triangles have equal area and equal perimeter, and their base lengths are in the ratio $8:7$. Find the least possible common perimeter.",
+    "summaryZh": "两个不全等的整数边等腰三角形面积相等、周长相等，且两底边长度之比为 $8:7$。求它们公共周长的最小可能值。",
+    "answer": "676",
+    "answerZh": "676",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/12",
+    "methods": [{
+      "title": "Apply Heron's formula using the common semiperimeter",
+      "titleZh": "用公共半周长代入海伦公式",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Heron's formula","zh":"海伦公式"},{"en":"Diophantine conditions","zh":"丢番图条件"},{"en":"Isosceles triangles","zh":"等腰三角形"}],
+      "steps": [
+        "Write the bases as $8a$ and $7a$, and let the common semiperimeter be $s$. An isosceles triangle of base $b$ then has equal legs $s-b/2$ and area squared $s(s-b)(b/2)^2$.",
+        "Equating the two squared areas gives $16sa^2(s-8a)=\\frac{49}{4}sa^2(s-7a)$, hence $15s=169a$.",
+        "The equal legs are $s-4a=109a/15$ and $s-7a/2=233a/30$. For both to be integers, $a$ must be divisible by $30$; the least choice is $a=30$.",
+        "This produces triangles $(218,218,240)$ and $(233,233,210)$, each of perimeter $676$. Hence the minimum is $\\boxed{676}$."
+      ],
+      "stepsZh": [
+        "把两条底边写成 $8a$ 与 $7a$，公共半周长记为 $s$。底边为 $b$ 的等腰三角形腰长为 $s-b/2$，由海伦公式，其面积平方为 $s(s-b)(b/2)^2$。",
+        "令两个面积平方相等，得 $16sa^2(s-8a)=\\frac{49}{4}sa^2(s-7a)$，整理为 $15s=169a$。",
+        "两组腰长分别为 $s-4a=109a/15$ 与 $s-7a/2=233a/30$。要使它们均为整数，$a$ 必须被 $30$ 整除，最小取 $a=30$。",
+        "由此得到三角形 $(218,218,240)$ 与 $(233,233,210)$，公共周长为 $676$，故最小值是 $\\boxed{676}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q13": {
+    "summary": "Cards numbered $1$ through $52$ are dealt without replacement to Alex, Blair, Corey, and Dylan. The two lower cards form one team and the two higher cards the other. Given that Alex and Dylan hold $a$ and $a+9$, let $p(a)$ be the probability they are teammates. The least value of $p(a)\\ge1/2$ is $m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "编号 $1$ 至 $52$ 的牌无放回地发给 Alex、Blair、Corey、Dylan；牌号较小的两人组队，较大的两人组队。已知 Alex 与 Dylan 分别拿到 $a$ 和 $a+9$，记两人同队的概率为 $p(a)$。在满足 $p(a)\\ge1/2$ 的取值中，最小值为最简分数 $m/n$，求 $m+n$。",
+    "answer": "263",
+    "answerZh": "263",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/13",
+    "methods": [{
+      "title": "Count both remaining cards on the same side",
+      "titleZh": "统计其余两张牌落在同一侧",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Conditional probability","zh":"条件概率"},{"en":"Quadratic inequalities","zh":"二次不等式"}],
+      "steps": [
+        "Alex and Dylan are teammates exactly when Blair and Corey both draw below $a$, or both draw above $a+9$. Therefore $p(a)=\\dfrac{\\binom{a-1}{2}+\\binom{43-a}{2}}{\\binom{50}{2}}$.",
+        "The numerator simplifies to $a^2-44a+904$, while $\\binom{50}{2}=25\\cdot49$. Thus $p(a)\\ge1/2$ becomes $(a-22)^2\\ge385/2$.",
+        "Since $a$ is integral, this is $|a-22|\\ge14$, so $a\\le8$ or $a\\ge36$. The parabola is smallest at $a=8$ and $a=36$.",
+        "There $p=\\dfrac{\\binom72+\\binom{35}{2}}{\\binom{50}{2}}=616/1225=88/175$, so $m+n=88+175=\\boxed{263}$."
+      ],
+      "stepsZh": [
+        "Alex 与 Dylan 同队，当且仅当 Blair 与 Corey 的两张牌都小于 $a$，或都大于 $a+9$。故 $p(a)=\\dfrac{\\binom{a-1}{2}+\\binom{43-a}{2}}{\\binom{50}{2}}$。",
+        "分子化简为 $a^2-44a+904$，而 $\\binom{50}{2}=25\\cdot49$。所以 $p(a)\\ge1/2$ 等价于 $(a-22)^2\\ge385/2$。",
+        "因 $a$ 为整数，得到 $|a-22|\\ge14$，即 $a\\le8$ 或 $a\\ge36$。抛物线在可行点 $a=8,36$ 处取最小值。",
+        "此时 $p=\\dfrac{\\binom72+\\binom{35}{2}}{\\binom{50}{2}}=616/1225=88/175$，故 $m+n=88+175=\\boxed{263}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q14": {
+    "summary": "In right triangle $ABC$ with $\\angle C=90^\\circ$, $\\angle A<45^\\circ$, and $AB=4$, point $P$ lies on $AB$ with $CP=1$ and $\\angle APC=2\\angle ACP$. If $AP/BP=p+q\\sqrt r$, where $r$ is squarefree and $p,q,r$ are positive integers, find $p+q+r$.",
+    "summaryZh": "在直角三角形 $ABC$ 中，$\\angle C=90^\\circ$、$\\angle A<45^\\circ$、$AB=4$。点 $P$ 位于线段 $AB$ 上，满足 $CP=1$ 且 $\\angle APC=2\\angle ACP$。若 $AP/BP=p+q\\sqrt r$，其中 $p,q,r$ 为正整数且 $r$ 不含平方因子，求 $p+q+r$。",
+    "answer": "007",
+    "answerZh": "007",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/14",
+    "methods": [{
+      "title": "Extend to the circumcircle and use power of a point",
+      "titleZh": "延长至外接圆并使用点幂",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary, equivalent construction description, and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Power of a point","zh":"点幂"},{"en":"Circumcircles","zh":"外接圆"},{"en":"Angle chasing","zh":"角追"}],
+      "steps": [
+        "Because $\\angle C=90^\\circ$, $AB$ is a diameter of the circumcircle. Let its center be $O$, so $OA=OD=2$, and extend ray $CP$ to meet the circle again at $D$.",
+        "Put $\\alpha=\\angle ACP$. The central-angle theorem gives $\\angle AOD=2\\alpha$, while vertical angles give $\\angle DPB=\\angle APC=2\\alpha$. Hence $OD$ and $PD$ make equal angles with $AB$, so $PD=OD=2$.",
+        "Power of point $P$ gives $AP\\cdot BP=CP\\cdot PD=2$, while $AP+BP=AB=4$. Thus the two lengths are $2\\pm\\sqrt2$.",
+        "The condition $\\angle A<45^\\circ$ selects $AP=2+\\sqrt2$. Therefore $AP/BP=(2+\\sqrt2)/(2-\\sqrt2)=3+2\\sqrt2$, and $p+q+r=3+2+2=\\boxed{007}$."
+      ],
+      "stepsZh": [
+        "因为 $\\angle C=90^\\circ$，$AB$ 是外接圆直径。设圆心为 $O$，则半径 $OA=OD=2$；延长射线 $CP$ 与外接圆再次交于 $D$。",
+        "令 $\\alpha=\\angle ACP$。圆心角定理给出 $\\angle AOD=2\\alpha$，而对顶角给出 $\\angle DPB=\\angle APC=2\\alpha$。于是 $OD$ 与 $PD$ 相对直线 $AB$ 所成角相等，故 $PD=OD=2$。",
+        "由点 $P$ 的幂，$AP\\cdot BP=CP\\cdot PD=2$；又 $AP+BP=AB=4$，所以两段长度为 $2\\pm\\sqrt2$。",
+        "$\\angle A<45^\\circ$ 决定 $AP=2+\\sqrt2$。因此 $AP/BP=(2+\\sqrt2)/(2-\\sqrt2)=3+2\\sqrt2$，故 $p+q+r=3+2+2=\\boxed{007}$。"
+      ]
+    }]
+  },
+  "aime-2010ii-q15": {
+    "summary": "In triangle $ABC$, $AC=13$, $BC=14$, $AB=15$. On $AC$, $M$ is the midpoint and $BD$ bisects $\\angle B$ at $D$. On $AB$, $N$ is the midpoint and $CE$ bisects $\\angle C$ at $E$. The circumcircles of $AMN$ and $ADE$ meet again at $P$, and ray $AP$ meets $BC$ at $Q$. If $BQ/CQ=m/n$ in lowest terms, find $m-n$.",
+    "summaryZh": "在三角形 $ABC$ 中，$AC=13$、$BC=14$、$AB=15$。点 $M$ 是 $AC$ 中点，$B$ 的内角平分线交 $AC$ 于 $D$；点 $N$ 是 $AB$ 中点，$C$ 的内角平分线交 $AB$ 于 $E$。三角形 $AMN$ 与 $ADE$ 的外接圆除 $A$ 外再交于 $P$，射线 $AP$ 与 $BC$ 交于 $Q$。若 $BQ/CQ=m/n$ 为最简分数，求 $m-n$。",
+    "answer": "218",
+    "answerZh": "218",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2010II/problem/15",
+    "methods": [{
+      "title": "Combine angle bisectors, cyclic similarity, and area ratios",
+      "titleZh": "结合角平分线、圆内接相似与面积比",
+      "credit": "2010 MAA AIME II problem; original bilingual mathematical summary, complete construction description, and teaching solution by DR.WANG, checked against the official MAA solutions and the MAA-permitted LIVE presentation.",
+      "topics": [{"en":"Angle bisector theorem","zh":"角平分线定理"},{"en":"Cyclic quadrilaterals","zh":"圆内接四边形"},{"en":"Law of sines","zh":"正弦定理"},{"en":"Area ratios","zh":"面积比"}],
+      "steps": [
+        "The angle-bisector theorem gives $AE=(13/27)\\cdot15=65/9$ and $CD=(14/29)\\cdot13=182/29$. Since $AN=15/2$ and $CM=13/2$, we obtain $NE=5/18$ and $MD=13/58$.",
+        "Because $A,M,P,N$ are concyclic, $\\angle ENP=\\angle DMP$; because $A,E,P,D$ are concyclic, $\\angle NEP=\\angle MDP$. Thus $\\triangle ENP\\sim\\triangle DMP$, so $NP/MP=NE/MD=145/117$.",
+        "Apply the sine law in triangles $ANP$ and $AMP$. The angles at $N$ and $M$ are supplementary, so $\\dfrac{\\sin\\angle BAQ}{\\sin\\angle CAQ}=\\dfrac{NP}{MP}=145/117$.",
+        "Triangles $ABQ$ and $ACQ$ share the altitude from $A$ to $BC$, hence $BQ/CQ=[ABQ]/[ACQ]=\\dfrac{AB\\sin\\angle BAQ}{AC\\sin\\angle CAQ}=\\dfrac{15}{13}\\cdot\\dfrac{145}{117}=725/507$. Therefore $m-n=725-507=\\boxed{218}$."
+      ],
+      "stepsZh": [
+        "由角平分线定理，$AE=(13/27)\\cdot15=65/9$，$CD=(14/29)\\cdot13=182/29$。又 $AN=15/2$、$CM=13/2$，所以 $NE=5/18$、$MD=13/58$。",
+        "由于 $A,M,P,N$ 共圆，$\\angle ENP=\\angle DMP$；由于 $A,E,P,D$ 共圆，$\\angle NEP=\\angle MDP$。故 $\\triangle ENP\\sim\\triangle DMP$，从而 $NP/MP=NE/MD=145/117$。",
+        "分别在三角形 $ANP$、$AMP$ 中使用正弦定理。$N$、$M$ 处的相关角互补，因此 $\\dfrac{\\sin\\angle BAQ}{\\sin\\angle CAQ}=\\dfrac{NP}{MP}=145/117$。",
+        "三角形 $ABQ$ 与 $ACQ$ 对底边 $BC$ 共用从 $A$ 引出的高，故 $BQ/CQ=[ABQ]/[ACQ]=\\dfrac{AB\\sin\\angle BAQ}{AC\\sin\\angle CAQ}=\\dfrac{15}{13}\\cdot\\dfrac{145}{117}=725/507$。因此 $m-n=725-507=\\boxed{218}$。"
+      ]
+    }]
+  }
+}
