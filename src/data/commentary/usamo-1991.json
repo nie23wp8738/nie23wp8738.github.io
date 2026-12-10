@@ -1,0 +1,146 @@
+{
+  "usamo-1991-q1": {
+    "summary": "In triangle $ABC$, $\\angle A=2\\angle B$, $\\angle C$ is obtuse, and the side lengths $a=BC$, $b=CA$, $c=AB$ are integers. Determine, with proof, the minimum possible perimeter.",
+    "summaryZh": "在三角形 $ABC$ 中，$\\angle A=2\\angle B$，$\\angle C$ 为钝角，且边长 $a=BC$、$b=CA$、$c=AB$ 均为整数。求其可能的最小周长并证明。",
+    "answer": "$77$, attained by $(a,b,c)=(28,16,33)$.",
+    "answerZh": "最小周长为 $77$，由 $(a,b,c)=(28,16,33)$ 取得。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol911.html",
+    "methods": [{
+      "title": "Parametrize the primitive integer triangle",
+      "titleZh": "参数化本原整数三角形",
+      "credit": "MAA USAMO 1991 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Law of sines", "zh": "正弦定理"},
+        {"en": "Integer parametrization", "zh": "整数参数化"},
+        {"en": "Obtuse triangles", "zh": "钝角三角形"},
+        {"en": "Extremal proof", "zh": "极值证明"}
+      ],
+      "steps": [
+        "By the sine rule and $\\sin 2B=2\\sin B\\cos B$, $$\\frac{a}{b}=\\frac{\\sin2B}{\\sin B}=2\\cos B.$$ The cosine rule at $B$ gives $\\cos B=(a^2+c^2-b^2)/(2ac)$. Combining the two formulas yields $$a^2=b(b+c).$$",
+        "A perimeter-minimizing integer triangle must be primitive; otherwise all three sides could be divided by their common divisor. From the displayed equation, any common prime divisor of $b$ and $c$ would also divide $a$, so $\\gcd(b,c)=1$. Hence the coprime factors $b$ and $b+c$ have square product and must themselves be squares: $$b=u^2,\\qquad b+c=v^2,\\qquad a=uv,$$ where $\\gcd(u,v)=1$ and $v>u$.",
+        "The triangle inequality $a+b>c$ becomes $uv+u^2>v^2-u^2$, equivalently $v<2u$. Since $C$ is obtuse, $c^2>a^2+b^2$; substitution gives $v^2>3u^2$. Thus $$\\sqrt3\\,u<v<2u.$$ The perimeter simplifies to $$a+b+c=uv+u^2+(v^2-u^2)=v(u+v).$$",
+        "For $u=1,2,3$, the open interval $(\\sqrt3\\,u,2u)$ contains no integer. For $u=4$, the choice $v=7$ is coprime to $u$ and gives $(a,b,c)=(28,16,33)$, whose perimeter is $77$ and whose angle $C$ is obtuse. If $u\\ge5$, then $v\\ge9$ and $v(u+v)\\ge9(5+9)=126>77$. Therefore $77$ is minimal."
+      ],
+      "stepsZh": [
+        "由正弦定理及 $\\sin2B=2\\sin B\\cos B$，有 $$\\frac{a}{b}=\\frac{\\sin2B}{\\sin B}=2\\cos B.$$ 再由角 $B$ 处的余弦定理，$\\cos B=(a^2+c^2-b^2)/(2ac)$。联立可得 $$a^2=b(b+c).$$",
+        "周长最小的整数边三角形必为本原三角形，否则三边可同时除以公因子。由上式可知，若素数同时整除 $b,c$，它也整除 $a$，故 $\\gcd(b,c)=1$。于是互素的 $b$ 与 $b+c$ 的乘积为平方数，二者各自必须为平方数：$$b=u^2,\\qquad b+c=v^2,\\qquad a=uv,$$ 其中 $\\gcd(u,v)=1$ 且 $v>u$。",
+        "三角形不等式 $a+b>c$ 化为 $uv+u^2>v^2-u^2$，即 $v<2u$。又因 $C$ 为钝角，$c^2>a^2+b^2$；代入参数式得 $v^2>3u^2$。因此 $$\\sqrt3\\,u<v<2u.$$ 周长为 $$a+b+c=uv+u^2+(v^2-u^2)=v(u+v).$$",
+        "当 $u=1,2,3$ 时，开区间 $(\\sqrt3\\,u,2u)$ 中没有整数。当 $u=4$ 时可取与之互素的 $v=7$，得到 $(a,b,c)=(28,16,33)$，周长为 $77$，且 $C$ 确为钝角。若 $u\\ge5$，则 $v\\ge9$，从而 $v(u+v)\\ge9(5+9)=126>77$。故最小周长为 $77$。"
+      ]
+    }]
+  },
+  "usamo-1991-q2": {
+    "summary": "For every nonempty subset $S\\subseteq\\{1,2,\\ldots,n\\}$, let $\\sigma(S)$ and $\\pi(S)$ be the sum and product of its elements. Prove that $$\\sum_{\\varnothing\\ne S\\subseteq[n]}\\frac{\\sigma(S)}{\\pi(S)}=n^2+2n-(n+1)\\left(1+\\frac12+\\cdots+\\frac1n\\right).$$",
+    "summaryZh": "对每个非空子集 $S\\subseteq\\{1,2,\\ldots,n\\}$，以 $\\sigma(S)$、$\\pi(S)$ 分别表示其中元素之和与乘积。证明 $$\\sum_{\\varnothing\\ne S\\subseteq[n]}\\frac{\\sigma(S)}{\\pi(S)}=n^2+2n-(n+1)\\left(1+\\frac12+\\cdots+\\frac1n\\right).$$",
+    "answer": "The stated identity holds.",
+    "answerZh": "所给恒等式成立。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol912.html",
+    "methods": [{
+      "title": "Exchange the order of summation",
+      "titleZh": "交换求和次序",
+      "credit": "MAA USAMO 1991 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Double counting", "zh": "双重计数"},
+        {"en": "Subset products", "zh": "子集乘积"},
+        {"en": "Harmonic numbers", "zh": "调和数"}
+      ],
+      "steps": [
+        "Expand the numerator and group terms according to the chosen element: $$\\sum_{\\varnothing\\ne S\\subseteq[n]}\\frac{\\sigma(S)}{\\pi(S)}=\\sum_{k=1}^n\\sum_{S\\ni k}\\frac{k}{\\pi(S)}.$$ Writing $S=T\\cup\\{k\\}$ turns the inner summand into $1/\\pi(T)$, where $T\\subseteq[n]\\setminus\\{k\\}$.",
+        "Consequently the inner sum factors independently: $$\\sum_{T\\subseteq[n]\\setminus\\{k\\}}\\frac1{\\pi(T)}=\\prod_{\\substack{1\\le j\\le n\\\\j\\ne k}}\\left(1+\\frac1j\\right)=\\frac{n+1}{1+1/k}=\\frac{(n+1)k}{k+1}.$$ Here the empty subset contributes its empty product $1$.",
+        "Summing over $k$ gives $$(n+1)\\sum_{k=1}^n\\frac{k}{k+1}=(n+1)\\left(n+1-H_{n+1}\\right)=n^2+2n-(n+1)H_n,$$ which is exactly the required formula."
+      ],
+      "stepsZh": [
+        "把分子展开，并按其中被选出的元素分组：$$\\sum_{\\varnothing\\ne S\\subseteq[n]}\\frac{\\sigma(S)}{\\pi(S)}=\\sum_{k=1}^n\\sum_{S\\ni k}\\frac{k}{\\pi(S)}.$$ 写成 $S=T\\cup\\{k\\}$ 后，内层被加项为 $1/\\pi(T)$，其中 $T\\subseteq[n]\\setminus\\{k\\}$。",
+        "因此内层求和可独立因式分解：$$\\sum_{T\\subseteq[n]\\setminus\\{k\\}}\\frac1{\\pi(T)}=\\prod_{\\substack{1\\le j\\le n\\\\j\\ne k}}\\left(1+\\frac1j\\right)=\\frac{n+1}{1+1/k}=\\frac{(n+1)k}{k+1}.$$ 空集在这里贡献空乘积 $1$。",
+        "对 $k$ 求和得到 $$(n+1)\\sum_{k=1}^n\\frac{k}{k+1}=(n+1)\\left(n+1-H_{n+1}\\right)=n^2+2n-(n+1)H_n,$$ 正是所需公式。"
+      ]
+    }]
+  },
+  "usamo-1991-q3": {
+    "summary": "Define $x_1=2$ and $x_{r+1}=2^{x_r}$. Prove that, for every fixed positive integer $m$, the sequence $x_r\\pmod m$ is eventually constant.",
+    "summaryZh": "定义 $x_1=2$、$x_{r+1}=2^{x_r}$。证明：对每个固定正整数 $m$，序列 $x_r\\pmod m$ 最终恒定。",
+    "answer": "For every modulus $m$, the residues are eventually constant.",
+    "answerZh": "对任意模数 $m$，该余数序列最终恒定。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol913.html",
+    "methods": [{
+      "title": "Use strong induction on the modulus",
+      "titleZh": "对模数作强归纳",
+      "credit": "MAA USAMO 1991 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Strong induction", "zh": "强归纳法"},
+        {"en": "Euler's theorem", "zh": "欧拉定理"},
+        {"en": "Chinese remainder theorem", "zh": "中国剩余定理"},
+        {"en": "Power towers", "zh": "幂塔"}
+      ],
+      "steps": [
+        "Use strong induction on $m$. The claim is immediate for $m=1$. Assume it has been proved for every positive modulus smaller than $m$.",
+        "If $m$ is odd, Euler's theorem gives $2^{\\varphi(m)}\\equiv1\\pmod m$, and $\\varphi(m)<m$. By the induction hypothesis, $x_r$ is eventually constant modulo $\\varphi(m)$. Hence $x_{r+1}=2^{x_r}$ is eventually constant modulo $m$.",
+        "If $m$ is even, write $m=2^a q$ with $q$ odd. Since $x_r\\to\\infty$, for all sufficiently large $r$ we have $x_{r+1}=2^{x_r}\\equiv0\\pmod{2^a}$. If $q>1$, then $q<m$, so the induction hypothesis says $x_r$ is eventually constant modulo $q$; for $q=1$ this part is vacuous.",
+        "The moduli $2^a$ and $q$ are coprime. The Chinese remainder theorem now combines the eventual fixed residue $0\\pmod{2^a}$ with the eventual fixed residue modulo $q$, proving that $x_r\\pmod m$ is eventually constant."
+      ],
+      "stepsZh": [
+        "对 $m$ 作强归纳。$m=1$ 时结论显然。假设结论对所有小于 $m$ 的正整数模数均成立。",
+        "若 $m$ 为奇数，则由欧拉定理 $2^{\\varphi(m)}\\equiv1\\pmod m$，且 $\\varphi(m)<m$。由归纳假设，$x_r$ 模 $\\varphi(m)$ 最终恒定，所以 $x_{r+1}=2^{x_r}$ 模 $m$ 最终恒定。",
+        "若 $m$ 为偶数，写成 $m=2^a q$，其中 $q$ 为奇数。由于 $x_r\\to\\infty$，充分大的 $r$ 满足 $x_{r+1}=2^{x_r}\\equiv0\\pmod{2^a}$。若 $q>1$，则 $q<m$，由归纳假设 $x_r$ 模 $q$ 最终恒定；$q=1$ 时这一部分为空。",
+        "模数 $2^a$ 与 $q$ 互素。由中国剩余定理，最终固定的余数 $0\\pmod{2^a}$ 与模 $q$ 的最终固定余数唯一合成为模 $m$ 的固定余数，结论得证。"
+      ]
+    }]
+  },
+  "usamo-1991-q4": {
+    "summary": "Let $m,n$ be positive integers and set $$x=\\frac{m^{m+1}+n^{n+1}}{m^m+n^n}.$$ Prove that $$x^m+x^n\\ge m^m+n^n.$$",
+    "summaryZh": "设 $m,n$ 为正整数，并令 $$x=\\frac{m^{m+1}+n^{n+1}}{m^m+n^n}.$$ 证明 $$x^m+x^n\\ge m^m+n^n.$$",
+    "answer": "The inequality holds for all positive integers $m,n$.",
+    "answerZh": "该不等式对所有正整数 $m,n$ 成立。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol914.html",
+    "methods": [{
+      "title": "Apply one supporting inequality twice",
+      "titleZh": "两次应用同一个支撑不等式",
+      "credit": "MAA USAMO 1991 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Power inequalities", "zh": "幂不等式"},
+        {"en": "Factorization", "zh": "因式分解"},
+        {"en": "Weighted means", "zh": "加权平均"}
+      ],
+      "steps": [
+        "First prove that for every real $t\\ge0$ and integer $k\\ge1$, $$t^k-k^k\\ge(t-k)k^k.$$ If $t\\ne k$, factor $$\\frac{t^k-k^k}{t-k}=t^{k-1}+t^{k-2}k+\\cdots+k^{k-1}.$$ For $t>k$ each of the $k$ terms is at least $k^{k-1}$; for $t<k$ each is at most $k^{k-1}$ and multiplication by $t-k<0$ reverses the comparison. Equality at $t=k$ is immediate.",
+        "Apply the inequality with $(t,k)=(x,m)$ and $(x,n)$, then add: $$x^m+x^n-m^m-n^n\\ge(x-m)m^m+(x-n)n^n.$$",
+        "The right-hand side is $$x(m^m+n^n)-m^{m+1}-n^{n+1}=0$$ by the definition of $x$. Hence $x^m+x^n\\ge m^m+n^n$."
+      ],
+      "stepsZh": [
+        "先证明：对任意实数 $t\\ge0$ 和整数 $k\\ge1$，都有 $$t^k-k^k\\ge(t-k)k^k.$$ 当 $t\\ne k$ 时，因式分解得 $$\\frac{t^k-k^k}{t-k}=t^{k-1}+t^{k-2}k+\\cdots+k^{k-1}.$$ 若 $t>k$，右边 $k$ 项均不小于 $k^{k-1}$；若 $t<k$，每项均不大于 $k^{k-1}$，再乘以负数 $t-k$ 后不等号反向。$t=k$ 时显然取等。",
+        "分别令 $(t,k)=(x,m)$ 与 $(x,n)$，再把两个不等式相加：$$x^m+x^n-m^m-n^n\\ge(x-m)m^m+(x-n)n^n.$$",
+        "右端由 $x$ 的定义恰为 $$x(m^m+n^n)-m^{m+1}-n^{n+1}=0.$$ 因而 $x^m+x^n\\ge m^m+n^n$。"
+      ]
+    }]
+  },
+  "usamo-1991-q5": {
+    "summary": "Let $D$ vary in the interior of side $AB$ of triangle $ABC$. The incircles of triangles $ACD$ and $BCD$ have a common external tangent other than $AB$; let this tangent meet $CD$ at the interior point $E$. Prove that the locus of $E$ is an arc of a circle.",
+    "summaryZh": "点 $D$ 在三角形 $ABC$ 的边 $AB$ 内部移动。三角形 $ACD$ 与 $BCD$ 的内切圆除 $AB$ 外还有一条外公切线，设该切线与 $CD$ 交于内部点 $E$。证明点 $E$ 的轨迹是一段圆弧。",
+    "answer": "$CE=(CA+CB-AB)/2$; hence $E$ lies on the fixed circle centered at $C$ with this radius.",
+    "answerZh": "$CE=(CA+CB-AB)/2$；故 $E$ 位于以 $C$ 为圆心、该定值为半径的固定圆上。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol915.html",
+    "methods": [{
+      "title": "Compare tangent lengths to prove that $CE$ is fixed",
+      "titleZh": "比较切线长并证明 $CE$ 为定值",
+      "credit": "MAA USAMO 1991 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Incircle tangencies", "zh": "内切圆切线"},
+        {"en": "Equal tangent lengths", "zh": "等切线长"},
+        {"en": "Locus", "zh": "轨迹"},
+        {"en": "Circle arcs", "zh": "圆弧"}
+      ],
+      "steps": [
+        "Use the following figure-equivalent labels. Let the incircle of $ACD$ touch $CD,CA,AD$ at $P,K,U$, and let the incircle of $BCD$ touch $CD,CB,BD$ at $Q,L,V$. Let the second common external tangent touch the two circles at $R,S$ and meet $CD$ at $E$.",
+        "Equal tangent lengths from $E$ give $EP=ER$ and $EQ=ES$. Since $E$ lies between $C$ and the contact points on $CD$, $$2CE=CP+CQ-(EP+EQ)=CP+CQ-(ER+ES)=CP+CQ-RS.$$ The two common external tangents of two circles are mirror images across their line of centers, so the distances between corresponding contact points are equal; hence $RS=UV$.",
+        "Tangents from the same vertex to an incircle are equal. Thus $$CP=CK=CA-AK=CA-AU,$$ and similarly $CQ=CL=CB-BV$. Because $U,D,V$ occur in this order on $AB$, $$AU+UV+VB=AB.$$ Therefore $$2CE=CA+CB-AU-UV-BV=CA+CB-AB,$$ which is independent of $D$.",
+        "Set $\\rho=(CA+CB-AB)/2>0$. Every position of $E$ lies on the fixed circle centered at $C$ with radius $\\rho$. As $D$ moves continuously from $A$ to $B$, the ray $CD$ sweeps every direction from $CA$ to $CB$ exactly once, so $E$ traces precisely the corresponding arc of that circle inside $\\angle ACB$."
+      ],
+      "stepsZh": [
+        "采用如下等价于图形的标记。设三角形 $ACD$ 的内切圆分别在 $P,K,U$ 处与 $CD,CA,AD$ 相切；三角形 $BCD$ 的内切圆分别在 $Q,L,V$ 处与 $CD,CB,BD$ 相切。第二条外公切线分别在 $R,S$ 处与两圆相切，并与 $CD$ 交于 $E$。",
+        "从 $E$ 引同一圆的两条切线长度相等，故 $EP=ER$、$EQ=ES$。由于 $E$ 位于 $C$ 与 $CD$ 上两个切点之间，$$2CE=CP+CQ-(EP+EQ)=CP+CQ-(ER+ES)=CP+CQ-RS.$$ 两圆的两条外公切线关于圆心连线成镜像，因此对应切点之间的距离相等，即 $RS=UV$。",
+        "从同一顶点引向内切圆的切线段相等。因此 $$CP=CK=CA-AK=CA-AU,$$ 类似地 $CQ=CL=CB-BV$。又因 $U,D,V$ 依次位于 $AB$ 上，$$AU+UV+VB=AB.$$ 所以 $$2CE=CA+CB-AU-UV-BV=CA+CB-AB,$$ 与 $D$ 的位置无关。",
+        "令 $\\rho=(CA+CB-AB)/2>0$。所有位置的 $E$ 都在以 $C$ 为圆心、$\\rho$ 为半径的固定圆上。当 $D$ 从 $A$ 连续移动到 $B$ 时，射线 $CD$ 恰好扫过从 $CA$ 到 $CB$ 的全部方向，因此 $E$ 恰好描出该圆位于 $\\angle ACB$ 内的一段圆弧。"
+      ]
+    }]
+  }
+}
