@@ -1,0 +1,379 @@
+{
+  "aime-2008ii-q1": {
+    "summary": "Define $N$ by taking the squares from $100^2$ down to $1^2$ and repeating the sign pattern $+,+,-,-$. Determine the remainder when $N$ is divided by $1000$.",
+    "summaryZh": "把 $100^2,99^2,\\ldots,1^2$ 依次按 $+,+,-,-$ 的符号规律相加，所得整数记为 $N$。求 $N$ 除以 $1000$ 的余数。",
+    "answer": "100",
+    "answerZh": "100",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/1",
+    "methods": [{
+      "title": "Sum four-term blocks",
+      "titleZh": "按四项一组求和",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and teaching solution independently rewritten and checked against the published solution.",
+      "topics": [{"en":"Difference of squares","zh":"平方差"},{"en":"Arithmetic series","zh":"等差数列求和"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Read the expression from the bottom upward. For $k=1,\\ldots,25$, one complete block is $(4k)^2+(4k-1)^2-(4k-2)^2-(4k-3)^2$.",
+        "Pair terms two apart and use the difference of squares: $(4k)^2-(4k-2)^2=16k-4$ and $(4k-1)^2-(4k-3)^2=16k-8$. Thus the block equals $32k-12$.",
+        "Therefore $N=\\sum_{k=1}^{25}(32k-12)=32\\cdot\\frac{25\\cdot26}{2}-12\\cdot25=10100$.",
+        "Hence $N\\equiv100\\pmod{1000}$, so the requested remainder is $100$."
+      ],
+      "stepsZh": [
+        "从小到大观察原式。对 $k=1,\\ldots,25$，一组四项为 $(4k)^2+(4k-1)^2-(4k-2)^2-(4k-3)^2$。",
+        "把相差 $2$ 的平方配对：$(4k)^2-(4k-2)^2=16k-4$，$(4k-1)^2-(4k-3)^2=16k-8$，所以每组为 $32k-12$。",
+        "于是 $N=\\sum_{k=1}^{25}(32k-12)=32\\cdot\\frac{25\\cdot26}{2}-12\\cdot25=10100$。",
+        "因此 $N\\equiv100\\pmod{1000}$，所求余数为 $100$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q2": {
+    "summary": "Rudolph and Jennifer start a $50$-mile bicycle ride together. Rudolph rides at constant speed and rests five minutes after every completed mile except the last. Jennifer rides at three quarters of Rudolph's speed and rests five minutes after every second completed mile except the finish. They arrive together. Find their common travel time in minutes.",
+    "summaryZh": "Rudolph 与 Jennifer 同时开始骑行 $50$ 英里。Rudolph 速度恒定，每骑完一英里休息 $5$ 分钟，但到终点后不再休息；Jennifer 的速度是 Rudolph 的 $3/4$，每骑完两英里休息 $5$ 分钟，到终点后同样不休息。两人同时到达，求总用时（分钟）。",
+    "answer": "620",
+    "answerZh": "620",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/2",
+    "methods": [{
+      "title": "Equate riding and rest times",
+      "titleZh": "比较骑行与休息总时间",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Distance-rate-time","zh":"路程—速度—时间"},{"en":"Rational equations","zh":"分式方程"}],
+      "steps": [
+        "Let Rudolph's speed be $r$ miles per minute. He takes $49$ breaks, so his total time is $50/r+245$.",
+        "Jennifer's speed is $3r/4$. Her breaks occur at miles $2,4,\\ldots,48$, so she takes $24$ breaks and uses $200/(3r)+120$ minutes.",
+        "Equating the times gives $50/r+245=200/(3r)+120$. Hence $125=50/(3r)$ and $r=2/15$.",
+        "Their common time is $50/(2/15)+245=375+245=620$ minutes."
+      ],
+      "stepsZh": [
+        "设 Rudolph 的速度为每分钟 $r$ 英里。他在第 $1$ 至第 $49$ 英里后休息，共休息 $49$ 次，所以总用时为 $50/r+245$。",
+        "Jennifer 的速度为 $3r/4$。她在第 $2,4,\\ldots,48$ 英里后休息，共 $24$ 次，所以总用时为 $200/(3r)+120$。",
+        "由同时到达得 $50/r+245=200/(3r)+120$，从而 $125=50/(3r)$，即 $r=2/15$。",
+        "共同用时为 $50/(2/15)+245=375+245=620$ 分钟。"
+      ]
+    }]
+  },
+  "aime-2008ii-q3": {
+    "summary": "A $10\\times13\\times14$ rectangular block of cheese loses ten one-centimetre-thick slices. Each slice is parallel to a face, and different cuts may use different orientations. What is the greatest possible volume of the rectangular block that remains?",
+    "summaryZh": "一块尺寸为 $10\\times13\\times14$ 厘米的长方体奶酪被切去十片，每片厚 $1$ 厘米且平行于某个面，不同切片可以选择不同方向。求最后剩余长方体的最大体积。",
+    "answer": "729",
+    "answerZh": "729",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/3",
+    "methods": [{
+      "title": "Balance the remaining dimensions",
+      "titleZh": "平衡剩余三边",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"AM-GM inequality","zh":"算术—几何平均不等式"},{"en":"Optimization","zh":"最优化"},{"en":"Volume","zh":"体积"}],
+      "steps": [
+        "If the cuts shorten the three dimensions by nonnegative integers $p,q,r$, then $p+q+r=10$ and the remaining dimensions are $10-p,13-q,14-r$.",
+        "Their sum is always $10+13+14-10=27$. By AM-GM, their product is at most $(27/3)^3=9^3$.",
+        "Equality is feasible: take $p=1,q=4,r=5$, leaving a $9\\times9\\times9$ block.",
+        "Thus the maximum remaining volume is $9^3=729$ cubic centimetres."
+      ],
+      "stepsZh": [
+        "设三个方向分别被切去 $p,q,r$ 厘米，则 $p,q,r$ 为非负整数且 $p+q+r=10$，剩余三边为 $10-p,13-q,14-r$。",
+        "三条剩余边之和恒为 $10+13+14-10=27$。由 AM-GM，不超过乘积 $(27/3)^3=9^3$。",
+        "等号确实能达到：取 $p=1,q=4,r=5$，剩余尺寸正好为 $9\\times9\\times9$。",
+        "所以最大剩余体积为 $9^3=729$ 立方厘米。"
+      ]
+    }]
+  },
+  "aime-2008ii-q4": {
+    "summary": "Write $2008$ as a sum of distinct signed powers of $3$: $2008=\\sum_{k=1}^{r}a_k3^{n_k}$, where $n_1>\\cdots>n_r\\ge0$ and every $a_k$ is $1$ or $-1$. This representation is unique. Find $n_1+\\cdots+n_r$.",
+    "summaryZh": "把 $2008$ 唯一表示为互不相同的 $3$ 的幂的带符号和：$2008=\\sum_{k=1}^{r}a_k3^{n_k}$，其中 $n_1>\\cdots>n_r\\ge0$，且每个 $a_k\\in\\{1,-1\\}$。求所有指数之和。",
+    "answer": "021",
+    "answerZh": "021",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/4",
+    "methods": [{
+      "title": "Convert to balanced ternary",
+      "titleZh": "转化为平衡三进制",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Balanced ternary","zh":"平衡三进制"},{"en":"Powers","zh":"幂"}],
+      "steps": [
+        "Ordinary base $3$ gives $2008=2202101_3=2\\cdot3^6+2\\cdot3^5+2\\cdot3^3+3^2+1$.",
+        "Replace every coefficient $2$ using $2\\cdot3^j=3^{j+1}-3^j$. The adjacent top terms combine: $2\\cdot3^6+2\\cdot3^5=3^7-3^5$.",
+        "Also $2\\cdot3^3=3^4-3^3$, so $2008=3^7-3^5+3^4-3^3+3^2+3^0$.",
+        "The exponent sum is $7+5+4+3+2+0=21$, recorded as $021$."
+      ],
+      "stepsZh": [
+        "普通三进制表示为 $2008=2202101_3=2\\cdot3^6+2\\cdot3^5+2\\cdot3^3+3^2+1$。",
+        "用 $2\\cdot3^j=3^{j+1}-3^j$ 消去系数 $2$。顶部相邻两项合并为 $2\\cdot3^6+2\\cdot3^5=3^7-3^5$。",
+        "又有 $2\\cdot3^3=3^4-3^3$，故 $2008=3^7-3^5+3^4-3^3+3^2+3^0$。",
+        "指数和为 $7+5+4+3+2+0=21$，按 AIME 格式记为 $021$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q5": {
+    "summary": "In trapezoid $ABCD$, $BC\\parallel AD$, $BC=1000$, $AD=2008$, $\\angle A=37^\\circ$, and $\\angle D=53^\\circ$. If $M$ and $N$ are the midpoints of $BC$ and $AD$, respectively, find $MN$.",
+    "summaryZh": "梯形 $ABCD$ 中，$BC\\parallel AD$，$BC=1000$，$AD=2008$，$\\angle A=37^\\circ$，$\\angle D=53^\\circ$。$M,N$ 分别为 $BC,AD$ 的中点，求 $MN$。",
+    "answer": "504",
+    "answerZh": "504",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/5",
+    "methods": [{
+      "title": "Embed the trapezoid in a right triangle",
+      "titleZh": "把梯形嵌入直角三角形",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement, figure-equivalent construction, and solution independently rewritten and checked.",
+      "topics": [{"en":"Homothety","zh":"位似"},{"en":"Median to a hypotenuse","zh":"斜边中线"},{"en":"Trapezoids","zh":"梯形"}],
+      "steps": [
+        "Extend legs $AB$ and $DC$ until they meet at $E$. Since $37^\\circ+53^\\circ=90^\\circ$, triangle $EAD$ is right-angled at $E$.",
+        "Because $BC\\parallel AD$, triangles $EBC$ and $EAD$ are homothetic with center $E$. Their base midpoints $M,N$ therefore lie on the same ray from $E$.",
+        "In a right triangle, the midpoint of the hypotenuse is half a hypotenuse from the right-angle vertex. Hence $EN=AD/2=1004$ and, in the smaller similar triangle, $EM=BC/2=500$.",
+        "Thus $MN=EN-EM=1004-500=504$."
+      ],
+      "stepsZh": [
+        "延长腰 $AB,DC$ 交于 $E$。因为 $37^\\circ+53^\\circ=90^\\circ$，所以 $\\triangle EAD$ 在 $E$ 处为直角。",
+        "由 $BC\\parallel AD$，$\\triangle EBC$ 与 $\\triangle EAD$ 以 $E$ 为中心位似，因此两条底边的中点 $M,N$ 与 $E$ 共线。",
+        "直角三角形斜边中点到直角顶点的距离等于斜边一半，所以 $EN=AD/2=1004$；对小三角形同理，$EM=BC/2=500$。",
+        "故 $MN=EN-EM=1004-500=504$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q6": {
+    "summary": "Two sequences obey the same recurrence $u_n=u_{n-1}+u_{n-1}^2/u_{n-2}$ for $n\\ge2$. The first has $a_0=a_1=1$, while the second has $b_0=1,b_1=3$. Find $b_{32}/a_{32}$.",
+    "summaryZh": "两个数列都满足递推 $u_n=u_{n-1}+u_{n-1}^2/u_{n-2}$（$n\\ge2$）。其中 $a_0=a_1=1$，而 $b_0=1,b_1=3$。求 $b_{32}/a_{32}$。",
+    "answer": "561",
+    "answerZh": "561",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/6",
+    "methods": [{
+      "title": "Linearize consecutive ratios",
+      "titleZh": "把相邻项比值线性化",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Recurrences","zh":"递推数列"},{"en":"Telescoping products","zh":"连乘化简"},{"en":"Factorials","zh":"阶乘"}],
+      "steps": [
+        "Divide the recurrence by $u_{n-1}$ to get $u_n/u_{n-1}=1+u_{n-1}/u_{n-2}$. Thus the consecutive ratio increases by $1$ at every step.",
+        "For $a$, the initial ratio is $a_1/a_0=1$, so $a_n/a_{n-1}=n$ and therefore $a_n=n!$.",
+        "For $b$, the initial ratio is $3$, so $b_n/b_{n-1}=n+2$. Multiplication gives $b_n=3\\cdot4\\cdots(n+2)=(n+2)!/2$.",
+        "Consequently $b_{32}/a_{32}=(34!/2)/32!=34\\cdot33/2=561$."
+      ],
+      "stepsZh": [
+        "递推式两边除以 $u_{n-1}$，得 $u_n/u_{n-1}=1+u_{n-1}/u_{n-2}$，所以相邻项比值每次增加 $1$。",
+        "对 $a$，初始比值 $a_1/a_0=1$，故 $a_n/a_{n-1}=n$，从而 $a_n=n!$。",
+        "对 $b$，初始比值为 $3$，故 $b_n/b_{n-1}=n+2$，连乘得 $b_n=3\\cdot4\\cdots(n+2)=(n+2)!/2$。",
+        "因此 $b_{32}/a_{32}=(34!/2)/32!=34\\cdot33/2=561$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q7": {
+    "summary": "Let $r,s,t$ be the three roots of $8x^3+1001x+2008=0$. Evaluate $(r+s)^3+(s+t)^3+(t+r)^3$.",
+    "summaryZh": "设 $r,s,t$ 为方程 $8x^3+1001x+2008=0$ 的三个根，求 $(r+s)^3+(s+t)^3+(t+r)^3$。",
+    "answer": "753",
+    "answerZh": "753",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/7",
+    "methods": [{
+      "title": "Use Vieta and a cubic identity",
+      "titleZh": "利用韦达定理与立方恒等式",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Vieta's formulas","zh":"韦达定理"},{"en":"Cubic identities","zh":"立方恒等式"}],
+      "steps": [
+        "The missing $x^2$ term gives $r+s+t=0$. Hence $r+s=-t$, $s+t=-r$, and $t+r=-s$.",
+        "The desired expression is therefore $-(r^3+s^3+t^3)$.",
+        "When $r+s+t=0$, the identity $r^3+s^3+t^3=3rst$ holds. Vieta gives $rst=-2008/8=-251$.",
+        "Thus $r^3+s^3+t^3=-753$, and the requested value is $753$."
+      ],
+      "stepsZh": [
+        "方程没有 $x^2$ 项，所以 $r+s+t=0$。因此 $r+s=-t$，$s+t=-r$，$t+r=-s$。",
+        "所求式于是等于 $-(r^3+s^3+t^3)$。",
+        "当 $r+s+t=0$ 时，恒等式给出 $r^3+s^3+t^3=3rst$。由韦达定理，$rst=-2008/8=-251$。",
+        "故 $r^3+s^3+t^3=-753$，所求为 $753$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q8": {
+    "summary": "Set $a=\\pi/2008$. Find the least positive integer $n$ for which $2\\sum_{k=1}^{n}\\cos(k^2a)\\sin(ka)$ is an integer.",
+    "summaryZh": "令 $a=\\pi/2008$。求最小正整数 $n$，使得 $2\\sum_{k=1}^{n}\\cos(k^2a)\\sin(ka)$ 为整数。",
+    "answer": "251",
+    "answerZh": "251",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/8",
+    "methods": [{
+      "title": "Telescope with product-to-sum",
+      "titleZh": "积化和差后裂项",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Product-to-sum identities","zh":"积化和差"},{"en":"Telescoping sums","zh":"裂项求和"},{"en":"Divisibility","zh":"整除性"}],
+      "steps": [
+        "For each $k$, $2\\cos(k^2a)\\sin(ka)=\\sin(k(k+1)a)-\\sin((k-1)ka)$.",
+        "The sum telescopes to $\\sin(n(n+1)a)=\\sin\\!\\bigl(n(n+1)\\pi/2008\\bigr)$.",
+        "An integer value of a sine must be $-1,0$, or $1$, so its argument must be a multiple of $\\pi/2$. Equivalently, $1004=4\\cdot251$ must divide $n(n+1)$.",
+        "Because consecutive integers are coprime, $251$ divides one of them, so $n\\ge250$. At $n=250$ the product lacks a factor $4$, while $251\\cdot252$ is divisible by $1004$. Hence the least $n$ is $251$."
+      ],
+      "stepsZh": [
+        "对每个 $k$，积化和差得 $2\\cos(k^2a)\\sin(ka)=\\sin(k(k+1)a)-\\sin((k-1)ka)$。",
+        "求和后中间项全部抵消，结果为 $\\sin(n(n+1)a)=\\sin\\!\\bigl(n(n+1)\\pi/2008\\bigr)$。",
+        "正弦值若为整数，只能是 $-1,0,1$，所以角度必须是 $\\pi/2$ 的整数倍；等价地，$1004=4\\cdot251$ 整除 $n(n+1)$。",
+        "相邻整数互质，因此其中一个必须被 $251$ 整除，故 $n\\ge250$。$250\\cdot251$ 缺少因子 $4$，而 $251\\cdot252$ 可被 $1004$ 整除，所以最小值为 $251$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q9": {
+    "summary": "Starting at $(5,0)$, a point repeatedly undergoes a counterclockwise rotation by $\\pi/4$ about the origin and then a translation $10$ units to the right. After $150$ moves its position is $(p,q)$. Find $\\lfloor |p|+|q|\\rfloor$.",
+    "summaryZh": "一点从 $(5,0)$ 出发，每一步先绕原点逆时针旋转 $\\pi/4$，再向右平移 $10$ 个单位。进行 $150$ 步后坐标为 $(p,q)$，求 $\\lfloor |p|+|q|\\rfloor$。",
+    "answer": "019",
+    "answerZh": "019",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/9",
+    "methods": [{
+      "title": "Iterate an affine complex map",
+      "titleZh": "迭代复数仿射变换",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Complex numbers","zh":"复数"},{"en":"Roots of unity","zh":"单位根"},{"en":"Geometric series","zh":"等比数列"}],
+      "steps": [
+        "Identify the plane with $\\mathbb C$ and put $\\omega=e^{i\\pi/4}$. One move is $z\\mapsto\\omega z+10$, so $z_{150}=5\\omega^{150}+10\\sum_{j=0}^{149}\\omega^j$.",
+        "Since $\\omega^8=1$ and $150\\equiv6\\pmod8$, $\\omega^{150}=-i$. Eighteen full blocks of eight in the sum vanish, leaving $1+\\omega+\\cdots+\\omega^5=-\\omega^6-\\omega^7$.",
+        "Substitution gives $z_{150}=-5\\sqrt2+(5+5\\sqrt2)i$. Therefore $|p|+|q|=5+10\\sqrt2$.",
+        "Because $7/5<\\sqrt2<3/2$, we have $19<5+10\\sqrt2<20$. The requested floor is $19$, recorded as $019$."
+      ],
+      "stepsZh": [
+        "把平面视为复平面，令 $\\omega=e^{i\\pi/4}$。一次移动为 $z\\mapsto\\omega z+10$，因此 $z_{150}=5\\omega^{150}+10\\sum_{j=0}^{149}\\omega^j$。",
+        "由于 $\\omega^8=1$ 且 $150\\equiv6\\pmod8$，有 $\\omega^{150}=-i$。和式中的十八个完整八项组均为 $0$，只剩 $1+\\omega+\\cdots+\\omega^5=-\\omega^6-\\omega^7$。",
+        "代入得到 $z_{150}=-5\\sqrt2+(5+5\\sqrt2)i$，所以 $|p|+|q|=5+10\\sqrt2$。",
+        "由 $7/5<\\sqrt2<3/2$，可得 $19<5+10\\sqrt2<20$。故下取整为 $19$，记为 $019$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q10": {
+    "summary": "Consider the sixteen points $(i,j)$ with $i,j\\in\\{0,1,2,3\\}$. A growing path is an ordered sequence of distinct points whose successive step lengths are strictly increasing. If the greatest possible number of points is $m$ and exactly $r$ growing paths have that length, find $mr$.",
+    "summaryZh": "考虑十六个格点 $(i,j)$，其中 $i,j\\in\\{0,1,2,3\\}$。若一个由互异格点组成的有序序列，其相邻两点距离严格递增，则称为增长路径。设路径最多含 $m$ 个点，恰有 $r$ 条路径达到该长度，求 $mr$。",
+    "answer": "240",
+    "answerZh": "240",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/10",
+    "methods": [{
+      "title": "Use all possible squared distances",
+      "titleZh": "枚举全部可能的距离平方",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; the coordinate description is equivalent to the original diagram, and the bilingual solution was independently rewritten and checked.",
+      "topics": [{"en":"Lattice geometry","zh":"格点几何"},{"en":"Extremal counting","zh":"极值计数"},{"en":"Casework","zh":"分类讨论"}],
+      "steps": [
+        "For two grid points, the squared distance is $a^2+b^2$ with $a,b\\in\\{0,1,2,3\\}$, not both zero. The distinct values are $1,2,4,5,8,9,10,13,18$.",
+        "There are only nine possible step lengths, so a growing path has at most ten points. Equality requires the nine squared lengths above in exactly that order.",
+        "Construct backward. The final $\\sqrt{18}$ step joins opposite corners, giving $4$ choices for the ordered pair $(P_{10},P_9)$. For each pair, the preceding $\\sqrt{13}$ step gives $2$ choices for $P_8$, related by reflection.",
+        "For example, one backward choice produces $(P_1,\\ldots,P_{10})=((0,1),(1,1),(2,0),(2,2),(1,0),(3,2),(0,2),(3,1),(0,3),(3,0))$. Its successive squared lengths are $1,2,4,5,8,9,10,13,18$. Once $(P_{10},P_9,P_8)$ is fixed, checking the grid points at squared distances $10,9,8,5,4,2$ forces $P_7,\\ldots,P_2$ in this displayed pattern; the other apparent choice at squared distance $10$ later repeats $P_9$ or $P_{10}$ and is invalid.",
+        "Finally $P_2$ has exactly $3$ unused unit-distance neighbors available for $P_1$. Hence $m=10$ and $r=4\\cdot2\\cdot3=24$, so $mr=240$."
+      ],
+      "stepsZh": [
+        "两格点的距离平方为 $a^2+b^2$，其中 $a,b\\in\\{0,1,2,3\\}$ 且不同时为 $0$。不同取值为 $1,2,4,5,8,9,10,13,18$。",
+        "总共只有九种步长，因此增长路径至多含十个点；若达到十点，就必须按上述顺序恰好使用全部九种距离。",
+        "从末端反推：最后的 $\\sqrt{18}$ 必须连接对角顶点，所以有序对 $(P_{10},P_9)$ 有 $4$ 种选择；对每一种，前一段 $\\sqrt{13}$ 使 $P_8$ 有互为镜像的 $2$ 种选择。",
+        "例如其中一条路径为 $(P_1,\\ldots,P_{10})=((0,1),(1,1),(2,0),(2,2),(1,0),(3,2),(0,2),(3,1),(0,3),(3,0))$，相邻点距离平方依次是 $1,2,4,5,8,9,10,13,18$。一旦 $(P_{10},P_9,P_8)$ 固定，逐一检查与当前点距离平方为 $10,9,8,5,4,2$ 的格点，便会按上述模式唯一确定 $P_7,\\ldots,P_2$；距离平方为 $10$ 时看似存在的另一选择会在下一步重复 $P_9$ 或 $P_{10}$，故舍去。",
+        "最后，$P_2$ 恰有 $3$ 个尚未使用且距离为 $1$ 的邻点可作为 $P_1$。因此 $m=10$，$r=4\\cdot2\\cdot3=24$，从而 $mr=240$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q11": {
+    "summary": "In isosceles triangle $ABC$, $AB=AC=100$ and $BC=56$. A circle of radius $16$ is tangent to sides $AC$ and $BC$. A second circle lies entirely inside the triangle, is tangent to $AB$ and $BC$, and is externally tangent to the first circle. Its radius is $m-n\\sqrt{k}$, where $k$ is squarefree. Find $m+nk$.",
+    "summaryZh": "等腰三角形 $ABC$ 中，$AB=AC=100$，$BC=56$。半径为 $16$ 的圆与边 $AC,BC$ 相切。另一个圆完全位于三角形内，与 $AB,BC$ 相切，并与前一圆外切。若其半径为 $m-n\\sqrt{k}$，其中 $k$ 不含平方因子，求 $m+nk$。",
+    "answer": "254",
+    "answerZh": "254",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/11",
+    "methods": [{
+      "title": "Locate the centers on angle bisectors",
+      "titleZh": "用角平分线确定圆心",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement, coordinate figure-equivalent description, and solution independently rewritten and checked.",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Half-angle formulas","zh":"半角公式"}],
+      "steps": [
+        "Put $B=(0,0)$, $C=(56,0)$, and $A=(28,96)$, since the altitude is $\\sqrt{100^2-28^2}=96$. At either base vertex, $\\sin B=24/25$, $\\cos B=7/25$, so $\\tan(B/2)=3/4$.",
+        "A circle of radius $r$ tangent to the base and an adjacent equal side has center at height $r$ and horizontal distance $4r/3$ from that base vertex. Thus the given center is $(56-64/3,16)$, while the unknown center is $(4q/3,q)$.",
+        "External tangency gives $((104-4q)/3)^2+(16-q)^2=(16+q)^2$. Simplifying yields $(26-q)^2=36q$, hence $q=44\\pm6\\sqrt{35}$.",
+        "The triangle's inradius is $(28\\cdot96)/128=21$, so the plus root cannot fit inside. Thus $q=44-6\\sqrt{35}$ and $m+nk=44+6\\cdot35=254$."
+      ],
+      "stepsZh": [
+        "取 $B=(0,0)$、$C=(56,0)$。高为 $\\sqrt{100^2-28^2}=96$，故 $A=(28,96)$。底角满足 $\\sin B=24/25$、$\\cos B=7/25$，从而 $\\tan(B/2)=3/4$。",
+        "半径为 $r$ 且与底边及相邻腰相切的圆，其圆心高度为 $r$，到相应底边顶点的水平距离为 $4r/3$。因此已知圆心为 $(56-64/3,16)$，未知圆心为 $(4q/3,q)$。",
+        "外切条件给出 $((104-4q)/3)^2+(16-q)^2=(16+q)^2$。化简得 $(26-q)^2=36q$，所以 $q=44\\pm6\\sqrt{35}$。",
+        "该三角形内切圆半径为 $(28\\cdot96)/128=21$，正号根显然放不进三角形。因此 $q=44-6\\sqrt{35}$，故 $m+nk=44+6\\cdot35=254$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q12": {
+    "summary": "Two flagpoles are distinguishable. Distribute and order all $10$ identical blue flags and $9$ identical green flags on them so that neither pole is empty and no two green flags on the same pole are adjacent. If the number of arrangements is $N$, find $N\\bmod1000$.",
+    "summaryZh": "有两根可区分的旗杆。把 $10$ 面相同蓝旗和 $9$ 面相同绿旗全部分配并依次挂到两根旗杆上，要求每根旗杆非空，且同一旗杆上任意两面绿旗不相邻。设方案数为 $N$，求 $N$ 除以 $1000$ 的余数。",
+    "answer": "310",
+    "answerZh": "310",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/12",
+    "methods": [{
+      "title": "Choose green positions in blue gaps",
+      "titleZh": "把绿旗放入蓝旗间隙",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Arrangements with restrictions","zh":"限制排列"},{"en":"Vandermonde's identity","zh":"范德蒙德恒等式"},{"en":"Complementary counting","zh":"补集计数"}],
+      "steps": [
+        "Suppose pole 1 receives $b$ blue and $g$ green flags. Its greens occupy $g$ of the $b+1$ gaps around the blues, giving $\\binom{b+1}{g}$ orders. Pole 2 similarly contributes $\\binom{11-b}{9-g}$.",
+        "First allow an empty pole. For each $b$, Vandermonde's identity gives $\\sum_g\\binom{b+1}{g}\\binom{11-b}{9-g}=\\binom{12}{9}=220$.",
+        "Summing over $b=0,\\ldots,10$ gives $11\\cdot220=2420$. If one specified pole is empty, all flags on the other pole can be ordered in $\\binom{11}{9}=55$ valid ways.",
+        "Subtracting both empty-pole cases gives $N=2420-2\\cdot55=2310$, whose remainder modulo $1000$ is $310$."
+      ],
+      "stepsZh": [
+        "设第一根旗杆得到 $b$ 面蓝旗和 $g$ 面绿旗。绿旗须占据蓝旗前后共 $b+1$ 个间隙中的 $g$ 个，排列数为 $\\binom{b+1}{g}$；第二根旗杆同理有 $\\binom{11-b}{9-g}$ 种。",
+        "先允许某根旗杆为空。固定 $b$ 后，由范德蒙德恒等式，$\\sum_g\\binom{b+1}{g}\\binom{11-b}{9-g}=\\binom{12}{9}=220$。",
+        "对 $b=0,\\ldots,10$ 求和得到 $11\\cdot220=2420$。若指定一根旗杆为空，全部旗帜挂在另一根上的合法次序有 $\\binom{11}{9}=55$ 种。",
+        "减去两种空杆情形，$N=2420-2\\cdot55=2310$，故模 $1000$ 的余数为 $310$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q13": {
+    "summary": "A regular hexagon is centered at $0$ in the complex plane. Each pair of opposite sides is one unit apart, and one pair is vertical. Let $R$ be the exterior of the hexagon and $S=\\{1/z:z\\in R\\}$. If the area of $S$ equals $a\\pi+\\sqrt b$ for positive integers $a,b$, find $a+b$.",
+    "summaryZh": "复平面上有一个以原点为中心的正六边形，每对对边之间的距离均为 $1$，且其中一对边竖直。设 $R$ 为六边形外部区域，$S=\\{1/z:z\\in R\\}$。若 $S$ 的面积为 $a\\pi+\\sqrt b$（$a,b$ 为正整数），求 $a+b$。",
+    "answer": "029",
+    "answerZh": "029",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/13",
+    "methods": [{
+      "title": "Invert six supporting half-planes",
+      "titleZh": "反演六个支撑半平面",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement, transformation description, and solution independently rewritten and checked.",
+      "topics": [{"en":"Complex inversion","zh":"复数反演"},{"en":"Circle sectors","zh":"圆扇形"},{"en":"Rotational symmetry","zh":"旋转对称"}],
+      "steps": [
+        "One exterior half-plane is $\\operatorname{Re}z>1/2$. With $w=1/z=u+iv$, this becomes $u/(u^2+v^2)>1/2$, or $(u-1)^2+v^2<1$.",
+        "Rotating through multiples of $60^\\circ$, $S$ is therefore the union of six unit disks whose centers are the sixth roots of unity.",
+        "In the $60^\\circ$ wedge centered on the positive real axis, the boundary rays meet $|w-1|=1$ at $(3/2,\\pm\\sqrt3/2)$. This wedge-piece is a $120^\\circ$ sector of area $\\pi/3$ plus two triangles, each of area $\\sqrt3/4$.",
+        "Multiplying by six, the total area is $6(\\pi/3+\\sqrt3/2)=2\\pi+3\\sqrt3=2\\pi+\\sqrt{27}$. Hence $a+b=2+27=29$, recorded as $029$."
+      ],
+      "stepsZh": [
+        "六边形外部的一个半平面为 $\\operatorname{Re}z>1/2$。令 $w=1/z=u+iv$，该条件化为 $u/(u^2+v^2)>1/2$，即 $(u-1)^2+v^2<1$。",
+        "将其每次旋转 $60^\\circ$，可知 $S$ 是六个单位圆盘的并集，圆心分别为六次单位根。",
+        "在以正实轴为中线的 $60^\\circ$ 扇形区域内，两条边界射线与 $|w-1|=1$ 交于 $(3/2,\\pm\\sqrt3/2)$。该部分由一个面积为 $\\pi/3$ 的 $120^\\circ$ 圆扇形和两个面积各为 $\\sqrt3/4$ 的三角形组成。",
+        "乘以 $6$，总面积为 $6(\\pi/3+\\sqrt3/2)=2\\pi+3\\sqrt3=2\\pi+\\sqrt{27}$。因此 $a+b=2+27=29$，记为 $029$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q14": {
+    "summary": "Let $a\\ge b>0$. Define $\\rho$ as the greatest possible ratio $a/b$ for which there are $0\\le x<a$ and $0\\le y<b$ satisfying $a^2+y^2=b^2+x^2=(a-x)^2+(b-y)^2$. Write $\\rho^2=m/n$ in lowest terms and find $m+n$.",
+    "summaryZh": "设 $a\\ge b>0$。若存在 $0\\le x<a$、$0\\le y<b$，使 $a^2+y^2=b^2+x^2=(a-x)^2+(b-y)^2$，则考虑所有可行的比值 $a/b$，其最大值记为 $\\rho$。将 $\\rho^2$ 写成最简分数 $m/n$，求 $m+n$。",
+    "answer": "007",
+    "answerZh": "007",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/14",
+    "methods": [{
+      "title": "Interpret the equal lengths as an equilateral triangle",
+      "titleZh": "把三个相等距离解释为等边三角形",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement, coordinate construction, and solution independently rewritten and checked.",
+      "topics": [{"en":"Equilateral triangles","zh":"等边三角形"},{"en":"Trigonometric optimization","zh":"三角函数最优化"},{"en":"Coordinate geometry","zh":"解析几何"}],
+      "steps": [
+        "Use a rectangle with $D=(0,b)$, $E=(x,0)$, and $F=(a,b-y)$. The three displayed quantities are $DF^2,DE^2,EF^2$, so $\\triangle DEF$ is equilateral.",
+        "Let $\\theta=\\angle ADE$. Then $x=b\\tan\\theta$ and $DE=b/\\cos\\theta$. Because the angle at $D$ is $60^\\circ$, the angle between $DF$ and the horizontal side is $30^\\circ-\\theta$; hence $y=a\\tan(30^\\circ-\\theta)$ and $DF=a/\\cos(30^\\circ-\\theta)$.",
+        "Equating $DE$ and $DF$ gives $a/b=\\cos(30^\\circ-\\theta)/\\cos\\theta=\\cos30^\\circ+\\sin30^\\circ\\tan\\theta$.",
+        "The constraints give $0\\le\\theta\\le30^\\circ$, and the last expression increases with $\\theta$. At $30^\\circ$, $\\rho=2/\\sqrt3$, so $\\rho^2=4/3$ and $m+n=7$, recorded as $007$."
+      ],
+      "stepsZh": [
+        "在一个 $a\\times b$ 矩形中取 $D=(0,b)$、$E=(x,0)$、$F=(a,b-y)$。题中三个量正好是 $DF^2,DE^2,EF^2$，所以 $\\triangle DEF$ 为等边三角形。",
+        "令 $\\theta=\\angle ADE$，则 $x=b\\tan\\theta$，$DE=b/\\cos\\theta$。由于 $D$ 处等边三角形的角为 $60^\\circ$，$DF$ 与水平边的夹角为 $30^\\circ-\\theta$，于是 $y=a\\tan(30^\\circ-\\theta)$，$DF=a/\\cos(30^\\circ-\\theta)$。",
+        "由 $DE=DF$ 得 $a/b=\\cos(30^\\circ-\\theta)/\\cos\\theta=\\cos30^\\circ+\\sin30^\\circ\\tan\\theta$。",
+        "条件给出 $0\\le\\theta\\le30^\\circ$，而上式随 $\\theta$ 增大。取 $\\theta=30^\\circ$ 时，$\\rho=2/\\sqrt3$，所以 $\\rho^2=4/3$，$m+n=7$，记为 $007$。"
+      ]
+    }]
+  },
+  "aime-2008ii-q15": {
+    "summary": "Find the greatest integer $n$ such that $n^2$ is the difference of two consecutive integer cubes and $2n+79$ is a perfect square.",
+    "summaryZh": "求满足以下两条件的最大整数 $n$：$n^2$ 是两个相邻整数立方之差；$2n+79$ 是完全平方数。",
+    "answer": "181",
+    "answerZh": "181",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/2008II/problem/15",
+    "methods": [{
+      "title": "Factor two linked square conditions",
+      "titleZh": "联立两个平方条件并因式分解",
+      "credit": "Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked.",
+      "topics": [{"en":"Diophantine equations","zh":"丢番图方程"},{"en":"Difference of squares","zh":"平方差"},{"en":"Modular arithmetic","zh":"模运算"}],
+      "steps": [
+        "Condition one says $n^2=(m+1)^3-m^3=3m^2+3m+1$. Rearrangement gives $(2n-1)(2n+1)=3(2m+1)^2$.",
+        "The two left factors are coprime odd integers. Therefore one is a square and the other is three times a square. The alternative $2n-1=3u^2$ would force the square $2n+1\\equiv2\\pmod3$, impossible. Hence $2n-1=k^2$.",
+        "Write the odd $k$ as $2a+1$. Then $n=2a^2+2a+1$. If $2n+79=d^2$, then $d^2-(2a+1)^2=80$, so $(d-2a-1)(d+2a+1)=80$.",
+        "The positive same-parity factor pairs are $(2,40),(4,20),(8,10)$. They give $2a+1=19,8,1$; only the odd values are allowed, producing $n=181$ and $n=1$. The larger is $181$ (and it checks with $m=104$ and $2n+79=21^2$)."
+      ],
+      "stepsZh": [
+        "第一条件表示为 $n^2=(m+1)^3-m^3=3m^2+3m+1$。整理得 $(2n-1)(2n+1)=3(2m+1)^2$。",
+        "左边两个奇因子互质，因此一个是完全平方，另一个是 $3$ 倍完全平方。若 $2n-1=3u^2$，则作为平方数的 $2n+1\\equiv2\\pmod3$，矛盾；故 $2n-1=k^2$。",
+        "写奇数 $k=2a+1$，则 $n=2a^2+2a+1$。再设 $2n+79=d^2$，得到 $d^2-(2a+1)^2=80$，即 $(d-2a-1)(d+2a+1)=80$。",
+        "正的同奇偶因子对为 $(2,40),(4,20),(8,10)$，分别给出 $2a+1=19,8,1$。只保留奇数情形，得到 $n=181$ 或 $n=1$。较大者为 $181$；代回可取 $m=104$，且 $2n+79=21^2$。"
+      ]
+    }]
+  }
+}
