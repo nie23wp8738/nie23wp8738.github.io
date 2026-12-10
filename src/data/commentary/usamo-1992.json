@@ -1,0 +1,151 @@
+{
+  "usamo-1992-q1": {
+    "summary": "For an integer $n\\ge0$, multiply the numbers consisting of $1,2,4,\\ldots,2^n$ consecutive digits $9$; equivalently, form $$P_n=\\prod_{j=0}^{n}(10^{2^j}-1).$$ Determine the sum of the decimal digits of $P_n$ as a function of $n$.",
+    "summaryZh": "设整数 $n\\ge0$。把分别由 $1,2,4,\\ldots,2^n$ 个连续数字 $9$ 组成的数相乘；等价地，令 $$P_n=\\prod_{j=0}^{n}(10^{2^j}-1).$$ 求 $P_n$ 的十进制各位数字和关于 $n$ 的表达式。",
+    "answer": "$9\\cdot2^n$.",
+    "answerZh": "$9\\cdot2^n$。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol921.html",
+    "methods": [{
+      "title": "Split the product into two complementary digit blocks",
+      "titleZh": "把乘积分成两个互补数字块",
+      "credit": "MAA USAMO 1992 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Decimal digits", "zh": "十进制数字"},
+        {"en": "Digit sums", "zh": "数字和"},
+        {"en": "Complementary blocks", "zh": "互补数字块"}
+      ],
+      "steps": [
+        "Put $N=2^n$ and $Q=P_{n-1}$ for $n\\ge1$. Since $$Q<10^{1+2+\\cdots+2^{n-1}}=10^{N-1}<10^N,$$ it fits into an $N$-digit block after leading zeros are supplied.",
+        "Now $$P_n=Q(10^N-1)=(Q-1)10^N+(10^N-Q).$$ Thus the decimal representation is the block for $Q-1$ followed by the $N$-digit block for $10^N-Q$, with no overlap or carry between the blocks.",
+        "Every factor of $Q$ is odd, so the final digit of $Q$ is nonzero. Hence $s(Q-1)=s(Q)-1$, where $s$ denotes digit sum. Also $(10^N-1)-Q$ is the digitwise $9$-complement of the padded block for $Q$, so its digit sum is $9N-s(Q)$. Its last digit is not $9$, and adding $1$ therefore gives $$s(10^N-Q)=9N-s(Q)+1.$$",
+        "Adding the two block sums yields $$s(P_n)=s(Q)-1+9N-s(Q)+1=9N=9\\cdot2^n.$$ The formula also holds for $n=0$, since $P_0=9$."
+      ],
+      "stepsZh": [
+        "对 $n\\ge1$ 令 $N=2^n$、$Q=P_{n-1}$。由于 $$Q<10^{1+2+\\cdots+2^{n-1}}=10^{N-1}<10^N,$$ 在前面补零后，$Q$ 可以放进一个 $N$ 位数字块中。",
+        "有 $$P_n=Q(10^N-1)=(Q-1)10^N+(10^N-Q).$$ 因而 $P_n$ 的十进制表示由 $Q-1$ 的数字块和 $10^N-Q$ 的 $N$ 位数字块首尾拼接而成，两块之间没有重叠或进位。",
+        "由于 $Q$ 的每个因子都是奇数，$Q$ 的末位非零，所以记数字和为 $s$ 时有 $s(Q-1)=s(Q)-1$。另一方面，$(10^N-1)-Q$ 是补足 $N$ 位后的 $Q$ 的逐位 $9$ 补数，其数字和为 $9N-s(Q)$；它的末位不是 $9$，故加 $1$ 不产生连续进位，从而 $$s(10^N-Q)=9N-s(Q)+1.$$",
+        "两块数字和相加得 $$s(P_n)=s(Q)-1+9N-s(Q)+1=9N=9\\cdot2^n.$$ 当 $n=0$ 时 $P_0=9$，公式同样成立。"
+      ]
+    }]
+  },
+  "usamo-1992-q2": {
+    "summary": "Prove the degree-measure identity $$\\sum_{j=0}^{88}\\frac{1}{\\cos j^\\circ\\cos(j+1)^\\circ}=\\frac{\\cos1^\\circ}{\\sin^2 1^\\circ}.$$",
+    "summaryZh": "证明以下以角度制书写的恒等式：$$\\sum_{j=0}^{88}\\frac{1}{\\cos j^\\circ\\cos(j+1)^\\circ}=\\frac{\\cos1^\\circ}{\\sin^2 1^\\circ}.$$",
+    "answer": "The identity holds by telescoping adjacent tangent differences.",
+    "answerZh": "恒等式成立；左端可化为相邻正切之差并望远镜求和。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol922.html",
+    "methods": [{
+      "title": "Telescope consecutive tangent values",
+      "titleZh": "对相邻正切值作望远镜求和",
+      "credit": "MAA USAMO 1992 problem; original bilingual exposition by DR.WANG, independently checked against the archived classical solution.",
+      "topics": [
+        {"en": "Trigonometric identities", "zh": "三角恒等式"},
+        {"en": "Telescoping sums", "zh": "望远镜求和"},
+        {"en": "Complementary angles", "zh": "余角"}
+      ],
+      "steps": [
+        "For $0\\le j\\le88$, the tangent subtraction formula gives $$\\tan (j+1)^\\circ-\\tan j^\\circ=\\frac{\\sin1^\\circ}{\\cos j^\\circ\\cos(j+1)^\\circ}.$$ None of the displayed cosine factors is zero.",
+        "Therefore $$\\frac{1}{\\cos j^\\circ\\cos(j+1)^\\circ}=\\frac{\\tan(j+1)^\\circ-\\tan j^\\circ}{\\sin1^\\circ}.$$",
+        "Summing from $j=0$ to $88$ cancels all intermediate tangent terms and leaves $$\\frac{\\tan89^\\circ-\\tan0^\\circ}{\\sin1^\\circ}=\\frac{\\cot1^\\circ}{\\sin1^\\circ},$$ because $89^\\circ$ and $1^\\circ$ are complementary.",
+        "Finally, $\\cot1^\\circ=\\cos1^\\circ/\\sin1^\\circ$, so the last expression is $\\cos1^\\circ/\\sin^2 1^\\circ$, as required."
+      ],
+      "stepsZh": [
+        "对 $0\\le j\\le88$，正切差公式给出 $$\\tan (j+1)^\\circ-\\tan j^\\circ=\\frac{\\sin1^\\circ}{\\cos j^\\circ\\cos(j+1)^\\circ}.$$ 其中所有余弦因子均非零。",
+        "所以 $$\\frac{1}{\\cos j^\\circ\\cos(j+1)^\\circ}=\\frac{\\tan(j+1)^\\circ-\\tan j^\\circ}{\\sin1^\\circ}.$$",
+        "从 $j=0$ 加到 $88$，中间的正切项全部抵消，只剩 $$\\frac{\\tan89^\\circ-\\tan0^\\circ}{\\sin1^\\circ}=\\frac{\\cot1^\\circ}{\\sin1^\\circ},$$ 因为 $89^\\circ$ 与 $1^\\circ$ 互余。",
+        "最后利用 $\\cot1^\\circ=\\cos1^\\circ/\\sin1^\\circ$，即得到 $\\cos1^\\circ/\\sin^2 1^\\circ$。"
+      ]
+    }]
+  },
+  "usamo-1992-q3": {
+    "summary": "Let $A=\\{a_1<a_2<\\cdots<a_{11}\\}$ be distinct positive integers. Every integer from $1$ through $1500$ is required to be the sum of some subset of $A$. Determine the least possible value of the second-largest element $a_{10}$.",
+    "summaryZh": "设 $A=\\{a_1<a_2<\\cdots<a_{11}\\}$ 为互不相同的正整数。要求从 $1$ 到 $1500$ 的每个整数都能表示成 $A$ 的某个子集的元素和。求第二大元素 $a_{10}$ 的最小可能值。",
+    "answer": "$248$.",
+    "answerZh": "$248$。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol923.html",
+    "methods": [{
+      "title": "Derive a partial-sum lower bound and meet it by construction",
+      "titleZh": "建立部分和下界并构造取等",
+      "credit": "MAA USAMO 1992 problem; original bilingual exposition by DR.WANG, independently expanded and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Subset sums", "zh": "子集和"},
+        {"en": "Extremal bounds", "zh": "极值界"},
+        {"en": "Constructive proof", "zh": "构造性证明"}
+      ],
+      "steps": [
+        "Write $s_k=a_1+\\cdots+a_k$, and let $N$ be the least index for which $s_N\\ge1500$. Whenever $k\\le N$, we have $s_{k-1}<1500$, so $s_{k-1}+1$ must be representable. It cannot be formed from the first $k-1$ elements alone; hence $$a_k\\le s_{k-1}+1.\\tag{1}$$",
+        "Since $a_1=1$, relation (1) implies inductively that $s_k\\le2^k-1$ for every $k\\le N$. If $N\\le10$, then $s_N\\le2^{10}-1=1023<1500$, a contradiction. Thus $N=11$.",
+        "Applying (1) at $k=11$ gives $s_{11}\\le2s_{10}+1$. Since $s_{11}\\ge1500$, we obtain $s_{10}\\ge750$. Also $s_8\\le255$, so $$a_9+a_{10}=s_{10}-s_8\\ge495.$$ Because $a_9<a_{10}$ are integers, this forces $a_{10}\\ge248$.",
+        "The bound is attained by $$A=\\{1,2,4,8,16,32,64,128,247,248,750\\}.$$ The first eight elements make every sum from $0$ to $255$. Adding $247$ and then $248$ produces every sum from $0$ to $750$ (the shifted intervals overlap), and optionally adding $750$ extends the interval to $1500$. Hence the minimum is $248$."
+      ],
+      "stepsZh": [
+        "记 $s_k=a_1+\\cdots+a_k$，并令 $N$ 为满足 $s_N\\ge1500$ 的最小下标。对每个 $k\\le N$，有 $s_{k-1}<1500$，所以 $s_{k-1}+1$ 必须可表示；它不可能只用前 $k-1$ 个元素组成，因此 $$a_k\\le s_{k-1}+1.\\tag{1}$$",
+        "由于 $a_1=1$，由 (1) 归纳可得对所有 $k\\le N$ 都有 $s_k\\le2^k-1$。若 $N\\le10$，则 $s_N\\le2^{10}-1=1023<1500$，矛盾。因此 $N=11$。",
+        "在 $k=11$ 时使用 (1)，得到 $s_{11}\\le2s_{10}+1$。由 $s_{11}\\ge1500$ 可知 $s_{10}\\ge750$。又有 $s_8\\le255$，所以 $$a_9+a_{10}=s_{10}-s_8\\ge495.$$ 因 $a_9<a_{10}$ 且均为整数，必有 $a_{10}\\ge248$。",
+        "下界可由 $$A=\\{1,2,4,8,16,32,64,128,247,248,750\\}$$ 达到。前八个元素可生成 $0$ 到 $255$；依次加入 $247,248$ 后，平移得到的区间互相重叠，覆盖 $0$ 到 $750$；再选择是否加入 $750$，即可覆盖到 $1500$。故最小值为 $248$。"
+      ]
+    }]
+  },
+  "usamo-1992-q4": {
+    "summary": "Three noncoplanar chords $AA'$, $BB'$, and $CC'$ of one sphere pass through the same interior point $P$. The sphere determined by $A,B,C,P$ is tangent at $P$ to the sphere determined by $A',B',C',P$. Prove that the three original chord lengths are equal.",
+    "summaryZh": "同一球面的三条不共面的弦 $AA'$、$BB'$、$CC'$ 经过同一个内部点 $P$。由 $A,B,C,P$ 确定的球在 $P$ 处与由 $A',B',C',P$ 确定的球相切。证明原来的三条弦等长。",
+    "answer": "$AA'=BB'=CC'$.",
+    "answerZh": "$AA'=BB'=CC'$。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol924.html",
+    "methods": [{
+      "title": "Compare the three chord directions with sphere equations",
+      "titleZh": "用球面方程比较三条弦的方向",
+      "credit": "MAA USAMO 1992 problem; original bilingual vector proof by DR.WANG, independently checked against the classical planar-section solution.",
+      "topics": [
+        {"en": "Three-dimensional geometry", "zh": "立体几何"},
+        {"en": "Sphere tangency", "zh": "球面相切"},
+        {"en": "Power of a point", "zh": "点幂"},
+        {"en": "Vectors", "zh": "向量"}
+      ],
+      "steps": [
+        "Take $P$ as the origin. For $i=1,2,3$, choose a unit vector $u_i$ pointing from $P$ toward $A,B,C$, respectively, and write the two endpoints of the corresponding chord as $$t_i u_i\\quad\\text{and}\\quad -s_i u_i,$$ where $t_i,s_i>0$. This is a complete figure-equivalent description of the six points.",
+        "The original sphere has an equation $|x|^2-2o\\cdot x+c=0$. Substitution on each chord line shows that its two signed roots are $t_i$ and $-s_i$, so their product is constant: $$t_i s_i=-c=:K>0.\\tag{1}$$ This is the power-of-$P$ relation for the three chords.",
+        "Every sphere through the origin has equation $|x|^2-2v\\cdot x=0$. Write the sphere through $A,B,C,P$ using vector $v$, and the sphere through $A',B',C',P$ using vector $w$. Substitution gives $$v\\cdot u_i=t_i/2,\\qquad w\\cdot u_i=-s_i/2.\\tag{2}$$",
+        "The tangent plane at the origin to $|x|^2-2v\\cdot x=0$ has normal vector $v$. Since the two auxiliary spheres are tangent at $P$, their tangent planes agree, so $w=\\lambda v$ for some nonzero real $\\lambda$. Equations (2) now give $s_i=-\\lambda t_i$ for all three indices; positivity implies $-\\lambda>0$.",
+        "Combining with (1), $$K=t_i s_i=(-\\lambda)t_i^2.$$ Hence $t_1=t_2=t_3$, and then also $s_1=s_2=s_3$. Therefore $$AA'=t_1+s_1=t_2+s_2=BB'=t_3+s_3=CC',$$ completing the proof."
+      ],
+      "stepsZh": [
+        "以 $P$ 为原点。对 $i=1,2,3$，分别取从 $P$ 指向 $A,B,C$ 的单位向量 $u_i$，把相应弦的两个端点写成 $$t_i u_i\\quad\\text{与}\\quad -s_i u_i,$$ 其中 $t_i,s_i>0$。这给出了不依赖图形的六点等价描述。",
+        "原球面的方程可写为 $|x|^2-2o\\cdot x+c=0$。代入每条弦所在直线，可知两个有向根为 $t_i$ 与 $-s_i$，故根的乘积恒定：$$t_i s_i=-c=:K>0.\\tag{1}$$ 这正是三条弦的点幂关系。",
+        "任一经过原点的球面都可写为 $|x|^2-2v\\cdot x=0$。分别用向量 $v,w$ 表示经过 $A,B,C,P$ 与经过 $A',B',C',P$ 的两个球，代入端点得到 $$v\\cdot u_i=t_i/2,\\qquad w\\cdot u_i=-s_i/2.\\tag{2}$$",
+        "球面 $|x|^2-2v\\cdot x=0$ 在原点处的切平面以 $v$ 为法向量。两辅助球在 $P$ 处相切，故切平面相同，于是存在非零实数 $\\lambda$ 使 $w=\\lambda v$。由 (2) 得对所有 $i$ 都有 $s_i=-\\lambda t_i$；由长度为正可知 $-\\lambda>0$。",
+        "结合 (1)，有 $$K=t_i s_i=(-\\lambda)t_i^2.$$ 所以 $t_1=t_2=t_3$，继而 $s_1=s_2=s_3$。因此 $$AA'=t_1+s_1=t_2+s_2=BB'=t_3+s_3=CC',$$ 证毕。"
+      ]
+    }]
+  },
+  "usamo-1992-q5": {
+    "summary": "Let $P(z)$ be a degree-$1992$ complex polynomial with distinct zeros. Prove that complex constants $a_1,\\ldots,a_{1992}$ can be chosen so that, for $$F_1(z)=z-a_1,\\qquad F_j(z)=F_{j-1}(z)^2-a_j\\quad(2\\le j\\le1992),$$ the polynomial $P(z)$ divides $F_{1992}(z)$.",
+    "summaryZh": "设 $P(z)$ 是具有互异零点的 $1992$ 次复系数多项式。证明可以选取复数 $a_1,\\ldots,a_{1992}$，使得当 $$F_1(z)=z-a_1,\\qquad F_j(z)=F_{j-1}(z)^2-a_j\\quad(2\\le j\\le1992)$$ 时，$P(z)$ 整除 $F_{1992}(z)$。",
+    "answer": "Such constants exist: repeatedly merge two root values, then send the final common value to $0$.",
+    "answerZh": "这样的常数存在：逐次合并两个零点取值，再把最终公共值变为 $0$。",
+    "sourceUrl": "https://prase.cz/kalva/usa/usoln/usol925.html",
+    "methods": [{
+      "title": "Collapse the finite set of root values one pair at a time",
+      "titleZh": "逐次合并有限的零点取值集合",
+      "credit": "MAA USAMO 1992 problem; original bilingual exposition by DR.WANG, independently reconstructed and checked against John Scholes's archived solution.",
+      "topics": [
+        {"en": "Complex polynomials", "zh": "复多项式"},
+        {"en": "Iterated maps", "zh": "迭代映射"},
+        {"en": "Finite-set compression", "zh": "有限集压缩"},
+        {"en": "Factor theorem", "zh": "因式定理"}
+      ],
+      "steps": [
+        "Let $R$ be the $1992$-element zero set of $P$. For distinct $r,s\\in R$, take $a_1=(r+s)/2$. Then $r-a_1=-(s-a_1)$, so $$T_1=\\{F_1(x)^2:x\\in R\\}$$ has at most $1991$ elements.",
+        "If $T_j=\\{F_j(x)^2:x\\in R\\}$ has distinct values $u,v$, take $a_{j+1}=(u+v)/2$. The two numbers $u-a_{j+1}$ and $v-a_{j+1}$ are opposites, so squaring merges them and $$|T_{j+1}|\\le |T_j|-1.$$",
+        "After at most $1991$ mergers, some $T_m=\\{c\\}$. Set $a_{m+1}=c$; then $F_{m+1}(x)=0$ for all $x\\in R$. Set any remaining $a_j$ to $0$, so all later values stay $0$.",
+        "Hence $F_{1992}$ vanishes at every distinct zero of $P$. Thus $$\\prod_{x\\in R}(z-x)\\mid F_{1992}(z).$$ The product is a nonzero constant multiple of $P$, proving $P\\mid F_{1992}$."
+      ],
+      "stepsZh": [
+        "设 $R$ 是 $P$ 的 $1992$ 个零点组成的集合。取不同的 $r,s\\in R$，令 $a_1=(r+s)/2$。于是 $r-a_1=-(s-a_1)$，故 $$T_1=\\{F_1(x)^2:x\\in R\\}$$ 至多有 $1991$ 个元素。",
+        "若 $T_j=\\{F_j(x)^2:x\\in R\\}$ 含不同的 $u,v$，令 $a_{j+1}=(u+v)/2$。此时 $u-a_{j+1}$ 与 $v-a_{j+1}$ 互为相反数，平方后合并，所以 $$|T_{j+1}|\\le |T_j|-1.$$",
+        "至多合并 $1991$ 次后，某个 $T_m=\\{c\\}$。取 $a_{m+1}=c$，则所有 $x\\in R$ 都满足 $F_{m+1}(x)=0$。把余下的 $a_j$ 取为 $0$，这些值会一直保持为 $0$。",
+        "故 $F_{1992}$ 在 $P$ 的所有互异零点处为零，从而 $$\\prod_{x\\in R}(z-x)\\mid F_{1992}(z).$$ 该乘积是 $P$ 的非零常数倍，所以 $P\\mid F_{1992}$。"
+      ]
+    }]
+  }
+}
