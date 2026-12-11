@@ -1,0 +1,369 @@
+{
+  "aime-1991-q1": {
+    "summary": "Positive integers $x,y$ satisfy $xy+x+y=71$ and $x^2y+xy^2=880$. Find $x^2+y^2$.",
+    "summaryZh": "正整数 $x,y$ 满足 $xy+x+y=71$ 与 $x^2y+xy^2=880$。求 $x^2+y^2$。",
+    "answer": "146",
+    "answerZh": "146",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/1",
+    "methods": [{
+      "title": "Use the sum and product",
+      "titleZh": "利用和与积",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Symmetric expressions","zh":"对称式"},{"en":"Vieta's formulas","zh":"韦达定理"}],
+      "steps": [
+        "Set $s=x+y$ and $p=xy$. The two equations become $s+p=71$ and $sp=880$.",
+        "Thus $s,p$ are the roots of $t^2-71t+880=(t-16)(t-55)$, so $\\{s,p\\}=\\{16,55\\}$.",
+        "The choice $s=55,p=16$ cannot give two positive integer roots, while $s=16,p=55$ gives $\\{x,y\\}=\\{5,11\\}$. Hence $x^2+y^2=s^2-2p=256-110=146$."
+      ],
+      "stepsZh": [
+        "令 $s=x+y,p=xy$。两个已知方程化为 $s+p=71$ 与 $sp=880$。",
+        "因此 $s,p$ 是方程 $t^2-71t+880=(t-16)(t-55)=0$ 的两根，所以 $\\{s,p\\}=\\{16,55\\}$。",
+        "若 $s=55,p=16$，不能得到两个正整数根；而 $s=16,p=55$ 时 $\\{x,y\\}=\\{5,11\\}$。故 $x^2+y^2=s^2-2p=256-110=146$。"
+      ]
+    }]
+  },
+  "aime-1991-q2": {
+    "summary": "In a $4$-by-$3$ rectangle $ABCD$, divide each side into $168$ equal parts. For $1\\le k\\le167$, join the $k$th division points on each pair of adjacent sides meeting at $B$ and, symmetrically, at $D$; also draw diagonal $AC$. Find the total length of these $335$ mutually parallel segments.",
+    "summaryZh": "在 $4\\times3$ 的矩形 $ABCD$ 中，把每条边等分成 $168$ 份。对 $1\\le k\\le167$，连接在顶点 $B$ 相邻两边上的第 $k$ 个对应分点，并在顶点 $D$ 处作对称的同样连接，另画对角线 $AC$。求所得 $335$ 条互相平行线段的长度总和。",
+    "answer": "840",
+    "answerZh": "840",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/2",
+    "methods": [{
+      "title": "Pair similar cross-sections",
+      "titleZh": "配对相似截线",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Similarity","zh":"相似三角形"},{"en":"Arithmetic series","zh":"等差数列"}],
+      "steps": [
+        "The rectangle diagonal has length $AC=5$. In the triangle at $B$, the $k$th joining segment is parallel to $AC$ and has length $5(1-k/168)$ by similarity.",
+        "The construction at $D$ supplies another segment of the same length for every $k=1,\\ldots,167$.",
+        "Therefore the required sum is $5+2\\sum_{k=1}^{167}5(1-k/168)=5+\\frac{10}{168}\\sum_{j=1}^{167}j=5+835=840$."
+      ],
+      "stepsZh": [
+        "矩形对角线 $AC=5$。在顶点 $B$ 一侧，由相似三角形，第 $k$ 条连接线段平行于 $AC$，长度为 $5(1-k/168)$。",
+        "顶点 $D$ 处的对称作图对每个 $k=1,\\ldots,167$ 再给出一条同样长的线段。",
+        "所以总长度为 $5+2\\sum_{k=1}^{167}5(1-k/168)=5+\\frac{10}{168}\\sum_{j=1}^{167}j=5+835=840$。"
+      ]
+    }]
+  },
+  "aime-1991-q3": {
+    "summary": "In the uncombined binomial expansion of $(1+0.2)^{1000}$, let $A_k=\\binom{1000}{k}(0.2)^k$. Find the index $k$ for which $A_k$ is largest.",
+    "summaryZh": "在 $(1+0.2)^{1000}$ 的二项式展开中，不合并各项，并记 $A_k=\\binom{1000}{k}(0.2)^k$。求使 $A_k$ 最大的下标 $k$。",
+    "answer": "166",
+    "answerZh": "166",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/3",
+    "methods": [{
+      "title": "Compare consecutive terms",
+      "titleZh": "比较相邻项",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Binomial coefficients","zh":"二项式系数"},{"en":"Ratios","zh":"比值判定"}],
+      "steps": [
+        "For $0\\le k<1000$, $A_{k+1}/A_k=(1000-k)/(5(k+1))$.",
+        "This ratio exceeds $1$ precisely when $1000-k>5k+5$, or $k<995/6=165\\frac56$.",
+        "Thus the terms increase through $A_{166}$ and decrease afterward. The unique maximum occurs at $k=166$."
+      ],
+      "stepsZh": [
+        "对 $0\\le k<1000$，有 $A_{k+1}/A_k=(1000-k)/(5(k+1))$。",
+        "该比值大于 $1$ 当且仅当 $1000-k>5k+5$，即 $k<995/6=165\\frac56$。",
+        "所以数列一直增至 $A_{166}$，随后递减，唯一最大项的下标为 $166$。"
+      ]
+    }]
+  },
+  "aime-1991-q4": {
+    "summary": "How many real numbers $x$ satisfy $\\frac15\\log_2x=\\sin(5\\pi x)$?",
+    "summaryZh": "有多少个实数 $x$ 满足 $\\frac15\\log_2x=\\sin(5\\pi x)$？",
+    "answer": "159",
+    "answerZh": "159",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/4",
+    "methods": [{
+      "title": "Count intersections on sine half-waves",
+      "titleZh": "按正弦半波计数交点",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Graph intersections","zh":"函数图像交点"},{"en":"Trigonometric functions","zh":"三角函数"}],
+      "steps": [
+        "Since the sine lies in $[-1,1]$, every solution lies in $[2^{-5},2^5]=[1/32,32]$; neither endpoint is a solution.",
+        "For $1/32\\le x<1$, the logarithm is negative. Only the two negative sine half-waves $(0.2,0.4)$ and $(0.6,0.8)$ can contribute. On each, the difference $\\sin(5\\pi x)-\\frac15\\log_2x$ is positive at both endpoints and negative at the midpoint; strict convexity on the negative half-wave shows that there are exactly two zeros. This gives $4$ roots.",
+        "At $x=1$ there is one root. For $1<x<32$, solutions can occur only on positive sine half-waves. They are $(1.2,1.4),(1.6,1.8),\\ldots,(31.6,31.8)$, a total of $77$ intervals. On each interval the sine arch rises above the increasing logarithmic curve and returns below it, with one crossing on each side of its peak, hence $2\\cdot77=154$ roots.",
+        "The total is $4+1+154=159$."
+      ],
+      "stepsZh": [
+        "由于正弦值属于 $[-1,1]$，所有解都在 $[2^{-5},2^5]=[1/32,32]$ 内；两个端点均不是解。",
+        "当 $1/32\\le x<1$ 时对数为负，只有两个负半波 $(0.2,0.4)$ 与 $(0.6,0.8)$ 可能产生交点。函数 $\\sin(5\\pi x)-\\frac15\\log_2x$ 在每个半波的两端为正、在中点为负；它在负半波上严格凸，故每个半波恰有两个零点，共 $4$ 个。",
+        "$x=1$ 本身是一个解。当 $1<x<32$ 时，只需考察正半波 $(1.2,1.4),(1.6,1.8),\\ldots,(31.6,31.8)$，共 $77$ 个。每个正弦弧先升到对数曲线上方再降回下方，并在峰值两侧各相交一次，所以共有 $2\\cdot77=154$ 个解。",
+        "总数为 $4+1+154=159$。"
+      ]
+    }]
+  },
+  "aime-1991-q5": {
+    "summary": "A rational number in $(0,1)$ is written as a reduced fraction $a/b$. For how many such rationals is $ab=20!$?",
+    "summaryZh": "把区间 $(0,1)$ 内的有理数写成最简分数 $a/b$。有多少个这样的有理数满足 $ab=20!$？",
+    "answer": "128",
+    "answerZh": "128",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/5",
+    "methods": [{
+      "title": "Allocate complete prime powers",
+      "titleZh": "分配完整质数幂",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Prime factorisation","zh":"质因数分解"},{"en":"Coprime factors","zh":"互质因子"}],
+      "steps": [
+        "The distinct prime divisors of $20!$ are $2,3,5,7,11,13,17,19$, eight primes in all.",
+        "Because $\\gcd(a,b)=1$ and $ab=20!$, the full power of each of these primes must be assigned wholly to either $a$ or $b$. Hence there are $2^8$ ordered assignments.",
+        "No assignment has $a=b$, and reciprocal assignments pair up. Exactly half have $a<b$, so the number of fractions in $(0,1)$ is $2^8/2=128$."
+      ],
+      "stepsZh": [
+        "$20!$ 的不同质因数为 $2,3,5,7,11,13,17,19$，共 $8$ 个。",
+        "由于 $\\gcd(a,b)=1$ 且 $ab=20!$，每个质数在 $20!$ 中的完整幂次必须全部分给 $a$ 或全部分给 $b$，所以共有 $2^8$ 种有序分配。",
+        "不存在 $a=b$ 的情形，并且每种分配与交换 $a,b$ 后的分配成对。恰有一半满足 $a<b$，故答案为 $2^8/2=128$。"
+      ]
+    }]
+  },
+  "aime-1991-q6": {
+    "summary": "A real number $r$ satisfies $\\sum_{k=19}^{91}\\left\\lfloor r+\\frac{k}{100}\\right\\rfloor=546$. Find $\\lfloor100r\\rfloor$.",
+    "summaryZh": "实数 $r$ 满足 $\\sum_{k=19}^{91}\\left\\lfloor r+\\frac{k}{100}\\right\\rfloor=546$。求 $\\lfloor100r\\rfloor$。",
+    "answer": "743",
+    "answerZh": "743",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/6",
+    "methods": [{
+      "title": "Separate integer and fractional parts",
+      "titleZh": "分离整数部分与小数部分",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Floor function","zh":"下取整函数"},{"en":"Counting thresholds","zh":"阈值计数"}],
+      "steps": [
+        "Write $r=n+f$, where $n\\in\\mathbb Z$ and $0\\le f<1$. There are $73$ summands, each equal to $n$ plus either $0$ or $1$.",
+        "Since $546=73\\cdot7+35$, we must have $n=7$ and exactly $35$ of the numbers $f+k/100$ have floor $1$.",
+        "The $35$ largest indices are $k=57,\\ldots,91$. Requiring exactly these to reach $1$ gives $f+57/100\\ge1$ and $f+56/100<1$, hence $0.43\\le f<0.44$.",
+        "Therefore $7.43\\le r<7.44$, so $\\lfloor100r\\rfloor=743$."
+      ],
+      "stepsZh": [
+        "写成 $r=n+f$，其中 $n\\in\\mathbb Z$、$0\\le f<1$。共有 $73$ 个求和项，每项等于 $n$ 再加 $0$ 或 $1$。",
+        "因为 $546=73\\cdot7+35$，必有 $n=7$，并且恰有 $35$ 个 $f+k/100$ 的下取整为 $1$。",
+        "最大的 $35$ 个下标为 $k=57,\\ldots,91$。要使恰好这些项达到 $1$，需 $f+57/100\\ge1$ 且 $f+56/100<1$，即 $0.43\\le f<0.44$。",
+        "故 $7.43\\le r<7.44$，从而 $\\lfloor100r\\rfloor=743$。"
+      ]
+    }]
+  },
+  "aime-1991-q7": {
+    "summary": "Let $A$ be the sum of the absolute values of all real roots of the equation obtained by nesting the map $T(u)=\\sqrt{19}+91/u$ five times and setting $x=T^5(x)$. Find $A^2$.",
+    "summaryZh": "令 $T(u)=\\sqrt{19}+91/u$。方程把该分式连续嵌套五层，即 $x=T^5(x)$。设其所有实根绝对值之和为 $A$，求 $A^2$。",
+    "answer": "383",
+    "answerZh": "383",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/7",
+    "methods": [{
+      "title": "Reduce the iterated fractional map",
+      "titleZh": "化简迭代分式变换",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Continued fractions","zh":"连分式"},{"en":"Quadratic equations","zh":"二次方程"}],
+      "steps": [
+        "The fractional-linear map $T(u)=\\sqrt{19}+91/u$ is not of finite order. Consequently a fixed point of its fifth iterate is already a fixed point of $T$; equivalently, direct composition and cancellation reduces $T^5(x)=x$ to $T(x)=x$.",
+        "Thus $x=\\sqrt{19}+91/x$, so $x^2-\\sqrt{19}\\,x-91=0$. Its roots are $(\\sqrt{19}\\pm\\sqrt{383})/2$.",
+        "One root is positive and one negative. Their absolute values therefore sum to their difference, $A=\\sqrt{383}$, and $A^2=383$."
+      ],
+      "stepsZh": [
+        "分式线性变换 $T(u)=\\sqrt{19}+91/u$ 不是有限阶变换，因此其五次迭代的不动点就是 $T$ 本身的不动点；也可直接复合并约分，把 $T^5(x)=x$ 化为 $T(x)=x$。",
+        "于是 $x=\\sqrt{19}+91/x$，即 $x^2-\\sqrt{19}\\,x-91=0$。两根为 $(\\sqrt{19}\\pm\\sqrt{383})/2$。",
+        "两根一正一负，所以绝对值之和等于两根之差，即 $A=\\sqrt{383}$，故 $A^2=383$。"
+      ]
+    }]
+  },
+  "aime-1991-q8": {
+    "summary": "For how many real values of $a$ does $x^2+ax+6a=0$ have only integer roots?",
+    "summaryZh": "有多少个实数 $a$ 使方程 $x^2+ax+6a=0$ 的根全为整数？",
+    "answer": "010",
+    "answerZh": "010",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/8",
+    "methods": [{
+      "title": "Factor a shifted product",
+      "titleZh": "配成移位乘积",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Integer roots","zh":"整数根"},{"en":"Factor pairs","zh":"因数配对"}],
+      "steps": [
+        "Let the integer roots be $m,n$. Vieta gives $a=-(m+n)$ and $mn=6a=-6(m+n)$.",
+        "Completing the product yields $(m+6)(n+6)=36$.",
+        "There are five unordered positive factor pairs of $36$ and five unordered negative factor pairs. Their sums, and hence the corresponding values $a=12-[(m+6)+(n+6)]$, are all distinct.",
+        "Thus there are $5+5=10$ possible values of $a$, recorded as $010$."
+      ],
+      "stepsZh": [
+        "设整数根为 $m,n$。由韦达定理，$a=-(m+n)$ 且 $mn=6a=-6(m+n)$。",
+        "配方得 $(m+6)(n+6)=36$。",
+        "$36$ 有 $5$ 组无序正因数对，也有 $5$ 组无序负因数对；这些因数对的和互不相同，因此对应的 $a=12-[(m+6)+(n+6)]$ 也互不相同。",
+        "所以共有 $5+5=10$ 个可能的 $a$，按 AIME 格式记作 $010$。"
+      ]
+    }]
+  },
+  "aime-1991-q9": {
+    "summary": "Suppose $\\sec x+\\tan x=22/7$ and $\\csc x+\\cot x=m/n$ in lowest terms. Find $m+n$.",
+    "summaryZh": "已知 $\\sec x+\\tan x=22/7$，且最简分数 $\\csc x+\\cot x=m/n$。求 $m+n$。",
+    "answer": "044",
+    "answerZh": "044",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/9",
+    "methods": [{
+      "title": "Use conjugate trigonometric expressions",
+      "titleZh": "利用共轭三角表达式",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Trigonometric identities","zh":"三角恒等式"},{"en":"Half-angle expressions","zh":"半角表达式"}],
+      "steps": [
+        "Let $p=22/7$. Since $(\\sec x+\\tan x)(\\sec x-\\tan x)=1$, we have $\\sec x-\\tan x=1/p$.",
+        "Adding and subtracting gives $\\cos x=2p/(p^2+1)$ and $\\sin x=(p^2-1)/(p^2+1)$.",
+        "Hence $\\csc x+\\cot x=(1+\\cos x)/\\sin x=(p+1)/(p-1)=29/15$. Therefore $m+n=44$, recorded as $044$."
+      ],
+      "stepsZh": [
+        "令 $p=22/7$。因为 $(\\sec x+\\tan x)(\\sec x-\\tan x)=1$，所以 $\\sec x-\\tan x=1/p$。",
+        "两式相加、相减可得 $\\cos x=2p/(p^2+1)$、$\\sin x=(p^2-1)/(p^2+1)$。",
+        "于是 $\\csc x+\\cot x=(1+\\cos x)/\\sin x=(p+1)/(p-1)=29/15$。故 $m+n=44$，按 AIME 格式记作 $044$。"
+      ]
+    }]
+  },
+  "aime-1991-q10": {
+    "summary": "The strings $aaa$ and $bbb$ are transmitted independently, letter by letter. Each letter flips with probability $1/3$. If $S_a,S_b$ are the received strings, let $p=\\Pr(S_a<S_b)$ in alphabetical order. Find the numerator of $p$ in lowest terms.",
+    "summaryZh": "字符串 $aaa$ 与 $bbb$ 逐字母独立传输，每个字母以概率 $1/3$ 被错误翻转。设收到的字符串为 $S_a,S_b$，并令 $p=\\Pr(S_a$ 按字典序先于 $S_b)$。求最简分数 $p$ 的分子。",
+    "answer": "532",
+    "answerZh": "532",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/10",
+    "methods": [{
+      "title": "Locate the first differing position",
+      "titleZh": "定位首个不同位置",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Independent events","zh":"独立事件"},{"en":"Geometric sum","zh":"等比数列"}],
+      "steps": [
+        "At one position, the two received letters agree with probability $2(2/3)(1/3)=4/9$.",
+        "At their first differing position, the favorable outcome is that $S_a$ receives $a$ and $S_b$ receives $b$, which has probability $(2/3)^2=4/9$.",
+        "The first difference may occur in position $1,2,$ or $3$, after zero, one, or two agreements. Thus $p=\\frac49[1+\\frac49+(\\frac49)^2]=532/729$.",
+        "The fraction is reduced, so the requested numerator is $532$."
+      ],
+      "stepsZh": [
+        "在任一位置，两条接收字符串的字母相同的概率为 $2(2/3)(1/3)=4/9$。",
+        "在首个不同位置，要使 $S_a$ 在字典序中更靠前，必须是 $S_a$ 收到 $a$、$S_b$ 收到 $b$，概率为 $(2/3)^2=4/9$。",
+        "首个不同位置可以是第 $1,2,3$ 位，即此前分别有 $0,1,2$ 次相同。因此 $p=\\frac49[1+\\frac49+(\\frac49)^2]=532/729$。",
+        "该分数已最简，所求分子为 $532$。"
+      ]
+    }]
+  },
+  "aime-1991-q11": {
+    "summary": "Twelve congruent nonoverlapping disks form a tangent ring that covers a circle $C$ of radius $1$: each disk is tangent to its two neighbors, and the twelve neighboring tangency points lie consecutively on $C$. If the total disk area is $\\pi(a-b\\sqrt c)$, with $c$ squarefree, find $a+b+c$.",
+    "summaryZh": "十二个全等且互不重叠的圆盘首尾相切成环，并覆盖半径为 $1$ 的圆 $C$；每个圆盘与两个相邻圆盘相切，十二个相邻切点依次位于 $C$ 上。若圆盘总面积为 $\\pi(a-b\\sqrt c)$，其中 $c$ 不含平方因子，求 $a+b+c$。",
+    "answer": "135",
+    "answerZh": "135",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/11",
+    "methods": [{
+      "title": "Use one symmetry sector",
+      "titleZh": "考察一个对称扇区",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Special angles","zh":"特殊角"}],
+      "steps": [
+        "Let $O$ be the center of $C$, $B$ a tangency point of two neighboring disks, and $P$ the center of one of them. Consecutive tangency points subtend $30^\\circ$ at $O$, so symmetry gives $\\angle POB=15^\\circ$ and $PB\\perp OB$.",
+        "Since $OB=1$, the disk radius is $PB=\\tan15^\\circ=2-\\sqrt3$.",
+        "The total area is $12\\pi(2-\\sqrt3)^2=12\\pi(7-4\\sqrt3)=\\pi(84-48\\sqrt3)$.",
+        "Thus $(a,b,c)=(84,48,3)$ and $a+b+c=135$."
+      ],
+      "stepsZh": [
+        "设 $O$ 为圆 $C$ 的圆心，$B$ 为两相邻圆盘的切点，$P$ 为其中一个圆盘的圆心。相邻切点在 $O$ 处所对圆心角为 $30^\\circ$，由对称性 $\\angle POB=15^\\circ$，且 $PB\\perp OB$。",
+        "因为 $OB=1$，圆盘半径为 $PB=\\tan15^\\circ=2-\\sqrt3$。",
+        "十二个圆盘总面积为 $12\\pi(2-\\sqrt3)^2=12\\pi(7-4\\sqrt3)=\\pi(84-48\\sqrt3)$。",
+        "所以 $(a,b,c)=(84,48,3)$，从而 $a+b+c=135$。"
+      ]
+    }]
+  },
+  "aime-1991-q12": {
+    "summary": "A rhombus $PQRS$ is inscribed in rectangle $ABCD$, with $P,Q,R,S$ lying inside sides $AB,BC,CD,DA$, respectively. Given $PB=15$, $BQ=20$, and diagonals $PR=30$, $QS=40$, write the rectangle's perimeter as reduced $m/n$ and find $m+n$.",
+    "summaryZh": "菱形 $PQRS$ 内接于矩形 $ABCD$，其中 $P,Q,R,S$ 分别位于边 $AB,BC,CD,DA$ 的内部。已知 $PB=15$、$BQ=20$，且菱形对角线 $PR=30$、$QS=40$。若矩形周长为最简分数 $m/n$，求 $m+n$。",
+    "answer": "677",
+    "answerZh": "677",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/12",
+    "methods": [{
+      "title": "Place the rhombus center in coordinates",
+      "titleZh": "用坐标定位菱形中心",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Coordinate geometry","zh":"解析几何"},{"en":"Rhombus diagonals","zh":"菱形对角线"}],
+      "steps": [
+        "Put $B=(0,0)$, with $AB$ extending left and $BC$ downward. Then $P=(-15,0)$ and $Q=(0,-20)$; indeed $PQ=25$, consistent with half-diagonals $15$ and $20$.",
+        "Let $O$ be the rhombus center and write $u=O-P$. Then $|u|=15$, $|O-Q|=20$, and the half-diagonals are perpendicular. Since $O-Q=u-(15,-20)$, we get $u\\cdot(15,-20)=225$.",
+        "Solving $|u|=15$ and $15u_x-20u_y=225$ gives $u=(15,0)$ or $u=(-21/5,-72/5)$. The first puts $O$ at vertex $B$ and cannot place the opposite vertices on the other two sides, so $O=(-96/5,-72/5)$.",
+        "The rhombus and rectangle have the same center. Therefore the rectangle dimensions are $-2O_x=192/5$ and $-2O_y=144/5$, and its perimeter is $2(192/5+144/5)=672/5$.",
+        "Thus $m+n=672+5=677$."
+      ],
+      "stepsZh": [
+        "取 $B=(0,0)$，令 $AB$ 向左、$BC$ 向下，则 $P=(-15,0)$、$Q=(0,-20)$；此时 $PQ=25$，与菱形两条半对角线长 $15,20$ 相符。",
+        "设 $O$ 为菱形中心，并令 $u=O-P$。则 $|u|=15$、$|O-Q|=20$，且两条半对角线垂直。因为 $O-Q=u-(15,-20)$，所以 $u\\cdot(15,-20)=225$。",
+        "联立 $|u|=15$ 与 $15u_x-20u_y=225$，得到 $u=(15,0)$ 或 $u=(-21/5,-72/5)$。第一种会使 $O$ 与顶点 $B$ 重合，无法让另外两点落在对边内部，故 $O=(-96/5,-72/5)$。",
+        "菱形与矩形中心重合，因此矩形长宽为 $-2O_x=192/5$ 与 $-2O_y=144/5$，周长为 $2(192/5+144/5)=672/5$。",
+        "所以 $m+n=672+5=677$。"
+      ]
+    }]
+  },
+  "aime-1991-q13": {
+    "summary": "A drawer contains red and blue socks, at most $1991$ total. Two socks drawn without replacement have probability exactly $1/2$ of matching in color. Find the largest possible number of red socks.",
+    "summaryZh": "抽屉里装有红、蓝两色袜子，总数不超过 $1991$。不放回随机抽取两只，两只同色的概率恰为 $1/2$。求红袜子的最大可能数量。",
+    "answer": "990",
+    "answerZh": "990",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/13",
+    "methods": [{
+      "title": "Turn the probability into a square condition",
+      "titleZh": "把概率条件化为平方条件",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Probability","zh":"概率"},{"en":"Diophantine equations","zh":"丢番图方程"}],
+      "steps": [
+        "Let the counts be $r,b$ and put $N=r+b$. The condition is $[r(r-1)+b(b-1)]/[N(N-1)]=1/2$.",
+        "After simplification, $(r-b)^2=N$. Hence $N=d^2$ for an integer $d=|r-b|$, and the larger color count is $(d^2+d)/2$.",
+        "Because $d^2\\le1991$, the largest possible $d$ is $44$, giving $N=1936$ and larger count $(1936+44)/2=990$.",
+        "Taking red as the larger color realizes this value, so the maximum number of red socks is $990$."
+      ],
+      "stepsZh": [
+        "设红、蓝袜数分别为 $r,b$，并令 $N=r+b$。条件为 $[r(r-1)+b(b-1)]/[N(N-1)]=1/2$。",
+        "化简得到 $(r-b)^2=N$。因此 $N=d^2$，其中 $d=|r-b|$ 为整数，较多颜色的数量为 $(d^2+d)/2$。",
+        "由 $d^2\\le1991$，最大可能的 $d$ 为 $44$，此时 $N=1936$，较多颜色有 $(1936+44)/2=990$ 只。",
+        "令红袜为较多的一色即可达到该值，所以最大红袜数为 $990$。"
+      ]
+    }]
+  },
+  "aime-1991-q14": {
+    "summary": "A cyclic hexagon has five sides of length $81$ and its remaining side $AB$ has length $31$. Find the sum of the three diagonals drawn from $A$.",
+    "summaryZh": "一个圆内接六边形有五条边长为 $81$，余下一边 $AB$ 长为 $31$。求从顶点 $A$ 引出的三条对角线长度之和。",
+    "answer": "384",
+    "answerZh": "384",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/14",
+    "methods": [{
+      "title": "Express all chords through one half-angle",
+      "titleZh": "用同一半圆心角表示各弦",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Chord lengths","zh":"弦长"},{"en":"Multiple-angle formulas","zh":"倍角公式"}],
+      "steps": [
+        "Let $t$ be half the central angle subtended by each side of length $81$, and set $x=2\\cos t$. Then $81=2R\\sin t$.",
+        "The short side $AB$ subtends the remaining central angle, so $31/81=\\sin5t/\\sin t=x^4-3x^2+1$. The geometrically relevant root is $x=5/3$, which indeed gives $625/81-75/9+1=31/81$.",
+        "The three diagonals from $A$ have chord ratios to $81$ equal to $\\sin2t/\\sin t$, $\\sin3t/\\sin t$, and $\\sin4t/\\sin t$.",
+        "Their sum divided by $81$ is $x+(x^2-1)+(x^3-2x)=x^3+x^2-x-1=(x+1)^2(x-1)=128/27$.",
+        "Therefore the required sum is $81\\cdot128/27=384$."
+      ],
+      "stepsZh": [
+        "设每条长为 $81$ 的边所对圆心角的一半为 $t$，并令 $x=2\\cos t$，则 $81=2R\\sin t$。",
+        "短边 $AB$ 对应剩余圆心角，所以 $31/81=\\sin5t/\\sin t=x^4-3x^2+1$。符合图形范围的根为 $x=5/3$；代入确有 $625/81-75/9+1=31/81$。",
+        "从 $A$ 引出的三条对角线与 $81$ 的长度比分别为 $\\sin2t/\\sin t$、$\\sin3t/\\sin t$、$\\sin4t/\\sin t$。",
+        "三者之和除以 $81$ 为 $x+(x^2-1)+(x^3-2x)=x^3+x^2-x-1=(x+1)^2(x-1)=128/27$。",
+        "故所求长度和为 $81\\cdot128/27=384$。"
+      ]
+    }]
+  },
+  "aime-1991-q15": {
+    "summary": "For positive integer $n$, let $S_n$ be the minimum of $\\sum_{k=1}^n\\sqrt{(2k-1)^2+a_k^2}$ over positive reals $a_1,\\ldots,a_n$ with sum $17$. There is a unique positive integer $n$ for which $S_n$ is an integer. Find $n$.",
+    "summaryZh": "对正整数 $n$，在满足 $a_1,\\ldots,a_n>0$ 且 $\\sum a_k=17$ 的所有实数组中，令 $S_n$ 为 $\\sum_{k=1}^n\\sqrt{(2k-1)^2+a_k^2}$ 的最小值。恰有一个正整数 $n$ 使 $S_n$ 为整数，求此 $n$。",
+    "answer": "012",
+    "answerZh": "012",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1991/problem/15",
+    "methods": [{
+      "title": "Apply the triangle inequality to vectors",
+      "titleZh": "对向量应用三角不等式",
+      "credit": "1991 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Minkowski inequality","zh":"闵可夫斯基不等式"},{"en":"Difference of squares","zh":"平方差"}],
+      "steps": [
+        "View each summand as the length of the vector $(2k-1,a_k)$. The triangle inequality gives $S_n\\ge\\sqrt{(\\sum_{k=1}^n(2k-1))^2+(\\sum a_k)^2}=\\sqrt{n^4+289}$.",
+        "Equality is attainable by taking $a_k$ proportional to $2k-1$, specifically $a_k=17(2k-1)/n^2$, so $S_n=\\sqrt{n^4+289}$.",
+        "If this equals an integer $M$, then $(M-n^2)(M+n^2)=289=17^2$. The positive factor pair $(1,289)$ gives $M=145$ and $n^2=144$; the pair $(17,17)$ gives $n=0$.",
+        "Thus the unique positive solution is $n=12$, recorded as $012$."
+      ],
+      "stepsZh": [
+        "把每一项看作向量 $(2k-1,a_k)$ 的长度。由三角不等式，$S_n\\ge\\sqrt{(\\sum_{k=1}^n(2k-1))^2+(\\sum a_k)^2}=\\sqrt{n^4+289}$。",
+        "取 $a_k$ 与 $2k-1$ 成比例，即 $a_k=17(2k-1)/n^2$，即可达到等号，所以 $S_n=\\sqrt{n^4+289}$。",
+        "若该值为整数 $M$，则 $(M-n^2)(M+n^2)=289=17^2$。正因数对 $(1,289)$ 给出 $M=145,n^2=144$；而 $(17,17)$ 只给出 $n=0$。",
+        "故唯一正整数解为 $n=12$，按 AIME 格式记作 $012$。"
+      ]
+    }]
+  }
+}
