@@ -1,0 +1,166 @@
+{
+  "bmo1-2020-q1": {
+    "summary": "Find at least three primes $p<200$ for which $p,p+2,p+6,p+8,p+12$ are all prime. Then prove that exactly one prime $q$ makes all six numbers $q,q+2,q+6,q+8,q+12,q+14$ prime.",
+    "summaryZh": "找出至少三个小于 $200$ 的素数 $p$，使 $p,p+2,p+6,p+8,p+12$ 全为素数；再证明：恰有一个素数 $q$ 使 $q,q+2,q+6,q+8,q+12,q+14$ 六个数全为素数。",
+    "answer": "$p=5,11,101$ give the required three examples, and the unique value in the second part is $q=5$.",
+    "answerZh": "$p=5,11,101$ 是所需的三个例子；第二问唯一的 $q$ 为 $5$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
+    "methods": [{
+      "title": "Exhibit three constellations, then use all residues modulo 5",
+      "titleZh": "先验证三个素数组合，再用模 5 的完全剩余系",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual mathematical overview and solution by DR.WANG; the official paper is linked for attribution.",
+      "topics": [{"en":"Prime constellations","zh":"素数组合"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Exhaustion by residues","zh":"按余数穷尽"}],
+      "steps": [
+        "Direct calculation gives three examples below $200$: for $p=5$ the five numbers are $5,7,11,13,17$; for $p=11$ they are $11,13,17,19,23$; and for $p=101$ they are $101,103,107,109,113$. Every displayed number is prime.",
+        "Now suppose $q,q+2,q+6,q+8,q+12,q+14$ are all prime. Modulo $5$, the offsets $0,2,6,8,12,14$ have residues $0,2,1,3,2,4$. Hence the six numbers include representatives of all five residue classes modulo $5$, so at least one is divisible by $5$.",
+        "A prime divisible by $5$ must equal $5$. Since $q$ is the smallest of the six positive primes, a later term cannot equal $5$ unless $q<5$; testing $q=2,3$ fails. Therefore $q=5$.",
+        "Finally, $5,7,11,13,17,19$ are all prime, so $q=5$ really works and is unique."
+      ],
+      "stepsZh": [
+        "直接验证可得三个小于 $200$ 的例子：$p=5$ 时五个数为 $5,7,11,13,17$；$p=11$ 时为 $11,13,17,19,23$；$p=101$ 时为 $101,103,107,109,113$。所列各数均为素数。",
+        "现设 $q,q+2,q+6,q+8,q+12,q+14$ 全为素数。模 $5$ 时，偏移量 $0,2,6,8,12,14$ 的余数依次为 $0,2,1,3,2,4$，因此这六个数覆盖模 $5$ 的全部五个余数类，至少有一个被 $5$ 整除。",
+        "能被 $5$ 整除的素数只能是 $5$。由于 $q$ 是六个正素数中最小的，若后面的某项等于 $5$，只能有 $q<5$；逐一检查 $q=2,3$ 均不成立。因此必有 $q=5$。",
+        "最后，$5,7,11,13,17,19$ 的确全为素数，所以 $q=5$ 可行且唯一。"
+      ]
+    }]
+  },
+  "bmo1-2020-q2": {
+    "summary": "An infinite integer sequence $(a_n)$ satisfies $4a_{n+1}^2-4a_na_{n+1}+a_n^2-1=0$ for every positive integer $n$. Determine all possible values of $a_1$.",
+    "summaryZh": "无穷整数数列 $(a_n)$ 对每个正整数 $n$ 都满足 $4a_{n+1}^2-4a_na_{n+1}+a_n^2-1=0$。求 $a_1$ 的所有可能取值。",
+    "answer": "$a_1$ may be any odd integer, and no even integer is possible.",
+    "answerZh": "$a_1$ 可以是任意奇整数，且不可能为偶整数。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
+    "methods": [{
+      "title": "Factor the recurrence and preserve odd parity",
+      "titleZh": "把递推式配成平方并保持奇偶性",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual derivation by DR.WANG; the official paper is linked for attribution.",
+      "topics": [{"en":"Integer sequences","zh":"整数数列"},{"en":"Parity","zh":"奇偶性"},{"en":"Recurrence relations","zh":"递推关系"}],
+      "steps": [
+        "Rewrite the relation as $$(2a_{n+1}-a_n)^2=1.$$ Therefore $2a_{n+1}-a_n=\\pm1$, or equivalently $a_{n+1}=(a_n\\pm1)/2$.",
+        "If $a_n$ is even, both $a_n+1$ and $a_n-1$ are odd, so neither quotient is an integer. Thus every term from which the infinite sequence continues, in particular $a_1$, must be odd.",
+        "Conversely, start with any odd integer $a_1$. If $a_n\\equiv1\\pmod4$, choose $a_{n+1}=(a_n+1)/2$; if $a_n\\equiv3\\pmod4$, choose $a_{n+1}=(a_n-1)/2$. Negative odd integers are covered by the same residue classes.",
+        "The chosen quotient is always an odd integer, so this rule can be repeated forever. It also satisfies $2a_{n+1}-a_n=\\pm1$ at every step, and hence satisfies the original recurrence. Therefore every odd $a_1$ is possible."
+      ],
+      "stepsZh": [
+        "把等式改写为 $$(2a_{n+1}-a_n)^2=1$$，于是 $2a_{n+1}-a_n=\\pm1$，即 $a_{n+1}=(a_n\\pm1)/2$。",
+        "若 $a_n$ 为偶数，则 $a_n+1$ 与 $a_n-1$ 都是奇数，两个商都不是整数。因此，要使无穷数列能够继续，每一项尤其是 $a_1$ 必须为奇数。",
+        "反过来，从任意奇整数 $a_1$ 出发。若 $a_n\\equiv1\\pmod4$，取 $a_{n+1}=(a_n+1)/2$；若 $a_n\\equiv3\\pmod4$，取 $a_{n+1}=(a_n-1)/2$。负奇数也由相同的模 $4$ 余数类覆盖。",
+        "这样选出的商始终为奇整数，所以规则可无限重复；同时每一步都有 $2a_{n+1}-a_n=\\pm1$，从而满足原递推式。因此所有奇整数 $a_1$ 均可行。"
+      ]
+    }]
+  },
+  "bmo1-2020-q3": {
+    "summary": "Two circles $S_1,S_2$ are externally tangent at $P$. A common tangent not through $P$ touches them at $A,B$, respectively. A line through $P$ meets $S_1,S_2$ again at $C,D$, chosen outside triangle $APB$. Prove that $AC\\perp BD$.",
+    "summaryZh": "两圆 $S_1,S_2$ 在 $P$ 点外切；一条不过 $P$ 的公切线分别切两圆于 $A,B$。过 $P$ 的直线再次与两圆交于 $C,D$，且 $C,D$ 位于三角形 $APB$ 外。证明 $AC\\perp BD$。",
+    "answer": "$AC\\perp BD$.",
+    "answerZh": "$AC\\perp BD$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
+    "methods": [{
+      "title": "Use vectors along the line of centres",
+      "titleZh": "沿圆心连线建立向量坐标",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual vector proof by DR.WANG; the configuration is described completely without relying on the source diagram.",
+      "topics": [{"en":"Tangent circles","zh":"相切圆"},{"en":"Vector geometry","zh":"向量几何"},{"en":"Dot products","zh":"点积"}],
+      "steps": [
+        "Put $P$ at the origin. Let $\\mathbf e$ be a unit vector along the line of centres, and write the centres of $S_1,S_2$ as $r\\mathbf e$ and $-s\\mathbf e$, where $r,s>0$ are their radii. Let $\\mathbf n$ be the unit normal from the centres toward the common tangent $AB$.",
+        "Because the perpendicular distance from each centre to $AB$ is its radius, the tangency points are $$A=r(\\mathbf e+\\mathbf n),\\qquad B=s(-\\mathbf e+\\mathbf n).$$",
+        "Let $\\mathbf u$ be a unit direction vector of line $PCD$, and put $c=\\mathbf e\\cdot\\mathbf u$. Intersecting $t\\mathbf u$ with the circle $|\\mathbf x-r\\mathbf e|=r$ gives $t=2rc$ for the second intersection. Similarly, the second intersection with $|\\mathbf x+s\\mathbf e|=s$ has parameter $-2sc$. Hence, with $\\mathbf v=2c\\mathbf u$, $$C=r\\mathbf v,\\qquad D=-s\\mathbf v.$$",
+        "Therefore $$\\overrightarrow{AC}=r(\\mathbf v-\\mathbf e-\\mathbf n),\\qquad \\overrightarrow{BD}=-s(\\mathbf v-\\mathbf e+\\mathbf n).$$ Their dot product is $$-rs\\bigl(|\\mathbf v-\\mathbf e|^2-|\\mathbf n|^2\\bigr).$$",
+        "Now $|\\mathbf n|=1$, while $$|\\mathbf v-\\mathbf e|^2=|2c\\mathbf u-\\mathbf e|^2=4c^2-4c(\\mathbf u\\cdot\\mathbf e)+1=1.$$ Thus the dot product is $0$, proving $AC\\perp BD$."
+      ],
+      "stepsZh": [
+        "把 $P$ 取为原点。令单位向量 $\\mathbf e$ 沿两圆圆心连线方向，两圆圆心分别写成 $r\\mathbf e$ 与 $-s\\mathbf e$，其中 $r,s>0$ 为半径。令 $\\mathbf n$ 为从圆心指向公切线 $AB$ 的单位法向量。",
+        "由于两圆心到公切线的垂距分别等于各自半径，切点为 $$A=r(\\mathbf e+\\mathbf n),\\qquad B=s(-\\mathbf e+\\mathbf n).$$",
+        "令 $\\mathbf u$ 为直线 $PCD$ 的单位方向向量，并记 $c=\\mathbf e\\cdot\\mathbf u$。把 $t\\mathbf u$ 代入圆 $|\\mathbf x-r\\mathbf e|=r$，除去交点 $P$ 后得到 $t=2rc$；同理，另一圆的第二交点参数为 $-2sc$。令 $\\mathbf v=2c\\mathbf u$，则 $$C=r\\mathbf v,\\qquad D=-s\\mathbf v.$$",
+        "所以 $$\\overrightarrow{AC}=r(\\mathbf v-\\mathbf e-\\mathbf n),\\qquad \\overrightarrow{BD}=-s(\\mathbf v-\\mathbf e+\\mathbf n).$$ 两向量的点积为 $$-rs\\bigl(|\\mathbf v-\\mathbf e|^2-|\\mathbf n|^2\\bigr).$$",
+        "已有 $|\\mathbf n|=1$，并且 $$|\\mathbf v-\\mathbf e|^2=|2c\\mathbf u-\\mathbf e|^2=4c^2-4c(\\mathbf u\\cdot\\mathbf e)+1=1.$$ 因此点积为 $0$，故 $AC\\perp BD$。"
+      ]
+    }]
+  },
+  "bmo1-2020-q4": {
+    "summary": "Penguins numbered $1$ through $2019$ enter a queue in order. Penguin $1$ starts it; for $n>1$, penguin $n$ stands immediately behind the largest proper divisor of $n$. After all have arrived: (a) how many penguins stand ahead of number $2$? (b) which ticket numbers are immediately ahead of and behind number $33$?",
+    "summaryZh": "编号 $1$ 至 $2019$ 的企鹅依次到达。$1$ 号先排队；对 $n>1$，$n$ 号站到 $n$ 的最大真因数对应企鹅的正后方。全部到达后：（a）$2$ 号前面有多少只企鹅？（b）紧挨在 $33$ 号前后两只企鹅的编号分别是什么？",
+    "answer": "(a) $2009$. (b) Ticket $1760$ is immediately ahead of $33$, and ticket $99$ is immediately behind it.",
+    "answerZh": "（a）$2009$；（b）$33$ 号正前方为 $1760$ 号，正后方为 $99$ 号。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
+    "methods": [{
+      "title": "Read the queue as a decreasing-child divisor tree",
+      "titleZh": "把队列解释为子节点降序的因数树",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual tree analysis by DR.WANG; both requested parts are independently checked.",
+      "topics": [{"en":"Divisor trees","zh":"因数树"},{"en":"Prime factorisation","zh":"质因数分解"},{"en":"Recursive orderings","zh":"递归排序"}],
+      "steps": [
+        "For $n>1$, let $p(n)$ be its smallest prime factor. Its largest proper divisor is $n/p(n)$, so make $n$ a child of $n/p(n)$ in a rooted tree at $1$. A number $mp$ is a child of $m$ exactly when $p$ is prime and $p$ does not exceed the smallest prime factor of $m$.",
+        "When a new child arrives, it is inserted immediately after its parent and before all older children. Induction on the arrivals shows that the final queue is the preorder traversal of this tree, with the children of every vertex listed in decreasing numerical order.",
+        "The children of $1$ are the primes in decreasing order, so $2$ is the last child of $1$ and its whole subtree is the end of the queue. The descendants of $2$ are exactly $2,4,8,\\ldots,1024$: a number containing an odd prime factor leaves the power-of-two chain when parents are taken, while every power of $2$ stays on it. These are $10$ penguins, so $2019-10=2009$ penguins stand ahead of number $2$.",
+        "The children of $11$ in decreasing order are $121,77,55,33,22$. Thus immediately before the block rooted at $33$ comes the last vertex in the subtree rooted at the preceding sibling $55$.",
+        "The last vertex of a subtree is found by repeatedly taking its smallest child. Starting from $55$, this gives $$55\\to110\\to220\\to440\\to880\\to1760,$$ and the next value $3520$ exceeds $2019$. Hence the immediate predecessor of $33$ is $1760$.",
+        "The children of $33$ are $99$ and $66$, in that decreasing order. A preorder traversal visits the largest child immediately after its parent, so the immediate successor of $33$ is $99$."
+      ],
+      "stepsZh": [
+        "对 $n>1$，设 $p(n)$ 为其最小素因数。$n$ 的最大真因数为 $n/p(n)$，因此在以 $1$ 为根的树中，把 $n$ 作为 $n/p(n)$ 的子节点。数 $mp$ 恰在 $p$ 为素数且 $p$ 不大于 $m$ 的最小素因数时成为 $m$ 的子节点。",
+        "每个新子节点到达时都会插在父节点正后方、所有旧子节点之前。对到达过程归纳可知，最终队列就是这棵树的先序遍历，而且每个节点的子节点按数值从大到小排列。",
+        "$1$ 的子节点是按降序排列的所有素数，所以 $2$ 是最后一个子节点，其整棵子树位于队尾。$2$ 的后代恰为 $2,4,8,\\ldots,1024$：含奇素因子的数沿父节点回溯时会离开纯 $2$ 幂链，而所有 $2$ 的幂都留在链上。这一段共有 $10$ 只企鹅，故 $2$ 号前有 $2019-10=2009$ 只。",
+        "$11$ 的子节点按降序为 $121,77,55,33,22$。因此在以 $33$ 为根的区块之前，紧接着的是前一个兄弟节点 $55$ 的子树中的最后一个节点。",
+        "一棵子树的最后节点可通过反复选择最小子节点得到。从 $55$ 出发得到 $$55\\to110\\to220\\to440\\to880\\to1760,$$ 下一项 $3520$ 已超过 $2019$。所以 $33$ 的直接前驱为 $1760$。",
+        "$33$ 的子节点为 $99,66$，按此降序排列。先序遍历在父节点后立即访问最大的子节点，因此 $33$ 的直接后继为 $99$。"
+      ]
+    }]
+  },
+  "bmo1-2020-q5": {
+    "summary": "Six children sit equally spaced around a circular table. Initially one child has $n>0$ sweets and the other five have none. A child with at least four sweets may eat one and give one to each neighbour and to the opposite child. Determine exactly which $n$ allow a sequence of moves ending with all six children holding equal numbers of sweets.",
+    "summaryZh": "六名孩子等距围坐圆桌。起初一人有 $n>0$ 颗糖，另外五人没有糖。若某人至少有四颗糖，可以吃掉一颗，并分别给左右相邻者及正对面者一颗。求恰好哪些 $n$ 能经过若干步后使六人的糖数相等。",
+    "answer": "The initial arrangement is perfect exactly when $28\\mid n$.",
+    "answerZh": "初始状态可达成均分当且仅当 $28\\mid n$。",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
+    "methods": [{
+      "title": "Use a modulo-28 weighted invariant and give a legal construction",
+      "titleZh": "构造模 28 的加权不变量并给出合法步骤",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual invariant proof and construction by DR.WANG.",
+      "topics": [{"en":"Invariants","zh":"不变量"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Constructive sufficiency","zh":"构造性充分性"}],
+      "steps": [
+        "Number the seats $0,1,\\ldots,5$ cyclically, with the initial pile at seat $0$, and attach weights $$(-3,-4,-10,-4,-3,-4).$$ Consider the weighted sum of the six pile sizes modulo $28$.",
+        "A move at seat $j$ changes this sum by $-4w_j+w_{j-1}+w_{j+1}+w_{j+3}$. Substitution gives $28$ when $j=2$ and $0$ for every other $j$, so the weighted sum is invariant modulo $28$.",
+        "Initially the weighted sum is $-3n$. If every child finally has $t$ sweets, the sum is $$t(-3-4-10-4-3-4)=-28t\\equiv0\\pmod{28}.$$ Thus $3n\\equiv0\\pmod{28}$; since $3$ is coprime to $28$, necessarily $28\\mid n$.",
+        "For sufficiency, write $n=28k$. First let child $0$ move $7k$ times. Every move is legal, and the configuration becomes $$(0,7k,0,7k,0,7k).$$",
+        "Now let each of children $1,3,5$ move exactly $k$ times. Each begins with $7k$ sweets and spends four per move, so these moves are legal. Each odd seat finishes with $3k$ sweets; each even seat receives $k$ sweets from each of the three moving odd seats and also finishes with $3k$.",
+        "Hence every multiple of $28$ reaches the equal configuration $(3k,3k,3k,3k,3k,3k)$, completing both directions."
+      ],
+      "stepsZh": [
+        "把座位循环编号为 $0,1,\\ldots,5$，初始糖堆位于 $0$ 号，并依次赋权 $$(-3,-4,-10,-4,-3,-4).$$ 考察六个糖堆的加权和模 $28$。",
+        "$j$ 号行动一次使加权和改变 $-4w_j+w_{j-1}+w_{j+1}+w_{j+3}$。逐项代入可知，$j=2$ 时变化量为 $28$，其余位置均为 $0$，故该加权和模 $28$ 不变。",
+        "初始加权和为 $-3n$。若最后每人都有 $t$ 颗糖，则加权和为 $$t(-3-4-10-4-3-4)=-28t\\equiv0\\pmod{28}.$$ 因此 $3n\\equiv0\\pmod{28}$；又因 $\\gcd(3,28)=1$，必有 $28\\mid n$。",
+        "再证充分性。设 $n=28k$。先让 $0$ 号行动 $7k$ 次，每一步都合法，状态变为 $$(0,7k,0,7k,0,7k).$$",
+        "随后让 $1,3,5$ 号各行动 $k$ 次。每人起初有 $7k$ 颗，每次消耗四颗，所以这些行动合法。三个奇数号座位各剩 $3k$ 颗；每个偶数号座位都从三个行动者各收到 $k$ 颗，也得到 $3k$ 颗。",
+        "故每个 $28$ 的正倍数都能到达 $(3k,3k,3k,3k,3k,3k)$，必要性与充分性均得证。"
+      ]
+    }]
+  },
+  "bmo1-2020-q6": {
+    "summary": "A function $f:\\mathbb Z^2\\to\\mathbb Z$ is called good when, for every pair of integers $(m,n)$, $$2f(m,n)=f(m-n,n-m)+m+n=f(m+1,n)+f(m,n+1)-1.$$ Determine all good functions.",
+    "summaryZh": "函数 $f:\\mathbb Z^2\\to\\mathbb Z$ 称为良函数，如果对任意整数对 $(m,n)$ 都有 $$2f(m,n)=f(m-n,n-m)+m+n=f(m+1,n)+f(m,n+1)-1.$$ 求所有良函数。",
+    "answer": "All good functions are $$f(m,n)=(k+1)m-kn\\qquad(k\\in\\mathbb Z).$$",
+    "answerZh": "所有良函数恰为 $$f(m,n)=(k+1)m-kn\\qquad(k\\in\\mathbb Z).$$",
+    "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
+    "methods": [{
+      "title": "Reduce the two-variable equation to a zero second difference",
+      "titleZh": "把二元方程化为一维二阶差分为零",
+      "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual functional-equation proof by DR.WANG.",
+      "topics": [{"en":"Functional equations","zh":"函数方程"},{"en":"Finite differences","zh":"有限差分"},{"en":"Integer-valued functions","zh":"整值函数"}],
+      "steps": [
+        "Define $g(r)=f(r,-r)$. The first equality gives, with $d=m-n$, $$2f(m,n)=m+n+g(d).$$ Thus the whole function is determined by the one-variable sequence $g$.",
+        "Apply this formula to $f(m+1,n)$ and $f(m,n+1)$ and substitute into the second equality. After cancelling $m+n$, we obtain $$g(d+1)+g(d-1)=2g(d)\\qquad(d\\in\\mathbb Z).$$",
+        "The first differences $g(d)-g(d-1)$ are therefore constant on all of $\\mathbb Z$, so $g(d)=ad+b$ for some integers $a,b$.",
+        "Apply the first equality to the pair $(r,-r)$. It says $2g(r)=g(2r)$. Substituting the affine form gives $2ar+2b=2ar+b$, hence $b=0$.",
+        "Consequently $$f(m,n)=\\frac{m+n+a(m-n)}2.$$ Since $f(1,0)=(1+a)/2$ must be an integer, $a$ must be odd. Write $a=2k+1$ to get $$f(m,n)=(k+1)m-kn.$$",
+        "Conversely, direct substitution shows that every function $f(m,n)=(k+1)m-kn$ with $k\\in\\mathbb Z$ satisfies both required equalities and is integer-valued. These and only these functions are good."
+      ],
+      "stepsZh": [
+        "定义 $g(r)=f(r,-r)$。令 $d=m-n$，第一组等式给出 $$2f(m,n)=m+n+g(d).$$ 因而整个二元函数由一维数列 $g$ 决定。",
+        "分别把该公式用于 $f(m+1,n)$ 与 $f(m,n+1)$，再代入第二组等式。约去 $m+n$ 后得到 $$g(d+1)+g(d-1)=2g(d)\\qquad(d\\in\\mathbb Z).$$",
+        "所以一阶差分 $g(d)-g(d-1)$ 在整个 $\\mathbb Z$ 上为常数，故存在整数 $a,b$ 使 $g(d)=ad+b$。",
+        "把第一组等式用于整数对 $(r,-r)$，可得 $2g(r)=g(2r)$。代入仿射形式后有 $2ar+2b=2ar+b$，因此 $b=0$。",
+        "于是 $$f(m,n)=\\frac{m+n+a(m-n)}2.$$ 因为 $f(1,0)=(1+a)/2$ 必须为整数，$a$ 必为奇数。写成 $a=2k+1$，得到 $$f(m,n)=(k+1)m-kn.$$",
+        "反过来，直接代入可验证，对任意 $k\\in\\mathbb Z$，函数 $f(m,n)=(k+1)m-kn$ 都为整值并满足两组等式。因此这就是全部良函数。"
+      ]
+    }]
+  }
+}
