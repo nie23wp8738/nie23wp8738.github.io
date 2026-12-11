@@ -106,23 +106,21 @@
     }]
   },
   "bmo1-2020-q5": {
-    "summary": "Six children sit equally spaced around a circular table. Initially one child has $n>0$ sweets and the other five have none. A child with at least four sweets may eat one and give one to each neighbour and to the opposite child. Determine exactly which $n$ allow a sequence of moves ending with all six children holding equal numbers of sweets.",
+    "summary": "Six children sit around a circular table. Initially one has $n>0$ sweets and the others none. A child with at least four sweets may eat one and give one to each neighbour and the opposite child. For which $n$ can all six eventually hold equal amounts?",
     "summaryZh": "六名孩子等距围坐圆桌。起初一人有 $n>0$ 颗糖，另外五人没有糖。若某人至少有四颗糖，可以吃掉一颗，并分别给左右相邻者及正对面者一颗。求恰好哪些 $n$ 能经过若干步后使六人的糖数相等。",
     "answer": "The initial arrangement is perfect exactly when $28\\mid n$.",
     "answerZh": "初始状态可达成均分当且仅当 $28\\mid n$。",
     "sourceUrl": "https://bmos.ukmt.org.uk/home/bmo1-2020.pdf#page=2",
     "methods": [{
-      "title": "Use a modulo-28 weighted invariant and give a legal construction",
+      "title": "Use a modulo-28 invariant and a legal construction",
       "titleZh": "构造模 28 的加权不变量并给出合法步骤",
       "credit": "British Mathematical Olympiad Subtrust (UKMT), BMO1 2019/20 problem, © 2019 UK Mathematics Trust. Original bilingual invariant proof and construction by DR.WANG.",
       "topics": [{"en":"Invariants","zh":"不变量"},{"en":"Modular arithmetic","zh":"模运算"},{"en":"Constructive sufficiency","zh":"构造性充分性"}],
       "steps": [
-        "Number the seats $0,1,\\ldots,5$ cyclically, with the initial pile at seat $0$, and attach weights $$(-3,-4,-10,-4,-3,-4).$$ Consider the weighted sum of the six pile sizes modulo $28$.",
-        "A move at seat $j$ changes this sum by $-4w_j+w_{j-1}+w_{j+1}+w_{j+3}$. Substitution gives $28$ when $j=2$ and $0$ for every other $j$, so the weighted sum is invariant modulo $28$.",
-        "Initially the weighted sum is $-3n$. If every child finally has $t$ sweets, the sum is $$t(-3-4-10-4-3-4)=-28t\\equiv0\\pmod{28}.$$ Thus $3n\\equiv0\\pmod{28}$; since $3$ is coprime to $28$, necessarily $28\\mid n$.",
-        "For sufficiency, write $n=28k$. First let child $0$ move $7k$ times. Every move is legal, and the configuration becomes $$(0,7k,0,7k,0,7k).$$",
-        "Now let each of children $1,3,5$ move exactly $k$ times. Each begins with $7k$ sweets and spends four per move, so these moves are legal. Each odd seat finishes with $3k$ sweets; each even seat receives $k$ sweets from each of the three moving odd seats and also finishes with $3k$.",
-        "Hence every multiple of $28$ reaches the equal configuration $(3k,3k,3k,3k,3k,3k)$, completing both directions."
+        "Number the seats $0,1,\\ldots,5$ cyclically, with the initial pile at $0$, and give them weights $$(-3,-4,-10,-4,-3,-4).$$ Work modulo $28$ with the weighted sum of the six pile sizes.",
+        "A move at $j$ changes that sum by $-4w_j+w_{j-1}+w_{j+1}+w_{j+3}$. This equals $28$ for $j=2$ and $0$ otherwise, so the sum is invariant modulo $28$.",
+        "Initially it is $-3n$. An equal final state with $t$ sweets at every seat has weighted sum $$t(-3-4-10-4-3-4)=-28t\\equiv0\\pmod{28}.$$ Hence $3n\\equiv0\\pmod{28}$, and therefore $28\\mid n$.",
+        "Conversely let $n=28k$. Child $0$ moves $7k$ times, giving $$(0,7k,0,7k,0,7k).$$ Then children $1,3,5$ each move $k$ times. All moves are legal: each starts with $7k$ and spends four per move. Every odd seat ends with $3k$, while every even seat receives $k$ from each odd seat and also ends with $3k$. Thus every multiple of $28$ works."
       ],
       "stepsZh": [
         "把座位循环编号为 $0,1,\\ldots,5$，初始糖堆位于 $0$ 号，并依次赋权 $$(-3,-4,-10,-4,-3,-4).$$ 考察六个糖堆的加权和模 $28$。",
