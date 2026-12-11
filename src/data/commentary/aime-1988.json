@@ -1,0 +1,107 @@
+{
+  "aime-1988-q1": {
+    "summary": "A lock has ten labelled buttons. The old design accepts exactly five pressed buttons, in any order. A redesign accepts every choice of from one through nine buttons. How many additional combinations does the redesign permit?",
+    "summaryZh": "一个密码锁有十个带编号的按钮。旧设计要求恰好按下五个按钮，顺序不限；新设计允许按下一至九个按钮中的任意一组。新设计增加了多少种密码？",
+    "answer": "770", "answerZh": "770",
+    "methods": [{"title":"Count subsets and remove the old choices","titleZh":"计算子集并扣除旧密码","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and teaching solution independently rewritten and checked against the 1988 AIME solution pamphlet.","topics":[{"en":"Combinations","zh":"组合数"},{"en":"Complementary counting","zh":"补集计数"}],"steps":["Among the $2^{10}$ subsets of the buttons, exclude the empty set and the full ten-button set. Thus the redesign permits $2^{10}-2=1022$ combinations.","The old design permits exactly $\\binom{10}{5}=252$ combinations.","Therefore the number newly allowed is $1022-252=770$."],"stepsZh":["十个按钮共有 $2^{10}$ 个子集，去掉空集和含全部十个按钮的集合，新设计允许 $2^{10}-2=1022$ 种密码。","旧设计恰好选五个按钮，共有 $\\binom{10}{5}=252$ 种。","所以新增密码数为 $1022-252=770$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/1"
+  },
+  "aime-1988-q2": {
+    "summary":"For a positive integer $k$, let $f_1(k)$ be the square of the sum of the decimal digits of $k$, and recursively set $f_n(k)=f_1(f_{n-1}(k))$ for $n\\ge2$. Find $f_{1988}(11)$.",
+    "summaryZh":"对正整数 $k$，令 $f_1(k)$ 等于 $k$ 的各位数字之和的平方；当 $n\\ge2$ 时递推定义 $f_n(k)=f_1(f_{n-1}(k))$。求 $f_{1988}(11)$。",
+    "answer":"169", "answerZh":"169",
+    "methods":[{"title":"Find the eventual two-cycle","titleZh":"找出最终二周期","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and solution independently rewritten and checked against the published solution.","topics":[{"en":"Iteration","zh":"迭代"},{"en":"Digit sums","zh":"数位和"}],"steps":["Direct iteration gives $f_1(11)=4$, $f_2(11)=16$, $f_3(11)=49$, and $f_4(11)=169$.","Next, $f_5(11)=(1+6+9)^2=256$, while $f_6(11)=(2+5+6)^2=169$. Hence the values alternate between $169$ for even indices and $256$ for odd indices from this point onward.","Since $1988$ is even, $f_{1988}(11)=169$."],"stepsZh":["直接迭代得到 $f_1(11)=4$、$f_2(11)=16$、$f_3(11)=49$、$f_4(11)=169$。","随后 $f_5(11)=(1+6+9)^2=256$，而 $f_6(11)=(2+5+6)^2=169$。此后偶数下标取 $169$，奇数下标取 $256$。","因为 $1988$ 是偶数，所以 $f_{1988}(11)=169$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/2"
+  },
+  "aime-1988-q3": {
+    "summary":"Given $\\log_2(\\log_8 x)=\\log_8(\\log_2 x)$, find $(\\log_2 x)^2$.",
+    "summaryZh":"已知 $\\log_2(\\log_8 x)=\\log_8(\\log_2 x)$，求 $(\\log_2 x)^2$。",
+    "answer":"027", "answerZh":"027",
+    "methods":[{"title":"Substitute the inner logarithm","titleZh":"代换内层对数","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual exposition independently rewritten and checked.","topics":[{"en":"Logarithms","zh":"对数"},{"en":"Substitution","zh":"代换"}],"steps":["Put $y=\\log_2x$. Then $\\log_8x=y/3$, and the equation becomes $\\log_2(y/3)=\\frac13\\log_2y$.","Multiplying by $3$ gives $\\log_2((y/3)^3)=\\log_2y$, so $(y/3)^3=y$. The logarithms require $y>0$, hence $y\\ne0$.","Thus $y^2=27$, and the requested value is $027$."],"stepsZh":["令 $y=\\log_2x$，则 $\\log_8x=y/3$，原式化为 $\\log_2(y/3)=\\frac13\\log_2y$。","乘以 $3$ 得 $\\log_2((y/3)^3)=\\log_2y$，所以 $(y/3)^3=y$。由对数定义域知 $y>0$，故 $y\\ne0$。","因此 $y^2=27$，按三位数记为 $027$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/3"
+  },
+  "aime-1988-q4": {
+    "summary":"Real numbers $x_1,\\ldots,x_n$ satisfy $|x_i|<1$ and $\\sum |x_i|=19+|\\sum x_i|$. Find the smallest possible positive integer $n$.",
+    "summaryZh":"实数 $x_1,\\ldots,x_n$ 满足 $|x_i|<1$，且 $\\sum |x_i|=19+|\\sum x_i|$。求可能的最小正整数 $n$。",
+    "answer":"020", "answerZh":"020",
+    "methods":[{"title":"Bound the cancellation gap","titleZh":"估计抵消造成的差值","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual statement and extremal construction independently checked.","topics":[{"en":"Triangle inequality","zh":"三角不等式"},{"en":"Extremal construction","zh":"极值构造"}],"steps":["The triangle inequality gives $|\\sum x_i|\\ge0$, while $\\sum|x_i|<n$. Therefore $19=\\sum|x_i|-|\\sum x_i|<n$, so $n\\ge20$.","For $n=20$, choose ten terms equal to $0.95$ and ten equal to $-0.95$. Then every absolute value is below $1$, $\\sum|x_i|=19$, and $|\\sum x_i|=0$.","Thus $n=20$ is attainable and minimal, recorded as $020$."],"stepsZh":["由 $|\\sum x_i|\\ge0$ 且每个 $|x_i|<1$，可得 $19=\\sum|x_i|-|\\sum x_i|<n$，所以 $n\\ge20$。","当 $n=20$ 时，取十个数为 $0.95$，另十个数为 $-0.95$。此时每个绝对值均小于 $1$，$\\sum|x_i|=19$，且 $|\\sum x_i|=0$。","所以最小值确为 $20$，记作 $020$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/4"
+  },
+  "aime-1988-q5": {
+    "summary":"A positive divisor of $10^{99}$ is chosen uniformly. If the probability that it is a multiple of $10^{88}$ is $m/n$ in lowest terms, find $m+n$.",
+    "summaryZh":"从 $10^{99}$ 的所有正因数中等概率选取一个。若它是 $10^{88}$ 倍数的概率为最简分数 $m/n$，求 $m+n$。",
+    "answer":"634", "answerZh":"634",
+    "methods":[{"title":"Count exponent pairs","titleZh":"计算指数对","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual counting solution independently rewritten and checked.","topics":[{"en":"Divisors","zh":"因数"},{"en":"Prime factorisation","zh":"质因数分解"}],"steps":["Every divisor of $10^{99}=2^{99}5^{99}$ is $2^a5^b$ with $0\\le a,b\\le99$, giving $100^2$ divisors.","A divisor is a multiple of $10^{88}=2^{88}5^{88}$ exactly when $88\\le a,b\\le99$. There are $12^2$ such divisors.","The probability is $144/10000=9/625$, so $m+n=9+625=634$."],"stepsZh":["$10^{99}=2^{99}5^{99}$ 的每个因数可唯一写成 $2^a5^b$，其中 $0\\le a,b\\le99$，故共有 $100^2$ 个因数。","它是 $10^{88}=2^{88}5^{88}$ 的倍数，当且仅当 $88\\le a,b\\le99$，共有 $12^2$ 个。","概率为 $144/10000=9/625$，所以 $m+n=634$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/5"
+  },
+  "aime-1988-q6": {
+    "summary":"A $5\\times5$ grid has four displayed entries: $74$ at row 2 column 2, $186$ at row 3 column 5, $103$ at row 4 column 3, and $0$ at row 5 column 1. Fill the other 21 cells with positive integers so that every row and column is an arithmetic progression. Find the forced entry at row 1 column 4.",
+    "summaryZh":"一个 $5\\times5$ 方格已有四个数：第2行第2列为 $74$、第3行第5列为 $186$、第4行第3列为 $103$、第5行第1列为 $0$。在其余21格填入正整数，使每一行和每一列都构成等差数列。求第1行第4列被唯一确定的数。",
+    "answer":"142", "answerZh":"142",
+    "methods":[{"title":"Use the bilinear form of the grid","titleZh":"利用方格的双线性形式","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; the diagram is replaced by an equivalent coordinate description and the bilingual solution is independently checked.","topics":[{"en":"Arithmetic progressions","zh":"等差数列"},{"en":"Linear systems","zh":"线性方程组"}],"steps":["Index rows and columns by $i,j=0,1,2,3,4$. A grid whose every row and column is arithmetic has the form $g(i,j)=A+Bi+Cj+Dij$.","The four given cells yield $A+B+C+D=74$, $A+2B+4C+8D=186$, $A+3B+2C+6D=103$, and $A+4B=0$. Solving gives $A=52$, $B=-13$, $C=30$, $D=5$.","The requested cell is $(i,j)=(0,3)$, so $g(0,3)=A+3C=52+90=142$."],"stepsZh":["把行、列编号为 $i,j=0,1,2,3,4$。每行每列均为等差数列的方格可写成 $g(i,j)=A+Bi+Cj+Dij$。","四个已知格给出 $A+B+C+D=74$、$A+2B+4C+8D=186$、$A+3B+2C+6D=103$、$A+4B=0$。解得 $A=52,B=-13,C=30,D=5$。","目标格坐标为 $(0,3)$，故 $g(0,3)=A+3C=52+90=142$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/6"
+  },
+  "aime-1988-q7": {
+    "summary":"In triangle $ABC$, $\\tan\\angle CAB=22/7$. The altitude from $A$ meets $BC$ between $B$ and $C$, dividing $BC$ into lengths $3$ and $17$. Find the area of the triangle.",
+    "summaryZh":"在三角形 $ABC$ 中，$\\tan\\angle CAB=22/7$。从 $A$ 作到底边 $BC$ 的高，垂足位于 $B,C$ 之间，并把 $BC$ 分成长度为 $3$ 与 $17$ 的两段。求三角形面积。",
+    "answer":"110", "answerZh":"110",
+    "methods":[{"title":"Apply the tangent addition formula","titleZh":"使用正切和角公式","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual geometric description and derivation independently checked.","topics":[{"en":"Trigonometry","zh":"三角学"},{"en":"Triangle area","zh":"三角形面积"}],"steps":["Let the altitude have length $h$. The two angles at $A$ cut by the altitude have tangents $3/h$ and $17/h$.","Thus $22/7=\\frac{3/h+17/h}{1-(3/h)(17/h)}$. Clearing denominators gives $11h^2-70h-561=0=(h-11)(11h+51)$.","Since $h>0$, $h=11$. The base has length $20$, so the area is $\\frac12\\cdot20\\cdot11=110$."],"stepsZh":["设高为 $h$。高把顶角分成两部分，其正切分别为 $3/h$ 与 $17/h$。","所以 $22/7=\\frac{3/h+17/h}{1-(3/h)(17/h)}$。整理得 $11h^2-70h-561=(h-11)(11h+51)=0$。","因 $h>0$，有 $h=11$。底边长为 $20$，面积为 $\\frac12\\cdot20\\cdot11=110$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/7"
+  },
+  "aime-1988-q8": {
+    "summary":"A function on ordered pairs of positive integers satisfies $f(x,x)=x$, $f(x,y)=f(y,x)$, and $(x+y)f(x,y)=y f(x,x+y)$. Find $f(14,52)$.",
+    "summaryZh":"定义在正整数有序对上的函数满足 $f(x,x)=x$、$f(x,y)=f(y,x)$，以及 $(x+y)f(x,y)=y f(x,x+y)$。求 $f(14,52)$。",
+    "answer":"364", "answerZh":"364",
+    "methods":[{"title":"Identify the least common multiple","titleZh":"识别最小公倍数","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual Euclidean-algorithm solution independently rewritten and checked.","topics":[{"en":"Functional equations","zh":"函数方程"},{"en":"Greatest common divisor","zh":"最大公因数"}],"steps":["For $z>x$, put $y=z-x$ in the third identity to obtain $f(x,z)=\\frac{z}{z-x}f(x,z-x)$.","The least common multiple satisfies the same subtraction rule because $\\gcd(x,z)=\\gcd(x,z-x)$, and it agrees with $f$ on the diagonal. Repeated Euclidean subtraction therefore gives $f(x,y)=\\operatorname{lcm}(x,y)$.","Since $\\gcd(14,52)=2$, $f(14,52)=14\\cdot52/2=364$."],"stepsZh":["当 $z>x$ 时，在第三个等式中令 $y=z-x$，得到 $f(x,z)=\\frac{z}{z-x}f(x,z-x)$。","最小公倍数也满足同一减法关系，因为 $\\gcd(x,z)=\\gcd(x,z-x)$；它在对角线上也等于 $x$。沿欧几里得算法反复相减，得到 $f(x,y)=\\operatorname{lcm}(x,y)$。","由于 $\\gcd(14,52)=2$，有 $f(14,52)=14\\cdot52/2=364$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/8"
+  },
+  "aime-1988-q9": {
+    "summary":"Find the least positive integer whose cube has decimal ending $888$.",
+    "summaryZh":"求最小正整数，使其立方的十进制末三位为 $888$。",
+    "answer":"192", "answerZh":"192",
+    "methods":[{"title":"Solve the congruence digit by digit","titleZh":"逐位求解同余式","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual modular solution independently checked.","topics":[{"en":"Modular arithmetic","zh":"模运算"},{"en":"Decimal digits","zh":"十进制数码"}],"steps":["The units digit must be $2$, so write $n=10k+2$. Expanding gives $n^3=1000k^3+600k^2+120k+8$.","For the tens digit also to be $8$, $12k$ must end in $8$, hence $k=5m+4$. Substitution gives $n^3=125000m^3+315000m^2+264600m+74088$.","To make the final three digits $888$, $264600m$ must end in $800$. The least nonnegative $m$ is $3$, giving $k=19$ and $n=192$. Indeed $192^3=7,077,888$."],"stepsZh":["个位必须为 $2$，故令 $n=10k+2$。展开得 $n^3=1000k^3+600k^2+120k+8$。","要使十位也为 $8$，$12k$ 的末位必须为 $8$，所以 $k=5m+4$。代入得 $n^3=125000m^3+315000m^2+264600m+74088$。","要使末三位为 $888$，$264600m$ 的末三位须为 $800$。最小非负解为 $m=3$，于是 $k=19,n=192$。检验 $192^3=7,077,888$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/9"
+  },
+  "aime-1988-q10": {
+    "summary":"A convex polyhedron has $12$ square faces, $8$ regular hexagonal faces, and $6$ regular octagonal faces, with one face of each type meeting at every vertex. How many vertex-to-vertex segments lie in the interior rather than on an edge or within a face?",
+    "summaryZh":"一个凸多面体有 $12$ 个正方形面、$8$ 个正六边形面和 $6$ 个正八边形面；每个顶点恰有上述三种面各一个相交。连接两顶点的线段中，有多少条位于多面体内部，而不是边或某个面的对角线？",
+    "answer":"840", "answerZh":"840",
+    "methods":[{"title":"Subtract edges and facial diagonals","titleZh":"扣除边和面内对角线","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual double-counting solution independently rewritten and checked.","topics":[{"en":"Polyhedra","zh":"多面体"},{"en":"Double counting","zh":"双重计数"}],"steps":["Counting square-face incidences gives $V=12\\cdot4=48$ vertices, because every vertex lies on exactly one square. Three edges meet at each vertex, so $E=3V/2=72$.","The number of face diagonals is $12\\binom42-12\\cdot4+8(\\binom62-6)+6(\\binom82-8)=24+72+120=216$; equivalently each square, hexagon, octagon contributes $2,9,20$.","Every pair of vertices determines a segment. Therefore the interior segments number $\\binom{48}{2}-72-216=1128-288=840$."],"stepsZh":["按正方形面的顶点关联计数，每个顶点恰属于一个正方形，所以顶点数 $V=12\\cdot4=48$。每个顶点引出三条边，故边数 $E=3V/2=72$。","各面的对角线总数为 $12\\cdot2+8\\cdot9+6\\cdot20=216$。","任意两顶点确定一条线段，所以内部线段数为 $\\binom{48}{2}-72-216=840$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/10"
+  },
+  "aime-1988-q11": {
+    "summary":"A line $L$ is called a mean line for complex points $w_1,\\ldots,w_n$ if there are points $z_1,\\ldots,z_n$ on $L$ with $\\sum(z_k-w_k)=0$. For $w_1=32+170i$, $w_2=-7+64i$, $w_3=-9+200i$, $w_4=1+27i$, and $w_5=-14+43i$, the unique mean line with $y$-intercept $3$ has what slope?",
+    "summaryZh":"若直线 $L$ 上存在复数点 $z_1,\\ldots,z_n$，使 $\\sum(z_k-w_k)=0$，则称 $L$ 为复数点 $w_1,\\ldots,w_n$ 的平均线。给定 $w_1=32+170i$、$w_2=-7+64i$、$w_3=-9+200i$、$w_4=1+27i$、$w_5=-14+43i$，纵截距为 $3$ 的唯一平均线斜率是多少？",
+    "answer":"163", "answerZh":"163",
+    "methods":[{"title":"Force the centroid onto the line","titleZh":"令重心落在直线上","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual complex-plane solution independently rewritten and checked.","topics":[{"en":"Complex plane","zh":"复平面"},{"en":"Centroid","zh":"重心"}],"steps":["Write $w_k=u_k+iv_k$ and $z_k=x_k+iy_k$. The sum condition gives $\\sum x_k=\\sum u_k$ and $\\sum y_k=\\sum v_k$.","If the line is $y=mx+3$, then $\\sum y_k=m\\sum x_k+5\\cdot3$. Here $\\sum u_k=3$ and $\\sum v_k=504$.","Hence $504=3m+15$, so $m=163$."],"stepsZh":["写成 $w_k=u_k+iv_k$、$z_k=x_k+iy_k$。由和为零，得到 $\\sum x_k=\\sum u_k$、$\\sum y_k=\\sum v_k$。","直线为 $y=mx+3$，所以 $\\sum y_k=m\\sum x_k+5\\cdot3$。直接求和得 $\\sum u_k=3$、$\\sum v_k=504$。","于是 $504=3m+15$，故 $m=163$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/11"
+  },
+  "aime-1988-q12": {
+    "summary":"Point $P$ lies inside triangle $ABC$. The segments from $A,B,C$ to $P$ have lengths $a,b,c$, respectively, and each line is continued from $P$ to the opposite side by the same length $d$. Given $a+b+c=43$ and $d=3$, find $abc$.",
+    "summaryZh":"点 $P$ 位于三角形 $ABC$ 内部。$AP,BP,CP$ 的长度分别为 $a,b,c$；三条直线从 $P$ 继续延伸至各自对边的线段长度都等于 $d$。已知 $a+b+c=43$、$d=3$，求 $abc$。",
+    "answer":"441", "answerZh":"441",
+    "methods":[{"title":"Convert cevian ratios into area ratios","titleZh":"把分点比转化为面积比","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; the figure is replaced by a complete equivalent description and the derivation is independently checked.","topics":[{"en":"Area ratios","zh":"面积比"},{"en":"Symmetric polynomials","zh":"对称多项式"}],"steps":["Along the three cevians, the small triangles opposite $A,B,C$ occupy fractions $d/(d+a)$, $d/(d+b)$, and $d/(d+c)$ of $[ABC]$. Their areas partition the triangle, so $\\frac d{d+a}+\\frac d{d+b}+\\frac d{d+c}=1$.","Clearing denominators and simplifying yields $abc=d^2(a+b+c)+2d^3$.","With $d=3$ and $a+b+c=43$, $abc=9\\cdot43+2\\cdot27=387+54=441$."],"stepsZh":["沿三条 cevian，三个以 $P$ 为顶点的小三角形分别占总面积的 $d/(d+a)$、$d/(d+b)$、$d/(d+c)$。三者分割整个三角形，因此 $\\frac d{d+a}+\\frac d{d+b}+\\frac d{d+c}=1$。","通分整理可得 $abc=d^2(a+b+c)+2d^3$。","代入 $d=3$、$a+b+c=43$，得到 $abc=9\\cdot43+2\\cdot27=441$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/12"
+  },
+  "aime-1988-q13": {
+    "summary":"Integers $a,b$ make $x^2-x-1$ a factor of $ax^{17}+bx^{16}+1$. Find $a$.",
+    "summaryZh":"整数 $a,b$ 使 $x^2-x-1$ 是 $ax^{17}+bx^{16}+1$ 的因式。求 $a$。",
+    "answer":"987", "answerZh":"987",
+    "methods":[{"title":"Reduce powers with Fibonacci numbers","titleZh":"用斐波那契数化简幂","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual polynomial solution independently rewritten and checked.","topics":[{"en":"Polynomial divisibility","zh":"多项式整除"},{"en":"Fibonacci numbers","zh":"斐波那契数"}],"steps":["Modulo $x^2-x-1$, the relation $x^2=x+1$ implies by induction that $x^n=F_nx+F_{n-1}$, where $F_0=0,F_1=1$.","Thus the remainder of $ax^{17}+bx^{16}+1$ is $(aF_{17}+bF_{16})x+(aF_{16}+bF_{15}+1)$. Both coefficients must vanish.","Using $F_{15}=610$, $F_{16}=987$, $F_{17}=1597$, eliminate $b$. The identity $F_{17}F_{15}-F_{16}^2=1$ gives $a=F_{16}=987$."],"stepsZh":["模 $x^2-x-1$ 有 $x^2=x+1$，归纳可得 $x^n=F_nx+F_{n-1}$，其中 $F_0=0,F_1=1$。","所以 $ax^{17}+bx^{16}+1$ 的余式为 $(aF_{17}+bF_{16})x+(aF_{16}+bF_{15}+1)$，两个系数都应为零。","利用 $F_{15}=610,F_{16}=987,F_{17}=1597$ 消去 $b$，并用恒等式 $F_{17}F_{15}-F_{16}^2=1$，得到 $a=F_{16}=987$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/13"
+  },
+  "aime-1988-q14": {
+    "summary":"Reflect the hyperbola $xy=1$ across the line $y=2x$. The reflected curve has equation $12x^2+bxy+cy^2+d=0$. Find $bc$.",
+    "summaryZh":"把双曲线 $xy=1$ 关于直线 $y=2x$ 对称。对称后的曲线方程写成 $12x^2+bxy+cy^2+d=0$，求 $bc$。",
+    "answer":"084", "answerZh":"084",
+    "methods":[{"title":"Apply the reflection matrix","titleZh":"使用反射矩阵","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual coordinate derivation independently rewritten and checked.","topics":[{"en":"Reflections","zh":"对称变换"},{"en":"Coordinate geometry","zh":"解析几何"}],"steps":["Reflection across the line spanned by $(1,2)$ has matrix $R=\\frac15\\begin{pmatrix}-3&4\\\\4&3\\end{pmatrix}$. Since $R^{-1}=R$, the preimage $(u,v)$ of a reflected point $(x,y)$ is $u=(-3x+4y)/5$, $v=(4x+3y)/5$.","Substitute into $uv=1$: $(-3x+4y)(4x+3y)=25$. Expanding gives $12x^2-7xy-12y^2+25=0$ after multiplying by $-1$.","Therefore $b=-7,c=-12$, and $bc=84$, recorded as $084$."],"stepsZh":["关于方向向量 $(1,2)$ 所在直线的反射矩阵为 $R=\\frac15\\begin{pmatrix}-3&4\\\\4&3\\end{pmatrix}$。因 $R^{-1}=R$，对称后点 $(x,y)$ 的原像为 $u=(-3x+4y)/5$、$v=(4x+3y)/5$。","代入 $uv=1$，得 $(-3x+4y)(4x+3y)=25$。展开并乘以 $-1$，得到 $12x^2-7xy-12y^2+25=0$。","因此 $b=-7,c=-12$，所以 $bc=84$，记作 $084$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/14"
+  },
+  "aime-1988-q15": {
+    "summary":"Nine letters arrive in order $1,2,\\ldots,9$. Each new letter is placed on top of a stack, and whenever the secretary types a letter, the top one is removed. At lunch the secretary reveals only that letter $8$ has already been typed. How many different post-lunch typing orders, including the empty order, are possible?",
+    "summaryZh":"九封信按 $1,2,\\ldots,9$ 的顺序送达；每封新信放在收件箱纸堆顶部，秘书每次也从顶部取信打字。午餐时只知道第 $8$ 封信已经打完。午后可能出现多少种不同的打字顺序？没有剩余信件也算一种。",
+    "answer":"704", "answerZh":"704",
+    "methods":[{"title":"Split according to whether letter 9 has arrived","titleZh":"按第9封信是否已送达分类","credit":"Problem archived by LIVE by Po-Shen Loh with MAA permission; bilingual stack-counting argument independently rewritten and checked.","topics":[{"en":"Stacks","zh":"栈"},{"en":"Subset counting","zh":"子集计数"}],"steps":["At every moment, untyped letters appear from top to bottom in decreasing numerical order. If letter $9$ arrived before lunch, any subset of $\\{1,2,\\ldots,7,9\\}$ can remain, and each subset determines one order. This gives $2^8=256$ orders.","If letter $9$ has not yet arrived, suppose $k$ of letters $1$ through $7$ remain. They have a fixed decreasing order. Letter $9$ can be inserted in any of the $k$ positions after at least one of those letters is typed; insertion at the front duplicates the first case. Thus this case contributes $\\sum_{k=0}^7 k\\binom7k$.","Using $\\sum k\\binom7k=7\\cdot2^6=448$, the total is $256+448=704$."],"stepsZh":["任意时刻，未打信件从堆顶到堆底按编号递减排列。若第 $9$ 封信午餐前已送达，则集合 $\\{1,2,\\ldots,7,9\\}$ 的任意子集都可能留下，且子集唯一决定顺序，共 $2^8=256$ 种。","若第 $9$ 封信尚未送达，设 $1$ 至 $7$ 中有 $k$ 封留下，它们的递减顺序固定。第 $9$ 封可插入其中 $k$ 个不与第一类重复的位置，因此贡献 $\\sum_{k=0}^7 k\\binom7k$。","利用 $\\sum k\\binom7k=7\\cdot2^6=448$，总数为 $256+448=704$。"]}],
+    "sourceUrl":"https://live.poshenloh.com/past-contests/aime/1988/problem/15"
+  }
+}
