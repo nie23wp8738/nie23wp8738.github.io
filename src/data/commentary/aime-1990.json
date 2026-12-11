@@ -1,0 +1,357 @@
+{
+  "aime-1990-q1": {
+    "summary": "The increasing sequence $2,3,5,6,7,10,11,\\ldots$ contains all positive integers that are neither perfect squares nor perfect cubes. Find its $500$th term.",
+    "summaryZh": "递增数列 $2,3,5,6,7,10,11,\\ldots$ 由所有既不是完全平方数也不是完全立方数的正整数组成。求第 $500$ 项。",
+    "answer": "528",
+    "answerZh": "528",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/1",
+    "methods": [{
+      "title": "Count excluded perfect powers",
+      "titleZh": "用容斥计数被排除的完全幂",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Inclusion-exclusion","zh":"容斥原理"},{"en":"Perfect powers","zh":"完全幂"}],
+      "steps": [
+        "Up to $529=23^2$ there are $23$ squares and $\\lfloor\\sqrt[3]{529}\\rfloor=8$ cubes.",
+        "A number counted in both lists is a sixth power. The sixth powers at most $529$ are $1^6$ and $2^6$, so inclusion-exclusion gives $529-23-8+2=500$ admissible integers.",
+        "The endpoint $529$ is itself excluded, whereas $528$ is neither a square nor a cube. Hence exactly $500$ admissible integers are at most $528$, and the requested term is $528$."
+      ],
+      "stepsZh": [
+        "在 $529=23^2$ 以内共有 $23$ 个完全平方数以及 $\\lfloor\\sqrt[3]{529}\\rfloor=8$ 个完全立方数。",
+        "同时出现在两类中的数必须是六次幂。$529$ 以内的六次幂为 $1^6,2^6$，故由容斥原理，符合条件的整数共有 $529-23-8+2=500$ 个。",
+        "端点 $529$ 本身是平方数而被排除，$528$ 则既非平方数也非立方数。因此不超过 $528$ 的合格整数恰有 $500$ 个，所求为 $528$。"
+      ]
+    }]
+  },
+  "aime-1990-q2": {
+    "summary": "Evaluate $(52+6\\sqrt{43})^{3/2}-(52-6\\sqrt{43})^{3/2}$.",
+    "summaryZh": "计算 $(52+6\\sqrt{43})^{3/2}-(52-6\\sqrt{43})^{3/2}$。",
+    "answer": "828",
+    "answerZh": "828",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/2",
+    "methods": [{
+      "title": "Recognise conjugate squares",
+      "titleZh": "识别共轭平方",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Radicals","zh":"根式"},{"en":"Difference of cubes","zh":"立方差"}],
+      "steps": [
+        "Since $52\\pm6\\sqrt{43}=(\\sqrt{43}\\pm3)^2$ and $\\sqrt{43}>3$, taking the $3/2$ powers turns the expression into $(\\sqrt{43}+3)^3-(\\sqrt{43}-3)^3$.",
+        "Use $(u+v)^3-(u-v)^3=6u^2v+2v^3$ with $u=\\sqrt{43}$ and $v=3$.",
+        "The value is $6(43)(3)+2(3^3)=774+54=828$."
+      ],
+      "stepsZh": [
+        "因为 $52\\pm6\\sqrt{43}=(\\sqrt{43}\\pm3)^2$ 且 $\\sqrt{43}>3$，取 $3/2$ 次幂后原式化为 $(\\sqrt{43}+3)^3-(\\sqrt{43}-3)^3$。",
+        "应用恒等式 $(u+v)^3-(u-v)^3=6u^2v+2v^3$，其中 $u=\\sqrt{43},v=3$。",
+        "所求值为 $6(43)(3)+2(3^3)=774+54=828$。"
+      ]
+    }]
+  },
+  "aime-1990-q3": {
+    "summary": "Regular polygons $P_1$ and $P_2$ have $r$ and $s$ sides, respectively, where $r\\ge s\\ge3$. Each interior angle of $P_1$ is $59/58$ times each interior angle of $P_2$. Find the largest possible $s$.",
+    "summaryZh": "正多边形 $P_1,P_2$ 分别有 $r,s$ 条边，其中 $r\\ge s\\ge3$。$P_1$ 的每个内角是 $P_2$ 每个内角的 $59/58$ 倍。求 $s$ 的最大可能值。",
+    "answer": "117",
+    "answerZh": "117",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/3",
+    "methods": [{
+      "title": "Reduce the angle condition to divisibility",
+      "titleZh": "把内角条件化为整除条件",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Regular polygons","zh":"正多边形"},{"en":"Diophantine equations","zh":"丢番图方程"}],
+      "steps": [
+        "The interior angle of a regular $n$-gon is $180(n-2)/n$. Therefore $\\dfrac{(r-2)/r}{(s-2)/s}=\\dfrac{59}{58}$, which simplifies to $r(118-s)=116s$.",
+        "Let $t=118-s$. Then $s=118-t$ and $r=116(118-t)/t=13688/t-116$. Hence $t$ must be a positive divisor of $13688$.",
+        "Maximising $s$ means minimising positive $t$. Taking $t=1$ gives $s=117$ and $r=13572\\ge117$, so the bound is attainable and the maximum is $117$."
+      ],
+      "stepsZh": [
+        "正 $n$ 边形的内角为 $180(n-2)/n$。因此 $\\dfrac{(r-2)/r}{(s-2)/s}=\\dfrac{59}{58}$，化简得 $r(118-s)=116s$。",
+        "令 $t=118-s$，则 $s=118-t$，并且 $r=116(118-t)/t=13688/t-116$，所以 $t$ 必须是 $13688$ 的正因数。",
+        "使 $s$ 最大等价于使正整数 $t$ 最小。取 $t=1$ 时，$s=117$、$r=13572\\ge117$，确实可行，故最大值为 $117$。"
+      ]
+    }]
+  },
+  "aime-1990-q4": {
+    "summary": "Find the positive solution of $\\dfrac1{x^2-10x-29}+\\dfrac1{x^2-10x-45}-\\dfrac2{x^2-10x-69}=0$.",
+    "summaryZh": "求方程 $\\dfrac1{x^2-10x-29}+\\dfrac1{x^2-10x-45}-\\dfrac2{x^2-10x-69}=0$ 的正根。",
+    "answer": "013",
+    "answerZh": "013",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/4",
+    "methods": [{
+      "title": "Substitute the repeated quadratic expression",
+      "titleZh": "代换重复出现的二次式",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Rational equations","zh":"分式方程"},{"en":"Substitution","zh":"换元法"}],
+      "steps": [
+        "Set $y=x^2-10x$. The equation becomes $1/(y-29)+1/(y-45)=2/(y-69)$, with all denominators nonzero.",
+        "Combining the left side and clearing denominators gives $(y-37)(y-69)=(y-29)(y-45)$. Cancelling the quadratic terms yields $y=39$.",
+        "Thus $x^2-10x-39=0$, or $(x-13)(x+3)=0$. The positive solution is $x=13$, recorded as $013$."
+      ],
+      "stepsZh": [
+        "令 $y=x^2-10x$，原方程化为 $1/(y-29)+1/(y-45)=2/(y-69)$，且三个分母均不为零。",
+        "合并左端并清去分母，得到 $(y-37)(y-69)=(y-29)(y-45)$。约去二次项后得 $y=39$。",
+        "于是 $x^2-10x-39=0$，即 $(x-13)(x+3)=0$。正根为 $x=13$，按 AIME 格式记作 $013$。"
+      ]
+    }]
+  },
+  "aime-1990-q5": {
+    "summary": "Let $n$ be the least positive multiple of $75$ having exactly $75$ positive divisors. Find $n/75$.",
+    "summaryZh": "设 $n$ 是恰有 $75$ 个正因数的最小正整数，并且 $75\\mid n$。求 $n/75$。",
+    "answer": "432",
+    "answerZh": "432",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/5",
+    "methods": [{
+      "title": "Optimise the prime-exponent pattern",
+      "titleZh": "优化质因数指数结构",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Divisor function","zh":"因数个数公式"},{"en":"Prime factorisation","zh":"质因数分解"}],
+      "steps": [
+        "If $n=\\prod p_i^{e_i}$, then $\\tau(n)=\\prod(e_i+1)=75$. The multiplicative partitions of $75$ give exponent patterns $(74)$, $(24,2)$, $(14,4)$, and $(4,4,2)$.",
+        "Because $75=3\\cdot5^2$ divides $n$, both $3$ and $5$ must occur, so the one-prime pattern is impossible. The least two-prime candidates are $3^{24}5^2$ and $3^{14}5^4$.",
+        "For three primes, assigning the larger exponents to smaller primes while retaining $5^2$ gives $n=2^4 3^4 5^2$. It is smaller than both two-prime candidates and has $(5)(5)(3)=75$ divisors.",
+        "Therefore $n/75=(2^4 3^4 5^2)/(3\\cdot5^2)=2^4 3^3=432$."
+      ],
+      "stepsZh": [
+        "若 $n=\\prod p_i^{e_i}$，则 $\\tau(n)=\\prod(e_i+1)=75$。把 $75$ 作乘法分拆，可能的指数结构为 $(74)$、$(24,2)$、$(14,4)$ 与 $(4,4,2)$。",
+        "由于 $75=3\\cdot5^2$ 整除 $n$，质因数 $3,5$ 都必须出现，所以单质因数情形不可能。两质因数情形的最小候选为 $3^{24}5^2$ 与 $3^{14}5^4$。",
+        "三质因数情形中，在保留 $5^2$ 的同时把较大指数配给较小质数，得到 $n=2^4 3^4 5^2$。它比两个两质因数候选都小，并有 $(5)(5)(3)=75$ 个因数。",
+        "故 $n/75=(2^4 3^4 5^2)/(3\\cdot5^2)=2^4 3^3=432$。"
+      ]
+    }]
+  },
+  "aime-1990-q6": {
+    "summary": "A biologist tags $60$ fish on May 1. By September 1, $25\\%$ of the May fish have left the lake, while $40\\%$ of the September fish were not present in May. A September sample of $70$ contains $3$ tagged fish and is representative of tagged and untagged populations. Estimate the May 1 fish population.",
+    "summaryZh": "一位生物学家在 $5$ 月 $1$ 日捕获并标记 $60$ 条鱼。到 $9$ 月 $1$ 日，$5$ 月鱼群的 $25\\%$ 已离开湖泊，而 $9$ 月鱼群中有 $40\\%$ 在 $5$ 月并不存在。$9$ 月随机捕获的 $70$ 条鱼中有 $3$ 条带标记，并假定样本中标记与未标记鱼的比例代表总体。估计 $5$ 月 $1$ 日的鱼群数量。",
+    "answer": "840",
+    "answerZh": "840",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/6",
+    "methods": [{
+      "title": "Track the two survival proportions",
+      "titleZh": "依次追踪两层存留比例",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Proportional sampling","zh":"比例抽样"},{"en":"Percentages","zh":"百分数"}],
+      "steps": [
+        "Of the $60$ tagged fish, $75\\%$ remain in September, so $45$ tagged fish remain.",
+        "The sample says tagged fish are $3/70$ of the September population. The estimated September population is therefore $45\\div(3/70)=1050$.",
+        "Only $60\\%$ of the September fish were present in May, giving $0.60(1050)=630$ surviving May fish. These are $75\\%$ of the May population, so the May estimate is $630/0.75=840$."
+      ],
+      "stepsZh": [
+        "$60$ 条标记鱼中有 $75\\%$ 留到 $9$ 月，因此还剩 $45$ 条标记鱼。",
+        "样本表明标记鱼占 $9$ 月总体的 $3/70$，故估计 $9$ 月鱼群总数为 $45\\div(3/70)=1050$。",
+        "$9$ 月鱼群中只有 $60\\%$ 在 $5$ 月已经存在，所以仍存留的 $5$ 月鱼有 $0.60(1050)=630$ 条；它们占原 $5$ 月鱼群的 $75\\%$，故所求为 $630/0.75=840$。"
+      ]
+    }]
+  },
+  "aime-1990-q7": {
+    "summary": "Triangle $PQR$ has $P=(-8,5)$, $Q=(-15,-19)$, and $R=(1,-7)$. The internal bisector of $\\angle P$ has equation $ax+2y+c=0$. Find $a+c$.",
+    "summaryZh": "三角形 $PQR$ 的顶点为 $P=(-8,5)$、$Q=(-15,-19)$、$R=(1,-7)$。$\\angle P$ 的内角平分线方程写成 $ax+2y+c=0$。求 $a+c$。",
+    "answer": "089",
+    "answerZh": "089",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/7",
+    "methods": [{
+      "title": "Add the two unit direction vectors",
+      "titleZh": "相加两条边的单位方向向量",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Angle bisectors","zh":"角平分线"},{"en":"Vectors","zh":"向量"}],
+      "steps": [
+        "$\\overrightarrow{PQ}=(-7,-24)$ has length $25$, while $\\overrightarrow{PR}=(9,-12)$ has length $15$.",
+        "The internal-bisector direction is the sum of the unit vectors: $(-7/25,-24/25)+(3/5,-4/5)=(8,-44)/25$, parallel to $(2,-11)$.",
+        "A normal vector is $(11,2)$. Through $P$, the line is $11(x+8)+2(y-5)=0$, or $11x+2y+78=0$. Thus $a+c=11+78=89$, recorded as $089$."
+      ],
+      "stepsZh": [
+        "$\\overrightarrow{PQ}=(-7,-24)$，长度为 $25$；$\\overrightarrow{PR}=(9,-12)$，长度为 $15$。",
+        "内角平分线方向等于两单位向量之和：$(-7/25,-24/25)+(3/5,-4/5)=(8,-44)/25$，即与 $(2,-11)$ 平行。",
+        "其法向量可取 $(11,2)$。过点 $P$ 的直线为 $11(x+8)+2(y-5)=0$，即 $11x+2y+78=0$。所以 $a+c=89$，按 AIME 格式记作 $089$。"
+      ]
+    }]
+  },
+  "aime-1990-q8": {
+    "summary": "Eight distinguishable clay targets hang in three columns containing $3$, $3$, and $2$ targets. At each shot a column is chosen and the lowest remaining target in that column must be broken. In how many orders can all targets be broken?",
+    "summaryZh": "八个可区分的飞碟靶悬挂成三列，每列靶数分别为 $3,3,2$。每次先选择一列，并且必须击碎该列当前最低的靶。按规则击碎全部靶共有多少种次序？",
+    "answer": "560",
+    "answerZh": "560",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/8",
+    "methods": [{
+      "title": "Interleave three forced column orders",
+      "titleZh": "交错排列三列的固定内部次序",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Multiset permutations","zh":"多重集排列"},{"en":"Linear extensions","zh":"偏序的线性扩张"}],
+      "steps": [
+        "Within each column, the targets must be broken from bottom to top, so their internal order is forced.",
+        "A complete valid order is therefore determined solely by a word of length $8$ recording the chosen column, with multiplicities $3,3,2$.",
+        "The number of such words is $\\dfrac{8!}{3!3!2!}=560$."
+      ],
+      "stepsZh": [
+        "每列中的靶必须自下而上击碎，因此同一列内部的次序已经固定。",
+        "完整击靶次序只需记录每一步选择哪一列，即长度为 $8$、三种符号的出现次数分别为 $3,3,2$ 的序列。",
+        "这样的序列共有 $\\dfrac{8!}{3!3!2!}=560$ 个。"
+      ]
+    }]
+  },
+  "aime-1990-q9": {
+    "summary": "A fair coin is tossed $10$ times. If the probability that no two heads are consecutive is $i/j$ in lowest terms, find $i+j$.",
+    "summaryZh": "一枚均匀硬币抛掷 $10$ 次。若不出现相邻两次正面的概率为最简分数 $i/j$，求 $i+j$。",
+    "answer": "073",
+    "answerZh": "073",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/9",
+    "methods": [{
+      "title": "Use a Fibonacci recurrence",
+      "titleZh": "建立斐波那契型递推",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Recursive counting","zh":"递推计数"},{"en":"Probability","zh":"概率"}],
+      "steps": [
+        "Let $u_n$ count length-$n$ toss strings with no consecutive heads. A valid string ends either in $T$, after any valid length-$(n-1)$ string, or in $TH$, after any valid length-$(n-2)$ string.",
+        "Thus $u_n=u_{n-1}+u_{n-2}$, with $u_1=2$ and $u_2=3$. Iteration gives $u_{10}=144$.",
+        "All $2^{10}$ toss strings are equally likely, so the probability is $144/1024=9/64$. Hence $i+j=9+64=73$, recorded as $073$."
+      ],
+      "stepsZh": [
+        "令 $u_n$ 表示长度为 $n$ 且无相邻正面的抛掷序列数。合法序列要么在任意长度 $n-1$ 的合法序列后接 $T$，要么在任意长度 $n-2$ 的合法序列后接 $TH$。",
+        "因此 $u_n=u_{n-1}+u_{n-2}$，初值为 $u_1=2,u_2=3$。递推得到 $u_{10}=144$。",
+        "全部 $2^{10}$ 个序列等可能，故所求概率为 $144/1024=9/64$。于是 $i+j=73$，按 AIME 格式记作 $073$。"
+      ]
+    }]
+  },
+  "aime-1990-q10": {
+    "summary": "Let $A=\\{z:z^{18}=1\\}$ and $B=\\{w:w^{48}=1\\}$. How many distinct complex numbers occur in $C=\\{zw:z\\in A,\\ w\\in B\\}$?",
+    "summaryZh": "设 $A=\\{z:z^{18}=1\\}$、$B=\\{w:w^{48}=1\\}$。集合 $C=\\{zw:z\\in A,\\ w\\in B\\}$ 中有多少个不同的复数？",
+    "answer": "144",
+    "answerZh": "144",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/10",
+    "methods": [{
+      "title": "Generate the common roots-of-unity group",
+      "titleZh": "生成共同的单位根循环群",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Roots of unity","zh":"单位根"},{"en":"Least common multiple","zh":"最小公倍数"}],
+      "steps": [
+        "Write $z=e^{2\\pi ia/18}$ and $w=e^{2\\pi ib/48}$. Then $zw=e^{2\\pi i(8a+3b)/144}$.",
+        "Because $\\gcd(8,3)=1$, integer combinations of $8$ and $3$ generate every residue modulo $144$; the allowed complete ranges of $a$ and $b$ therefore produce every $144$th root of unity.",
+        "All products are already $\\operatorname{lcm}(18,48)=144$th roots, so there are exactly $144$ distinct elements."
+      ],
+      "stepsZh": [
+        "写成 $z=e^{2\\pi ia/18}$、$w=e^{2\\pi ib/48}$，则 $zw=e^{2\\pi i(8a+3b)/144}$。",
+        "由于 $\\gcd(8,3)=1$，$8,3$ 的整数线性组合可生成模 $144$ 的每个剩余类；而 $a,b$ 各自取遍完整范围，所以所有 $144$ 次单位根都能得到。",
+        "另一方面所有乘积本来就是 $\\operatorname{lcm}(18,48)=144$ 次单位根，因此不同元素恰有 $144$ 个。"
+      ]
+    }]
+  },
+  "aime-1990-q11": {
+    "summary": "The identity $6!=8\\cdot9\\cdot10$ expresses $6!$ as a product of $6-3$ consecutive positive integers. Find the largest positive integer $n$ for which $n!$ is a product of $n-3$ consecutive positive integers.",
+    "summaryZh": "等式 $6!=8\\cdot9\\cdot10$ 把 $6!$ 表成了 $6-3$ 个连续正整数的乘积。求最大的正整数 $n$，使 $n!$ 能表示为 $n-3$ 个连续正整数的乘积。",
+    "answer": "023",
+    "answerZh": "023",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/11",
+    "methods": [{
+      "title": "Bracket the factorial between two consecutive products",
+      "titleZh": "用相邻起点的连续乘积夹住阶乘",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Factorials","zh":"阶乘"},{"en":"Monotonicity","zh":"单调性"}],
+      "steps": [
+        "The product of the $n-3$ consecutive integers from $4$ to $n$ is $n!/6$, always below $n!$.",
+        "The next such product, from $5$ to $n+1$, is $(n+1)!/24=((n+1)/24)n!$. It equals $n!$ when $n=23$, so $23$ works.",
+        "For every $n\\ge24$, the product beginning at $4$ is below $n!$ and the product beginning at $5$ is above it. Increasing the starting integer strictly increases the product, while starts below $4$ remain below. Hence no $n\\ge24$ works, and the maximum is $23$, recorded as $023$."
+      ],
+      "stepsZh": [
+        "从 $4$ 到 $n$ 的 $n-3$ 个连续整数乘积为 $n!/6$，始终小于 $n!$。",
+        "下一组从 $5$ 到 $n+1$ 的乘积为 $(n+1)!/24=((n+1)/24)n!$。当 $n=23$ 时它恰等于 $n!$，故 $23$ 可行。",
+        "对所有 $n\\ge24$，起点为 $4$ 的乘积小于 $n!$，起点为 $5$ 的乘积已经大于 $n!$。连续乘积随起点严格递增，而更小的起点仍小于目标，所以再无解。最大值为 $23$，记作 $023$。"
+      ]
+    }]
+  },
+  "aime-1990-q12": {
+    "summary": "A regular $12$-gon is inscribed in a circle of radius $12$. The sum of all side and diagonal lengths is $a+b\\sqrt2+c\\sqrt3+d\\sqrt6$, where $a,b,c,d$ are positive integers. Find $a+b+c+d$.",
+    "summaryZh": "半径为 $12$ 的圆内接一个正十二边形。所有边与对角线长度之和为 $a+b\\sqrt2+c\\sqrt3+d\\sqrt6$，其中 $a,b,c,d$ 为正整数。求 $a+b+c+d$。",
+    "answer": "720",
+    "answerZh": "720",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/12",
+    "methods": [{
+      "title": "Group chords by vertex separation",
+      "titleZh": "按端点间隔分类弦长",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Chord lengths","zh":"弦长"},{"en":"Trigonometric exact values","zh":"三角函数精确值"}],
+      "steps": [
+        "For separations $k=1,2,3,4,5$, there are $12$ chords of length $24\\sin(k\\pi/12)$. For $k=6$ there are $6$ diameters of length $24$.",
+        "The five non-diameter lengths are $6(\\sqrt6-\\sqrt2)$, $12$, $12\\sqrt2$, $12\\sqrt3$, and $6(\\sqrt6+\\sqrt2)$. Their sum is $12+12\\sqrt2+12\\sqrt3+12\\sqrt6$.",
+        "Thus the total is $12$ times this sum plus $6(24)$, namely $288+144\\sqrt2+144\\sqrt3+144\\sqrt6$.",
+        "Therefore $a+b+c+d=288+144+144+144=720$."
+      ],
+      "stepsZh": [
+        "当端点沿圆周相隔 $k=1,2,3,4,5$ 个步长时，每类有 $12$ 条弦，长度为 $24\\sin(k\\pi/12)$；当 $k=6$ 时有 $6$ 条直径，长度均为 $24$。",
+        "五种非直径弦长依次为 $6(\\sqrt6-\\sqrt2)$、$12$、$12\\sqrt2$、$12\\sqrt3$、$6(\\sqrt6+\\sqrt2)$，其和为 $12+12\\sqrt2+12\\sqrt3+12\\sqrt6$。",
+        "总长度为上述和的 $12$ 倍再加 $6(24)$，即 $288+144\\sqrt2+144\\sqrt3+144\\sqrt6$。",
+        "故 $a+b+c+d=288+144+144+144=720$。"
+      ]
+    }]
+  },
+  "aime-1990-q13": {
+    "summary": "Let $T=\\{9^k:0\\le k\\le4000\\}$. It is known that $9^{4000}$ has $3817$ digits and begins with the digit $9$. How many elements of $T$ begin with $9$?",
+    "summaryZh": "设 $T=\\{9^k:0\\le k\\le4000\\}$。已知 $9^{4000}$ 有 $3817$ 位且首位数字为 $9$。集合 $T$ 中有多少个数的首位数字为 $9$？",
+    "answer": "184",
+    "answerZh": "184",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/13",
+    "methods": [{
+      "title": "Count multiplications that do not add a digit",
+      "titleZh": "计数乘以九后位数不增加的步骤",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Decimal digits","zh":"十进制位数"},{"en":"Invariant counting","zh":"不变量计数"}],
+      "steps": [
+        "Suppose $9^{k-1}$ has $d$ digits. If multiplying it by $9$ does not create a new digit, then $9^k$ lies between $9\\cdot10^{d-1}$ and $10^d-1$, so it begins with $9$.",
+        "If the multiplication does create a new digit, then $10^d\\le9^k<9\\cdot10^d$, so the new $(d+1)$-digit number begins with a digit at most $8$. Thus $9^k$ begins with $9$ exactly when the step from $9^{k-1}$ to $9^k$ does not increase the digit count.",
+        "Starting with the one-digit number $9^0$, the digit count reaches $3817$ after $4000$ multiplications, so it increases on $3816$ steps and stays unchanged on $4000-3816=184$ steps.",
+        "Since $9^0=1$ does not begin with $9$, exactly $184$ elements of $T$ do."
+      ],
+      "stepsZh": [
+        "设 $9^{k-1}$ 有 $d$ 位。若乘以 $9$ 后位数不增加，则 $9^k$ 位于 $9\\cdot10^{d-1}$ 与 $10^d-1$ 之间，所以首位必为 $9$。",
+        "若位数增加，则 $10^d\\le9^k<9\\cdot10^d$，新的 $d+1$ 位数首位至多为 $8$。因此，$9^k$ 首位为 $9$ 当且仅当从 $9^{k-1}$ 到 $9^k$ 的位数没有增加。",
+        "从一位数 $9^0$ 出发，经过 $4000$ 次乘法后位数达到 $3817$，所以位数增加了 $3816$ 次，不增加的次数为 $4000-3816=184$。",
+        "又因 $9^0=1$ 的首位不是 $9$，故恰有 $184$ 个元素满足条件。"
+      ]
+    }]
+  },
+  "aime-1990-q14": {
+    "summary": "Rectangle $ABCD$ has $AB=12\\sqrt3$ and $BC=13\\sqrt3$, and diagonals meet at $P$. Remove triangle $ABP$, join edges $AP$ and $BP$, then crease along $CP$ and $DP$ to form a triangular pyramid whose four faces are isosceles. Find its volume. Equivalently, after folding $A$ and $B$ become one vertex $X$; the tetrahedron has $XP=CP=DP=\\sqrt{939}/2$, $XC=XD=13\\sqrt3$, and $CD=12\\sqrt3$.",
+    "summaryZh": "矩形 $ABCD$ 满足 $AB=12\\sqrt3$、$BC=13\\sqrt3$，两条对角线交于 $P$。剪去三角形 $ABP$，把边 $AP,BP$ 粘合，再沿 $CP,DP$ 折叠，形成四个面均为等腰三角形的三棱锥。求其体积。等价地，折叠后 $A,B$ 合并为顶点 $X$，四面体满足 $XP=CP=DP=\\sqrt{939}/2$、$XC=XD=13\\sqrt3$、$CD=12\\sqrt3$。",
+    "answer": "594",
+    "answerZh": "594",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/14",
+    "methods": [{
+      "title": "Reconstruct the tetrahedron with coordinates",
+      "titleZh": "用坐标重建折叠后的四面体",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. The original diagram is replaced by a complete equivalent edge description; bilingual solution independently checked by DR.WANG.",
+      "topics": [{"en":"Three-dimensional coordinates","zh":"空间坐标"},{"en":"Tetrahedron volume","zh":"四面体体积"}],
+      "steps": [
+        "The rectangle diagonal has squared length $3(12^2+13^2)=939$, so each half-diagonal is $\\sqrt{939}/2$. After gluing $A$ to $B$ as $X$, the six edge lengths are those stated in the outline.",
+        "Put $C=(-6\\sqrt3,0,0)$, $D=(6\\sqrt3,0,0)$, and $X=(0,\\sqrt{399},0)$. Then $CD=12\\sqrt3$ and $XC=XD=13\\sqrt3$.",
+        "Because $P$ is equidistant from $C$ and $D$, write $P=(0,u,h)$. Equating $PC^2$ and $PX^2$ gives $u=291/(2\\sqrt{399})$.",
+        "Using $PC^2=939/4$ now gives $h^2=9801/133$, so the height above plane $XCD$ is $h=99/\\sqrt{133}$.",
+        "The base triangle $XCD$ has area $\\tfrac12(12\\sqrt3)(\\sqrt{399})=18\\sqrt{133}$. Therefore the volume is $\\tfrac13(18\\sqrt{133})(99/\\sqrt{133})=594$."
+      ],
+      "stepsZh": [
+        "矩形对角线长的平方为 $3(12^2+13^2)=939$，故半条对角线长为 $\\sqrt{939}/2$。把 $A,B$ 粘合为 $X$ 后，六条棱长正如题意中的等价描述。",
+        "取 $C=(-6\\sqrt3,0,0)$、$D=(6\\sqrt3,0,0)$、$X=(0,\\sqrt{399},0)$，则 $CD=12\\sqrt3$ 且 $XC=XD=13\\sqrt3$。",
+        "由于 $P$ 到 $C,D$ 等距，可设 $P=(0,u,h)$。令 $PC^2=PX^2$，得到 $u=291/(2\\sqrt{399})$。",
+        "再利用 $PC^2=939/4$，得到 $h^2=9801/133$，所以 $P$ 到平面 $XCD$ 的高为 $h=99/\\sqrt{133}$。",
+        "底面三角形 $XCD$ 的面积为 $\\tfrac12(12\\sqrt3)(\\sqrt{399})=18\\sqrt{133}$。故体积为 $\\tfrac13(18\\sqrt{133})(99/\\sqrt{133})=594$。"
+      ]
+    }]
+  },
+  "aime-1990-q15": {
+    "summary": "Real numbers $a,b,x,y$ satisfy $ax+by=3$, $ax^2+by^2=7$, $ax^3+by^3=16$, and $ax^4+by^4=42$. Find $ax^5+by^5$.",
+    "summaryZh": "实数 $a,b,x,y$ 满足 $ax+by=3$、$ax^2+by^2=7$、$ax^3+by^3=16$、$ax^4+by^4=42$。求 $ax^5+by^5$。",
+    "answer": "020",
+    "answerZh": "020",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1990/problem/15",
+    "methods": [{
+      "title": "Derive the second-order power-sum recurrence",
+      "titleZh": "建立二阶幂和递推",
+      "credit": "1990 AIME problem, Mathematical Association of America. Source linked through LIVE by Po-Shen Loh, which states that the problems are used with MAA permission. Original bilingual overview and independently checked solution by DR.WANG.",
+      "topics": [{"en":"Linear recurrences","zh":"线性递推"},{"en":"Symmetric polynomials","zh":"对称多项式"}],
+      "steps": [
+        "Let $S_k=ax^k+by^k$, $p=x+y$, and $q=xy$. Since both $x$ and $y$ satisfy $t^2=pt-q$, the sequence obeys $S_{k+2}=pS_{k+1}-qS_k$.",
+        "Using $S_1=3$, $S_2=7$, $S_3=16$, and $S_4=42$ gives $7p-3q=16$ and $16p-7q=42$.",
+        "Solving yields $p=-14$ and $q=-38$. Hence $S_5=pS_4-qS_3=-14(42)+38(16)=20$, recorded as $020$."
+      ],
+      "stepsZh": [
+        "令 $S_k=ax^k+by^k$、$p=x+y$、$q=xy$。由于 $x,y$ 都满足 $t^2=pt-q$，数列满足 $S_{k+2}=pS_{k+1}-qS_k$。",
+        "代入 $S_1=3,S_2=7,S_3=16,S_4=42$，得到 $7p-3q=16$ 与 $16p-7q=42$。",
+        "解得 $p=-14,q=-38$。因此 $S_5=pS_4-qS_3=-14(42)+38(16)=20$，按 AIME 格式记作 $020$。"
+      ]
+    }]
+  }
+}
