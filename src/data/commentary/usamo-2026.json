@@ -1,0 +1,206 @@
+{
+  "usamo-2026-q1": {
+    "summary": "Fix an integer $n\\ge2$. Determine all real $x$ for which $$\\lfloor nx\\rfloor-\\sum_{k=1}^n\\frac{\\lfloor kx\\rfloor}{k}$$ is maximal, and find that maximum.",
+    "summaryZh": "固定整数 $n\\ge2$。求使 $$\\lfloor nx\\rfloor-\\sum_{k=1}^n\\frac{\\lfloor kx\\rfloor}{k}$$ 取得最大值的所有实数 $x$，并求最大值。",
+    "answer": "The maximum is $H_n-1=\\frac12+\\frac13+\\cdots+\\frac1n$, attained exactly when $\\{x\\}\\in[1-1/n,1)$.",
+    "answerZh": "最大值为 $H_n-1=\\frac12+\\frac13+\\cdots+\\frac1n$；当且仅当 $x$ 的小数部分 $\\{x\\}\\in[1-1/n,1)$ 时取到。",
+    "methods": [
+      {
+        "title": "Residues and the rearrangement inequality",
+        "titleZh": "余数排列与重排不等式",
+        "topics": [
+          {"en": "Floor functions", "zh": "取整函数"},
+          {"en": "Modular residues", "zh": "模余数"},
+          {"en": "Rearrangement inequality", "zh": "重排不等式"},
+          {"en": "Equality cases", "zh": "等号条件"}
+        ],
+        "steps": [
+          "Adding an integer to $x$ does not change the expression, so put $\\theta=\\{x\\}\\in[0,1)$ and $$F(\\theta)=\\lfloor n\\theta\\rfloor-\\sum_{k=1}^n\\frac{\\lfloor k\\theta\\rfloor}{k}.$$ If $\\theta\\in[1-1/n,1)$, then $\\lfloor k\\theta\\rfloor=k-1$ for every $k$, hence $F(\\theta)=H_n-1$.",
+          "For an arbitrary $\\theta$, write $N=\\lfloor n\\theta\\rfloor$ and $\\theta=N/n+t$ with $0\\le t<1/n$. Let $r_k$ be the least nonnegative residue of $kN$ modulo $n$. Then $$\\lfloor k\\theta\\rfloor=\\left\\lfloor\\frac{kN}{n}\\right\\rfloor+\\delta_k,\\qquad \\delta_k\\in\\{0,1\\}.$$ Therefore $$F(\\theta)\\le A(N):=N-\\sum_{k=1}^n\\frac{\\lfloor kN/n\\rfloor}{k}=\\frac1n\\sum_{k=1}^n\\frac{r_k}{k}.\\tag{1}$$",
+          "Let $d=\\gcd(N,n)$, $n=dn_1$, $N=dN_1$, and put $s_j\\equiv jN_1\\pmod{n_1}$ with $0\\le s_j<n_1$. The numbers $s_1,\\ldots,s_{n_1}$ are a permutation of $0,1,\\ldots,n_1-1$. Grouping $k=in_1+j$ in (1) gives $$A(N)=\\frac1{n_1}\\sum_{j=1}^{n_1}s_jw_j,\\qquad w_j=\\sum_{i=0}^{d-1}\\frac1{in_1+j}.$$ The weights $w_j$ strictly decrease with $j$.",
+          "By the rearrangement inequality, $$A(N)\\le\\frac1{n_1}\\sum_{j=1}^{n_1}(n_1-j)w_j.$$ On the other hand, $$H_n-1-\\frac1{n_1}\\sum_{j=1}^{n_1}(n_1-j)w_j=\\frac1{n_1}\\sum_{i=0}^{d-1}\\sum_{j=1}^{n_1}\\frac{j}{in_1+j}-1\\ge0,$$ because the $i=0$ inner sum equals $n_1$ and all remaining terms are nonnegative. Thus $F(\\theta)\\le H_n-1$.",
+          "Equality forces $d=1$ and equality in the strict rearrangement inequality, so $s_j=n-j$ for every $j$; taking $j=1$ gives $N=n-1$. Conversely, when $N=n-1$ (equivalently $\\theta\\in[1-1/n,1)$), all $\\delta_k$ vanish and the value is $H_n-1$. This proves both the maximum and the complete equality case."
+        ],
+        "stepsZh": [
+          "把 $x$ 加上整数不会改变原式，因此令 $\\theta=\\{x\\}\\in[0,1)$，并记 $$F(\\theta)=\\lfloor n\\theta\\rfloor-\\sum_{k=1}^n\\frac{\\lfloor k\\theta\\rfloor}{k}.$$ 若 $\\theta\\in[1-1/n,1)$，则每个 $k$ 都有 $\\lfloor k\\theta\\rfloor=k-1$，从而 $F(\\theta)=H_n-1$。",
+          "对任意 $\\theta$，写成 $N=\\lfloor n\\theta\\rfloor$、$\\theta=N/n+t$，其中 $0\\le t<1/n$。令 $r_k$ 为 $kN$ 模 $n$ 的最小非负余数，则 $$\\lfloor k\\theta\\rfloor=\\left\\lfloor\\frac{kN}{n}\\right\\rfloor+\\delta_k,\\qquad \\delta_k\\in\\{0,1\\}.$$ 因此 $$F(\\theta)\\le A(N):=N-\\sum_{k=1}^n\\frac{\\lfloor kN/n\\rfloor}{k}=\\frac1n\\sum_{k=1}^n\\frac{r_k}{k}.\\tag{1}$$",
+          "令 $d=\\gcd(N,n)$，写 $n=dn_1$、$N=dN_1$，并令 $s_j$ 为 $jN_1$ 模 $n_1$ 的最小非负余数。$s_1,\\ldots,s_{n_1}$ 恰为 $0,1,\\ldots,n_1-1$ 的一个排列。把 (1) 中的 $k$ 写成 $in_1+j$，得到 $$A(N)=\\frac1{n_1}\\sum_{j=1}^{n_1}s_jw_j,\\qquad w_j=\\sum_{i=0}^{d-1}\\frac1{in_1+j}.$$ 权重 $w_j$ 随 $j$ 严格递减。",
+          "由重排不等式，$$A(N)\\le\\frac1{n_1}\\sum_{j=1}^{n_1}(n_1-j)w_j.$$ 同时 $$H_n-1-\\frac1{n_1}\\sum_{j=1}^{n_1}(n_1-j)w_j=\\frac1{n_1}\\sum_{i=0}^{d-1}\\sum_{j=1}^{n_1}\\frac{j}{in_1+j}-1\\ge0,$$ 因为 $i=0$ 时内层和恰为 $n_1$，其余项均非负。故 $F(\\theta)\\le H_n-1$。",
+          "要取等，必须有 $d=1$，并在严格重排不等式中取等，所以每个 $j$ 都有 $s_j=n-j$；取 $j=1$ 即得 $N=n-1$。反之，当 $N=n-1$（等价于 $\\theta\\in[1-1/n,1)$）时，所有 $\\delta_k$ 都为零，原式确为 $H_n-1$。最大值与全部等号情形均已确定。"
+        ],
+        "credit": "Evan Chen and community solution notes; residue argument independently completed, checked, and rewritten bilingually for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2026-notes.pdf#page=3"
+  },
+  "usamo-2026-q2": {
+    "summary": "A row consists of positive powers of $2$. In one move, Annie replaces two adjacent entries by a power of $2$ greater than both. She repeats until one number remains. Must she always be able to make the final number less than four times the original sum?",
+    "summaryZh": "一列正整数均为 $2$ 的幂。每步 Annie 把两个相邻数替换成一个严格大于二者的 $2$ 的幂，直至只剩一个数。她是否总能使最终数小于原数列总和的四倍？",
+    "answer": "Yes. Annie can always finish with a number at most $2a_1+4a_2+\\cdots+4a_{m-1}+2a_m<4\\sum a_i$ when $m\\ge2$.",
+    "answerZh": "可以。当 $m\\ge2$ 时，Annie 总能使最终数不超过 $2a_1+4a_2+\\cdots+4a_{m-1}+2a_m<4\\sum a_i$。",
+    "methods": [
+      {
+        "title": "A strengthened induction with a balanced cut",
+        "titleZh": "带平衡切分的加强归纳",
+        "topics": [
+          {"en": "Strong induction", "zh": "强归纳法"},
+          {"en": "Powers of two", "zh": "$2$ 的幂"},
+          {"en": "Balanced partition", "zh": "平衡切分"},
+          {"en": "Invariants and bounds", "zh": "不变量与估计"}
+        ],
+        "steps": [
+          "For a row $a_1,\\ldots,a_m$ of powers of $2$, define $$S(a_1,\\ldots,a_m)=\\begin{cases}a_1,&m=1,\\\\2a_1+4a_2+\\cdots+4a_{m-1}+2a_m,&m\\ge2.\\end{cases}$$ We prove by strong induction on $m$ that Annie can finish with a power of $2$ not exceeding $S$.",
+          "For each cut after $a_k$, write $L_k=S(a_1,\\ldots,a_k)$ and $R_k=S(a_{k+1},\\ldots,a_m)$. There is a cut for which both $L_k,R_k\\le S/2$. Indeed, scan the increasing left quantities and choose the last $k$ with $L_k\\le S/2$. If $k<m-1$, the corresponding right quantity satisfies $R_k=S-L_{k+1}<S/2$; if $k=m-1$, then $R_k=a_m\\le S/2$. The endpoint case $k=1$ is handled by $L_1=a_1\\le S/2$.",
+          "Apply the induction hypothesis separately to the two subrows. They reduce to powers of $2$, say $u\\le S/2$ and $v\\le S/2$. Replace $u,v$ by the smallest power of $2$ strictly greater than both. Since $u,v$ are powers of $2$, this number is $2\\max(u,v)\\le S$.",
+          "This proves the strengthened claim. If $m\\ge2$, then $$S=2a_1+4a_2+\\cdots+4a_{m-1}+2a_m<4(a_1+\\cdots+a_m),$$ while $m=1$ is immediate. Hence Annie always wins."
+        ],
+        "stepsZh": [
+          "对由 $2$ 的幂组成的数列 $a_1,\\ldots,a_m$，定义 $$S(a_1,\\ldots,a_m)=\\begin{cases}a_1,&m=1,\\\\2a_1+4a_2+\\cdots+4a_{m-1}+2a_m,&m\\ge2.\\end{cases}$$ 对 $m$ 作强归纳，证明 Annie 能把数列化为一个不超过 $S$ 的 $2$ 的幂。",
+          "在 $a_k$ 后切开，记 $L_k=S(a_1,\\ldots,a_k)$、$R_k=S(a_{k+1},\\ldots,a_m)$。总能找到一个切口，使 $L_k,R_k\\le S/2$。沿递增的左侧量扫描，取满足 $L_k\\le S/2$ 的最大 $k$。若 $k<m-1$，则相应右侧量满足 $R_k=S-L_{k+1}<S/2$；若 $k=m-1$，则 $R_k=a_m\\le S/2$。端点 $k=1$ 时也有 $L_1=a_1\\le S/2$。",
+          "分别对左右子列应用归纳假设，得到两个 $2$ 的幂 $u,v$，且 $u,v\\le S/2$。再把它们替换为严格大于二者的最小 $2$ 的幂。因为 $u,v$ 本身都是 $2$ 的幂，该数为 $2\\max(u,v)\\le S$。",
+          "加强命题得证。当 $m\\ge2$ 时，$$S=2a_1+4a_2+\\cdots+4a_{m-1}+2a_m<4(a_1+\\cdots+a_m),$$ 而 $m=1$ 时结论显然。因此 Annie 总能获胜。"
+        ],
+        "credit": "Evan Chen, USAMO 2026 Solution Notes; rewritten and expanded bilingually for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2026-notes.pdf#page=4"
+  },
+  "usamo-2026-q3": {
+    "summary": "Let $ABC$ be an acute scalene triangle with no $60^\\circ$ angle and circumcircle $\\omega$. For $B$ (respectively $C$), take the equilateral triangle on $\\omega$ having $B$ (respectively $C$) as one vertex, and let $\\ell_B$ (respectively $\\ell_C$) join its other two vertices. Put $Y=AC\\cap\\ell_B$, $Z=AB\\cap\\ell_C$, and let $N$ be the midpoint of minor arc $BC$. The lines $\\ell_B,\\ell_C$ and the tangent to $\\omega$ at $N$ form a triangle $\\mathcal R$. Prove that the circumcircle of $AYZ$ is tangent to the incircle of $\\mathcal R$.",
+    "summaryZh": "设 $ABC$ 为锐角不等边三角形，且无内角等于 $60^\\circ$，外接圆为 $\\omega$。在 $\\omega$ 上取以 $B$（相应地以 $C$）为一个顶点的等边三角形，令 $\\ell_B$（相应地 $\\ell_C$）为连接另两顶点的直线。记 $Y=AC\\cap\\ell_B$、$Z=AB\\cap\\ell_C$，$N$ 为小弧 $BC$ 的中点。直线 $\\ell_B,\\ell_C$ 与 $\\omega$ 在 $N$ 处的切线围成三角形 $\\mathcal R$。证明 $AYZ$ 的外接圆与 $\\mathcal R$ 的内切圆相切。",
+    "answer": "The two circles are tangent; according to the orientation of the configuration, the tangency is internal or external.",
+    "answerZh": "两圆相切；随构型取向不同，相切可表现为内切或外切。",
+    "methods": [
+      {
+        "title": "Unit-circle complex coordinates",
+        "titleZh": "单位圆复数坐标法",
+        "topics": [
+          {"en": "Complex geometry", "zh": "复数几何"},
+          {"en": "Circle tangency", "zh": "圆相切"},
+          {"en": "Equilateral rotations", "zh": "等边三角形旋转"},
+          {"en": "Centers and radii", "zh": "圆心与半径"}
+        ],
+        "steps": [
+          "Identify $\\omega$ with the unit circle and rotate so that $N=1$. Let the coordinates of $A,B,C$ be $a,b,c$, so $|a|=|b|=|c|=1$, $bc=1$, and $$s=b+c=2\\cos A>0.$$ If $w=e^{2\\pi i/3}$, the other two vertices of the equilateral triangle through $B$ are $bw,bw^2$. The chord equation therefore gives $$\\ell_B:z+b^2\\bar z=-b,\\qquad \\ell_C:z+c^2\\bar z=-c.$$ Their intersection is $f=-1/s$; the third side of $\\mathcal R$ is the vertical tangent line through $1$.",
+          "By symmetry the incenter $j$ of $\\mathcal R$ is real. If $r$ is its inradius, its distances to the tangent and to $\\ell_B$ give $$r=1-j=\\frac{|j+b^2j+b|}{2}=\\frac{sj+1}{2}.$$ Hence $$j=\\frac1{s+2},\\qquad r=\\frac{s+1}{s+2}.\\tag{1}$$",
+          "The standard intersection formula for two chords on the unit circle yields $$y=\\frac{b^2(1+sa)}{b^3-a},\\qquad z=\\frac{c^2(1+sa)}{c^3-a}.\\tag{2}$$ Let $o$ and $R$ be the center and radius of the circle through $a,y,z$. Substituting (2) in the circumcenter equations $|o-a|=|o-y|=|o-z|$ and simplifying gives, with $$d=\\frac{(a-c^3)(a-b^3)}a=a+\\bar a-s^3+3s\\in\\mathbb R,$$ the formulas $$o=-\\frac{(s^2-1)(1+sa)}d,\\qquad R=\\frac{|a+s|^2}{|d|}.\\tag{3}$$",
+          "Put $q=s^2+s-1$. From (1) and (3), direct simplification gives $$|j-o|=\\frac{|1+qa|^2}{|d|(s+2)}.\\tag{4}$$ Also $$ (s+2)|a+s|^2-(s+1)d=|1+qa|^2.\\tag{5}$$ These two identities contain exactly the tangency condition.",
+          "If $d>0$, equations (1), (3), (5) give $$|R-r|=\\frac{|1+qa|^2}{d(s+2)}=|j-o|,$$ so the circles are internally tangent. If $d<0$, the same calculation gives $$R+r=-\\frac{|1+qa|^2}{d(s+2)}=|j-o|,$$ so they are externally tangent.",
+          "Finally $d=0$ would imply $a=b^3$ or $a=c^3$. For example, $a=b^3$ gives $$AB=|b^3-b|=|b-c|=BC,$$ contradicting that $ABC$ is scalene; the other case is analogous. Thus $d\\ne0$, and one of the two tangency cases above always holds."
+        ],
+        "stepsZh": [
+          "把 $\\omega$ 视为单位圆，并旋转坐标使 $N=1$。设 $A,B,C$ 的复坐标为 $a,b,c$，则 $|a|=|b|=|c|=1$、$bc=1$，且 $$s=b+c=2\\cos A>0.$$ 令 $w=e^{2\\pi i/3}$，过 $B$ 的等边三角形另外两顶点为 $bw,bw^2$。由单位圆弦方程，$$\\ell_B:z+b^2\\bar z=-b,\\qquad \\ell_C:z+c^2\\bar z=-c.$$ 两线交点为 $f=-1/s$；$\\mathcal R$ 的第三边是过 $1$ 的竖直切线。",
+          "由对称性，$\\mathcal R$ 的内心 $j$ 为实数。若内切圆半径为 $r$，比较 $j$ 到切线及 $\\ell_B$ 的距离，得到 $$r=1-j=\\frac{|j+b^2j+b|}{2}=\\frac{sj+1}{2}.$$ 因而 $$j=\\frac1{s+2},\\qquad r=\\frac{s+1}{s+2}.\\tag{1}$$",
+          "用单位圆上两弦交点的标准公式可得 $$y=\\frac{b^2(1+sa)}{b^3-a},\\qquad z=\\frac{c^2(1+sa)}{c^3-a}.\\tag{2}$$ 设过 $a,y,z$ 的圆的圆心、半径为 $o,R$。将 (2) 代入 $|o-a|=|o-y|=|o-z|$ 并化简；记 $$d=\\frac{(a-c^3)(a-b^3)}a=a+\\bar a-s^3+3s\\in\\mathbb R,$$ 则 $$o=-\\frac{(s^2-1)(1+sa)}d,\\qquad R=\\frac{|a+s|^2}{|d|}.\\tag{3}$$",
+          "令 $q=s^2+s-1$。由 (1)、(3) 直接化简得到 $$|j-o|=\\frac{|1+qa|^2}{|d|(s+2)}.\\tag{4}$$ 同时有 $$ (s+2)|a+s|^2-(s+1)d=|1+qa|^2.\\tag{5}$$ 这两个恒等式恰好给出两圆相切条件。",
+          "若 $d>0$，由 (1)、(3)、(5)，$$|R-r|=\\frac{|1+qa|^2}{d(s+2)}=|j-o|,$$ 所以两圆内切。若 $d<0$，同样计算得到 $$R+r=-\\frac{|1+qa|^2}{d(s+2)}=|j-o|,$$ 所以两圆外切。",
+          "最后，若 $d=0$，则 $a=b^3$ 或 $a=c^3$。例如 $a=b^3$ 时，$$AB=|b^3-b|=|b-c|=BC,$$ 与 $ABC$ 为不等边三角形矛盾；另一情形同理。因此 $d\\ne0$，上述两种相切情形必有一种成立。"
+        ],
+        "credit": "Complex-coordinate solution cross-checked against the MathGoldMedalist USAMO 2026/3 derivation; rewritten and verified bilingually for this site."
+      }
+    ],
+    "sourceUrl": "https://mathgoldmedalist.com/problems/2026-usamo-problem-3"
+  },
+  "usamo-2026-q4": {
+    "summary": "A positive integer $n$ is solitary if every representation $n=a+b$ with nonnegative integers $a,b$ has the digit $1$ in at least one of $a,b$. Determine the number of solitary integers below $10^{2026}$.",
+    "summaryZh": "若正整数 $n$ 的任意分拆 $n=a+b$（$a,b$ 为非负整数）中，$a,b$ 至少有一个的十进制表示含数字 $1$，则称 $n$ 为孤立数。求小于 $10^{2026}$ 的孤立数个数。",
+    "answer": "$2^{2026}-1$.",
+    "answerZh": "$2^{2026}-1$。",
+    "methods": [
+      {
+        "title": "Carry automaton for digit-1-free summands",
+        "titleZh": "无数字 1 加数的进位自动机",
+        "topics": [
+          {"en": "Decimal digits", "zh": "十进制数位"},
+          {"en": "Finite-state automata", "zh": "有限状态自动机"},
+          {"en": "Carrying", "zh": "进位"},
+          {"en": "Counting", "zh": "计数"}
+        ],
+        "steps": [
+          "Let $D=\\{0,2,3,4,5,6,7,8,9\\}$ be the allowed digits in an integer containing no $1$. A number is not solitary exactly when its zero-padded decimal digits can be produced by adding two $D$-digit strings, with initial and final carry $0$.",
+          "A one-column check gives the complete carry transition rule. From incoming carry $0$, output digit $1$ forces outgoing carry $1$, output digit $9$ forces outgoing carry $0$, and every other digit allows either carry. From incoming carry $1$, output digit $0$ or $2$ forces outgoing carry $1$, while every other digit allows either carry. Each listed transition is realized by two digits from $D$.",
+          "Starting at carry $0$ and reading from right to left, failure to return to carry $0$ can therefore happen only as follows: all digits before the first $1$ are $9$ (so carry remains $0$); the unique $1$ forces carry $1$; and every digit to its left is $0$ or $2$ (so carry can never return to $0$). Conversely, every string of this form is unreachable. Thus $n$ is solitary exactly when its decimal expansion has one $1$, only $0$ or $2$ to its left, and only $9$ to its right.",
+          "Zero-pad to exactly $2026$ digits. If the unique $1$ occurs in position $i$ from the left, there are $2^{i-1}$ choices for the digits before it and no choices after it. Hence the required count is $$\\sum_{i=1}^{2026}2^{i-1}=2^{2026}-1.$$"
+        ],
+        "stepsZh": [
+          "令 $D=\\{0,2,3,4,5,6,7,8,9\\}$，即不含数字 $1$ 的整数可用的数位集合。一个数不是孤立数，当且仅当把十进制表示补前导零后，它能由两个仅含 $D$ 中数位的字符串相加得到，并且初始进位与最终进位都为 $0$。",
+          "逐列检查可得到完整的进位转移规则。入进位为 $0$ 时：结果数位 $1$ 强制产生进位 $1$，结果数位 $9$ 强制保持进位 $0$，其余数位可选择任一出进位。入进位为 $1$ 时：结果数位 $0$ 或 $2$ 强制保持进位 $1$，其余数位可选择任一出进位。表中每种允许转移都能由两个 $D$ 中数位实现。",
+          "从个位向左读取，初始进位为 $0$。无法在最高位后回到进位 $0$ 的唯一情形是：第一个 $1$ 右侧全为 $9$（进位一直为 $0$）；这个唯一的 $1$ 把进位强制变为 $1$；其左侧各位全为 $0$ 或 $2$（进位无法再降为 $0$）。反之，这种数位串确实不可达。因此，孤立数恰为：恰有一个数字 $1$，其左侧只含 $0,2$，右侧全为 $9$。",
+          "把所有数补成恰好 $2026$ 位。若唯一的 $1$ 位于从左数第 $i$ 位，则它左侧每位有 $0,2$ 两种选择，右侧没有选择，共 $2^{i-1}$ 个。因此总数为 $$\\sum_{i=1}^{2026}2^{i-1}=2^{2026}-1.$$"
+        ],
+        "credit": "Characterization cross-checked against Evan Chen's USAMO 2026 notes; carry-automaton proof independently written and verified bilingually for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2026-notes.pdf#page=7"
+  },
+  "usamo-2026-q5": {
+    "summary": "In triangle $ABC$, let $D\\in BC$, $E\\in CA$, $F\\in AB$ satisfy $\\angle AFE=\\angle BDF=\\angle CED$. Let $O_A,O_B,O_C$ be the circumcenters of $AFE,BDF,CED$, and let $M,N,O$ be the circumcenters of $ABC,DEF,O_AO_BO_C$. Prove $OM=ON$.",
+    "summaryZh": "在三角形 $ABC$ 中，$D\\in BC$、$E\\in CA$、$F\\in AB$，且 $\\angle AFE=\\angle BDF=\\angle CED$。设 $O_A,O_B,O_C$ 分别为 $AFE,BDF,CED$ 的外心，$M,N,O$ 分别为 $ABC,DEF,O_AO_BO_C$ 的外心。证明 $OM=ON$。",
+    "answer": "$OM=ON$.",
+    "answerZh": "$OM=ON$。",
+    "methods": [
+      {
+        "title": "Miquel point and spiral-similarity extraction",
+        "titleZh": "Miquel 点与螺旋相似提取",
+        "topics": [
+          {"en": "Miquel theorem", "zh": "Miquel 定理"},
+          {"en": "Spiral similarity", "zh": "螺旋相似"},
+          {"en": "Circumcenters", "zh": "外心"},
+          {"en": "Directed angles", "zh": "有向角"}
+        ],
+        "steps": [
+          "By Miquel's theorem, the circumcircles of $AEF$, $BFD$, and $CDE$ have a second common point $Q$. Put $\\alpha=\\angle AFE=\\angle BDF=\\angle CED$. Cyclic angle chasing gives $$\\angle AQE=\\angle BQF=\\angle CQD=\\alpha$$ and the other corresponding angles equal as well. Hence $$\\triangle QAE\\sim\\triangle QBF\\sim\\triangle QCD.\\tag{1}$$",
+          "Equation (1) says that one direct spiral similarity centered at $Q$ sends $(E,F,D)$ to $(A,B,C)$. In particular, $$\\triangle EFD\\sim\\triangle ABC,$$ and the same similarity sends the circumcenter $N$ of $EFD$ to the circumcenter $M$ of $ABC$.",
+          "Because $Q,A,F,E$ are concyclic, $O_A$ is also the center of that circle; therefore $O_AA=O_AE$ and $$\\angle AO_AE=2\\angle AQE=2\\alpha.$$ Analogously, $O_BB=O_BF$, $O_CC=O_CD$, and the corresponding vertex angles are also $2\\alpha$. Together with (1), this gives the compatible spiral similarities $$\\triangle AO_AE\\sim\\triangle BO_BF\\sim\\triangle CO_CD.\\tag{2}$$",
+          "Here is the extraction step explicitly. Put $Q$ at the complex origin. From (1), write $$b=ua,\\quad f=ue,\\quad c=vua,\\quad d=vue$$ for nonzero complex multipliers $u,v$. Since the circles $QAE,QBF,QCD$ have centers $O_A,O_B,O_C$, multiplication by $u$ sends the first circle to the second and multiplication by $v$ sends the second to the third. Thus, if $O_A$ has coordinate $o_A$, then $O_B=uo_A$ and $O_C=vuo_A$.",
+          "Consequently, the ordered triangles $ABC$, $O_AO_BO_C$, and $EFD$ have coordinates $$(a,ua,vua),\\qquad(o_A,uo_A,vuo_A),\\qquad(e,ue,vue).$$ They are obtained from one another by multiplication about $Q$. Their circumcenters therefore satisfy $$O=\\frac{o_A}{a}M,\\qquad N=\\frac eaM.$$ Multiplication by $M/a$ now sends the triangle with vertices $(a,o_A,e)$ to $(M,O,N)$, so $$\\triangle MON\\sim\\triangle AO_AE.$$",
+          "Triangle $AO_AE$ is isosceles because $O_AA=O_AE$. Under the last similarity, these equal sides correspond to $OM$ and $ON$. Hence $OM=ON$, as required."
+        ],
+        "stepsZh": [
+          "由 Miquel 定理，$AEF$、$BFD$、$CDE$ 的外接圆除已知交点外还共过一点 $Q$。令 $\\alpha=\\angle AFE=\\angle BDF=\\angle CED$。对三个圆作有向角追踪，得到 $$\\angle AQE=\\angle BQF=\\angle CQD=\\alpha,$$ 其余对应角也相等。因此 $$\\triangle QAE\\sim\\triangle QBF\\sim\\triangle QCD.\\tag{1}$$",
+          "式 (1) 表明存在一个以 $Q$ 为中心的直接螺旋相似，把 $(E,F,D)$ 对应到 $(A,B,C)$。特别地，$$\\triangle EFD\\sim\\triangle ABC,$$ 并且同一相似把 $EFD$ 的外心 $N$ 映到 $ABC$ 的外心 $M$。",
+          "因为 $Q,A,F,E$ 共圆，$O_A$ 也是该圆的圆心，所以 $O_AA=O_AE$，并且 $$\\angle AO_AE=2\\angle AQE=2\\alpha.$$ 同理有 $O_BB=O_BF$、$O_CC=O_CD$，相应顶角也都为 $2\\alpha$。结合 (1)，得到相容的螺旋相似 $$\\triangle AO_AE\\sim\\triangle BO_BF\\sim\\triangle CO_CD.\\tag{2}$$",
+          "下面把外心提取一步写清楚。以 $Q$ 为复平面原点。由 (1)，存在非零复乘子 $u,v$，使 $$b=ua,\\quad f=ue,\\quad c=vua,\\quad d=vue.$$ 圆 $QAE,QBF,QCD$ 的圆心依次为 $O_A,O_B,O_C$；乘以 $u$ 把第一个圆映到第二个圆，乘以 $v$ 把第二个圆映到第三个圆。因此若 $O_A$ 的坐标为 $o_A$，则 $O_B=uo_A$、$O_C=vuo_A$。",
+          "于是有序三角形 $ABC$、$O_AO_BO_C$、$EFD$ 的坐标分别为 $$(a,ua,vua),\\qquad(o_A,uo_A,vuo_A),\\qquad(e,ue,vue).$$ 它们互为以 $Q$ 为中心的复数乘法像，所以外心也按同一乘子对应：$$O=\\frac{o_A}{a}M,\\qquad N=\\frac eaM.$$ 再乘以 $M/a$，三角形 $(a,o_A,e)$ 恰映到 $(M,O,N)$，故 $$\\triangle MON\\sim\\triangle AO_AE.$$",
+          "由于 $O_AA=O_AE$，三角形 $AO_AE$ 是等腰三角形。在最后的相似中，这两条等边分别对应 $OM$ 与 $ON$，所以 $OM=ON$。"
+        ],
+        "credit": "Evan Chen, USAMO 2026 Solution Notes; spiral-similarity argument rewritten and expanded bilingually for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2026-notes.pdf#page=9"
+  },
+  "usamo-2026-q6": {
+    "summary": "Let $a,b$ be positive integers such that $\\varphi(ab+1)$ divides $a^2+b^2+1$. Prove that $a$ and $b$ are Fibonacci numbers.",
+    "summaryZh": "设 $a,b$ 为正整数，且 $\\varphi(ab+1)\\mid a^2+b^2+1$。证明 $a,b$ 都是斐波那契数。",
+    "answer": "Both $a$ and $b$ are Fibonacci numbers. More precisely, either $\\{a,b\\}=\\{F_{2k-1},F_{2k+1}\\}$ for some $k\\ge0$, or $\\{a,b\\}=\\{1,8\\}$.",
+    "answerZh": "$a,b$ 均为斐波那契数。更精确地，或有某个 $k\\ge0$ 使 $\\{a,b\\}=\\{F_{2k-1},F_{2k+1}\\}$，或 $\\{a,b\\}=\\{1,8\\}$。",
+    "methods": [
+      {
+        "title": "Prime-power reduction and Vieta jumping",
+        "titleZh": "素数幂约化与 Vieta 跳跃",
+        "topics": [
+          {"en": "Euler totient", "zh": "欧拉函数"},
+          {"en": "Prime powers", "zh": "素数幂"},
+          {"en": "Vieta jumping", "zh": "Vieta 跳跃"},
+          {"en": "Fibonacci numbers", "zh": "斐波那契数"}
+        ],
+        "steps": [
+          "The case $ab+1=2$ gives $a=b=1$. Otherwise $\\varphi(ab+1)$ is even, so $a,b$ have opposite parity and $$a^2+b^2+1\\equiv2\\pmod4.$$ Hence $v_2(\\varphi(ab+1))=1$. Since every distinct odd prime divisor of $ab+1$ contributes a factor $2$ to its totient, $ab+1$ has only one prime divisor: write $$ab+1=p^e.$$",
+          "First suppose $e=1$. Then $\\varphi(ab+1)=ab$, so $$ab\\mid a^2+b^2+1.\\tag{1}$$ We record the classical Vieta-jumping lemma: (1) holds exactly for $$\\{a,b\\}=\\{F_{2k-1},F_{2k+1}\\}.$$ To prove it, assume $a\\le b$ and put $q=(a^2+b^2+1)/(ab)$. If $1<a<b$, the other root of $X^2-qaX+a^2+1=0$ is $$b'=qa-b=\\frac{a^2+1}{b},$$ a positive integer strictly smaller than $a$. Descent ends at $a=1$, where $b\\mid2$, so $b=1$ or $2$ and $q=3$. Reversing the jump uses $b_{m+1}=3b_m-b_{m-1}$, producing $1,1,2,5,13,\\ldots=F_{-1},F_1,F_3,F_5,\\ldots$.",
+          "Now let $e\\ge2$. Since $p^{e-1}\\mid a^2+b^2+1$ and $ab=p^e-1$, we have $b\\equiv-a^{-1}\\pmod{p^{e-1}}$. Thus $$0\\equiv a^2+a^{-2}+1=\\frac{(a^2+a+1)(a^2-a+1)}{a^2}\\pmod{p^{e-1}}.\\tag{2}$$ Consequently $p=3$ or $p\\equiv1\\pmod3$.",
+          "If $p\\equiv1\\pmod3$, then $3\\mid p-1\\mid a^2+b^2+1$. Modulo $3$, this forces both $a,b$ to be nonzero, so $3\\nmid ab$; but $ab=p^e-1\\equiv0\\pmod3$, a contradiction.",
+          "Hence $p=3$. Neither $x^2+x+1$ nor $x^2-x+1$ can be divisible by $9$, so (2) forces $e\\le2$. Thus $e=2$ and $ab=8$. Testing the four factor pairs in the original divisibility condition leaves only $\\{a,b\\}=\\{1,8\\}$; both are Fibonacci numbers. Together with the $e=1$ family, the proof is complete."
+        ],
+        "stepsZh": [
+          "若 $ab+1=2$，则 $a=b=1$。以下设 $ab+1>2$。此时 $\\varphi(ab+1)$ 为偶数，因此 $a,b$ 奇偶性相反，并有 $$a^2+b^2+1\\equiv2\\pmod4.$$ 所以 $v_2(\\varphi(ab+1))=1$。而 $ab+1$ 的每个不同奇素因子都会给其欧拉函数贡献一个因子 $2$，故 $ab+1$ 只能有一个素因子，可写成 $$ab+1=p^e.$$",
+          "先设 $e=1$。此时 $\\varphi(ab+1)=ab$，所以 $$ab\\mid a^2+b^2+1.\\tag{1}$$ 使用经典 Vieta 跳跃引理：(1) 的正整数解恰为 $$\\{a,b\\}=\\{F_{2k-1},F_{2k+1}\\}.$$ 证明如下：设 $a\\le b$，并令 $q=(a^2+b^2+1)/(ab)$。若 $1<a<b$，方程 $X^2-qaX+a^2+1=0$ 的另一根为 $$b'=qa-b=\\frac{a^2+1}{b},$$ 它是小于 $a$ 的正整数。不断下降最终到 $a=1$，此时 $b\\mid2$，故 $b=1$ 或 $2$，且 $q=3$。反向跳跃满足 $b_{m+1}=3b_m-b_{m-1}$，产生 $1,1,2,5,13,\\ldots=F_{-1},F_1,F_3,F_5,\\ldots$。",
+          "再设 $e\\ge2$。因 $p^{e-1}\\mid a^2+b^2+1$ 且 $ab=p^e-1$，有 $b\\equiv-a^{-1}\\pmod{p^{e-1}}$。因此 $$0\\equiv a^2+a^{-2}+1=\\frac{(a^2+a+1)(a^2-a+1)}{a^2}\\pmod{p^{e-1}}.\\tag{2}$$ 从而 $p=3$ 或 $p\\equiv1\\pmod3$。",
+          "若 $p\\equiv1\\pmod3$，则 $3\\mid p-1\\mid a^2+b^2+1$。模 $3$ 考察可知，$a,b$ 都不被 $3$ 整除，所以 $3\\nmid ab$；但 $ab=p^e-1\\equiv0\\pmod3$，矛盾。",
+          "故只能有 $p=3$。对任意整数 $x$，$x^2+x+1$ 与 $x^2-x+1$ 都不可能被 $9$ 整除，所以 (2) 强迫 $e\\le2$。于是 $e=2$、$ab=8$。把四组因子对代回原整除条件，只剩 $\\{a,b\\}=\\{1,8\\}$；二者都是斐波那契数。结合 $e=1$ 的解族，命题得证。"
+        ],
+        "credit": "Evan Chen, USAMO 2026 Solution Notes; Vieta-jumping details completed and rewritten bilingually for this site."
+      }
+    ],
+    "sourceUrl": "https://web.evanchen.cc/exams/USAMO-2026-notes.pdf#page=11"
+  }
+}
