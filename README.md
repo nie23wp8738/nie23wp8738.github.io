@@ -55,6 +55,8 @@ The verified answer key for each objective paper lives in `src/data/answer-keys.
 
 A worked commentary in `src/data/commentary/<paper-id>.json` includes an independently written question outline in each language, an answer, and one or more bilingual methods with topic labels. It has a static, localised reader under `/questions/<question-id>/`. Building the site typesets each outline and its solution for worksheet downloads. A generic question record requests only its own paper from `/question-data/`.
 
+**Official links only — BMO1 2018/19 (`bmo1-2019`):** Keep its six UKMT references in the catalogue. This is an intentional exception, not a gap in coverage. Skip this paper in backfill, and do not add on-site question text, solutions, or PDF exports for it. This does not apply to BMO1 2019/20 (`bmo1-2020`). The publication checks enforce this exception.
+
 ### Published question collections
 
 `/coverage.json` counts each historical question once from its actual text, solution and language availability. The same figures appear in “Coverage by exam” on the archive page. Use the existing question ID for any added outline.

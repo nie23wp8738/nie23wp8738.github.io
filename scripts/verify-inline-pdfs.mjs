@@ -29,6 +29,32 @@ async function verify() {
   for (const name of archives) {
     for (const paper of await readJSON(path.join(data, name))) papers.set(paper.id, paper);
   }
+  // This edition is intentionally source-only; it is not a backfill candidate.
+  const sourceOnlyId = 'bmo1-2019';
+  const original = 'https://bmos.ukmt.org.uk/home/bmo1-2019.pdf';
+  const sourceOnly = papers.get(sourceOnlyId);
+  if (sourceOnly?.url !== original ||
+      sourceOnly.solutionsUrl !== 'https://bmos.ukmt.org.uk/solutions/bmo1-2019/' ||
+      sourceOnly.questions.length !== 6 ||
+      sourceOnly.questions.some((q, i) => q.n !== i + 1 || q.url !== original + '#page=2')) {
+    throw new Error('BMO1 2018/19 must retain six UKMT references and the official solutions link.');
+  }
+  for (const dir of ['commentary', 'answers', 'editions', 'step-outlines']) {
+    if ((await readdir(path.join(data, dir))).includes(sourceOnlyId + '.json')) {
+      throw new Error('BMO1 2018/19 is official-link-only. Skip it during backfill; do not publish ' + dir + '/' + sourceOnlyId + '.json.');
+    }
+  }
+  for (const dir of ['commentary-pdf/questions', 'commentary-pdf/solutions', 'commentary-figures']) {
+    let entries = [];
+    try {
+      entries = await readdir(path.join(publicDir, dir));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    if (entries.some(file => file.startsWith(sourceOnlyId + '-q'))) {
+      throw new Error('Remove generated BMO1 2018/19 assets from ' + dir + ' before publishing.');
+    }
+  }
   const editionDir = path.join(data, 'editions');
   const editions = (await readdir(editionDir)).filter(name => name.endsWith('.json'));
   const expectedOutputs = new Set();
