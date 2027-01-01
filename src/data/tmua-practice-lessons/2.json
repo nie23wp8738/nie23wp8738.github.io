@@ -1,0 +1,624 @@
+{
+  "2.1": {
+    "summary": "For integers $a,b,c$, each of $a+b$, $b+c$ and $a-c$ is even. What possibilities remain for their parities? A. $a$ even, $b,c$ odd. B. $a,b$ even, $c$ odd. C. $a,c$ odd, $b$ even. D. Exactly one even. E. All odd or all even.",
+    "summaryZh": "整数 $a,b,c$ 满足 $a+b,b+c,a-c$ 均为偶数。三者的奇偶性有哪些可能？ A．$a$ 偶，$b,c$ 奇。B．$a,b$ 偶，$c$ 奇。C．$a,c$ 奇，$b$ 偶。D．恰有一个偶数。E．三者全奇或全偶。",
+    "answer": "E. All even or all odd.",
+    "answerZh": "E．全偶或全奇。",
+    "methods": [
+      {
+        "title": "Compare residues modulo two",
+        "titleZh": "比较模 2 的余数",
+        "topics": [
+          {
+            "en": "Parity",
+            "zh": "奇偶性"
+          },
+          {
+            "en": "Congruences",
+            "zh": "同余"
+          }
+        ],
+        "steps": [
+          "Two integers add to an even number precisely when their residues modulo 2 agree. The first sum gives $a≡b$ and the second gives $b≡c$ modulo 2.",
+          "Thus all three residues coincide, which also makes $a-c$ even. Both residue classes work, as the triples $(0,0,0)$ and $(1,1,1)$ show."
+        ],
+        "stepsZh": [
+          "两整数的和为偶数，当且仅当它们模 2 的余数相同。由前两个和依次得 $a≡b$、$b≡c$（模 2）。",
+          "故三者余数相同，此时 $a-c$ 也必为偶数。$(0,0,0)$ 与 $(1,1,1)$ 分别说明全偶、全奇都可行。"
+        ]
+      }
+    ]
+  },
+  "2.2": {
+    "summary": "An arithmetic progression has first term $a$, common difference $d$ and length $n$. Which triple $(a,d,n)$ disproves the claim that an odd first term forces every term to be odd? A. $(2,2,20)$   B. $(1,3,10)$   C. $(3,6,30)$   D. $(5,4,15)$   E. $(4,5,8)$",
+    "summaryZh": "等差数列的首项、公差、项数分别为 $a,d,n$。哪一组 $(a,d,n)$ 能反驳“首项为奇数则每项均为奇数”？ A．$(2,2,20)$   B．$(1,3,10)$   C．$(3,6,30)$   D．$(5,4,15)$   E．$(4,5,8)$",
+    "answer": "B. $(1,3,10)$.",
+    "answerZh": "B．$(1,3,10)$。",
+    "methods": [
+      {
+        "title": "Build a counterexample",
+        "titleZh": "检验反例",
+        "topics": [
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          },
+          {
+            "en": "Arithmetic progressions",
+            "zh": "等差数列"
+          }
+        ],
+        "steps": [
+          "A counterexample needs an odd first term and an even term somewhere later. This excludes A and E at once.",
+          "Adding an even difference never changes parity, excluding C and D. With B the first two terms are 1 and 4, both present among the ten terms."
+        ],
+        "stepsZh": [
+          "反例必须满足首项为奇数，并且后面至少有一个偶数项，故先排除 A、E。",
+          "加偶数公差不会改变奇偶性，所以 C、D 也不符合。B 的前两项为 1 与 4，在给定的十项中已出现偶数。"
+        ]
+      }
+    ]
+  },
+  "2.3": {
+    "summary": "Negate the assertion that every positive integer outside the residue class 1 modulo 6 is nonprime. A. Some prime is outside that class. B. Some prime is in that class. C. Every prime is in that class. D. Every prime is outside that class.",
+    "summaryZh": "将“每个模 6 不余 1 的正整数都不是质数”取否定。 A．存在不在该同余类的质数。B．存在该同余类中的质数。C．所有质数都在该同余类中。D．所有质数都在该同余类外。",
+    "answer": "A. Some prime is not congruent to 1 modulo 6.",
+    "answerZh": "A．存在模 6 不余 1 的质数。",
+    "methods": [
+      {
+        "title": "Find the witness that defeats a universal claim",
+        "titleZh": "寻找推翻全称命题的见证",
+        "topics": [
+          {
+            "en": "Quantifiers",
+            "zh": "量词"
+          },
+          {
+            "en": "Logical negation",
+            "zh": "命题的否定"
+          }
+        ],
+        "steps": [
+          "A universal conditional fails at a witness that meets its hypothesis and fails its conclusion.",
+          "Here the witness must have remainder other than 1 and must be prime. For instance, 11 is prime and has remainder 5 upon division by 6."
+        ],
+        "stepsZh": [
+          "全称蕴含命题为假，意味着至少有一个对象满足前提却不满足结论。",
+          "这里的对象必须既不余 1 又是质数。例如 11 是质数，除以 6 余 5。"
+        ]
+      }
+    ]
+  },
+  "2.4": {
+    "summary": "How many positive integers $n$ have the property that taking the factorial of $(n-1)!$ leaves its value unchanged? A. 0   B. 1   C. 2   D. 3   E. 4   F. 5   G. 6",
+    "summaryZh": "有多少个正整数 $n$ 满足：对 $(n-1)!$ 再取一次阶乘，所得数值不变？ A. 0   B. 1   C. 2   D. 3   E. 4   F. 5   G. 6",
+    "answer": "D. Three, namely $1,2,3$.",
+    "answerZh": "D．共有三个，为 $1,2,3$。",
+    "methods": [
+      {
+        "title": "Identify fixed points of factorial",
+        "titleZh": "找出阶乘运算的不动点",
+        "topics": [
+          {
+            "en": "Factorials",
+            "zh": "阶乘"
+          },
+          {
+            "en": "Integer equations",
+            "zh": "整数方程"
+          }
+        ],
+        "steps": [
+          "Write $m=(n-1)!$. We need $m!=m$. For $m≥3$, the factor $(m-1)!$ in $m!=m(m-1)!$ is at least 2. Thus $m=1$ or 2, and both work.",
+          "The inputs yielding factorial 1 are 0 and 1; the only input yielding 2 is 2. Hence $n-1$ can be 0, 1 or 2."
+        ],
+        "stepsZh": [
+          "置 $m=(n-1)!$，则 $m!=m$。若 $m≥3$，则 $m!=m(m-1)!$ 中的因子 $(m-1)!≥2$。因此只需考虑 $m=1,2$，它们均满足。",
+          "阶乘为 1 的非负整数是 0 和 1，阶乘为 2 的只有 2。因此 $n-1$ 可取 0、1、2。"
+        ]
+      }
+    ]
+  },
+  "2.5": {
+    "summary": "Call an angle list quiet when at least one interior angle has no other angle in the polygon twice or half its measure. Which lists are quiet, with all entries in degrees? I $(30,60,90)$; II $(40,80,80,160)$; III $(60,120,120,120,120)$. A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "summaryZh": "若一个多边形至少有一个内角，在其余内角中找不到度数为它的两倍或一半的角，就称这个多边形为“安静”的。判断以下哪些角度列表满足定义（单位为度）：I $(30,60,90)$，II $(40,80,80,160)$，III $(60,120,120,120,120)$。 A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "answer": "A. I only.",
+    "answerZh": "A．仅 I。",
+    "methods": [
+      {
+        "title": "Look for an angle with no partner",
+        "titleZh": "逐一寻找没有配对的角",
+        "topics": [
+          {
+            "en": "Negating a definition",
+            "zh": "定义的否定"
+          },
+          {
+            "en": "Angle measures",
+            "zh": "角度"
+          }
+        ],
+        "steps": [
+          "In I the 90° angle would need a 45° or 180° partner. Neither occurs, so one witness settles I.",
+          "In II the pairs 40°–80° and 80°–160° cover every entry. In III the 60° angle can partner any 120° angle, and conversely. The definition allows an angle to serve several others."
+        ],
+        "stepsZh": [
+          "I 中的 90° 需要 45° 或 180° 作配对，二者均未出现。这个角足以说明 I 符合。",
+          "II 中 40° 与 80°、80° 与 160° 两种配对覆盖所有内角。III 中每个 120° 都能配 60°，60° 也能配任一个 120°。定义没有要求每个角只能使用一次。"
+        ]
+      }
+    ]
+  },
+  "2.6": {
+    "summary": "For positive integers $a,b,c$ put $L=\\mathrm{lcm}(a,b)$, $M=\\mathrm{lcm}(b,c)$ and $N=\\mathrm{lcm}(a,c)$. Identify the impossible ordering, if any. A. $L<M<N$   B. $L<M=N$   C. $L=M<N$   D. $L=M=N$   E. All four are possible",
+    "summaryZh": "正整数 $a,b,c$ 的三对 $(a,b),(b,c),(a,c)$ 的最小公倍数依次为 $L,M,N$。哪一种顺序不可能？ A．$L<M<N$   B．$L<M=N$   C．$L=M<N$   D．$L=M=N$   E．四种都可能",
+    "answer": "C. $L=M<N$.",
+    "answerZh": "C．$L=M<N$。",
+    "methods": [
+      {
+        "title": "Use a shared multiple and test the other orderings",
+        "titleZh": "利用公倍数并构造其余情形",
+        "topics": [
+          {
+            "en": "Least common multiple",
+            "zh": "最小公倍数"
+          },
+          {
+            "en": "Constructive examples",
+            "zh": "构造实例"
+          }
+        ],
+        "steps": [
+          "If $L=M=t$, then $a$ divides $t$ from the definition of $L$, and $c$ divides $t$ from the definition of $M$. Their least common multiple $N$ divides $t$, so $N≤t$.",
+          "For A take $(a,b,c)=(4,1,9)$, giving $(L,M,N)=(4,9,36)$. For B take $(1,1,2)$, giving $(1,2,2)$. For D take $(1,1,1)$."
+        ],
+        "stepsZh": [
+          "若 $L=M=t$，则由 $L$ 的定义知 $a$ 整除 $t$，由 $M$ 的定义知 $c$ 也整除 $t$。于是最小公倍数 $N$ 整除 $t$，必有 $N≤t$。",
+          "A 可取 $(a,b,c)=(4,1,9)$，得到 $(L,M,N)=(4,9,36)$。B 可取 $(1,1,2)$，得到 $(1,2,2)$。D 可取 $(1,1,1)$。"
+        ]
+      }
+    ]
+  },
+  "2.7": {
+    "summary": "An integrable function takes values in $[0,1]$ on $(0,4)$. Its integrals on $[0,2]$ and $[1,3]$ are 1 and 1.5. Which of I 2.4, II 2.8 and III 3.2 can be its integral on $[0,4]$? A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "summaryZh": "可积函数在 $(0,4)$ 的值属于 $[0,1]$，在 $[0,2]$ 和 $[1,3]$ 上的积分分别为 1 与 1.5。它在 $[0,4]$ 上的积分可以是 I 2.4、II 2.8、III 3.2 中的哪些数？ A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "answer": "D. I and II.",
+    "answerZh": "D．I 与 II。",
+    "methods": [
+      {
+        "title": "Split at the endpoints of the overlap",
+        "titleZh": "按重叠区间的端点分割",
+        "topics": [
+          {
+            "en": "Integral bounds",
+            "zh": "积分界"
+          },
+          {
+            "en": "Piecewise constant functions",
+            "zh": "分段常函数"
+          }
+        ],
+        "steps": [
+          "Let $u,v,w,z$ be the four consecutive unit-interval integrals. All lie in $[0,1]$. From $u+v=1$ and $v+w=1.5$ we get $u=1-v$, $w=1.5-v$ and $0.5≤v≤1$.",
+          "The total is $2.5-v+z≤3$, excluding III. Choose $v=0.5$, hence $(u,v,w)=(0.5,0.5,1)$. Taking $z=0.4$ or 0.8 realizes I or II. A function equal to each listed value on its unit interval gives the required examples."
+        ],
+        "stepsZh": [
+          "用 $u,v,w,z$ 表示按顺序四段单位区间的积分，它们均在 $[0,1]$ 中。由 $u+v=1$、$v+w=1.5$ 得 $u=1-v$、$w=1.5-v$ 及 $0.5≤v≤1$。",
+          "总积分为 $2.5-v+z≤3$，排除 III。取 $v=0.5$，前三段积分为 $(0.5,0.5,1)$。第四段取 $z=0.4$ 或 0.8，即得到 I 或 II。在各单位区间内部令函数恒等于相应数值，就构造出了实例。"
+        ]
+      }
+    ]
+  },
+  "2.8": {
+    "summary": "For a real polynomial, let $P$ mean divisibility by $(x+2)(x-3)$ and $Q$ divisibility by $4x^2-4x-24$. Which options give the strongest relationship between $P$ and $Q$? A. $P$ suffices for $Q$   B. $P$ is sufficient but unnecessary for $Q$   C. $P$ is necessary and sufficient for $Q$   D. $P$ is neither necessary nor sufficient for $Q$   E. $Q$ is necessary for $P$   F. $P$ is sufficient and necessary for $Q$",
+    "summaryZh": "对实系数多项式，令 $P$ 表示可被 $(x+2)(x-3)$ 整除，$Q$ 表示可被 $4x^2-4x-24$ 整除。哪些选项完整刻画了两条件之间的关系？ A．$P$ 对 $Q$ 充分   B．$P$ 对 $Q$ 充分非必要   C．$P$ 对 $Q$ 必要且充分   D．$P$ 对 $Q$ 既非充分也非必要   E．$Q$ 对 $P$ 必要   F．$P$ 对 $Q$ 充分且必要",
+    "answer": "The conditions are equivalent. Both C and F give the full answer. A and E also express true one-way implications.",
+    "answerZh": "两条件等价。C 和 F 都给出了完整结论，A 和 E 所表述的单向蕴含也成立。",
+    "methods": [
+      {
+        "title": "Compare the two polynomial quotients",
+        "titleZh": "比较两个整除命题的商式",
+        "topics": [
+          {
+            "en": "Polynomial divisibility",
+            "zh": "多项式整除"
+          },
+          {
+            "en": "Logical equivalence",
+            "zh": "逻辑等价"
+          }
+        ],
+        "steps": [
+          "Set $h=(x+2)(x-3)=x^2-x-6$. The second divisor is $4h$. A representation $f=hu$ gives $f=(4h)(u/4)$, and $f=(4h)v$ gives $f=h(4v)$. Both new quotients are real polynomials.",
+          "Thus both directions hold. Interchanging the words necessary and sufficient does not distinguish F from the printed key C. The requested relationship has one mathematical description but multiple true labels."
+        ],
+        "stepsZh": [
+          "记 $h=(x+2)(x-3)=x^2-x-6$，第二个除式为 $4h$。由 $f=hu$ 得 $f=(4h)(u/4)$，由 $f=(4h)v$ 得 $f=h(4v)$。两个新商式都是实系数多项式。",
+          "因此两个方向均成立。“必要且充分”与“充分且必要”次序不同而意义相同，所以答案表的 C 与选项 F 等价。可唯一确定数学关系，却无法唯一选出一个真选项。"
+        ]
+      }
+    ]
+  },
+  "2.9": {
+    "summary": "For real $x$, which attainable condition is sufficient but unnecessary for $\\sin x>1/2$? A. $\\cos x=0$   B. $(\\sin x)/2<1/4$   C. $\\tan(x/2)=1$   D. $\\cos x>\\sqrt3/2$   E. $\\sin^2x>9/4$",
+    "summaryZh": "在以下可实现的条件中，哪个是 $\\sin x>1/2$ 的充分非必要条件？ A．$\\cos x=0$   B．$(\\sin x)/2<1/4$   C．$\\tan(x/2)=1$   D．$\\cos x>\\sqrt3/2$   E．$\\sin^2x>9/4$",
+    "answer": "C is the realizable answer. E also qualifies under material implication.",
+    "answerZh": "可实现的答案为 C；若按实质蕴含的定义，E 也符合。",
+    "methods": [
+      {
+        "title": "Check sufficiency and necessity separately",
+        "titleZh": "分别检验充分性与必要性",
+        "topics": [
+          {
+            "en": "Trigonometric equations",
+            "zh": "三角方程"
+          },
+          {
+            "en": "Vacuous truth",
+            "zh": "空真"
+          }
+        ],
+        "steps": [
+          "C forces $x=π/2+2kπ$ for an integer $k$, so $\\sin x=1$. At $x=π/3$ the target still holds but $\\tan(x/2)=1/\\sqrt3$, so C is not necessary.",
+          "A fails at $x=3π/2$; B and D both hold at $x=0$, where the target fails. E has no real solution because $\\sin^2x≤1$. Formally its empty solution set is a proper subset of the target set: the implication from E is vacuously true, and the converse fails. Only C supplies an attainable condition."
+        ],
+        "stepsZh": [
+          "C 推出 $x=π/2+2kπ$（$k$ 为整数），故 $\\sin x=1$。而在 $x=π/3$ 时目标不等式成立，$\\tan(x/2)=1/\\sqrt3$ 却不为 1，故 C 非必要。",
+          "取 $x=3π/2$ 可排除 A；取 $x=0$ 时 B、D 都成立，目标却不成立。E 因 $\\sin^2x≤1$ 无实数解。形式上，空集是目标解集的真子集，E 蕴含目标为空真，逆命题为假。可实际取到的条件仅有 C。"
+        ]
+      }
+    ]
+  },
+  "2.10": {
+    "summary": "For the real cubic $ax^3+bx^2+cx+d$ with $a≠0$, determine exactly when it has a turning point at a negative argument and another at a positive argument. A. $b>3a$   B. $b<3a$   C. $ac>0$   D. $ac<0$   E. $b^2>3ac$   F. $b^2>4ac$",
+    "summaryZh": "设 $ax^3+bx^2+cx+d$ 为实系数三次函数，$a≠0$。求它在负半轴与正半轴各有一个极值点的充要条件。 A. $b>3a$   B. $b<3a$   C. $ac>0$   D. $ac<0$   E. $b^2>3ac$   F. $b^2>4ac$",
+    "answer": "D. $ac<0$.",
+    "answerZh": "D．$ac<0$。",
+    "methods": [
+      {
+        "title": "Study the product of the critical points",
+        "titleZh": "考察导数零点的乘积",
+        "topics": [
+          {
+            "en": "Cubic extrema",
+            "zh": "三次函数极值"
+          },
+          {
+            "en": "Viète's relations",
+            "zh": "韦达定理"
+          }
+        ],
+        "steps": [
+          "The turning-point abscissas solve $3ax^2+2bx+c=0$. If there is one on each side of zero, their product $c/(3a)$ is negative; hence $ac<0$.",
+          "Conversely $ac<0$ gives discriminant $4b^2-12ac>0$ and a negative root product. The derivative changes sign at both distinct simple roots, yielding the required extrema."
+        ],
+        "stepsZh": [
+          "极值点的横坐标满足 $3ax^2+2bx+c=0$。若两根分居零点两侧，则其积 $c/(3a)<0$，即 $ac<0$。",
+          "反之，$ac<0$ 给出判别式 $4b^2-12ac>0$ 且两根之积为负。导数在两个单根处均变号，故各得到一个极值点。"
+        ]
+      }
+    ]
+  },
+  "2.11": {
+    "summary": "Find the parameter region for which $f(x)=x^3+px^2+q$ has a local maximum at zero and three distinct real zeros. A. $8p^3/27<q<0$   B. $0<q<-8p^3/27$   C. $4p^3/27<q<0$   D. $0<q<-4p^3/27$",
+    "summaryZh": "求使 $f(x)=x^3+px^2+q$ 在零点处取得局部极大值且有三个互异实根的参数范围。 A. $8p^3/27<q<0$   B. $0<q<-8p^3/27$   C. $4p^3/27<q<0$   D. $0<q<-4p^3/27$",
+    "answer": "D. $0<q<-4p^3/27$.",
+    "answerZh": "D．$0<q<-4p^3/27$。",
+    "methods": [
+      {
+        "title": "Compare the heights of the two turning points",
+        "titleZh": "比较两个极值与横轴的位置",
+        "topics": [
+          {
+            "en": "Derivatives",
+            "zh": "导数"
+          },
+          {
+            "en": "Number of real roots",
+            "zh": "实根个数"
+          }
+        ],
+        "steps": [
+          "The derivative is $x(3x+2p)$. At zero it changes from positive to negative exactly when $p<0$. For $p=0$ the derivative is nonnegative on both sides. When $p<0$, the second turning point, $x=-2p/3$, is a minimum.",
+          "The maximum height is $q$, and substitution gives the minimum height $q+4p^3/27$. On its three monotone branches the cubic crosses the axis once each precisely when the maximum is positive and the minimum negative. The resulting strict double inequality itself implies $p<0$."
+        ],
+        "stepsZh": [
+          "导数为 $x(3x+2p)$。仅当 $p<0$ 时，它在 0 左正右负。$p=0$ 时导数在两侧都非负。$p<0$ 时另一个驻点 $x=-2p/3$ 是极小值点。",
+          "极大值为 $q$，代入另一驻点得极小值 $q+4p^3/27$。三次函数的三段单调分支各与横轴相交一次，当且仅当极大值为正、极小值为负。合起来即上述严格不等式，它本身已推出 $p<0$。"
+        ]
+      }
+    ]
+  },
+  "2.12": {
+    "summary": "In a finite geometric progression with integer first term and integer common ratio, only the parities of the first term, the length and the ratio are given. Is that enough to determine the parity pattern of the individual terms? A. Yes. B. The first term's value is needed. C. The length is needed. D. The ratio's value is needed. E. None of A–D.",
+    "summaryZh": "一列有限等比数列的首项与公比均为整数。只知道首项、项数及公比各自的奇偶性，能否判断各项的奇偶规律？ A．可以。B．需要首项的数值。C．需要项数的数值。D．需要公比的数值。E．A 至 D 皆错。",
+    "answer": "A. Yes, for every index that occurs.",
+    "answerZh": "A．可以判断每个实际存在的项的奇偶性。",
+    "methods": [
+      {
+        "title": "Reduce the multiplication rule modulo two",
+        "titleZh": "用模 2 余数分析递推乘法",
+        "topics": [
+          {
+            "en": "Geometric progressions",
+            "zh": "等比数列"
+          },
+          {
+            "en": "Parity",
+            "zh": "奇偶性"
+          }
+        ],
+        "steps": [
+          "Each term after the first is its predecessor multiplied by the ratio. An even first term persists as an even term throughout, regardless of the multiplier.",
+          "With an odd first term, an odd ratio keeps every term odd. An even ratio instead makes the second and every later term even. The precise length only determines where the indicated pattern ends."
+        ],
+        "stepsZh": [
+          "从第二项起，每项都等于前一项乘公比。若首项为偶数，无论公比如何，此后的每一项都是偶数。",
+          "若首项为奇数、比为奇数，奇性始终保持；若比为偶数，则从第二项起全偶。具体项数只决定这个规律在哪里截断。"
+        ]
+      }
+    ]
+  },
+  "2.13": {
+    "summary": "Suppose $f'(x)<0$ throughout $[0,1]$. Test I $\\int_0^{1/2}f(x)\\,dx>\\int_{1/2}^1 f(x)\\,dx$; II $\\int_0^{1/2} f(x)\\,dx<\\int_0^{1/2}f(x^2)\\,dx$; III $f(0)<f(1)$. Which are forced? A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "summaryZh": "已知 $f'(x)<0$ 在 $[0,1]$ 上成立。判断必然正确的项：I $\\int_0^{1/2}f(x)\\,dx>\\int_{1/2}^1 f(x)\\,dx$；II $\\int_0^{1/2} f(x)\\,dx<\\int_0^{1/2}f(x^2)\\,dx$；III $f(0)<f(1)$。 A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "answer": "D. I and II.",
+    "answerZh": "D．I 与 II。",
+    "methods": [
+      {
+        "title": "Compare the arguments of a decreasing function",
+        "titleZh": "比较递减函数的自变量",
+        "topics": [
+          {
+            "en": "Monotonicity",
+            "zh": "单调性"
+          },
+          {
+            "en": "Integral comparison",
+            "zh": "积分比较"
+          }
+        ],
+        "steps": [
+          "The negative derivative makes $f$ strictly decreasing. On $[0,1/2]$ we have $f(x)>f(x+1/2)$. Integrating these two sides gives I after a shift of variable on the right.",
+          "For $0<x≤1/2$ the input $x^2$ is smaller than $x$, so $f(x^2)>f(x)$ throughout the interval except at 0. Integrating continuous functions preserves the strict comparison here. The endpoint ordering is $f(0)>f(1)$, contradicting III."
+        ],
+        "stepsZh": [
+          "导数为负，故 $f$ 严格递减。在 $[0,1/2]$ 上有 $f(x)>f(x+1/2)$。两端积分，右侧作平移换元即得 I。",
+          "对 $0<x≤1/2$ 有 $x^2<x$，故 $f(x^2)>f(x)$，只在端点 0 取等。连续函数积分后仍为严格不等式，得到 II。端点值满足 $f(0)>f(1)$，所以 III 错。"
+        ]
+      }
+    ]
+  },
+  "2.14": {
+    "summary": "For $f(x)=ax^2+bx+c$, $a≠0$, which condition guarantees that some real $k$ gives four distinct real roots of $f(|x|)=k$? A. $b^2-4ac<0$   B. $b=0$   C. $ab<0$   D. $a>0$   E. $b^2>4ac$",
+    "summaryZh": "设 $f(x)=ax^2+bx+c$ 且 $a≠0$。以下哪个条件能保证存在某个实数 $k$ 使 $f(|x|)=k$ 有四个互异实根？ A．$b^2-4ac<0$   B．$b=0$   C．$ab<0$   D．$a>0$   E．$b^2>4ac$",
+    "answer": "C if a suitable $k$ may be chosen. For a prescribed $k$, none of A–E suffices by itself.",
+    "answerZh": "若允许选取合适的 $k$，答案为 C。若 $k$ 预先给定，A 至 E 均不能单独保证结论。",
+    "methods": [
+      {
+        "title": "Replace the absolute value by a positive root variable",
+        "titleZh": "把绝对值化为正根问题",
+        "topics": [
+          {
+            "en": "Quadratic roots",
+            "zh": "二次方程的根"
+          },
+          {
+            "en": "Absolute value",
+            "zh": "绝对值"
+          },
+          {
+            "en": "Quantifiers",
+            "zh": "量词"
+          }
+        ],
+        "steps": [
+          "Each positive solution $t$ of $f(t)=k$ supplies $x=±t$. Four distinct $x$ require two distinct positive $t$. The midpoint of those two roots is the vertex abscissa $h=-b/(2a)$, hence $h>0$, equivalently $ab<0$.",
+          "When $h>0$, choose $0<e<h$ and $k=f(h+e)$. Symmetry gives the two distinct positive roots $h-e,h+e$, proving sufficiency when $k$ is selectable.",
+          "For a fixed level, discriminant and product add two requirements: $b^2-4a(c-k)>0$ and $(c-k)/a>0$, along with root sum $-b/a>0$. For example $f(t)=(t-1)^2$ has $ab<0$, but $k=0$ gives only $x=±1$."
+        ],
+        "stepsZh": [
+          "每个满足 $f(t)=k$ 的正根 $t$ 给出 $x=±t$ 两个解。四个互异解要求两个互异正根，其中点为顶点横坐标 $h=-b/(2a)$，故 $h>0$，即 $ab<0$。",
+          "当 $h>0$ 时任选 $0<e<h$，令 $k=f(h+e)$。对称性给出互异正根 $h-e,h+e$，证得存在适当 $k$ 时的充分性。",
+          "固定 $k$ 时还须满足判别式 $b^2-4a(c-k)>0$ 与根积 $(c-k)/a>0$，配合根和 $-b/a>0$ 才充要。例如 $f(t)=(t-1)^2$ 满足 $ab<0$，但 $k=0$ 只给出 $x=±1$。"
+        ]
+      }
+    ]
+  },
+  "2.15": {
+    "summary": "A car’s station visits repeat the six-stop block $(1,2,3,4,3,2)$ starting from the first entry. At an observation time, decide which implications always hold for cumulative stop counts. I: ten visits to 1 imply twenty visits to 2. II: ten visits to 3 imply five to 4. III: ten visits to 2 imply ten to 3. A. I   B. II   C. III   D. II+III   E. I+II   F. I+III   G. I+II+III",
+    "summaryZh": "汽车从所列首站开始，反复按六站一组 $(1,2,3,4,3,2)$ 停靠。在任意观察时刻判断关于累计次数的命题。I：停 1 号站十次就已停 2 号站二十次。II：停 3 号站十次就已停 4 号站五次。III：停 2 号站十次就已停 3 号站十次。 A. I   B. II   C. III   D. II+III   E. I+II   F. I+III   G. I+II+III",
+    "answer": "D. II and III.",
+    "answerZh": "D．II 与 III。",
+    "methods": [
+      {
+        "title": "Track the interval between successive visits",
+        "titleZh": "追踪相邻两次到站之间的计数",
+        "topics": [
+          {
+            "en": "Periodicity",
+            "zh": "周期性"
+          },
+          {
+            "en": "Counting",
+            "zh": "计数"
+          }
+        ],
+        "steps": [
+          "At the first entry of block ten, station 1 has ten visits while station 2 has only the eighteen from nine completed blocks. This disproves I.",
+          "The tenth visit to station 3 is the fifth entry of block five. Station 4 has five visits then. Its next visit follows the eleventh visit to 3, so its count stays five the entire time that 3 has count ten.",
+          "The tenth visit to 2 ends block five, by which time 3 has ten visits. The next block starts with 1 and then 2 before any visit to 3. Hence III also holds throughout its observation window."
+        ],
+        "stepsZh": [
+          "第十个周期刚到首站时，1 号站已停十次，2 号站却只有前九个完整周期中的十八次，因此 I 错。",
+          "3 号站的第十次出现在第五组的第五站，此时 4 号站已停五次。下次到 4 号站之前会先第十一次到 3 号站，所以 3 号站恰有十次的整个期间，4 号站始终是五次。",
+          "2 号站的第十次正好结束第五组，3 号站累计十次。下一组先到 1、再到 2，随后才到 3。因此只要 2 号站计数仍为十，3 号站也保持十次。"
+        ]
+      }
+    ]
+  },
+  "2.16": {
+    "summary": "An integer sequence satisfies $u_{n+1}=3u_n-6$ for $n≥1$. Decide whether each implication is valid: I, $6\\mid u_6$ implies $3\\mid u_3$; II, $10\\mid u_{10}$ implies $30\\mid u_{30}$. A. I only. B. II only. C. Both. D. Neither.",
+    "summaryZh": "整数数列满足 $u_{n+1}=3u_n-6$（$n≥1$）。判断 I：若 $6\\mid u_6$，则 $3\\mid u_3$；II：若 $10\\mid u_{10}$，则 $30\\mid u_{30}$。 A．仅 I。B．仅 II。C．两项都真。D．两项都假。",
+    "answer": "C. Both implications hold.",
+    "answerZh": "C．两项都成立。",
+    "methods": [
+      {
+        "title": "Iterate about a fixed point",
+        "titleZh": "以不动点为中心迭代",
+        "topics": [
+          {
+            "en": "Linear recurrences",
+            "zh": "线性递推"
+          },
+          {
+            "en": "Modular arithmetic",
+            "zh": "模运算"
+          }
+        ],
+        "steps": [
+          "Every term after the first has the form $3(u_n-2)$. Thus $u_3$ is a multiple of 3 regardless of the hypothesis in I. The same argument gives $3\\mid u_{30}$.",
+          "Subtract 3 to get $u_{n+1}-3=3(u_n-3)$. Twenty iterations yield $u_{30}-3=3^{20}(u_{10}-3)$. Since $3^4≡1$ modulo 10, $u_{30}≡u_{10}$ modulo 10.",
+          "The premise in II supplies divisibility by 10 for $u_{30}$. Coprimality of 3 and 10 then gives divisibility by 30."
+        ],
+        "stepsZh": [
+          "首项后的每项都有形式 $3(u_n-2)$。因此无论 I 的前提是否成立，$u_3$ 均为 3 的倍数，同理 $3\\mid u_{30}$。",
+          "两边减 3 得 $u_{n+1}-3=3(u_n-3)$。迭代二十步得 $u_{30}-3=3^{20}(u_{10}-3)$。因 $3^4≡1$（模 10），故 $u_{30}≡u_{10}$（模 10）。",
+          "由 II 的前提得 $u_{30}$ 可被 10 整除。由于 3 与 10 互质，又知它能被 3 整除，即得它可被 30 整除。"
+        ]
+      }
+    ]
+  },
+  "2.17": {
+    "summary": "Among the strict sign choices for $(a,b)$, which gives $f(x)=a/x+bx^2$ on $x≠0$ both a local minimum and a positive zero? A. $(+,+)$   B. $(+,-)$   C. $(-,+)$   D. $(-,-)$",
+    "summaryZh": "在下列 $(a,b)$ 的正负号组合中，哪一种使 $f(x)=a/x+bx^2$（$x≠0$）既有局部极小值又有正零点？ A．$(+,+)$   B．$(+,-)$   C．$(-,+)$   D．$(-,-)$",
+    "answer": "C. $a<0$, $b>0$.",
+    "answerZh": "C．$a<0$ 且 $b>0$。",
+    "methods": [
+      {
+        "title": "Combine the stationary-point and zero tests",
+        "titleZh": "联立驻点与正根的符号条件",
+        "topics": [
+          {
+            "en": "Second derivative test",
+            "zh": "二阶导数判别"
+          },
+          {
+            "en": "Sign analysis",
+            "zh": "符号分析"
+          }
+        ],
+        "steps": [
+          "The zero must solve $x^3=-a/b$, so it is positive exactly when $a,b$ have opposite signs. A stationary point meanwhile satisfies $-a/x^2+2bx=0$, or $x^3=a/(2b)$, giving one candidate in the domain.",
+          "At that candidate the second derivative $2a/x^3+2b$ equals $6b$. A minimum needs $b>0$, and the zero condition then requires $a<0$. Conversely these signs satisfy both tests."
+        ],
+        "stepsZh": [
+          "令函数值为零得到 $x^3=-a/b$，故有正根恰当且仅当 $a,b$ 异号。令导数 $-a/x^2+2bx$ 为零得 $x^3=a/(2b)$，在定义域中恰有一个候选驻点。",
+          "在该驻点，二阶导数 $2a/x^3+2b=6b$。极小值要求 $b>0$，再用正根条件得 $a<0$；反过来这组符号也同时满足两项要求。"
+        ]
+      }
+    ]
+  },
+  "2.18": {
+    "summary": "Take positive integers $n,p,q$. For the expansion of $(x^p+x^{-q})^n$, decide which tests are each equivalent to the presence of a constant term. In each test $k$ is allowed to be an integer: I $k(p+q)=n$, II $k(p+q)=nq$, III $k(p+q)=np$. A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "summaryZh": "取正整数 $n,p,q$。下列哪些判据分别都是 $(x^p+x^{-q})^n$ 的展开式有常数项的充要条件？每个判据中的 $k$ 均可取某个整数：I $k(p+q)=n$，II $k(p+q)=nq$，III $k(p+q)=np$。 A. I   B. II   C. III   D. I+II   E. I+III   F. II+III   G. I+II+III",
+    "answer": "F. II and III.",
+    "answerZh": "F．II 与 III。",
+    "methods": [
+      {
+        "title": "Count how many factors supply the negative power",
+        "titleZh": "数一数取负幂项的因子",
+        "topics": [
+          {
+            "en": "Binomial expansion",
+            "zh": "二项展开"
+          },
+          {
+            "en": "Divisibility",
+            "zh": "整除"
+          }
+        ],
+        "steps": [
+          "Choosing $x^{-q}$ from $k$ factors gives exponent $p(n-k)-qk=np-k(p+q)$. The corresponding coefficient is positive, so zero exponent occurs exactly in case III. Its solution $k=np/(p+q)$ lies between 0 and $n$.",
+          "Counting instead the factors contributing $x^p$ uses $n-k$ and gives II. Their right-hand sides sum to $n(p+q)$, so the two divisibility tests agree.",
+          "For $p=q=n=2$ the cross term is constant, yet I would require $4k=2$. Thus I fails necessity."
+        ],
+        "stepsZh": [
+          "在 $k$ 个因子中选取 $x^{-q}$ 后，指数为 $p(n-k)-qk=np-k(p+q)$。对应系数为正，因此有常数项恰好等价于 III；所得 $k=np/(p+q)$ 落在 0 与 $n$ 之间。",
+          "若改数取 $x^p$ 的因子，个数变为 $n-k$，得到 II。两判据右端之和为 $n(p+q)$，所以它们的整除要求等价。",
+          "取 $p=q=n=2$，展开式的交叉项是常数，但 I 会要求 $4k=2$，没有整数解，可见 I 并非必要。"
+        ]
+      }
+    ]
+  },
+  "2.19": {
+    "summary": "A quadratic graph is split into its left and right branches at the vertex. Consider the claim that whenever the graph of quadratic $g$ is a translate of that of quadratic $f$, the two left branches meet exactly once and so do the two right branches. Which among the claim, its converse and its contrapositive is valid? A. The original. B. The converse. C. The contrapositive. D. None.",
+    "summaryZh": "从顶点处分开抛物线的左支与右支。有命题：若二次函数 $g$ 的图像由二次函数 $f$ 的图像平移得到，则两条左支恰交一次，两条右支也恰交一次。原命题、逆命题、逆否命题之中哪些恒真？ A．原命题。B．逆命题。C．逆否命题。D．均非恒真。",
+    "answer": "D. None of the three.",
+    "answerZh": "D．三者均非恒真。",
+    "methods": [
+      {
+        "title": "Construct counterexamples in both directions",
+        "titleZh": "对两个蕴含方向分别举反例",
+        "topics": [
+          {
+            "en": "Contrapositive",
+            "zh": "逆否命题"
+          },
+          {
+            "en": "Translations",
+            "zh": "图形平移"
+          },
+          {
+            "en": "Quadratic graphs",
+            "zh": "二次函数图像"
+          }
+        ],
+        "steps": [
+          "Vertically shift $f(x)=x^2$ to $g(x)=x^2+2$. There are no intersections on either side, disproving the original claim. Its contrapositive has the same truth value.",
+          "For the converse take $f(x)=x^2$ and $g(x)=3x^2-2$. Solving their equality gives $x=±1$, one intersection on each corresponding pair of branches. A translation preserves the leading coefficient, so these parabolas are not translates."
+        ],
+        "stepsZh": [
+          "把 $f(x)=x^2$ 向上平移得到 $g(x)=x^2+2$，两边都没有交点，已推翻原命题。逆否命题与原命题等价，也非恒真。",
+          "对逆命题取 $f(x)=x^2$、$g(x)=3x^2-2$。令二式相等得 $x=±1$，左右两侧各恰有一个交点。平移不改变二次项系数，故这两条抛物线不能由平移互相得到。"
+        ]
+      }
+    ]
+  },
+  "2.20": {
+    "summary": "A proposed solution of $3\\cos x=\\sqrt{x}$ (radians) starts with the given equation at (1), squares it to $9\\cos^2x=x$ at (2), uses $2\\cos^2x=1+\\cos 2x$ at (3), then graphs $(1+\\cos 2x)/2$ against $x/9$ at (4). In (5) it reports five intersections and in (6) accepts all five original roots. How many are valid, and where were extraneous candidates introduced? A. Five valid. B. None valid. C. Three valid, with the error in (1). D. Three valid, with the error in (2). E. Three valid, with the error in (3).",
+    "summaryZh": "解弧度制方程 $3\\cos x=\\sqrt{x}$ 时，有人在 (1) 写下原式，在 (2) 平方得 $9\\cos^2x=x$，在 (3) 代入 $2\\cos^2x=1+\\cos 2x$，在 (4) 作 $(1+\\cos 2x)/2$ 与 $x/9$ 的图像。在 (5) 他数出五个交点，在 (6) 将五个都列为原式的根。真正的根有几个？增根从哪一步引入？ A．五个都有效。B．五个都无效。C．三个有效，增根来自 (1)。D．三个有效，增根来自 (2)。E．三个有效，增根来自 (3)。",
+    "answer": "D. Three survive. Squaring at step (2) introduces the two extra candidates.",
+    "answerZh": "D．原方程有三个根，第 (2) 步平方引入另外两个解。",
+    "methods": [
+      {
+        "title": "Locate the five candidates and recover the lost sign",
+        "titleZh": "定位五个候选解，再补回符号限制",
+        "topics": [
+          {
+            "en": "Extraneous roots",
+            "zh": "增根"
+          },
+          {
+            "en": "Intermediate value theorem",
+            "zh": "介值定理"
+          },
+          {
+            "en": "Trigonometric graphs",
+            "zh": "三角函数图像"
+          }
+        ],
+        "steps": [
+          "The squared equation retains the original equation's domain $0≤x≤9$, but drops the requirement $\\cos x≥0$. Let $H(x)=9\\cos^2x-x$. Its signs at $0,π/2,π,3π/2,2π,5π/2$ are respectively $+,-,+,-,+,-$. Each consecutive interval contains a zero by continuity.",
+          "To verify uniqueness, on each falling half-wave of $\\cos^2x$, $H$ strictly decreases. On each full rising half-wave, $H'=-9\\sin(2x)-1$ is negative at both ends and positive in between, with exactly two sign changes. Thus $H$ decreases, increases, then decreases: with start negative and end positive it crosses zero only in the increasing part.",
+          "No further root occurs from $5π/2$ to 9: $3π-x≥3π-9>π/8$, so $\\cos^2 x≤\\cos^2(π/8)=(2+\\sqrt2)/4<5π/18≤x/9$. Here $3π-x$ stays in $[π/8,π/2]$. Among the five roots, the first, fourth and fifth have positive cosine. The second and third have negative cosine, so fail the unsquared equation."
+        ],
+        "stepsZh": [
+          "平方后方程的解仍在 $0≤x≤9$ 内，却丢失了 $\\cos x≥0$ 的限制。设 $H(x)=9\\cos^2x-x$。在 $0,π/2,π,3π/2,2π,5π/2$ 处符号依次为 $+,-,+,-,+,-$，故由连续性，相邻端点之间各有一个零点。",
+          "为核对唯一性，在 $\\cos^2x$ 的每段下降半波上，$H$ 严格递减。在每段完整的上升半波上，$H'=-9\\sin(2x)-1$ 两端为负，中间为正且恰变号两次。于是 $H$ 先降、再升、再降；结合起点为负、终点为正，只在中间递增段穿过零一次。",
+          "从 $5π/2$ 到 9 不再有根：$3π-x≥3π-9>π/8$，且 $3π-x≤π/2$，所以 $\\cos^2x≤\\cos^2(π/8)=(2+\\sqrt2)/4<5π/18≤x/9$。五个零点中的第一、第四、第五个余弦为正，符合原式；第二、第三个余弦为负，都是平方产生的增根。"
+        ]
+      }
+    ]
+  }
+}

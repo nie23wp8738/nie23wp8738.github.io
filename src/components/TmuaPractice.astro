@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import catalog from '../data/tmua-practice-collection.json';
-import LocalFiles from './TmuaPracticeFiles.astro';
+import lessons from '../lib/tmua-practice-lessons.js';
 const { lang = 'en' } = Astro.props;
 const zh = lang === 'zh';
 const path = (zh ? '/zh' : '') + '/tmua-practice/';
 const title = zh ? 'TMUA 补充练习' : 'TMUA practice collection';
 const papers = catalog.papers;
 const rows = papers.flatMap(paper => paper.questions);
+const guideFor = (index, q) => lessons[(index + 1) + '.' + q.n];
+const printBase = (index) => '/tmua-practice/papers/' + String(index + 1).padStart(2,'0') + '-';
 const uniqueCount = rows.filter(q => !q.sameAs).length;
 ---
 <Layout {title} {lang} current="past">
@@ -15,12 +17,12 @@ const uniqueCount = rows.filter(q => !q.sameAs).length;
     <a class="back" href={(zh ? '/zh' : '') + '/past-papers/'}>{zh ? '历年真题' : 'Past papers'}</a>
     <h1>{title}</h1>
     <p>{zh
-      ? `目录按原书保留 ${papers.length} 套练习的 ${rows.length} 个题位，其中有 ${rows.length-uniqueCount} 对题干和选项逐字相同。打开已持有的配套文件即可跳转到单题。`
-      : `The index preserves ${rows.length} entries across ${papers.length} practice sets, including ${rows.length-uniqueCount} pairs with identical wording and options. Open your copies of the books to read individual questions.`}</p>
-    <LocalFiles {lang} />
+      ? `Dr. WANG 原创的非官方 TMUA 练习共 ${papers.length} 套，保留原书 ${rows.length} 个题位和 ${uniqueCount} 个不同题干。每题均附中英文题意和分步解法。`
+      : `Dr. WANG wrote all ${papers.length} sets in this unofficial TMUA practice collection. The index preserves ${rows.length} entries with ${uniqueCount} distinct stems. Each entry has an English and Chinese statement and worked solution.`}</p>
+    <p class="book-links"><a href="/tmua-practice/books/questions.pdf">{zh ? '英文题册 PDF' : 'English question book PDF'}</a> · <a href="/tmua-practice/books/solutions.pdf">{zh ? '英文解答册 PDF' : 'English solution book PDF'}</a></p>
     <section id="worksheet" aria-labelledby="worksheet-title" class="worksheet">
       <h2 id="worksheet-title">{zh ? '自选组卷' : 'Build a worksheet'}</h2>
-      <p>{zh ? '勾选下方题目，按资料中的顺序下载英文原页。' : 'Select questions below to download the English source pages in book order.'}</p>
+      <p>{zh ? '勾选下方题目，按原书顺序下载双语学生卷或解答卷。' : 'Select entries below to download bilingual question or solution worksheets in book order.'}</p>
       <div class="controls">
         <button type="button" data-export="questions" disabled>{zh ? '下载题目 PDF' : 'Download questions PDF'}</button>
         <button type="button" data-export="solutions" disabled>{zh ? '下载答案 PDF' : 'Download solutions PDF'}</button>
@@ -28,28 +30,30 @@ const uniqueCount = rows.filter(q => !q.sameAs).length;
         <span data-count aria-live="polite">{zh ? '已选 0 题' : '0 selected'}</span>
       </div>
       <p data-feedback role="status" hidden></p>
-      <noscript><p>{zh ? '自选组卷需要启用 JavaScript。下方题目目录仍可浏览。' : 'Enable JavaScript to build worksheets. The question index below remains available.'}</p></noscript>
+      <noscript><p>{zh ? '自选组卷需要启用 JavaScript。下方读题页和 PDF 原页链接可直接使用。' : 'Enable JavaScript to build worksheets. Readers and original page links below work without it.'}</p></noscript>
     </section>
     <div class="search">
-      <label for="practice-search">{zh ? '搜索卷名或题号' : 'Search by set or question number'}</label>
+      <label for="practice-search">{zh ? '搜索卷名、题号、标题或知识点' : 'Search by set, question number, title or topic'}</label>
       <input id="practice-search" type="search" data-search autocomplete="off" placeholder={zh ? '例如 2024 Paper 1 Q2' : 'e.g. 2024 Paper 1 Q2'} />
       <p data-result-count role="status"></p>
     </div>
-    {papers.map(paper => (
+    {papers.map((paper,index) => (
       <section class="set" data-paper id={paper.id} aria-labelledby={paper.id + '-name'}>
         <div class="set-heading">
           <h2 id={paper.id + '-name'}>{paper.label}</h2>
           <button type="button" data-select-set>{zh ? '选中本卷显示的题目' : 'Select visible questions in this set'}</button>
         </div>
+        <div class="page-links"><a href={printBase(index) + 'questions.pdf'}>{zh ? '本卷题目 PDF' : 'Set questions PDF'}</a><a href={printBase(index) + 'solutions.pdf'}>{zh ? '本卷解答 PDF' : 'Set solutions PDF'}</a></div>
         <ol role="list">
           {paper.questions.map(q => (
-            <li data-row data-search-label={[paper.label, 'Q' + q.n, '第' + q.n + '题', q.id].join(' ')}>
-              <input type="checkbox" value={q.id} data-question={q.questionPage} data-solution={q.solutionPage} aria-label={(zh ? '选中 ' : 'Select ') + paper.label + ' Q' + q.n} />
-              <div class="entry"><a href={path + q.id + '/'}>{zh ? '第 ' + q.n + ' 题' : 'Question ' + q.n}</a>
-                <span>{zh ? '题册第 ' + q.questionPage + ' 页 · 解答册第 ' + q.solutionPage + ' 页' : 'Question book p. ' + q.questionPage + ' · Solution book p. ' + q.solutionPage}
-                {q.sameAs && <> · <a href={path + q.sameAs + '/'}>{zh ? '相同题干' : 'Same question stem'}</a></>}</span>
+            <li data-row data-search-label={[paper.label, 'Q' + q.n, '第' + q.n + '题', q.title, q.id, ...guideFor(index,q).methods.flatMap(m => m.topics.flatMap(topic => [topic.en,topic.zh]))].join(' ')}>
+              <input type="checkbox" value={q.id} data-id={q.id} data-question={q.questionPage} data-solution={q.solutionPage} aria-label={(zh ? '选中 ' : 'Select ') + paper.label + ' Q' + q.n} />
+              <div class="entry"><a href={path + q.id + '/'}>{zh ? '第 ' + q.n + ' 题' : 'Question ' + q.n} · {zh ? (guideFor(index,q).methods[0].topics[0]?.zh || q.title) : q.title}</a>
+                {q.sameAs && <span><a href={path + q.sameAs + '/'}>{zh ? '相同题干' : 'Same question stem'}</a></span>}
               </div>
-              <div class="page-links"><a href={path + q.id + '/#solutions'}>{zh ? '查看解答' : 'View solution'}</a></div>
+              <div class="page-links">
+                <a href={path + q.id + '/#solutions'}>{zh ? '查看解答' : 'View solution'}</a>
+              </div>
             </li>
           ))}
         </ol>

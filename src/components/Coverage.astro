@@ -1,4 +1,5 @@
 ---
+import tmuaLessons from '../lib/tmua-practice-lessons.js';
 import tmua from '../data/tmua-practice-collection.json';
 import {getPastPapers} from '../lib/catalog.js';
 import {coverageOf,coverageStates} from '../lib/coverage.js';
@@ -19,8 +20,8 @@ const num=n=>n.toLocaleString('en-US');
     <tfoot><tr><th scope="row">{zh?'合计':'Total'}</th>{coverageStates.map(k=><td>{num(total[k])}</td>)}<td>{num(total.total)}</td></tr></tfoot>
   </table></div>
   <p><a href={(zh?'/zh':'')+'/tmua-practice/'}>{zh?'TMUA 补充练习册':'Supplementary TMUA practice books'}</a>
-    {zh ? ' · '+tmua.papers.length+' 组，'+tmuaCount+' 个题位已与两册逐页配对。持有资料者可在浏览器中选择本地文件读题和组卷。公开双语题解验收数为 0。' :
-      ' · '+tmua.papers.length+' sets and '+tmuaCount+' entries indexed to both books. Readers with the files can open individual pages and build worksheets locally. Public bilingual lessons accepted: 0.'}</p>
+    {zh ? ' · Dr. WANG 原创练习，'+tmua.papers.length+' 组、'+tmuaCount+' 个题位。已收录 '+Object.keys(tmuaLessons).length+' 个题位的双语题意、解答和可下载试卷。' :
+      ' · Original practice by Dr. WANG. '+tmua.papers.length+' sets, '+tmuaCount+' entries, including '+Object.keys(tmuaLessons).length+' with bilingual statements, worked solutions and printable worksheets.'}</p>
 </details>
 <script>
   function showCoverage(){ if(location.hash==='#coverage'){ const node=document.getElementById('coverage'); if(node instanceof HTMLDetailsElement)node.open=true; } }

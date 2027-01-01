@@ -1,0 +1,598 @@
+{
+  "11.1": {
+    "summary": "For real $a$, consider I. $x^4-5x^2+a\\ge0$ for all real $x$; II. $n^4-5n^2+a\\ge0$ for all integers $n$. Which pair of conditions is necessary and sufficient for I and II respectively? A. $a\\ge4, a\\ge4$   B. $a\\ge25/4, a\\ge4$   C. $a\\ge25/4, a\\ge25/4$   D. $a>25/4, a>4$   E. $a\\ge6, a\\ge4$",
+    "summaryZh": "对实参数 $a$，考虑 I．对所有实数 $x$ 均有 $x^4-5x^2+a\\ge0$；II．对所有整数 $n$ 均有 $n^4-5n^2+a\\ge0$。哪一对条件依次为 I、II 的充要条件？ A. $a\\ge4, a\\ge4$   B. $a\\ge25/4, a\\ge4$   C. $a\\ge25/4, a\\ge25/4$   D. $a>25/4, a>4$   E. $a\\ge6, a\\ge4$",
+    "answer": "B. $a\\ge25/4, a\\ge4$",
+    "answerZh": "B．$a\\ge25/4, a\\ge4$",
+    "methods": [
+      {
+        "title": "Minimise on each domain",
+        "titleZh": "分别在两种定义域上求最小值",
+        "topics": [
+          {
+            "en": "Completing the square",
+            "zh": "配方法"
+          },
+          {
+            "en": "Integer constraints",
+            "zh": "整数约束"
+          }
+        ],
+        "steps": [
+          "The expression equals $(x^2-5/2)^2+a-25/4$. Real $x$ allows $x^2=5/2$, so its minimum is $a-25/4$. Thus I holds exactly for $a\\ge25/4$.",
+          "For integers, $n=0$ gives $n^4-5n^2=0$, and $|n|=1,2$ both give $-4$. At $|n|\\ge3$ the product $n^2(n^2-5)$ is positive. Thus the discrete minimum is $-4$ and II requires exactly $a\\ge4$."
+        ],
+        "stepsZh": [
+          "配方得 $(x^2-5/2)^2+a-25/4$。实数 $x$ 可使 $x^2=5/2$，最小值为 $a-25/4$，故 I 的充要条件为 $a\\ge25/4$。",
+          "对整数，$n=0$ 时 $n^4-5n^2=0$，而 $|n|=1,2$ 时均为 $-4$。在 $|n|\\ge3$ 时 $n^2(n^2-5)>0$。离散最小值为 $-4$，故 II 恰要求 $a\\ge4$。"
+        ]
+      }
+    ]
+  },
+  "11.2": {
+    "summary": "For a real function defined on all real numbers, negate the assertion that each $x$ has some $y>x$ with $f(y)<f(x)$. All variables range over the reals and “or” is inclusive. A. $\\forall x\\ \\exists y:\\ y>x\\land f(y)\\ge f(x)$   B. $\\exists x\\ \\forall y:\\ y>x\\land f(y)\\ge f(x)$   C. $\\forall x\\ \\forall y>x:\\ f(y)\\ge f(x)$   D. $\\exists x\\ \\forall y:\\ y\\le x\\lor f(y)\\ge f(x)$   E. $\\exists x\\ \\exists y:\\ y>x\\land f(y)\\ge f(x)$",
+    "summaryZh": "设实函数在全体实数上有定义。写出“对每个 $x$ 都有某个 $y>x$ 满足 $f(y)<f(x)$”的否定。变量均取实数，“或”为相容或。 A. $\\forall x\\ \\exists y:\\ y>x\\land f(y)\\ge f(x)$   B. $\\exists x\\ \\forall y:\\ y>x\\land f(y)\\ge f(x)$   C. $\\forall x\\ \\forall y>x:\\ f(y)\\ge f(x)$   D. $\\exists x\\ \\forall y:\\ y\\le x\\lor f(y)\\ge f(x)$   E. $\\exists x\\ \\exists y:\\ y>x\\land f(y)\\ge f(x)$",
+    "answer": "D. $\\exists x\\ \\forall y:\\ y\\le x\\lor f(y)\\ge f(x)$",
+    "answerZh": "D．$\\exists x\\ \\forall y:\\ y\\le x\\lor f(y)\\ge f(x)$",
+    "methods": [
+      {
+        "title": "Negate both quantifiers and the conjunction",
+        "titleZh": "同时否定量词与合取条件",
+        "topics": [
+          {
+            "en": "Quantifiers",
+            "zh": "量词"
+          },
+          {
+            "en": "De Morgan’s laws",
+            "zh": "德摩根律"
+          }
+        ],
+        "steps": [
+          "The assertion is $\\forall x\\ \\exists y:\\ (y>x)\\land(f(y)<f(x))$. To make it false there must be one $x$ for which no $y$ meets both conditions. Thus the new quantifiers are $\\exists x\\ \\forall y$.",
+          "For each such $y$, at least one condition fails: $y\\le x$ or $f(y)\\ge f(x)$. This gives D and permits both failures at once."
+        ],
+        "stepsZh": [
+          "原命题为 $\\forall x\\ \\exists y:\\ (y>x)\\land(f(y)<f(x))$。要使它不成立，必须存在一个 $x$，使任意 $y$ 都不能同时满足这两个条件，所以量词换为 $\\exists x\\ \\forall y$。",
+          "对每个 $y$ 至少有一个条件失败，即 $y\\le x$ 或 $f(y)\\ge f(x)$，允许两者同时成立，故选 D。"
+        ]
+      }
+    ]
+  },
+  "11.3": {
+    "summary": "A proposed argument about $x^2-2ax-1=0$ says (1) its discriminant is $4a^2+4>0$ for every real $a$; (2) for each $a$ there is a real root; (3) choose such a root $x$, which solves the equation for every $a$; (4) substitute $a=0,1$ to get $x^2=1$ and $x^2-2x=1$; (5) subtraction gives $x=0$, contradicting $x^2=1$. Identify the first error and its reason. A. (3) The selected root may depend on $a$.   B. (1) The discriminant should be $4a^2-4$.   C. (2) Positive discriminant guarantees only one root.   D. (4) Neither $a=0$ nor $a=1$ may be substituted.   E. (5) Subtraction cannot cancel a square.",
+    "summaryZh": "有人论证 $x^2-2ax-1=0$：（1）对每个实数 $a$，判别式 $4a^2+4>0$；（2）每个 $a$ 都有实根；（3）选一个这样的 $x$，它对所有 $a$ 都是根；（4）代入 $a=0,1$ 得 $x^2=1$、$x^2-2x=1$；（5）相减得 $x=0$，与 $x^2=1$ 矛盾。最早出错在哪一步，原因是什么？ A. (3) 所选的根可能依赖于 $a$。   B. (1) 判别式应为 $4a^2-4$。   C. (2) 正判别式只保证一个根。   D. (4) 不能代入 $a=0,1$。   E. (5) 两式相减不能消去平方项。",
+    "answer": "A. (3) The selected root may depend on $a$.",
+    "answerZh": "A．(3) 所选的根可能依赖于 $a$。",
+    "methods": [
+      {
+        "title": "Keep the root attached to its parameter",
+        "titleZh": "区分给定参数的根与通用的根",
+        "topics": [
+          {
+            "en": "Order of quantifiers",
+            "zh": "量词顺序"
+          },
+          {
+            "en": "Quadratic formula",
+            "zh": "求根公式"
+          }
+        ],
+        "steps": [
+          "The first two steps are valid: the discriminant is $(-2a)^2-4(1)(-1)>0$. In fact the roots for a fixed parameter are $a\\pm\\sqrt{a^2+1}$.",
+          "At $a=0$ the candidates are $\\pm1$, neither of which solves the equation for $a=1$. Step (3) replaces one root for each parameter with one root for every parameter. It is the first invalid inference."
+        ],
+        "stepsZh": [
+          "前两步正确，判别式为 $(-2a)^2-4(1)(-1)>0$。给定参数的根是 $a\\pm\\sqrt{a^2+1}$。",
+          "当 $a=0$ 时的根为 $\\pm1$，二者都不能满足 $a=1$ 时的方程。第（3）步把“每个参数各有根”误改成“有一个根适合所有参数”，这是最早的无效推理。"
+        ]
+      }
+    ]
+  },
+  "11.4": {
+    "summary": "What is the greatest positive integer dividing $n^4-1$ for every odd positive integer $n$? A. $8$   B. $12$   C. $24$   D. $32$   E. $16$",
+    "summaryZh": "求能整除所有奇正整数 $n$ 所对应的 $n^4-1$ 的最大正整数。 A. $8$   B. $12$   C. $24$   D. $32$   E. $16$",
+    "answer": "E. $16$",
+    "answerZh": "E．$16$",
+    "methods": [
+      {
+        "title": "Prove universal divisibility and sharpness",
+        "titleZh": "证明整除性并确定最大值",
+        "topics": [
+          {
+            "en": "Divisibility",
+            "zh": "整除性"
+          },
+          {
+            "en": "Greatest common divisor",
+            "zh": "最大公约数"
+          }
+        ],
+        "steps": [
+          "Factor $n^4-1=(n-1)(n+1)(n^2+1)$. For odd $n$, $n-1,n+1$ are consecutive even numbers, so their product is divisible by $8$; $n^2+1$ supplies another factor $2$. Thus $16$ always divides the expression, including zero at $n=1$.",
+          "Any common divisor divides both $3^4-1=80=16\\cdot5$ and $5^4-1=624=16\\cdot39$. Since $5$ and $39$ are coprime their greatest common divisor after scaling is $16$, establishing maximality."
+        ],
+        "stepsZh": [
+          "分解为 $n^4-1=(n-1)(n+1)(n^2+1)$。奇数 $n$ 两侧是相邻偶数，其中一个为四的倍数，两者之积被 $8$ 整除；$n^2+1$ 再提供一个因子 $2$。故总被 $16$ 整除，$n=1$ 时的零也符合。",
+          "公共因数必须整除 $3^4-1=80=16\\cdot5$ 和 $5^4-1=624=16\\cdot39$。因 $5$ 与 $39$ 互素，这两数的最大公约数为 $16$，证得最大性。"
+        ]
+      }
+    ]
+  },
+  "11.5": {
+    "summary": "For a convex quadrilateral with four distinct vertices, which condition is sufficient for being a rhombus but is not necessary? A. Perpendicular diagonals   B. Diagonals bisect one another   C. Equal, perpendicular diagonals that bisect each other   D. Four right angles   E. Both pairs of opposite angles equal",
+    "summaryZh": "对四个顶点不同的凸四边形，哪个条件是它为菱形的充分而不必要条件？ A. 对角线垂直   B. 对角线互相平分   C. 对角线等长、互相垂直且互相平分   D. 四角均为直角   E. 两组对角各自相等",
+    "answer": "C. Equal, perpendicular diagonals that bisect each other",
+    "answerZh": "C．对角线等长、互相垂直且互相平分",
+    "methods": [
+      {
+        "title": "Identify what each diagonal condition guarantees",
+        "titleZh": "判断各对角线条件的作用",
+        "topics": [
+          {
+            "en": "Quadrilateral criteria",
+            "zh": "四边形判定"
+          },
+          {
+            "en": "Sufficiency",
+            "zh": "充分条件"
+          }
+        ],
+        "steps": [
+          "When diagonals bisect each other, their intersection is the midpoint of each. If they are also perpendicular, each side is the hypotenuse of a right triangle with the same two half-diagonal lengths. Hence all four sides are equal. Equal diagonal lengths further restrict this to a square; an oblique rhombus shows this extra condition is unnecessary.",
+          "A kite with unequal adjacent side-pairs can have perpendicular diagonals, excluding A. A nonsquare rectangle satisfies B, D and E but is not a rhombus. Thus only C works."
+        ],
+        "stepsZh": [
+          "若两对角线互相平分，交点是二者的中点。若还互相垂直，则每条边都是以同样两条半对角线长为直角边的直角三角形的斜边，故四边相等。再要求对角线相等就限定为正方形；非正方形的菱形说明等长并非必要。",
+          "非菱形的筝形也可有垂直的对角线，故 A 不充分。非正方形的矩形满足 B、D、E 却不是菱形，因此仅 C 符合。"
+        ]
+      }
+    ]
+  },
+  "11.6": {
+    "summary": "Which polynomial disproves the claim that $f'(-1)>0$ and $f'(1)>0$ force strict increase on $[-1,1]$? A. $x^3+x$   B. $x^2$   C. $x^3-3x$   D. $-x^3+4x$   E. $x^3-x$",
+    "summaryZh": "哪个多项式能反驳“$f'(-1)>0$ 且 $f'(1)>0$ 就能推出 $f$ 在 $[-1,1]$ 上严格递增”？ A. $x^3+x$   B. $x^2$   C. $x^3-3x$   D. $-x^3+4x$   E. $x^3-x$",
+    "answer": "E. $x^3-x$",
+    "answerZh": "E．$x^3-x$",
+    "methods": [
+      {
+        "title": "Meet both hypotheses and fail monotonicity",
+        "titleZh": "验证前提并找出不递增的一段",
+        "topics": [
+          {
+            "en": "Derivatives",
+            "zh": "导数"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "For $f=x^3-x$, the derivative $3x^2-1$ equals $2$ at either endpoint. But $0<1/2$ and $f(0)=0>f(1/2)=-3/8$, disproving strict increase.",
+          "Options A and D have positive derivatives $3x^2+1$ and $4-3x^2$ throughout the interval. B gives derivative $-2$ at $-1$, and C gives zero at both ends. Thus only E meets the counterexample requirements."
+        ],
+        "stepsZh": [
+          "对 $f=x^3-x$，导数 $3x^2-1$ 在两端点都等于 $2$。然而 $0<1/2$ 而 $f(0)=0>f(1/2)=-3/8$，并不严格递增。",
+          "A、D 的导数 $3x^2+1$ 和 $4-3x^2$ 在整个区间上为正。B 在 $-1$ 处导数为 $-2$，C 在两端导数都为零，均不满足前提，故仅 E 是反例。"
+        ]
+      }
+    ]
+  },
+  "11.7": {
+    "summary": "With $u_1>0$ arbitrary, define $u_2=(u_1+4/u_1)/2$ and $u_3=(u_2+4/u_2)/2$. Which assertions always hold? I. $u_2\\ge2$. II. $u_3\\le u_2$. III. $u_2\\le u_1$. A. I   B. I, II   C. II   D. I, III   E. I, II, III",
+    "summaryZh": "任取 $u_1>0$，定义 $u_2=(u_1+4/u_1)/2$、$u_3=(u_2+4/u_2)/2$。哪些断言恒真？I．$u_2\\ge2$。II．$u_3\\le u_2$。III．$u_2\\le u_1$。 A. I   B. I, II   C. II   D. I, III   E. I, II, III",
+    "answer": "B. I, II",
+    "answerZh": "B．I, II",
+    "methods": [
+      {
+        "title": "Compare an iterate with two and its predecessor",
+        "titleZh": "比较迭代值与二及前一项",
+        "topics": [
+          {
+            "en": "AM–GM inequality",
+            "zh": "均值不等式"
+          },
+          {
+            "en": "Recurrence inequalities",
+            "zh": "递推不等式"
+          }
+        ],
+        "steps": [
+          "By AM–GM, $(u+4/u)/2\\ge\\sqrt{u(4/u)}=2$ for every $u>0$. Thus I is true and $u_2^2\\ge4$.",
+          "Then $u_2-u_3=(u_2^2-4)/(2u_2)\\ge0$, proving II. At $u_1=1$ we get $u_2=5/2>1$, disproving III."
+        ],
+        "stepsZh": [
+          "由均值不等式，对所有 $u>0$ 有 $(u+4/u)/2\\ge\\sqrt{u(4/u)}=2$，所以 I 成立，且 $u_2^2\\ge4$。",
+          "于是 $u_2-u_3=(u_2^2-4)/(2u_2)\\ge0$，II 成立。取 $u_1=1$，则 $u_2=5/2>1$，否定 III。"
+        ]
+      }
+    ]
+  },
+  "11.8": {
+    "summary": "For integers $a,b$, suppose $x^3+ax+b=0$ had a noninteger rational root $p/q$ in lowest terms with $q>1$. Clearing denominators yields $p^3=-q^2(ap+bq)$. Which observation completes the contradiction? A. From $q^2\\mid p^3$, deduce $q^2\\mid p$.   B. The equality forces $ap+bq=0$, hence $p=0$.   C. The equality forces $q^2\\le p$, contradicting a noninteger root.   D. A prime factor of $q$ divides $p^3$ and therefore $p$, contradicting coprimality.   E. Coprimality forces the two sides to have opposite signs.",
+    "summaryZh": "设 $a,b$ 为整数，假定 $x^3+ax+b=0$ 有非整数有理根 $p/q$，其中 $p,q$ 互素且 $q>1$。通分得 $p^3=-q^2(ap+bq)$。选出能完成反证的推理。 A. 由 $q^2\\mid p^3$ 得 $q^2\\mid p$。   B. 等式迫使 $ap+bq=0$，故 $p=0$。   C. 等式迫使 $q^2\\le p$，与根非整数矛盾。   D. $q$ 的一个素因子整除 $p^3$，因而整除 $p$，与互素矛盾。   E. 互素迫使等式两边异号。",
+    "answer": "D. A prime factor of $q$ divides $p^3$ and therefore $p$, contradicting coprimality.",
+    "answerZh": "D．$q$ 的一个素因子整除 $p^3$，因而整除 $p$，与互素矛盾。",
+    "methods": [
+      {
+        "title": "Choose one prime divisor of the denominator",
+        "titleZh": "取分母的一个素因子",
+        "topics": [
+          {
+            "en": "Prime divisibility",
+            "zh": "素数整除性"
+          },
+          {
+            "en": "Rational roots",
+            "zh": "有理根"
+          }
+        ],
+        "steps": [
+          "Since $q>1$, choose a prime $s$ dividing $q$. The equality makes $p^3$ divisible by $s$. A prime dividing a product divides some factor, and all three factors here equal $p$.",
+          "Thus $s$ is common to $p,q$, contradicting lowest terms. It suffices to carry the prime factor, as the stronger divisibility in A does not follow (for instance $4\\mid2^3$ but $4\\nmid2$)."
+        ],
+        "stepsZh": [
+          "因 $q>1$，可取整除 $q$ 的素数 $s$。由等式知 $s$ 整除 $p^3$。素数整除一个乘积必整除其中某因子，而这里三个因子都是 $p$。",
+          "故 $p,q$ 有公共素因子 $s$，与最简分数矛盾。只需传递这个素因子，A 的更强整除关系不能推出，例如 $4\\mid2^3$ 但 $4\\nmid2$。"
+        ]
+      }
+    ]
+  },
+  "11.9": {
+    "summary": "After collecting like terms in $(1+x)^{13}$, how many coefficients are odd? Include both endpoints. A. $8$   B. $4$   C. $6$   D. $10$   E. $14$",
+    "summaryZh": "将 $(1+x)^{13}$ 展开、合并同类项后，奇数系数有几个？包含常数项及最高次项。 A. $8$   B. $4$   C. $6$   D. $10$   E. $14$",
+    "answer": "A. $8$",
+    "answerZh": "A．$8$",
+    "methods": [
+      {
+        "title": "Retain only the parity of coefficients",
+        "titleZh": "只保留系数的奇偶性",
+        "topics": [
+          {
+            "en": "Binomial coefficients",
+            "zh": "二项式系数"
+          },
+          {
+            "en": "Parity",
+            "zh": "奇偶性"
+          }
+        ],
+        "steps": [
+          "Modulo two, squaring discards mixed terms. Repeatedly squaring gives $(1+x)^4\\equiv1+x^4$ and $(1+x)^8\\equiv1+x^8$. Since $13=8+4+1$, the expansion reduces to $(1+x^8)(1+x^4)(1+x)$.",
+          "The exponents that occur are $0,1,4,5,8,9,12,13$, each once. These eight monomials are precisely the ones with odd original coefficients."
+        ],
+        "stepsZh": [
+          "在模二意义下，平方的交叉项全部消失。反复平方可得 $(1+x)^4\\equiv1+x^4$、$(1+x)^8\\equiv1+x^8$。因 $13=8+4+1$，原式化为 $(1+x^8)(1+x^4)(1+x)$。",
+          "出现的次数为 $0,1,4,5,8,9,12,13$，各出现一次，故原多项式恰有这八个奇数系数。"
+        ]
+      }
+    ]
+  },
+  "11.10": {
+    "summary": "For which real $a$ do functions $f,g:\\mathbb R\\to\\mathbb R$ exist such that $f(g(x))=x+a$ and $g(f(x))=x+a^2-1$ for all $x$? A. All real $a$   B. All real $a\\ne0$   C. $a\\notin\\{-1,0,1\\}$   D. $a\\notin\\{-1,1\\}$   E. $a\\in\\{-1,0,1\\}$",
+    "summaryZh": "对哪些实数 $a$，存在函数 $f,g:\\mathbb R\\to\\mathbb R$，使所有实数 $x$ 满足 $f(g(x))=x+a$、$g(f(x))=x+a^2-1$？ A. 全部实数   B. 全部非零实数   C. $a\\notin\\{-1,0,1\\}$   D. $a\\notin\\{-1,1\\}$   E. $a\\in\\{-1,0,1\\}$",
+    "answer": "C. $a\\notin\\{-1,0,1\\}$",
+    "answerZh": "C．$a\\notin\\{-1,0,1\\}$",
+    "methods": [
+      {
+        "title": "Handle the identity translations before constructing functions",
+        "titleZh": "先排除恒等平移，再构造函数",
+        "topics": [
+          {
+            "en": "Function composition",
+            "zh": "复合函数"
+          },
+          {
+            "en": "Existence proofs",
+            "zh": "存在性证明"
+          }
+        ],
+        "steps": [
+          "Set $c=a^2-1$. Since both compositions are translations, both are bijections. In particular $f$ is injective from $g\\circ f$ and surjective from $f\\circ g$; the same argument works for $g$. If either composition is the identity, the functions are inverse bijections, forcing the other composition to be the identity too.",
+          "Thus $a=0$ is impossible since then $c=-1$; $a=\\pm1$ are impossible since then $c=0$ but $a\\ne0$. Otherwise take $f(x)=ax/c$ and $g(x)=cx/a+c$. Direct substitution gives $f(g(x))=x+a$ and $g(f(x))=x+c$, proving existence for all remaining $a$."
+        ],
+        "stepsZh": [
+          "令 $c=a^2-1$。两复合函数都是平移，所以都是双射。由 $g\\circ f$ 为单射知 $f$ 为单射，由 $f\\circ g$ 为满射知 $f$ 为满射；同理 $g$ 也是双射。若某个复合为恒等映射，则两函数互逆，另一个复合也须为恒等映射。",
+          "因此 $a=0$ 时 $c=-1$，不可能；$a=\\pm1$ 时 $c=0$ 而 $a\\ne0$，也不可能。对其余 $a$，取 $f(x)=ax/c$、$g(x)=cx/a+c$，代入得 $f(g(x))=x+a$、$g(f(x))=x+c$，故全部可行。"
+        ]
+      }
+    ]
+  },
+  "11.11": {
+    "summary": "Positive $a,b$ both differ from $1$. What condition is necessary and sufficient for $\\log_a b=\\log_b a$? A. $a=b$   B. $a=b$ or $ab=1$   C. $ab=1$   D. $a=b$ and $ab=1$   E. $a+b=2$",
+    "summaryZh": "$a,b$ 均为正且均不等于 $1$。求 $\\log_a b=\\log_b a$ 的充要条件。 A. $a=b$   B. $a=b$ 或 $ab=1$   C. $ab=1$   D. $a=b$ 且 $ab=1$   E. $a+b=2$",
+    "answer": "B. $a=b$ or $ab=1$",
+    "answerZh": "B．$a=b$ 或 $ab=1$",
+    "methods": [
+      {
+        "title": "Exchange base and argument",
+        "titleZh": "交换对数底数与真数",
+        "topics": [
+          {
+            "en": "Change of base",
+            "zh": "换底公式"
+          },
+          {
+            "en": "Equivalence",
+            "zh": "充要条件"
+          }
+        ],
+        "steps": [
+          "Let $t=\\log_a b$, nonzero because $b\\ne1$. The change-of-base formula gives $\\log_b a=1/t$, so equality is equivalent to $t^2=1$.",
+          "The alternative $t=1$ gives $b=a$, and $t=-1$ gives $b=1/a$. Both alternatives work by substitution, establishing the stated “or” condition."
+        ],
+        "stepsZh": [
+          "令 $t=\\log_a b$，因 $b\\ne1$，故 $t\\ne0$。换底公式给出 $\\log_b a=1/t$，所以所求等价于 $t^2=1$。",
+          "$t=1$ 对应 $b=a$，$t=-1$ 对应 $b=1/a$。这两种情形代回都成立，因此取并集。"
+        ]
+      }
+    ]
+  },
+  "11.12": {
+    "summary": "Each event $A,B,C$ has probability $1/2$, and every specified pair has joint probability $1/4$. What is the maximum probability that exactly one event occurs? A. $1/4$   B. $3/8$   C. $1/2$   D. $1$   E. $3/4$",
+    "summaryZh": "事件 $A,B,C$ 各自发生的概率均为 $1/2$，每一指定对同时发生的概率均为 $1/4$。求恰有一个事件发生的概率的最大值。 A. $1/4$   B. $3/8$   C. $1/2$   D. $1$   E. $3/4$",
+    "answer": "E. $3/4$",
+    "answerZh": "E．$3/4$",
+    "methods": [
+      {
+        "title": "Parameterise by the triple intersection",
+        "titleZh": "用三重交集概率表示各块",
+        "topics": [
+          {
+            "en": "Inclusion–exclusion",
+            "zh": "容斥原理"
+          },
+          {
+            "en": "Extremal probability",
+            "zh": "概率最值"
+          }
+        ],
+        "steps": [
+          "Let $t=P(A\\cap B\\cap C)$. By inclusion–exclusion the probability of $A$ alone is $1/2-1/4-1/4+t=t$. The same holds for $B$ and $C$, so exactly one occurs with probability $3t$. Each pair contains the triple, giving $t\\le1/4$.",
+          "Give four outcomes equal probability $1/4$: only $A$, only $B$, only $C$, or all three. Every marginal is $1/2$ and every pair has probability $1/4$. This achieves $3/4$."
+        ],
+        "stepsZh": [
+          "令 $t=P(A\\cap B\\cap C)$。由容斥，仅 $A$ 发生的概率为 $1/2-1/4-1/4+t=t$。其余两个事件同理，因此恰有一个发生的概率为 $3t$。三重交集包含在任一两两交集中，故 $t\\le1/4$。",
+          "取四个等可能结果：仅 $A$、仅 $B$、仅 $C$、三者都发生，各以概率 $1/4$ 出现。每个事件的概率是 $1/2$，每对的交集概率为 $1/4$，上界 $3/4$ 得以达到。"
+        ]
+      }
+    ]
+  },
+  "11.13": {
+    "summary": "Suppose $f(x)=ax^2+bx+c$ has real coefficients and $f(0),f(1)$ are integers. Which additional condition is necessary and sufficient for $f(n)$ to be integral at every integer $n$? A. $a\\in\\mathbb Z$   B. $b\\in\\mathbb Z$   C. $a+b\\in\\mathbb Z$   D. $2a\\in\\mathbb Z$   E. $4a\\in\\mathbb Z$",
+    "summaryZh": "设实系数多项式 $f(x)=ax^2+bx+c$ 满足 $f(0),f(1)$ 均为整数。哪一附加条件是对所有整数 $n$ 都有 $f(n)$ 为整数的充要条件？ A. $a\\in\\mathbb Z$   B. $b\\in\\mathbb Z$   C. $a+b\\in\\mathbb Z$   D. $2a\\in\\mathbb Z$   E. $4a\\in\\mathbb Z$",
+    "answer": "D. $2a\\in\\mathbb Z$",
+    "answerZh": "D．$2a\\in\\mathbb Z$",
+    "methods": [
+      {
+        "title": "Separate a consecutive-integer product",
+        "titleZh": "提取两个连续整数的乘积",
+        "topics": [
+          {
+            "en": "Integer-valued polynomials",
+            "zh": "整值多项式"
+          },
+          {
+            "en": "Finite differences",
+            "zh": "有限差分"
+          }
+        ],
+        "steps": [
+          "The assumptions imply $c=f(0)$ and $a+b=f(1)-f(0)$ are integers. Rewrite $f(n)=2a[n(n-1)/2]+(a+b)n+c$. Consecutive integers have even product, so $2a\\in\\mathbb Z$ suffices for all integer $n$, including negative ones.",
+          "Conversely, if all values are integral then the second difference $f(2)-2f(1)+f(0)=2a$ is an integer. Thus D is necessary as well."
+        ],
+        "stepsZh": [
+          "题设说明 $c=f(0)$、$a+b=f(1)-f(0)$ 都是整数。重写为 $f(n)=2a[n(n-1)/2]+(a+b)n+c$。连续两整数之积必为偶数，故 $2a$ 为整数足以保证任意整数（包括负整数）处函数值为整数。",
+          "反之，若各整数处的函数值均为整数，则二阶差分 $f(2)-2f(1)+f(0)=2a$ 也是整数，故 D 也必要。"
+        ]
+      }
+    ]
+  },
+  "11.14": {
+    "summary": "Given fixed $a,b>0$, identify the exact condition for angles $0<u,v<\\pi/2$ to exist with $\\sin u=a\\sin v$, $\\cos u=b\\cos v$. A. $a<1<b$ or $b<1<a$ or $a=b=1$   B. $a<1<b$ or $b<1<a$   C. $(a-1)(b-1)\\le0$   D. $a,b<1$ or $a=b=1$   E. $a=b$",
+    "summaryZh": "固定 $a,b>0$。求存在锐角 $0<u,v<\\pi/2$ 满足 $\\sin u=a\\sin v$、$\\cos u=b\\cos v$ 的充要条件。 A. $a<1<b$ 或 $b<1<a$ 或 $a=b=1$   B. $a<1<b$ 或 $b<1<a$   C. $(a-1)(b-1)\\le0$   D. $a,b<1$ 或 $a=b=1$   E. $a=b$",
+    "answer": "A. $a<1<b$ or $b<1<a$ or $a=b=1$",
+    "answerZh": "A．$a<1<b$ 或 $b<1<a$ 或 $a=b=1$",
+    "methods": [
+      {
+        "title": "Interpret the squared equations as a weighted average",
+        "titleZh": "把平方和看作加权平均",
+        "topics": [
+          {
+            "en": "Trigonometric identities",
+            "zh": "三角恒等式"
+          },
+          {
+            "en": "Convex combinations",
+            "zh": "加权平均"
+          }
+        ],
+        "steps": [
+          "Put $t=\\sin^2v$, so $0<t<1$. Squaring and adding requires $a^2t+b^2(1-t)=1$. For unequal coefficients this weighted mean lies strictly between $a^2,b^2$, hence $1$ lies strictly between $a,b$. If $a=b$, positivity forces both to equal one.",
+          "Conversely if $a,b$ strictly straddle one, the linear interpolation gives some $0<t<1$. Take acute $v$ with $\\sin^2v=t$. The positive pair $(b\\cos v,a\\sin v)$ lies on the unit circle, so gives the cosine and sine of an acute $u$. If $a=b=1$ take $u=v$."
+        ],
+        "stepsZh": [
+          "令 $t=\\sin^2v$，则 $0<t<1$。两式平方相加得 $a^2t+b^2(1-t)=1$。若 $a,b$ 不同，加权平均严格位于 $a^2,b^2$ 之间，因此 $1$ 严格位于 $a,b$ 之间。若 $a=b$，结合正数条件得二者均为一。",
+          "反之，若 $a,b$ 严格分居一的两侧，线性插值可得 $0<t<1$。取锐角 $v$ 使 $\\sin^2v=t$，则正坐标点 $(b\\cos v,a\\sin v)$ 在单位圆上，可取其对应的锐角 $u$。若 $a=b=1$，取 $u=v$ 即可。"
+        ]
+      }
+    ]
+  },
+  "11.15": {
+    "summary": "A nonzero polynomial $f$ satisfies $\\int_0^1f(x)\\,dx=0$ and $\\int_0^1xf(x)\\,dx=0$. What is the fewest distinct zeros it can have in the open interval $(0,1)$? A. $0$   B. $1$   C. $2$   D. $3$   E. $4$",
+    "summaryZh": "非零多项式 $f$ 满足 $\\int_0^1f(x)\\,dx=0$、$\\int_0^1xf(x)\\,dx=0$。求它在开区间 $(0,1)$ 内不同零点数的最小值。 A. $0$   B. $1$   C. $2$   D. $3$   E. $4$",
+    "answer": "C. $2$",
+    "answerZh": "C．$2$",
+    "methods": [
+      {
+        "title": "Force two changes of sign and give an example",
+        "titleZh": "强制两次变号并构造达到下界的例子",
+        "topics": [
+          {
+            "en": "Sign changes",
+            "zh": "变号"
+          },
+          {
+            "en": "Definite integrals",
+            "zh": "定积分"
+          }
+        ],
+        "steps": [
+          "By linearity $\\int_0^1(x-c)f(x)\\,dx=0$ for every $c$. Since $f$ is continuous and not identically zero, its first zero integral forces a change of sign. If it changed sign only at $c$, then $(x-c)f(x)$ would have constant weak sign and be nonzero on an open subinterval, contradicting its zero integral. At least two sign changes, hence two distinct interior zeros, are necessary.",
+          "Take $f(x)=6x^2-6x+1$. The integrals are $2-3+1=0$ and $3/2-2+1/2=0$. Its two roots $(3\\pm\\sqrt3)/6$ are distinct and interior, so the lower bound is attained."
+        ],
+        "stepsZh": [
+          "由线性性，对任意 $c$ 都有 $\\int_0^1(x-c)f(x)\\,dx=0$。连续非零多项式若积分为零则必变号。若只在 $c$ 处变号，$(x-c)f(x)$ 将在全段同号或为零，且在某开区间不为零，其积分不可能为零。故至少需要两次变号，即至少两个不同内点零点。",
+          "取 $f(x)=6x^2-6x+1$。两积分分别为 $2-3+1=0$ 和 $3/2-2+1/2=0$。两个根 $(3\\pm\\sqrt3)/6$ 不同且均在开区间内，达到了下界。"
+        ]
+      }
+    ]
+  },
+  "11.16": {
+    "summary": "Inside the sides $BC,CA,AB$ of a nondegenerate triangle lie $P,Q,R$ respectively. If $BP:PC=CQ:QA=AR:RB=t:1$ with $t>0$, when do the segments $AP,BQ,CR$ have a common point? A. $1/2$   B. $2$   C. All positive $t$   D. No positive $t$   E. $1$",
+    "summaryZh": "在非退化三角形 $ABC$ 的边 $BC,CA,AB$ 内部分别取 $P,Q,R$。若 $BP:PC=CQ:QA=AR:RB=t:1$ 且 $t>0$，求使线段 $AP,BQ,CR$ 共点的 $t$。 A. $1/2$   B. $2$   C. 所有正数 $t$   D. 无正数 $t$   E. $1$",
+    "answer": "E. $1$",
+    "answerZh": "E．$1$",
+    "methods": [
+      {
+        "title": "Apply the cyclic product criterion",
+        "titleZh": "使用三条分点线的连乘判定",
+        "topics": [
+          {
+            "en": "Ceva’s theorem",
+            "zh": "塞瓦定理"
+          }
+        ],
+        "steps": [
+          "For interior side points, Ceva's theorem and its converse say that concurrency is equivalent to $(BP/PC)(CQ/QA)(AR/RB)=1$. The ratios in the question are already oriented cyclically.",
+          "Their product is $t^3$. The only positive solution to $t^3=1$ is $1$, when all three points are midpoints and the three segments are medians."
+        ],
+        "stepsZh": [
+          "对边上的内分点，由塞瓦定理及其逆定理，三线共点当且仅当 $(BP/PC)(CQ/QA)(AR/RB)=1$。题给三个比分别沿三边循环排列。",
+          "乘积为 $t^3$，$t^3=1$ 的唯一正解是 $1$。此时三点均为中点，三条线段正是三角形的中线。"
+        ]
+      }
+    ]
+  },
+  "11.17": {
+    "summary": "For which real pairs $(a,b)$ is $x^4+ax^3+bx^2+ax+1$ identically a square of a real polynomial? A. $b=a^2/4+2$   B. $b=a^2/4+2$ or $(a,b)=(0,-2)$   C. $b=a^2/4+2$ or $b=a^2/4-2$   D. $b\\ge a^2/4+2$   E. $b\\ge-2$",
+    "summaryZh": "对哪些实数对 $(a,b)$，$x^4+ax^3+bx^2+ax+1$ 是一个实系数多项式的完全平方？ A. $b=a^2/4+2$   B. $b=a^2/4+2$ 或 $(a,b)=(0,-2)$   C. $b=a^2/4+2$ 或 $b=a^2/4-2$   D. $b\\ge a^2/4+2$   E. $b\\ge-2$",
+    "answer": "B. $b=a^2/4+2$ or $(a,b)=(0,-2)$",
+    "answerZh": "B．$b=a^2/4+2$ 或 $(a,b)=(0,-2)$",
+    "methods": [
+      {
+        "title": "Compare the cubic and linear coefficients",
+        "titleZh": "比较三次项与一次项系数",
+        "topics": [
+          {
+            "en": "Perfect squares",
+            "zh": "完全平方"
+          },
+          {
+            "en": "Coefficient comparison",
+            "zh": "待定系数"
+          }
+        ],
+        "steps": [
+          "The square root polynomial must be quadratic and, up to sign, monic. Write it as $x^2+ux+v$. Squaring gives $2u=a$, $u^2+2v=b$, $2uv=a$, $v^2=1$.",
+          "When $v=1$, $u=a/2$ and $b=a^2/4+2$ suffice. When $v=-1$, matching $2u$ to $-2u$ forces $u=a=0$, $b=-2$, and the square is $(x^2-1)^2$. These exhaust the possibilities."
+        ],
+        "stepsZh": [
+          "平方根多项式必须为二次；必要时整体变号可令其首一，写为 $x^2+ux+v$。比较平方后的系数，得 $2u=a$、$u^2+2v=b$、$2uv=a$、$v^2=1$。",
+          "$v=1$ 时，取 $u=a/2$、$b=a^2/4+2$ 即满足。$v=-1$ 时，由 $2u=-2u$ 得 $u=a=0$、$b=-2$，确为 $(x^2-1)^2$。两种情形已穷尽。"
+        ]
+      }
+    ]
+  },
+  "11.18": {
+    "summary": "Three distinct nonzero real numbers sum to three and can be ordered into an arithmetic progression. Their reciprocals can also be ordered into an arithmetic progression, possibly in a different order. Find the product of the original numbers. A. $-3$   B. $2$   C. $6$   D. $-8$   E. $8$",
+    "summaryZh": "三个互异非零实数的和为三，适当排列后成等差数列。它们的倒数也可排列成等差数列，次序可与原来不同。求原来三个数的乘积。 A. $-3$   B. $2$   C. $6$   D. $-8$   E. $8$",
+    "answer": "D. $-8$",
+    "answerZh": "D．$-8$",
+    "methods": [
+      {
+        "title": "Distinguish possible middle reciprocals",
+        "titleZh": "区分倒数数列可能的中项",
+        "topics": [
+          {
+            "en": "Arithmetic means",
+            "zh": "等差中项"
+          },
+          {
+            "en": "Case analysis",
+            "zh": "分类讨论"
+          }
+        ],
+        "steps": [
+          "The middle original term is one, so the numbers are $1-d,1,1+d$ with $d\\ne0,\\pm1$. If $1$ is also the middle reciprocal, then $2=1/(1-d)+1/(1+d)=2/(1-d^2)$, giving the forbidden $d=0$.",
+          "Relabel the two ends if necessary so that $1/(1+d)$ is the middle reciprocal. The equation $2/(1+d)=1+1/(1-d)$ gives $2(1-d)=(2-d)(1+d)$, hence $d(d-3)=0$. Thus the numbers are $-2,1,4$; their reciprocals $-1/2,1/4,1$ do form a progression. Their original product is $-8$."
+        ],
+        "stepsZh": [
+          "原等差数列中项为一，三数可记为 $1-d,1,1+d$，且 $d\\ne0,\\pm1$。若倒数的中项也是一，则 $2=1/(1-d)+1/(1+d)=2/(1-d^2)$，推出不允许的 $d=0$。",
+          "必要时交换两端项，使倒数中项为 $1/(1+d)$。方程 $2/(1+d)=1+1/(1-d)$ 化为 $2(1-d)=(2-d)(1+d)$，即 $d(d-3)=0$。故三数为 $-2,1,4$，倒数按 $-1/2,1/4,1$ 排列确实等差，原数乘积为 $-8$。"
+        ]
+      }
+    ]
+  },
+  "11.19": {
+    "summary": "Positive integers $a,b$ are both nonsquares. A student supposes $r=\\sqrt a-\\sqrt b$ rational and derives $2r\\sqrt b=a-b-r^2$, then wishes to divide by $2r$. Which additional condition is both necessary and sufficient for the claimed irrationality and validates the division? The square root of a nonsquare positive integer is irrational. A. $a\\ne b$   B. $\\gcd(a,b)=1$   C. $ab$ is not a square   D. $a+b$ is not a square   E. Both integers are odd",
+    "summaryZh": "正整数 $a,b$ 都不是完全平方数。学生假设 $r=\\sqrt a-\\sqrt b$ 有理，推出 $2r\\sqrt b=a-b-r^2$，并想除以 $2r$。哪个附加条件既是所称无理性的充要条件，又能保证这一步除法合法？可使用非平方正整数的平方根为无理数这一事实。 A. $a\\ne b$   B. $\\gcd(a,b)=1$   C. $ab$ 不是完全平方数   D. $a+b$ 不是完全平方数   E. 两数都是奇数",
+    "answer": "A. $a\\ne b$",
+    "answerZh": "A．$a\\ne b$",
+    "methods": [
+      {
+        "title": "Check exactly when division is legitimate",
+        "titleZh": "确定何时能除以差值",
+        "topics": [
+          {
+            "en": "Irrationality proofs",
+            "zh": "无理性证明"
+          },
+          {
+            "en": "Necessary and sufficient conditions",
+            "zh": "充要条件"
+          }
+        ],
+        "steps": [
+          "If $a=b$ the difference is zero and therefore rational. So $a\\ne b$ is necessary. When $a\\ne b$, strict increase of the square root guarantees $r\\ne0$.",
+          "Under the rationality assumption, dividing gives $\\sqrt b=(a-b-r^2)/(2r)$ rational, since every quantity on the right is rational and the denominator is nonzero. This contradicts the nonsquare hypothesis on $b$, establishing sufficiency."
+        ],
+        "stepsZh": [
+          "若 $a=b$，两根式之差为零，是有理数。因此 $a\\ne b$ 为必要条件。若 $a\\ne b$，由平方根的严格递增性知 $r\\ne0$。",
+          "若假设 $r$ 有理，合法相除得 $\\sqrt b=(a-b-r^2)/(2r)$，右边各量有理且分母非零，所以 $\\sqrt b$ 有理，与 $b$ 非完全平方数矛盾，证得充分性。"
+        ]
+      }
+    ]
+  },
+  "11.20": {
+    "summary": "A real polynomial $P$ satisfies $P(x)+P(1-x)=x^2-x+1$ and $P(x)-P(-x)=2x$ for every real $x$. Find $P(2)$. A. $3/2$   B. $11/4$   C. $15/4$   D. $17/4$   E. Not uniquely determined",
+    "summaryZh": "实系数多项式 $P$ 对所有实数 $x$ 满足 $P(x)+P(1-x)=x^2-x+1$、$P(x)-P(-x)=2x$。求 $P(2)$。 A. $3/2$   B. $11/4$   C. $15/4$   D. $17/4$   E. 不能唯一确定",
+    "answer": "C. $15/4$",
+    "answerZh": "C．$15/4$",
+    "methods": [
+      {
+        "title": "Determine the even part by degree",
+        "titleZh": "由次数确定偶函数部分",
+        "topics": [
+          {
+            "en": "Polynomial symmetry",
+            "zh": "多项式对称性"
+          },
+          {
+            "en": "Degree comparison",
+            "zh": "次数比较"
+          }
+        ],
+        "steps": [
+          "Write $E(x)=P(x)-x$. The second identity makes $E$ even, and the first gives $E(x)+E(1-x)=x^2-x$. A nonconstant even polynomial has even degree, so the leading terms on the left add, rather than cancel. The right has degree two; hence $E$ has degree two.",
+          "Writing $E(x)=ux^2+v$ gives $2ux^2-2ux+u+2v=x^2-x$. Thus $u=1/2$, $v=-1/4$. This polynomial satisfies both identities, and $P(2)=2+2-1/4=15/4$."
+        ],
+        "stepsZh": [
+          "令 $E(x)=P(x)-x$。第二式说明 $E$ 为偶函数，第一式化为 $E(x)+E(1-x)=x^2-x$。非常数偶多项式的次数为偶数，故左边两项的最高次项相加时同号。右边为二次，因而 $E$ 必为二次。",
+          "令 $E(x)=ux^2+v$，得 $2ux^2-2ux+u+2v=x^2-x$。比较系数得 $u=1/2$、$v=-1/4$。此多项式确实满足两恒等式，$P(2)=2+2-1/4=15/4$。"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "9.1": {
+    "summary": "A curve crosses the horizontal axis at $0<a<b$, lies below it between $a,b$ and above it from $b$ to $c>b$. The shading is all area between the curve and the axis over $[a,c]$. Which three facts suffice to determine it? I. $f(x)=x^2+px+q$. II. $a=2$. III. $f(0)=5$. IV. $c=6$.   A. I, II, III   B. II, III, IV   C. I, III, IV   D. I, II, IV   E. No triple suffices",
+    "summaryZh": "曲线在横轴的 $0<a<b$ 两处穿过横轴，在 $a,b$ 间位于轴下，在 $b$ 至 $c>b$ 间位于轴上。阴影包括 $[a,c]$ 内曲线与横轴之间的全部面积。哪三条信息足以求面积？I. $f(x)=x^2+px+q$。II. $a=2$。III. $f(0)=5$。IV. $c=6$。   A. I, II, III   B. II, III, IV   C. I, III, IV   D. I, II, IV   E. 任取三条均不足",
+    "answer": "E. None of the four triples suffices.",
+    "answerZh": "E. 四种三条组合均不充分。",
+    "methods": [
+      {
+        "title": "Exhibit different admissible areas",
+        "titleZh": "构造不同的可行面积",
+        "topics": [
+          {
+            "en": "Sufficiency of information",
+            "zh": "信息的充分性"
+          }
+        ],
+        "steps": [
+          "For the monic quadratic with roots $2,5/2$, the intercept is $5$. I, II, III fix this curve, but moving $c>b$ changes the positive area. With $c=6$, the area for this curve is $139/8$, obtained from $-\\int_a^b f+\\int_b^6 f$.",
+          "For I, III, IV compare roots $(1,5)$ with $(2,5/2)$: both products are $5$, but the first area at $c=6$ is $13$. For I, II, IV compare roots $(2,4)$ with $(2,5/2)$: the former area is $8$.",
+          "For II, III, IV keep $f=(x-2)(x-5/2)$ or multiply it by $1+x^2$. This preserves the intercept, roots and signs but strictly increases the shaded area. Thus none of the triples determines the area."
+        ],
+        "stepsZh": [
+          "首一二次函数若两根为 $2,5/2$，纵截距便是 $5$。I、II、III 固定了此曲线，却允许改变 $c>b$，轴上方的面积因而会变。若取 $c=6$，由 $-\\int_a^b f+\\int_b^6 f$ 算得总面积为 $139/8$。",
+          "对 I、III、IV，可比较根为 $(1,5)$ 和 $(2,5/2)$ 的两条首一抛物线，根积都为 $5$，但前者在 $c=6$ 时面积为 $13$。对 I、II、IV，可比较根为 $(2,4)$ 与 $(2,5/2)$ 的两条，前者面积为 $8$。",
+          "对 II、III、IV，可用 $f=(x-2)(x-5/2)$，也可再乘以 $1+x^2$，纵截距、交点与符号均不变，阴影面积却严格增大。因此各组合都不能唯一确定面积。"
+        ]
+      }
+    ]
+  },
+  "9.2": {
+    "summary": "For real $x,y$, let $P$ mean $(x-y)^2\\le xy$ and $Q$ mean $xy\\ge0$. Classify $P$ as a condition for $Q$.",
+    "summaryZh": "对实数 $x,y$，设 $P$ 为 $(x-y)^2\\le xy$，$Q$ 为 $xy\\ge0$。说明 $P$ 相对于 $Q$ 的充分性与必要性。",
+    "answer": "Sufficient but not necessary.",
+    "answerZh": "充分不必要。",
+    "methods": [
+      {
+        "title": "Compare with zero",
+        "titleZh": "与零作比较",
+        "topics": [
+          {
+            "en": "Implications and counterexamples",
+            "zh": "蕴含与反例"
+          }
+        ],
+        "steps": [
+          "Under $P$, $xy\\ge(x-y)^2\\ge0$, so $P$ implies $Q$.",
+          "For $x=1,y=0$, $xy=0$ but $(x-y)^2=1>0$. Thus $Q$ does not imply $P$."
+        ],
+        "stepsZh": [
+          "由 $P$ 可得 $xy\\ge(x-y)^2\\ge0$，故 $P$ 推出 $Q$。",
+          "取 $x=1,y=0$，有 $xy=0$，却有 $(x-y)^2=1>0$。故 $Q$ 不能推出 $P$。"
+        ]
+      }
+    ]
+  },
+  "9.3": {
+    "summary": "Find $x$ if $\\log_3x+\\log_3(x^{1/2})+\\log_3(x^{1/4})+\\cdots=1$, with each exponent half the preceding one.",
+    "summaryZh": "已知 $\\log_3x+\\log_3(x^{1/2})+\\log_3(x^{1/4})+\\cdots=1$，后项中 $x$ 的指数为前项一半，求 $x$。",
+    "answer": "$x=\\sqrt3$.",
+    "answerZh": "$x=\\sqrt3$。",
+    "methods": [
+      {
+        "title": "Extract the common logarithm",
+        "titleZh": "提出公共对数因子",
+        "topics": [
+          {
+            "en": "Logarithms and geometric series",
+            "zh": "对数与等比级数"
+          }
+        ],
+        "steps": [
+          "The real domain is $x>0$, and the term with exponent $2^{-j}$ equals $2^{-j}\\log_3x$.",
+          "The series sums to $\\log_3x/(1-1/2)=2\\log_3x$. Equating to one yields $x=3^{1/2}$, which meets the domain."
+        ],
+        "stepsZh": [
+          "定义域为 $x>0$，指数为 $2^{-j}$ 的项等于 $2^{-j}\\log_3x$。",
+          "级数和为 $\\log_3x/(1-1/2)=2\\log_3x$。令其等于一，得 $x=3^{1/2}$，符合定义域。"
+        ]
+      }
+    ]
+  },
+  "9.4": {
+    "summary": "Over real $\\theta$, find the maximum of $(5\\cos^8(4\\theta+9)-8)^2$.",
+    "summaryZh": "当 $\\theta$ 取实数时，求 $(5\\cos^8(4\\theta+9)-8)^2$ 的最大值。",
+    "answer": "$64$.",
+    "answerZh": "$64$。",
+    "methods": [
+      {
+        "title": "Bound the inner expression first",
+        "titleZh": "先求括号内的范围",
+        "topics": [
+          {
+            "en": "Range of trigonometric expressions",
+            "zh": "三角式值域"
+          }
+        ],
+        "steps": [
+          "The eighth power of cosine takes all values in $[0,1]$. Hence the quantity before squaring runs from $-8$ to $-3$, with largest absolute value $8$.",
+          "The value $64$ is attained, for example at $4\\theta+9=\\pi/2$, when the cosine vanishes."
+        ],
+        "stepsZh": [
+          "余弦的八次幂可取遍 $[0,1]$，因此平方前的值在 $[-8,-3]$ 内，绝对值最大为 $8$。",
+          "取 $4\\theta+9=\\pi/2$ 即使余弦为零，故平方后的最大值 $64$ 确能取到。"
+        ]
+      }
+    ]
+  },
+  "9.5": {
+    "summary": "Find the positive radius $r$ for which $y=4-x^2$ and $x^2+y^2=r^2$ are tangent at two distinct off-axis points. Also consider the printed version in which the positions and number of contacts are unspecified.",
+    "summaryZh": "求使 $y=4-x^2$ 与 $x^2+y^2=r^2$ 在两个不同的非纵轴点相切的正半径 $r$。并讨论原题未说明切点个数与位置的情形。",
+    "answer": "Two off-axis contacts give $r=\\sqrt{15}/2$. With any tangency allowed, $r=4$ also qualifies.",
+    "answerZh": "两个非纵轴切点给出 $r=\\sqrt{15}/2$；若任意相切均可，还有 $r=4$。",
+    "methods": [
+      {
+        "title": "Analyse off-axis and axial contacts separately",
+        "titleZh": "分别考察非轴与轴上的接触",
+        "topics": [
+          {
+            "en": "Tangency and repeated roots",
+            "zh": "相切与重根"
+          }
+        ],
+        "steps": [
+          "On the parabola put $u=x^2\\ge0$. Then distance squared to the origin is $u+(4-u)^2=(u-7/2)^2+15/4$. At $x\\ne0$, tangency requires this distance squared to be stationary in $x$, which forces $u=7/2$.",
+          "The equality level $r^2=15/4$ is tangent at $x=\\pm\\sqrt{7/2},y=1/2$: both smooth curves have the same tangent since the radius points along the normal there.",
+          "At $x=0$ the parabola passes through $(0,4)$ with horizontal tangent. The radius-$4$ circle also has horizontal tangent there. These exhaust the possibilities since the derivative of distance squared is $4x(x^2-7/2)$."
+        ],
+        "stepsZh": [
+          "在抛物线上令 $u=x^2\\ge0$，到原点距离平方为 $u+(4-u)^2=(u-7/2)^2+15/4$。非纵轴处相切要求此距离平方对 $x$ 的导数为零，故 $u=7/2$。",
+          "此时 $r^2=15/4$，切点为 $x=\\pm\\sqrt{7/2},y=1/2$；半径沿抛物线法向，故两曲线有相同切线。",
+          "当 $x=0$ 时抛物线经过 $(0,4)$ 且切线水平，半径为 $4$ 的圆在此也有水平切线。因为距离平方的导数为 $4x(x^2-7/2)$，这些已穷尽可能。"
+        ]
+      }
+    ]
+  },
+  "9.6": {
+    "summary": "The base $RS$ of a rectangle $PQRS$ lies on the horizontal axis and has length less than $2\\sqrt6$. Its other two corners $P,Q$ lie on $y=6-x^2$. What is the greatest possible area?",
+    "summaryZh": "矩形 $PQRS$ 的底边 $RS$ 在横轴上，长度小于 $2\\sqrt6$，另外两顶点 $P,Q$ 在 $y=6-x^2$ 上。求最大面积。",
+    "answer": "$8\\sqrt2$.",
+    "answerZh": "$8\\sqrt2$。",
+    "methods": [
+      {
+        "title": "Use equal heights on the parabola",
+        "titleZh": "利用抛物线等高点",
+        "topics": [
+          {
+            "en": "Optimisation of area",
+            "zh": "面积最优化"
+          }
+        ],
+        "steps": [
+          "The top two distinct points have equal height, hence their coordinates are $(-t,6-t^2),(t,6-t^2)$, with $0<t<\\sqrt6$ from the width restriction. The area is $2t(6-t^2)$.",
+          "The derivative is $12-6t^2$, positive below $\\sqrt2$ and negative above. Thus the unique maximum is $2\\sqrt2(6-2)=8\\sqrt2$."
+        ],
+        "stepsZh": [
+          "两个顶点等高且不同，故其坐标为 $(-t,6-t^2),(t,6-t^2)$。由宽度限制得 $0<t<\\sqrt6$，面积为 $2t(6-t^2)$。",
+          "导数为 $12-6t^2$，在 $\\sqrt2$ 左侧为正，右侧为负。因此唯一最大值为 $2\\sqrt2(6-2)=8\\sqrt2$。"
+        ]
+      }
+    ]
+  },
+  "9.7": {
+    "summary": "Sum $\\sqrt{10}+\\sqrt{10^2}+\\sqrt{10^3}+\\cdots+\\sqrt{10^9}$.",
+    "summaryZh": "求 $\\sqrt{10}+\\sqrt{10^2}+\\sqrt{10^3}+\\cdots+\\sqrt{10^9}$。",
+    "answer": "$11111\\sqrt{10}+11110$.",
+    "answerZh": "$11111\\sqrt{10}+11110$。",
+    "methods": [
+      {
+        "title": "Separate odd and even powers",
+        "titleZh": "分开奇偶指数",
+        "topics": [
+          {
+            "en": "Powers and surds",
+            "zh": "幂与根式"
+          }
+        ],
+        "steps": [
+          "Even exponents give the four integers $10,100,1000,10000$, totalling $11110$.",
+          "Odd exponents give $\\sqrt{10}$ times $1,10,100,1000,10000$, whose coefficients total $11111$. Add the two contributions."
+        ],
+        "stepsZh": [
+          "偶数指数的四项是 $10,100,1000,10000$，和为 $11110$。",
+          "奇数指数各项是 $\\sqrt{10}$ 乘以 $1,10,100,1000,10000$，系数之和为 $11111$。合并两部分即得所求。"
+        ]
+      }
+    ]
+  },
+  "9.8": {
+    "summary": "Let $a_0=4$ and $a_{n+1}=a_n^2-a_n$ for $n\\ge0$. Which assertions hold? I. Some term is divisible by $9$. II. Some term is divisible by $10$. III. Some term is divisible by $22$.",
+    "summaryZh": "设 $a_0=4$，且 $a_{n+1}=a_n^2-a_n$（$n\\ge0$）。哪些说法成立？I. 有一项能被 $9$ 整除。II. 有一项能被 $10$ 整除。III. 有一项能被 $22$ 整除。",
+    "answer": "III only.",
+    "answerZh": "仅 III。",
+    "methods": [
+      {
+        "title": "Follow the short remainder cycles",
+        "titleZh": "跟踪余数循环",
+        "topics": [
+          {
+            "en": "Modular recurrences",
+            "zh": "递推数列的同余"
+          }
+        ],
+        "steps": [
+          "Modulo $9$, the update sends $4\\to3\\to6\\to3$, so all later residues alternate between $3$ and $6$. Zero never occurs.",
+          "Modulo $10$, the first update sends $4\\to2$ and $2\\mapsto2$. Hence II is false too.",
+          "The actual values start $4,12,132$; since $132=6\\cdot22$, III holds."
+        ],
+        "stepsZh": [
+          "模 $9$ 下递推给出 $4\\to3\\to6\\to3$，此后余数在 $3,6$ 间循环，永远不会出现零。",
+          "模 $10$ 时 $4\\to2$ 且 $2\\mapsto2$，因此 II 也不成立。",
+          "数列前三项为 $4,12,132$，而 $132=6\\cdot22$，故 III 成立。"
+        ]
+      }
+    ]
+  },
+  "9.9": {
+    "summary": "The monic cubic $f(x)=x^3+bx^2+cx+d$ has a stationary point at $x=0$, misses the origin, and has exactly two distinct real zeros $p,q$. Express $p+q$ in terms of $b$.",
+    "summaryZh": "首一三次函数 $f(x)=x^3+bx^2+cx+d$ 在 $x=0$ 处有驻点，图像不经过原点，恰有两个不同实根 $p,q$。用 $b$ 表示 $p+q$。",
+    "answer": "$-b/3$.",
+    "answerZh": "$-b/3$。",
+    "methods": [
+      {
+        "title": "Identify the double root first",
+        "titleZh": "先确定二重根",
+        "topics": [
+          {
+            "en": "Repeated roots and Vieta’s relations",
+            "zh": "重根与韦达定理"
+          }
+        ],
+        "steps": [
+          "Stationarity gives $c=0$ and missing the origin gives $d\\ne0$. A real cubic with precisely two distinct real roots has a repeated root. This root cannot be zero, and must satisfy $f'(x)=x(3x+2b)=0$, so it is $-2b/3$.",
+          "Counting multiplicity the three roots sum to $-b$. Removing one extra copy of the repeated root gives $p+q=-b-(-2b/3)=-b/3$."
+        ],
+        "stepsZh": [
+          "驻点条件给出 $c=0$，不经过原点给出 $d\\ne0$。实三次式恰有两个不同实根时，必有一个二重根。此根非零，且满足 $f'(x)=x(3x+2b)=0$，故为 $-2b/3$。",
+          "按重数计算，三根之和为 $-b$。减去多计的一份二重根得 $p+q=-b-(-2b/3)=-b/3$。"
+        ]
+      }
+    ]
+  },
+  "9.10": {
+    "summary": "A positive integer $M=\\prod p_i^{a_i}$ with distinct prime factors has $N=\\prod(a_i+1)$ positive divisors, including one. If $N=6$, which claims must be false? I. $M$ is a square. II. $M$ is a cube. III. $M$ is a fifth power.",
+    "summaryZh": "正整数 $M=\\prod p_i^{a_i}$ 的质因数互异，其正约数个数（含一）为 $N=\\prod(a_i+1)$。若 $N=6$，哪些命题一定为假？I. $M$ 是平方数。II. $M$ 是立方数。III. $M$ 是五次幂。",
+    "answer": "I and II only.",
+    "answerZh": "仅 I、II。",
+    "methods": [
+      {
+        "title": "Factorise the divisor count",
+        "titleZh": "分解约数个数",
+        "topics": [
+          {
+            "en": "Divisor counts",
+            "zh": "约数个数"
+          }
+        ],
+        "steps": [
+          "Omit primes with exponent zero. Then the only factorizations of six into integers greater than one are $6$ and $3\\cdot2$. Therefore $M$ has form $p^5$ or $p^2q$ with different primes.",
+          "Neither exponent pattern has all exponents even or all divisible by three. Thus no square or cube is possible. But $2^5$ has six divisors and is a fifth power."
+        ],
+        "stepsZh": [
+          "略去指数为零的素数。六分解为大于一的整数乘积只有 $6$ 和 $3\\cdot2$ 两种形式，故 $M$ 只能为 $p^5$ 或 $p^2q$，其中 $p,q$ 不同。",
+          "两类指数都不可能全为偶数或全是三的倍数，故均非平方、立方。反之 $2^5$ 有六个约数，确是五次幂。"
+        ]
+      }
+    ]
+  },
+  "9.11": {
+    "summary": "For real coefficients in $ax^2+by^2+cx+dy=e$, which individual conditions are necessary but insufficient for a real circle of positive radius? I. $a=b$. II. $c=d$. III. $e>0$.",
+    "summaryZh": "对实系数方程 $ax^2+by^2+cx+dy=e$，哪一条单独是其表示正半径实圆的必要不充分条件？I. $a=b$。II. $c=d$。III. $e>0$。",
+    "answer": "I only.",
+    "answerZh": "仅 I。",
+    "methods": [
+      {
+        "title": "Compare quadratic coefficients and give counterexamples",
+        "titleZh": "比较二次项系数并举反例",
+        "topics": [
+          {
+            "en": "Coordinate geometry of circles",
+            "zh": "圆的解析几何"
+          }
+        ],
+        "steps": [
+          "The squared-distance equation of a circle has equal nonzero coefficients of $x^2,y^2$. Equality alone does not suffice: $x^2+y^2=-1$ has no real points.",
+          "The circle $(x-2)^2+y^2=1$ expands to $x^2+y^2-4x=-3$, with $c\\ne d$ and $e<0$. This one example disproves necessity of both II and III."
+        ],
+        "stepsZh": [
+          "圆的距离平方方程中，$x^2,y^2$ 的系数必须相等且非零。仅系数相等还不够，例如 $x^2+y^2=-1$ 没有实点。",
+          "圆 $(x-2)^2+y^2=1$ 展开为 $x^2+y^2-4x=-3$，其中 $c\\ne d$ 且 $e<0$。同一例子表明 II、III 均不必要。"
+        ]
+      }
+    ]
+  },
+  "9.12": {
+    "summary": "A five-term sequence starts at $a_1=1$ and obeys $a_{n+1}=\\pm2a_n$ at each step. For example $1,-2,-4,8,16$ sums to $19$. How many such sequences have sum strictly below $19$?",
+    "summaryZh": "五项数列以 $a_1=1$ 开始，每一步有 $a_{n+1}=\\pm2a_n$。例如 $1,-2,-4,8,16$ 的和为 $19$。有多少个数列的和严格小于 $19$？",
+    "answer": "$12$.",
+    "answerZh": "$12$ 个。",
+    "methods": [
+      {
+        "title": "Start with all signs negative",
+        "titleZh": "从全负号情形出发",
+        "topics": [
+          {
+            "en": "Binary subset sums",
+            "zh": "二进制子集和"
+          }
+        ],
+        "steps": [
+          "After the first term the absolute values are $2,4,8,16$ and each sign is independently achievable. Making all four negative gives total $-29$.",
+          "Flipping a sign adds $4,8,16$ or $32$. Hence every sum is $-29+4j$ for exactly one $j\\in\\{0,1,\\ldots,15\\}$ by binary expansion.",
+          "Strict inequality gives $4j<48$, so precisely $j=0,\\ldots,11$ qualify."
+        ],
+        "stepsZh": [
+          "后四项绝对值为 $2,4,8,16$，每一项的符号都可独立指定。全取负号时总和为 $-29$。",
+          "翻转某项符号会增加 $4,8,16$ 或 $32$。由二进制表示，所有总和为 $-29+4j$，每个 $j\\in\\{0,1,\\ldots,15\\}$ 对应唯一数列。",
+          "严格小于 $19$ 等价于 $4j<48$，故 $j=0,\\ldots,11$ 共十二种。"
+        ]
+      }
+    ]
+  },
+  "9.13": {
+    "summary": "Use the composite trapezium rule with seven equal strips to estimate the area under $y=5^x$ on $[0,7\\log_5 2]$. If this estimate is $k\\log_5 2$, find $k$.",
+    "summaryZh": "用七个等宽小梯形估算 $y=5^x$ 在 $[0,7\\log_5 2]$ 上的曲边梯形面积。若此估值写作 $k\\log_5 2$，求 $k$。",
+    "answer": "$k=381/2$.",
+    "answerZh": "$k=381/2$。",
+    "methods": [
+      {
+        "title": "Read the geometric sequence of heights",
+        "titleZh": "写出等比数列形式的高度",
+        "topics": [
+          {
+            "en": "Composite trapezium rule",
+            "zh": "复合梯形公式"
+          }
+        ],
+        "steps": [
+          "The strip width is $h=\\log_52$, so the eight ordinates $5^{jh}$ equal $2^j$ for $j=0,\\ldots,7$.",
+          "The two endpoints carry half weight. The estimate is $h[(1+128)/2+2+4+8+16+32+64]=(381/2)h$."
+        ],
+        "stepsZh": [
+          "步长为 $h=\\log_52$，所以八个节点的纵坐标 $5^{jh}$ 等于 $2^j$，其中 $j=0,\\ldots,7$。",
+          "梯形公式中两个端点权重各为一半，估值为 $h[(1+128)/2+2+4+8+16+32+64]=(381/2)h$。"
+        ]
+      }
+    ]
+  },
+  "9.14": {
+    "summary": "For a real polynomial $p$ and real $a$, $P$ says $(x-a)^2$ divides $p(x)$, and $Q$ says the graph has a stationary point at $x=a$. Classify $P$ as a condition for $Q$.",
+    "summaryZh": "设 $p$ 为实多项式，$a$ 为实数。$P$ 为 $(x-a)^2$ 整除 $p(x)$，$Q$ 为函数在 $x=a$ 处有驻点。判断 $P$ 相对于 $Q$ 的充分性与必要性。",
+    "answer": "Sufficient but not necessary.",
+    "answerZh": "充分不必要。",
+    "methods": [
+      {
+        "title": "Differentiate the factorisation",
+        "titleZh": "对因式分解式求导",
+        "topics": [
+          {
+            "en": "Repeated factors and derivatives",
+            "zh": "重因式与导数"
+          }
+        ],
+        "steps": [
+          "If $p=(x-a)^2h$, the product rule gives $p'=2(x-a)h+(x-a)^2h'$. Thus $p'(a)=0$ and $Q$ follows.",
+          "Take $p=(x-a)^2+1$. Its derivative vanishes at $a$ but $p(a)=1$, so even one factor $x-a$ is absent. This refutes necessity."
+        ],
+        "stepsZh": [
+          "若 $p=(x-a)^2h$，由乘积求导法则得 $p'=2(x-a)h+(x-a)^2h'$，故 $p'(a)=0$，推出 $Q$。",
+          "取 $p=(x-a)^2+1$，它在 $a$ 处导数为零，但 $p(a)=1$，连因式 $x-a$ 都没有，表明 $P$ 不必要。"
+        ]
+      }
+    ]
+  },
+  "9.15": {
+    "summary": "Evaluate $\\sum_{k=1}^{10}\\sum_{r=1}^{9}(-1)^{rk}$.",
+    "summaryZh": "计算 $\\sum_{k=1}^{10}\\sum_{r=1}^{9}(-1)^{rk}$。",
+    "answer": "$40$.",
+    "answerZh": "$40$。",
+    "methods": [
+      {
+        "title": "Sort the outer index by parity",
+        "titleZh": "按外层指标的奇偶性分类",
+        "topics": [
+          {
+            "en": "Parity in double sums",
+            "zh": "二重求和的奇偶性"
+          }
+        ],
+        "steps": [
+          "Even $k$ give nine positive ones each. For odd $k$ the inner terms alternate starting and ending at $-1$, so the sum is $-1$.",
+          "There are five $k$ of each parity. Summing gives $5\\cdot9-5=40$."
+        ],
+        "stepsZh": [
+          "当 $k$ 为偶数时内层九项全为一；当 $k$ 为奇数时内层正负交替，首尾都是 $-1$，和为 $-1$。",
+          "两类 $k$ 各有五个，因此总和为 $5\\cdot9-5=40$。"
+        ]
+      }
+    ]
+  },
+  "9.16": {
+    "summary": "For real $x,y$ related by $x=(3y^2-1)/(2\\sqrt3\\,y^2-(2-\\sqrt3)y-1)$ with nonzero denominator, express $y$ in terms of $x$ and retain the valid domain.",
+    "summaryZh": "实数 $x,y$ 满足 $x=(3y^2-1)/(2\\sqrt3\\,y^2-(2-\\sqrt3)y-1)$，分母非零。求用 $x$ 表示 $y$ 的公式，并保留有效定义域。",
+    "answer": "$y=(1-x)/(2x-\\sqrt3)$, with $x\\notin\\{\\sqrt3/2,\\,2\\sqrt3/(2+\\sqrt3)\\}$.",
+    "answerZh": "$y=(1-x)/(2x-\\sqrt3)$，其中 $x\\notin\\{\\sqrt3/2,\\,2\\sqrt3/(2+\\sqrt3)\\}$。",
+    "methods": [
+      {
+        "title": "Preserve the cancelled denominator factor",
+        "titleZh": "保留被约去因式的限制",
+        "topics": [
+          {
+            "en": "Rational inverses and excluded values",
+            "zh": "有理函数求逆与禁值"
+          }
+        ],
+        "steps": [
+          "The original denominator is $(\\sqrt3 y-1)(2y+1)$ and the numerator is $(\\sqrt3 y-1)(\\sqrt3 y+1)$. Thus $y\\ne1/\\sqrt3,-1/2$ and $x=(\\sqrt3 y+1)/(2y+1)$.",
+          "Rearrangement gives $(2x-\\sqrt3)y=1-x$. At $x=\\sqrt3/2$ this is inconsistent, and otherwise gives $y=(1-x)/(2x-\\sqrt3)$.",
+          "Substituting the cancelled value $y=1/\\sqrt3$ in the reduced relation yields the excluded input $x=2\\sqrt3/(2+\\sqrt3)$. The inverse can never yield $y=-1/2$, since that would require $2=\\sqrt3$. These are all exclusions."
+        ],
+        "stepsZh": [
+          "原分母为 $(\\sqrt3y-1)(2y+1)$，分子为 $(\\sqrt3y-1)(\\sqrt3y+1)$。故 $y\\ne1/\\sqrt3,-1/2$，且 $x=(\\sqrt3y+1)/(2y+1)$。",
+          "整理得 $(2x-\\sqrt3)y=1-x$。当 $x=\\sqrt3/2$ 时此式矛盾，其余情形下有 $y=(1-x)/(2x-\\sqrt3)$。",
+          "被约去的禁值 $y=1/\\sqrt3$ 在简化式中对应 $x=2\\sqrt3/(2+\\sqrt3)$，必须排除。逆公式不可能取值 $-1/2$，否则要求 $2=\\sqrt3$。因此禁值已齐全。"
+        ]
+      }
+    ]
+  },
+  "9.17": {
+    "summary": "Let $f(x)=32^{x^2/(x^2+1)}$ for real $x$. Test I. Every $f(x)<32$. II. If $f(x)=1$, then $x=0$. III. If $x=2$, then $f(x)=16$.",
+    "summaryZh": "设 $f(x)=32^{x^2/(x^2+1)}$，$x$ 为实数。判断 I. 对所有 $x$，$f(x)<32$。II. 若 $f(x)=1$，则 $x=0$。III. 若 $x=2$，则 $f(x)=16$。",
+    "answer": "I, II and III.",
+    "answerZh": "I、II、III 均成立。",
+    "methods": [
+      {
+        "title": "Bound the exponent and evaluate special inputs",
+        "titleZh": "估计指数并代入特值",
+        "topics": [
+          {
+            "en": "Exponents and implications",
+            "zh": "指数与蕴含"
+          }
+        ],
+        "steps": [
+          "The exponent $u=1-1/(x^2+1)$ satisfies $0\\le u<1$, so $1\\le32^u<32$. Equality to one requires $u=0$, which forces $x=0$. This proves I and II.",
+          "At $x=2$ we get $u=4/5$ and $32^{4/5}=2^4=16$, proving III. The implication requires only this direction; $x=-2$ also gives the same value."
+        ],
+        "stepsZh": [
+          "指数 $u=1-1/(x^2+1)$ 满足 $0\\le u<1$，故 $1\\le32^u<32$。若函数值等于一，则指数为零，只能 $x=0$，故 I、II 成立。",
+          "当 $x=2$ 时 $u=4/5$，所以 $32^{4/5}=2^4=16$，证明 III。这里仅要求该方向，$x=-2$ 也有相同函数值。"
+        ]
+      }
+    ]
+  },
+  "9.18": {
+    "summary": "For $f(x)=\\int_0^x\\sin(t^2)\\,dt$, find all $x\\in(0,\\pi)$ with $f'(x)>0$.",
+    "summaryZh": "设 $f(x)=\\int_0^x\\sin(t^2)\\,dt$，求 $(0,\\pi)$ 中满足 $f'(x)>0$ 的所有 $x$。",
+    "answer": "$(0,\\sqrt\\pi)\\cup(\\sqrt{2\\pi},\\sqrt{3\\pi})$.",
+    "answerZh": "$(0,\\sqrt\\pi)\\cup(\\sqrt{2\\pi},\\sqrt{3\\pi})$。",
+    "methods": [
+      {
+        "title": "Locate the positive sine intervals",
+        "titleZh": "确定正弦为正的区间",
+        "topics": [
+          {
+            "en": "Fundamental theorem of calculus",
+            "zh": "微积分基本定理"
+          }
+        ],
+        "steps": [
+          "The integrand is continuous, so $f'(x)=\\sin(x^2)$. The angle $u=x^2$ runs from zero to $\\pi^2$ with $3\\pi<\\pi^2<4\\pi$.",
+          "In that range sine is positive exactly on $(0,\\pi)$ and $(2\\pi,3\\pi)$. The positive square root preserves order and gives the stated intervals, with all endpoints excluded."
+        ],
+        "stepsZh": [
+          "被积函数连续，由微积分基本定理得 $f'(x)=\\sin(x^2)$。角 $u=x^2$ 在零和 $\\pi^2$ 之间变化，而 $3\\pi<\\pi^2<4\\pi$。",
+          "在此范围中，正弦恰在 $(0,\\pi)$ 和 $(2\\pi,3\\pi)$ 为正。由于 $x>0$，开正平方根保持次序，得到所列开区间。"
+        ]
+      }
+    ]
+  },
+  "9.19": {
+    "summary": "In an acute triangle $RQS$, $T$ lies on side $QS$ and $\\angle QRT=\\angle SRT$. Express $QT/TS$ in terms of the angles at $Q$ and $S$.",
+    "summaryZh": "在锐角三角形 $RQS$ 中，$T$ 在边 $QS$ 上，且 $\\angle QRT=\\angle SRT$。用 $Q,S$ 两处的角表示 $QT/TS$。",
+    "answer": "$\\sin S/\\sin Q$.",
+    "answerZh": "$\\sin S/\\sin Q$。",
+    "methods": [
+      {
+        "title": "Relate adjacent sides to opposite angles",
+        "titleZh": "把邻边比换成对角正弦比",
+        "topics": [
+          {
+            "en": "Angle-bisector theorem",
+            "zh": "角平分线定理"
+          }
+        ],
+        "steps": [
+          "Since $RT$ is the internal angle bisector, $QT/TS=RQ/RS$.",
+          "By the sine rule in $RQS$, the sides $RQ,RS$ are proportional to the sines of their opposite angles $S,Q$. Thus the ratio is $\\sin S/\\sin Q$."
+        ],
+        "stepsZh": [
+          "由于 $RT$ 是内角平分线，故 $QT/TS=RQ/RS$。",
+          "在三角形 $RQS$ 中用正弦定理，$RQ,RS$ 分别与对角 $S,Q$ 的正弦成正比，所求比值为 $\\sin S/\\sin Q$。"
+        ]
+      }
+    ]
+  },
+  "9.20": {
+    "summary": "Sketch $y=\\lvert x-\\lvert x-1\\rvert\\rvert$ on the real line.",
+    "summaryZh": "在实数轴上画出 $y=\\lvert x-\\lvert x-1\\rvert\\rvert$ 的图像。",
+    "answer": "A descending ray of slope $-2$ ends at $(1/2,0)$, a segment rises to $(1,1)$, and a horizontal ray continues right.",
+    "answerZh": "斜率为 $-2$ 的左侧射线降至 $(1/2,0)$，接着线段上升至 $(1,1)$，随后向右水平延伸。",
+    "methods": [
+      {
+        "title": "Resolve both absolute values",
+        "titleZh": "逐层去绝对值",
+        "topics": [
+          {
+            "en": "Piecewise linear graphs",
+            "zh": "分段线性图像"
+          }
+        ],
+        "steps": [
+          "For $x\\ge1$ the inner modulus is $x-1$ and the outer expression is constantly one.",
+          "For $x<1$ the inner modulus is $1-x$, giving $|2x-1|$. This is $1-2x$ when $x<1/2$ and $2x-1$ when $1/2\\le x<1$.",
+          "Join the pieces at $(1/2,0)$ and $(1,1)$, with no gaps. The left branch crosses the vertical axis at $(0,1)$."
+        ],
+        "stepsZh": [
+          "当 $x\\ge1$ 时内层绝对值为 $x-1$，整个表达式恒为一。",
+          "当 $x<1$ 时内层为 $1-x$，故函数值为 $|2x-1|$。在 $x<1/2$ 处为 $1-2x$，在 $1/2\\le x<1$ 处为 $2x-1$。",
+          "在 $(1/2,0)$ 和 $(1,1)$ 处连续连接各部分。左侧分支经过纵截点 $(0,1)$。"
+        ]
+      }
+    ]
+  },
+  "9.21": {
+    "summary": "For a real function on all of $\\mathbb R$, count distinct intersections with either coordinate axis, touching included and the origin counted once. Which individual conditions guarantee exactly one such point for $y=f(x)$? I. $y=|f(x)|$ meets the axes once. II. $y=f(|x|)$ meets them once. III. $|y|=f(x)$ meets them twice.",
+    "summaryZh": "设 $f$ 定义在所有实数上，统计图像与任一坐标轴的不同公共点，相切计入，原点只算一次。哪条条件单独能保证 $y=f(x)$ 的这种公共点恰有一个？I. $y=|f(x)|$ 与两轴共交一次。II. $y=f(|x|)$ 共交一次。III. $|y|=f(x)$ 共交两次。",
+    "answer": "I only.",
+    "answerZh": "仅 I。",
+    "methods": [
+      {
+        "title": "Test whether each transformation preserves intercepts",
+        "titleZh": "比较各变换前后的轴截点",
+        "topics": [
+          {
+            "en": "Graph transformations",
+            "zh": "函数图像变换"
+          }
+        ],
+        "steps": [
+          "Taking $|f(x)|$ reflects negative heights upwards and preserves all zeros. The single vertical-axis intercept is the origin for both graphs or for neither, so the number is unchanged. I suffices.",
+          "Taking $f=x+1$ gives two intercepts, while $|x|+1$ has only one. Thus II fails.",
+          "For $f=x^2-2$, the relation $|y|=f(x)$ has axis points only at $(\\pm\\sqrt2,0)$, but $y=f(x)$ has the additional $(0,-2)$. Thus III fails."
+        ],
+        "stepsZh": [
+          "对函数值取绝对值会把负高度向上反射，所有零点不变。两个图像的纵截点同时是或同时不是原点，因此公共点数不变，I 充分。",
+          "取 $f=x+1$，原图像有两个轴截点，而 $|x|+1$ 只有一个，故 II 不充分。",
+          "若 $f=x^2-2$，则 $|y|=f(x)$ 只有 $(\\pm\\sqrt2,0)$ 两个轴上点，$y=f(x)$ 却另含 $(0,-2)$，故 III 也不充分。"
+        ]
+      }
+    ]
+  },
+  "9.22": {
+    "summary": "Every positive integer labels a red or green tile. Whenever $n\\ge99$ and tile $n$ is red, tile $n+2$ is red. Which implications must hold? I. For $n\\ge99$, red at $n+2$ implies red at $n+100$. II. For $n\\ge99$, red at $n$ implies red at $n-2$. III. For positive $n\\le99$, green at $n$ implies green at $n+2$.",
+    "summaryZh": "正整数各对应一块红砖或绿砖。规则是当 $n\\ge99$ 且 $n$ 号砖为红色时，$n+2$ 号砖也为红色。哪些推论必然成立？I. 当 $n\\ge99$ 时 $n+2$ 红推出 $n+100$ 红。II. 当 $n\\ge99$ 时 $n$ 红推出 $n-2$ 红。III. 当正整数 $n\\le99$ 时 $n$ 绿推出 $n+2$ 绿。",
+    "answer": "I only.",
+    "answerZh": "仅 I。",
+    "methods": [
+      {
+        "title": "Follow the permitted direction",
+        "titleZh": "沿规则允许的方向推演",
+        "topics": [
+          {
+            "en": "Iteration of implications",
+            "zh": "蕴含的迭代"
+          }
+        ],
+        "steps": [
+          "From red at $n+2$ with $n\\ge99$, apply the rule 49 times to reach $n+100$. This establishes I.",
+          "Colour exactly $101,103,105,\\ldots$ red and all other positive tiles green. This satisfies the rule but II fails at $n=101$ and III fails at $n=99$."
+        ],
+        "stepsZh": [
+          "若 $n\\ge99$ 且 $n+2$ 红，则可连续应用规则 49 次，到达 $n+100$，故 I 成立。",
+          "令 $101,103,105,\\ldots$ 恰为所有红砖，其他砖均为绿色。这种配色符合规则，却使 II 在 $n=101$ 时为假、III 在 $n=99$ 时为假。"
+        ]
+      }
+    ]
+  },
+  "9.23": {
+    "summary": "In a simple quadrilateral $ABCD$ with vertices listed anticlockwise, $AB\\parallel CD$. Which individual conditions are necessary but not sufficient for it to be a parallelogram? I. $AC=BD$. II. $AD=BC$. III. $AB=CD$.",
+    "summaryZh": "简单四边形 $ABCD$ 的顶点按逆时针顺序排列，且 $AB\\parallel CD$。以下哪些条件单独是它成为平行四边形的必要不充分条件？I. $AC=BD$。II. $AD=BC$。III. $AB=CD$。",
+    "answer": "II only.",
+    "answerZh": "仅 II。",
+    "methods": [
+      {
+        "title": "Check necessity separately from sufficiency",
+        "titleZh": "分开检验必要性和充分性",
+        "topics": [
+          {
+            "en": "Parallelogram criteria",
+            "zh": "平行四边形判定"
+          }
+        ],
+        "steps": [
+          "An oblique parallelogram can have unequal diagonals: adjacent vectors $(2,0),(1,1)$ yield diagonal lengths $\\sqrt{10}$ and $\\sqrt2$. I is not necessary.",
+          "Equal opposite sides make II necessary. The trapezium with ordered vertices $(0,0),(4,0),(3,1),(1,1)$ has equal legs and unequal parallel bases, so II is insufficient.",
+          "III is necessary and, with the stated parallelism and cyclic vertex order, sufficient: $\\overrightarrow{AB}=\\overrightarrow{DC}$ forces $\\overrightarrow{AD}=\\overrightarrow{BC}$. Thus it does not fit the requested class."
+        ],
+        "stepsZh": [
+          "斜平行四边形的对角线可以不等长，例如邻边向量取 $(2,0),(1,1)$，两对角线长为 $\\sqrt{10}$ 和 $\\sqrt2$，故 I 不必要。",
+          "平行四边形对边相等，故 II 必要。顺次取 $(0,0),(4,0),(3,1),(1,1)$ 得两腰相等、两底不等的梯形，说明 II 不充分。",
+          "III 必要，且结合给定平行关系与顶点顺序还充分，因为 $\\overrightarrow{AB}=\\overrightarrow{DC}$ 推出 $\\overrightarrow{AD}=\\overrightarrow{BC}$，故 III 不符合要求。"
+        ]
+      }
+    ]
+  },
+  "9.24": {
+    "summary": "For real $a,b,c$ with $b\\ne0$, find the stationary abscissa of $f(x)=a-(bx+c)^2$ and say whether the stationary point is a maximum or minimum.",
+    "summaryZh": "给定实数 $a,b,c$ 且 $b\\ne0$，求 $f(x)=a-(bx+c)^2$ 的驻点横坐标，并判断是极大还是极小。",
+    "answer": "The unique stationary point is a global maximum at $x=-c/b$, of value $a$.",
+    "answerZh": "唯一驻点为全局最大值点，横坐标 $x=-c/b$，函数值 $a$。",
+    "methods": [
+      {
+        "title": "Use the nonnegative square",
+        "titleZh": "利用平方非负",
+        "topics": [
+          {
+            "en": "Completing the square",
+            "zh": "完全平方式"
+          }
+        ],
+        "steps": [
+          "The subtracted square is nonnegative, so $f(x)\\le a$. Equality holds only when $bx+c=0$, or $x=-c/b$.",
+          "Differentiating gives $f'(x)=-2b(bx+c)$, zero only at that same input because $b\\ne0$. This confirms the unique stationary point."
+        ],
+        "stepsZh": [
+          "减去的平方非负，故 $f(x)\\le a$，且仅当 $bx+c=0$ 即 $x=-c/b$ 时取等号。",
+          "求导得 $f'(x)=-2b(bx+c)$，由 $b\\ne0$ 知其仅在上述横坐标处为零，故这是唯一驻点。"
+        ]
+      }
+    ]
+  },
+  "9.25": {
+    "summary": "Evaluate $\\sum_{a=0}^{\\infty}2^{5-2a}$.",
+    "summaryZh": "计算 $\\sum_{a=0}^{\\infty}2^{5-2a}$。",
+    "answer": "$128/3$.",
+    "answerZh": "$128/3$。",
+    "methods": [
+      {
+        "title": "Read the ratio from the exponent step",
+        "titleZh": "从指数的变化读出公比",
+        "topics": [
+          {
+            "en": "Infinite geometric series",
+            "zh": "无穷等比级数"
+          }
+        ],
+        "steps": [
+          "At $a=0$ the first term is $2^5=32$. Increasing $a$ by one decreases the exponent by two, so each term is $1/4$ of its predecessor.",
+          "The ratio has magnitude below one; the infinite sum is $32/(1-1/4)=128/3$."
+        ],
+        "stepsZh": [
+          "$a=0$ 时首项为 $2^5=32$。当 $a$ 增加一时指数减少二，故新项等于前一项的 $1/4$。",
+          "公比的绝对值小于一，故无穷和为 $32/(1-1/4)=128/3$。"
+        ]
+      }
+    ]
+  },
+  "9.26": {
+    "summary": "Let $p=q^n+1$ be prime for positive integers $q,n$ and require $p,q\\le11$. How many distinct ordered pairs $(p,q)$ can occur, counting each pair only once?",
+    "summaryZh": "设 $q,n$ 为正整数，$p=q^n+1$ 为素数，且 $p,q\\le11$。可取多少个不同的有序对 $(p,q)$？同一对只计一次。",
+    "answer": "Six pairs: $(2,1),(3,2),(5,2),(5,4),(7,6),(11,10)$.",
+    "answerZh": "共六对：$(2,1),(3,2),(5,2),(5,4),(7,6),(11,10)$。",
+    "methods": [
+      {
+        "title": "Bound the power and separate parity",
+        "titleZh": "限制幂的大小并按奇偶分类",
+        "topics": [
+          {
+            "en": "Elementary number theory",
+            "zh": "初等数论"
+          }
+        ],
+        "steps": [
+          "Since $q^n\\le10$, $q=1$ contributes only $(2,1)$ regardless of $n$. Any odd $q>1$ makes $p$ even and larger than two, so no such $q$ works.",
+          "For $q=2$ the possible powers are $2,4,8$, leading to primes $3,5$ and composite $9$. For even $q=4,6,8,10$ only $n=1$ fits the bound, and $q+1$ gives respectively $5,7,9,11$.",
+          "Combining the valid results yields the six pairs listed."
+        ],
+        "stepsZh": [
+          "因为 $q^n\\le10$，$q=1$ 时无论 $n$ 为何都只得到 $(2,1)$。奇数 $q>1$ 会使 $p$ 成为大于二的偶数，故不可能为素数。",
+          "当 $q=2$，可能幂为 $2,4,8$，分别给出素数 $3,5$ 和合数 $9$。其余偶数 $q=4,6,8,10$ 在界内只能取 $n=1$，$q+1$ 依次为 $5,7,9,11$。",
+          "合并可行结果，恰得列出的六对。"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "5.1": {
+    "summary": "A triangle has interior angles $0^\\circ<A<B<C<180^\\circ$. Which comparisons must hold? I. $\\sin A<\\sin B<\\sin C$. II. $\\cos A>\\cos B>\\cos C$. III. $\\tan A<\\tan B<\\tan C$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "三角形的内角满足 $0^\\circ<A<B<C<180^\\circ$。哪些比较必然成立？I．$\\sin A<\\sin B<\\sin C$。II．$\\cos A>\\cos B>\\cos C$。III．$\\tan A<\\tan B<\\tan C$。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "E. I and II only",
+    "answerZh": "E．仅 I、II",
+    "methods": [
+      {
+        "title": "Use side lengths to order the sines",
+        "titleZh": "利用对边长比较正弦值",
+        "topics": [
+          {
+            "en": "Sine rule",
+            "zh": "正弦定理"
+          },
+          {
+            "en": "Trigonometric monotonicity",
+            "zh": "三角函数的单调性"
+          }
+        ],
+        "steps": [
+          "Larger angles face longer sides, so $a<b<c$. The sine rule gives $\\sin A:\\sin B:\\sin C=a:b:c$, proving I even if $C$ is obtuse.",
+          "Cosine decreases throughout $(0^\\circ,180^\\circ)$, proving II. But the triangle with angles $20^\\circ,30^\\circ,130^\\circ$ has positive $\\tan B$ and negative $\\tan C$. Thus III fails."
+        ],
+        "stepsZh": [
+          "大角对大边，故对边长满足 $a<b<c$。由正弦定理得 $\\sin A:\\sin B:\\sin C=a:b:c$，即使 $C$ 为钝角，I 也成立。",
+          "余弦在 $(0^\\circ,180^\\circ)$ 上严格递减，故 II 成立。而在角为 $20^\\circ,30^\\circ,130^\\circ$ 的三角形中，$\\tan B$ 为正，$\\tan C$ 为负，故 III 不必成立。"
+        ]
+      },
+      {
+        "title": "Compare supplementary angles directly",
+        "titleZh": "直接比较补角的正弦",
+        "topics": [
+          {
+            "en": "Supplementary angles",
+            "zh": "补角的正弦"
+          }
+        ],
+        "steps": [
+          "Since $A<B<C$ and $A+B+C=180^\\circ$, both $A$ and $B$ are acute; their sines increase in the same order. If $C\\le90^\\circ$ the same monotonicity compares $B,C$.",
+          "If $C>90^\\circ$, then $180^\\circ-C=A+B$ is acute and larger than $B$. Thus $\\sin C=\\sin(A+B)>\\sin B$. Cosine decreases on the full angle range. Tangent changes sign from an acute to an obtuse angle, so III can fail."
+        ],
+        "stepsZh": [
+          "由 $A<B<C$ 且内角和为 $180^\\circ$ 可知 $A,B$ 都是锐角，正弦值依次增大。如果 $C\\le90^\\circ$，同样可比较 $B,C$。",
+          "若 $C>90^\\circ$，其补角 $180^\\circ-C=A+B$ 为锐角且大于 $B$，故 $\\sin C=\\sin(A+B)>\\sin B$。余弦在整个内角取值范围内递减。正切在锐角与钝角处符号相反，故 III 可以不成立。"
+        ]
+      }
+    ]
+  },
+  "5.2": {
+    "summary": "A circle centred at the origin is tangent at $(4,2)$ to a line meeting both positive axes. Find the total shaded area inside the first-quadrant triangle bounded by the line and the axes but outside the circle (include both sides of the tangency point). A. $2\\sqrt5\\pi$   B. $25-5\\pi$   C. $28-5\\pi$   D. $25-2\\sqrt5\\pi$   E. $30-2\\sqrt5\\pi$",
+    "summaryZh": "圆心在原点的圆与一条直线切于 $(4,2)$，此直线与两坐标轴的正半轴相交。求图示阴影的总面积，即第一象限内直线与两轴所围三角形中、位于圆外的两部分面积之和。 A. $2\\sqrt5\\pi$   B. $25-5\\pi$   C. $28-5\\pi$   D. $25-2\\sqrt5\\pi$   E. $30-2\\sqrt5\\pi$",
+    "answer": "B. $25-5\\pi$",
+    "answerZh": "B．$25-5\\pi$",
+    "methods": [
+      {
+        "title": "Subtract the first-quadrant disk from its enclosing triangle",
+        "titleZh": "用三角形面积减去四分之一圆面积",
+        "topics": [
+          {
+            "en": "Tangent to a circle",
+            "zh": "圆的切线"
+          },
+          {
+            "en": "Composite area",
+            "zh": "组合图形面积"
+          }
+        ],
+        "steps": [
+          "The radius has slope $2/4=1/2$ and squared length $4^2+2^2=20$. The perpendicular tangent is $y-2=-2(x-4)$, meeting the axes at $(5,0)$ and $(0,10)$.",
+          "The whole disk lies on the origin's side of the tangent, so its first-quadrant quarter lies inside that triangle. The required difference is $5\\cdot10/2-\\pi(20)/4=25-5\\pi$."
+        ],
+        "stepsZh": [
+          "半径斜率为 $2/4=1/2$，半径平方为 $4^2+2^2=20$。切线垂直于半径，方程为 $y-2=-2(x-4)$，两截点为 $(5,0)$ 和 $(0,10)$。",
+          "圆盘整体位于切线朝向原点的一侧，其中第一象限的四分之一圆盘全部落在三角形内。两者面积相减，得 $5\\cdot10/2-\\pi(20)/4=25-5\\pi$。"
+        ]
+      }
+    ]
+  },
+  "5.3": {
+    "summary": "For a real-valued function $f$ on a domain symmetric about zero, let $g(x)=f(x)[f(x)+f(-x)]$. Which implications always hold? I. Even $f$ implies even $g$. II. Odd $g$ implies odd $f$. III. Identically zero $g$ implies odd $f$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "实函数 $f$ 的定义域关于原点对称，令 $g(x)=f(x)[f(x)+f(-x)]$。哪些推论必然成立？I．$f$ 偶则 $g$ 偶。II．$g$ 奇则 $f$ 奇。III．$g$ 恒为零则 $f$ 奇。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "H. I, II and III",
+    "answerZh": "H．I、II、III 均成立",
+    "methods": [
+      {
+        "title": "Add the values at opposite inputs",
+        "titleZh": "把互为相反数处的函数值相加",
+        "topics": [
+          {
+            "en": "Even and odd functions",
+            "zh": "函数奇偶性"
+          },
+          {
+            "en": "Algebraic identities",
+            "zh": "代数恒等式"
+          }
+        ],
+        "steps": [
+          "Set $u=f(x),v=f(-x)$. Then $g(x)=u(u+v)$ and $g(-x)=v(u+v)$. For even $f$ we have $u=v$, making these two expressions equal. This proves I.",
+          "Adding gives $g(x)+g(-x)=(u+v)^2$. If $g$ is odd the left side vanishes, forcing $v=-u$ at every $x$. This proves II. The zero function is odd, so III follows from II."
+        ],
+        "stepsZh": [
+          "设 $u=f(x),v=f(-x)$，则 $g(x)=u(u+v)$、$g(-x)=v(u+v)$。若 $f$ 偶，则 $u=v$，两个表达式相等，I 成立。",
+          "相加得 $g(x)+g(-x)=(u+v)^2$。若 $g$ 奇，左边恒为零，故对每个 $x$ 都有 $v=-u$，证明 II。零函数也是奇函数，故 III 由 II 得出。"
+        ]
+      }
+    ]
+  },
+  "5.4": {
+    "summary": "A simple quadrilateral $ABCD$ has its vertices in order and $AB\\parallel CD$. Which conditions are necessary but insufficient for this quadrilateral to be a parallelogram? I. $AC=BD$. II. $AD=BC$. III. $AB=CD$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "简单四边形 $ABCD$ 的顶点依次排列，且 $AB\\parallel CD$。下面哪些是它为平行四边形的必要而不充分条件？I．$AC=BD$。II．$AD=BC$。III．$AB=CD$。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "C. II only",
+    "answerZh": "C．仅 II",
+    "methods": [
+      {
+        "title": "Test necessity and sufficiency separately",
+        "titleZh": "分别检验必要性和充分性",
+        "topics": [
+          {
+            "en": "Quadrilateral criteria",
+            "zh": "四边形判定"
+          },
+          {
+            "en": "Logical implication",
+            "zh": "逻辑蕴含"
+          }
+        ],
+        "steps": [
+          "I fails necessity: a nonsquare rhombus is a parallelogram with unequal diagonals. II is necessary because opposite sides of a parallelogram are equal. An isosceles trapezium with unequal parallel bases has $AD=BC$ but is not a parallelogram, so II is insufficient.",
+          "III is necessary and also sufficient. If $AB$ and $CD$ are equal and parallel, the directed vectors $\\overrightarrow{AB}$ and $\\overrightarrow{DC}$ agree. Subtracting gives $\\overrightarrow{AD}=\\overrightarrow{BC}$, so the other sides are parallel as well. Only II has the requested status."
+        ],
+        "stepsZh": [
+          "非正方形的菱形是平行四边形，两条对角线却不等，故 I 非必要。平行四边形对边相等，故 II 必要；但两底长度不同的等腰梯形也有 $AD=BC$，故 II 不充分。",
+          "III 既必要又充分。在顶点依次排列的四边形中，若 $AB$ 与 $CD$ 平行且等长，则 $\\overrightarrow{AB}=\\overrightarrow{DC}$；移项得 $\\overrightarrow{AD}=\\overrightarrow{BC}$，另一组对边也平行。故仅 II 符合要求。"
+        ]
+      }
+    ]
+  },
+  "5.5": {
+    "summary": "Fix any $x>0$. Among positive integers $a,b$ with $a+b=100$, which listed choice maximises $1/(x+a)+1/(x+b)$ for that $x$? A. $(1,99)$   B. $(10,90)$   C. $(50,50)$   D. $(10,90)$ for $x\\le10$ or $x\\ge90$; otherwise $(50,50)$   E. $(1,99)$ for $x\\le1$ or $x\\ge99$; otherwise $(50,50)$   F. All admissible pairs",
+    "summaryZh": "固定任意 $x>0$。在满足 $a+b=100$ 的正整数 $a,b$ 中，以下哪种选择使该 $x$ 对应的 $1/(x+a)+1/(x+b)$ 最大？ A. $(1,99)$   B. $(10,90)$   C. $(50,50)$   D. $x\\le10$ 或 $x\\ge90$ 时取 $(10,90)$，其余取 $(50,50)$   E. $x\\le1$ 或 $x\\ge99$ 时取 $(1,99)$，其余取 $(50,50)$   F. 所有满足条件的数对",
+    "answer": "A. $(1,99)$",
+    "answerZh": "A．$(1,99)$",
+    "methods": [
+      {
+        "title": "Minimise the product in the denominator",
+        "titleZh": "使分母中的乘积最小",
+        "topics": [
+          {
+            "en": "Fixed-sum optimisation",
+            "zh": "定和最值"
+          },
+          {
+            "en": "Rational expressions",
+            "zh": "分式运算"
+          }
+        ],
+        "steps": [
+          "Combining the fractions gives $(2x+100)/(x^2+100x+ab)$. For the fixed input $x$, the numerator is a positive constant. The largest value comes from the least $ab$.",
+          "Write $ab=2500-(a-50)^2$. For integer $1\\le a\\le99$, its minimum occurs at $a=1$ or $99$, so the listed pair is $(1,99)$. If $a,b$ are held fixed and $x$ is varied instead, both reciprocals strictly decrease on $x>0$ and there is no attained maximum."
+        ],
+        "stepsZh": [
+          "通分得 $(2x+100)/(x^2+100x+ab)$。固定 $x$ 后，分子为正常数，因此 $ab$ 越小，原式越大。",
+          "写成 $ab=2500-(a-50)^2$。正整数 $a$ 在 $1$ 至 $99$ 间取值，端点 $1,99$ 使乘积最小，所列答案为 $(1,99)$。若相反地固定 $a,b$ 并让 $x$ 变化，则两项在 $x>0$ 上都严格递减，不能取到最大值。"
+        ]
+      }
+    ]
+  },
+  "5.6": {
+    "summary": "Evaluate $\\log_4(8\\sqrt2)+\\log_3(1/3)+\\log_2(\\sqrt2/2)$. A. $1/4$   B. $7/4$   C. $2$   D. $-3/4$   E. $5/4$   F. $9/4$   G. $-9/8$",
+    "summaryZh": "求 $\\log_4(8\\sqrt2)+\\log_3(1/3)+\\log_2(\\sqrt2/2)$ 的值。 A. $1/4$   B. $7/4$   C. $2$   D. $-3/4$   E. $5/4$   F. $9/4$   G. $-9/8$",
+    "answer": "A. $1/4$",
+    "answerZh": "A．$1/4$",
+    "methods": [
+      {
+        "title": "Express each argument as a power of its base",
+        "titleZh": "将每个真数写成相应底数的幂",
+        "topics": [
+          {
+            "en": "Logarithms",
+            "zh": "对数"
+          },
+          {
+            "en": "Fractional powers",
+            "zh": "分数指数幂"
+          }
+        ],
+        "steps": [
+          "Since $8\\sqrt2=2^{7/2}=4^{7/4}$, the first logarithm is $7/4$. The second is $-1$, because $1/3=3^{-1}$.",
+          "Finally $\\sqrt2/2=2^{-1/2}$. Adding gives $7/4-1-1/2=1/4$."
+        ],
+        "stepsZh": [
+          "由 $8\\sqrt2=2^{7/2}=4^{7/4}$，第一项为 $7/4$。又 $1/3=3^{-1}$，第二项为 $-1$。",
+          "最后 $\\sqrt2/2=2^{-1/2}$，故总和为 $7/4-1-1/2=1/4$。"
+        ]
+      }
+    ]
+  },
+  "5.7": {
+    "summary": "A polynomial $p$ has two distinct real zeros. Count roots throughout as distinct real values. Which claims must hold? I. $xp(x)$ has three roots. II. $xp(x)$ and $x^2p(x)$ have equally many roots. III. $p(x)/(x^2+2)$ and $p(x)$ have equally many roots. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "多项式 $p$ 有两个不同实根，以下均按不同实数值计根。哪些断言必然成立？I．$xp(x)$ 有三个根。II．$xp(x)$ 与 $x^2p(x)$ 根的个数相同。III．$p(x)/(x^2+2)$ 与 $p(x)$ 根的个数相同。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "G. II and III only",
+    "answerZh": "G．仅 II、III",
+    "methods": [
+      {
+        "title": "Compare the sets of zeros",
+        "titleZh": "比较零点集合",
+        "topics": [
+          {
+            "en": "Polynomial roots",
+            "zh": "多项式的根"
+          },
+          {
+            "en": "Zeros of products",
+            "zh": "乘积的零点"
+          }
+        ],
+        "steps": [
+          "Multiplying by $x$ adjoins the root zero only if it is new. For $p(x)=x(x-1)$, the product still has just $0$ and $1$ as roots. This disproves I.",
+          "The zero sets of both $xp(x)$ and $x^2p(x)$ consist of $0$ together with the zeros of $p$, proving II. Since $x^2+2$ is strictly positive everywhere on the real line, division by it preserves exactly the zeros of $p$, proving III."
+        ],
+        "stepsZh": [
+          "乘以 $x$ 仅在 $0$ 原先不是根时才引入新根。取 $p(x)=x(x-1)$，乘积的根仍只有 $0,1$，由此否定 I。",
+          "$xp(x)$ 和 $x^2p(x)$ 的零点集合都是 $0$ 与 $p$ 的全部零点的并集，故 II 成立。所有实数上 $x^2+2>0$，除以它恰好保留 $p$ 的全部零点，故 III 成立。"
+        ]
+      }
+    ]
+  },
+  "5.8": {
+    "summary": "You may use $\\sum_{n=1}^N n2^n=(N-1)2^{N+1}+2$ for positive $N$. Set $I=\\log_2(1^1\\cdot2^2\\cdot4^4\\cdot8^8\\cdot16^{16}\\cdot32^{32}\\cdot64^{64})$. Which claims are true? I. $3$ divides $I$. II. $4$ divides $I$. III. $5$ divides $I$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "已知对正整数 $N$ 有 $\\sum_{n=1}^N n2^n=(N-1)2^{N+1}+2$。令 $I=\\log_2(1^1\\cdot2^2\\cdot4^4\\cdot8^8\\cdot16^{16}\\cdot32^{32}\\cdot64^{64})$。判断 I．$I$ 能被 $3$ 整除；II．能被 $4$ 整除；III．能被 $5$ 整除。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "B. I only",
+    "answerZh": "B．仅 I",
+    "methods": [
+      {
+        "title": "Read off exponents before using the sum formula",
+        "titleZh": "先取对数读出指数，再代求和公式",
+        "topics": [
+          {
+            "en": "Logarithm of a product",
+            "zh": "积的对数"
+          },
+          {
+            "en": "Divisibility",
+            "zh": "整除性"
+          }
+        ],
+        "steps": [
+          "For $k=0,1,\\ldots,6$ the factors are $(2^k)^{2^k}$, whose logarithms are $k2^k$. The term with $k=0$ vanishes, so $I=\\sum_{k=1}^6k2^k=5\\cdot2^7+2=642$.",
+          "The digit sum of $642$ is $12$, divisible by three. Its last two digits $42$ are not divisible by four, and its final digit $2$ rules out five. Only I holds."
+        ],
+        "stepsZh": [
+          "各因子可写成 $(2^k)^{2^k}$，其中 $k=0,1,\\ldots,6$，其对数为 $k2^k$。第零项为零，故 $I=\\sum_{k=1}^6k2^k=5\\cdot2^7+2=642$。",
+          "$642$ 的各位数字和为 $12$，能被三整除。末两位 $42$ 不能被四整除，末位 $2$ 表明它也不能被五整除，故仅 I 成立。"
+        ]
+      }
+    ]
+  },
+  "5.9": {
+    "summary": "Each token is red or blue and either square or circular. Exactly $2/3$ of the red tokens are square and $1/2$ of the square tokens are red (the referenced groups are nonempty). Which inequalities must hold? I. Blue tokens outnumber circular tokens. II. Square tokens outnumber circular tokens. III. Blue circular tokens outnumber red circular tokens. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "每个筹码的颜色为红或蓝，形状为方或圆。红色筹码中恰有 $2/3$ 为方形，方形筹码中恰有 $1/2$ 为红色（涉及比例的两组均非空）。哪些关系必然成立？I．蓝色总数多于圆形总数。II．方形总数多于圆形总数。III．蓝色圆形多于红色圆形。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "B. I only",
+    "answerZh": "B．仅 I",
+    "methods": [
+      {
+        "title": "Leave the unconstrained cell as a parameter",
+        "titleZh": "把没有约束的一类保留为参数",
+        "topics": [
+          {
+            "en": "Two-way counts",
+            "zh": "分类计数"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "Write the red total as $3k$, where $k>0$. Then red squares number $2k$ and red circles $k$. Since half the squares are red, blue squares also number $2k$. Let $m\\ge0$ count blue circles.",
+          "Blue totals $2k+m$, exceeding the circular total $k+m$ by $k$, so I always holds. II would require $4k>k+m$, which fails at $m=3k$. III would require $m>k$, which fails at $m=k$. These choices preserve both given fractions."
+        ],
+        "stepsZh": [
+          "设红色总数为 $3k$，其中 $k>0$，则红方有 $2k$ 个、红圆有 $k$ 个。方形中一半为红，故蓝方也有 $2k$ 个。设蓝圆有 $m\\ge0$ 个。",
+          "蓝色共 $2k+m$ 个，比圆形的 $k+m$ 个多 $k$，故 I 恒真。II 要求 $4k>k+m$，取 $m=3k$ 即不成立。III 要求 $m>k$，取 $m=k$ 即不成立。这两种取法都满足原定比例。"
+        ]
+      }
+    ]
+  },
+  "5.10": {
+    "summary": "Let $f$ be a real quartic with exactly two distinct real zeros, and let $d$ be any real constant. Which statements are guaranteed? I. $f(-x)=2d$ has at most two distinct real solutions. II. $f(x+2d)=0$ has exactly two. III. $f(x)-2d=0$ has at least two. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "实系数四次多项式 $f$ 有恰好两个不同实根，$d$ 为任意实常数。哪些断言有保证？I．$f(-x)=2d$ 至多有两个不同实根。II．$f(x+2d)=0$ 恰有两个。III．$f(x)-2d=0$ 至少有两个。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "C. II only",
+    "answerZh": "C．仅 II",
+    "methods": [
+      {
+        "title": "Separate horizontal shifts from level changes",
+        "titleZh": "区分横向平移与改变水平截线",
+        "topics": [
+          {
+            "en": "Function transformations",
+            "zh": "函数图像变换"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "If $r$ runs through the two roots of $f$, then $r-2d$ runs through exactly the roots of $f(x+2d)$. This translation proves II for every $d$.",
+          "For I and III take $f(x)=(x^2-1)^2$, which has roots $\\pm1$. At $2d=1/4$, the equation $f(-x)=2d$ allows $x^2=1/2$ or $3/2$, hence four distinct roots. At $2d=-1$, nonnegativity of $f$ gives no roots. These disprove I and III respectively."
+        ],
+        "stepsZh": [
+          "当 $r$ 遍历 $f$ 的两个根时，$r-2d$ 恰好遍历 $f(x+2d)$ 的两个根。平移保持根数，故 II 对所有 $d$ 成立。",
+          "检验 I 和 III 时可取 $f(x)=(x^2-1)^2$，其根为 $\\pm1$。取 $2d=1/4$，$f(-x)=2d$ 给出 $x^2=1/2$ 或 $3/2$，共有四个不同实根。取 $2d=-1$ 时，由 $f$ 非负，方程无实根。这分别否定了 I 和 III。"
+        ]
+      }
+    ]
+  },
+  "5.11": {
+    "summary": "Suppose $1/N$ is a nonterminating recurring decimal, with $N$ a positive integer. Use “recurring” in this sense throughout. Which claims hold for every such $N$? I. $1/N+1/2$ is recurring. II. $1/N+1/3$ is recurring. III. $\\sqrt{1/N}$ is never recurring. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "正整数 $N$ 满足 $1/N$ 为无限循环小数。下文“循环小数”均指不终止的循环小数。哪些对所有这样的 $N$ 成立？I．$1/N+1/2$ 是循环小数。II．$1/N+1/3$ 是循环小数。III．$\\sqrt{1/N}$ 不可能是循环小数。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "B. I only",
+    "answerZh": "B．仅 I",
+    "methods": [
+      {
+        "title": "Use terminating decimals and small counterexamples",
+        "titleZh": "利用有限小数性质并构造反例",
+        "topics": [
+          {
+            "en": "Decimal expansions",
+            "zh": "小数展开"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "If $1/N+1/2$ terminated, subtracting the terminating decimal $0.5$ would give a terminating representation of $1/N$, contrary to the premise. The sum is rational, so its nonterminating expansion is periodic. This proves I.",
+          "For II take $N=6$: $1/6$ recurs, whereas $1/6+1/3=1/2$ terminates. For III take $N=9$: both $1/9$ and its square root $1/3$ recur. Only I survives."
+        ],
+        "stepsZh": [
+          "假设 $1/N+1/2$ 为有限小数，则减去有限小数 $0.5$ 后所得的 $1/N$ 也应为有限小数，与条件矛盾。这个和是有理数，非终止的小数展开必循环，I 成立。",
+          "对 II 取 $N=6$，$1/6$ 无限循环，但 $1/6+1/3=1/2$ 有限。对 III 取 $N=9$，$1/9$ 和其平方根 $1/3$ 都无限循环。故仅 I 成立。"
+        ]
+      }
+    ]
+  },
+  "5.12": {
+    "summary": "A polynomial $p(x)$ is divisible by $(x-1)(x+2)$, and its remainder on division by $x+1$ is $2$. Which claims hold? I. Some admissible $p$ has exactly two distinct roots. II. Some admissible $p$ has $p(0)<0$. III. The graph $y=xp(x)$ necessarily contains $(-1,2)$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "多项式 $p(x)$ 能被 $(x-1)(x+2)$ 整除，除以 $x+1$ 余 $2$。判断 I．存在恰有两个不同根的这样的 $p$。II．存在满足 $p(0)<0$ 的这样的 $p$。III．曲线 $y=xp(x)$ 必过 $(-1,2)$。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "E. I and II only",
+    "answerZh": "E．仅 I、II",
+    "methods": [
+      {
+        "title": "Choose the remaining factor to construct examples",
+        "titleZh": "选择剩余因式构造实例",
+        "topics": [
+          {
+            "en": "Remainder theorem",
+            "zh": "余数定理"
+          },
+          {
+            "en": "Existence statements",
+            "zh": "存在命题"
+          }
+        ],
+        "steps": [
+          "Writing $p(x)=(x-1)(x+2)h(x)$, the remainder condition is $p(-1)=2$, or $h(-1)=-1$. Taking $h=-1$ works and leaves just the roots $1,-2$, proving I.",
+          "For II, take $h(x)=2x+1$. Then $h(-1)=-1$ and $p(0)=-2<0$. For III, all admissible polynomials give $(-1)p(-1)=-2$, so the graph at $x=-1$ has height $-2$. Thus I and II hold."
+        ],
+        "stepsZh": [
+          "设 $p(x)=(x-1)(x+2)h(x)$。余数条件等价于 $p(-1)=2$，即 $h(-1)=-1$。取 $h=-1$ 可满足条件，且恰有 $1,-2$ 两个根，故 I 成立。",
+          "对 II 取 $h(x)=2x+1$，则 $h(-1)=-1$ 且 $p(0)=-2<0$。对 III，所有合格多项式都满足 $(-1)p(-1)=-2$，图像在 $x=-1$ 处的纵坐标为 $-2$。故 I 和 II 成立。"
+        ]
+      }
+    ]
+  },
+  "5.13": {
+    "summary": "Four distinct rays $VX,VY,VZ,VW$ occur in that cyclic order around $V$. Their consecutive angle measures are $p,q,r,s$ degrees respectively, starting with $\\angle XVY$. Which conditions are individually necessary and sufficient for $X,V,Z$ to be collinear? I. $p+s=q+r$. II. $p+r=q+s$. III. $p+q=r+s$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "四条不同射线 $VX,VY,VZ,VW$ 绕 $V$ 依次排列。由 $\\angle XVY$ 开始的四个相邻扇区角的度数依次为 $p,q,r,s$。以下哪些条件各自是 $X,V,Z$ 共线的充要条件？I．$p+s=q+r$。II．$p+r=q+s$。III．$p+q=r+s$。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "D. III only",
+    "answerZh": "D．仅 III",
+    "methods": [
+      {
+        "title": "Identify the two routes around the vertex",
+        "titleZh": "沿顶点两侧分别计算转角",
+        "topics": [
+          {
+            "en": "Angles in a full turn",
+            "zh": "周角"
+          },
+          {
+            "en": "Equivalence",
+            "zh": "充要条件"
+          }
+        ],
+        "steps": [
+          "The four measures sum to $360$. Collinearity means that $VX$ and $VZ$ point in opposite directions. Equivalently the sweep $p+q$ from one to the other is $180$; the complementary sweep $r+s$ is then $180$ too. Thus III works in both directions.",
+          "Take $(p,q,r,s)=(90,90,80,100)$. Then $X,V,Z$ are collinear, yet $p+s=190\\ne170=q+r$ and $p+r=170\\ne190=q+s$. Neither I nor II is even necessary."
+        ],
+        "stepsZh": [
+          "四角度数之和为 $360$。共线意味着 $VX$ 与 $VZ$ 为反向射线，等价于从前者转向后者的度数 $p+q=180$，于是另一侧 $r+s$ 也等于 $180$。因此 III 的两个方向都成立。",
+          "取 $(p,q,r,s)=(90,90,80,100)$。此时 $X,V,Z$ 共线，但 $p+s=190\\ne170=q+r$ 且 $p+r=170\\ne190=q+s$，所以 I、II 甚至都不是必要条件。"
+        ]
+      }
+    ]
+  },
+  "5.14": {
+    "summary": "Let $a,b$ be positive real numbers. Which statements are always true? I. A rational $a+b$ forces both $a,b$ to be rational. II. If both are rational, $ab$ is rational. III. $ab$ is rational precisely when both $a,b$ are rational. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "设 $a,b$ 为正实数。哪些断言恒真？I．$a+b$ 有理推出 $a,b$ 都有理。II．$a,b$ 都有理推出 $ab$ 有理。III．$ab$ 有理当且仅当 $a,b$ 都有理。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "C. II only",
+    "answerZh": "C．仅 II",
+    "methods": [
+      {
+        "title": "Test the converse with irrational examples",
+        "titleZh": "利用无理数反例检验逆命题",
+        "topics": [
+          {
+            "en": "Rational numbers",
+            "zh": "有理数"
+          },
+          {
+            "en": "Converses",
+            "zh": "逆命题"
+          }
+        ],
+        "steps": [
+          "Take $a=\\sqrt2$ and $b=2-\\sqrt2$: both are positive irrationals and their sum is $2$. Thus I fails.",
+          "If $a=m/n$ and $b=u/v$ are ratios of integers with nonzero denominators, their product $mu/(nv)$ is also rational. This proves II. The converse fails at $a=b=\\sqrt2$, where $ab=2$. Thus III is false."
+        ],
+        "stepsZh": [
+          "取 $a=\\sqrt2$、$b=2-\\sqrt2$，二者均为正无理数，而和为 $2$，所以 I 不成立。",
+          "若 $a=m/n$、$b=u/v$ 均是分母不为零的整数之比，则乘积 $mu/(nv)$ 仍为有理数，故 II 成立。反过来，取 $a=b=\\sqrt2$，则 $ab=2$，但两因子均无理，所以 III 错。"
+        ]
+      }
+    ]
+  },
+  "5.15": {
+    "summary": "In a cyclic quadrilateral with vertices $A,B,C,D$ in order and centre $O$, let $\\angle BAD=x^\\circ$, $\\angle BCD=y^\\circ$. Assess this proof of $x+y=180$. I. If $O$ lies on chord $BD$, then $BD$ is a diameter. II. In that case $x=y=90$, so the sum is $180$. III. If $O$ lies inside $ABCD$, then $\\angle BOD=2y^\\circ$ (the ordinary, non-reflex angle). IV. Since $C$ bisects the arc $BD$ away from $A$, $\\angle BOC=\\angle COD=(180-y)^\\circ/2$, and III gives the desired sum. Which line first goes wrong? A. The proof is correct   B. I   C. II   D. III   E. IV",
+    "summaryZh": "圆内接四边形的顶点依次为 $A,B,C,D$，圆心为 $O$，记 $\\angle BAD=x^\\circ$、$\\angle BCD=y^\\circ$。判断下述 $x+y=180$ 的证明。I．若圆心在弦 $BD$ 上，则 $BD$ 是直径。II．此时 $x=y=90$，和为 $180$。III．若圆心在四边形内部，则 $\\angle BOD=2y^\\circ$（取通常的非优角）。IV．因为 $C$ 平分不经过 $A$ 的弧 $BD$，故 $\\angle BOC=\\angle COD=(180-y)^\\circ/2$，再结合 III 即得结论。最早哪一行出错？ A. 证明全部正确   B. I   C. II   D. III   E. IV",
+    "answer": "D. III",
+    "answerZh": "D．III",
+    "methods": [
+      {
+        "title": "Match each inscribed angle to its intercepted arc",
+        "titleZh": "确定圆周角实际所对的弧",
+        "topics": [
+          {
+            "en": "Inscribed angles",
+            "zh": "圆周角"
+          },
+          {
+            "en": "Proof analysis",
+            "zh": "辨析证明"
+          }
+        ],
+        "steps": [
+          "I is the definition of a diameter; II follows because a diameter subtends right angles at $A$ and $C$. Line III needs an arc specification that “inside” does not provide. For example place $A,B,C,D$ on a unit circle at polar angles $90^\\circ,0^\\circ,300^\\circ,200^\\circ$. Their successive gaps around the circle are all below $180^\\circ$, so $O$ lies inside.",
+          "In this example the ordinary $\\angle BOD$ is $160^\\circ$. The arc $BD$ excluding $C$ goes through $A$ and measures $200^\\circ$, so $y=100$ and $2y=200$. III fails. IV also assumes an arc midpoint without evidence. A correct proof adds the two intercepted arcs, whose measures are $2x$ and $2y$ and whose sum is $360$ degrees."
+        ],
+        "stepsZh": [
+          "I 是直径的定义，II 用到直径在 $A,C$ 所对的圆周角均为直角。III 需要知道所对的是哪段弧，仅由“在内部”不能确定。例如在单位圆上令 $A,B,C,D$ 的极角依次为 $90^\\circ,0^\\circ,300^\\circ,200^\\circ$。沿圆周相邻的四个角距均小于 $180^\\circ$，圆心在四边形内。",
+          "在此例中通常的 $\\angle BOD$ 为 $160^\\circ$。不含 $C$ 的弧 $BD$ 经过 $A$，度数为 $200^\\circ$，故 $y=100$，$2y=200$，可见 III 不成立。IV 还无根据地假定 $C$ 是弧中点。正确证明是把两段所对弧相加：它们的度数分别为 $2x,2y$，合计 $360$。"
+        ]
+      }
+    ]
+  },
+  "5.16": {
+    "summary": "Let $f(x)=a-(bx+c)^2$ for real $x$ and real constants $a,b,c$ with $b\\ne0$. Which of the following properties holds for all such constants? A. Minimum at $-c/b$   B. Maximum at $-c/b$   C. Minimum at $c/b$   D. Maximum at $c/b$",
+    "summaryZh": "设 $f(x)=a-(bx+c)^2$，$x$ 和各参数为实数，且 $b\\ne0$。下列哪一性质对所有这样的参数都成立？ A. 在 $-c/b$ 处取最小值   B. 在 $-c/b$ 处取最大值   C. 在 $c/b$ 处取最小值   D. 在 $c/b$ 处取最大值",
+    "answer": "B. Maximum at $-c/b$",
+    "answerZh": "B．在 $-c/b$ 处取最大值",
+    "methods": [
+      {
+        "title": "Use the sign of a square",
+        "titleZh": "利用平方的非负性",
+        "topics": [
+          {
+            "en": "Quadratic extrema",
+            "zh": "二次函数最值"
+          },
+          {
+            "en": "Completing the square",
+            "zh": "完全平方式"
+          }
+        ],
+        "steps": [
+          "As $(bx+c)^2\\ge0$, every function value is at most $a$. The upper bound is reached exactly when the expression inside the square is zero.",
+          "Solving $bx+c=0$ gives $x=-c/b$, with $b\\ne0$ guaranteeing this is one real point. The graph decreases without bound for sufficiently large $|x|$, so it has no minimum."
+        ],
+        "stepsZh": [
+          "由于 $(bx+c)^2\\ge0$，任意函数值均不超过 $a$。当且仅当平方内的表达式为零时取到这个上界。",
+          "解 $bx+c=0$ 得 $x=-c/b$，由 $b\\ne0$ 可知这是唯一实数解。当 $|x|$ 趋于无穷时函数无下界，故没有最小值。"
+        ]
+      }
+    ]
+  },
+  "5.17": {
+    "summary": "A claim says that for every prime $p$ and integer $q$, the remainder of $q^{p-1}$ on division by $p$ is one. Which pairs are counterexamples? I. $(p,q)=(2,4)$. II. $(p,q)=(3,5)$. III. $(p,q)=(5,10)$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "有人断言：对每个素数 $p$ 与整数 $q$，$q^{p-1}$ 除以 $p$ 的余数为一。哪些数对构成反例？I．$(p,q)=(2,4)$。II．$(p,q)=(3,5)$。III．$(p,q)=(5,10)$。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "F. I and III only",
+    "answerZh": "F．仅 I、III",
+    "methods": [
+      {
+        "title": "Check the three stated pairs",
+        "titleZh": "逐对检验所给数值",
+        "topics": [
+          {
+            "en": "Remainders",
+            "zh": "余数"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "All three pairs meet the hypotheses. For I, $4^{2-1}=4$ has remainder $0$ modulo $2$. For II, $5^{3-1}=25=3\\cdot8+1$ has the claimed remainder.",
+          "For III, $10^{5-1}=10^4$ is a multiple of $5$ and has remainder $0$. Thus I and III disprove the universal claim, whereas II satisfies it."
+        ],
+        "stepsZh": [
+          "三组均符合题设前提。对 I，$4^{2-1}=4$ 除以 $2$ 余 $0$。对 II，$5^{3-1}=25=3\\cdot8+1$，余数正是题设的 $1$。",
+          "对 III，$10^{5-1}=10^4$ 是 $5$ 的倍数，余数为 $0$。因此 I、III 反驳该全称断言，而 II 满足所述结论。"
+        ]
+      }
+    ]
+  },
+  "5.18": {
+    "summary": "A student addresses $|1-x|=3x-4$. I. $|1-x|$ equals either $1-x$ or $-(1-x)$. II. The equation $1-x=3x-4$ has solution $x=5/4$. III. The equation $-(1-x)=3x-4$ has solution $x=3/2$. IV. Therefore $5/4$ and $3/2$ both solve the original equation. Assess the first false line as written; distinguish a wrong inference from the solution of an auxiliary equation. A. The work is correct   B. First error in I   C. First error in II   D. First error in III   E. First error in IV",
+    "summaryZh": "学生解 $|1-x|=3x-4$，写道：I．$|1-x|$ 等于 $1-x$ 或 $-(1-x)$。II．方程 $1-x=3x-4$ 的解为 $x=5/4$。III．方程 $-(1-x)=3x-4$ 的解为 $x=3/2$。IV．因此 $5/4$ 与 $3/2$ 都是原方程的解。按每行字面断言，判断最早出错的一行；区分解辅助方程与推出原方程的解。 A. 全部正确   B. 首错在 I   C. 首错在 II   D. 首错在 III   E. 首错在 IV",
+    "answer": "E on a literal reading; the source key lists C under a branch-aware interpretation. The only solution is $x=3/2$.",
+    "answerZh": "按字面选 E；原答案键按分支判定的读法标 C。原方程唯一解为 $x=3/2$。",
+    "methods": [
+      {
+        "title": "Check the branch restrictions before accepting candidates",
+        "titleZh": "检验分支条件后再接受候选解",
+        "topics": [
+          {
+            "en": "Absolute value equations",
+            "zh": "绝对值方程"
+          },
+          {
+            "en": "Logical inference",
+            "zh": "逻辑推理"
+          }
+        ],
+        "steps": [
+          "I lists the two possible signs. II and III each solve the displayed linear equation correctly: the results are $5/4$ and $3/2$ respectively. But $|1-x|=1-x$ requires $x\\le1$, which $5/4$ violates. At $5/4$ the two sides of the original are $1/4$ and $-1/4$.",
+          "The second branch requires $x\\ge1$. The candidate $3/2$ qualifies and gives $1/2$ on both sides. IV is the first false assertion as worded, so E. The companion key marks C if line II is read as already accepting $5/4$ under its branch condition; its accompanying note also records the literal E reading."
+        ],
+        "stepsZh": [
+          "I 列出两种可能的符号；II、III 对各自写出的线性方程求解均正确，分别得 $5/4,3/2$。但 $|1-x|=1-x$ 要求 $x\\le1$，$5/4$ 不合此条件。代入原式，两边分别为 $1/4$ 和 $-1/4$。",
+          "第二分支要求 $x\\ge1$，$3/2$ 满足，代入原方程两端均为 $1/2$。逐行按字面判断，首次断言错误在 IV，选 E。配套答案若把 II 解读为“已经在该分支下接受 $5/4$”则标 C，其注释也说明字面读法应选 E。"
+        ]
+      }
+    ]
+  },
+  "5.19": {
+    "summary": "A block of consecutive terms in an arithmetic sequence sums to $90$. Which data determine the indicated quantity uniquely? I. First and last terms determine the number of terms. II. Last term and common difference determine the first term. III. Last term and number of terms determine the first term. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "等差数列中连续若干项的和为 $90$。哪些说法能唯一确定所求量？I．由该段首项、末项可确定项数。II．由该段末项、公差可确定首项。III．由该段末项、项数可确定首项。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "F. I and III only",
+    "answerZh": "F．仅 I、III",
+    "methods": [
+      {
+        "title": "Solve the sum formula for each requested quantity",
+        "titleZh": "逐项使用等差数列求和公式",
+        "topics": [
+          {
+            "en": "Arithmetic series",
+            "zh": "等差数列求和"
+          },
+          {
+            "en": "Uniqueness",
+            "zh": "唯一性"
+          }
+        ],
+        "steps": [
+          "Let the first term, last term and length be $a,l,n$. The sum formula gives $n(a+l)=180$. Hence $a+l$ is nonzero and $n=180/(a+l)$, proving I. Also $a=180/n-l$, proving III.",
+          "For II choose common difference $1$ and last term $24$. The four terms from $21$ to $24$ sum to $90$. Extending the block backwards to $-20$ adds $-20,-19,\\ldots,20$, whose sum is zero, so this longer block also sums to $90$. Its first term is different."
+        ],
+        "stepsZh": [
+          "设该段首项、末项、项数为 $a,l,n$。求和公式给出 $n(a+l)=180$，故 $a+l$ 非零，$n=180/(a+l)$，I 成立。反解得 $a=180/n-l$，III 也成立。",
+          "对 II 取公差 $1$、末项 $24$。从 $21$ 到 $24$ 的四项和为 $90$。将这一段向前延长到 $-20$，新增的 $-20,-19,\\ldots,20$ 之和为零，较长一段仍和为 $90$，首项却不同。"
+        ]
+      }
+    ]
+  },
+  "5.20": {
+    "summary": "For positive integer $n$, define $P_n=n^2-3n-2$, $Q_n=n^2+n-4$, and $R_n=4n^2+2n-4$. Which term-set inclusions hold? I. Every value of $P$ is a value of $Q$. II. Every value of $Q$ is a value of $R$. III. Every value of $R$ is a value of $P$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "对正整数 $n$，令 $P_n=n^2-3n-2$、$Q_n=n^2+n-4$、$R_n=4n^2+2n-4$。判断以下取值集合的包含关系：I．$P$ 的每一项都在 $Q$ 中出现。II．$Q$ 的每一项都在 $R$ 中出现。III．$R$ 的每一项都在 $P$ 中出现。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "D. III only",
+    "answerZh": "D．仅 III",
+    "methods": [
+      {
+        "title": "Test the smallest values and match indices",
+        "titleZh": "检验小值并建立下标对应",
+        "topics": [
+          {
+            "en": "Quadratic sequences",
+            "zh": "二次数列"
+          },
+          {
+            "en": "Set inclusion",
+            "zh": "集合包含"
+          }
+        ],
+        "steps": [
+          "For positive $n$, $Q_n$ increases from $Q_1=-2$, while $P_1=-4$, disproving I. Likewise $R_n$ increases from $R_1=2$, so it cannot contain $Q_1=-2$. This disproves II.",
+          "For any positive $k$ take $n=2k+2$. Then $P_{2k+2}=(2k+2)^2-3(2k+2)-2=4k^2+2k-4=R_k$. This is an allowed positive index for every $k$, proving III."
+        ],
+        "stepsZh": [
+          "对正整数 $n$，$Q_n$ 从 $Q_1=-2$ 开始递增，但 $P_1=-4$，可知 I 错。同理 $R_n$ 从 $R_1=2$ 开始递增，不会出现 $Q_1=-2$，II 也错。",
+          "对任意正整数 $k$，取 $n=2k+2$，则 $P_{2k+2}=(2k+2)^2-3(2k+2)-2=4k^2+2k-4=R_k$。该下标对所有 $k$ 都是正整数，故 III 成立。"
+        ]
+      }
+    ]
+  }
+}

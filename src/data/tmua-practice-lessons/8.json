@@ -1,0 +1,536 @@
+{
+  "8.1": {
+    "summary": "Suppose $C>1$ and $\\log_Ca>\\log_Cb$. Write $\\log$ for base ten. Which inequalities follow? I. $\\log_2a>\\log_2b$. II. $\\log_2a>\\log b$. III. $\\log(a^2)>\\log(b^2)$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设 $C>1$ 且 $\\log_Ca>\\log_Cb$，$\\log$ 表示常用对数。哪些结论必成立？I. $\\log_2a>\\log_2b$。II. $\\log_2a>\\log b$。III. $\\log(a^2)>\\log(b^2)$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "F. I and III only.",
+    "answerZh": "F. 仅 I、III。",
+    "methods": [
+      {
+        "title": "Match bases before comparing",
+        "titleZh": "先统一底数再比较",
+        "topics": [
+          {
+            "en": "Monotonicity of logarithms",
+            "zh": "对数的单调性"
+          }
+        ],
+        "steps": [
+          "The hypothesis implies $a>b>0$ because the logarithm with base greater than one is strictly increasing. The same monotonicity proves I, and $a^2>b^2>0$ proves III.",
+          "To disprove II, choose $a=1/2$, $b=1/4$. Here $\\log_2a=-1$, while $\\log b>-1$ since $1/4>1/10$."
+        ],
+        "stepsZh": [
+          "底大于一的对数严格递增，故已知条件等价于 $a>b>0$。同理 I 成立；且 $a^2>b^2>0$，故 III 成立。",
+          "取 $a=1/2,b=1/4$，则 $\\log_2a=-1$，而由 $1/4>1/10$ 知 $\\log b>-1$，排除 II。"
+        ]
+      }
+    ]
+  },
+  "8.2": {
+    "summary": "For $N=2^a3^b5^c$ with nonnegative integer exponents, which conditions are each necessary and sufficient for $30\\mid N$? I. $abc>0$. II. $a=b=c>0$. III. $ab+bc+ca>0$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设 $N=2^a3^b5^c$，指数均为非负整数。哪些条件各自是 $30\\mid N$ 的充要条件？I. $abc>0$。II. $a=b=c>0$。III. $ab+bc+ca>0$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "B. I only.",
+    "answerZh": "B. 仅 I。",
+    "methods": [
+      {
+        "title": "Test both directions",
+        "titleZh": "检验充分性与必要性",
+        "topics": [
+          {
+            "en": "Prime factorisation",
+            "zh": "质因数分解"
+          }
+        ],
+        "steps": [
+          "Divisibility by $30=2\\cdot3\\cdot5$ requires and is guaranteed by all three exponents being positive. Their product is positive exactly then.",
+          "Exponents $(2,1,1)$ yield $60$ despite failing II. Exponents $(1,1,0)$ satisfy III but yield $6$, so III cannot suffice."
+        ],
+        "stepsZh": [
+          "能被 $30=2\\cdot3\\cdot5$ 整除当且仅当三个指数都大于零，这又恰好等价于乘积为正。",
+          "指数 $(2,1,1)$ 给出 $60$，却不满足 II。指数 $(1,1,0)$ 满足 III，却仅给出 $6$，故 III 不充分。"
+        ]
+      }
+    ]
+  },
+  "8.3": {
+    "summary": "For every real-valued function $g$ on the reals, which pairs of equations have identical solution sets? I. $xg(x)=0$ and $g(x)=0$. II. $x^2g(x)=0$ and $xg(x)=0$. III. $g(x)/(x^2+1)=0$ and $g(x)=0$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "对任意定义在实数上的实函数 $g$，哪些方程对一定同解？I. $xg(x)=0$ 与 $g(x)=0$。II. $x^2g(x)=0$ 与 $xg(x)=0$。III. $g(x)/(x^2+1)=0$ 与 $g(x)=0$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "G. II and III only.",
+    "answerZh": "G. 仅 II、III。",
+    "methods": [
+      {
+        "title": "Track the extra root",
+        "titleZh": "逐项检查增根",
+        "topics": [
+          {
+            "en": "Zero-product rule",
+            "zh": "零乘积法则"
+          }
+        ],
+        "steps": [
+          "Both product equations in II hold precisely at zero and at every root of $g$. In I, multiplying by $x$ may add zero: set $g(x)=1$ everywhere for a counterexample.",
+          "The denominator in III exceeds zero for every real $x$. Dividing by it preserves all and only the numerator's roots."
+        ],
+        "stepsZh": [
+          "II 的两个乘积都恰好在 $x=0$ 或 $g(x)=0$ 时为零。I 中乘上 $x$ 可能增加零根，例如取恒函数 $g(x)=1$。",
+          "III 的分母对每个实数均为正，因此分式为零与分子为零完全等价。"
+        ]
+      }
+    ]
+  },
+  "8.4": {
+    "summary": "Find the first invalid step of this proposed simplification over the reals. I. $(1-\\sin^2x)^{1.5}=(\\cos^2x)^{3/2}$. II. $(\\cos^2x)^{3/2}=\\cos^2x\\sqrt{\\cos^2x}$. III. $\\sqrt{\\cos^2x}=\\cos x$. IV. $(\\cos^2x)\\cos x=\\cos^3x$. V. Hence $(1-\\sin^2x)^{1.5}=\\cos^3x$.   A. All correct   B. I   C. II   D. III   E. IV   F. V",
+    "summaryZh": "找出下列实数范围内化简的首个错误步骤。I. $(1-\\sin^2x)^{1.5}=(\\cos^2x)^{3/2}$。II. $(\\cos^2x)^{3/2}=\\cos^2x\\sqrt{\\cos^2x}$。III. $\\sqrt{\\cos^2x}=\\cos x$。IV. $(\\cos^2x)\\cos x=\\cos^3x$。V. 故 $(1-\\sin^2x)^{1.5}=\\cos^3x$。   A. 全部正确   B. I   C. II   D. III   E. IV   F. V",
+    "answer": "D. Line III.",
+    "answerZh": "D. 第 III 步。",
+    "methods": [
+      {
+        "title": "Check the sign of the root",
+        "titleZh": "检查平方根的符号",
+        "topics": [
+          {
+            "en": "Principal square roots",
+            "zh": "算术平方根"
+          }
+        ],
+        "steps": [
+          "The Pythagorean identity and $1.5=3/2$ justify I. For nonnegative $u$, $u^{3/2}=u\\sqrt u$, justifying II.",
+          "The square root of $v^2$ is $|v|$. At $x=\\pi$ line III would give $1=-1$. The actual result is $|\\cos x|^3$."
+        ],
+        "stepsZh": [
+          "平方关系与 $1.5=3/2$ 保证 I 正确。非负数 $u$ 满足 $u^{3/2}=u\\sqrt u$，故 II 正确。",
+          "$v^2$ 的算术平方根是 $|v|$。当 $x=\\pi$ 时 III 会给出 $1=-1$，所以这一步首先出错。正确结果为 $|\\cos x|^3$。"
+        ]
+      }
+    ]
+  },
+  "8.5": {
+    "summary": "Assume positive $a,b,c$ form a nondegenerate triangle. Which triples must also form a triangle? I. $(a+1,b+1,c+1)$. II. $(a-1,b-1,c-1)$ if all original sides exceed one. III. $(2a,2b,2c)$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设正数 $a,b,c$ 能构成非退化三角形。以下哪组边也必能成三角形？I. $(a+1,b+1,c+1)$。II. 当原三边都大于一时取 $(a-1,b-1,c-1)$。III. $(2a,2b,2c)$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "F. I and III only.",
+    "answerZh": "F. 仅 I、III。",
+    "methods": [
+      {
+        "title": "Compare the triangle margins",
+        "titleZh": "比较两边和与第三边之差",
+        "topics": [
+          {
+            "en": "Triangle inequality",
+            "zh": "三角形不等式"
+          }
+        ],
+        "steps": [
+          "Each margin such as $a+b-c$ is positive. Adding one to all sides increases every margin by one. Doubling the sides doubles the margins, preserving positivity.",
+          "Subtraction can destroy strictness: $(2,2,3)$ is a triangle but $(1,1,2)$ is degenerate. Thus II fails."
+        ],
+        "stepsZh": [
+          "$a+b-c$ 等三个差量都为正。每边加一会使每个差量增加一；各边同时翻倍也使各差量翻倍，因此 I、III 均成立。",
+          "每边减一可能使严格不等式失效。比如 $(2,2,3)$ 能构成三角形，$(1,1,2)$ 却退化，故 II 不成立。"
+        ]
+      }
+    ]
+  },
+  "8.6": {
+    "summary": "Count distinct points on either coordinate axis, including tangencies and counting the origin only once. For example $y=(x-3)^2$ meets them at $(3,0),(0,9)$. Which guarantees that $y=f(x)$, for $f$ defined on the reals, has just one such point? I. $y=|f(x)|$ meets them once. II. $y=f(|x|)$ meets them once. III. $|y|=f(x)$ meets them twice.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "把图像与任一坐标轴的不同公共点计数，相切也算，原点只计一次。例如 $y=(x-3)^2$ 给出 $(3,0),(0,9)$。设 $f$ 定义于实数上，哪些条件能保证 $y=f(x)$ 与两轴共只有一个公共点？I. $y=|f(x)|$ 只交一次。II. $y=f(|x|)$ 只交一次。III. $|y|=f(x)$ 交两次。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "B. I only.",
+    "answerZh": "B. 仅 I。",
+    "methods": [
+      {
+        "title": "Track axis intersections",
+        "titleZh": "跟踪坐标轴交点",
+        "topics": [
+          {
+            "en": "Graph transformations",
+            "zh": "图像变换"
+          }
+        ],
+        "steps": [
+          "Taking $|f(x)|$ preserves every zero. The vertical intercept remains one point and coincides with a horizontal intercept exactly when $f(0)=0$. Thus I preserves the count.",
+          "For II, $f=x+1$ has two axis points, whereas $|x|+1$ has just its vertical intercept.",
+          "For III, let $f=x^2-2$. The relation $|y|=f(x)$ has two horizontal intercepts and no vertical one, whereas $y=f(x)$ also includes $(0,-2)$."
+        ],
+        "stepsZh": [
+          "对函数值取绝对值保持所有零点。纵轴截点仍只有一个，且与横轴截点重合当且仅当 $f(0)=0$，故 I 保持总数。",
+          "对 II，取 $f=x+1$，原图像有两个轴上点，$|x|+1$ 却只有纵轴截点。",
+          "对 III，取 $f=x^2-2$。关系式 $|y|=f(x)$ 有两个横轴截点且无纵轴截点，而原图像另含 $(0,-2)$。"
+        ]
+      }
+    ]
+  },
+  "8.7": {
+    "summary": "For $1<x<y$, which comparisons hold? I. $(xy)^{1/3}<y^{1/4}$. II. $(xy)^{1/3}<x^{1/4}$. III. $(xy)^{1/4}<y^{1/7}$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "当 $1<x<y$，哪些不等式成立？I. $(xy)^{1/3}<y^{1/4}$。II. $(xy)^{1/3}<x^{1/4}$。III. $(xy)^{1/4}<y^{1/7}$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "A. None.",
+    "answerZh": "A. 均不成立。",
+    "methods": [
+      {
+        "title": "Compare with intermediate powers",
+        "titleZh": "引入中间幂进行比较",
+        "topics": [
+          {
+            "en": "Fractional powers",
+            "zh": "分数指数幂"
+          }
+        ],
+        "steps": [
+          "Because $xy>y>1$, $(xy)^{1/3}>y^{1/3}>y^{1/4}$. This reverses I and also rules out II, since $y^{1/4}>x^{1/4}$.",
+          "Likewise $(xy)^{1/4}>y^{1/4}>y^{1/7}$, reversing III."
+        ],
+        "stepsZh": [
+          "由 $xy>y>1$ 可得 $(xy)^{1/3}>y^{1/3}>y^{1/4}$，与 I 相反；又 $y^{1/4}>x^{1/4}$，故 II 也不成立。",
+          "同理 $(xy)^{1/4}>y^{1/4}>y^{1/7}$，与 III 相反。"
+        ]
+      }
+    ]
+  },
+  "8.8": {
+    "summary": "Call a function “wobble” if it has a stationary point at some real input. Which functions are not wobble? I. $x+2$. II. $2^x$. III. $x^2+3x-2$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "若函数在某个实数处导数为零，就称它具有性质 W。下列哪些函数不具有 W？I. $x+2$。II. $2^x$。III. $x^2+3x-2$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "E. I and II only.",
+    "answerZh": "E. 仅 I、II。",
+    "methods": [
+      {
+        "title": "Differentiate each function",
+        "titleZh": "分别求导",
+        "topics": [
+          {
+            "en": "Stationary points",
+            "zh": "驻点"
+          }
+        ],
+        "steps": [
+          "The derivatives for I and II are $1$ and $2^x\\ln2$. Both are strictly positive on the whole real line, so neither vanishes.",
+          "The derivative of III is $2x+3$ and vanishes at $-3/2$. Thus III does have the property."
+        ],
+        "stepsZh": [
+          "I 和 II 的导数分别为 $1$ 和 $2^x\\ln2$，均在实数轴上处处为正，故都不会为零。",
+          "III 的导数为 $2x+3$，在 $-3/2$ 处等于零，因此 III 具有该性质。"
+        ]
+      }
+    ]
+  },
+  "8.9": {
+    "summary": "For $f(x)=ax^3+bx+c$ with $abc\\ne0$, analyse its real stationary points. Which choice gives the substantive criterion for a local minimum at positive $x$? The printed question assumes real stationary points already exist. In A and B the quoted number denotes an abscissa.   A. Minimum at $-c/b$   B. Maximum at $-c/b$   C. $ab<0$ is necessary but insufficient   D. $ab<0$ is sufficient but unnecessary   E. $ab>0$ implies a positive-$x$ minimum",
+    "summaryZh": "对 $f(x)=ax^3+bx+c$（$abc\\ne0$）分析其实驻点。哪项给出关于正横坐标处极小值的实质性判断？原题先假定已有实驻点，A、B 中的数指横坐标。   A. $-c/b$ 处取极小值   B. $-c/b$ 处取极大值   C. $ab<0$ 必要不充分   D. $ab<0$ 充分不必要   E. $ab>0$ 推出在正横坐标处取极小值",
+    "answer": "C. The condition is necessary but insufficient.",
+    "answerZh": "C. 该条件必要不充分。",
+    "methods": [
+      {
+        "title": "Locate and classify the positive stationary point",
+        "titleZh": "定位并判断正横坐标驻点",
+        "topics": [
+          {
+            "en": "Second derivative test",
+            "zh": "二阶导数判别法"
+          }
+        ],
+        "steps": [
+          "Stationarity requires $3ax^2+b=0$, hence $ab<0$ and $x=\\pm\\sqrt{-b/(3a)}$. These abscissas are independent of $c$, ruling out a universal formula $-c/b$.",
+          "The second derivative at the positive root has sign $a$ because it is $6ax$. It is therefore a minimum for $a>0,b<0$ but a maximum for $a<0,b>0$. Both cases have $ab<0$.",
+          "Without the preliminary existence assumption, $ab>0$ precludes any stationary point. With that assumption imposed, E has an impossible premise and is vacuously true under formal implication; C is the intended nonvacuous answer."
+        ],
+        "stepsZh": [
+          "驻点须满足 $3ax^2+b=0$，故 $ab<0$ 且 $x=\\pm\\sqrt{-b/(3a)}$。横坐标与 $c$ 无关，不能普遍写成 $-c/b$。",
+          "正根处的二阶导数为 $6ax$，与 $a$ 同号。当 $a>0,b<0$ 时为极小值；当 $a<0,b>0$ 时为极大值。两种情形都满足 $ab<0$。",
+          "若不预设驻点存在，$ab>0$ 将使驻点不存在。若保留原题的存在假设，E 的前件不可能成立，在形式逻辑下属于空真；排除空真蕴含时，拟选答案为 C。"
+        ]
+      }
+    ]
+  },
+  "8.10": {
+    "summary": "With real parameter $k$, solve $y=2^k x$, $y-x=k$ and assess the claims. I. Infinitely many positive solution pairs occur only if $k=0$. II. Every $k\\ne0$ yields a unique real solution pair. III. If $k<-1$ the solution has $x>0$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设 $k$ 为实数，考察方程组 $y=2^k x$、$y-x=k$。I. 只有 $k=0$ 时才可能有无穷多组正实数解。II. 每个 $k\\ne0$ 均有唯一实数解对。III. 若 $k<-1$，则解满足 $x>0$。哪些成立？   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "H. I, II and III.",
+    "answerZh": "H. I、II、III 均成立。",
+    "methods": [
+      {
+        "title": "Separate the zero coefficient",
+        "titleZh": "区分系数为零的情形",
+        "topics": [
+          {
+            "en": "Linear systems with parameters",
+            "zh": "含参线性方程组"
+          }
+        ],
+        "steps": [
+          "Substitute $y=2^kx$ into the second equation to obtain $(2^k-1)x=k$. For $k=0$ this becomes an identity; every $x=y>0$ qualifies.",
+          "For every nonzero $k$, $2^k\\ne1$ and $x=k/(2^k-1)$ uniquely fixes $y$. Thus I and II hold. For $k<-1$ the numerator and denominator are both negative, proving III."
+        ],
+        "stepsZh": [
+          "代入第二式得 $(2^k-1)x=k$。当 $k=0$ 时这成为恒等式，任取 $x=y>0$ 都满足。",
+          "如果 $k\\ne0$，则 $2^k\\ne1$，故 $x=k/(2^k-1)$ 进而唯一确定 $y$，证明 I、II。若 $k<-1$，分子和分母均为负，故 III 也成立。"
+        ]
+      }
+    ]
+  },
+  "8.11": {
+    "summary": "Let $p>q$, $r>0$, $r\\ne1$, and $J=\\int_q^p(r^{|x|}-r^x)\\,dx$. Which claims are valid? I. $J>0$ iff $q>0$. II. If $q<0$ then $J>0$. III. $J<0$ only if $q<0$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设 $p>q$、$r>0$、$r\\ne1$，且 $J=\\int_q^p(r^{|x|}-r^x)\\,dx$。判断 I. $J>0$ 当且仅当 $q>0$。II. 若 $q<0$ 则 $J>0$。III. 仅当 $q<0$ 时才可能有 $J<0$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "D. III only.",
+    "answerZh": "D. 仅 III。",
+    "methods": [
+      {
+        "title": "Separate positive and negative inputs",
+        "titleZh": "区分正负自变量",
+        "topics": [
+          {
+            "en": "Signs of definite integrals",
+            "zh": "定积分的符号"
+          }
+        ],
+        "steps": [
+          "For $x\\ge0$ the integrand vanishes, hence $q\\ge0$ implies $J=0$. This disproves I and proves III by contraposition.",
+          "For $q<0$ the interval contains a negative subinterval of positive length. There $-x>x$, so $r^{-x}-r^x$ is positive for $r>1$ and negative for $0<r<1$. Taking $r=1/2$ disproves II."
+        ],
+        "stepsZh": [
+          "当 $x\\ge0$ 时被积式为零，故 $q\\ge0$ 推出 $J=0$，既否定了 I，也由逆否命题证实 III。",
+          "若 $q<0$，积分区间含有一段正长度的负半轴区间。其上 $-x>x$，因此 $r>1$ 时差值 $r^{-x}-r^x$ 为正，$0<r<1$ 时为负。取 $r=1/2$ 即否定 II。"
+        ]
+      }
+    ]
+  },
+  "8.12": {
+    "summary": "Find all real $k$ for which $x+k|x|=k$ has exactly two distinct real solutions.   A. $|k|>1$   B. $|k|<1$   C. $k\\ne1$   D. $k>1$   E. $k<-1$   F. $|k|=1$",
+    "summaryZh": "求使 $x+k|x|=k$ 恰有两个不同实根的所有实数 $k$。   A. $|k|>1$   B. $|k|<1$   C. $k\\ne1$   D. $k>1$   E. $k<-1$   F. $|k|=1$",
+    "answer": "A. $|k|>1$.",
+    "answerZh": "A. $|k|>1$。",
+    "methods": [
+      {
+        "title": "Check the sign of each candidate",
+        "titleZh": "检验分支根的符号",
+        "topics": [
+          {
+            "en": "Absolute-value equations",
+            "zh": "绝对值方程"
+          }
+        ],
+        "steps": [
+          "For $x\\ge0$ the equation is $(1+k)x=k$. A valid solution exists precisely for $k\\ge0$ or $k<-1$, by requiring $k/(1+k)\\ge0$; at $k=-1$ this branch is inconsistent.",
+          "For $x<0$ the equation is $(1-k)x=k$. Now $k/(1-k)<0$ requires $k<0$ or $k>1$, and $k=1$ is inconsistent on this branch.",
+          "Each branch yields at most one root. Their ranges overlap at $k<-1$ and $k>1$, giving exactly two there."
+        ],
+        "stepsZh": [
+          "当 $x\\ge0$ 时方程化为 $(1+k)x=k$，要求 $k/(1+k)\\ge0$，得 $k\\ge0$ 或 $k<-1$；$k=-1$ 时此分支矛盾。",
+          "当 $x<0$ 时方程为 $(1-k)x=k$，要求 $k/(1-k)<0$，得 $k<0$ 或 $k>1$；$k=1$ 时此分支矛盾。",
+          "每个分支至多一个根。两个可行范围的交集为 $k<-1$ 或 $k>1$，此时正负分支各有一根。"
+        ]
+      }
+    ]
+  },
+  "8.13": {
+    "summary": "Solve $(\\log_{1/2}x)^2-\\log_{1/2}x-6<0$ over the reals.   A. $1/8<x<4$   B. $1/4<x<8$   C. $x<1/8$ or $x>4$   D. $x<1/4$ or $x>8$   E. $-2<x<3$   F. $x<-2$ or $x>3$",
+    "summaryZh": "在实数范围内求解 $(\\log_{1/2}x)^2-\\log_{1/2}x-6<0$。   A. $1/8<x<4$   B. $1/4<x<8$   C. $x<1/8$ 或 $x>4$   D. $x<1/4$ 或 $x>8$   E. $-2<x<3$   F. $x<-2$ 或 $x>3$",
+    "answer": "A. $1/8<x<4$.",
+    "answerZh": "A. $1/8<x<4$。",
+    "methods": [
+      {
+        "title": "Substitute and reverse the ordering",
+        "titleZh": "换元并反转次序",
+        "topics": [
+          {
+            "en": "Logarithmic inequalities",
+            "zh": "对数不等式"
+          }
+        ],
+        "steps": [
+          "The logarithm requires $x>0$. Writing $u=\\log_{1/2}x$ gives $(u-3)(u+2)<0$, hence $-2<u<3$.",
+          "The inverse map $x=(1/2)^u$ is decreasing, so $(1/2)^3<x<(1/2)^{-2}$. This is the interval $(1/8,4)$, entirely within the domain."
+        ],
+        "stepsZh": [
+          "定义域要求 $x>0$。令 $u=\\log_{1/2}x$，得到 $(u-3)(u+2)<0$，即 $-2<u<3$。",
+          "反函数 $x=(1/2)^u$ 递减，故 $(1/2)^3<x<(1/2)^{-2}$，化简为 $(1/8,4)$，全在定义域内。"
+        ]
+      }
+    ]
+  },
+  "8.14": {
+    "summary": "For locally integrable $f$ on the reals, let $S$ assert that some $t>0$ has $\\int_0^t f(x)\\,dx=t^2/2$. Let $T$ assert $f(x)=x$ for all real $x$. Test I. $T$ is necessary for $S$. II. $T$ is sufficient for $S$. III. The failure of $T$ suffices for the failure of $S$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设 $f$ 在实数轴上局部可积。命题 $S$ 为存在 $t>0$ 使 $\\int_0^t f(x)\\,dx=t^2/2$，命题 $T$ 为对所有实数 $x$ 有 $f(x)=x$。判断 I. $T$ 是 $S$ 的必要条件。II. $T$ 是 $S$ 的充分条件。III. $T$ 不成立足以推出 $S$ 不成立。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "C. II only.",
+    "answerZh": "C. 仅 II。",
+    "methods": [
+      {
+        "title": "Separate one matching area from a functional identity",
+        "titleZh": "区分一次面积相等与函数恒等",
+        "topics": [
+          {
+            "en": "Necessity and sufficiency",
+            "zh": "充分性与必要性"
+          }
+        ],
+        "steps": [
+          "If $T$ holds, integrating $x$ from zero to any positive $t$ yields $t^2/2$. This proves II.",
+          "For $f(x)=1/2$, choose $t=1$. The required equality holds, but $f$ is not the identity function. Thus $S$ does not imply $T$ (I), and the same example refutes its contrapositive III."
+        ],
+        "stepsZh": [
+          "若 $T$ 成立，则对任意正 $t$ 将 $x$ 从零积分到 $t$ 均得到 $t^2/2$，故 II 成立。",
+          "取恒函数 $f(x)=1/2$ 和 $t=1$ 即有积分等式，但 $f$ 不是恒等函数。因此不能由 $S$ 推出 $T$，排除 I；同一反例也排除其逆否命题 III。"
+        ]
+      }
+    ]
+  },
+  "8.15": {
+    "summary": "For positive integer $n$, define $P_n=n^2-3n-2$, $Q_n=n^2+n-4$, and $R_n=4n^2+2n-4$. Which term-set inclusions hold? I. Every value of $P$ is a value of $Q$. II. Every value of $Q$ is a value of $R$. III. Every value of $R$ is a value of $P$. A. None   B. I only   C. II only   D. III only   E. I and II only   F. I and III only   G. II and III only   H. I, II and III",
+    "summaryZh": "对正整数 $n$，令 $P_n=n^2-3n-2$、$Q_n=n^2+n-4$、$R_n=4n^2+2n-4$。判断以下取值集合的包含关系：I．$P$ 的每一项都在 $Q$ 中出现。II．$Q$ 的每一项都在 $R$ 中出现。III．$R$ 的每一项都在 $P$ 中出现。 A. 都不成立   B. 仅 I   C. 仅 II   D. 仅 III   E. 仅 I、II   F. 仅 I、III   G. 仅 II、III   H. I、II、III 均成立",
+    "answer": "D. III only",
+    "answerZh": "D．仅 III",
+    "methods": [
+      {
+        "title": "Test the smallest values and match indices",
+        "titleZh": "检验小值并建立下标对应",
+        "topics": [
+          {
+            "en": "Quadratic sequences",
+            "zh": "二次数列"
+          },
+          {
+            "en": "Set inclusion",
+            "zh": "集合包含"
+          }
+        ],
+        "steps": [
+          "For positive $n$, $Q_n$ increases from $Q_1=-2$, while $P_1=-4$, disproving I. Likewise $R_n$ increases from $R_1=2$, so it cannot contain $Q_1=-2$. This disproves II.",
+          "For any positive $k$ take $n=2k+2$. Then $P_{2k+2}=(2k+2)^2-3(2k+2)-2=4k^2+2k-4=R_k$. This is an allowed positive index for every $k$, proving III."
+        ],
+        "stepsZh": [
+          "对正整数 $n$，$Q_n$ 从 $Q_1=-2$ 开始递增，但 $P_1=-4$，可知 I 错。同理 $R_n$ 从 $R_1=2$ 开始递增，不会出现 $Q_1=-2$，II 也错。",
+          "对任意正整数 $k$，取 $n=2k+2$，则 $P_{2k+2}=(2k+2)^2-3(2k+2)-2=4k^2+2k-4=R_k$。该下标对所有 $k$ 都是正整数，故 III 成立。"
+        ]
+      }
+    ]
+  },
+  "8.16": {
+    "summary": "Fix an acute angle $A=\\angle BAC$, $AB=c>0$ and $BC=a>0$. Point $C$ must lie on the specified ray from $A$. Count nondegenerate triangles up to congruence. I. If $a=c\\sin A$, exactly one exists. II. If $a>c$, two exist. III. If $c\\sin A<a<c$, two exist. The acute-angle condition makes explicit the geometry used in the companion solution.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "给定锐角 $A=\\angle BAC$、$AB=c>0$、$BC=a>0$，顶点 $C$ 在从 $A$ 引出的指定射线上。按全等分类计算非退化三角形。I. $a=c\\sin A$ 时恰有一个。II. $a>c$ 时有两个。III. $c\\sin A<a<c$ 时有两个。此处明确采用配套解答使用的锐角情形。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "F. I and III only.",
+    "answerZh": "F. 仅 I、III。",
+    "methods": [
+      {
+        "title": "Intersect a ray with a circle",
+        "titleZh": "求射线与圆的交点",
+        "topics": [
+          {
+            "en": "Ambiguous SSA case",
+            "zh": "边边角的多解情形"
+          }
+        ],
+        "steps": [
+          "The foot of the perpendicular from $B$ to the ray lies $c\\cos A>0$ units from $A$ and at distance $h=c\\sin A$ from $B$. Possible points $C$ are intersections with the circle of radius $a$ about $B$. At $a=h$ it is tangent at the foot, proving I.",
+          "For $a>h$, the two abscissas along the full line are $c\\cos A\\pm\\sqrt{a^2-h^2}$. If $a>c$ the smaller value is negative, so exactly one lies on the ray. If $h<a<c$ both are positive and distinct, proving III and disproving II.",
+          "With unrestricted obtuse $A$, the foot lies behind $A$ and the acute-angle conclusions I and III need not hold."
+        ],
+        "stepsZh": [
+          "从 $B$ 向射线所在直线作垂线，垂足沿射线距 $A$ 为 $c\\cos A>0$，距 $B$ 为 $h=c\\sin A$。可选的 $C$ 是射线与以 $B$ 为圆心、$a$ 为半径的圆的交点。当 $a=h$ 时仅在垂足处相切，故 I 正确。",
+          "若 $a>h$，沿直线的两个有向距离为 $c\\cos A\\pm\\sqrt{a^2-h^2}$。当 $a>c$ 时较小值为负，射线上只有一点；当 $h<a<c$ 时两值均为正且不等。故 II 错、III 对。",
+          "若允许 $A$ 为钝角，垂足便在射线反向延长线上，I 和 III 的锐角结论不再必然成立。"
+        ]
+      }
+    ]
+  },
+  "8.17": {
+    "summary": "Every positive integer labels a tile coloured red or green. For each $n\\ge99$, tile $n+2$ is red. Also, whenever $n\\ge99$ and tile $n$ is red, tile $n+100$ is red. Which colours are forced? I. 101 red. II. 201 red. III. 97 green.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "每个正整数给一块红色或绿色砖编号。对所有 $n\\ge99$，第 $n+2$ 块为红色；且若 $n\\ge99$ 并且第 $n$ 块为红色，则第 $n+100$ 块为红色。哪些颜色可以确定？I. 101 红。II. 201 红。III. 97 绿。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "E. I and II only.",
+    "answerZh": "E. 仅 I、II。",
+    "methods": [
+      {
+        "title": "Work out the scope of the rule",
+        "titleZh": "检查规则的适用下界",
+        "topics": [
+          {
+            "en": "Universal statements",
+            "zh": "全称命题"
+          }
+        ],
+        "steps": [
+          "The first rule makes every tile numbered at least $101$ red: set $n=m-2$ for any $m\\ge101$. Thus both 101 and 201 are red.",
+          "Neither rule forces any colour at 97. For example all-red tiles obey both rules and contradict III."
+        ],
+        "stepsZh": [
+          "任取 $m\\ge101$，令 $n=m-2$，第一条规定就推出 $m$ 号砖为红色，因而 101 和 201 都必为红色。",
+          "两条规则均不能固定 97 号的颜色。举例来说，所有砖全红仍然满足规则，却使 III 不成立。"
+        ]
+      }
+    ]
+  },
+  "8.18": {
+    "summary": "Let $1<x<y$. Test I. $\\sqrt{xy}<\\sqrt[3]{y}$. II. $\\sqrt{xy}<\\sqrt[3]{x}$. III. $\\sqrt{xy}<\\sqrt[4]{y}$.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "设 $1<x<y$，判断 I. $\\sqrt{xy}<\\sqrt[3]{y}$。II. $\\sqrt{xy}<\\sqrt[3]{x}$。III. $\\sqrt{xy}<\\sqrt[4]{y}$。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "A. None.",
+    "answerZh": "A. 均不成立。",
+    "methods": [
+      {
+        "title": "Order the roots for inputs greater than one",
+        "titleZh": "比较大于一的数的各次根",
+        "topics": [
+          {
+            "en": "Monotone power functions",
+            "zh": "幂函数的单调性"
+          }
+        ],
+        "steps": [
+          "Since $xy>y>1$, $\\sqrt{xy}>\\sqrt y>\\sqrt[3]y>\\sqrt[4]y$. Thus I and III are both reversed.",
+          "As $y>x$, $\\sqrt[3]y>\\sqrt[3]x$, which also reverses II."
+        ],
+        "stepsZh": [
+          "因 $xy>y>1$，有 $\\sqrt{xy}>\\sqrt y>\\sqrt[3]y>\\sqrt[4]y$，故 I、III 实际方向相反。",
+          "又 $y>x$，所以 $\\sqrt[3]y>\\sqrt[3]x$，II 的方向也相反。"
+        ]
+      }
+    ]
+  },
+  "8.19": {
+    "summary": "A degree-$n$ real polynomial $P$, $n\\ge2$, has a derivative with exactly $n-1$ distinct simple real zeros. What must follow about the number $R$ of distinct real zeros of $P$?   A. $R=n$   B. $R\\le n$   C. $R<n$   D. $R\\ge n-1$",
+    "summaryZh": "实多项式 $P$ 的次数为 $n\\ge2$，其导数恰有 $n-1$ 个不同的实单根。关于 $P$ 的不同实根数 $R$，哪个结论必然成立？   A. $R=n$   B. $R\\le n$   C. $R<n$   D. $R\\ge n-1$",
+    "answer": "B. $R\\le n$.",
+    "answerZh": "B. $R\\le n$。",
+    "methods": [
+      {
+        "title": "Bound the degree and test examples",
+        "titleZh": "用次数给出上界再举反例",
+        "topics": [
+          {
+            "en": "Polynomial factor theorem",
+            "zh": "多项式因式定理"
+          }
+        ],
+        "steps": [
+          "Each distinct root gives a different linear factor; their product divides $P$. Its degree cannot exceed $n$, proving B.",
+          "For $n=2$, $P=x^2+1$ has a single simple derivative zero and no real zeros, ruling out A and D. With $P=x^2-1$ the derivative is the same but there are two real zeros, ruling out C."
+        ],
+        "stepsZh": [
+          "每个不同实根都对应不同的一次因式，这些因式之积整除 $P$，故其次数不能超过 $n$，B 正确。",
+          "取 $n=2$，$P=x^2+1$ 的导数有一个实单根，$P$ 却无实根，排除 A 和 D。改取 $P=x^2-1$，导数相同而有两个实根，排除 C。"
+        ]
+      }
+    ]
+  },
+  "8.20": {
+    "summary": "Call $N\\ge3$ representable when $N=p+k^2$ for a prime $p$ and a nonnegative integer $k$. Test I. $5$ is representable. II. $10$ is the least nonrepresentable integer in the domain. III. Every integer larger than $10$ is representable.   A. None   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "summaryZh": "若整数 $N\\ge3$ 能写为素数 $p$ 加非负整数 $k$ 的平方，就称其可表示。判断 I. $5$ 可表示。II. $10$ 是定义范围内最小的不可表示整数。III. 每个大于 $10$ 的整数都可表示。   A. 均不成立   B. I   C. II   D. III   E. I, II   F. I, III   G. II, III   H. I, II, III",
+    "answer": "E. I and II only.",
+    "answerZh": "E. 仅 I、II。",
+    "methods": [
+      {
+        "title": "List the possible small squares",
+        "titleZh": "枚举可能的小平方数",
+        "topics": [
+          {
+            "en": "Prime and square representations",
+            "zh": "素数与平方数表示"
+          }
+        ],
+        "steps": [
+          "For $3,4,5,6,7,8,9$, subtract respectively $0,1,0,1,0,1,4$ to obtain primes $3,3,5,5,7,7,5$. Thus all qualify, including $5$.",
+          "For $10$ the nonnegative remainders after subtracting a square are $10,9,6,1$, none prime. This proves II.",
+          "For $25$ the possibilities are $25,24,21,16,9,0$, again with no prime. Thus III is false."
+        ],
+        "stepsZh": [
+          "对 $3,4,5,6,7,8,9$ 分别减去平方数 $0,1,0,1,0,1,4$，得到素数 $3,3,5,5,7,7,5$，所以均可表示，其中包含 $5$。",
+          "对 $10$ 减去可能的平方数所得非负余数为 $10,9,6,1$，均非素数，故 II 成立。",
+          "对 $25$ 相应余数为 $25,24,21,16,9,0$，仍无素数，故 III 不成立。"
+        ]
+      }
+    ]
+  }
+}

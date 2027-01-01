@@ -1,0 +1,602 @@
+{
+  "13.1": {
+    "summary": "A real function is defined on the whole real line. Negate the claim that exactly one input gives a positive output. Count inputs even if their output values coincide. A. No positive outputs   B. At least two positive outputs   C. No positive outputs or at least two positive outputs   D. Exactly one nonpositive output   E. At least one nonpositive output",
+    "summaryZh": "实函数的定义域为全体实数。将“恰有一个自变量使函数值为正”取否定。各选项按不同自变量的个数计数。 A．没有正值   B．至少两处取正值   C．没有正值或至少两处取正值   D．恰有一处非正   E．至少一处非正",
+    "answer": "C. Either no input gives a positive output, or at least two distinct inputs do.",
+    "answerZh": "C．正值对应的自变量个数为零或至少为二。",
+    "methods": [
+      {
+        "title": "Count the witnesses",
+        "titleZh": "数满足条件的对象",
+        "topics": [
+          {
+            "en": "Negation",
+            "zh": "命题否定"
+          },
+          {
+            "en": "Unique existence",
+            "zh": "唯一存在"
+          }
+        ],
+        "steps": [
+          "Let $S$ be the set of inputs with $f(x)>0$. The original statement is the single cardinality condition that $S$ has exactly one member.",
+          "Failing that condition means the set is empty or contains two different elements (possibly many more). Both alternatives must be included, which gives C."
+        ],
+        "stepsZh": [
+          "设 $S$ 为满足 $f(x)>0$ 的自变量集合。原命题等价于 $S$ 恰有一个元素。",
+          "该条件不成立恰意味着集合为空，或可从中选出两个不同元素，也可能更多。因此须同时保留这两种可能，即 C。"
+        ]
+      }
+    ]
+  },
+  "13.2": {
+    "summary": "For positive integers $m<n$, let $P$ say that $m$ has two decimal digits and $n$ three. Let $Q$ say that $mn$ has four digits. What relation does $P$ have to $Q$? A. Necessary and sufficient   B. Necessary only   C. Sufficient only   D. Neither necessary nor sufficient",
+    "summaryZh": "对于正整数 $m<n$，命题 $P$ 表示 $m$ 为两位数且 $n$ 为三位数，$Q$ 表示十进制乘积 $mn$ 为四位数。判断 $P$ 对 $Q$ 的关系。 A．充要   B．仅必要   C．仅充分   D．既非必要也非充分",
+    "answer": "D. Neither.",
+    "answerZh": "D．既非必要也非充分。",
+    "methods": [
+      {
+        "title": "Test each implication with small examples",
+        "titleZh": "分别用实例检验双向蕴含",
+        "topics": [
+          {
+            "en": "Necessary conditions",
+            "zh": "必要条件"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "The pair $(99,999)$ meets the digit conditions of $P$, but the product 98,901 has five digits. Thus $P$ does not guarantee $Q$.",
+          "In the other direction, $(2,500)$ has four-digit product 1000 despite its first member having only one digit. Thus $Q$ does not guarantee $P$ either."
+        ],
+        "stepsZh": [
+          "$(99,999)$ 满足 $P$ 的位数要求，然而乘积 98,901 是五位数，说明 $P$ 不能推出 $Q$。",
+          "反过来，$(2,500)$ 的积为四位数 1000，但第一个因数只有一位。故 $Q$ 也不能推出 $P$。"
+        ]
+      }
+    ]
+  },
+  "13.3": {
+    "summary": "A proposed solution starts from $\\log_2(x-1)+\\log_2(x+3)=3$. (1) Combine the logs as $\\log_2((x-1)(x+3))=3$. (2) Set their product equal to 8. (3) Expand to $x^2+2x-11=0$. (4) Obtain $x=-1±2\\sqrt3$. (5) Accept both because their products are positive. Identify the first invalid inference. A. (1), combination forbidden   B. (2), product should equal 3   C. (3), expansion wrong   D. (4), the quadratic has only one root   E. (5), a positive product does not guarantee valid log arguments",
+    "summaryZh": "解 $\\log_2(x-1)+\\log_2(x+3)=3$ 时，有人作如下推导。(1) 合并为 $\\log_2((x-1)(x+3))=3$。(2) 令乘积等于 8。(3) 展开为 $x^2+2x-11=0$。(4) 求得 $x=-1±2\\sqrt3$。(5) 由于乘积均为正，保留两根。找出第一个无效推断。 A．(1)，不能合并对数   B．(2)，乘积应为 3   C．(3)，展开错误   D．(4)，二次方程仅一实根   E．(5)，乘积为正不能保证两个真数各自合法",
+    "answer": "E. Step 5. Only $-1+2\\sqrt3$ satisfies the original equation.",
+    "answerZh": "E．第 5 步。原方程只接受 $-1+2\\sqrt3$。",
+    "methods": [
+      {
+        "title": "Retain the domain throughout",
+        "titleZh": "始终保留原定义域",
+        "topics": [
+          {
+            "en": "Logarithm laws",
+            "zh": "对数运算"
+          },
+          {
+            "en": "Extraneous roots",
+            "zh": "增根"
+          }
+        ],
+        "steps": [
+          "The original equation requires $x-1>0$ and $x+3>0$, equivalently $x>1$. For any original solution, combining logs, exponentiating and solving the resulting quadratic are all valid deductions.",
+          "At step 5 the implication is reversed without testing the domain. The smaller candidate lies below $-3$ and makes both arguments negative, so its positive product is misleading. The larger candidate lies above 1 and passes all reversible steps on that domain."
+        ],
+        "stepsZh": [
+          "原式要求 $x-1>0$ 且 $x+3>0$，即 $x>1$。对原式的解，合并对数、进行指数变换并求解所得二次方程，都是有效的正向推导。",
+          "第 5 步反向确认时没有检验定义域。较小根小于 $-3$，两个真数均为负，尽管它们的积为正。较大根大于 1，在原定义域内各步均可逆，因此有效。"
+        ]
+      }
+    ]
+  },
+  "13.4": {
+    "summary": "In a nondegenerate triangle $ABC$, let $D$ be the midpoint of $BC$. Which condition is equivalent to $AD=BD$? A. $\\angle BAC=90^\\circ$   B. $\\angle ABC=90^\\circ$   C. $\\angle ACB=90^\\circ$   D. $AB=AC$   E. $AB+AC=2BC$",
+    "summaryZh": "在非退化三角形 $ABC$ 中，$D$ 为 $BC$ 的中点。下列哪个条件与 $AD=BD$ 等价？ A．$\\angle BAC=90^\\circ$   B．$\\angle ABC=90^\\circ$   C．$\\angle ACB=90^\\circ$   D．$AB=AC$   E．$AB+AC=2BC$",
+    "answer": "A. $\\angle BAC=90^\\circ$.",
+    "answerZh": "A．$\\angle BAC=90^\\circ$。",
+    "methods": [
+      {
+        "title": "Use the circle on the diameter",
+        "titleZh": "利用以边为直径的圆",
+        "topics": [
+          {
+            "en": "Thales' theorem",
+            "zh": "直径所对的圆周角"
+          },
+          {
+            "en": "Equivalence",
+            "zh": "等价命题"
+          }
+        ],
+        "steps": [
+          "Since $BD=DC$, the equation in the question means that $A,B,C$ all lie on the circle centred at $D$ with diameter $BC$. A nondegenerate inscribed angle subtending this diameter is a right angle.",
+          "Conversely, if $\\angle BAC$ is right, the converse of the diameter theorem puts $A$ on that same circle. Its radius is $BD$, so $AD=BD$ as required."
+        ],
+        "stepsZh": [
+          "由 $BD=DC$，题中等式意味着 $A,B,C$ 共在以 $D$ 为圆心、$BC$ 为直径的圆上。该直径所对的圆周角是直角。",
+          "反过来，若 $\\angle BAC$ 为直角，由直径圆周角定理的逆定理可知 $A$ 在同一圆上。因此 $AD$ 也等于半径 $BD$。"
+        ]
+      }
+    ]
+  },
+  "13.5": {
+    "summary": "Which four-number list disproves the claim that adding the list’s arithmetic mean as a fifth entry always preserves the median? A. $(0,0,0,12)$   B. $(0,2,8,10)$   C. $(0,2,4,10)$   D. $(1,3,3,13)$   E. $(-4,-2,4,6)$",
+    "summaryZh": "哪一组四个数能反驳以下命题：把这四个数的算术平均数作为第五个数加入，总能保持中位数不变？ A．$(0,0,0,12)$   B．$(0,2,8,10)$   C．$(0,2,4,10)$   D．$(1,3,3,13)$   E．$(-4,-2,4,6)$",
+    "answer": "C. $(0,2,4,10)$.",
+    "answerZh": "C．$(0,2,4,10)$。",
+    "methods": [
+      {
+        "title": "Order the augmented list",
+        "titleZh": "插入平均数后重新排序",
+        "topics": [
+          {
+            "en": "Median",
+            "zh": "中位数"
+          },
+          {
+            "en": "Arithmetic mean",
+            "zh": "算术平均数"
+          }
+        ],
+        "steps": [
+          "In C the central entries before insertion are 2 and 4, averaging 3. The arithmetic mean of all four is $16/4=4$, so the new ordered data are $0,2,4,4,10$, with median 4.",
+          "In A and D the two original central entries coincide, so inserting one value cannot change their common middle value. In B and E the arithmetic means are already the old medians (5 and 1), so insertion keeps them."
+        ],
+        "stepsZh": [
+          "C 原来中间两项为 2 与 4，中位数为 3。四数总和为 16，平均数为 4。加入后排序得 $0,2,4,4,10$，中位数变为 4。",
+          "A、D 原有的两个中间数相等，插入一个数不会改变它们共同的中间值。B、E 的平均数本就是原中位数（分别为 5 和 1），因此加入后也保持原值。"
+        ]
+      }
+    ]
+  },
+  "13.6": {
+    "summary": "Events $A,B$ satisfy $P(A\\cup B)=P(A)P(B)$, with inclusive union. Which set describes every possible ordered pair $(P(A),P(B))$? A. $\\{(0,0)\\}$   B. $\\{(1,1)\\}$   C. $\\{(0,0),(1,1)\\}$   D. $\\{(p,p):0≤p≤1\\}$   E. $\\{(p,1-p):0≤p≤1\\}$",
+    "summaryZh": "事件 $A,B$ 满足 $P(A\\cup B)=P(A)P(B)$，这里并集包含两者同时发生的情形。下列哪项恰描述所有可能的 $(P(A),P(B))$？ A．$\\{(0,0)\\}$   B．$\\{(1,1)\\}$   C．$\\{(0,0),(1,1)\\}$   D．$\\{(p,p):0≤p≤1\\}$   E．$\\{(p,1-p):0≤p≤1\\}$",
+    "answer": "C. Only $(0,0)$ and $(1,1)$.",
+    "answerZh": "C．仅 $(0,0)$ 与 $(1,1)$。",
+    "methods": [
+      {
+        "title": "Bound the union and product in opposite directions",
+        "titleZh": "从两侧夹住并集概率和乘积",
+        "topics": [
+          {
+            "en": "Probability bounds",
+            "zh": "概率界"
+          },
+          {
+            "en": "Set inclusion",
+            "zh": "集合包含"
+          }
+        ],
+        "steps": [
+          "Let $p=P(A),q=P(B)$. The union contains both events, so its probability is at least $\\max(p,q)$. Meanwhile $pq≤\\min(p,q)$ since both numbers are in $[0,1]$.",
+          "Equality of the union and product forces $p=q=pq$, hence $p=p^2$ and $p=0$ or 1. Taking both events empty or both certain realizes the two pairs."
+        ],
+        "stepsZh": [
+          "令 $p=P(A),q=P(B)$。因并集包含两个事件，其概率至少为 $\\max(p,q)$。又两概率均在 $[0,1]$，故 $pq≤\\min(p,q)$。",
+          "由并集概率等于乘积，必有 $p=q=pq$，即 $p=p^2$，故 $p=0$ 或 1。两事件同时为空事件或同时为必然事件即可分别实现两组解。"
+        ]
+      }
+    ]
+  },
+  "13.7": {
+    "summary": "Which condition characterizes the positive integers $n$ with precisely three positive divisors? A. An odd prime   B. The square of a prime   C. Any square greater than 1   D. The product of two distinct primes   E. A multiple of 4",
+    "summaryZh": "正整数 $n$ 恰有三个正因数的充要条件是什么？ A．奇质数   B．质数的平方   C．大于 1 的完全平方数   D．两个不同质数的积   E．4 的倍数",
+    "answer": "B. $n=p^2$ for a prime $p$.",
+    "answerZh": "B．$n=p^2$，其中 $p$ 为质数。",
+    "methods": [
+      {
+        "title": "Count divisors from the prime exponents",
+        "titleZh": "用质因数指数计算因数数目",
+        "topics": [
+          {
+            "en": "Prime factorization",
+            "zh": "质因数分解"
+          },
+          {
+            "en": "Divisor counting",
+            "zh": "约数计数"
+          }
+        ],
+        "steps": [
+          "For $n=\\prod p_i^{e_i}$ with positive exponents, a divisor independently chooses exponents $0$ through $e_i$ for each prime, so their number is $\\prod(e_i+1)$.",
+          "Since 3 is prime and every displayed factor exceeds 1, there must be one exponent and it must be 2. Conversely $p^2$ has just $1,p,p^2$ as divisors; $n=1$ has only one divisor."
+        ],
+        "stepsZh": [
+          "设 $n=\\prod p_i^{e_i}$ 且指数均为正。构造一个因数时，每个质因数可独立取指数 0 至 $e_i$，故正因数总数为 $\\prod(e_i+1)$。",
+          "由于 3 为质数，而上述各因子均大于 1，故只能有一个指数且为 2。反之 $p^2$ 的因数恰为 $1,p,p^2$；特殊情况 $n=1$ 只有一个因数。"
+        ]
+      }
+    ]
+  },
+  "13.8": {
+    "summary": "Given distinct real $x,y$ with $x^2-3x<y^2-3y$, find a condition equivalent to $x<y$. A. $x+y<0$   B. $x+y<3$   C. $x+y=3$   D. $x+y>3$   E. $x+y≥0$",
+    "summaryZh": "不同实数 $x,y$ 满足 $x^2-3x<y^2-3y$，求与 $x<y$ 等价的条件。 A．$x+y<0$   B．$x+y<3$   C．$x+y=3$   D．$x+y>3$   E．$x+y≥0$",
+    "answer": "D. $x+y>3$.",
+    "answerZh": "D．$x+y>3$。",
+    "methods": [
+      {
+        "title": "Factor the difference",
+        "titleZh": "分解两边之差",
+        "topics": [
+          {
+            "en": "Difference of squares",
+            "zh": "平方差"
+          },
+          {
+            "en": "Sign analysis",
+            "zh": "符号分析"
+          }
+        ],
+        "steps": [
+          "Move the right side to the left and factor. The hypothesis is $(x-y)(x+y-3)<0$, so the two nonzero factors have opposite signs.",
+          "If $x<y$, the first factor is negative and the second must be positive. Conversely $x+y>3$ makes the second positive and therefore forces $x-y<0$."
+        ],
+        "stepsZh": [
+          "移项分解得 $(x-y)(x+y-3)<0$，所以两个非零因子必定异号。",
+          "若 $x<y$，第一因子为负，第二因子必为正。若 $x+y>3$，第二因子为正，反过来也就必有 $x-y<0$。"
+        ]
+      }
+    ]
+  },
+  "13.9": {
+    "summary": "Someone claims that a quadratic with no real zero always has a prime value at each positive integer $N$. Which choices are counterexamples? I $f(x)=x^2+x+1,N=4$; II $f(x)=x^2+1,N=2$; III $f(x)=x^2-1,N=3$. A. I only   B. II only   C. III only   D. I and II   E. I and III",
+    "summaryZh": "有人断言，无实根二次函数在每个正整数 $N$ 处的值都是质数。判断哪些为反例：I $f(x)=x^2+x+1,N=4$；II $f(x)=x^2+1,N=2$；III $f(x)=x^2-1,N=3$。 A．仅 I   B．仅 II   C．仅 III   D．I 与 II   E．I 与 III",
+    "answer": "A. I only.",
+    "answerZh": "A．仅 I。",
+    "methods": [
+      {
+        "title": "Check both parts of the counterexample",
+        "titleZh": "逐项检验反例的前提与结论",
+        "topics": [
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          },
+          {
+            "en": "Quadratic discriminants",
+            "zh": "二次式判别式"
+          }
+        ],
+        "steps": [
+          "In I the discriminant is $1-4=-3$, so there is no real root. Yet $f(4)=21=3·7$ is composite. This satisfies the premise while violating the conclusion.",
+          "In II the value $f(2)=5$ is prime, so the conclusion holds at that input. In III the value is 8 but the polynomial already has real roots $±1$, failing the premise."
+        ],
+        "stepsZh": [
+          "I 的判别式为 $1-4=-3$，故无实根，但 $f(4)=21=3·7$ 是合数，满足前提却不满足结论。",
+          "II 中 $f(2)=5$ 是质数，该例没有推翻结论。III 虽然得到 8，但多项式有实根 $±1$，前提不成立。"
+        ]
+      }
+    ]
+  },
+  "13.10": {
+    "summary": "For an arithmetic progression $(u_k)$, the sum of its first four terms is positive and that of its first six negative. Which sign statement must hold? A. $u_3>0$   B. $u_3<0$   C. $u_2<0,u_4>0$   D. $u_2>0,u_5>0$   E. $u_2>0,u_4<0$",
+    "summaryZh": "等差数列 $(u_k)$ 的前四项和为正，前六项和为负。哪一符号关系必然成立？ A．$u_3>0$   B．$u_3<0$   C．$u_2<0,u_4>0$   D．$u_2>0,u_5>0$   E．$u_2>0,u_4<0$",
+    "answer": "E. $u_2>0$ and $u_4<0$.",
+    "answerZh": "E．$u_2>0$ 且 $u_4<0$。",
+    "methods": [
+      {
+        "title": "Compare the midpoints of the two groups",
+        "titleZh": "比较两组项的中点均值",
+        "topics": [
+          {
+            "en": "Arithmetic means",
+            "zh": "算术平均数"
+          },
+          {
+            "en": "Arithmetic progressions",
+            "zh": "等差数列"
+          }
+        ],
+        "steps": [
+          "The first four terms have mean $(u_2+u_3)/2>0$. The first six have mean $(u_3+u_4)/2<0$. Subtracting those means in latter-minus-former order gives the common difference, which is negative.",
+          "Since terms decrease, $u_2$ exceeds the positive first mean and $u_4$ lies below the negative second mean. This proves E. The two means can straddle zero with $u_3$ on either side."
+        ],
+        "stepsZh": [
+          "前四项的平均数为 $(u_2+u_3)/2>0$，前六项的平均数为 $(u_3+u_4)/2<0$。后者减前者等于公差，故公差为负。",
+          "由数列递减可知，$u_2$ 大于正的前四项平均数，$u_4$ 小于负的前六项平均数，故 E 成立。两平均数一正一负时，$u_3$ 的正负并未确定。"
+        ]
+      }
+    ]
+  },
+  "13.11": {
+    "summary": "A geometric sequence has first term $a$ and real ratio $r$. Its first two terms have positive sum, and its first three terms also have positive sum. Which conclusion follows in every case? A. All terms are strictly positive   B. Every nonempty initial partial sum is positive   C. $0<r<1$   D. The terms strictly increase   E. The first term exceeds the second",
+    "summaryZh": "等比数列的首项为 $a$、实公比为 $r$。已知前两项和与前三项和均为正。以下哪一项一定成立？ A．每项均严格为正   B．每个正项数的前缀和都为正   C．$0<r<1$   D．各项严格递增   E．首项大于第二项",
+    "answer": "B. Every sum of the first $n$ terms is positive.",
+    "answerZh": "B．对每个正整数 $n$，前 $n$ 项和都为正。",
+    "methods": [
+      {
+        "title": "Group terms in adjacent pairs",
+        "titleZh": "按相邻两项分组",
+        "topics": [
+          {
+            "en": "Geometric progressions",
+            "zh": "等比数列"
+          },
+          {
+            "en": "Partial sums",
+            "zh": "部分和"
+          }
+        ],
+        "steps": [
+          "Since $1+r+r^2=(r+1/2)^2+3/4>0$, the given third partial sum $a(1+r+r^2)>0$ implies $a>0$. The other hypothesis gives $a(1+r)>0$.",
+          "The pair of terms numbered $2j+1,2j+2$ contributes $ar^{2j}(1+r)≥0$, strictly positive for the first pair. Thus each even partial sum is positive. An odd partial sum adds the nonnegative term $ar^{2j}$ to the preceding even sum; the one-term case is $a>0$."
+        ],
+        "stepsZh": [
+          "由于 $1+r+r^2=(r+1/2)^2+3/4>0$，由前三项和 $a(1+r+r^2)>0$ 推得 $a>0$。另一前提为 $a(1+r)>0$。",
+          "第 $2j+1,2j+2$ 项的和为 $ar^{2j}(1+r)≥0$，且第一对严格为正。因此偶数项的前缀和为正。奇数项的前缀和是在前一个偶数项和上加非负的 $ar^{2j}$；只有一项时首项 $a>0$。"
+        ]
+      }
+    ]
+  },
+  "13.12": {
+    "summary": "Real numbers $x,y$ have $x+y>0$ and $xy<0$. Decide which must hold: I $x>0$ exactly when $x^2>y^2$; II $x^3+y^3>0$; III $1/x+1/y>0$. A. I only   B. II only   C. II and III   D. I and II   E. I, II and III",
+    "summaryZh": "实数 $x,y$ 满足 $x+y>0,xy<0$。判断哪些命题必真：I $x>0$ 当且仅当 $x^2>y^2$；II $x^3+y^3>0$；III $1/x+1/y>0$。 A．仅 I   B．仅 II   C．II 与 III   D．I 与 II   E．I、II、III",
+    "answer": "D. I and II.",
+    "answerZh": "D．I 与 II。",
+    "methods": [
+      {
+        "title": "Identify which magnitude dominates",
+        "titleZh": "确定异号两数谁的绝对值更大",
+        "topics": [
+          {
+            "en": "Sign analysis",
+            "zh": "符号分析"
+          },
+          {
+            "en": "Factorization",
+            "zh": "因式分解"
+          }
+        ],
+        "steps": [
+          "The numbers have opposite signs, and their positive sum means the positive number has larger magnitude. Consequently $x$ is positive exactly when its square exceeds $y^2$, proving I in both directions.",
+          "The cubic sum is $(x+y)(x^2-xy+y^2)>0$, as both factors are positive. But $1/x+1/y=(x+y)/(xy)<0$. Thus II holds and III fails."
+        ],
+        "stepsZh": [
+          "两数异号而和为正，故正数的绝对值严格较大。因此 $x$ 是正数恰当且仅当 $x$ 的平方较大，这证明了 I 的两个方向。",
+          "立方和分解为 $(x+y)(x^2-xy+y^2)>0$，因为两个因子均为正。而 $1/x+1/y=(x+y)/(xy)<0$。故 II 真、III 假。"
+        ]
+      }
+    ]
+  },
+  "13.13": {
+    "summary": "In a nondegenerate triangle with angles $A,B,C$, suppose $\\sin A=\\sin B$. A student infers $A=B$ by claiming sine is injective on $(0,\\pi)$. Which replacement argument actually justifies the conclusion? A. All three angles must be acute   B. Sine strictly decreases on the whole interval   C. Each positive sine value comes from just one angle in that interval   D. Equal sines force equal angles even outside this interval   E. Equal angles or supplementary angles are the possibilities, and the latter contradicts $C>0$",
+    "summaryZh": "非退化三角形内角为 $A,B,C$，已知 $\\sin A=\\sin B$。有同学以正弦在 $(0,\\pi)$ 上为单射为由推出 $A=B$。用下列哪个理由替换，才能正确论证该结论？ A．三内角必均为锐角   B．正弦在整个区间严格递减   C．区间内每个正弦正值只对应一个角   D．即使超出这个区间，正弦相等也总能推出角相等   E．两角相等或互补是仅有的可能，后者与 $C>0$ 矛盾",
+    "answer": "E. The supplementary alternative is impossible.",
+    "answerZh": "E．互补的可能性被排除。",
+    "methods": [
+      {
+        "title": "Use the sum-to-product identity",
+        "titleZh": "利用和差化积",
+        "topics": [
+          {
+            "en": "Trigonometric identities",
+            "zh": "三角恒等式"
+          },
+          {
+            "en": "Triangle angles",
+            "zh": "三角形内角"
+          }
+        ],
+        "steps": [
+          "Subtract the sines. The identity $\\sin A-\\sin B=2\\cos((A+B)/2)\\sin((A-B)/2)$ gives zero. In $(0,\\pi)$ this permits $A=B$ or $A+B=\\pi$.",
+          "The angles total $\\pi$ with $C>0$, so $A+B<\\pi$. Only equality of the angles remains. Sine alone does take the same value at distinct supplementary angles."
+        ],
+        "stepsZh": [
+          "由 $\\sin A-\\sin B=2\\cos((A+B)/2)\\sin((A-B)/2)=0$。结合两角均在 $(0,\\pi)$ 内，只可能 $A=B$ 或 $A+B=\\pi$。",
+          "三个内角之和为 $\\pi$ 且 $C>0$，故 $A+B<\\pi$，只余 $A=B$。其实不同的互补角确可有相同正弦值。"
+        ]
+      }
+    ]
+  },
+  "13.14": {
+    "summary": "Real polynomials $F,G,f$ satisfy $F'=G'=f$, $\\int_{-1}^1 f(x)\\,dx=4$, $F(-1)=2$ and $G(1)=9$. What identity must relate $F$ and $G$ at all real arguments? A. $G=F-3$   B. $G=F+7$   C. $G=F+11$   D. $G=F+3$   E. $G-F$ need not be constant",
+    "summaryZh": "实多项式 $F,G,f$ 满足 $F'=G'=f$，$\\int_{-1}^1 f(x)\\,dx=4$，$F(-1)=2$ 且 $G(1)=9$。哪一关系对所有实自变量均成立？ A．$G=F-3$   B．$G=F+7$   C．$G=F+11$   D．$G=F+3$   E．$G-F$ 不一定为常数",
+    "answer": "D. $G=F+3$.",
+    "answerZh": "D．$G=F+3$。",
+    "methods": [
+      {
+        "title": "Compare both primitives at the same point",
+        "titleZh": "在同一点比较两个原函数",
+        "topics": [
+          {
+            "en": "Fundamental theorem of calculus",
+            "zh": "微积分基本定理"
+          },
+          {
+            "en": "Antiderivatives",
+            "zh": "原函数"
+          }
+        ],
+        "steps": [
+          "The polynomial $G-F$ has zero derivative everywhere, so its value is constant. The integral gives $F(1)-F(-1)=4$, hence $F(1)=6$.",
+          "At the common argument 1 the constant is $9-6=3$. Therefore the identity holds at every argument, not just the endpoints."
+        ],
+        "stepsZh": [
+          "多项式 $G-F$ 的导数处处为零，所以它是常数。由积分知 $F(1)-F(-1)=4$，故 $F(1)=6$。",
+          "用相同自变量 1 比较，常数差为 $9-6=3$，所以该关系对每个自变量都成立。"
+        ]
+      }
+    ]
+  },
+  "13.15": {
+    "summary": "For every quadratic $f(x)=ax^2+bx+c$ with real coefficients and $a≠0$, set $s=(f(5)-f(1))/4$. Choose an identity valid for every such $f$. A. $f'(1)=s$   B. $f'(5)=s$   C. $f'(3)=s$   D. $f'(2)=s$   E. $f'(3)=f(5)-f(1)$",
+    "summaryZh": "设 $f(x)=ax^2+bx+c$ 为实系数二次函数，$a≠0$，并记 $s=(f(5)-f(1))/4$。选出对所有这类函数都成立的恒等式。 A．$f'(1)=s$   B．$f'(5)=s$   C．$f'(3)=s$   D．$f'(2)=s$   E．$f'(3)=f(5)-f(1)$",
+    "answer": "C. $f'(3)=(f(5)-f(1))/4$.",
+    "answerZh": "C．$f'(3)=(f(5)-f(1))/4$。",
+    "methods": [
+      {
+        "title": "Compare the secant slope with the midpoint tangent",
+        "titleZh": "比较割线与中点处切线的斜率",
+        "topics": [
+          {
+            "en": "Derivatives",
+            "zh": "导数"
+          },
+          {
+            "en": "Quadratic functions",
+            "zh": "二次函数"
+          }
+        ],
+        "steps": [
+          "At the endpoints the constant terms cancel and $f(5)-f(1)=a(25-1)+b(5-1)=24a+4b$. The chord slope $s$ equals $6a+b$.",
+          "The derivative $f'(x)=2ax+b$ equals that value at $x=3$, the midpoint of 1 and 5. This calculation works for arbitrary coefficients with $a≠0$."
+        ],
+        "stepsZh": [
+          "在端点作差后常数项相消，$f(5)-f(1)=a(25-1)+b(5-1)=24a+4b$。因此割线斜率 $s=6a+b$。",
+          "把端点的中点 $x=3$ 代入 $f'(x)=2ax+b$，恰得上述斜率。该计算对任意允许的系数都成立。"
+        ]
+      }
+    ]
+  },
+  "13.16": {
+    "summary": "A student claims that every point $(x,y)$ on $y-3=2(x-1)/3$ is equidistant from $A=(-2,1)$ and $B=(4,5)$. Which listed point disproves it? A. $(1,3)$   B. $(3,0)$   C. $(7,7)$   D. $(-1,6)$   E. $(5,-3)$",
+    "summaryZh": "有人认为直线 $y-3=2(x-1)/3$ 上的每个点 $(x,y)$ 到 $A=(-2,1)$ 和 $B=(4,5)$ 的距离均相等。下列哪个点能推翻这一断言？ A．$(1,3)$   B．$(3,0)$   C．$(7,7)$   D．$(-1,6)$   E．$(5,-3)$",
+    "answer": "C. $(7,7)$.",
+    "answerZh": "C．$(7,7)$。",
+    "methods": [
+      {
+        "title": "Check membership before testing distances",
+        "titleZh": "先检验在直线上，再查两距离",
+        "topics": [
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          },
+          {
+            "en": "Distance formula",
+            "zh": "两点距离"
+          }
+        ],
+        "steps": [
+          "The given line passes through the midpoint $(1,3)$ and has slope $2/3$, the same as $AB$. Of the options only $(1,3)$ and $(7,7)$ satisfy this line equation; the midpoint itself has equal distances.",
+          "At $(7,7)$ the squared distances are $9^2+6^2=117$ to $A$ and $3^2+2^2=13$ to $B$. They differ, and the point meets the premise, so it is a counterexample."
+        ],
+        "stepsZh": [
+          "所给直线过中点 $(1,3)$，且斜率 $2/3$ 与 $AB$ 相同。代入各选项，只有 $(1,3)$ 与 $(7,7)$ 在此直线上，中点本身到两端等距。",
+          "在 $(7,7)$ 处，到 $A$ 的距离平方为 $9^2+6^2=117$，到 $B$ 的为 $3^2+2^2=13$。两者不同且该点满足前提，因此它是反例。"
+        ]
+      }
+    ]
+  },
+  "13.17": {
+    "summary": "For real $a,b$, let $P(x)=(x+a)^4+b(x-1)^4$. If both the cubic and quadratic coefficients vanish, what are all possible resulting polynomials? A. Only $x^4$   B. Only zero   C. Only $x^4+1$   D. $x^4$ or zero   E. Any constant",
+    "summaryZh": "设实数 $a,b$ 定义 $P(x)=(x+a)^4+b(x-1)^4$。若三次项及二次项系数同时为零，求所有可能的 $P$。 A．仅 $x^4$   B．仅零多项式   C．仅 $x^4+1$   D．$x^4$ 或零多项式   E．任意常数多项式",
+    "answer": "D. $x^4$ and the zero polynomial.",
+    "answerZh": "D．$x^4$ 与零多项式。",
+    "methods": [
+      {
+        "title": "Compare just the specified coefficients",
+        "titleZh": "只比较指定的两个系数",
+        "topics": [
+          {
+            "en": "Binomial expansion",
+            "zh": "二项展开"
+          },
+          {
+            "en": "Coefficient comparison",
+            "zh": "比较系数"
+          }
+        ],
+        "steps": [
+          "The cubic coefficient is $4a-4b$, and the quadratic one is $6a^2+6b$. Setting both equal to zero gives $b=a$ and $a(a+1)=0$.",
+          "At $a=b=0$ the result is $x^4$. At $a=b=-1$ the two copies of $(x-1)^4$ cancel identically. Both parameter pairs work and the coefficient equations exhaust them."
+        ],
+        "stepsZh": [
+          "三次项系数为 $4a-4b$，二次项系数为 $6a^2+6b$。同时令零得 $b=a$ 及 $a(a+1)=0$。",
+          "$a=b=0$ 时得到 $x^4$；$a=b=-1$ 时两个 $(x-1)^4$ 恒相消，得到零多项式。两组都满足要求，且系数方程已排除其他取值。"
+        ]
+      }
+    ]
+  },
+  "13.18": {
+    "summary": "It is claimed that for every positive integer $n$, the open interval $(\\sqrt n,\\sqrt{n+10})$ contains at most one integer. Which $n$ refutes this? A. 1   B. 4   C. 9   D. 16   E. 25",
+    "summaryZh": "有人称对于每个正整数 $n$，开区间 $(\\sqrt n,\\sqrt{n+10})$ 至多含一个整数。哪个 $n$ 是反例？ A．1   B．4   C．9   D．16   E．25",
+    "answer": "A. $n=1$.",
+    "answerZh": "A．$n=1$。",
+    "methods": [
+      {
+        "title": "Count squares in an open interval",
+        "titleZh": "数开区间内的平方数",
+        "topics": [
+          {
+            "en": "Perfect squares",
+            "zh": "完全平方数"
+          },
+          {
+            "en": "Counterexamples",
+            "zh": "反例"
+          }
+        ],
+        "steps": [
+          "A qualifying integer $k$ is positive and obeys $n<k^2<n+10$. For $n=1$, both 4 and 9 fall strictly between 1 and 11, so $k=2,3$ are two witnesses.",
+          "For $n=4,9,16$ the respective open intervals of squares contain only 9, 16 and 25. At $n=25$ there is none because the next square is 36. These four choices do not refute the claim."
+        ],
+        "stepsZh": [
+          "区间内的整数 $k$ 必为正且满足 $n<k^2<n+10$。当 $n=1$ 时，4 和 9 均严格位于 1 与 11 之间，因此 $k=2,3$ 两数同时在根式区间内。",
+          "当 $n=4,9,16$ 时，对应开区间分别只含一个平方数 9、16、25。$n=25$ 时下一个平方数为 36，区间内没有平方数，故其余四项均非反例。"
+        ]
+      }
+    ]
+  },
+  "13.19": {
+    "summary": "On $x>0$ take $f(x)=3-2^{-x}$. A student argues that $f(x)<3$ and therefore its greatest value is 3. Which assessment is correct? A. Maximum 3 at $x=0$   B. Maximum 3 at $x=1$   C. Maximum 2   D. No upper bound   E. 3 is an upper bound; $x+1$ always gives a larger value, so no maximum",
+    "summaryZh": "在 $x>0$ 上设 $f(x)=3-2^{-x}$。有人从 $f(x)<3$ 推断最大值是 3。下列哪项评价正确？ A．在 $x=0$ 取得最大值 3   B．在 $x=1$ 取得最大值 3   C．最大值为 2   D．无上界   E．3 是上界，每个 $x+1$ 的函数值都更大，所以无最大值",
+    "answer": "E. 3 is the least upper bound and is never attained.",
+    "answerZh": "E．3 是上确界，取不到最大值。",
+    "methods": [
+      {
+        "title": "Distinguish a bound from an attained value",
+        "titleZh": "区分上界与可取得的最大值",
+        "topics": [
+          {
+            "en": "Supremum",
+            "zh": "上确界"
+          },
+          {
+            "en": "Monotonicity",
+            "zh": "单调性"
+          }
+        ],
+        "steps": [
+          "The subtracted exponential is strictly positive and tends to zero as $x$ tends to infinity. Thus 3 bounds the range above and can be approached arbitrarily closely.",
+          "For every allowed input, $2^{-(x+1)}=2^{-x}/2<2^{-x}$. Hence $f(x+1)>f(x)$, with $x+1$ still in the domain. No attained value can be greatest."
+        ],
+        "stepsZh": [
+          "所减的指数项严格为正，并随 $x$ 趋于正无穷而趋于零。因此函数值始终小于 3 且可任意逼近它。",
+          "对任意允许的自变量有 $2^{-(x+1)}=2^{-x}/2<2^{-x}$，故 $f(x+1)>f(x)$，且新点仍在定义域。因此任何已经取得的值都不可能最大。"
+        ]
+      }
+    ]
+  },
+  "13.20": {
+    "summary": "For real $a,b$, which condition is exactly equivalent to $\\lvert a-b\\rvert=\\lvert a\\rvert-\\lvert b\\rvert$? A. $ab≥0$   B. $ab≥0,\\ \\lvert a\\rvert≥\\lvert b\\rvert$   C. $\\lvert a\\rvert≥\\lvert b\\rvert$   D. $ab≤0,\\ \\lvert a\\rvert≥\\lvert b\\rvert$   E. $a≥b≥0$",
+    "summaryZh": "实数 $a,b$ 满足 $\\lvert a-b\\rvert=\\lvert a\\rvert-\\lvert b\\rvert$ 的充要条件是什么？ A．$ab≥0$   B．$ab≥0,\\ \\lvert a\\rvert≥\\lvert b\\rvert$   C．$\\lvert a\\rvert≥\\lvert b\\rvert$   D．$ab≤0,\\ \\lvert a\\rvert≥\\lvert b\\rvert$   E．$a≥b≥0$",
+    "answer": "B. $ab≥0$ and $\\lvert a\\rvert≥\\lvert b\\rvert$.",
+    "answerZh": "B．$ab≥0$ 且 $\\lvert a\\rvert≥\\lvert b\\rvert$。",
+    "methods": [
+      {
+        "title": "Check the sign before squaring",
+        "titleZh": "平方之前先保留符号要求",
+        "topics": [
+          {
+            "en": "Absolute values",
+            "zh": "绝对值"
+          },
+          {
+            "en": "Necessary and sufficient conditions",
+            "zh": "充要条件"
+          }
+        ],
+        "steps": [
+          "The left side is nonnegative, so $\\lvert a\\rvert≥\\lvert b\\rvert$ is necessary. Under that condition both sides are nonnegative and squaring is reversible.",
+          "Expansion and cancellation give $ab=\\lvert a\\rvert\\lvert b\\rvert=\\lvert ab\\rvert$, precisely $ab≥0$. With the magnitude condition both original sides are nonnegative and their squares equal; together the two conditions are sufficient as well."
+        ],
+        "stepsZh": [
+          "左侧非负，因此必须 $\\lvert a\\rvert≥\\lvert b\\rvert$。满足此条件时两边均非负，平方是等价变形。",
+          "平方展开后消去相同项得 $ab=\\lvert a\\rvert\\lvert b\\rvert=\\lvert ab\\rvert$，恰等于要求 $ab≥0$。反之两条件同时满足时，原式两侧非负且平方相等，故原式成立。"
+        ]
+      }
+    ]
+  }
+}

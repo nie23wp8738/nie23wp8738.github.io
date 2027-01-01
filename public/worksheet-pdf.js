@@ -82,8 +82,7 @@ function safeURL(value) {
 
 function assetFor(problem, solutions) {
   if (problem.kind === 'tmua') {
-    const page = solutions ? problem.solutionPage : problem.questionPage;
-    return {localBook:solutions ? 'solutions' : 'questions', pages:[page,page]};
+    return {practiceId:problem.id,kind:solutions ? 'solutions' : 'questions'};
   }
   const assets = problem.inline || problem.commentary;
   const path = solutions ? assets?.solutionPdf : (assets?.pdf || problem.outlinePdf);
@@ -304,13 +303,10 @@ async function buildRichWorksheet(problems, options, description) {
     const asset = assetFor(problem, options.solutions);
     if (!asset) continue;
     let sourcePages;
-    if (asset.localBook) {
-      const {getPracticeBook} = await import('/tmua-practice/worksheets.js');
-      if (!assets.has(asset.localBook)) {
-        const file = await getPracticeBook(asset.localBook);
-        assets.set(asset.localBook, await PDFDocument.load(await file.arrayBuffer()));
-      }
-      sourcePages = [assets.get(asset.localBook).getPage(asset.pages[0]-1)];
+    if (asset.practiceId) {
+      const {practiceAsset} = await import('/tmua-practice/pages.js');
+      const reference = await practiceAsset(asset.practiceId, asset.kind);
+      ({pages:sourcePages} = await loadPdfPages(reference,assets,PDFDocument));
     } else {
       ({pages:sourcePages} = await loadPdfPages(asset,assets,PDFDocument));
     }

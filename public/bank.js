@@ -33,8 +33,8 @@ function startBank(root) {
   const bookQuestions = JSON.parse(get('tmua-data').textContent).flatMap(paper => paper.questions.map(q => {
     const href = prefix+'/tmua-practice/'+q.id+'/';
     return {...q, kind:'tmua', exam:['TMUA'], topicKeys:[], paperTitle:paper.label, href,
-      title:paper.label+' · '+t('Question '+q.n,'第 '+q.n+' 题'), preview:t('Practice book · choose your local PDF to read', '补充练习册 · 选择本地 PDF 可读题'),
-      permalink:new URL(href,location.origin).href, search:compact([paper.label,q.n,'Q'+q.n,q.id].join(' '))};
+      title:paper.label+' · '+t('Question '+q.n,'第 '+q.n+' 题'), preview:q.title,
+      permalink:new URL(href,location.origin).href, search:compact([paper.label,q.n,'Q'+q.n,q.id,q.title].join(' '))};
   }));
   const byId = new Map([...originals,...guides,...bookQuestions].map(q => [q.id, q]));
   const originalExams = [...new Set(originals.flatMap(q => q.exam))];
@@ -168,7 +168,7 @@ function startBank(root) {
       article.append(el('p',q.concepts.join(zh ? '、' : ' · '),'bank-source-block'));
     }
     if (!isPast) {
-      const statement = el('p',q.preview || q.statement); statement.lang = q.kind !== 'tmua' && q.preview && zh ? 'zh' : 'en'; article.append(statement);
+      const statement = el('p',q.preview || q.statement); statement.lang = q.preview && zh && q.kind !== 'tmua' ? 'zh' : 'en'; article.append(statement);
     }
     const foot = el('div',null,'bank-card-foot');
     if (isPast) {
@@ -223,7 +223,6 @@ function startBank(root) {
     });
     const known = new Set(selected);
     list.querySelectorAll('[data-add]').forEach(b=>styleAddButton(b,known.has(b.dataset.add)));
-    get('local-books').hidden = !rows.some(q=>q.kind==='tmua');
     const refs = rows.filter(q=>q.kind==='past' && !matchesReading(q,'answers')).length;
     const keys = rows.filter(q=>q.kind==='past' && !hasWorkedSolution(q) && q.keyAnswer != null).length;
     get('sheet-count').textContent = countLabel(rows.length);

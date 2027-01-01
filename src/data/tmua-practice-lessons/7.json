@@ -1,0 +1,304 @@
+{
+  "7.1": {
+    "summary": "Let $x_1=0$ and $x_{n+1}=x_n+2^{3-n}$ for every integer $n\\ge1$. For each $n$, the segment joining $(x_n,0)$ to $(x_{n+1},0)$ is one diagonal of a square. What is the sum of the areas of all these squares? A. $32/3$   B. $63/3$   C. $42/5$   D. $8$   E. $9$",
+    "summaryZh": "令 $x_1=0$，且对每个整数 $n\\ge1$ 有 $x_{n+1}=x_n+2^{3-n}$。以 $(x_n,0)$ 至 $(x_{n+1},0)$ 的线段为一条对角线作正方形。求所有正方形的面积之和。 A. $32/3$   B. $63/3$   C. $42/5$   D. $8$   E. $9$",
+    "answer": "A. $32/3$ square units.",
+    "answerZh": "A. $32/3$ 平方单位。",
+    "methods": [
+      {
+        "title": "Track the scale factor in area",
+        "titleZh": "由对角线的缩放比求面积公比",
+        "topics": [
+          {
+            "en": "Square diagonals",
+            "zh": "正方形对角线"
+          },
+          {
+            "en": "Infinite geometric series",
+            "zh": "无穷等比级数"
+          }
+        ],
+        "steps": [
+          "The first diagonal has length $x_2-x_1=2^2=4$. A square of side $s$ has diagonal $s\\sqrt2$, so its area is half the square of the diagonal. The first area is $4^2/2=8$.",
+          "Each diagonal is half the preceding one since $2^{3-(n+1)}/2^{3-n}=1/2$. Areas therefore have common ratio $(1/2)^2=1/4$.",
+          "The ratio has absolute value below one. Summing gives $8/(1-1/4)=32/3$."
+        ],
+        "stepsZh": [
+          "第一条对角线长 $x_2-x_1=2^2=4$。边长为 $s$ 的正方形对角线长 $s\\sqrt2$，故其面积等于对角线长度平方的一半，首项面积为 $4^2/2=8$。",
+          "相邻对角线长度之比为 $2^{3-(n+1)}/2^{3-n}=1/2$，面积之比则是 $(1/2)^2=1/4$。",
+          "公比的绝对值小于一，面积之和为 $8/(1-1/4)=32/3$。"
+        ]
+      }
+    ]
+  },
+  "7.2": {
+    "summary": "Chords $AB$ and $CD$ cross inside a circle at $P$. Their four segment lengths are $AP=\\log_3x$, $PB=AP-1$, $CP=4\\sqrt3/3$ and $PD=\\sqrt3/9$. Determine $x^3$. A. $27$   B. $64$   C. $81$   D. $125$",
+    "summaryZh": "同一圆内的两弦 $AB,CD$ 相交于内部点 $P$。已知 $AP=\\log_3x$、$PB=AP-1$、$CP=4\\sqrt3/3$、$PD=\\sqrt3/9$。求 $x^3$。 A. $27$   B. $64$   C. $81$   D. $125$",
+    "answer": "C. $81$.",
+    "answerZh": "C. $81$。",
+    "methods": [
+      {
+        "title": "Use the chord products and a length constraint",
+        "titleZh": "利用交弦乘积与长度限制",
+        "topics": [
+          {
+            "en": "Intersecting chords",
+            "zh": "相交弦定理"
+          },
+          {
+            "en": "Logarithms",
+            "zh": "对数"
+          },
+          {
+            "en": "Quadratic equations",
+            "zh": "一元二次方程"
+          }
+        ],
+        "steps": [
+          "Set $u=\\log_3x$. The intersecting chords theorem gives $u(u-1)=CP\\cdot PD=(4\\sqrt3/3)(\\sqrt3/9)=4/9$.",
+          "Factoring $9u^2-9u-4=(3u-4)(3u+1)$ gives $u=4/3$ or $u=-1/3$. Because $PB=u-1$ is a length of a nonzero segment, only $u=4/3$ qualifies.",
+          "Now $x=3^u$, so $x^3=3^{3u}=3^4=81$."
+        ],
+        "stepsZh": [
+          "设 $u=\\log_3x$。根据相交弦定理，$u(u-1)=CP\\cdot PD=(4\\sqrt3/3)(\\sqrt3/9)=4/9$。",
+          "整理并分解得 $9u^2-9u-4=(3u-4)(3u+1)=0$，候选根为 $4/3$ 和 $-1/3$。线段 $PB=u-1$ 的长度为正，仅 $4/3$ 满足条件。",
+          "由 $x=3^u$ 得 $x^3=3^{3u}=3^4=81$。"
+        ]
+      }
+    ]
+  },
+  "7.3": {
+    "summary": "The line $y=x$ and the curve $x=2y^2-4y$ bound a finite region. Calculate its area. A. $5$   B. $125/24$   C. $132/25$   D. $142/25$   E. $35/6$",
+    "summaryZh": "直线 $y=x$ 和曲线 $x=2y^2-4y$ 围成一个有界区域，求其面积。 A. $5$   B. $125/24$   C. $132/25$   D. $142/25$   E. $35/6$",
+    "answer": "B. $125/24$ square units.",
+    "answerZh": "B. $125/24$ 平方单位。",
+    "methods": [
+      {
+        "title": "Use horizontal strips",
+        "titleZh": "用水平窄条积分",
+        "topics": [
+          {
+            "en": "Area between curves",
+            "zh": "曲线间面积"
+          },
+          {
+            "en": "Definite integrals",
+            "zh": "定积分"
+          }
+        ],
+        "steps": [
+          "At an intersection the two expressions for $x$ agree, so $y=2y^2-4y$. This factors as $y(2y-5)=0$, giving the vertical limits $0$ and $5/2$.",
+          "At height $y$ the horizontal width is $y-(2y^2-4y)=y(5-2y)$. This is positive throughout $0<y<5/2$, which confirms that the line forms the right boundary.",
+          "Integrating the width gives $\\int_0^{5/2}(5y-2y^2)\\,dy=[5y^2/2-2y^3/3]_0^{5/2}=125/8-125/12=125/24$."
+        ],
+        "stepsZh": [
+          "交点的两个 $x$ 表达式相等，因此 $y=2y^2-4y$，即 $y(2y-5)=0$。两个交点的纵坐标为 $0$ 和 $5/2$。",
+          "高度为 $y$ 的水平窄条宽度为 $y-(2y^2-4y)=y(5-2y)$。在 $0<y<5/2$ 时此式为正，故直线是右边界。",
+          "对宽度积分得 $\\int_0^{5/2}(5y-2y^2)\\,dy=[5y^2/2-2y^3/3]_0^{5/2}=125/8-125/12=125/24$。"
+        ]
+      }
+    ]
+  },
+  "7.4": {
+    "summary": "For $0<x<2\\pi$, find the set of $x$ satisfying $\\cos x<0$, $\\cos(2x)<0$ and $\\cos(4x)<0$ simultaneously. A. $(\\pi/2,3\\pi/4)\\cup(5\\pi/4,3\\pi/2)$   B. $(\\pi/2,5\\pi/8)\\cup(11\\pi/8,3\\pi/2)$   C. $(5\\pi/8,3\\pi/4)$   D. $(5\\pi/8,3\\pi/4)\\cup(5\\pi/4,11\\pi/8)$",
+    "summaryZh": "在 $0<x<2\\pi$ 中求同时满足 $\\cos x<0$、$\\cos(2x)<0$ 和 $\\cos(4x)<0$ 的 $x$ 的集合。 A. $(\\pi/2,3\\pi/4)\\cup(5\\pi/4,3\\pi/2)$   B. $(\\pi/2,5\\pi/8)\\cup(11\\pi/8,3\\pi/2)$   C. $(5\\pi/8,3\\pi/4)$   D. $(5\\pi/8,3\\pi/4)\\cup(5\\pi/4,11\\pi/8)$",
+    "answer": "D. $(5\\pi/8,3\\pi/4)\\cup(5\\pi/4,11\\pi/8)$.",
+    "answerZh": "D. $(5\\pi/8,3\\pi/4)\\cup(5\\pi/4,11\\pi/8)$。",
+    "methods": [
+      {
+        "title": "Solve on half the interval and reflect",
+        "titleZh": "在半个周期内求解再对称反射",
+        "topics": [
+          {
+            "en": "Trigonometric inequalities",
+            "zh": "三角不等式"
+          },
+          {
+            "en": "Reflection symmetry",
+            "zh": "反射对称"
+          }
+        ],
+        "steps": [
+          "For each integer $k$ in $\\{1,2,4\\}$ one has $\\cos(k(2\\pi-x))=\\cos(kx)$. It suffices to solve on $(0,\\pi)$ and reflect the result; $x=\\pi$ itself fails because $\\cos(2\\pi)=1$.",
+          "There $\\cos x<0$ gives $\\pi/2<x<\\pi$. Since $\\pi<2x<2\\pi$, the condition $\\cos(2x)<0$ cuts this down to $\\pi/2<x<3\\pi/4$.",
+          "Then $2\\pi<4x<3\\pi$. On this interval $\\cos(4x)<0$ requires $4x>5\\pi/2$, leaving $5\\pi/8<x<3\\pi/4$. Reflecting through $x=\\pi$ produces $5\\pi/4<x<11\\pi/8$. All endpoints are excluded by strictness."
+        ],
+        "stepsZh": [
+          "对 $k\\in\\{1,2,4\\}$ 均有 $\\cos(k(2\\pi-x))=\\cos(kx)$。故可先处理 $(0,\\pi)$，然后作对称反射。中点 $x=\\pi$ 因 $\\cos(2\\pi)=1$ 不满足条件。",
+          "在这半段区间中，$\\cos x<0$ 要求 $\\pi/2<x<\\pi$。此时 $\\pi<2x<2\\pi$，再要求 $\\cos(2x)<0$，得到 $\\pi/2<x<3\\pi/4$。",
+          "于是 $2\\pi<4x<3\\pi$。在这里 $\\cos(4x)<0$ 要求 $4x>5\\pi/2$，故 $5\\pi/8<x<3\\pi/4$。关于 $x=\\pi$ 对称所得的另一区间为 $5\\pi/4<x<11\\pi/8$。各端点均因不等号严格而排除。"
+        ]
+      }
+    ]
+  },
+  "7.5": {
+    "summary": "Choose the graph of $y=\\lvert x-\\lvert x-1\\rvert\\rvert$. The four drawn choices are described by straight pieces from left to right. A. The graph of $|2x-1|$ up to $(1,1)$, then horizontal at height $1$. B. The same graph up to $(1,1)$, then a ray of slope $-2$. C. The full V-shaped graph of $|2x-1|$. D. Horizontal at height $1$ until $(0,1)$, then the graph of $|2x-1|$ for $x\\ge0$.",
+    "summaryZh": "选择函数 $y=\\lvert x-\\lvert x-1\\rvert\\rvert$ 的图像。各备选图均由直线段或射线组成，以下按从左至右的顺序描述。A. 沿 $|2x-1|$ 的图像至 $(1,1)$，随后水平向右。B. 同样沿 $|2x-1|$ 至 $(1,1)$，随后以斜率 $-2$ 向右下方延伸。C. 完整的 V 形图像 $y=|2x-1|$。D. 先沿 $y=1$ 水平至 $(0,1)$，在 $x\\ge0$ 处沿 $|2x-1|$ 的图像延伸。",
+    "answer": "A. The right-hand ray is horizontal at height $1$.",
+    "answerZh": "A. 右端为高度 $1$ 的水平射线。",
+    "methods": [
+      {
+        "title": "Remove the two absolute values in order",
+        "titleZh": "从内到外化去绝对值",
+        "topics": [
+          {
+            "en": "Absolute value",
+            "zh": "绝对值"
+          },
+          {
+            "en": "Piecewise linear graphs",
+            "zh": "分段线性函数图像"
+          }
+        ],
+        "steps": [
+          "For $x\\ge1$ the inner expression has absolute value $x-1$. Hence $y=|x-(x-1)|=1$. In particular the graph stays flat to the right of $(1,1)$.",
+          "For $x<1$, $|x-1|=1-x$, giving $y=|2x-1|$. This equals $1-2x$ for $x<1/2$ and $2x-1$ for $1/2\\le x<1$.",
+          "The left pieces meet at $(1/2,0)$. The rising piece reaches $(1,1)$ and joins the flat ray continuously, exactly as in A."
+        ],
+        "stepsZh": [
+          "当 $x\\ge1$ 时，内层绝对值为 $x-1$，所以 $y=|x-(x-1)|=1$。图像从 $(1,1)$ 起水平向右延伸。",
+          "当 $x<1$ 时，$|x-1|=1-x$，从而 $y=|2x-1|$。在 $x<1/2$ 时该式为 $1-2x$，在 $1/2\\le x<1$ 时为 $2x-1$。",
+          "左侧两段相交于 $(1/2,0)$。上升段到达 $(1,1)$ 后接上水平射线，整条折线与 A 相符。"
+        ]
+      },
+      {
+        "title": "Discriminate between the plotted choices at one input",
+        "titleZh": "选取一个横坐标辨别四个选项",
+        "topics": [
+          {
+            "en": "Evaluating a function",
+            "zh": "函数求值"
+          },
+          {
+            "en": "Reading graph coordinates",
+            "zh": "读取图像坐标"
+          }
+        ],
+        "steps": [
+          "Choose $x=2$, beyond the visible turning points. Substitution in the given formula yields $|2-|2-1||=1$.",
+          "At $x=2$, A gives $1$, B gives $1-2(2-1)=-1$, and C and D both give $|2(2)-1|=3$. Thus A is the only candidate passing through $(2,1)$."
+        ],
+        "stepsZh": [
+          "选取超过各转折点的横坐标 $x=2$。代入原式可得 $|2-|2-1||=1$。",
+          "当 $x=2$ 时，A 给出 $1$，B 给出 $1-2(2-1)=-1$，而 C、D 均给出 $|2(2)-1|=3$。因此只有 A 经过 $(2,1)$。"
+        ]
+      }
+    ]
+  },
+  "7.6": {
+    "summary": "Find the sum $\\sum_{r=0}^{\\infty}\\bigl([\\sin((6r+1)\\pi/6)]^{6r+1}+[\\sin((6r+5)\\pi/6)]^{6r+5}\\bigr)$. A. $17/64$   B. $9/64$   C. $34/65$   D. $58/65$   E. $64/65$",
+    "summaryZh": "求级数 $\\sum_{r=0}^{\\infty}\\bigl([\\sin((6r+1)\\pi/6)]^{6r+1}+[\\sin((6r+5)\\pi/6)]^{6r+5}\\bigr)$ 的和。 A. $17/64$   B. $9/64$   C. $34/65$   D. $58/65$   E. $64/65$",
+    "answer": "C. $34/65$.",
+    "answerZh": "C. $34/65$。",
+    "methods": [
+      {
+        "title": "Group equal-sign powers",
+        "titleZh": "合并同号幂次",
+        "topics": [
+          {
+            "en": "Trigonometric periodicity",
+            "zh": "三角函数周期性"
+          },
+          {
+            "en": "Infinite geometric series",
+            "zh": "无穷等比级数"
+          }
+        ],
+        "steps": [
+          "The angles are $r\\pi+\\pi/6$ and $r\\pi+5\\pi/6$. Since the sine of either base angle is $1/2$, both sine values equal $(-1)^r/2$.",
+          "Both exponents are odd, so each power retains the sign $(-1)^r$. Their combined value is $(1/2+1/32)(-1/64)^r=(17/32)(-1/64)^r$.",
+          "This is an absolutely convergent geometric series with ratio $-1/64$. Its sum is $(17/32)/(1+1/64)=34/65$."
+        ],
+        "stepsZh": [
+          "两个角分别为 $r\\pi+\\pi/6$ 和 $r\\pi+5\\pi/6$。由于 $\\pi/6$ 与 $5\\pi/6$ 的正弦值均为 $1/2$，两项中的正弦值皆为 $(-1)^r/2$。",
+          "两个指数都是奇数，取幂后均保留符号 $(-1)^r$。合并两项得到 $(1/2+1/32)(-1/64)^r=(17/32)(-1/64)^r$。",
+          "所得等比级数公比为 $-1/64$，绝对收敛。总和为 $(17/32)/(1+1/64)=34/65$。"
+        ]
+      }
+    ]
+  },
+  "7.7": {
+    "summary": "In the real coordinate plane, what area is bounded by $y^2+|x|^2=4$? A. $\\pi$   B. $2\\pi$   C. $3\\pi$   D. $4\\pi$   E. $5\\pi$",
+    "summaryZh": "在实数直角坐标平面中，曲线 $y^2+|x|^2=4$ 所围区域的面积为多少？ A. $\\pi$   B. $2\\pi$   C. $3\\pi$   D. $4\\pi$   E. $5\\pi$",
+    "answer": "D. $4\\pi$ square units.",
+    "answerZh": "D. $4\\pi$ 平方单位。",
+    "methods": [
+      {
+        "title": "Recognise a circle",
+        "titleZh": "识别圆的标准方程",
+        "topics": [
+          {
+            "en": "Absolute value",
+            "zh": "绝对值"
+          },
+          {
+            "en": "Circle equations and area",
+            "zh": "圆的方程与面积"
+          }
+        ],
+        "steps": [
+          "For $x\\ge0$, $|x|^2=x^2$ directly. For $x<0$, $|x|=-x$, so squaring gives the same identity. Thus both halves of the plane satisfy the same curve equation $x^2+y^2=4$.",
+          "This describes all points at distance $\\sqrt4=2$ from the origin. The area of their enclosed disk is $\\pi(2)^2=4\\pi$."
+        ],
+        "stepsZh": [
+          "若 $x\\ge0$，显然 $|x|^2=x^2$。若 $x<0$，则 $|x|=-x$，平方后仍为 $x^2$。因此在整个平面上，曲线方程都等价于 $x^2+y^2=4$。",
+          "这表示到原点距离为 $\\sqrt4=2$ 的所有点。圆盘面积是 $\\pi(2)^2=4\\pi$。"
+        ]
+      }
+    ]
+  },
+  "7.8": {
+    "summary": "Which picture superposes the relations $|y|=\\sin x$ and $|y|=\\cos x$? For a text description, a loop on $[a,a+\\pi]$ consists of $y=\\pm\\sin(x-a)$ restricted to that interval; translated pairs below repeat every $2\\pi$. A. Only the two nonnegative waves $y=|\\sin x|$ and $y=|\\cos x|$. B. Loop pairs on $[0,\\pi]$ and $[\\pi/2,3\\pi/2]$. C. The full waves $y=\\pm\\sin x,\\ \\pm\\cos x$ with no gaps. D. The two single-valued waves $y=\\sin(|x|)$ and $y=\\cos x$. E. Loop pairs on $[-\\pi/2,\\pi/2]$ and $[0,\\pi]$.",
+    "summaryZh": "哪一幅图叠画了关系式 $|y|=\\sin x$ 与 $|y|=\\cos x$ 的图像？为用文字描述各图，称限定在 $[a,a+\\pi]$ 上的两条曲线 $y=\\pm\\sin(x-a)$ 合成一个闭环。下述各对闭环每隔 $2\\pi$ 重复。A. 只有 $y=|\\sin x|$ 和 $y=|\\cos x|$ 两条非负曲线。B. 成对的闭环分别位于 $[0,\\pi]$ 与 $[\\pi/2,3\\pi/2]$。C. 完整画出 $y=\\pm\\sin x,\\ \\pm\\cos x$，没有空隙。D. 两个单值函数 $y=\\sin(|x|)$ 与 $y=\\cos x$ 的图像。E. 成对的闭环分别位于 $[-\\pi/2,\\pi/2]$ 与 $[0,\\pi]$。",
+    "answer": "E. The cosine loop is centred on zero and overlaps the sine loop to its right.",
+    "answerZh": "E. 余弦闭环以原点为中心，与其右侧的正弦闭环部分重叠。",
+    "methods": [
+      {
+        "title": "Determine where the two branches exist",
+        "titleZh": "先确定两条分支的存在区间",
+        "topics": [
+          {
+            "en": "Trigonometric graphs",
+            "zh": "三角函数图像"
+          },
+          {
+            "en": "Absolute-value relations",
+            "zh": "含绝对值的关系式"
+          }
+        ],
+        "steps": [
+          "For any real $v$, $|y|=v$ has the pair of solutions $y=\\pm v$ if $v>0$, the single solution zero if $v=0$, and none if $v<0$. Therefore branches are reflected across the horizontal axis only on intervals where the right-hand side is nonnegative.",
+          "In one cycle, sine gives one loop on $[0,\\pi]$. Cosine gives one on $[-\\pi/2,\\pi/2]$ because $\\cos x=\\sin(x+\\pi/2)$. Translating these intervals by multiples of $2\\pi$ gives every loop.",
+          "The pair overlaps on $[0,\\pi/2]$. On $(\\pi,3\\pi/2)$ both trigonometric functions are negative, so the graph has a gap there. These positions specify E."
+        ],
+        "stepsZh": [
+          "对于实数 $v$，若 $v>0$，则 $|y|=v$ 有两个解 $y=\\pm v$；若 $v=0$，只有解零；若 $v<0$，无实数解。因此只有在右侧非负的区间，才会出现关于横轴对称的上下分支。",
+          "取一个周期，正弦在 $[0,\\pi]$ 上产生闭环。由 $\\cos x=\\sin(x+\\pi/2)$，余弦闭环位于 $[-\\pi/2,\\pi/2]$。将两者同时平移 $2\\pi$ 的整数倍，即得所有闭环。",
+          "两闭环的横坐标范围在 $[0,\\pi/2]$ 重叠，而在 $(\\pi,3\\pi/2)$ 上，正弦、余弦均为负，因此出现空隙。相应图像是 E。"
+        ]
+      },
+      {
+        "title": "Test two vertical slices",
+        "titleZh": "用两条竖直线辨图",
+        "topics": [
+          {
+            "en": "Special trigonometric values",
+            "zh": "特殊角三角函数值"
+          },
+          {
+            "en": "Graph intersections",
+            "zh": "图像交点"
+          }
+        ],
+        "steps": [
+          "At $x=0$, the sine relation supplies $y=0$ and the cosine relation supplies $y=\\pm1$. A and D lack $(0,-1)$, while the translated pair in B has only the endpoint $(0,0)$ on the vertical axis. This leaves C and E.",
+          "At $x=5\\pi/4$, both right-hand sides equal $-\\sqrt2/2$. Neither relation can have a real $y$ there. C contains four complete waves and has points at this input, whereas E has a gap. Hence the choice is E."
+        ],
+        "stepsZh": [
+          "在 $x=0$ 处，正弦关系式给出 $y=0$，余弦关系式给出 $y=\\pm1$。A、D 均缺少 $(0,-1)$，B 的闭环在纵轴上只有端点 $(0,0)$，故只剩 C 和 E。",
+          "在 $x=5\\pi/4$ 处，两式右侧都等于 $-\\sqrt2/2$，均不可能等于实数 $y$ 的绝对值。C 的四条完整曲线在此均有对应点，E 在此处为空隙，因此选 E。"
+        ]
+      }
+    ]
+  }
+}

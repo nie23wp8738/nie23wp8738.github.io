@@ -3,6 +3,7 @@
 A bilingual mathematics question bank at <https://nie23wp8738.github.io/>. The default interface is English. Chinese pages live under `/zh/`; both languages share the same worksheet selections.
 
 - `/past-papers/` — find an exam paper by year and browse its individual questions.
+- `/tmua-practice/` — Dr. WANG’s supplementary practice sets, with bilingual readers, mixed worksheets, and separate question and solution PDFs.
 - `/esat/` — open official specimen and practice tests by module, or find separately labelled ENGAA and NSAA precursor papers.
 - `/tara/` — practise TARA-style questions, try the official tests and guide examples, or browse related BMAT and TSA papers.
 - `/topics/` — find questions across papers by subject area and specific concept.
@@ -64,3 +65,7 @@ A worked commentary in `src/data/commentary/<paper-id>.json` includes an indepen
 The site distributes Waterloo-owned Euclid materials under CC BY-NC 4.0 for free, noncommercial use. Individual question and solution extracts retain attribution, original source and licence. The verified source files and crop coordinates are in `src/data/euclid-published.json`. STEP solutions by Keith McNulty are distributed under CC0. The English and Chinese books, revision and precise question ranges are in `src/data/step-published-solutions.json`. The CC0 dedication covers McNulty’s contribution. Cambridge’s exam text is separate. Independently authored STEP question briefs, final results and method topics can be paired with those worked solutions in `src/data/step-outlines/<paper-id>.json`.
 
 For local builds install Poppler (`pdftocairo`), curl and Chromium. The build verifies the locally cached source books or downloads their pinned versions and creates printable question extracts.
+
+### TMUA practice books
+
+The author confirmed that all 14 sets in the 24 December 2026 edition are their own practice questions. Set labels follow the books. The 271 printed positions, including four repeated stems with identical options, are counted separately from the fixed historical catalogue. The collection manifest pairs source pages. Numbered files under `src/data/tmua-practice-lessons/` contain the bilingual teaching texts and clarifications. The build renders both printable papers for each set, verifies their headings and creates `/tmua-practice/page-map.json` for individual and mixed worksheets.
