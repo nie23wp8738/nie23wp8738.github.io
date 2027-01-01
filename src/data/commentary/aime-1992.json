@@ -1,0 +1,653 @@
+{
+  "aime-1992-q1": {
+    "summary": "Consider the fractions in the open interval $(0,10)$ whose denominator after reduction is $30$. What is their sum?",
+    "summaryZh": "取开区间 $(0,10)$ 内所有最简表示的分母为 $30$ 的有理数，求它们的和。",
+    "answer": "400",
+    "answerZh": "400",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/1",
+    "methods": [
+      {
+        "title": "Reflect the fractions about the midpoint",
+        "titleZh": "把分数关于区间中点配对",
+        "credit": "1992 AIME, Committee on the American Mathematics Competitions. The source link points to LIVE by Po-Shen Loh's MAA-authorized contest archive. Bilingual mathematical overview and solution by DR.WANG.",
+        "topics": [
+          {
+            "en": "Relatively prime integers",
+            "zh": "互素整数"
+          },
+          {
+            "en": "Symmetric pairing",
+            "zh": "对称配对"
+          }
+        ],
+        "steps": [
+          "Write the numerator as $30j+r$, with $0\\le j\\le9$. A reduced fraction requires $r$ to be coprime to $30=2\\cdot3\\cdot5$. In each block the possible remainders are $1,7,11,13,17,19,23,29$. Hence there are $80$ fractions.",
+          "If $x=k/30$ occurs, then $10-x=(300-k)/30$ also occurs, since $300-k$ and $k$ have the same common divisors with $30$. The midpoint $5$ has denominator $1$ in lowest terms, so every pair has two distinct members.",
+          "The $40$ pairs contribute $10$ apiece, giving $40\\cdot10=400$."
+        ],
+        "stepsZh": [
+          "把分子写成 $30j+r$，其中 $0\\le j\\le9$。要使分数最简，$r$ 须与 $30=2\\cdot3\\cdot5$ 互素。每组可用的余数为 $1,7,11,13,17,19,23,29$，十组共有 $80$ 个分数。",
+          "若 $x=k/30$ 符合条件，则 $10-x=(300-k)/30$ 也符合，因为 $300-k$ 与 $30$ 的公因数恰好也是 $k$ 与 $30$ 的公因数。中点 $5$ 的最简分母是 $1$，所以每对中的两数都不相同。",
+          "共 $40$ 对，每对之和为 $10$，总和是 $40\\cdot10=400$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q2": {
+    "summary": "How many positive integers have at least two decimal digits arranged in strictly increasing order from left to right?",
+    "summaryZh": "有多少个正整数至少有两位，且十进制数位从左至右严格递增？",
+    "answer": "502",
+    "answerZh": "502",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/2",
+    "methods": [
+      {
+        "title": "Choose a set of digits",
+        "titleZh": "按数位集合计数",
+        "credit": "1992 AIME, Committee on the American Mathematics Competitions. The source link points to LIVE by Po-Shen Loh's MAA-authorized contest archive. Bilingual mathematical overview and solution by DR.WANG.",
+        "topics": [
+          {
+            "en": "Bijections",
+            "zh": "双射"
+          },
+          {
+            "en": "Subset counting",
+            "zh": "子集计数"
+          }
+        ],
+        "steps": [
+          "A zero would have to be the leftmost digit, which the usual decimal representation of a positive integer does not allow. Strict increase also rules out using any digit twice.",
+          "Select any subset of $\\{1,\\ldots,9\\}$ of size at least two. Sorting the chosen digits produces exactly one eligible integer. Reading off its set of digits recovers the original choice.",
+          "Each of the nine digits can be included or omitted independently. Of the $2^9$ subsets, remove the empty set and the nine singletons. The count is $512-1-9=502$."
+        ],
+        "stepsZh": [
+          "若有数字 $0$，因数位严格递增，它只能放在首位，与正整数的通常十进制写法矛盾。每个数字也只能使用一次。",
+          "从 $\\{1,\\ldots,9\\}$ 中任选至少两个数字组成集合，按升序排列便恰好得到一个合格的数。反过来，读出这个数中用到的数字就能还原所选集合。",
+          "九个数字各有选或不选两种可能。从 $2^9$ 个子集中去掉空集和九个单元素集合，得 $512-1-9=502$ 个。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q3": {
+    "summary": "A tennis player's wins account for exactly half of all matches before the weekend. After three wins and one loss over the weekend, her overall win fraction exceeds $0.503$. What is the largest possible number of wins she had before the weekend?",
+    "summaryZh": "一名网球选手在周末前恰好赢了已参赛场次的一半。周末她三胜一负，随后累计胜率超过 $0.503$。周末开始前她最多已经赢了多少场？",
+    "answer": "164",
+    "answerZh": "164",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/3",
+    "methods": [
+      {
+        "title": "Measure the excess above one half",
+        "titleZh": "计算胜率超过一半的部分",
+        "credit": "1992 AIME, Committee on the American Mathematics Competitions. The source link points to LIVE by Po-Shen Loh's MAA-authorized contest archive. Bilingual mathematical overview and solution by DR.WANG.",
+        "topics": [
+          {
+            "en": "Strict inequalities",
+            "zh": "严格不等式"
+          },
+          {
+            "en": "Win fractions",
+            "zh": "胜率"
+          }
+        ],
+        "steps": [
+          "If $w$ was the number of earlier wins, the earlier total was $2w$. After the weekend she has $w+3$ wins out of $2w+4$ matches.",
+          "Half the new total is $w+2$, so the final win fraction equals $1/2+1/(2w+4)$. To exceed $0.503$, the second term must be greater than $3/1000$.",
+          "The denominator is positive, hence $3(2w+4)<1000$, or $w<494/3$. The largest integer below this bound is $164$. It is attainable: with $328$ earlier matches the final fraction is $167/332>503/1000$."
+        ],
+        "stepsZh": [
+          "设原先胜了 $w$ 场，则原先共打了 $2w$ 场。周末过后，共打 $2w+4$ 场，胜了 $w+3$ 场。",
+          "新总场次的一半是 $w+2$，实际胜场比它多一场，所以最终胜率是 $1/2+1/(2w+4)$。要超过 $0.503$，第二项须大于 $3/1000$。",
+          "分母为正，得到 $3(2w+4)<1000$，即 $w<494/3$。小于这个数的最大整数为 $164$。取周末前打了 $328$ 场，最终胜率为 $167/332>503/1000$，故确能取到。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q4": {
+    "summary": "Number the rows of Pascal's triangle starting with row $0$ consisting of a single $1$. Row $n$ lists $\\binom n0,\\binom n1,\\ldots,\\binom nn$ from left to right. Find the row number in which three neighboring entries, in order, are proportional to $3,4,5$.",
+    "summaryZh": "杨辉三角的顶端只有一个 $1$，记为第 $0$ 行；第 $n$ 行自左至右是 $\\binom n0,\\binom n1,\\ldots,\\binom nn$。若某一行连续三项依次成 $3:4:5$，求该行的行号。",
+    "answer": "062",
+    "answerZh": "062",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/4",
+    "methods": [
+      {
+        "title": "Identify the middle binomial coefficient",
+        "titleZh": "用中间项的下标求行号",
+        "credit": "1992 AIME, Committee on the American Mathematics Competitions. The source link points to LIVE by Po-Shen Loh's MAA-authorized contest archive. Bilingual mathematical overview and solution by DR.WANG.",
+        "topics": [
+          {
+            "en": "Pascal's triangle",
+            "zh": "杨辉三角"
+          },
+          {
+            "en": "Consecutive binomial coefficients",
+            "zh": "相邻二项式系数"
+          }
+        ],
+        "steps": [
+          "Write the middle entry as $\\binom nj$, where $1\\le j\\le n-1$. Dividing consecutive binomial coefficients gives $\\binom nj/\\binom n{j-1}=(n-j+1)/j$ and $\\binom n{j+1}/\\binom nj=(n-j)/(j+1)$.",
+          "The required ratios give $3(n-j+1)=4j$ and $4(n-j)=5(j+1)$. Equivalently $3n=7j-3$ and $4n=9j+5$.",
+          "Eliminating $n$ yields $28j-12=27j+15$, so $j=27$ and $n=62$. The ratios at this position are $36/27=4/3$ and $35/28=5/4$, verifying the triple."
+        ],
+        "stepsZh": [
+          "设中间一项为 $\\binom nj$，其中 $1\\le j\\le n-1$。相邻组合数相除，得到 $\\binom nj/\\binom n{j-1}=(n-j+1)/j$ 及 $\\binom n{j+1}/\\binom nj=(n-j)/(j+1)$。",
+          "两组比值要求 $3(n-j+1)=4j$ 和 $4(n-j)=5(j+1)$，整理成 $3n=7j-3$、$4n=9j+5$。",
+          "消去 $n$，得到 $28j-12=27j+15$，故 $j=27$、$n=62$。在这个位置的两个比值分别是 $36/27=4/3$ 和 $35/28=5/4$，满足题意。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q5": {
+    "summary": "Repeat a block of three decimal digits forever after the decimal point, so $r=0.\\overline{abc}$. Positions may contain leading zeros or repeated digits, and the block need not be the shortest period. Among the results with $0<r<1$, how many distinct numerators appear when each result is reduced to lowest terms?",
+    "summaryZh": "小数点后把三个数字组成的块 $abc$ 无限次重复，得到 $r=0.\\overline{abc}$。块的开头允许有 $0$，数字可以重复，也不要求三位是最短循环节。对所有满足 $0<r<1$ 的结果，化为最简分数后有多少种不同的分子？",
+    "answer": "660",
+    "answerZh": "660",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/5",
+    "methods": [
+      {
+        "title": "Classify numerators by the possible denominator",
+        "titleZh": "按可用分母分类",
+        "credit": "1992 AIME, Committee on the American Mathematics Competitions. The source link points to LIVE by Po-Shen Loh's MAA-authorized contest archive. Bilingual mathematical overview and solution by DR.WANG.",
+        "topics": [
+          {
+            "en": "Repeating decimals",
+            "zh": "循环小数"
+          },
+          {
+            "en": "Reduced fractions",
+            "zh": "最简分数"
+          },
+          {
+            "en": "Inclusion–exclusion",
+            "zh": "容斥原理"
+          }
+        ],
+        "steps": [
+          "Multiplying by $1000$ and subtracting $r$ gives $999r=N$, where $N$ is the integer coded by the block. Thus we need exactly the reduced fractions $p/d$ with $0<p<d$ and $d\\mid999=27\\cdot37$. Conversely such a fraction comes from the block encoding $N=p(999/d)$ with three digits.",
+          "If $p$ is coprime to $999$, take $d=999$. The number of such positive $p<999$ is $998-\\lfloor998/3\\rfloor-\\lfloor998/37\\rfloor+\\lfloor998/111\\rfloor=998-332-26+8=648$.",
+          "If $37\\mid p$, coprimality forces $d\\mid27$, giving $d\\le27<37\\le p$, which is impossible. If $3\\mid p$ but $37\\nmid p$, then $d$ divides $37$. Only $d=37$ can work, with $p=3,6,\\ldots,36$. All twelve choices produce a reduced fraction.",
+          "The two realizable classes are disjoint, so the total is $648+12=660$."
+        ],
+        "stepsZh": [
+          "将 $r$ 乘 $1000$ 后减去 $r$，得到 $999r=N$，其中 $N$ 是三位数字块表示的整数。因此最简分数 $p/d$ 满足 $0<p<d$ 且 $d\\mid999=27\\cdot37$。反过来，只要满足这些条件，用三位数字写出 $N=p(999/d)$ 即得对应循环块。",
+          "若 $p$ 与 $999$ 互素，可直接取 $d=999$。在 $1$ 到 $998$ 中，去掉 $3$ 或 $37$ 的倍数，再补回重复扣除的 $111$ 的倍数，共有 $998-\\lfloor998/3\\rfloor-\\lfloor998/37\\rfloor+\\lfloor998/111\\rfloor=998-332-26+8=648$ 种。",
+          "若 $37\\mid p$，因分子分母互素，$d\\mid27$，从而 $d\\le27<37\\le p$，不可能。若 $3\\mid p$ 且 $37\\nmid p$，则 $d$ 只能是 $37$ 的因数，符合 $d>p$ 的只可能是 $37$。此时 $p=3,6,\\ldots,36$ 的十二种取法都能得到最简分数。",
+          "两类可实现的分子互不重叠，合计 $648+12=660$ 种。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q6": {
+    "summary": "Choose an integer $n$ with $1000\\le n<2000$. How many choices make the ordinary base-ten addition of $n$ and $n+1$ carry-free in every column?",
+    "summaryZh": "在 $1000\\le n<2000$ 的整数中，有多少个 $n$ 使 $n$ 与 $n+1$ 作十进制竖式加法时每一列都不进位？",
+    "answer": "156",
+    "answerZh": "156",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/6",
+    "methods": [
+      {
+        "title": "Classify the ending of the smaller number",
+        "titleZh": "按较小数的末尾分类",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Place value",
+            "zh": "十进制位值"
+          },
+          {
+            "en": "Disjoint cases",
+            "zh": "互斥分类"
+          }
+        ],
+        "steps": [
+          "The smaller number has the form $1abc$ in decimal, where $a,b,c$ are digits. When forming its successor, each trailing $9$ turns into $0$, so those columns will sum to $9$.",
+          "At the first digit $d$ to the left of these nines, the two addends have digits $d$ and $d+1$. Their sum is at most $9$ exactly when $d\\le4$. Each digit farther left stays the same, so it too must be at most $4$ to avoid a carry.",
+          "For exactly zero, one, or two trailing nines, the free low-order digits all belong to $\\{0,1,2,3,4\\}$. This gives $5^3$, $5^2$, and $5$ choices respectively. With three trailing nines the only pair is $1999,2000$, which also works. Each consecutive pair has a unique smaller member, so the count is $125+25+5+1=156$."
+        ],
+        "stepsZh": [
+          "把较小数的十进制数码写为 $1abc$。取后继数时，末尾连续的 $9$ 全部变为 $0$，故竖式中这些列的和都恰为 $9$。",
+          "紧靠这些 $9$ 左边的数码若是 $d$，两数在该位分别为 $d,d+1$。这一列不进位等价于 $2d+1\\le9$，即 $d\\le4$。更左边的各位保持不变，其数码也要满足 $2d\\le9$，所以仍须不超过 $4$。",
+          "当末尾分别有 $0,1,2$ 个连续的 $9$ 时，剩余可选的低位数码都可独立取 $0$ 到 $4$，对应 $5^3,5^2,5$ 种。三位都是 $9$ 时只有 $1999,2000$ 这一对，竖式同样无进位。每对只由一个较小数确定，共 $125+25+5+1=156$ 对。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q7": {
+    "summary": "A tetrahedron has two triangular faces meeting along edge $BC$, of length $10$. Face $ABC$ has area $120$, and face $DBC$ has area $80$. The dihedral angle along $BC$ is $30^\\circ$. Determine the volume.",
+    "summaryZh": "四面体 $ABCD$ 的两个面以 $BC$ 为公共棱，$BC=10$。面 $ABC$ 和面 $DBC$ 的面积分别为 $120$ 和 $80$，这两个面沿 $BC$ 所成的二面角为 $30^\\circ$。求四面体的体积。",
+    "answer": "320",
+    "answerZh": "320",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/7",
+    "methods": [
+      {
+        "title": "Measure height in a perpendicular cross section",
+        "titleZh": "在垂直公共棱的截面内求高",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Dihedral angle",
+            "zh": "二面角"
+          },
+          {
+            "en": "Pyramid volume",
+            "zh": "锥体体积"
+          }
+        ],
+        "steps": [
+          "Drop the perpendicular $DH$ to the line $BC$. In triangle $DBC$, the area formula gives $DH=2(80)/10=16$. This is a slant height in the face.",
+          "The plane through $DH$ perpendicular to $BC$ meets the base plane $ABC$ along a line through $H$. The angle between that line and $DH$ equals the angle between the faces (or its supplement), so the perpendicular distance from $D$ to the base is $16\\sin30^\\circ=8$.",
+          "With $ABC$ as base, the pyramid formula gives $V=\\tfrac13\\cdot120\\cdot8=320$."
+        ],
+        "stepsZh": [
+          "自 $D$ 向直线 $BC$ 作垂线，垂足为 $H$。在三角形 $DBC$ 中，由面积公式得 $DH=2\\times80/10=16$。这是侧面内的高。",
+          "过 $DH$ 作垂直于 $BC$ 的平面。此截面与底面 $ABC$ 的交线经过 $H$，它与 $DH$ 的夹角就是两面的二面角或其补角。因而 $D$ 到底面的垂直距离是 $16\\sin30^\\circ=8$。",
+          "取 $ABC$ 为底，由锥体体积公式得 $V=\\tfrac13\\times120\\times8=320$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q8": {
+    "summary": "A real sequence $(a_n)_{n\\ge1}$ has first differences $d_n=a_{n+1}-a_n$ satisfying $d_{n+1}-d_n=1$ for all $n\\ge1$. Its terms at indices $19$ and $92$ both vanish. Determine the first term.",
+    "summaryZh": "实数列 $(a_n)_{n\\ge1}$ 的一阶差为 $d_n=a_{n+1}-a_n$，且对所有 $n\\ge1$ 有 $d_{n+1}-d_n=1$。已知 $a_{19}=a_{92}=0$，求首项。",
+    "answer": "819",
+    "answerZh": "819",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/8",
+    "methods": [
+      {
+        "title": "Fit the quadratic to its two zeros",
+        "titleZh": "用两个零点确定二次式",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Finite differences",
+            "zh": "有限差分"
+          },
+          {
+            "en": "Quadratic factorization",
+            "zh": "二次式因式分解"
+          }
+        ],
+        "steps": [
+          "The sequence $n^2/2$ has first difference $n+1/2$ and second difference $1$. Hence $a_n-n^2/2$ has second difference zero. Its first differences are constant, so it is a linear function of $n$.",
+          "It follows that $a_n$ is a quadratic in $n$ with leading coefficient $1/2$. Since it vanishes at both $19$ and $92$, it must equal $(n-19)(n-92)/2$.",
+          "Substitute $n=1$ to get $a_1=(-18)(-91)/2=819$."
+        ],
+        "stepsZh": [
+          "数列 $n^2/2$ 的一阶差为 $n+1/2$，二阶差为 $1$。故 $a_n-n^2/2$ 的二阶差为零，其一阶差为常数，因而它是 $n$ 的一次式或常数。",
+          "所以 $a_n$ 关于 $n$ 是首项系数为 $1/2$ 的二次式。由于 $19$ 和 $92$ 是它的两个零点，必有 $a_n=(n-19)(n-92)/2$。",
+          "令 $n=1$，得 $a_1=(-18)(-91)/2=819$。"
+        ]
+      },
+      {
+        "title": "Find the midpoint of the first differences",
+        "titleZh": "利用一阶差的中间项",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Arithmetic progressions",
+            "zh": "等差数列"
+          },
+          {
+            "en": "Telescoping sums",
+            "zh": "裂项求和"
+          }
+        ],
+        "steps": [
+          "The sum $d_{19}+\\cdots+d_{91}=a_{92}-a_{19}$ is zero. These are $73$ consecutive terms of an arithmetic progression, so the middle term $d_{55}$ is their average, zero.",
+          "The common difference is $1$, hence $d_n=n-55$. From $d_1=-54$ to $d_{18}=-37$ the sum is $18(-54-37)/2=-819$.",
+          "This sum equals $a_{19}-a_1$. As $a_{19}=0$, the first term is $819$."
+        ],
+        "stepsZh": [
+          "首尾相消给出 $d_{19}+\\cdots+d_{91}=a_{92}-a_{19}=0$。这里共 $73$ 个连续的等差项，中间项 $d_{55}$ 等于平均值，故为零。",
+          "公差为 $1$，所以 $d_n=n-55$。首项 $d_1=-54$，第 $18$ 项 $d_{18}=-37$，前 $18$ 项之和为 $18(-54-37)/2=-819$。",
+          "这个和就是 $a_{19}-a_1$。代入 $a_{19}=0$，可得 $a_1=819$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q9": {
+    "summary": "The vertices of a trapezoid are $A,B,C,D$ in that order. Its parallel bases have lengths $AB=92$ and $CD=19$, and its legs have lengths $AD=70$ and $BC=50$. A circle centered at a point $P$ on segment $AB$ touches both legs. Write $AP=m/n$ in lowest positive terms and find $m+n$.",
+    "summaryZh": "梯形的顶点依次为 $A,B,C,D$，两底 $AB$ 和 $CD$ 平行，长度分别为 $92,19$，两腰 $AD=70$，$BC=50$。一圆的圆心 $P$ 在线段 $AB$ 上，且圆与两腰都相切。将 $AP$ 写成最简正分数 $m/n$，求 $m+n$。",
+    "answer": "164",
+    "answerZh": "164",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/9",
+    "methods": [
+      {
+        "title": "Compare areas with two different choices of base",
+        "titleZh": "换底比较三角形面积",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Tangency and distance",
+            "zh": "圆的切线与距离"
+          },
+          {
+            "en": "Area ratios",
+            "zh": "面积比"
+          }
+        ],
+        "steps": [
+          "Let $r$ be the radius. Tangency says that $P$ is the same perpendicular distance $r$ from both leg lines. Taking the legs as bases, the areas of $\\triangle ADP$ and $\\triangle BCP$ therefore have ratio $AD:BC=70:50=7:5$.",
+          "Alternatively, choose $AP$ and $PB$ as bases of those same triangles. Their opposite vertices $D,C$ lie on a line parallel to $AB$, so the altitudes now equal the distance between the two bases of the trapezoid. Thus $AP:PB=7:5$.",
+          "The two segments add to $92$. Consequently $AP=92(7/12)=161/3$, already reduced, and $m+n=161+3=164$. The length $CD$ drops out because only its parallelism was used."
+        ],
+        "stepsZh": [
+          "记圆半径为 $r$。由于相切，$P$ 到两条腰所在直线的距离都等于 $r$。分别以两腰为底时，$\\triangle ADP$ 与 $\\triangle BCP$ 的面积比即为 $AD:BC=70:50=7:5$。",
+          "对同一对三角形，现把 $AP,PB$ 作为底。对应顶点 $D,C$ 在平行于 $AB$ 的同一条直线上，此时两高同为梯形的高。因此 $AP:PB=7:5$。",
+          "又 $AP+PB=92$，故 $AP=92\\times7/12=161/3$，已是最简分数，所求为 $161+3=164$。这里仅用到 $CD$ 与 $AB$ 平行，所以无需代入 $CD$ 的长度。"
+        ]
+      },
+      {
+        "title": "Extend the legs to make a triangle",
+        "titleZh": "延长两腰补成三角形",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Angle bisector theorem",
+            "zh": "角平分线定理"
+          },
+          {
+            "en": "Similar triangles",
+            "zh": "相似三角形"
+          }
+        ],
+        "steps": [
+          "Extend $AD$ beyond $D$ and $BC$ beyond $C$ to meet at $T$. The top base is shorter than the bottom, so these extensions meet on that side. Parallelism gives $TD/TA=TC/TB=19/92$ by similarity.",
+          "Subtract these equal fractions from $1$ to get $AD/TA=BC/TB$, or $TA:TB=AD:BC=7:5$.",
+          "Since $P$ is inside the angle at $T$ and is equidistant from its two sides by tangency, $TP$ bisects that angle. The angle bisector theorem in $\\triangle ATB$ gives $AP:PB=TA:TB=7:5$. Thus $AP=92(7/12)=161/3$ and $m+n=164$."
+        ],
+        "stepsZh": [
+          "分别沿 $AD$ 越过 $D$、沿 $BC$ 越过 $C$ 延长两腰，交于 $T$。上底比下底短，所以交点在上底一侧。由平行及三角形相似，$TD/TA=TC/TB=19/92$。",
+          "以 $1$ 分别减去这两个相等的比，得 $AD/TA=BC/TB$，从而 $TA:TB=AD:BC=7:5$。",
+          "由相切知 $P$ 到角 $ATB$ 的两边等距，且 $P$ 在角内，故 $TP$ 平分该角。对 $\\triangle ATB$ 用角平分线定理，得 $AP:PB=TA:TB=7:5$。于是 $AP=92\\times7/12=161/3$，$m+n=164$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q10": {
+    "summary": "Consider every nonzero complex number $z$ for which each of the two numbers $z/40$ and $40/\\overline z$ belongs to the closed unit square $\\{u+iv:0\\le u\\le1,\\ 0\\le v\\le1\\}$. What integer is closest to the area occupied by these $z$ in the complex plane?",
+    "summaryZh": "取所有非零复数 $z$，要求 $z/40$ 和 $40/\\overline z$ 都在闭单位正方形 $\\{u+iv:0\\le u\\le1,\\ 0\\le v\\le1\\}$ 内，其中 $\\overline z$ 为 $z$ 的共轭。求这些 $z$ 在复平面内占据的面积最接近哪个整数。",
+    "answer": "572",
+    "answerZh": "572",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/10",
+    "methods": [
+      {
+        "title": "Remove circular segments from a square",
+        "titleZh": "用圆弓形求正方形内的面积",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Complex conjugation",
+            "zh": "复数共轭"
+          },
+          {
+            "en": "Circle inequalities",
+            "zh": "圆的不等式"
+          },
+          {
+            "en": "Circular segments",
+            "zh": "圆弓形面积"
+          }
+        ],
+        "steps": [
+          "For $z=x+iy$, the restriction on $z/40$ gives $0\\le x,y\\le40$. Because $40/\\overline z=40(x+iy)/(x^2+y^2)$, its real and imaginary parts are already nonnegative. Their upper bounds give $x^2+y^2\\ge40x$ and $x^2+y^2\\ge40y$.",
+          "The region is symmetric about $y=x$. In the half-square $0\\le y\\le x\\le40$ the inequality with $40x$ implies both. This half-square is a triangle of area $800$. Within it we must remove the points inside $(x-20)^2+y^2=400$.",
+          "The upper half of that disk has area $200\\pi$ and lies wholly in the square. The part above $y=x$ is a circular segment cut off by the chord from $(0,0)$ to $(20,20)$. From the center $(20,0)$ the two endpoint radii are perpendicular. The segment area is the quarter disk minus the right triangle, $100\\pi-200$.",
+          "The disk thus removes $200\\pi-(100\\pi-200)=100\\pi+200$ from the lower triangle. Reflect the surviving portion across the diagonal: the desired area is $2(800-100\\pi-200)=1200-200\\pi\\approx571.6815$. The nearest integer is $572$. Excluding the origin or including boundary arcs has no effect on area."
+        ],
+        "stepsZh": [
+          "写 $z=x+iy$。由 $z/40$ 的条件得 $0\\le x,y\\le40$。因为 $40/\\overline z=40(x+iy)/(x^2+y^2)$，它的实、虚部都非负；两者各自不超过 $1$ 等价于 $x^2+y^2\\ge40x$ 与 $x^2+y^2\\ge40y$。",
+          "区域关于 $y=x$ 对称。在下半个正方形 $0\\le y\\le x\\le40$ 中，含 $40x$ 的不等式较强，只需保留这一条。这一半是面积为 $800$ 的直角三角形，要从中去掉圆 $(x-20)^2+y^2=400$ 内的点。",
+          "该圆盘的上半部完全位于正方形内，面积为 $200\\pi$。其中位于 $y=x$ 上方的部分，是以 $(0,0)$ 与 $(20,20)$ 为弦端点的圆弓形。从圆心 $(20,0)$ 引向两端点的半径互相垂直，所以弓形面积等于四分之一圆盘面积减去直角三角形面积，即 $100\\pi-200$。",
+          "下半个正方形内应扣去的面积为 $200\\pi-(100\\pi-200)=100\\pi+200$。将余下部分沿对角线反射得到全区域，面积为 $2(800-100\\pi-200)=1200-200\\pi\\approx571.6815$，最接近的整数为 $572$。去掉原点或保留边界圆弧均不改变面积。"
+        ]
+      },
+      {
+        "title": "Use reciprocal radii at a fixed angle",
+        "titleZh": "固定辐角比较倒数半径",
+        "credit": "1992 AIME, Mathematical Association of America. Problem reference: LIVE by Po-Shen Loh. The bilingual restatement and derivation were prepared for this site.",
+        "topics": [
+          {
+            "en": "Polar coordinates",
+            "zh": "极坐标"
+          },
+          {
+            "en": "Polar area integral",
+            "zh": "极坐标面积积分"
+          }
+        ],
+        "steps": [
+          "Set $z=40\\rho e^{i\\theta}$ with $\\rho>0$. The two tested points are $\\rho e^{i\\theta}$ and $\\rho^{-1}e^{i\\theta}$, so they lie on the same ray in the first quadrant. By interchange of the coordinates it suffices to consider $0\\le\\theta\\le\\pi/4$.",
+          "On that ray the real coordinate is the larger one, so a point $s e^{i\\theta}$ is in the unit square exactly for $0\\le s\\le\\sec\\theta$. Requiring this for both radii gives $\\cos\\theta\\le\\rho\\le\\sec\\theta$.",
+          "The radial bounds in the original $z$-plane are $40\\cos\\theta$ and $40\\sec\\theta$. Using the polar area element and doubling for symmetry, the area is $1600\\int_0^{\\pi/4}(\\sec^2\\theta-\\cos^2\\theta)\\,d\\theta$.",
+          "An antiderivative is $\\tan\\theta-\\theta/2-\\sin(2\\theta)/4$, yielding $1600(1-\\pi/8-1/4)=1200-200\\pi$. Rounding gives $572$."
+        ],
+        "stepsZh": [
+          "设 $z=40\\rho e^{i\\theta}$，$\\rho>0$。待检验的两个点为 $\\rho e^{i\\theta}$ 和 $\\rho^{-1}e^{i\\theta}$，位于第一象限同一射线上。由交换两坐标的对称性，只需求 $0\\le\\theta\\le\\pi/4$ 的部分。",
+          "此范围内实部不小于虚部，射线上点 $s e^{i\\theta}$ 落在单位正方形内等价于 $0\\le s\\le\\sec\\theta$。同时约束 $\\rho$ 与 $1/\\rho$，得到 $\\cos\\theta\\le\\rho\\le\\sec\\theta$。",
+          "在原 $z$ 平面中，内外半径分别为 $40\\cos\\theta$、$40\\sec\\theta$。利用极坐标面积公式并将结果乘二，全区面积为 $1600\\int_0^{\\pi/4}(\\sec^2\\theta-\\cos^2\\theta)\\,d\\theta$。",
+          "被积函数的一个原函数为 $\\tan\\theta-\\theta/2-\\sin(2\\theta)/4$。代入上下限得 $1600(1-\\pi/8-1/4)=1200-200\\pi$，四舍五入为 $572$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q11": {
+    "summary": "Take the line $y=19x/92$. A move reflects the current line across the line through the origin inclined at $\\pi/70$ to the positive $x$-axis, then reflects that image across the line through the origin inclined at $\\pi/54$. Both angles are measured counterclockwise. Find the least positive number of moves needed for the line to return to its starting position.",
+    "summaryZh": "从直线 $y=19x/92$ 出发。每轮先将当前直线关于第一条轴作镜面对称，再将所得直线关于第二条轴作镜面对称。两轴均过原点，与 $x$ 轴正向的逆时针夹角依次为 $\\pi/70$ 和 $\\pi/54$。直线首次与起始直线重合时，已经完成多少轮操作？",
+    "answer": "945",
+    "answerZh": "945",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/11",
+    "methods": [
+      {
+        "title": "Track the direction after two reflections",
+        "titleZh": "追踪连续两次反射后的方向",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Composition of reflections",
+            "zh": "反射的复合"
+          },
+          {
+            "en": "Angles modulo a half-turn",
+            "zh": "以半周角为模"
+          }
+        ],
+        "steps": [
+          "If a line has direction angle $t$ and the mirror has angle $a$, the angle measured from the mirror changes from $t-a$ to $-(t-a)$. The new direction is therefore $2a-t$, measured modulo $\\pi$.",
+          "Writing $a=\\pi/70$ and $b=\\pi/54$, one move sends $t$ to $2b-(2a-t)=t+2(b-a)$. The direction advances by $2(\\pi/54-\\pi/70)=8\\pi/945$ every time, and the origin stays fixed.",
+          "After $m$ moves the original line is recovered precisely when $8m/945$ is an integer. Since $945$ is odd, it has no factor in common with $8$. Therefore $945$ divides $m$ and $m=945$ works."
+        ],
+        "stepsZh": [
+          "设直线的方向角为 $t$，镜面对称轴的方向角为 $a$。反射把相对于对称轴的夹角 $t-a$ 变成 $-(t-a)$，故新方向角为 $2a-t$。直线的方向角按模 $\\pi$ 计算。",
+          "记 $a=\\pi/70$、$b=\\pi/54$。一轮后方向角变为 $2b-(2a-t)=t+2(b-a)$。每轮都增加 $2(\\pi/54-\\pi/70)=8\\pi/945$，且直线始终过原点。",
+          "经过 $m$ 轮后重合，当且仅当 $8m/945$ 为整数。由于 $945$ 为奇数，与 $8$ 互素，$m$ 必为 $945$ 的倍数，最小正值就是 $945$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q12": {
+    "summary": "Two players alternate bites on a board that starts with five rows and seven columns of squares. Number columns eastward and rows northward. Choosing any remaining square $(c,r)$ removes every remaining square $(i,j)$ with $i\\ge c$ and $j\\ge r$, including $(c,r)$ itself. The player taking the last bite loses. Over all possible plays, how many distinct sets of squares can remain? Count both the initial board and the empty board.",
+    "summaryZh": "棋盘起初有五行七列方格。列号向右增加，行号向上增加。两人轮流选一个仍在棋盘上的方格 $(c,r)$，连同所有满足 $i\\ge c$ 且 $j\\ge r$ 的剩余方格 $(i,j)$ 一并移除。拿走最后方格的一方输。考虑一切合法走法，可能出现多少种不同的剩余方格集合？包括初始的整盘和最后的空盘。",
+    "answer": "792",
+    "answerZh": "792",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/12",
+    "methods": [
+      {
+        "title": "Describe a position by its five row lengths",
+        "titleZh": "用五行的长度表示局面",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Order ideals on a grid",
+            "zh": "方格偏序的序理想"
+          },
+          {
+            "en": "Combinations with repetition",
+            "zh": "可重复组合"
+          }
+        ],
+        "steps": [
+          "Whenever a square survives, all squares to its southwest (including due west and due south) survive too: any previous bite that could remove one of those squares would also have removed the first square. Thus each row starts flush left and its length cannot exceed that of the row below it.",
+          "Conversely, prescribe any five integers $7\\ge r_1\\ge r_2\\ge\\cdots\\ge r_5\\ge0$, giving the desired lengths from bottom to top. Work downwards from row 5 to row 1. If a row needs shortening, bite at its first unwanted cell. Rows below it are untouched, and all rows above it have already been shortened to at most this row's target length. This constructs exactly the prescribed position.",
+          "The five lengths form a multiset drawn from the eight integers $0,1,\\ldots,7$. Equivalently, eight nonnegative multiplicities sum to five. Placing seven separators among five identical marks gives $\\binom{5+7}{5}=792$ possibilities. Five lengths equal to seven or five equal to zero give the full and empty boards."
+        ],
+        "stepsZh": [
+          "若某一格尚在，则其左下方的各格（包括正左和正下方）必然都还在，因为此前任何能移除其中某格的一口也会移除该格。因此每行剩余部分都从最左端连续排起，且上一行的长度不超过下一行。",
+          "反过来，任取五个整数 $7\\ge r_1\\ge r_2\\ge\\cdots\\ge r_5\\ge0$，作为从下往上的目标行长。从第 5 行向下逐行处理：若本行需要缩短，就在第一个不打算保留的方格下口。下方各行不受影响，上方各行已处理完毕，长度均不超过本行的目标长度。这样就能得到指定局面。",
+          "五个行长就是从 $0,1,\\ldots,7$ 这八个数中可重复地取五个。把各个数的出现次数列出，八个非负整数的和为五。用七块隔板分隔五个相同的标记，有 $\\binom{5+7}{5}=792$ 种。五个行长全为七或全为零的情形已经分别计入整盘与空盘。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q13": {
+    "summary": "Fix a segment $AB$ of length $9$. Place $C$ so that the distances from $C$ to $B$ and to $A$ are in the ratio $40:41$, in that order. Determine the greatest possible area of triangle $ABC$.",
+    "summaryZh": "固定长度为 $9$ 的线段 $AB$。动点 $C$ 到 $B$、$A$ 的距离依次满足 $CB:CA=40:41$。求三角形 $ABC$ 的最大面积。",
+    "answer": "820",
+    "answerZh": "820",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/13",
+    "methods": [
+      {
+        "title": "Find the maximum height on the locus of the vertex",
+        "titleZh": "在顶点轨迹上求最大高",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Apollonius circle",
+            "zh": "阿波罗尼斯圆"
+          },
+          {
+            "en": "Area from base and height",
+            "zh": "底与高求面积"
+          }
+        ],
+        "steps": [
+          "Choose $B=(0,0)$ and $A=(9,0)$. For $C=(x,y)$, squaring the distance ratio gives $1681(x^2+y^2)=1600((x-9)^2+y^2)$.",
+          "After cancellation, $81(x^2+y^2)+28800x-129600=0$. Completing the square gives $(x+1600/9)^2+y^2=(1640/9)^2$. Its center is on the line of the base.",
+          "The height $|y|$ is at most $1640/9$, attained at the top and bottom of this circle. Either point gives a nondegenerate triangle with the required distances. Thus the maximum area is $9(1640/9)/2=820$."
+        ],
+        "stepsZh": [
+          "取 $B=(0,0)$、$A=(9,0)$，设 $C=(x,y)$。将距离比平方可得 $1681(x^2+y^2)=1600((x-9)^2+y^2)$。",
+          "展开整理得 $81(x^2+y^2)+28800x-129600=0$。配方得 $(x+1600/9)^2+y^2=(1640/9)^2$，圆心位于底边所在直线上。",
+          "三角形的高 $|y|$ 至多为半径 $1640/9$。在圆的最高点或最低点可取到这一值，且所得三角形非退化并满足给定距离比。因此最大面积为 $9(1640/9)/2=820$。"
+        ]
+      },
+      {
+        "title": "Factor Heron's formula",
+        "titleZh": "分解海伦公式",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Heron's formula",
+            "zh": "海伦公式"
+          },
+          {
+            "en": "Arithmetic–geometric mean",
+            "zh": "算术–几何平均不等式"
+          }
+        ],
+        "steps": [
+          "Write $BC=40t$ and $AC=41t$. The triangle inequalities say $1/9<t<9$. If $K$ is the area, grouping the four factors in Heron's formula yields $16K^2=((81t)^2-9^2)(9^2-t^2)$.",
+          "Rewrite the right side as $(81t^2-1)\\,81(81-t^2)$. Both factors are positive and their sum is $6560$. Their product is at most $3280^2$, with equality when the factors are equal.",
+          "Equality requires $81t^2-1=81(81-t^2)$, giving $t^2=3281/81$. This lies between $1/81$ and $81$, so the sides do form a triangle. Hence $K=3280/4=820$ is attained."
+        ],
+        "stepsZh": [
+          "令 $BC=40t$、$AC=41t$，由三角形两边之和、差与第三边的关系有 $1/9<t<9$。设面积为 $K$，将海伦公式的四个因子两两合并，得 $16K^2=((81t)^2-9^2)(9^2-t^2)$。",
+          "右边可写成 $(81t^2-1)\\,81(81-t^2)$。两个正因子之和恒为 $6560$，故其积不超过 $3280^2$，两因子相等时取到。",
+          "令 $81t^2-1=81(81-t^2)$，解得 $t^2=3281/81$，介于 $1/81$ 与 $81$ 之间，符合三角形存在条件。因此最大面积确为 $K=3280/4=820$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q14": {
+    "summary": "In triangle $ABC$, choose $A'$ on $BC$, $B'$ on $CA$, and $C'$ on $AB$ so that $AA'$, $BB'$, and $CC'$ meet at $O$. Let $u=AO/OA'$, $v=BO/OB'$, and $w=CO/OC'$. Given $u+v+w=92$, determine $uvw$.",
+    "summaryZh": "在三角形 $ABC$ 的边 $BC$、$CA$、$AB$ 上分别取点 $A'$、$B'$、$C'$，使 $AA'$、$BB'$、$CC'$ 交于一点 $O$。设 $u=AO/OA'$、$v=BO/OB'$、$w=CO/OC'$。已知 $u+v+w=92$，求 $uvw$。",
+    "answer": "094",
+    "answerZh": "094",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/14",
+    "methods": [
+      {
+        "title": "Partition the triangle into three area fractions",
+        "titleZh": "将三角形分成三个面积份额",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Ratios of triangle areas",
+            "zh": "三角形面积比"
+          },
+          {
+            "en": "Symmetric identities",
+            "zh": "对称恒等式"
+          }
+        ],
+        "steps": [
+          "Use $[XYZ]$ for triangle area. Triangles $OBC$ and $ABC$ share base $BC$. Along the segment from $A'$ to $A$, perpendicular distance from $BC$ grows in proportion to distance traveled. Hence $[OBC]/[ABC]=OA'/AA'=1/(1+u)$.",
+          "Applying the same argument at the other two vertices gives $[OCA]/[ABC]=1/(1+v)$ and $[OAB]/[ABC]=1/(1+w)$. The three smaller triangles cover $ABC$, so these three fractions sum to one.",
+          "Multiply through by $(1+u)(1+v)(1+w)$. On the left, expansion gives $3+2(u+v+w)+uv+vw+wu$. On the right it gives $1+(u+v+w)+uv+vw+wu+uvw$. The quadratic terms cancel, leaving $uvw=2+u+v+w=94$. Its three-digit entry is $094$."
+        ],
+        "stepsZh": [
+          "用 $[XYZ]$ 表示三角形面积。三角形 $OBC$ 和 $ABC$ 共底 $BC$。在线段 $A'A$ 上，到 $BC$ 的垂直距离与从 $A'$ 起算的距离成正比。因此 $[OBC]/[ABC]=OA'/AA'=1/(1+u)$。",
+          "以另两边为底同理可得 $[OCA]/[ABC]=1/(1+v)$、$[OAB]/[ABC]=1/(1+w)$。三个小三角形恰好拼成 $ABC$，因此这三个分数的和为一。",
+          "等式两边同乘 $(1+u)(1+v)(1+w)$。左边展开为 $3+2(u+v+w)+uv+vw+wu$，右边为 $1+(u+v+w)+uv+vw+wu+uvw$。消去二次项，得 $uvw=2+u+v+w=94$。按三位数填写为 $094$。"
+        ]
+      }
+    ]
+  },
+  "aime-1992-q15": {
+    "summary": "Among the integers $n$ with $1\\le n<1992$, how many never occur as the exact number of trailing zeros in the decimal expansion of $m!$, as $m$ ranges over all positive integers?",
+    "summaryZh": "在 $1\\le n<1992$ 的整数中，有多少个 $n$ 不可能恰好等于某个正整数 $m$ 的阶乘 $m!$ 在十进制表示下末尾连续零的个数？",
+    "answer": "396",
+    "answerZh": "396",
+    "sourceUrl": "https://live.poshenloh.com/past-contests/aime/1992/problem/15",
+    "methods": [
+      {
+        "title": "Count the distinct values reached by blocks of five",
+        "titleZh": "按每五个阶乘统计不同取值",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Prime factors of a factorial",
+            "zh": "阶乘的素因子"
+          },
+          {
+            "en": "Complementary counting",
+            "zh": "补集计数"
+          }
+        ],
+        "steps": [
+          "Let $Z(m)$ count the ending zeros, with $Z(0)=0$. There are at least as many factors of two as of five in a factorial, so $Z(m)$ counts factors of five. Multiples of $5$ contribute one each, multiples of $25$ contribute one more each, and so on: $Z(m)=\\sum_{j\\ge1}\\lfloor m/5^j\\rfloor$.",
+          "For $m=5k,\\ldots,5k+4$, the count stays at $g(k)=Z(5k)=k+Z(k)$. As $k$ increases by one, its first term increases by one and $Z(k)$ never decreases. Each positive block therefore contributes exactly one new value.",
+          "The upper endpoint can be located by testing a multiple of five. At $k=1595$, $Z(k)=319+63+12+2=396$, so $g(1595)=1991$. At $k=1596$ all four floor terms stay the same, giving $g(1596)=1992$, outside the range.",
+          "Thus blocks $k=1$ through $1595$ produce exactly $1595$ distinct positive values below $1992$. Of the $1991$ candidates, $1991-1595=396$ are missing."
+        ],
+        "stepsZh": [
+          "记 $Z(m)$ 为末尾零数，并令 $Z(0)=0$。阶乘中因子二至少与因子五一样多，故只需数因子五。每个五的倍数贡献一个，每个二十五的倍数再贡献一个，依次类推，得到 $Z(m)=\\sum_{j\\ge1}\\lfloor m/5^j\\rfloor$。",
+          "在 $m=5k,\\ldots,5k+4$ 这五个位置上，零数均等于 $g(k)=Z(5k)=k+Z(k)$。当 $k$ 增加一时，第一项增加一，第二项不减，所以每一组正好产生一个新取值。",
+          "为定位上界，计算 $k=1595$ 时的 $Z(k)=319+63+12+2=396$，因此 $g(1595)=1991$。当 $k=1596$ 时四项向下取整的值都不变，故 $g(1596)=1992$，已超出题目范围。",
+          "由严格递增性，恰有 $k=1$ 到 $1595$ 这 $1595$ 组给出小于 $1992$ 的正取值。在候选的 $1991$ 个数中，共缺少 $1991-1595=396$ 个。"
+        ]
+      },
+      {
+        "title": "Count the skipped integers at each jump",
+        "titleZh": "逐次累加跳过的整数",
+        "credit": "1992 AIME problem, Mathematical Association of America. Original bilingual mathematical overview and solution by DR.WANG. The linked LIVE by Po-Shen Loh page credits MAA and states that it uses the problem with permission.",
+        "topics": [
+          {
+            "en": "Jumps of a counting function",
+            "zh": "计数函数的跳跃"
+          },
+          {
+            "en": "Counting multiples of prime powers",
+            "zh": "素数幂倍数计数"
+          }
+        ],
+        "steps": [
+          "When passing from $(m-1)!$ to $m!$, multiplying by $m$ increases the zero count by the exponent of $5$ in $m$. A positive jump of size $d$ skips $d-1$ integers. One skip is therefore charged for each of $25,125,625,\\ldots$ dividing $m$.",
+          "At $m=7975$, counting factors of five in $m!$ gives $1595+319+63+12+2=1991$. The count starts at zero, is nondecreasing, and reaches the inclusive upper endpoint exactly there. All missing integers in the requested range have consequently been skipped by that point.",
+          "Sum the charges over $m\\le7975$: there are $319$ multiples of $25$, $63$ of $125$, $12$ of $625$, and $2$ of $3125$. None is divisible by $15625$. The total number of skips is $319+63+12+2=396$."
+        ],
+        "stepsZh": [
+          "从 $(m-1)!$ 变为 $m!$ 时要乘以 $m$，零数增加量为 $m$ 的因子五的个数。若一次增加 $d>0$，会跳过中间 $d-1$ 个整数。因此只要 $m$ 能被 $25,125,625,\\ldots$ 中的某一数整除，就为该幂次计一次遗漏。",
+          "取 $m=7975$，对 $m!$ 数因子五得 $1595+319+63+12+2=1991$。零数从零开始单调不减，并在这里恰抵所需范围的最大值，所以范围内的所有遗漏均已发生。",
+          "把 $m\\le7975$ 的各次遗漏合计：$25$ 的倍数有 $319$ 个，$125$ 的倍数有 $63$ 个，$625$ 的倍数有 $12$ 个，$3125$ 的倍数有 $2$ 个，而 $15625$ 的倍数一个也没有。合计遗漏 $319+63+12+2=396$ 个。"
+        ]
+      }
+    ]
+  }
+}
