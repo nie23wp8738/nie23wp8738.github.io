@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/verify-answer-keys.mjs && node scripts/verify-inline-pdfs.mjs && npm run prepare:resources && node scripts/typeset-commentary.mjs && node scripts/typeset-tmua.mjs",
+    "prebuild": "node scripts/verify-answer-keys.mjs && node scripts/verify-inline-pdfs.mjs && npm run prepare:resources && node scripts/typeset-commentary.mjs && node scripts/prepare-tmua-print.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "predev": "npm run prepare:resources && node scripts/typeset-commentary.mjs && node scripts/typeset-tmua.mjs",
+    "predev": "npm run prepare:resources && node scripts/typeset-commentary.mjs && node scripts/prepare-tmua-print.mjs",
     "prepare:resources": "node scripts/fetch-step-solutions.mjs && node scripts/fetch-euclid-papers.mjs"
   },
   "dependencies": {
