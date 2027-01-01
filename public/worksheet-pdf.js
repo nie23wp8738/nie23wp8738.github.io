@@ -81,6 +81,10 @@ function safeURL(value) {
 }
 
 function assetFor(problem, solutions) {
+  if (problem.kind === 'tmua') {
+    const page = solutions ? problem.solutionPage : problem.questionPage;
+    return {localBook:solutions ? 'solutions' : 'questions', pages:[page,page]};
+  }
   const assets = problem.inline || problem.commentary;
   const path = solutions ? assets?.solutionPdf : (assets?.pdf || problem.outlinePdf);
   if (path) return {path};
@@ -298,8 +302,18 @@ async function buildRichWorksheet(problems, options, description) {
   const strips = new Map();
   for (const problem of problems) {
     const asset = assetFor(problem, options.solutions);
-    if (problem.kind !== 'past' || !asset) continue;
-    const {pages:sourcePages} = await loadPdfPages(asset,assets,PDFDocument);
+    if (!asset) continue;
+    let sourcePages;
+    if (asset.localBook) {
+      const {getPracticeBook} = await import('/tmua-practice/worksheets.js');
+      if (!assets.has(asset.localBook)) {
+        const file = await getPracticeBook(asset.localBook);
+        assets.set(asset.localBook, await PDFDocument.load(await file.arrayBuffer()));
+      }
+      sourcePages = [assets.get(asset.localBook).getPage(asset.pages[0]-1)];
+    } else {
+      ({pages:sourcePages} = await loadPdfPages(asset,assets,PDFDocument));
+    }
     const parts = sourcePages.map(page => {
       const size = page.getSize();
       const scale = Math.min(1,bodyWidth/size.width,550/size.height);
@@ -333,6 +347,7 @@ export async function downloadWorksheet(problems, { solutions = false, layout = 
       }
       continue;
     }
+    if (problem.kind === 'tmua') continue;
     const fields = [problem.statement,...(problem.options || [])];
     if (solutions) {
       fields.push(problem.answer, ...problem.solutions.flatMap(method => [method.title, method.text]));
@@ -345,7 +360,7 @@ export async function downloadWorksheet(problems, { solutions = false, layout = 
   const kind = sheetKind(problems, solutions);
   const description = title + ' - ' + kind;
   const options = {solutions, layout, title};
-  const hasInline = problems.some(p => p.kind === 'past' && assetFor(p, solutions));
+  const hasInline = problems.some(p => assetFor(p, solutions));
   const blob = hasInline ? await buildRichWorksheet(problems, options, description)
     : serializePages(renderPages(problems, options), description);
   const url = URL.createObjectURL(blob);

@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LocalFiles from './TmuaPracticeFiles.astro';
+const { lang, section, paper, question: q } = Astro.props;
+const zh = lang === 'zh';
+const t = (en, cn) => zh ? cn : en;
+const path = (zh ? '/zh' : '') + '/tmua-practice/';
+const title = paper.label + ' · ' + t('Question ' + q.n, '第 ' + q.n + ' 题');
+const position = paper.questions.findIndex(item => item.id === q.id);
+const previous = paper.questions[position - 1];
+const next = paper.questions[position + 1];
+---
+<Layout {title} {lang} current="past">
+  <article class="shell practice-reader" data-practice-reader data-lang={lang} data-id={q.id} data-guide-key={section + '.' + q.n} data-question={q.questionPage} data-solution={q.solutionPage}>
+    <a class="back" href={path + '#' + paper.id}>{t('TMUA practice collection','TMUA 补充练习')}</a>
+    <h1>{title}</h1>
+    <p class="credit">{t('Question book p. ' + q.questionPage + ' · Solution book p. ' + q.solutionPage,'题册第 ' + q.questionPage + ' 页 · 解答册第 ' + q.solutionPage + ' 页')}</p>
+    {q.sameAs && <p><a href={path + q.sameAs + '/'}>{t('Earlier occurrence of this question stem','查看相同题干的较早记录')}</a></p>}
+    <LocalFiles {lang} />
+    <section class="statement" aria-label={t('Question','题目')}>
+      <div data-local-summary hidden></div><div data-question-preview></div>
+      <button data-export="questions" type="button" disabled>{t('Download this question PDF','下载本题题目 PDF')}</button>
+    </section>
+    <details class="guide" id="solutions">
+      <summary>{t('Show answer and methods','查看答案与解法')}</summary>
+      <div data-local-guide hidden></div><div data-solution-preview></div>
+      <button data-export="solutions" type="button" disabled>{t('Download this solution PDF','下载本题解答 PDF')}</button>
+    </details>
+    <p data-feedback role="status" hidden></p>
+    <p><a href={(zh ? '/zh' : '') + '/problems/?add=' + q.id + '#worksheet'}>{t('Add to main worksheet','加入全站组卷')}</a></p>
+    <nav aria-label={t('Questions in this set','本卷相邻题目')}>
+      {previous && <a href={path + previous.id + '/'}>{t('Previous question','上一题')}</a>}
+      {next && <a href={path + next.id + '/'}>{t('Next question','下一题')}</a>}
+    </nav>
+  </article>
+  <script is:inline type="module" src="/tmua-practice/worksheets.js"></script>
+  <script>
+    import 'katex/dist/katex.min.css';
+    import katex from 'katex';
+    document.addEventListener('tmua:format-notes', () => {
+      for (const node of document.querySelectorAll<HTMLElement>('[data-local-math]')) {
+        katex.render(node.dataset.localMath || '', node, {displayMode:node.dataset.display === 'block', throwOnError:false, trust:false});
+      }
+    });
+    document.dispatchEvent(new Event('tmua:format-notes'));
+  </script>
+</Layout>
+<style>
+  .practice-reader{padding-block:2rem 4rem;max-width:56rem}.back,.credit{color:var(--muted);font-size:.93rem}
+  h1{margin:.55rem 0 .2rem}.statement,.guide,nav{margin-block:1.4rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .guide summary{font-weight:600;color:var(--navy)}.statement,.guide{overflow-wrap:anywhere}
+  .practice-reader :global(iframe){margin:.8rem 0;width:100%;height:min(75vh,54rem);border:1px solid var(--line)}
+  .practice-reader :global(.katex-display){overflow:auto}.practice-reader :global([data-local-guide] h3){margin-top:1rem}
+  button{padding:.45rem .7rem;background:var(--paper);color:var(--navy);border:1px solid var(--line);border-radius:3px}button:disabled{opacity:.55;cursor:default}
+  nav{display:flex;gap:1rem;justify-content:space-between} [hidden]{display:none!important}
+</style>

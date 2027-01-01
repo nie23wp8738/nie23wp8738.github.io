@@ -47,15 +47,25 @@ async function verifiedBook(year, kind, entry) {
     if (cached && hash(cached) === entry.sha256) bytes = cached;
   }
   if (!bytes) {
-    const download = file + '.' + randomUUID() + '.download';
-    try {
-      await run('curl', ['--fail', '--location', '--silent', '--show-error', '--retry', '3',
-        '--max-time', '120', '--output', download, entry.url]);
-      bytes = await readFile(download);
-    } finally {
-      await rm(download, {force: true});
+    // An upstream replacement must not change any of the verified page crops.
+    const published = 'https://nie23wp8738.github.io/euclid-papers/' + year + '-' + kind + '.pdf';
+    for (const url of [entry.url, published]) {
+      const download = file + '.' + randomUUID() + '.download';
+      try {
+        await run('curl', ['--fail', '--location', '--silent', '--show-error', '--retry', '2',
+          '--max-time', '120', '--output', download, url]);
+        const candidate = await readFile(download);
+        if (hash(candidate) === entry.sha256) {
+          bytes = candidate;
+          break;
+        }
+      } catch (error) {
+        if (url === published) throw error;
+      } finally {
+        await rm(download, {force: true});
+      }
     }
-    if (hash(bytes) !== entry.sha256) throw new Error('Unrecognized upstream PDF: ' + entry.url);
+    if (!bytes) throw new Error('No verified copy of ' + entry.url);
   }
   await atomicWrite(file, bytes);
   return bytes;

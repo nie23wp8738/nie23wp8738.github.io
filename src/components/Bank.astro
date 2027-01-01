@@ -1,5 +1,6 @@
 ---
 import problems from '../lib/practice.js';
+import tmua from '../data/tmua-practice-collection.json';
 import {guideWorksheetItems} from '../lib/tara-guide-worksheet.js';
 import { localPractice, topicEntries, tagTranslations } from '../lib/catalog.js';
 import '../styles/bank.css';
@@ -20,6 +21,7 @@ const methods = [...new Map(localized.map(p => [p.methodKey,p.method])).entries(
       <fieldset class="bank-types">
         <legend class="bank-sr">{t('Question collection','题目来源')}</legend>
         <label><input type="radio" name="kind" value="past" checked /><span>{t('Past exam questions','历年真题')}</span></label>
+        <label><input type="radio" name="kind" value="tmua" /><span>{t('TMUA practice books','TMUA 练习册')}</span></label>
         <label><input type="radio" name="kind" value="guide" /><span>{t('TARA guide examples','TARA 指南例题')}</span></label>
         <label><input type="radio" name="kind" value="practice" /><span>{t('Original practice','原创练习')}</span></label>
       </fieldset>
@@ -64,10 +66,12 @@ const methods = [...new Map(localized.map(p => [p.methodKey,p.method])).entries(
       <button type="button" class="bank-download-main" data-pdf="questions" disabled>{t('Download worksheet PDF','下载英文题目卷 PDF')}</button>
       <button type="button" class="bank-download-alt" data-pdf="solutions" disabled>{t('Download solutions PDF','下载英文解析卷 PDF')}</button>
     </div>
+    <p data-local-books hidden><a href={prefix+'/tmua-practice/'}>{t('Choose your local TMUA books for PDF downloads','选择本地 TMUA 资料以下载试卷')}</a></p>
     <p class="bank-live" role="status" aria-live="polite" data-status></p>
     <a class="bank-jump bank-back" href="#bank-browser">{t('Back to questions','返回题目列表')}</a>
   </aside>
   <script type="application/json" data-tag-translations set:html={JSON.stringify(zh ? tagTranslations : {}).replace(/</g,'\\u003c')} />
+  <script type="application/json" data-tmua-data set:html={JSON.stringify(tmua.papers).replace(/</g,'\\u003c')} />
   <script type="application/json" data-guide-data set:html={JSON.stringify(guideWorksheetItems(lang)).replace(/</g,'\\u003c')} />
   <script type="application/json" data-practice-data set:html={JSON.stringify(localized).replace(/</g,'\\u003c')} />
 </div>

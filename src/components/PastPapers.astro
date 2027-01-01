@@ -18,6 +18,7 @@ const topicLabels = Object.fromEntries(topicEntries.map(topic => [topic.key, zh 
     <p>{zh ? '按考试和年份查找原卷。选择「有站内解析」可逐题阅读解题步骤，选择「有站内答案」也会显示只收录答案的题目。' : 'Browse by exam and year. Filter for worked solutions to see each step, or include questions with an answer key.'}</p>
     <nav class="arch-links" aria-label={zh?'站内逐题解析':'Worked papers'}>
       {['amc8-2024','aime-2025i'].map(id=>papers.find(p=>p.id===id)).filter(p=>p?.questions.some(q=>q.hasCommentary)).map(p=><a class="arch-inline" href={prefix+'/past-papers/?paper='+p.id}>{p.label} {zh?'逐题解析':'worked solutions'}</a>)}
+      <a class="arch-inline" href={prefix+'/tmua-practice/'}>{zh ? 'TMUA 2024–2026 练习册' : 'TMUA 2024–2026 practice books'}</a>
       <a class="arch-inline" href={prefix + '/topics/'}>{zh ? '按知识点查看真题' : 'Find questions by topic'}</a>
     </nav>
   </header>

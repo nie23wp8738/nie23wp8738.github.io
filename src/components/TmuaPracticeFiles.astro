@@ -1,0 +1,23 @@
+---
+const {lang} = Astro.props;
+const t = (en, cn) => lang === 'zh' ? cn : en;
+---
+<section id="local-books" class="local-books" aria-labelledby="files-title">
+  <h2 id="files-title">{t('Your practice books','本机练习册')}</h2>
+  <p>{t('Choose your copies of the English question and solution PDFs. The browser checks the edition and stores the files on this device for reading and worksheets.', '选择你持有的英文题册和解答册。浏览器会核对版本，在本机保存文件，供读题与组卷使用。')}</p>
+  <div class="book-fields">
+    {['questions','solutions','notes'].map((kind,i) => <label>
+      <strong>{[t('Questions PDF','题目 PDF'), t('Solutions PDF','解答 PDF'), t('Bilingual notes JSON (optional)','双语题解 JSON（可选）')][i]}</strong>
+      <input type="file" accept={kind === 'notes' ? '.json,application/json' : '.pdf,application/pdf'} data-local-file={kind} />
+      <span data-file-status={kind} role="status">{t('No file selected','尚未选择文件')}</span>
+    </label>)}
+  </div>
+  <button type="button" data-forget hidden>{t('Remove files from this browser','移除此浏览器中的资料')}</button>
+  <noscript>{t('Enable JavaScript to read local pages and download worksheets.', '请启用 JavaScript 以阅读本机资料和下载试卷。')}</noscript>
+</section>
+<style>
+  .local-books{background:var(--surface);padding:1rem 1.25rem;margin:1.2rem 0}
+  .local-books p{margin:.4rem 0 .8rem}.book-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem}
+  .book-fields label,.book-fields input,.book-fields span{display:block}.book-fields input{width:100%;font:inherit;font-size:.85rem;margin:.25rem 0}
+  .book-fields span{font-size:.85rem;color:var(--muted)}.local-books button{font:inherit;color:var(--navy);background:var(--paper);border:1px solid var(--line);padding:.3rem .65rem;margin-top:.7rem}
+</style>

@@ -1,0 +1,10 @@
+---
+import Reader from '../../../components/TmuaPracticeQuestion.astro';
+import catalog from '../../../data/tmua-practice-collection.json';
+export function getStaticPaths() {
+  return catalog.papers.flatMap((paper, index) => paper.questions.map(question => ({
+    params: {id: question.id}, props: {section: index + 1, paper, question}
+  })));
+}
+---
+<Reader {...Astro.props} lang="zh" />

@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import catalog from '../data/tmua-practice-collection.json';
+import LocalFiles from './TmuaPracticeFiles.astro';
+const { lang = 'en' } = Astro.props;
+const zh = lang === 'zh';
+const path = (zh ? '/zh' : '') + '/tmua-practice/';
+const title = zh ? 'TMUA 补充练习' : 'TMUA practice collection';
+const papers = catalog.papers;
+const rows = papers.flatMap(paper => paper.questions);
+const uniqueCount = rows.filter(q => !q.sameAs).length;
+---
+<Layout {title} {lang} current="past">
+  <div class="shell practice-index" data-practice-index data-lang={lang}>
+    <a class="back" href={(zh ? '/zh' : '') + '/past-papers/'}>{zh ? '历年真题' : 'Past papers'}</a>
+    <h1>{title}</h1>
+    <p>{zh
+      ? `目录按原书保留 ${papers.length} 套练习的 ${rows.length} 个题位，其中有 ${rows.length-uniqueCount} 对题干和选项逐字相同。打开已持有的配套文件即可跳转到单题。`
+      : `The index preserves ${rows.length} entries across ${papers.length} practice sets, including ${rows.length-uniqueCount} pairs with identical wording and options. Open your copies of the books to read individual questions.`}</p>
+    <LocalFiles {lang} />
+    <section id="worksheet" aria-labelledby="worksheet-title" class="worksheet">
+      <h2 id="worksheet-title">{zh ? '自选组卷' : 'Build a worksheet'}</h2>
+      <p>{zh ? '勾选下方题目，按资料中的顺序下载英文原页。' : 'Select questions below to download the English source pages in book order.'}</p>
+      <div class="controls">
+        <button type="button" data-export="questions" disabled>{zh ? '下载题目 PDF' : 'Download questions PDF'}</button>
+        <button type="button" data-export="solutions" disabled>{zh ? '下载答案 PDF' : 'Download solutions PDF'}</button>
+        <button type="button" data-clear disabled>{zh ? '清空选择' : 'Clear selection'}</button>
+        <span data-count aria-live="polite">{zh ? '已选 0 题' : '0 selected'}</span>
+      </div>
+      <p data-feedback role="status" hidden></p>
+      <noscript><p>{zh ? '自选组卷需要启用 JavaScript。下方题目目录仍可浏览。' : 'Enable JavaScript to build worksheets. The question index below remains available.'}</p></noscript>
+    </section>
+    <div class="search">
+      <label for="practice-search">{zh ? '搜索卷名或题号' : 'Search by set or question number'}</label>
+      <input id="practice-search" type="search" data-search autocomplete="off" placeholder={zh ? '例如 2024 Paper 1 Q2' : 'e.g. 2024 Paper 1 Q2'} />
+      <p data-result-count role="status"></p>
+    </div>
+    {papers.map(paper => (
+      <section class="set" data-paper id={paper.id} aria-labelledby={paper.id + '-name'}>
+        <div class="set-heading">
+          <h2 id={paper.id + '-name'}>{paper.label}</h2>
+          <button type="button" data-select-set>{zh ? '选中本卷显示的题目' : 'Select visible questions in this set'}</button>
+        </div>
+        <ol role="list">
+          {paper.questions.map(q => (
+            <li data-row data-search-label={[paper.label, 'Q' + q.n, '第' + q.n + '题', q.id].join(' ')}>
+              <input type="checkbox" value={q.id} data-question={q.questionPage} data-solution={q.solutionPage} aria-label={(zh ? '选中 ' : 'Select ') + paper.label + ' Q' + q.n} />
+              <div class="entry"><a href={path + q.id + '/'}>{zh ? '第 ' + q.n + ' 题' : 'Question ' + q.n}</a>
+                <span>{zh ? '题册第 ' + q.questionPage + ' 页 · 解答册第 ' + q.solutionPage + ' 页' : 'Question book p. ' + q.questionPage + ' · Solution book p. ' + q.solutionPage}
+                {q.sameAs && <> · <a href={path + q.sameAs + '/'}>{zh ? '相同题干' : 'Same question stem'}</a></>}</span>
+              </div>
+              <div class="page-links"><a href={path + q.id + '/#solutions'}>{zh ? '查看解答' : 'View solution'}</a></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p><a href="#worksheet">{zh ? '返回组卷' : 'Back to worksheet'}</a></p>
+  </div>
+  <script is:inline type="module" src="/tmua-practice/worksheets.js"></script>
+</Layout>
+<style>
+  .practice-index {padding-block:2rem 4rem}
+  .back, .entry span, .page-links, [data-count], [data-result-count] {font-size:.9rem;color:var(--muted)}
+  h1 {margin:.65rem 0}
+  .practice-index > p {max-width:76ch}
+  .worksheet {background:var(--surface);padding:1.2rem 1.4rem;margin-block:1.5rem}
+  .worksheet p {margin:.3rem 0 .6rem}
+  .controls, .set-heading, .page-links {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem}
+  button {padding:.4rem .7rem;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--navy)}
+  button:disabled {opacity:.55;cursor:default}
+  button[data-export="questions"] {background:var(--navy);color:white}
+  .search label, .entry span {display:block}
+  .search input {width:min(100%,32rem);padding:.5rem .7rem;margin:.3rem 0;border:1px solid var(--line);border-radius:3px}
+  .set {margin:1.75rem 0}
+  .set-heading {justify-content:space-between;align-items:baseline}
+  .set-heading button {font-size:.85rem}
+  ol {padding:0;margin:.7rem 0;list-style:none;border-top:1px solid var(--line)}
+  li {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;border-bottom:1px solid var(--line);padding:.55rem .15rem}
+  input[type=checkbox] {width:1.15rem;height:1.15rem;accent-color:var(--navy)}
+  .entry > a {color:var(--navy);font-weight:600}
+  [hidden] {display:none!important}
+  @media (max-width:42rem) {li{grid-template-columns:auto minmax(0,1fr);gap:.15rem .65rem}.page-links{grid-column:2}}
+</style>

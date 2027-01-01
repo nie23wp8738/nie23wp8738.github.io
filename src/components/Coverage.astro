@@ -1,4 +1,5 @@
 ---
+import tmua from '../data/tmua-practice-collection.json';
 import {getPastPapers} from '../lib/catalog.js';
 import {coverageOf,coverageStates} from '../lib/coverage.js';
 const {lang='en'} = Astro.props;
@@ -7,6 +8,7 @@ const {total,exams}=coverageOf(getPastPapers());
 const headings = zh ? ['题意及双语解法','官方英文题解俱全','仅有详解，题干待补','仅有答案','仅有索引'] :
   ['Question & bilingual solution','Question & official English solution','Solution only','Answer key only','Source only'];
 const rows=Object.entries(exams).sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}));
+const tmuaCount=tmua.papers.reduce((n,p)=>n+p.questions.length,0);
 const num=n=>n.toLocaleString('en-US');
 ---
 <details id="coverage" class="arch-sources coverage">
@@ -16,6 +18,9 @@ const num=n=>n.toLocaleString('en-US');
     <tbody>{rows.map(([name,line])=><tr><th scope="row">{name}</th>{coverageStates.map(k=><td>{num(line[k])}</td>)}<td>{num(line.total)}</td></tr>)}</tbody>
     <tfoot><tr><th scope="row">{zh?'合计':'Total'}</th>{coverageStates.map(k=><td>{num(total[k])}</td>)}<td>{num(total.total)}</td></tr></tfoot>
   </table></div>
+  <p><a href={(zh?'/zh':'')+'/tmua-practice/'}>{zh?'TMUA 补充练习册':'Supplementary TMUA practice books'}</a>
+    {zh ? ' · '+tmua.papers.length+' 组，'+tmuaCount+' 个题位已与两册逐页配对。持有资料者可在浏览器中选择本地文件读题和组卷。公开双语题解验收数为 0。' :
+      ' · '+tmua.papers.length+' sets and '+tmuaCount+' entries indexed to both books. Readers with the files can open individual pages and build worksheets locally. Public bilingual lessons accepted: 0.'}</p>
 </details>
 <script>
   function showCoverage(){ if(location.hash==='#coverage'){ const node=document.getElementById('coverage'); if(node instanceof HTMLDetailsElement)node.open=true; } }

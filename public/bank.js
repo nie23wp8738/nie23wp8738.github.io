@@ -30,7 +30,13 @@ function startBank(root) {
     ...q, topicKeys:[q.topicKey], href:prefix+'/tara/guide/'+q.id+'/',
     search:compact([q.id,q.title,q.topic,q.code,q.statement,q.preview].join(' '))
   }));
-  const byId = new Map([...originals,...guides].map(q => [q.id, q]));
+  const bookQuestions = JSON.parse(get('tmua-data').textContent).flatMap(paper => paper.questions.map(q => {
+    const href = prefix+'/tmua-practice/'+q.id+'/';
+    return {...q, kind:'tmua', exam:['TMUA'], topicKeys:[], paperTitle:paper.label, href,
+      title:paper.label+' · '+t('Question '+q.n,'第 '+q.n+' 题'), preview:t('Practice book · choose your local PDF to read', '补充练习册 · 选择本地 PDF 可读题'),
+      permalink:new URL(href,location.origin).href, search:compact([paper.label,q.n,'Q'+q.n,q.id].join(' '))};
+  }));
+  const byId = new Map([...originals,...guides,...bookQuestions].map(q => [q.id, q]));
   const originalExams = [...new Set(originals.flatMap(q => q.exam))];
   const storageKey = 'drwang.worksheet.v1';
   const pageSize = 20;
@@ -103,7 +109,10 @@ function startBank(root) {
     const historical = kind === 'past';
     root.querySelectorAll('[data-past-only]').forEach(x => { x.hidden = !historical; x.querySelector('input,select').disabled = !historical; });
     root.querySelectorAll('[data-practice-only]').forEach(x => { x.hidden = kind !== 'practice'; x.querySelector('select').disabled = kind !== 'practice'; });
-    const exams = historical ? [...new Set(past.map(q=>q.exam[0]))] : kind === 'guide' ? ['TARA'] : originalExams;
+    const topic = control('topic');
+    topic.disabled = kind === 'tmua';
+    topic.closest('label').hidden = topic.disabled;
+    const exams = historical ? [...new Set(past.map(q=>q.exam[0]))] : kind === 'guide' ? ['TARA'] : kind === 'tmua' ? ['TMUA'] : originalExams;
     replaceOptions(control('exam'),exams.sort(),t('All exams','全部考试'));
     control('q').placeholder = historical ? t('Exam, year, paper or question number','考试、年份、试卷或题号') : t('Title, keyword or question text','题名、关键词或题干');
   }
@@ -122,7 +131,7 @@ function startBank(root) {
   function applyURL() {
     const params = new URLSearchParams(location.search);
     const kind = params.get('kind') || (params.has('method') || params.has('level') || params.get('exam')==='TARA' ? 'practice' : 'past');
-    control('kind').value = ['past','practice','guide'].includes(kind) ? kind : 'past';
+    control('kind').value = ['past','practice','guide','tmua'].includes(kind) ? kind : 'past';
     refreshMode();
     for (const key of filters.slice(1)) {
       const field = control(key), value = params.get(key) || '';
@@ -159,7 +168,7 @@ function startBank(root) {
       article.append(el('p',q.concepts.join(zh ? '、' : ' · '),'bank-source-block'));
     }
     if (!isPast) {
-      const statement = el('p',q.preview || q.statement); statement.lang = q.preview && zh ? 'zh' : 'en'; article.append(statement);
+      const statement = el('p',q.preview || q.statement); statement.lang = q.kind !== 'tmua' && q.preview && zh ? 'zh' : 'en'; article.append(statement);
     }
     const foot = el('div',null,'bank-card-foot');
     if (isPast) {
@@ -179,7 +188,7 @@ function startBank(root) {
     const values = Object.fromEntries(new FormData(form));
     const isPast = values.kind === 'past';
     const tokens = compact(values.q).split(/\s+/u).filter(Boolean);
-    const collection = isPast ? past : values.kind === 'guide' ? guides : originals;
+    const collection = isPast ? past : values.kind === 'guide' ? guides : values.kind === 'tmua' ? bookQuestions : originals;
     const filtered = collection.filter(q =>
       (!values.exam || q.exam.includes(values.exam)) && (!values.topic || q.topicKeys.includes(values.topic))
       && (!values.year || q.year === values.year) && (!values.number || String(q.n) === values.number)
@@ -214,6 +223,7 @@ function startBank(root) {
     });
     const known = new Set(selected);
     list.querySelectorAll('[data-add]').forEach(b=>styleAddButton(b,known.has(b.dataset.add)));
+    get('local-books').hidden = !rows.some(q=>q.kind==='tmua');
     const refs = rows.filter(q=>q.kind==='past' && !matchesReading(q,'answers')).length;
     const keys = rows.filter(q=>q.kind==='past' && !hasWorkedSolution(q) && q.keyAnswer != null).length;
     get('sheet-count').textContent = countLabel(rows.length);
